@@ -1,33 +1,15 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "avh4" <avh4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] babashka: use upstream version of Clojure tools
-Date: Thu, 05 Oct 2023 18:01:13 +0000
-Message-ID: <257473.rc1347796686@nixpkgs.nixlore.dev>
-In-Reply-To: <257473.patch.9e2ee4c84610@nixpkgs.nixlore.dev>
-References: <257473@nixpkgs.nixlore.dev> <257473.patch.9e2ee4c84610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] feishin: 0.3.0 -> 0.4.1
+Date: Fri, 06 Oct 2023 01:13:54 +0000
+Message-ID: <257430.c1749857639@nixpkgs.nixlore.dev>
+In-Reply-To: <257430@nixpkgs.nixlore.dev>
+References: <257430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257473#discussion_r1347796686
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257430#issuecomment-1749857639
+X-GitHub-Login: avh4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/babashka/default.nix b/pkgs/development/interpreters/babashka/default.nix
-> @@ -6,94 +6,109 @@
-> [...]
-> +      "--native-image-info"
-> +      "--enable-preview"
->      ];
-> +
-> +    doInstallCheck = true;
-> +
-> +    installCheckPhase = ''
-> +      $out/bin/bb --version | grep '${version}'
-
-```suggestion
-    installCheckPhase = ''
-      export CLJ_CONFIG="$TMP/.clojure"
-      $out/bin/bb --version | grep '${version}'
-```
-
-That should fix the darwin issue
+FYI, in case it matter to you personally, there's a bug in 0.4.0 upstream that makes it not consistently submit scrobbles https://github.com/jeffvli/feishin/pull/269 so I'm hoping they'll be making a new new release soon
