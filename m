@@ -1,38 +1,85 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] critcl: init at 3.2, use in tcllib
-Date: Fri, 06 Oct 2023 08:24:23 +0000
-Message-ID: <259346@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] critcl: init at 3.2
+Date: Fri, 06 Oct 2023 08:24:24 +0000
+Message-ID: <259346.patch.f5ac67c84073@nixpkgs.nixlore.dev>
+In-Reply-To: <259346@nixpkgs.nixlore.dev>
+References: <259346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259346/commits/f5ac67c840739b834bad5359e41c46deda58e6a1
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259346
-base-commit: 30f3d0d98fe5012316f80643ee8a09f9295bb053
+ pkgs/development/compilers/critcl/default.nix | 46 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/compilers/critcl/default.nix
+
+diff --git a/pkgs/development/compilers/critcl/default.nix b/pkgs/development/compilers/critcl/default.nix
+new file mode 100644
+index 000000000000..5caf63d9dba6
+--- /dev/null
++++ b/pkgs/development/compilers/critcl/default.nix
+@@ -0,0 +1,46 @@
++{ lib
++, fetchFromGitHub
++, tcl
++, tcllib
++}:
++
++tcl.mkTclDerivation rec {
++  pname = "critcl";
++  version = "3.2";
++
++  src = fetchFromGitHub {
++    owner = "andreas-kupries";
++    repo = "critcl";
++    rev = version;
++    hash = "sha256-IxScn9ZTlqD9mG9VJLG+TtplLFhhahOiFhQCjxp22Uk=";
++  };
++
++  buildInputs = [
++    tcl
++    tcllib
++  ];
++
++  dontBuild = true;
++  doCheck = true;
++
++  checkPhase = ''
++    runHook preInstall
++    HOME="$(mktemp -d)" tclsh ./build.tcl test
++    runHook postInstall
++  '';
++
++  installPhase = ''
++    runHook preInstall
++    tclsh ./build.tcl install --prefix $out
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "Easily embed C code in Tcl";
++    homepage = "https://andreas-kupries.github.io/critcl/";
++    license = licenses.tcltk;
++    mainProgram = "critcl";
++    maintainers = with maintainers; [ fgaz ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b95c98b3a367..724c0a3df620 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15692,6 +15692,8 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) CoreServices;
+   };
+ 
++  critcl = callPackage ../development/compilers/critcl { };
++
+   inherit (darwin.apple_sdk_11_0.callPackage ../development/compilers/crystal { })
+     crystal_1_2
+     crystal_1_7
