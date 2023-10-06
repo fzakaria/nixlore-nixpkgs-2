@@ -1,20 +1,17 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud27: 27.1.1 -> 27.1.2
-Date: Fri, 06 Oct 2023 13:17:07 +0000
-Message-ID: <259348.c1750667696@nixpkgs.nixlore.dev>
-In-Reply-To: <259348@nixpkgs.nixlore.dev>
-References: <259348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTest: fix tests defined with pkgs.nixosTest
+Date: Fri, 06 Oct 2023 13:19:55 +0000
+Message-ID: <259318.c1750671478@nixpkgs.nixlore.dev>
+In-Reply-To: <259318@nixpkgs.nixlore.dev>
+References: <259318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259348#issuecomment-1750667696
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259318#issuecomment-1750671478
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sucessfully deployed and it's working. But I get the following warning in the admin overview page:
+> `extraConfigurations` should apply separately to every node though? Anyway, I just realized this won't actually work correctly... I've got another idea though.
 
-
-> Your web server is not properly set up to resolve "/ocm-provider/". This is most likely related to a web server configuration that was not updated to deliver this folder directly. Please compare your configuration against the shipped rewrite rules in ".htaccess" for Apache or the provided one in the documentation for Nginx at it's [documentation page ↗](https://docs.nextcloud.com/server/27/go.php?to=admin-nginx). On Nginx those are typically the lines starting with "location ~" that need an update.
-
-Maybe a change to the nginx config is necessary in the module
+You mean `_module.args`, depends if you define it in a node or in `defaults`. You can also do it through `node.specialArgs`.
