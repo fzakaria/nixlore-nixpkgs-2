@@ -1,49 +1,64 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] transmission: use finalAttrs
-Date: Fri, 06 Oct 2023 10:31:30 +0000
-Message-ID: <259361.patch.0af425f77b47@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] transmission_4: fix darwin build
+Date: Fri, 06 Oct 2023 10:31:31 +0000
+Message-ID: <259361.patch.f5cd0b91dc43@nixpkgs.nixlore.dev>
 In-Reply-To: <259361@nixpkgs.nixlore.dev>
 References: <259361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259361/commits/0af425f77b47728536e1d3f960c961a9ae358896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259361/commits/f5cd0b91dc43dd5096ef1d46104535870ffd70fa
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/p2p/transmission/default.nix           | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+ pkgs/applications/networking/p2p/transmission/4.nix | 6 ++----
+ pkgs/top-level/all-packages.nix                     | 4 +++-
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/networking/p2p/transmission/default.nix b/pkgs/applications/networking/p2p/transmission/default.nix
-index 1cfa057a73ee..58de6fa9754f 100644
---- a/pkgs/applications/networking/p2p/transmission/default.nix
-+++ b/pkgs/applications/networking/p2p/transmission/default.nix
-@@ -32,17 +32,14 @@
- , apparmorRulesFromClosure
- }:
+diff --git a/pkgs/applications/networking/p2p/transmission/4.nix b/pkgs/applications/networking/p2p/transmission/4.nix
+index b3f2ff0b0d5e..78f5b6cf2543 100644
+--- a/pkgs/applications/networking/p2p/transmission/4.nix
++++ b/pkgs/applications/networking/p2p/transmission/4.nix
+@@ -21,7 +21,7 @@
+ , dht
+ , libnatpmp
+ , libiconv
+-, darwin
++, Foundation
+   # Build options
+ , enableGTK3 ? false
+ , gtkmm3
+@@ -113,7 +113,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ lib.optionals enableGTK3 [ gtkmm3 xorg.libpthreadstubs ]
+   ++ lib.optionals enableSystemd [ systemd ]
+   ++ lib.optionals stdenv.isLinux [ inotify-tools ]
+-  ++ lib.optionals stdenv.isDarwin [ libiconv darwin.apple_sdk.frameworks.Foundation ];
++  ++ lib.optionals stdenv.isDarwin [ libiconv Foundation ];
  
--let
--  version = "3.00";
--
--in stdenv.mkDerivation {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "transmission";
--  inherit version;
-+  version = "3.00";
- 
-   src = fetchFromGitHub {
-     owner = "transmission";
-     repo = "transmission";
--    rev = version;
-+    rev = finalAttrs.version;
-     sha256 = "0ccg0km54f700x9p0jsnncnwvfnxfnxf7kcm7pcx1cj0vw78924z";
-     fetchSubmodules = true;
-   };
-@@ -147,4 +144,4 @@ in stdenv.mkDerivation {
+   postInstall = ''
+     mkdir $apparmor
+@@ -164,7 +164,5 @@ stdenv.mkDerivation (finalAttrs: {
+     license = with lib.licenses; [ gpl2Plus mit ];
+     maintainers = with lib.maintainers; [ astsmtl ];
      platforms = lib.platforms.unix;
+-    # Needs macOS >= 10.14.6
+-    broken = stdenv.isDarwin && stdenv.isx86_64;
    };
+ })
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2465258dea29..513be34cb797 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -36102,7 +36102,9 @@ with pkgs;
+   transmission-gtk = transmission.override { enableGTK3 = true; };
+   transmission-qt = transmission.override { enableQt = true; };
  
--}
-+})
+-  transmission_4 = callPackage ../applications/networking/p2p/transmission/4.nix {
++  # Needs macOS >= 10.14.6
++  transmission_4 = darwin.apple_sdk_11_0.callPackage ../applications/networking/p2p/transmission/4.nix {
++    inherit (darwin.apple_sdk_11_0.frameworks) Foundation;
+     fmt = fmt_9;
+     libutp = libutp_3_4;
+   };
