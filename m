@@ -1,20 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "psibi" <psibi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_23.11_=E2=80=94_Feature_Freeze_&_Release_Blockers?=
-Date: Fri, 06 Oct 2023 04:10:05 +0000
-Message-ID: <259040.c1749956126@nixpkgs.nixlore.dev>
-In-Reply-To: <259040@nixpkgs.nixlore.dev>
-References: <259040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pid1: init at 0.1.2
+Date: Fri, 06 Oct 2023 04:52:08 +0000
+Message-ID: <258928.rc1348240901@nixpkgs.nixlore.dev>
+In-Reply-To: <258928.rc1345771615@nixpkgs.nixlore.dev>
+References: <258928@nixpkgs.nixlore.dev> <258928.rc1345771615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259040#issuecomment-1749956126
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258928#discussion_r1348240901
+X-GitHub-Login: psibi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm opening up my server to any committer for usage on reviewing nixpkgs PRs. [Link to repo](https://github.com/jonringer/server-configuration). Instructions in README, I'll send you IP + port for ssh access.
+> diff --git a/pkgs/applications/virtualization/pid1/default.nix b/pkgs/applications/virtualization/pid1/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "fpco";
+> +    repo = "pid1-rs";
+> +    # Contains fixes for Cargo.lock. Should be updated to 0.1.2 when
+> +    # that gets released.
+> +    rev = "be6f061";
+> +    sha256 = "sha256-n0EOGgy5ALB/LJAkBMzBcx7gyQtwtDJsSDEhquPXPaM=";
 
-Specs:
-- 128T/64C CPU (3990X)
-- 256GB RAM
-- 1 GBit/s down (according to comcast)
+Fixed, thanks!
