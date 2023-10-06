@@ -1,40 +1,37 @@
-From: "dalpd" <dalpd@users.noreply.github.com>
+From: "Deniz Alp Durmaz" <denalp@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.patat: Remove patch failing the build
-Date: Fri, 06 Oct 2023 15:48:08 +0000
-Message-ID: <259408@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.patat: Remove patch failing the build
+Date: Fri, 06 Oct 2023 15:48:09 +0000
+Message-ID: <259408.patch.d5b241bd378f@nixpkgs.nixlore.dev>
+In-Reply-To: <259408@nixpkgs.nixlore.dev>
+References: <259408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259408/commits/d5b241bd378ffa8469b52ccaf7160347dd9d0b91
 X-GitHub-Login: dalpd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 The latest pin bump brings in patat release 0.9.2.0
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259408
-base-commit: acedba9942db47e16f9470bf193219ae86815867
+ pkgs/development/haskell-modules/configuration-common.nix | 7 +------
+ 1 file changed, 1 insertion(+), 6 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 5a222fa1e685..82853bf9d639 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -316,12 +316,7 @@ self: super: {
+ 
+   # Overriding the version pandoc dependency uses as the latest release has version bounds
+   # defined as >= 3.1  && < 3.2, can be removed once pandoc gets bumped by Stackage.
+-  #
+-  # The patch can be removed once the commit being pulled is in a release.
+-  patat = appendPatch (fetchpatch {
+-    url = "https://github.com/jaspervdj/patat/pull/143/commits/cb5d5b6439204b5bd52939e42a11518ac81139fe.patch";
+-    sha256 = "sha256-EPiyxziPtn2fAExKknI2uKUGahWCFnv7K8bpVkAgezQ=";
+-  }) (super.patat.override { pandoc = self.pandoc_3_1_8; });
++  patat = super.patat.override { pandoc = self.pandoc_3_1_8; };
+ 
+   # http2 also overridden in all-packages.nix for mailctl.
+   # twain is currently only used by mailctl, so the .overrideScope shouldn't
