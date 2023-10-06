@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goa: 3.13.0 -> 3.13.2
-Date: Fri, 06 Oct 2023 23:09:18 +0000
-Message-ID: <258733.r1662895239@nixpkgs.nixlore.dev>
-In-Reply-To: <258733@nixpkgs.nixlore.dev>
-References: <258733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-cli: 0.12.1 -> 0.12.2
+Date: Fri, 06 Oct 2023 23:09:20 +0000
+Message-ID: <258706.r1662895250@nixpkgs.nixlore.dev>
+In-Reply-To: <258706@nixpkgs.nixlore.dev>
+References: <258706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258733#pullrequestreview-1662895239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258706#pullrequestreview-1662895250
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,8 +16,9 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 258733 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+Result of nixpkgs-review pr 258706 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
 
-- goa
+- scli
+- signal-cli
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
