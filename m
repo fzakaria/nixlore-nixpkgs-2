@@ -1,39 +1,49 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ocamlPackages.containers-data: disable tests with OCaml 5.0
-Date: Fri, 06 Oct 2023 06:13:18 +0000
-Message-ID: <259327.patch.bbb8c88974f7@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_3/3]_ocamlPackages.lwt:_5.6.1_=E2=86=92_5.7.0?=
+Date: Fri, 06 Oct 2023 06:13:19 +0000
+Message-ID: <259327.patch.fa23afc15e02@nixpkgs.nixlore.dev>
 In-Reply-To: <259327@nixpkgs.nixlore.dev>
 References: <259327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259327/commits/bbb8c88974f7d0eab87840826d75b4d8da3c3528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259327/commits/fa23afc15e0267cc2875c51a3de4c0408e7367fc
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/containers/data.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/development/ocaml-modules/lwt/default.nix | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/containers/data.nix b/pkgs/development/ocaml-modules/containers/data.nix
-index 470ed354f25e..98b6ec750640 100644
---- a/pkgs/development/ocaml-modules/containers/data.nix
-+++ b/pkgs/development/ocaml-modules/containers/data.nix
-@@ -1,4 +1,5 @@
- { buildDunePackage, containers
-+, ocaml
- , dune-configurator
- , gen, iter, qcheck-core
- , mdx
-@@ -7,7 +8,9 @@
- buildDunePackage {
-   pname = "containers-data";
+diff --git a/pkgs/development/ocaml-modules/lwt/default.nix b/pkgs/development/ocaml-modules/lwt/default.nix
+index 4033336ae119..167df30ae353 100644
+--- a/pkgs/development/ocaml-modules/lwt/default.nix
++++ b/pkgs/development/ocaml-modules/lwt/default.nix
+@@ -4,7 +4,7 @@
  
--  inherit (containers) src version doCheck;
-+  inherit (containers) src version;
-+
-+  doCheck = containers.doCheck && ocaml.meta.branch != "5.0";
+ buildDunePackage rec {
+   pname = "lwt";
+-  version = "5.6.1";
++  version = "5.7.0";
  
+   minimalOCamlVersion = "4.08";
+ 
+@@ -12,16 +12,9 @@ buildDunePackage rec {
+     owner = "ocsigen";
+     repo = "lwt";
+     rev = version;
+-    sha256 = "sha256-XstKs0tMwliCyXnP0Vzi5WC27HKJGnATUYtbbQmH1TE=";
++    hash = "sha256-o0wPK6dPdnsr/LzwcSwbIGcL85wkDjdFuEcAxuS/UEs=";
+   };
+ 
+-  postPatch = lib.optionalString (lib.versionAtLeast ocaml.version "5.0") ''
+-    substituteInPlace src/core/dune \
+-      --replace "(libraries bytes)" ""
+-    substituteInPlace src/unix/dune \
+-      --replace "libraries bigarray lwt" "libraries lwt"
+-  '';
+-
+   nativeBuildInputs = [ cppo ];
    buildInputs = [ dune-configurator ];
-   nativeCheckInputs = [ mdx.bin ];
+   propagatedBuildInputs = [ libev ocplib-endian ];
