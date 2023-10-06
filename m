@@ -1,34 +1,31 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/14] nixos/tests/dconf: fix config format
-Date: Fri, 06 Oct 2023 21:18:48 +0000
-Message-ID: <259460.patch.1bc5af0f6a0c@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/14] nixos/tests/hardened: fix eval
+Date: Fri, 06 Oct 2023 21:18:49 +0000
+Message-ID: <259460.patch.a3323f68a7d4@nixpkgs.nixlore.dev>
 In-Reply-To: <259460@nixpkgs.nixlore.dev>
 References: <259460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259460/commits/1bc5af0f6a0ce3ff7e18577a92aae4d467ee0630
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259460/commits/a3323f68a7d46d8762646cd0265b90bc1bc1a3b8
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was changed in the module, but not in the test
 ---
- nixos/tests/dconf.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/tests/hardened.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/tests/dconf.nix b/nixos/tests/dconf.nix
-index 86f703e3b98e..192c075540a4 100644
---- a/nixos/tests/dconf.nix
-+++ b/nixos/tests/dconf.nix
-@@ -14,8 +14,8 @@ import ./make-test-python.nix
-         profiles.user.databases = [
-           {
-             settings = {
--              "test/not/locked" = mkInt32 1;
--              "test/is/locked" = "locked";
-+              "test/not".locked = mkInt32 1;
-+              "test/is".locked = "locked";
-             };
-             locks = [
-               "/test/is/locked"
+diff --git a/nixos/tests/hardened.nix b/nixos/tests/hardened.nix
+index f54506224e51..e38834961e13 100644
+--- a/nixos/tests/hardened.nix
++++ b/nixos/tests/hardened.nix
+@@ -28,7 +28,7 @@ import ./make-test-python.nix ({ pkgs, ... } : {
+         };
+       };
+       boot.extraModulePackages =
+-        optional (versionOlder config.boot.kernelPackages.kernel.version "5.6")
++        pkgs.lib.optional (pkgs.lib.versionOlder config.boot.kernelPackages.kernel.version "5.6")
+           config.boot.kernelPackages.wireguard;
+       boot.kernelModules = [ "wireguard" ];
+     };
