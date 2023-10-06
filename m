@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.gitignore-parser: 0.1.8 -> 0.1.9
-Date: Fri, 06 Oct 2023 14:03:15 +0000
-Message-ID: <259334.merged.1696600995@nixpkgs.nixlore.dev>
-In-Reply-To: <259334@nixpkgs.nixlore.dev>
-References: <259334@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_webkitgtk:_2.40.5_=E2=86=92_2.42.1?=
+Date: Fri, 06 Oct 2023 14:05:16 +0000
+Message-ID: <259383.c1750738415@nixpkgs.nixlore.dev>
+In-Reply-To: <259383@nixpkgs.nixlore.dev>
+References: <259383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259334
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259383#issuecomment-1750738415
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f6fc43b38da16580ff3f19b9a3933b27e0c00626.
+(I started various builds on the community builder since the original testing are done in gnome 45 PR)
+
+@ofborg build newsflash epiphany
