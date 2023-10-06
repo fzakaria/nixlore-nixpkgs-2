@@ -1,17 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "nodupe" <nodupe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gpt4all: init at 2.6.1
-Date: Fri, 06 Oct 2023 08:57:31 +0000
-Message-ID: <249553.c1750230926@nixpkgs.nixlore.dev>
-In-Reply-To: <249553@nixpkgs.nixlore.dev>
-References: <249553@nixpkgs.nixlore.dev>
+Subject: Re: Package request: python3.pyinstaller
+Date: Fri, 06 Oct 2023 20:24:18 +0000
+Message-ID: <249327.c1751364221@nixpkgs.nixlore.dev>
+In-Reply-To: <249327@nixpkgs.nixlore.dev>
+References: <249327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249553#issuecomment-1750230926
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249327#issuecomment-1751364221
+X-GitHub-Login: nodupe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> needs vulkan
-
-Nixpkgs has many vulkan related packages, have you tried to use them?
+I would love to see it packaged too.
