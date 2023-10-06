@@ -1,38 +1,33 @@
-From: "f2k1de" <f2k1de@users.noreply.github.com>
+From: "Isa" <hi@f2k1.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nextcloud27: 27.1.1 -> 27.1.2
-Date: Fri, 06 Oct 2023 08:25:43 +0000
-Message-ID: <259348@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nextcloud27: 27.1.1 -> 27.1.2
+Date: Fri, 06 Oct 2023 08:25:44 +0000
+Message-ID: <259348.patch.4ff38501c9c1@nixpkgs.nixlore.dev>
+In-Reply-To: <259348@nixpkgs.nixlore.dev>
+References: <259348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259348
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259348/commits/4ff38501c9c1a5f6f33107a8c48aad7456678eae
 X-GitHub-Login: f2k1de
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259348
-base-commit: a2eb207f45e4a14a1e3019d9e3863d1e208e2295
+ pkgs/servers/nextcloud/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
+index ec45f7565667..33668b4ad937 100644
+--- a/pkgs/servers/nextcloud/default.nix
++++ b/pkgs/servers/nextcloud/default.nix
+@@ -72,8 +72,8 @@ in {
+   };
+ 
+   nextcloud27 = generic {
+-    version = "27.1.1";
+-    hash = "sha256-OpFQBWaHRnVnb6O1v64lh6g5zeQd+sUxgEOxYsExH6s=";
++    version = "27.1.2";
++    hash = "sha256-B0KyR6ruC3BE2wBi8KkUqnczjHp9j+faCRcUfXZolyE=";
+     packages = nextcloud27Packages;
+   };
+ 
