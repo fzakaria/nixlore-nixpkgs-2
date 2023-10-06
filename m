@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdbook-katex: 0.5.7 -> 0.5.8
-Date: Fri, 06 Oct 2023 14:47:39 +0000
-Message-ID: <259265.merged.1696603659@nixpkgs.nixlore.dev>
-In-Reply-To: <259265@nixpkgs.nixlore.dev>
-References: <259265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] probe-rs: 0.20.0 -> 0.21.0
+Date: Fri, 06 Oct 2023 14:48:17 +0000
+Message-ID: <259286.merged.1696603697@nixpkgs.nixlore.dev>
+In-Reply-To: <259286@nixpkgs.nixlore.dev>
+References: <259286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259286
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b5f4e700abc2d3fa4c1bbfe3d7b2151ebca2b4d0.
+Merged into master as 38865d8c0114a632302f136ebe3a5f030be91918.
