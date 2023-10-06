@@ -1,17 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] gnome.gnome-flashback: Fix x-d-p-gnome launch
-Date: Fri, 06 Oct 2023 11:23:54 +0000
-Message-ID: <259363.c1750456242@nixpkgs.nixlore.dev>
-In-Reply-To: <259363@nixpkgs.nixlore.dev>
-References: <259363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.astropy: 5.3.3 -> 5.3.4
+Date: Fri, 06 Oct 2023 11:27:14 +0000
+Message-ID: <259154.c1750468038@nixpkgs.nixlore.dev>
+In-Reply-To: <259154@nixpkgs.nixlore.dev>
+References: <259154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259363#issuecomment-1750456242
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259154#issuecomment-1750468038
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I expect this branch to be usable.
-
-![](https://github.com/NixOS/nixpkgs/assets/20080233/336826d3-58b5-49f8-8b51-e213f87b649c)
+CI is green for all platforms besides aarch64-darwin, which may take too long for it to succeed. This package doesn't use special Darwin dependencies, so I don't expect it to fail on that platform. Merging.
