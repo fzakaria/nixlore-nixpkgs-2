@@ -1,25 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] release.nix: generate bootstrap tools for musl
-Date: Fri, 06 Oct 2023 14:51:20 +0000
-Message-ID: <258564.rc1348828261@nixpkgs.nixlore.dev>
-In-Reply-To: <258564.rc1344229566@nixpkgs.nixlore.dev>
-References: <258564@nixpkgs.nixlore.dev> <258564.rc1344229566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gpsd: add extraArgs option
+Date: Fri, 06 Oct 2023 14:54:51 +0000
+Message-ID: <258582.merged.1696604091@nixpkgs.nixlore.dev>
+In-Reply-To: <258582@nixpkgs.nixlore.dev>
+References: <258582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258564#discussion_r1348828261
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258582
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
-> @@ -11,8 +11,8 @@
->  { nixpkgs ? { outPath = (import ../../lib).cleanSource ../..; revCount = 1234; shortRev = "abcdef"; revision = "0000000000000000000000000000000000000000"; }
->  , officialRelease ? false
->    # The platforms for which we build Nixpkgs.
-> -, supportedSystems ? [ "x86_64-linux" "x86_64-darwin" "aarch64-linux" "aarch64-darwin" ]
-> -, limitedSupportedSystems ? [ "i686-linux" ]
-> +, supportedSystems ? [ "x86_64-unknown-linux-gnu" "x86_64-apple-darwin" "aarch64-unknown-linux-gnu" "aarch64-apple-darwin" ]
-> +, limitedSupportedSystems ? [ "aarch64-unknown-linux-musl" "i686-unknown-linux-gnu" "x86_64-unknown-linux-musl" ]
-
-I think I lean towards the first one? But not quite sure how much is changing.
+Merged into master as de26e61f7e0520918a3ee834f7151703676dc37f.
