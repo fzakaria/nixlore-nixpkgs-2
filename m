@@ -1,19 +1,181 @@
-From: "samueltardieu" <samueltardieu@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.05] rtthost: init at 0.20.0
-Date: Fri, 06 Oct 2023 07:46:31 +0000
-Message-ID: <259314.r1661301151@nixpkgs.nixlore.dev>
-In-Reply-To: <259314@nixpkgs.nixlore.dev>
-References: <259314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.mypy-boto3-*: 1.2x.x -> 1.33.0, python311Packages.botocore-stubs: 1.33.0 -> 1.33.8
+Date: Fri, 06 Oct 2023 07:47:10 +0000
+Message-ID: <259342.c1750137042@nixpkgs.nixlore.dev>
+In-Reply-To: <259342@nixpkgs.nixlore.dev>
+References: <259342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259314#pullrequestreview-1661301151
-X-GitHub-Login: samueltardieu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259342#issuecomment-1750137042
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 259342` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Tested on x86_64
+  144 packages failed to build:
 
-Reviewed-by: samueltardieu <samueltardieu@users.noreply.github.com>
+- python310Packages.mypy-boto3-acm
+- python310Packages.mypy-boto3-acm-pca
+- python310Packages.mypy-boto3-acm-pca.dist
+- python310Packages.mypy-boto3-acm.dist
+- python310Packages.mypy-boto3-alexaforbusiness
+- python310Packages.mypy-boto3-alexaforbusiness.dist
+- python310Packages.mypy-boto3-appconfig
+- python310Packages.mypy-boto3-appconfig.dist
+- python310Packages.mypy-boto3-braket
+- python310Packages.mypy-boto3-braket.dist
+- python310Packages.mypy-boto3-chime
+- python310Packages.mypy-boto3-chime-sdk-identity
+- python310Packages.mypy-boto3-chime-sdk-identity.dist
+- python310Packages.mypy-boto3-chime-sdk-messaging
+- python310Packages.mypy-boto3-chime-sdk-messaging.dist
+- python310Packages.mypy-boto3-chime.dist
+- python310Packages.mypy-boto3-comprehend
+- python310Packages.mypy-boto3-comprehend.dist
+- python310Packages.mypy-boto3-connect
+- python310Packages.mypy-boto3-connect.dist
+- python310Packages.mypy-boto3-dms
+- python310Packages.mypy-boto3-dms.dist
+- python310Packages.mypy-boto3-efs
+- python310Packages.mypy-boto3-efs.dist
+- python310Packages.mypy-boto3-fsx
+- python310Packages.mypy-boto3-fsx.dist
+- python310Packages.mypy-boto3-guardduty
+- python310Packages.mypy-boto3-guardduty.dist
+- python310Packages.mypy-boto3-iam
+- python310Packages.mypy-boto3-iam.dist
+- python310Packages.mypy-boto3-kms
+- python310Packages.mypy-boto3-kms.dist
+- python310Packages.mypy-boto3-location
+- python310Packages.mypy-boto3-location.dist
+- python310Packages.mypy-boto3-marketplace-catalog
+- python310Packages.mypy-boto3-marketplace-catalog.dist
+- python310Packages.mypy-boto3-mediaconvert
+- python310Packages.mypy-boto3-mediaconvert.dist
+- python310Packages.mypy-boto3-mediastore
+- python310Packages.mypy-boto3-mediastore.dist
+- python310Packages.mypy-boto3-mediatailor
+- python310Packages.mypy-boto3-mediatailor.dist
+- python310Packages.mypy-boto3-mgn
+- python310Packages.mypy-boto3-mgn.dist
+- python310Packages.mypy-boto3-neptunedata
+- python310Packages.mypy-boto3-neptunedata.dist
+- python310Packages.mypy-boto3-oam
+- python310Packages.mypy-boto3-oam.dist
+- python310Packages.mypy-boto3-omics
+- python310Packages.mypy-boto3-omics.dist
+- python310Packages.mypy-boto3-rds
+- python310Packages.mypy-boto3-rds.dist
+- python310Packages.mypy-boto3-rekognition
+- python310Packages.mypy-boto3-rekognition.dist
+- python310Packages.mypy-boto3-route53
+- python310Packages.mypy-boto3-route53.dist
+- python310Packages.mypy-boto3-sagemaker
+- python310Packages.mypy-boto3-sagemaker.dist
+- python310Packages.mypy-boto3-securityhub
+- python310Packages.mypy-boto3-securityhub.dist
+- python310Packages.mypy-boto3-servicecatalog
+- python310Packages.mypy-boto3-servicecatalog-appregistry
+- python310Packages.mypy-boto3-servicecatalog-appregistry.dist
+- python310Packages.mypy-boto3-servicecatalog.dist
+- python310Packages.mypy-boto3-sesv2
+- python310Packages.mypy-boto3-sesv2.dist
+- python310Packages.mypy-boto3-sso-admin
+- python310Packages.mypy-boto3-sso-admin.dist
+- python310Packages.mypy-boto3-storagegateway
+- python310Packages.mypy-boto3-storagegateway.dist
+- python310Packages.mypy-boto3-wellarchitected
+- python310Packages.mypy-boto3-wellarchitected.dist
+- python311Packages.mypy-boto3-acm
+- python311Packages.mypy-boto3-acm-pca
+- python311Packages.mypy-boto3-acm-pca.dist
+- python311Packages.mypy-boto3-acm.dist
+- python311Packages.mypy-boto3-alexaforbusiness
+- python311Packages.mypy-boto3-alexaforbusiness.dist
+- python311Packages.mypy-boto3-appconfig
+- python311Packages.mypy-boto3-appconfig.dist
+- python311Packages.mypy-boto3-braket
+- python311Packages.mypy-boto3-braket.dist
+- python311Packages.mypy-boto3-chime
+- python311Packages.mypy-boto3-chime-sdk-identity
+- python311Packages.mypy-boto3-chime-sdk-identity.dist
+- python311Packages.mypy-boto3-chime-sdk-messaging
+- python311Packages.mypy-boto3-chime-sdk-messaging.dist
+- python311Packages.mypy-boto3-chime.dist
+- python311Packages.mypy-boto3-comprehend
+- python311Packages.mypy-boto3-comprehend.dist
+- python311Packages.mypy-boto3-connect
+- python311Packages.mypy-boto3-connect.dist
+- python311Packages.mypy-boto3-dms
+- python311Packages.mypy-boto3-dms.dist
+- python311Packages.mypy-boto3-efs
+- python311Packages.mypy-boto3-efs.dist
+- python311Packages.mypy-boto3-fsx
+- python311Packages.mypy-boto3-fsx.dist
+- python311Packages.mypy-boto3-guardduty
+- python311Packages.mypy-boto3-guardduty.dist
+- python311Packages.mypy-boto3-iam
+- python311Packages.mypy-boto3-iam.dist
+- python311Packages.mypy-boto3-kms
+- python311Packages.mypy-boto3-kms.dist
+- python311Packages.mypy-boto3-location
+- python311Packages.mypy-boto3-location.dist
+- python311Packages.mypy-boto3-marketplace-catalog
+- python311Packages.mypy-boto3-marketplace-catalog.dist
+- python311Packages.mypy-boto3-mediaconvert
+- python311Packages.mypy-boto3-mediaconvert.dist
+- python311Packages.mypy-boto3-mediastore
+- python311Packages.mypy-boto3-mediastore.dist
+- python311Packages.mypy-boto3-mediatailor
+- python311Packages.mypy-boto3-mediatailor.dist
+- python311Packages.mypy-boto3-mgn
+- python311Packages.mypy-boto3-mgn.dist
+- python311Packages.mypy-boto3-neptunedata
+- python311Packages.mypy-boto3-neptunedata.dist
+- python311Packages.mypy-boto3-oam
+- python311Packages.mypy-boto3-oam.dist
+- python311Packages.mypy-boto3-omics
+- python311Packages.mypy-boto3-omics.dist
+- python311Packages.mypy-boto3-rds
+- python311Packages.mypy-boto3-rds.dist
+- python311Packages.mypy-boto3-rekognition
+- python311Packages.mypy-boto3-rekognition.dist
+- python311Packages.mypy-boto3-route53
+- python311Packages.mypy-boto3-route53.dist
+- python311Packages.mypy-boto3-sagemaker
+- python311Packages.mypy-boto3-sagemaker.dist
+- python311Packages.mypy-boto3-securityhub
+- python311Packages.mypy-boto3-securityhub.dist
+- python311Packages.mypy-boto3-servicecatalog
+- python311Packages.mypy-boto3-servicecatalog-appregistry
+- python311Packages.mypy-boto3-servicecatalog-appregistry.dist
+- python311Packages.mypy-boto3-servicecatalog.dist
+- python311Packages.mypy-boto3-sesv2
+- python311Packages.mypy-boto3-sesv2.dist
+- python311Packages.mypy-boto3-sso-admin
+- python311Packages.mypy-boto3-sso-admin.dist
+- python311Packages.mypy-boto3-storagegateway
+- python311Packages.mypy-boto3-storagegateway.dist
+- python311Packages.mypy-boto3-wellarchitected
+- python311Packages.mypy-boto3-wellarchitected.dist
+
+  16 packages built:
+
+- python310Packages.boto3-stubs
+- python310Packages.boto3-stubs.dist
+- python310Packages.botocore-stubs
+- python310Packages.botocore-stubs.dist
+- python310Packages.mypy-boto3-workspaces
+- python310Packages.mypy-boto3-workspaces.dist
+- python310Packages.types-aiobotocore
+- python310Packages.types-aiobotocore.dist
+- python311Packages.boto3-stubs
+- python311Packages.boto3-stubs.dist
+- python311Packages.botocore-stubs
+- python311Packages.botocore-stubs.dist
+- python311Packages.mypy-boto3-workspaces
+- python311Packages.mypy-boto3-workspaces.dist
+- python311Packages.types-aiobotocore
+- python311Packages.types-aiobotocore.dist
