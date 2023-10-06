@@ -1,13 +1,13 @@
-From: "PassiveLemon" <PassiveLemon@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] animdl: init at 1.7.27
-Date: Fri, 06 Oct 2023 18:13:09 +0000
-Message-ID: <240329.rc1349169277@nixpkgs.nixlore.dev>
+Date: Fri, 06 Oct 2023 18:14:52 +0000
+Message-ID: <240329.rc1349170648@nixpkgs.nixlore.dev>
 In-Reply-To: <240329.rc1349139983@nixpkgs.nixlore.dev>
 References: <240329@nixpkgs.nixlore.dev> <240329.rc1349139983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240329#discussion_r1349169277
-X-GitHub-Login: PassiveLemon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240329#discussion_r1349170648
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    homepage = "https://github.com/justfoolingaround/animdl";
 > +    license = licenses.gpl3Only;
 
-Just curious as to why I should add it?
+#246386
