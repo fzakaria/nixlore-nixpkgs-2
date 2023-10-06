@@ -1,66 +1,29 @@
-From: "Kiara Grouwstra" <kiara.grouwstra@gmail.com>
+From: "byrongibson" <byrongibson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnomeExtensions.emoji-copy: Init
-Date: Fri, 06 Oct 2023 00:29:25 +0000
-Message-ID: <259282.patch.a85e9be6d3b0@nixpkgs.nixlore.dev>
-In-Reply-To: <259282@nixpkgs.nixlore.dev>
-References: <259282@nixpkgs.nixlore.dev>
+Subject: Package request: Bitmagnet
+Date: Fri, 06 Oct 2023 00:42:11 +0000
+Message-ID: <259283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259282/commits/a85e9be6d3b010203b68190ee8c77fc5bc11dcdb
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259283
+X-GitHub-Login: byrongibson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../gnome/extensions/copy-emoji/default.nix   | 41 +++++++++++++++++++
- 1 file changed, 41 insertions(+)
- create mode 100644 pkgs/desktops/gnome/extensions/copy-emoji/default.nix
+**Project description**
 
-diff --git a/pkgs/desktops/gnome/extensions/copy-emoji/default.nix b/pkgs/desktops/gnome/extensions/copy-emoji/default.nix
-new file mode 100644
-index 000000000000..ffbfc89e811d
---- /dev/null
-+++ b/pkgs/desktops/gnome/extensions/copy-emoji/default.nix
-@@ -0,0 +1,41 @@
-+{ lib, stdenv, fetchFromGitHub, glib, gettext }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "gnome-shell-extension-emoji-copy";
-+  version = "v0.2.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "FelipeFTN";
-+    repo = "emoji-copy";
-+    rev = version;
-+    sha256 = "sha256-sD/xlNrs2ntI7KaPMopT5CnFyuXd9ZKuKPNQYgiho0U=";
-+  };
-+
-+  passthru = {
-+    extensionUuid = "emoji-copy@felipeftn";
-+    extensionPortalSlug = "emoji-copy";
-+  };
-+
-+  nativeBuildInputs = [ glib ];
-+
-+  buildPhase = ''
-+    runHook preBuild
-+    glib-compile-schemas "./emoji-copy@felipeftn/schemas"
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/share/gnome-shell/extensions
-+    cp -r "emoji-copy@felipeftn" $out/share/gnome-shell/extensions
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description =
-+      "Emoji copy is a versatile extension designed to simplify emoji selection and clipboard management. ";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ KiaraGrouwstra ];
-+    homepage = "https://github.com/FelipeFTN/emoji-copy";
-+  };
-+}
+A self-hosted BitTorrent indexer, DHT crawler, content classifier and torrent search engine with web UI, GraphQL API and Servarr stack integration.
+
+The DHT crawler is bitmagnet’s killer feature that (currently) makes it unique. … DHT’s lesser known feature is that it allows you to crawl the info hashes it knows about. This is how bitmagnet’s DHT crawler works works - it crawls the DHT network, requesting metadata about each info hash it discovers. It then further enriches this metadata by attempting to classify it and associate it with known pieces of content, such as movies and TV shows. It then allows you to search everything it has indexed.
+
+This means that bitmagnet is not reliant on any external trackers or torrent indexers. It’s a self-contained, self-hosted torrent indexer, connected via DHT to a global network of peers and constantly discovering new content.
+
+**Metadata**
+
+* homepage URL:  https://bitmagnet.io/
+* source URL:  https://github.com/bitmagnet-io/bitmagnet
+* license: mit
+* platforms: unix, linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/259283
