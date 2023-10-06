@@ -1,19 +1,53 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qgis: Enable mapserver
-Date: Fri, 06 Oct 2023 14:31:21 +0000
-Message-ID: <259303.r1661995698@nixpkgs.nixlore.dev>
-In-Reply-To: <259303@nixpkgs.nixlore.dev>
-References: <259303@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] properties-cpp: 0.0.1 -> 0.0.3
+Date: Fri, 06 Oct 2023 14:33:33 +0000
+Message-ID: <259389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259303#pullrequestreview-1661995698
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259389
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## Description of changes
 
-@bgamari , thank you very much for contribution. I am interested in server build too, but it would be much better if we build separate server package. Server package should be built for LTR version as well and nixos test is should be included with PR.
+The [changelog notes on launchpad](https://launchpad.net/ubuntu/+source/properties-cpp/0.0.3-1) sounds like they're not the actual upstream for this project (possibly the lib-cpp projects in general), the [debian directory tarball](https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/properties-cpp/0.0.3-1/properties-cpp_0.0.3-1.debian.tar.xz) on there says the upstream is https://gitlab.com/ubports/development/core/lib-cpp/properties-cpp.
 
-I am happy to help you if you are interested in enhancing your PR.
+- Changed upstream to the UBports / Lomiri GitLab
+- Cleaned up / updated expression
+  - Corrected inputs splitting
+  - Removed dependency on coverage reporter (doesn't matter for us)
+  - Added `meta.platforms`
+  - Moved from `rec` attrset to `finalAttrs` function style
+- Enabled tests
+- Added pkg-config modules details & test
+- Added update script
+
+This is potentially something that the Lomiri team should maintain (related to #99090) and [there are more projects that belong to the lib-cpp collection of projects](https://gitlab.com/ubports/development/core/lib-cpp), but I opted to not change anything about the maintenance details yet.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [Kinda] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+  My current hardware is too weak for `nixpkgs-review`, but tested building `anbox`, `ubports-click` & `process-cpp`.
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/259389
+base-commit: da3170117a8a24698b326ed4ceb1f9486b32e75d
