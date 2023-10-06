@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] isabelle: 2022 -> 2023
-Date: Fri, 06 Oct 2023 20:43:47 +0000
-Message-ID: <243497.rc1349306498@nixpkgs.nixlore.dev>
-In-Reply-To: <243497.patch.b910a66c610e@nixpkgs.nixlore.dev>
-References: <243497@nixpkgs.nixlore.dev> <243497.patch.b910a66c610e@nixpkgs.nixlore.dev>
+Date: Fri, 06 Oct 2023 20:59:18 +0000
+Message-ID: <243497.rc1349316633@nixpkgs.nixlore.dev>
+In-Reply-To: <243497.rc1349306498@nixpkgs.nixlore.dev>
+References: <243497@nixpkgs.nixlore.dev> <243497.rc1349306498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243497#discussion_r1349306498
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243497#discussion_r1349316633
+X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,6 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  version = "2022-10-24";
 > +  version = "2023-07-11";
 
-```suggestion
-  version = "unstable-2023-07-11";
-```
+done
