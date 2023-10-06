@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "SayantanRC" <SayantanRC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] gnome.gnome-flashback: Fix x-d-p-gnome launch
-Date: Fri, 06 Oct 2023 10:44:09 +0000
-Message-ID: <259363.c1750392643@nixpkgs.nixlore.dev>
-In-Reply-To: <259363@nixpkgs.nixlore.dev>
-References: <259363@nixpkgs.nixlore.dev>
+Subject: Re: Postman cannot be downloaded from nixpkgs.
+Date: Fri, 06 Oct 2023 10:50:31 +0000
+Message-ID: <259147.c1750400903@nixpkgs.nixlore.dev>
+In-Reply-To: <259147@nixpkgs.nixlore.dev>
+References: <259147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259363#issuecomment-1750392643
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259147#issuecomment-1750400903
+X-GitHub-Login: SayantanRC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test gnome-flashback gnome
+As confirmed [here](https://github.com/postmanlabs/postman-app-support/issues/12383#issuecomment-1750338961), there are no plans for them to re-upload older versions.
+
+In case we have no way to cache the packages from NixOS, we will have to remove Postman from nixpkgs. Users will need to use flatpak.
