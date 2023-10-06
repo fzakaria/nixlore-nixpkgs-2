@@ -1,42 +1,42 @@
-From: "Julian Stecklina" <julian.stecklina@cyberus-technology.de>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome-session: fix session crash in gnome-boxes
-Date: Fri, 06 Oct 2023 13:36:41 +0000
-Message-ID: <259380.patch.aac8d118d130@nixpkgs.nixlore.dev>
-In-Reply-To: <259380@nixpkgs.nixlore.dev>
-References: <259380@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lefthook: 1.4.8 -> 1.5.1
+Date: Fri, 06 Oct 2023 13:37:03 +0000
+Message-ID: <259381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259380/commits/aac8d118d1300d91c221c466c454c98ba6282634
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259381
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 237cd25a162eb59cdbf5d801112780ff0ed138f2)
----
- pkgs/desktops/gnome/core/gnome-session/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+Diff: https://github.com/evilmartians/lefthook/compare/v1.4.8...v1.5.1
 
-diff --git a/pkgs/desktops/gnome/core/gnome-session/default.nix b/pkgs/desktops/gnome/core/gnome-session/default.nix
-index dcafff9e0ecf..3b33d289ddb0 100644
---- a/pkgs/desktops/gnome/core/gnome-session/default.nix
-+++ b/pkgs/desktops/gnome/core/gnome-session/default.nix
-@@ -1,4 +1,5 @@
- { fetchurl
-+, fetchpatch
- , lib
- , stdenv
- , substituteAll
-@@ -47,6 +48,12 @@ stdenv.mkDerivation rec {
-       dbusLaunch = "${dbus.lib}/bin/dbus-launch";
-       bash = "${bash}/bin/bash";
-     })
-+    # See #226355. Can be removed on update to v45.
-+    (fetchpatch {
-+      name = "fix-gnome-boxes-crash.patch";
-+      url = "https://gitlab.gnome.org/GNOME/gnome-session/commit/fab1a3b91677035d541de2c141f8073c4057342c.patch";
-+      hash = "sha256-2xeoNgV8UDexkufXDqimAplX0GC99tUWUqjw3kfN+5Q=";
-+    })
-   ];
- 
-   nativeBuildInputs = [
+Changelog: https://github.com/evilmartians/lefthook/raw/v1.5.1/CHANGELOG.md
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/259381
+base-commit: e1ee359d16a1886f0771cc433a00827da98d861c
