@@ -1,18 +1,21 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.faker: 17.3.0 -> 19.6.2
-Date: Fri, 06 Oct 2023 09:33:47 +0000
-Message-ID: <259210.r1661479424@nixpkgs.nixlore.dev>
-In-Reply-To: <259210@nixpkgs.nixlore.dev>
-References: <259210@nixpkgs.nixlore.dev>
+Subject: Re: syncthing fails to delete old folders
+Date: Fri, 06 Oct 2023 09:34:13 +0000
+Message-ID: <259256.c1750286031@nixpkgs.nixlore.dev>
+In-Reply-To: <259256@nixpkgs.nixlore.dev>
+References: <259256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259210#pullrequestreview-1661479424
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259256#issuecomment-1750286031
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+well it works in the webinterface. so it seems supported? also the default value for the id in our nixos module is the key, which also is the path. I usually do something like
 
-This will cause a mass rebuild, so please retarget staging.
-Also, this bump was already done in the python-updates branch (https://github.com/NixOS/nixpkgs/pull/251878) and now exists in the staging-next branch.
+```
+settings.folders."/home/lass/sync".devices = [ "laptop" "desktop" ];
+```
+
+so all those ids are broken. as a workaround we could replace all / in the id, but that would break interaction with non nixos setups. PUTing the config seems to not have that issue. Were there any problems with PUTing the config if we want to override folders and devices anyway?
