@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/security/wrappers: use musl rather than glibc and explicitly unset insecure env vars
-Date: Fri, 06 Oct 2023 11:01:20 +0000
-Message-ID: <259039.rc1348574694@nixpkgs.nixlore.dev>
-In-Reply-To: <259039.patch.09325d24b685@nixpkgs.nixlore.dev>
-References: <259039@nixpkgs.nixlore.dev> <259039.patch.09325d24b685@nixpkgs.nixlore.dev>
+Date: Fri, 06 Oct 2023 11:03:15 +0000
+Message-ID: <259039.rc1348576270@nixpkgs.nixlore.dev>
+In-Reply-To: <259039.rc1348574694@nixpkgs.nixlore.dev>
+References: <259039@nixpkgs.nixlore.dev> <259039.rc1348574694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259039#discussion_r1348574694
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259039#discussion_r1348576270
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +// of this wrapper would leave them intact.
 > +#define UNSECURE_ENVVARS_TUNABLES \
 
-What is our process to review the list of new environment variables in future?
-Since we no longer use glibc, this is now a manual task now.
+I think this was already mentioned somewhere in this (long) PR thread, but: this hardcoded list is not expected to grow, since glibc has switched to controlling these things through `GLIBC_TUNABLES` instead. And other environment variables are grabbed directly from the glibc source (UNSECURE_ENVVARS).
