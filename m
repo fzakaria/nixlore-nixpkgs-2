@@ -1,34 +1,15 @@
-From: "K900" <me@0upti.me>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/14] nixos/tests/tracee: fix eval
-Date: Fri, 06 Oct 2023 21:18:59 +0000
-Message-ID: <259460.patch.320fcb409cdd@nixpkgs.nixlore.dev>
-In-Reply-To: <259460@nixpkgs.nixlore.dev>
-References: <259460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Kernel updates for 2023-10-07
+Date: Fri, 06 Oct 2023 21:19:23 +0000
+Message-ID: <259451.c1751415116@nixpkgs.nixlore.dev>
+In-Reply-To: <259451@nixpkgs.nixlore.dev>
+References: <259451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259460/commits/320fcb409cdd75aa31ce661a7e5bce71a315c7a6
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259451#issuecomment-1751415116
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Test still doesn't pass.
----
- nixos/tests/tracee.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/nixos/tests/tracee.nix b/nixos/tests/tracee.nix
-index 8ec86ef091ef..3dadc0f9fdb3 100644
---- a/nixos/tests/tracee.nix
-+++ b/nixos/tests/tracee.nix
-@@ -43,6 +43,10 @@ import ./make-test-python.nix ({ pkgs, ... }: {
-             mv $GOPATH/tracee-integration $out/bin/
-           '';
-           doInstallCheck = false;
-+
-+          meta = oa.meta // {
-+            outputsToInstall = [];
-+          };
-         }))
-       ];
-     };
+Built 6.5.6, rebooting in a bit
