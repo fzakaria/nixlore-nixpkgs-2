@@ -1,43 +1,61 @@
-From: "bgamari" <bgamari@users.noreply.github.com>
+From: "Ben Gamari" <ben@smart-cactus.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] qgis: Enable mapserver
-Date: Fri, 06 Oct 2023 04:02:46 +0000
-Message-ID: <259303@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] qgis: use lib.cmakeBool
+Date: Fri, 06 Oct 2023 04:02:47 +0000
+Message-ID: <259303.patch.f9e1b6f21b41@nixpkgs.nixlore.dev>
+In-Reply-To: <259303@nixpkgs.nixlore.dev>
+References: <259303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259303/commits/f9e1b6f21b41a150b4e7ba9f0ca0c41169f33098
 X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
-
-Here we enable QGis's internal [tileserver] implementation. I have found this useful and the size of the binary itself is negligible (around 300kB).
-
-[tileserver]: https://docs.qgis.org/3.28/en/docs/server_manual
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259303
-base-commit: da48a62a6a7a1efd3326387c7c20653e12d6c3fb
+ pkgs/applications/gis/qgis/unwrapped-ltr.nix | 10 +++++-----
+ pkgs/applications/gis/qgis/unwrapped.nix     | 10 +++++-----
+ 2 files changed, 10 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/applications/gis/qgis/unwrapped-ltr.nix b/pkgs/applications/gis/qgis/unwrapped-ltr.nix
+index 6bade43a7449..b889f32e4b2d 100644
+--- a/pkgs/applications/gis/qgis/unwrapped-ltr.nix
++++ b/pkgs/applications/gis/qgis/unwrapped-ltr.nix
+@@ -141,11 +141,11 @@ in mkDerivation rec {
+   ];
+ 
+   cmakeFlags = [
+-    "-DWITH_3D=True"
+-    "-DWITH_PDAL=TRUE"
+-    "-DENABLE_TESTS=False"
+-  ] ++ lib.optional (!withWebKit) "-DWITH_QTWEBKIT=OFF"
+-    ++ lib.optional withGrass (let
++    (lib.cmakeBool "WITH_3D" true)
++    (lib.cmakeBool "WITH_PDAL" true)
++    (lib.cmakeBool "ENABLE_TESTS" false)
++    (lib.cmakeBool "WITH_QTWEBKIT" withWebKit)
++  ] ++ lib.optional withGrass (let
+         gmajor = lib.versions.major grass.version;
+         gminor = lib.versions.minor grass.version;
+       in "-DGRASS_PREFIX${gmajor}=${grass}/grass${gmajor}${gminor}"
+diff --git a/pkgs/applications/gis/qgis/unwrapped.nix b/pkgs/applications/gis/qgis/unwrapped.nix
+index 9ddef90fa2e0..033d2425f44e 100644
+--- a/pkgs/applications/gis/qgis/unwrapped.nix
++++ b/pkgs/applications/gis/qgis/unwrapped.nix
+@@ -150,11 +150,11 @@ in mkDerivation rec {
+   '';
+ 
+   cmakeFlags = [
+-    "-DWITH_3D=True"
+-    "-DWITH_PDAL=TRUE"
+-    "-DENABLE_TESTS=False"
+-  ] ++ lib.optional (!withWebKit) "-DWITH_QTWEBKIT=OFF"
+-    ++ lib.optional withGrass (let
++    (lib.cmakeBool "WITH_3D" true)
++    (lib.cmakeBool "WITH_PDAL" true)
++    (lib.cmakeBool "ENABLE_TESTS" false)
++    (lib.cmakeBool "WITH_QTWEBKIT" withWebKit)
++  ] ++ lib.optional withGrass (let
+         gmajor = lib.versions.major grass.version;
+         gminor = lib.versions.minor grass.version;
+       in "-DGRASS_PREFIX${gmajor}=${grass}/grass${gmajor}${gminor}"
