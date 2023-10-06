@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "qbit" <qbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moon: 1.13.4 -> 1.14.3
-Date: Fri, 06 Oct 2023 13:48:11 +0000
-Message-ID: <259171.merged.1696600091@nixpkgs.nixlore.dev>
-In-Reply-To: <259171@nixpkgs.nixlore.dev>
-References: <259171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_20: 1.20.8 -> 1.20.9
+Date: Fri, 06 Oct 2023 13:48:20 +0000
+Message-ID: <259333.r1661906003@nixpkgs.nixlore.dev>
+In-Reply-To: <259333@nixpkgs.nixlore.dev>
+References: <259333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259171
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259333#pullrequestreview-1661906003
+X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 031ba4e16f593e1c756e65bbb4e4c93b18340d25.
+Approved.
+
+Reviewed-by: qbit <qbit@users.noreply.github.com>
