@@ -1,23 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nload: enable on darwin
-Date: Fri, 06 Oct 2023 22:34:55 +0000
-Message-ID: <258864.rc1349370753@nixpkgs.nixlore.dev>
-In-Reply-To: <258864.rc1344753434@nixpkgs.nixlore.dev>
-References: <258864@nixpkgs.nixlore.dev> <258864.rc1344753434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_6_4: drop (EOL)
+Date: Fri, 06 Oct 2023 22:35:08 +0000
+Message-ID: <258569.merged.1696631708@nixpkgs.nixlore.dev>
+In-Reply-To: <258569@nixpkgs.nixlore.dev>
+References: <258569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258864#discussion_r1349370753
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258569
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/nload/default.nix b/pkgs/applications/networking/nload/default.nix
-> @@ -20,9 +20,10 @@ stdenv.mkDerivation rec {
->        name = "nload-0.7.4-Eliminate-flicker-on-some-terminals.patch";
->        sha256 = "10yppy5l50wzpcvagsqkbyf1rcan6aj30am4rw8hmkgnbidf4zbq";
->      })
-> -  ];
-> +  ] ++ lib.optional stdenv.isDarwin ./macos.patch;
-
-The another patch is available from MacPorts. Both apply with `extraPrefix = ""`.
+Merged into master as ae7d5d59b85936679f5b09484f36d3f3db459158.
