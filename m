@@ -1,61 +1,88 @@
 From: "Ben Gamari" <ben@smart-cactus.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] qgis: use lib.cmakeBool
-Date: Fri, 06 Oct 2023 04:02:47 +0000
-Message-ID: <259303.patch.f9e1b6f21b41@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] qgis: Enable mapserver
+Date: Fri, 06 Oct 2023 04:02:48 +0000
+Message-ID: <259303.patch.a5e01d9cef0f@nixpkgs.nixlore.dev>
 In-Reply-To: <259303@nixpkgs.nixlore.dev>
 References: <259303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259303/commits/f9e1b6f21b41a150b4e7ba9f0ca0c41169f33098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259303/commits/a5e01d9cef0f655937bcd1930f6ecd7610cad7ff
 X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/gis/qgis/unwrapped-ltr.nix | 10 +++++-----
- pkgs/applications/gis/qgis/unwrapped.nix     | 10 +++++-----
- 2 files changed, 10 insertions(+), 10 deletions(-)
+Here we enable QGis's internal [tileserver] implementation. I have found
+this useful and the size of the binary itself is negligible (around
+300kB).
 
+[tileserver]: https://docs.qgis.org/3.28/en/docs/server_manual
+---
+ pkgs/applications/gis/qgis/default.nix       | 8 ++++++++
+ pkgs/applications/gis/qgis/ltr.nix           | 8 ++++++++
+ pkgs/applications/gis/qgis/unwrapped-ltr.nix | 1 +
+ pkgs/applications/gis/qgis/unwrapped.nix     | 1 +
+ 4 files changed, 18 insertions(+)
+
+diff --git a/pkgs/applications/gis/qgis/default.nix b/pkgs/applications/gis/qgis/default.nix
+index 8b19c70c3b4d..787a46a5f8d4 100644
+--- a/pkgs/applications/gis/qgis/default.nix
++++ b/pkgs/applications/gis/qgis/default.nix
+@@ -32,6 +32,14 @@ in symlinkJoin rec {
+     wrapProgram $out/bin/qgis \
+       --prefix PATH : $program_PATH \
+       --set PYTHONPATH $program_PYTHONPATH
++
++    wrapProgram $out/bin/qgis_mapserver \
++      --prefix PATH : $program_PATH \
++      --set PYTHONPATH $program_PYTHONPATH
++
++    wrapProgram $out/bin/qgis_mapserv.fcgi \
++      --prefix PATH : $program_PATH \
++      --set PYTHONPATH $program_PYTHONPATH
+   '';
+ 
+   passthru = {
+diff --git a/pkgs/applications/gis/qgis/ltr.nix b/pkgs/applications/gis/qgis/ltr.nix
+index b551fe0a1e44..fd461f3396af 100644
+--- a/pkgs/applications/gis/qgis/ltr.nix
++++ b/pkgs/applications/gis/qgis/ltr.nix
+@@ -32,6 +32,14 @@ in symlinkJoin rec {
+     wrapProgram $out/bin/qgis \
+       --prefix PATH : $program_PATH \
+       --set PYTHONPATH $program_PYTHONPATH
++
++    wrapProgram $out/bin/qgis_mapserver \
++      --prefix PATH : $program_PATH \
++      --set PYTHONPATH $program_PYTHONPATH
++
++    wrapProgram $out/bin/qgis_mapserv.fcgi \
++      --prefix PATH : $program_PATH \
++      --set PYTHONPATH $program_PYTHONPATH
+   '';
+ 
+   passthru = {
 diff --git a/pkgs/applications/gis/qgis/unwrapped-ltr.nix b/pkgs/applications/gis/qgis/unwrapped-ltr.nix
-index 6bade43a7449..b889f32e4b2d 100644
+index b889f32e4b2d..8f9ed370fc50 100644
 --- a/pkgs/applications/gis/qgis/unwrapped-ltr.nix
 +++ b/pkgs/applications/gis/qgis/unwrapped-ltr.nix
-@@ -141,11 +141,11 @@ in mkDerivation rec {
+@@ -141,6 +141,7 @@ in mkDerivation rec {
    ];
  
    cmakeFlags = [
--    "-DWITH_3D=True"
--    "-DWITH_PDAL=TRUE"
--    "-DENABLE_TESTS=False"
--  ] ++ lib.optional (!withWebKit) "-DWITH_QTWEBKIT=OFF"
--    ++ lib.optional withGrass (let
-+    (lib.cmakeBool "WITH_3D" true)
-+    (lib.cmakeBool "WITH_PDAL" true)
-+    (lib.cmakeBool "ENABLE_TESTS" false)
-+    (lib.cmakeBool "WITH_QTWEBKIT" withWebKit)
-+  ] ++ lib.optional withGrass (let
-         gmajor = lib.versions.major grass.version;
-         gminor = lib.versions.minor grass.version;
-       in "-DGRASS_PREFIX${gmajor}=${grass}/grass${gmajor}${gminor}"
++    (lib.cmakeBool "WITH_SERVER" true)
+     (lib.cmakeBool "WITH_3D" true)
+     (lib.cmakeBool "WITH_PDAL" true)
+     (lib.cmakeBool "ENABLE_TESTS" false)
 diff --git a/pkgs/applications/gis/qgis/unwrapped.nix b/pkgs/applications/gis/qgis/unwrapped.nix
-index 9ddef90fa2e0..033d2425f44e 100644
+index 033d2425f44e..c2862a208007 100644
 --- a/pkgs/applications/gis/qgis/unwrapped.nix
 +++ b/pkgs/applications/gis/qgis/unwrapped.nix
-@@ -150,11 +150,11 @@ in mkDerivation rec {
+@@ -150,6 +150,7 @@ in mkDerivation rec {
    '';
  
    cmakeFlags = [
--    "-DWITH_3D=True"
--    "-DWITH_PDAL=TRUE"
--    "-DENABLE_TESTS=False"
--  ] ++ lib.optional (!withWebKit) "-DWITH_QTWEBKIT=OFF"
--    ++ lib.optional withGrass (let
-+    (lib.cmakeBool "WITH_3D" true)
-+    (lib.cmakeBool "WITH_PDAL" true)
-+    (lib.cmakeBool "ENABLE_TESTS" false)
-+    (lib.cmakeBool "WITH_QTWEBKIT" withWebKit)
-+  ] ++ lib.optional withGrass (let
-         gmajor = lib.versions.major grass.version;
-         gminor = lib.versions.minor grass.version;
-       in "-DGRASS_PREFIX${gmajor}=${grass}/grass${gmajor}${gminor}"
++    (lib.cmakeBool "WITH_SERVER" true)
+     (lib.cmakeBool "WITH_3D" true)
+     (lib.cmakeBool "WITH_PDAL" true)
+     (lib.cmakeBool "ENABLE_TESTS" false)
