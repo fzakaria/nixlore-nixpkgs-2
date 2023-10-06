@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.google-cloud-datacatalog: 3.15.2 -> 3.16.0
-Date: Fri, 06 Oct 2023 14:02:27 +0000
-Message-ID: <258748.merged.1696600947@nixpkgs.nixlore.dev>
-In-Reply-To: <258748@nixpkgs.nixlore.dev>
-References: <258748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_17: init
+Date: Fri, 06 Oct 2023 14:03:57 +0000
+Message-ID: <258614.c1750736362@nixpkgs.nixlore.dev>
+In-Reply-To: <258614@nixpkgs.nixlore.dev>
+References: <258614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258748
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258614#issuecomment-1750736362
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bd617f801fa9813d0c923309a52697210890de17.
+> From the trace this looks like it ran out of RAM building those two files
+
+I was building it on a server with 256G of RAM and peak RAM usage was around 30G, so that's not an issue. The issue might be with it being 32-bit, address space limit or something related to armv7l arch. Those two tests should be disabled for Aarch32 imo.
