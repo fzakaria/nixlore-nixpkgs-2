@@ -1,19 +1,28 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: syncthing fails to delete old folders
-Date: Fri, 06 Oct 2023 09:21:05 +0000
-Message-ID: <259256.c1750266303@nixpkgs.nixlore.dev>
-In-Reply-To: <259256@nixpkgs.nixlore.dev>
-References: <259256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qcelemental: 0.25.1 -> 0.26.0
+Date: Fri, 06 Oct 2023 09:22:18 +0000
+Message-ID: <259235.rc1348469065@nixpkgs.nixlore.dev>
+In-Reply-To: <259235.patch.b68f1972fb05@nixpkgs.nixlore.dev>
+References: <259235@nixpkgs.nixlore.dev> <259235.patch.b68f1972fb05@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259256#issuecomment-1750266303
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259235#discussion_r1348469065
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> * define a folder with id "xxx"
-> 
-> * define a folder with id "yyyzzzxxx";
+> diff --git a/pkgs/development/python-modules/qcelemental/default.nix b/pkgs/development/python-modules/qcelemental/default.nix
+> @@ -6,27 +6,30 @@
+> [...]
+>    };
+>  
+>    propagatedBuildInputs = [
+>      networkx
+>      numpy
+>      pint
+>      pydantic
+> +    poetry-core
 
-Thanks for spotting the issue and reporting :) It sounds to me like a `grep -q` issue not being accurate... Maybe only the 1st commit in https://github.com/NixOS/nixpkgs/pull/259259 does the job?
+Could you please move `poetry-core` to `nativeBuildInputs`?
+It's a build-time dependency but not a runtime dependency.
