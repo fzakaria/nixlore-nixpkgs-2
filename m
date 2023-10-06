@@ -1,15 +1,17 @@
-From: "Kupac" <Kupac@users.noreply.github.com>
+From: "3JlOy-PYCCKUi" <3JlOy-PYCCKUi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] quarto: added platforms.all
-Date: Fri, 06 Oct 2023 20:21:40 +0000
-Message-ID: <259443.c1751361764@nixpkgs.nixlore.dev>
-In-Reply-To: <259443@nixpkgs.nixlore.dev>
-References: <259443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: fix typo instalation -> installation
+Date: Fri, 06 Oct 2023 20:25:44 +0000
+Message-ID: <259441.r1662754580@nixpkgs.nixlore.dev>
+In-Reply-To: <259441@nixpkgs.nixlore.dev>
+References: <259441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259443#issuecomment-1751361764
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259441#pullrequestreview-1662754580
+X-GitHub-Login: 3JlOy-PYCCKUi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the nested `with` statements are discouraged. in the meta section, the `with lib;` can be removed, and  the later `with`-s can be extended, like `with lib.maintainers`, etc
+Approved.
+
+Reviewed-by: 3JlOy-PYCCKUi <3JlOy-PYCCKUi@users.noreply.github.com>
