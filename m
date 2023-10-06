@@ -1,15 +1,19 @@
-From: "woojiq" <woojiq@users.noreply.github.com>
+From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/keyd: add `extraConfig` option
-Date: Fri, 06 Oct 2023 12:59:17 +0000
-Message-ID: <258189.c1750639488@nixpkgs.nixlore.dev>
-In-Reply-To: <258189@nixpkgs.nixlore.dev>
-References: <258189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] reactphysics3d: init at 0.9.0
+Date: Fri, 06 Oct 2023 13:09:51 +0000
+Message-ID: <258555.r1661831965@nixpkgs.nixlore.dev>
+In-Reply-To: <258555@nixpkgs.nixlore.dev>
+References: <258555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258189#issuecomment-1750639488
-X-GitHub-Login: woojiq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258555#pullrequestreview-1661831965
+X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm sorry, what does it mean, is it good or bad? The test `nix-build nixos/tests/keyd.nix` passes if run manually.
+Approved.
+
+LGTM
+
+Reviewed-by: Henry-Hiles <Henry-Hiles@users.noreply.github.com>
