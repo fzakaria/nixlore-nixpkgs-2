@@ -1,17 +1,17 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_17: init
-Date: Fri, 06 Oct 2023 22:09:39 +0000
-Message-ID: <258614.c1751452728@nixpkgs.nixlore.dev>
-In-Reply-To: <258614@nixpkgs.nixlore.dev>
-References: <258614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotify: use `hash` instead of `sha512` in update script
+Date: Fri, 06 Oct 2023 22:09:59 +0000
+Message-ID: <258780.r1662851676@nixpkgs.nixlore.dev>
+In-Reply-To: <258780@nixpkgs.nixlore.dev>
+References: <258780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258614#issuecomment-1751452728
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258780#pullrequestreview-1662851676
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pwaller I've added the needed definitions.
+Approved.
 
-@DavidTruby I'll work on removing those tests for armv7l in the block @misuzu suggested.
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
