@@ -1,85 +1,60 @@
 From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] critcl: init at 3.2
-Date: Fri, 06 Oct 2023 08:24:24 +0000
-Message-ID: <259346.patch.f5ac67c84073@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] tcllib: use critcl
+Date: Fri, 06 Oct 2023 08:24:25 +0000
+Message-ID: <259346.patch.a1d2ba1f54d3@nixpkgs.nixlore.dev>
 In-Reply-To: <259346@nixpkgs.nixlore.dev>
 References: <259346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259346/commits/f5ac67c840739b834bad5359e41c46deda58e6a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259346/commits/a1d2ba1f54d362b7bd5dd24c1446a8ad0019081b
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/critcl/default.nix | 46 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/compilers/critcl/default.nix
+ pkgs/development/libraries/tcllib/default.nix | 11 ++++++++++-
+ pkgs/top-level/all-packages.nix               |  4 +++-
+ 2 files changed, 13 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/critcl/default.nix b/pkgs/development/compilers/critcl/default.nix
-new file mode 100644
-index 000000000000..5caf63d9dba6
---- /dev/null
-+++ b/pkgs/development/compilers/critcl/default.nix
-@@ -0,0 +1,46 @@
+diff --git a/pkgs/development/libraries/tcllib/default.nix b/pkgs/development/libraries/tcllib/default.nix
+index cd087045a8a3..0a90fb88c530 100644
+--- a/pkgs/development/libraries/tcllib/default.nix
++++ b/pkgs/development/libraries/tcllib/default.nix
+@@ -1,4 +1,9 @@
+-{ lib, fetchurl, tcl }:
 +{ lib
-+, fetchFromGitHub
++, fetchurl
 +, tcl
-+, tcllib
++, critcl
++, withCritcl ? true
 +}:
+ 
+ tcl.mkTclDerivation rec {
+   pname = "tcllib";
+@@ -9,6 +14,10 @@ tcl.mkTclDerivation rec {
+     sha256 = "sha256-RrK7XsgEk2OuAWRa8RvaO9tdsQYp6AfYHRrUbNG+rVA=";
+   };
+ 
++  nativeBuildInputs = lib.optional withCritcl critcl;
 +
-+tcl.mkTclDerivation rec {
-+  pname = "critcl";
-+  version = "3.2";
++  buildFlags = [ "all" ] ++ lib.optional withCritcl "critcl";
 +
-+  src = fetchFromGitHub {
-+    owner = "andreas-kupries";
-+    repo = "critcl";
-+    rev = version;
-+    hash = "sha256-IxScn9ZTlqD9mG9VJLG+TtplLFhhahOiFhQCjxp22Uk=";
-+  };
-+
-+  buildInputs = [
-+    tcl
-+    tcllib
-+  ];
-+
-+  dontBuild = true;
-+  doCheck = true;
-+
-+  checkPhase = ''
-+    runHook preInstall
-+    HOME="$(mktemp -d)" tclsh ./build.tcl test
-+    runHook postInstall
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+    tclsh ./build.tcl install --prefix $out
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "Easily embed C code in Tcl";
-+    homepage = "https://andreas-kupries.github.io/critcl/";
-+    license = licenses.tcltk;
-+    mainProgram = "critcl";
-+    maintainers = with maintainers; [ fgaz ];
-+    platforms = platforms.all;
-+  };
-+}
+   meta = {
+     homepage = "https://core.tcl-lang.org/tcllib/";
+     description = "Tcl-only library of standard routines for Tcl";
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b95c98b3a367..724c0a3df620 100644
+index 724c0a3df620..433c3b774b27 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -15692,6 +15692,8 @@ with pkgs;
+@@ -15692,7 +15692,9 @@ with pkgs;
      inherit (darwin.apple_sdk.frameworks) CoreServices;
    };
  
-+  critcl = callPackage ../development/compilers/critcl { };
-+
+-  critcl = callPackage ../development/compilers/critcl { };
++  critcl = callPackage ../development/compilers/critcl {
++    tcllib = tcllib.override { withCritcl = false; };
++  };
+ 
    inherit (darwin.apple_sdk_11_0.callPackage ../development/compilers/crystal { })
      crystal_1_2
-     crystal_1_7
