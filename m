@@ -1,15 +1,17 @@
-From: "mbalatsko" <mbalatsko@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.flask-wtf: 1.1.1 -> 1.2.1
-Date: Fri, 06 Oct 2023 11:09:29 +0000
-Message-ID: <259014.closed.1696590569@nixpkgs.nixlore.dev>
-In-Reply-To: <259014@nixpkgs.nixlore.dev>
-References: <259014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] indi-full: wrap indiserver to set correct prefix
+Date: Fri, 06 Oct 2023 11:53:53 +0000
+Message-ID: <258825.r1661702817@nixpkgs.nixlore.dev>
+In-Reply-To: <258825@nixpkgs.nixlore.dev>
+References: <258825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259014
-X-GitHub-Login: mbalatsko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258825#pullrequestreview-1661702817
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: sheepforce <sheepforce@users.noreply.github.com>
