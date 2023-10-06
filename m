@@ -1,31 +1,19 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: syncthing fails to delete old folders
-Date: Fri, 06 Oct 2023 11:01:46 +0000
-Message-ID: <259256.c1750413965@nixpkgs.nixlore.dev>
-In-Reply-To: <259256@nixpkgs.nixlore.dev>
-References: <259256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uhd: pill upstream fix for gcc-13
+Date: Fri, 06 Oct 2023 11:02:25 +0000
+Message-ID: <259354.r1661628328@nixpkgs.nixlore.dev>
+In-Reply-To: <259354@nixpkgs.nixlore.dev>
+References: <259354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259256#issuecomment-1750413965
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259354#pullrequestreview-1661628328
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yeah the PR sadly isn't complete, I just used it as a test for my local systems where I just override everything. I guess we need to handle individual overrides better, but not sure how.
+Approved.
 
-setting
-```
-settings.folders."/home/lass/sync".devices = [ "laptop" "desktop" ];
-```
+Thanks for the patch! Looks good. Where did you observe it? I didn't see such errors in #258968 (which shouldn't cause merge conflicts).
 
-wold result in a nixos configuration of
-```
-settings.folders."/home/lass/sync" = {
-  path = "/home/lass/sync";
-  id = "/home/lass/sync";
-  devices = [ "laptop" "desktop" ];
-};
-```
-
-when I initially wrote this module this seemed unique enough and like a sane default. I thought about hashing the key for the id, but this would have ended in unnecessary long keys.
+Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
