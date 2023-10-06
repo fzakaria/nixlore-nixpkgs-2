@@ -1,24 +1,17 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.{torch,torch-bin}: 2.0.1 -> 2.1.1
-Date: Fri, 06 Oct 2023 07:07:55 +0000
-Message-ID: <259068.rc1348326766@nixpkgs.nixlore.dev>
-In-Reply-To: <259068.rc1347720436@nixpkgs.nixlore.dev>
-References: <259068@nixpkgs.nixlore.dev> <259068.rc1347720436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slirp4netns: 1.2.1 -> 1.2.2
+Date: Fri, 06 Oct 2023 07:08:58 +0000
+Message-ID: <259313.r1661244334@nixpkgs.nixlore.dev>
+In-Reply-To: <259313@nixpkgs.nixlore.dev>
+References: <259313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259068#discussion_r1348326766
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259313#pullrequestreview-1661244334
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -13923,7 +13924,9 @@ self: super: with self; {
->  
->    torchvision = callPackage ../development/python-modules/torchvision { };
->  
-> -  torchvision-bin = callPackage ../development/python-modules/torchvision/bin.nix { };
-> +  torchvision-bin = callPackage ../development/python-modules/torchvision/bin.nix {
-> +    cudaPackages = pkgs.cudaPackages_12;
+Approved.
 
-gotcha... good motivation for us to complete the cudaPackages 11 -> 12 upgrade :P
+Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
