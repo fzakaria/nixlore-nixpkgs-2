@@ -1,41 +1,49 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pantheon.elementary-default-settings: Backport pantheon-portals.conf support
-Date: Fri, 06 Oct 2023 15:32:46 +0000
-Message-ID: <259403@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pantheon.elementary-default-settings: Backport pantheon-portals.conf support
+Date: Fri, 06 Oct 2023 15:32:47 +0000
+Message-ID: <259403.patch.9a9e44ca0488@nixpkgs.nixlore.dev>
+In-Reply-To: <259403@nixpkgs.nixlore.dev>
+References: <259403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259403/commits/9a9e44ca048887ba5151c87853bd5f884e9b5d74
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
-
-Picked from https://github.com/NixOS/nixpkgs/pull/247766 (tested on that PR)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+See the changes in x-d-p 1.17 for details. Pantheon's config is quite complex
+compared to other DEs >_<  gnome-keyring is already added to xdg.portal.extraPortals
+in its separate modules.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259403
-base-commit: 1d91d95ecfb03393501e32c05fe764672f3747cc
+ .../desktop/elementary-default-settings/default.nix    | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/desktops/pantheon/desktop/elementary-default-settings/default.nix b/pkgs/desktops/pantheon/desktop/elementary-default-settings/default.nix
+index 9b832ccde44a..dedf372d6e80 100644
+--- a/pkgs/desktops/pantheon/desktop/elementary-default-settings/default.nix
++++ b/pkgs/desktops/pantheon/desktop/elementary-default-settings/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
++, fetchpatch
+ , nix-update-script
+ , meson
+ , ninja
+@@ -23,6 +24,15 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-j4K8qYwfu6/s4qnTSzwv6KRsk9f+Qr/l1bhLywKMHMU=";
+   };
+ 
++  patches = [
++    # Add pantheon-portals.conf
++    # https://github.com/elementary/default-settings/pull/293
++    (fetchpatch {
++      url = "https://github.com/elementary/default-settings/commit/8201eeb6a356e6059b505756ef7a556a6848ad3b.patch";
++      sha256 = "sha256-qhGj7WQTAWJTC1kouUZhBWKqyO4hQWJghEhLVl8QVUM=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     accountsservice
+     dbus
