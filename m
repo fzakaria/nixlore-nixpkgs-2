@@ -1,15 +1,16 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azure-cli: 2.52.0 -> 2.53.0
-Date: Fri, 06 Oct 2023 22:17:19 +0000
-Message-ID: <258317.c1751458215@nixpkgs.nixlore.dev>
-In-Reply-To: <258317@nixpkgs.nixlore.dev>
-References: <258317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/30] rocm-related: 5.4.X -> 5.7.0
+Date: Fri, 06 Oct 2023 23:21:01 +0000
+Message-ID: <258328.c1751494756@nixpkgs.nixlore.dev>
+In-Reply-To: <258328@nixpkgs.nixlore.dev>
+References: <258328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258317#issuecomment-1751458215
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258328#issuecomment-1751494756
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/257923 merged
+cc @SomeoneSerge We may want to implement MLIR in the original LLVM derivation sets.
+Using the ROCm variant can lead to a lot of issues when it upgrades.
