@@ -1,55 +1,18 @@
-From: =?utf-8?q?Jan_Christian_Gr=C3=BCnhage?= <jan.christian@gruenhage.xyz>
+From: "jcgruenhage" <jcgruenhage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openssh: enable ldns
-Date: Fri, 06 Oct 2023 20:50:18 +0000
-Message-ID: <259459.patch.2342298229c8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssh: enable ldns
+Date: Fri, 06 Oct 2023 20:57:29 +0000
+Message-ID: <259459.c1751395337@nixpkgs.nixlore.dev>
 In-Reply-To: <259459@nixpkgs.nixlore.dev>
 References: <259459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259459/commits/2342298229c864082f38580ae7a5b54525095f5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259459#issuecomment-1751395337
 X-GitHub-Login: jcgruenhage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ldns is used for validating DNSSEC responses. With ldns enabled, using
-SSHFP records on DNSSEC signed zones allows connecting to ssh servers
-with host keys being automatically validated.
----
- pkgs/tools/networking/openssh/common.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/tools/networking/openssh/common.nix b/pkgs/tools/networking/openssh/common.nix
-index 2b6ea743fec1..27661ae58fe7 100644
---- a/pkgs/tools/networking/openssh/common.nix
-+++ b/pkgs/tools/networking/openssh/common.nix
-@@ -18,11 +18,13 @@
- , zlib
- , openssl
- , libedit
-+, ldns
- , pkg-config
- , pam
- , libredirect
- , etcDir ? null
- , withKerberos ? true
-+, withLdns ? true
- , libkrb5
- , libfido2
- , hostname
-@@ -72,6 +74,7 @@ stdenv.mkDerivation {
-   buildInputs = [ zlib openssl libedit ]
-     ++ lib.optional withFIDO libfido2
-     ++ lib.optional withKerberos libkrb5
-+    ++ lib.optional withLdns ldns
-     ++ lib.optional withPAM pam;
- 
-   preConfigure = ''
-@@ -95,6 +98,7 @@ stdenv.mkDerivation {
-     ++ lib.optional withKerberos (assert libkrb5 != null; "--with-kerberos5=${libkrb5}")
-     ++ lib.optional stdenv.isDarwin "--disable-libutil"
-     ++ lib.optional (!linkOpenssl) "--without-openssl"
-+    ++ lib.optional withLdns "--with-ldns"
-     ++ extraConfigureFlags;
- 
-   ${if stdenv.hostPlatform.isStatic then "NIX_LDFLAGS" else null}= [ "-laudit" ] ++ lib.optionals withKerberos [ "-lkeyutils" ];
+A few links that might be useful for reasoning about this:
+ - https://github.com/openssh/openssh-portable/blob/master/configure.ac#L1652-L1681, the section upstream talking about `--with-ldns`
+ - https://github.com/Homebrew/homebrew-core/blob/master/Formula/o/openssh.rb#L83, which shows that homebrew is setting that flag. Referencing because ssh installed from homebrew worked and ssh installed from nixpkgs didn't work
+ - https://github.com/void-linux/void-packages/blob/master/srcpkgs/openssh/template#L14, showing that void linux is also setting that flag. Referencing because I was previously using void linux on my work device before getting a macbook, and it also worked there.
