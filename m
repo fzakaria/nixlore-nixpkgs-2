@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vice: use GTK+-3 UI and use included desktop files
-Date: Fri, 06 Oct 2023 22:12:13 +0000
-Message-ID: <259439.c1751454706@nixpkgs.nixlore.dev>
-In-Reply-To: <259439@nixpkgs.nixlore.dev>
-References: <259439@nixpkgs.nixlore.dev>
+Subject: Re: libredirect failing to build with clang 16
+Date: Fri, 06 Oct 2023 22:12:32 +0000
+Message-ID: <259156.c1751454945@nixpkgs.nixlore.dev>
+In-Reply-To: <259156@nixpkgs.nixlore.dev>
+References: <259156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259439#issuecomment-1751454706
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259156#issuecomment-1751454945
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #259468
+I tried building the architectures individually then combining the dylibs with `lipo`. Even the standalone arm64 one doesn’t work.
