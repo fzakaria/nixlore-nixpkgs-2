@@ -1,32 +1,28 @@
-From: "genesis" <camillemondon@free.fr>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mattermost-desktop: respect NIXOS_OZONE_WL
-Date: Fri, 06 Oct 2023 09:11:57 +0000
-Message-ID: <259351.patch.e62dc9e30937@nixpkgs.nixlore.dev>
-In-Reply-To: <259351@nixpkgs.nixlore.dev>
-References: <259351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.msldap: 0.5.6 -> 0.5.7, python311Packages.aiosmb: 0.4.7 -> 0.4.8
+Date: Fri, 06 Oct 2023 09:14:03 +0000
+Message-ID: <259330.rc1348458703@nixpkgs.nixlore.dev>
+In-Reply-To: <259330.patch.326cbfedfca2@nixpkgs.nixlore.dev>
+References: <259330@nixpkgs.nixlore.dev> <259330.patch.326cbfedfca2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259351/commits/e62dc9e309374cfbadd27bc736d391a606740df8
-X-GitHub-Login: camillemndn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259330#discussion_r1348458703
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/mattermost-desktop/default.nix          | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/aiosmb/default.nix b/pkgs/development/python-modules/aiosmb/default.nix
+> @@ -16,14 +16,14 @@
+> [...]
+>  
+>    src = fetchPypi {
+>      inherit pname version;
+> -    hash = "sha256-ze8x0vFGnPAIQQicuJxAcBVEeeKOGUHvepRTO4Ejx+g=";
+> +    hash = "sha256-siV2cr8YuU4kWRNHGlV29RjeHxCk6mcbK7J15LZguls=";
+>    };
+>  
+>    propagatedBuildInputs = [
 
-diff --git a/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix b/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix
-index 7e3d8fc7a359..94cb10671284 100644
---- a/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix
-@@ -53,7 +53,8 @@ stdenv.mkDerivation {
-       --replace /share/mattermost-desktop/mattermost-desktop /bin/mattermost-desktop
- 
-     makeWrapper ${electron_26}/bin/electron $out/bin/${pname} \
--      --add-flags $out/share/${pname}/app.asar
-+      --add-flags $out/share/${pname}/app.asar \
-+      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}"
- 
-     runHook postInstall
-   '';
+I guess we need to add cryptography to propagatedBuildInputs.
+https://github.com/skelsec/aiosmb/blob/7d50c87bd62920284f0b712aa3e5b1df9539e752/setup.py#L52
