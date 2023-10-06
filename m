@@ -1,13 +1,13 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "yunfachi" <yunfachi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] yunfaavatar: init at 0.2.0
-Date: Fri, 06 Oct 2023 15:22:00 +0000
-Message-ID: <255688.rc1348868654@nixpkgs.nixlore.dev>
-In-Reply-To: <255688.patch.70f36277f975@nixpkgs.nixlore.dev>
-References: <255688@nixpkgs.nixlore.dev> <255688.patch.70f36277f975@nixpkgs.nixlore.dev>
+Date: Fri, 06 Oct 2023 15:41:38 +0000
+Message-ID: <255688.rc1348891944@nixpkgs.nixlore.dev>
+In-Reply-To: <255688.rc1348868654@nixpkgs.nixlore.dev>
+References: <255688@nixpkgs.nixlore.dev> <255688.rc1348868654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255688#discussion_r1348868654
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255688#discussion_r1348891944
+X-GitHub-Login: yunfachi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  strictDeps = true;
 > +  buildInputs = [bash imagemagick];
 
-These still aren't necessary, bash is part of stdenv, and you're referring to imagemagick in your `postInstall` directly.
+so i need to delete lines 20 and 21?
