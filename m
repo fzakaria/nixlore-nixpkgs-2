@@ -1,15 +1,21 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "hexagonal-sun" <hexagonal-sun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_17: init
-Date: Fri, 06 Oct 2023 16:17:48 +0000
-Message-ID: <258614.c1751033539@nixpkgs.nixlore.dev>
-In-Reply-To: <258614@nixpkgs.nixlore.dev>
-References: <258614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] uhd: build with utils by default
+Date: Fri, 06 Oct 2023 16:18:36 +0000
+Message-ID: <258968.c1751036448@nixpkgs.nixlore.dev>
+In-Reply-To: <258968@nixpkgs.nixlore.dev>
+References: <258968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258614#issuecomment-1751033539
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258968#issuecomment-1751036448
+X-GitHub-Login: hexagonal-sun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How do I disable those tests? Could just skip all on armv7l /s.
+> OK so now I observe compilation errors in ofborg due to dpdk support enabled.
+
+Interesting.  Where do you see the status of ofborg builds? I can't seem to see anything in the `Checks` section.
+
+> It might be possible to fix it via an update, but let's not deal with that here, and add a comment near `enableDpdk ? false` stating that there are compilation errors when this feature is enabled.
+
+Agreed.  I've now pushed changes that disabled the Dpdk feature for now.
