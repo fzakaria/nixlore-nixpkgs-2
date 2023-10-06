@@ -1,19 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_17: init
-Date: Fri, 06 Oct 2023 19:35:55 +0000
-Message-ID: <258614.c1751315686@nixpkgs.nixlore.dev>
-In-Reply-To: <258614@nixpkgs.nixlore.dev>
-References: <258614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] teleport_11: 11.3.10 -> 11.3.25, teleport_12: 12.4.7 -> 12.4.20, teleport_13: init at 13.4.1, teleport_14: init at 14.0.1
+Date: Fri, 06 Oct 2023 19:56:01 +0000
+Message-ID: <258943.merged.1696622161@nixpkgs.nixlore.dev>
+In-Reply-To: <258943@nixpkgs.nixlore.dev>
+References: <258943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258614#issuecomment-1751315686
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258943
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How do I disable those tests? Could just skip all on armv7l /s.
-
-Adding an `rm` here should do the trick: https://github.com/NixOS/nixpkgs/blob/67ed3b384e45802cc1760a45a3ea287f685b2b29/pkgs/development/compilers/llvm/17/llvm/default.nix#L203-L211
-
-Though they could fail on i686-linux too
+Merged into master as 3a60f9bf6335d02ae78b9e96919c6bffb4c5bc60.
