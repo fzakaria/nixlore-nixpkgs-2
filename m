@@ -1,149 +1,48 @@
-From: "Rob" <86313040+robert-manchester@users.noreply.github.com>
+From: "Icy-Thought" <Icy-Thought@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tkdiff: init at 5.6
-Date: Fri, 06 Oct 2023 07:25:25 +0000
-Message-ID: <259340.patch.a7d0c0e7ca5b@nixpkgs.nixlore.dev>
-In-Reply-To: <259340@nixpkgs.nixlore.dev>
-References: <259340@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tree-sitter-grammars: add typst
+Date: Fri, 06 Oct 2023 07:25:42 +0000
+Message-ID: <259341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259340/commits/a7d0c0e7ca5b7efdf75e162c0e4f8b72739ac8c2
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259341
+X-GitHub-Login: Icy-Thought
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-TkDiff is a graphical front end to the diff program
-https://tkdiff.sourceforge.io/
----
- pkgs/by-name/tk/tkdiff/189.patch   | 71 ++++++++++++++++++++++++++++++
- pkgs/by-name/tk/tkdiff/package.nix | 43 ++++++++++++++++++
- 2 files changed, 114 insertions(+)
- create mode 100644 pkgs/by-name/tk/tkdiff/189.patch
- create mode 100644 pkgs/by-name/tk/tkdiff/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/tk/tkdiff/189.patch b/pkgs/by-name/tk/tkdiff/189.patch
-new file mode 100644
-index 000000000000..c638727d3bd4
---- /dev/null
-+++ b/pkgs/by-name/tk/tkdiff/189.patch
-@@ -0,0 +1,71 @@
-+Index: tkdiff
-+===================================================================
-+diff --git a/tkdiff b/tkdiff
-+--- a/tkdiff	(revision 188)
-++++ b/tkdiff	(revision 189)
-+@@ -111,7 +111,7 @@
-+ }
-+ 
-+ # Determine the name of the temporary directory, the rc file name,
-+-# and possible VPATH EnvVar, all of which are platform dependent.
-++# NULLdev, and possible VPATH EnvVar, all of which are platform dependent.
-+ #
-+ # Much MAY likely be overridden by a preference in .tkdiffrc,
-+ # EXCEPT (obviously) when no such file actually exists yet
-+@@ -126,6 +126,9 @@
-+             set opts(tmpdir) C:/temp
-+         }
-+ 
-++        # Reserved filename which is actually a NULL device
-++        set opts(NULLdev) "nul"
-++
-+         # Split up and store a VPATH if it exists
-+         if {[info exists ::env(VPATH)]} {
-+             set finfo(Vpath) [split $::env(VPATH) ";"]
-+@@ -145,6 +148,9 @@
-+             set opts(tmpdir) $::env(TMPDIR)
-+         }  {set opts(tmpdir) /tmp }
-+ 
-++        # Reserved filename which is actually a NULL device (Unix-like platforms)
-++        set opts(NULLdev) "/dev/null"
-++
-+         # Split up and store a VPATH if it exists
-+         if {[info exists ::env(VPATH)]} {
-+             set finfo(Vpath) [split $::env(VPATH) ":"]
-+@@ -2106,7 +2112,7 @@
-+ #           1  Failed   (PLUS a 'pushed' HARD-error message to the caller)
-+ ###############################################################################
-+ proc get-file {fn ndx {probe 0}} {
-+-    global g finfo
-++    global g opts finfo
-+ 
-+     # Ancestor files are stored into a slightly adjusted array element name 
-+     #   N.B> 'ndx' AS PASSED *can* be an EXPRESSION (not just a number): resolve!
-+@@ -2121,7 +2127,7 @@
-+     } elseif {!$tildechk} {
-+         # DO NOT REPORT non-existence if this attempt was ONLY a probe
-+         if {$probe} { return 1 } { set MSG "File '$fn' does not exist" }
-+-    } elseif {[file isfile $fn]} {
-++    } elseif {[file isfile $fn] || $fn == $opts(NULLdev)} {
-+         set finfo(${A}lbl,$ndx) [shortNm [set finfo(${A}pth,$ndx) "$fn"]]
-+     } else { set MSG "'$fn' exists, but is not a file" }
-+ 
-+@@ -2857,7 +2863,7 @@
-+ # Align various label decorations to the CURRENT input file pairing
-+ ###############################################################################
-+ proc alignDecor {pairnum} {
-+-    global g w finfo
-++    global g w opts finfo
-+ 
-+     # Establish if 3way mode is NOW active and what file indices are in use
-+     set g(is3way) [info exists finfo(albl,$pairnum)]
-+@@ -2874,7 +2880,8 @@
-+             set finfo(lbl,$LR) $finfo(ulbl,$ndx($n))    ;# Override lbl display
-+         } else {set finfo(lbl,$LR) $finfo(lbl,$ndx($n))}
-+ 
-+-        if {![info exists finfo(tmp,$ndx($n))]} {
-++        if {![info exists finfo(tmp,$ndx($n))] \
-++            && $finfo(pth,$ndx($n)) != $opts(NULLdev)} {
-+             #   (N.B> Tip data will ALSO be used by report generation heading)
-+             set    g(tooltip,${LR}Label) "{$finfo(pth,$ndx($n))\n"
-+             append g(tooltip,${LR}Label) \
-diff --git a/pkgs/by-name/tk/tkdiff/package.nix b/pkgs/by-name/tk/tkdiff/package.nix
-new file mode 100644
-index 000000000000..478ee4e29ff9
---- /dev/null
-+++ b/pkgs/by-name/tk/tkdiff/package.nix
-@@ -0,0 +1,43 @@
-+{ diffutils, fetchzip, lib, makeBinaryWrapper, stdenv, tk }:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "tkdiff";
-+  version = "5.6";
-+
-+  src = fetchzip {
-+    url = "mirror://sourceforge/tkdiff/tkdiff-${builtins.replaceStrings ["."] ["-"] finalAttrs.version}.zip";
-+    hash = "sha256-EpbIdjsejkkTaSpoZRM5AHz0r1Cio+YzRryK0BoghBk=";
-+  };
-+
-+  # fix regression: allow /dev/null again. eg: "tkdiff /dev/null file"
-+  # svn diff --git -r188:189 https://svn.code.sf.net/p/tkdiff/code/trunk
-+  patches = [ ./189.patch ];
-+
-+  nativeBuildInputs = [ makeBinaryWrapper ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -Dm755 -t $out/bin tkdiff
-+    wrapProgram $out/bin/tkdiff \
-+      --prefix PATH : ${lib.makeBinPath [ diffutils tk ]}
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "A graphical front end to the diff program";
-+    homepage = "https://tkdiff.sourceforge.io/";
-+    license = lib.licenses.gpl2Plus;
-+    longDescription = ''
-+      TkDiff is a graphical front end to the diff program. It provides a
-+      side-by-side view of the differences between two text files, along
-+      with several innovative features such as diff bookmarks, a graphical
-+      map of differences for quick navigation, and a facility for slicing
-+      diff regions to achieve exactly the merge output desired.
-+    '';
-+    mainProgram = "tkdiff";
-+    maintainers = with lib.maintainers; [ robert-manchester ];
-+    platforms = tk.meta.platforms;
-+  };
-+})
+Introducing typst to nixpkgs tree-sitter grammars packages.
+
+Why this specific package? Because the emacs tree-sitter package for typst [typst-ts-mode](https://git.sr.ht/~meow_king/typst-ts-mode) depends on it.
+
+Not entirely sure weather it would be classified as a solution for #235938 due to the existence of many variants of `tree-sitter-typst`. But I figured that it would be worth giving it a mention.
+
+###### Reference
+
+- https://github.com/uben0/tree-sitter-typst
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/259341
+base-commit: cefa4f567acaca1b7047ccf72d68c65571ea232c
