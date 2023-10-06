@@ -1,302 +1,182 @@
 From: "GenericNerdyUsername" <genericnerdyusername@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] jetbrains.jdk: 17.0.7-b829.16 -> 17.0.8-b1000.8
-Date: Fri, 06 Oct 2023 12:47:14 +0000
-Message-ID: <259373.patch.73b4f7b939d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] jetbrains.jdk-no-jcef: init at 17.0.8-b1000.8
+Date: Fri, 06 Oct 2023 12:47:15 +0000
+Message-ID: <259373.patch.17bc746f1f99@nixpkgs.nixlore.dev>
 In-Reply-To: <259373@nixpkgs.nixlore.dev>
 References: <259373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259373/commits/73b4f7b939d0153e7c5d65314afe225a4d862532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259373/commits/17bc746f1f992e6f8043f152e9b3d094c8f18236
 X-GitHub-Login: GenericNerdyUsername
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../compilers/jetbrains-jdk/default.nix       | 96 ++++++++++---------
- .../compilers/jetbrains-jdk/jcef.nix          | 79 ++++++++-------
- 2 files changed, 92 insertions(+), 83 deletions(-)
+ .../compilers/jetbrains-jdk/default.nix       | 16 ++---
+ .../compilers/jetbrains-jdk/jcef.nix          | 58 ++++++++++---------
+ pkgs/top-level/all-packages.nix               |  1 +
+ 3 files changed, 40 insertions(+), 35 deletions(-)
 
 diff --git a/pkgs/development/compilers/jetbrains-jdk/default.nix b/pkgs/development/compilers/jetbrains-jdk/default.nix
-index 9d5e53700c17..5a77429741b3 100644
+index 5a77429741b3..0c7f088a5f2f 100644
 --- a/pkgs/development/compilers/jetbrains-jdk/default.nix
 +++ b/pkgs/development/compilers/jetbrains-jdk/default.nix
-@@ -27,6 +27,8 @@
- , udev
- }:
+@@ -9,6 +9,7 @@
+ , unzip
+ , rsync
+ , debugBuild ? false
++, withJcef ? true
  
-+# TODO respect $NIX_BUILD_CORES
+ , libXdamage
+ , libXxf86vm
+@@ -29,6 +30,8 @@
+ 
+ # TODO respect $NIX_BUILD_CORES
+ 
++assert debugBuild -> withJcef;
 +
  let
    arch = {
      "aarch64-linux" = "aarch64";
-@@ -36,27 +38,28 @@ let
+@@ -37,7 +40,7 @@ let
+   cpu = stdenv.hostPlatform.parsed.cpu.name;
  in
  openjdk17.overrideAttrs (oldAttrs: rec {
-   pname = "jetbrains-jdk-jcef";
--  javaVersion = "17.0.7";
--  build = "829.16";
-+  javaVersion = "17.0.8";
-+  build = "1000.8";
+-  pname = "jetbrains-jdk-jcef";
++  pname = "jetbrains-jdk" + lib.optionalString withJcef "-jcef";
+   javaVersion = "17.0.8";
+   build = "1000.8";
    # To get the new tag:
-   # git clone https://github.com/jetbrains/jetbrainsruntime
-   # cd jetbrainsruntime
-   # git reset --hard [revision]
--  # git log --simplify-by-decoration --decorate=short --pretty=short | grep "jdk-" | cut -d "(" -f2 | cut -d ")" -f1 | awk '{print $2}' | sort -t "-" -k 2 -g | tail -n 1
--  openjdkTag = "jdk-18+0";
-+  # git log --simplify-by-decoration --decorate=short --pretty=short | grep "jbr-" --color=never | cut -d "(" -f2 | cut -d ")" -f1 | awk '{print $2}' | sort -t "-" -k 2 -g | tail -n 1 | tr -d ","
-+  openjdkTag = "jbr-17.0.7+7";
-   version = "${javaVersion}-b${build}";
+@@ -61,13 +64,12 @@ openjdk17.overrideAttrs (oldAttrs: rec {
  
-   src = fetchFromGitHub {
-     owner = "JetBrains";
-     repo = "JetBrainsRuntime";
-     rev = "jb${version}";
--    hash = "sha256-b3wW52knkYUeG8h4naTQLGUedhAMiPnUsn3zFAiJCwM=";
-+    hash = "sha256-PXS8wRF37D9vzeC4CvmB3szFMbt+NRqhQqtPZcbeAO8=";
-   };
+   patches = [ ];
  
-   BOOT_JDK = openjdk17-bootstrap.home;
--  SOURCE_DATE_EPOCH = 1666098567;
-+  # run `git log -1 --pretty=%ct` in jdk repo for new value on update
-+  SOURCE_DATE_EPOCH = 1691119859;
+-  # Configure is done in build phase
+-  configurePhase = "true";
++  dontConfigure = true;
  
--  patches = [];
-+  patches = [ ];
- 
-   # Configure is done in build phase
-   configurePhase = "true";
-@@ -64,8 +67,7 @@ openjdk17.overrideAttrs (oldAttrs: rec {
    buildPhase = ''
      runHook preBuild
  
--    mkdir -p jcef_linux_${arch}/jmods
--    cp ${jetbrains.jcef}/* jcef_linux_${arch}/jmods
-+    cp -r ${jetbrains.jcef} jcef_linux_${arch}
+-    cp -r ${jetbrains.jcef} jcef_linux_${arch}
++    ${lib.optionalString withJcef "cp -r ${jetbrains.jcef} jcef_linux_${arch}"}
  
      sed \
          -e "s/OPENJDK_TAG=.*/OPENJDK_TAG=${openjdkTag}/" \
-@@ -84,17 +86,19 @@ openjdk17.overrideAttrs (oldAttrs: rec {
+@@ -81,7 +83,7 @@ openjdk17.overrideAttrs (oldAttrs: rec {
+         -i jb/project/tools/linux/scripts/mkimages_${arch}.sh
+ 
+     patchShebangs .
+-    ./jb/project/tools/linux/scripts/mkimages_${arch}.sh ${build} ${if debugBuild then "fd" else "jcef"}
++    ./jb/project/tools/linux/scripts/mkimages_${arch}.sh ${build} ${if debugBuild then "fd" else (if withJcef then "jcef" else "nomod")}
+ 
      runHook postBuild
    '';
+@@ -90,7 +92,7 @@ openjdk17.overrideAttrs (oldAttrs: rec {
+     let
+       buildType = if debugBuild then "fastdebug" else "release";
+       debugSuffix = if debugBuild then "-fastdebug" else "";
+-      jcefSuffix = if debugBuild then "" else "_jcef";
++      jcefSuffix = if debugBuild || !withJcef then "" else "_jcef";
+       jbrsdkDir = "jbrsdk${jcefSuffix}-${javaVersion}-linux-${arch}${debugSuffix}-b${build}";
+     in
+     ''
+@@ -100,7 +102,7 @@ openjdk17.overrideAttrs (oldAttrs: rec {
+       mv build/linux-${cpu}-server-${buildType}/images/${jbrsdkDir} build/linux-${cpu}-server-${buildType}/images/jdk
+     '' + oldAttrs.installPhase + "runHook postInstall";
  
--  installPhase = let
--    buildType = if debugBuild then "fastdebug" else "release";
--    debugSuffix = lib.optionalString debugBuild "-fastdebug";
--    jcefSuffix = lib.optionalString (!debugBuild) "_jcef";
--  in ''
--    runHook preInstall
-+  installPhase =
-+    let
-+      buildType = if debugBuild then "fastdebug" else "release";
-+      debugSuffix = if debugBuild then "-fastdebug" else "";
-+      jcefSuffix = if debugBuild then "" else "_jcef";
-+      jbrsdkDir = "jbrsdk${jcefSuffix}-${javaVersion}-linux-${arch}${debugSuffix}-b${build}";
-+    in
-+    ''
-+      runHook preInstall
- 
--    mv build/linux-${cpu}-server-${buildType}/images/jdk/man build/linux-${cpu}-server-${buildType}/images/jbrsdk${jcefSuffix}-${javaVersion}-linux-${arch}${debugSuffix}-b${build}
--    rm -rf build/linux-${cpu}-server-${buildType}/images/jdk
--    mv build/linux-${cpu}-server-${buildType}/images/jbrsdk${jcefSuffix}-${javaVersion}-linux-${arch}${debugSuffix}-b${build} build/linux-${cpu}-server-${buildType}/images/jdk
--  '' + oldAttrs.installPhase + "runHook postInstall";
-+      rm -rf build/linux-${cpu}-server-${buildType}/images/jdk
-+      mv build/linux-${cpu}-server-${buildType}/images/${jbrsdkDir} build/linux-${cpu}-server-${buildType}/images/jdk
-+    '' + oldAttrs.installPhase + "runHook postInstall";
- 
-   postInstall = ''
+-  postInstall = ''
++  postInstall = lib.optionalString withJcef ''
      chmod +x $out/lib/openjdk/lib/chrome-sandbox
-@@ -103,40 +107,40 @@ openjdk17.overrideAttrs (oldAttrs: rec {
-   dontStrip = debugBuild;
+   '';
  
-   postFixup = ''
--      # Build the set of output library directories to rpath against
--      LIBDIRS="${lib.makeLibraryPath [
--        libXdamage libXxf86vm libXrandr libXi libXcursor libXrender libX11 libXext libxcb
--        nss nspr libdrm mesa wayland udev
--      ]}"
--      for output in $outputs; do
--        if [ "$output" = debug ]; then continue; fi
--        LIBDIRS="$(find $(eval echo \$$output) -name \*.so\* -exec dirname {} \+ | sort -u | tr '\n' ':'):$LIBDIRS"
--      done
--      # Add the local library paths to remove dependencies on the bootstrap
--      for output in $outputs; do
--        if [ "$output" = debug ]; then continue; fi
--        OUTPUTDIR=$(eval echo \$$output)
--        BINLIBS=$(find $OUTPUTDIR/bin/ -type f; find $OUTPUTDIR -name \*.so\*)
--        echo "$BINLIBS" | while read i; do
--          patchelf --set-rpath "$LIBDIRS:$(patchelf --print-rpath "$i")" "$i" || true
--          patchelf --shrink-rpath "$i" || true
--        done
-+    # Build the set of output library directories to rpath against
-+    LIBDIRS="${lib.makeLibraryPath [
-+      libXdamage libXxf86vm libXrandr libXi libXcursor libXrender libX11 libXext libxcb
-+      nss nspr libdrm mesa wayland udev
-+    ]}"
-+    for output in $outputs; do
-+      if [ "$output" = debug ]; then continue; fi
-+      LIBDIRS="$(find $(eval echo \$$output) -name \*.so\* -exec dirname {} \+ | sort -u | tr '\n' ':'):$LIBDIRS"
-+    done
-+    # Add the local library paths to remove dependencies on the bootstrap
-+    for output in $outputs; do
-+      if [ "$output" = debug ]; then continue; fi
-+      OUTPUTDIR=$(eval echo \$$output)
-+      BINLIBS=$(find $OUTPUTDIR/bin/ -type f; find $OUTPUTDIR -name \*.so\*)
-+      echo "$BINLIBS" | while read i; do
-+        patchelf --set-rpath "$LIBDIRS:$(patchelf --print-rpath "$i")" "$i" || true
-+        patchelf --shrink-rpath "$i" || true
-       done
--    '';
-+    done
-+  '';
- 
-   nativeBuildInputs = [ git autoconf unzip rsync ] ++ oldAttrs.nativeBuildInputs;
- 
-   meta = with lib; {
-     description = "An OpenJDK fork to better support Jetbrains's products.";
-     longDescription = ''
--     JetBrains Runtime is a runtime environment for running IntelliJ Platform
--     based products on Windows, Mac OS X, and Linux. JetBrains Runtime is
--     based on OpenJDK project with some modifications. These modifications
--     include: Subpixel Anti-Aliasing, enhanced font rendering on Linux, HiDPI
--     support, ligatures, some fixes for native crashes not presented in
--     official build, and other small enhancements.
--     JetBrains Runtime is not a certified build of OpenJDK. Please, use at
--     your own risk.
-+      JetBrains Runtime is a runtime environment for running IntelliJ Platform
-+      based products on Windows, Mac OS X, and Linux. JetBrains Runtime is
-+      based on OpenJDK project with some modifications. These modifications
-+      include: Subpixel Anti-Aliasing, enhanced font rendering on Linux, HiDPI
-+      support, ligatures, some fixes for native crashes not presented in
-+      official build, and other small enhancements.
-+      JetBrains Runtime is not a certified build of OpenJDK. Please, use at
-+      your own risk.
-     '';
-     homepage = "https://confluence.jetbrains.com/display/JBR/JetBrains+Runtime";
-     inherit (openjdk17.meta) license platforms mainProgram;
 diff --git a/pkgs/development/compilers/jetbrains-jdk/jcef.nix b/pkgs/development/compilers/jetbrains-jdk/jcef.nix
-index a36eae8be52d..893f43f7ec8e 100644
+index 893f43f7ec8e..6b688e32ba50 100644
 --- a/pkgs/development/compilers/jetbrains-jdk/jcef.nix
 +++ b/pkgs/development/compilers/jetbrains-jdk/jcef.nix
-@@ -44,35 +44,36 @@
- assert !stdenv.isDarwin;
- # I can't test darwin
+@@ -74,23 +74,23 @@ let
+   ];
  
--let rpath = lib.makeLibraryPath [
--  glib
--  nss
--  nspr
--  atk
--  at-spi2-atk
--  libdrm
--  expat
--  libxcb
--  libxkbcommon
--  libX11
--  libXcomposite
--  libXdamage
--  libXext
--  libXfixes
--  libXrandr
--  mesa
--  gtk3
--  pango
--  cairo
--  alsa-lib
--  dbus
--  at-spi2-core
--  cups
--  libxshmfence
--  udev
--];
--
--buildType = if debugBuild then "Debug" else "Release";
-+let
-+  rpath = lib.makeLibraryPath [
-+    glib
-+    nss
-+    nspr
-+    atk
-+    at-spi2-atk
-+    libdrm
-+    expat
-+    libxcb
-+    libxkbcommon
-+    libX11
-+    libXcomposite
-+    libXdamage
-+    libXext
-+    libXfixes
-+    libXrandr
-+    mesa
-+    gtk3
-+    pango
-+    cairo
-+    alsa-lib
-+    dbus
-+    at-spi2-core
-+    cups
-+    libxshmfence
-+    udev
-+  ];
-+
-+  buildType = if debugBuild then "Debug" else "Release";
- platform = {
-   "aarch64-linux" = "linuxarm64";
-   "x86_64-linux" = "linux64";
-@@ -91,13 +92,14 @@ arches = {
- }.${platform};
- inherit (arches) depsArch projectArch targetArch;
+   buildType = if debugBuild then "Debug" else "Release";
+-platform = {
+-  "aarch64-linux" = "linuxarm64";
+-  "x86_64-linux" = "linux64";
+-}.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+-arches = {
+-  "linuxarm64" = {
+-    depsArch = "arm64";
+-    projectArch = "arm64";
+-    targetArch = "arm64";
+-  };
+-  "linux64" = {
+-    depsArch = "amd64";
+-    projectArch = "x86_64";
+-    targetArch = "x86_64";
+-  };
+-}.${platform};
+-inherit (arches) depsArch projectArch targetArch;
++  platform = {
++    "aarch64-linux" = "linuxarm64";
++    "x86_64-linux" = "linux64";
++  }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
++  arches = {
++    "linuxarm64" = {
++      depsArch = "arm64";
++      projectArch = "arm64";
++      targetArch = "arm64";
++    };
++    "linux64" = {
++      depsArch = "amd64";
++      projectArch = "x86_64";
++      targetArch = "x86_64";
++    };
++  }.${platform};
++  inherit (arches) depsArch projectArch targetArch;
  
--in stdenv.mkDerivation rec {
-+in
-+stdenv.mkDerivation rec {
-   pname = "jcef-jetbrains";
--  rev = "1ac1c682c497f2b864f86050796461f22935ea64";
-+  rev = "9f8d4fb20b4658db6b2b6bc08e5dd0d8c7340290";
-   # This is the commit number
-   # Currently from the branch: https://github.com/JetBrains/jcef/tree/232
-   # Run `git rev-list --count HEAD`
--  version = "672";
-+  version = "675";
- 
-   nativeBuildInputs = [ cmake python3 jdk17 git rsync ant ninja ];
-   buildInputs = [ libX11 libXdamage nss nspr ];
-@@ -106,9 +108,10 @@ in stdenv.mkDerivation rec {
-     owner = "jetbrains";
-     repo = "jcef";
+ in
+ stdenv.mkDerivation rec {
+@@ -110,18 +110,20 @@ stdenv.mkDerivation rec {
      inherit rev;
--    hash = "sha256-3HuW8upR/bZoK8euVti2KpCZh9xxfqgyHmgoG1NjxOI=";
-+    hash = "sha256-8zsgcWl0lZtC1oud5IlkUdeXxJUlHoRfw8t0FrZUQec=";
+     hash = "sha256-8zsgcWl0lZtC1oud5IlkUdeXxJUlHoRfw8t0FrZUQec=";
    };
-   cef-bin = let
-+      # `cef_binary_${CEF_VERSION}_linux64_minimal`, where CEF_VERSION is from $src/CMakeLists.txt
-     name = "cef_binary_111.2.1+g870da30+chromium-111.0.5563.64_${platform}_minimal";
-     hash = {
-       "linuxarm64" = "sha256-gCDIfWsysXE8lHn7H+YM3Jag+mdbWwTQpJf0GKdXEVs=";
-@@ -228,7 +231,9 @@ in stdenv.mkDerivation rec {
-     mkdir lib
-     cp -R "$OUT_NATIVE_DIR"/* lib
- 
--    mkdir $out
-+    mkdir -p $out/jmods
-+
-+    bash "$JB_TOOLS_DIR"/common/create_version_file.sh $out
- 
-     runHook postInstall
-   '';
-@@ -237,11 +242,11 @@ in stdenv.mkDerivation rec {
- 
-   postFixup = ''
-     cd $unpacked/gluegen
--    jmod create --class-path gluegen-rt.jar --libs lib $out/gluegen.rt.jmod
-+    jmod create --class-path gluegen-rt.jar --libs lib $out/jmods/gluegen.rt.jmod
-     cd ../jogl
--    jmod create --module-path . --class-path jogl-all.jar --libs lib $out/jogl.all.jmod
-+    jmod create --module-path . --class-path jogl-all.jar --libs lib $out/jmods/jogl.all.jmod
-     cd ../jcef
--    jmod create --module-path . --class-path jcef.jar --libs lib $out/jcef.jmod
-+    jmod create --module-path . --class-path jcef.jar --libs lib $out/jmods/jcef.jmod
-   '';
- 
-   meta = {
+-  cef-bin = let
++  cef-bin =
++    let
+       # `cef_binary_${CEF_VERSION}_linux64_minimal`, where CEF_VERSION is from $src/CMakeLists.txt
+-    name = "cef_binary_111.2.1+g870da30+chromium-111.0.5563.64_${platform}_minimal";
+-    hash = {
+-      "linuxarm64" = "sha256-gCDIfWsysXE8lHn7H+YM3Jag+mdbWwTQpJf0GKdXEVs=";
+-      "linux64" = "sha256-r+zXTmDN5s/bYLvbCnHufYdXIqQmCDlbWgs5pdOpLTw=";
+-    }.${platform};
+-    urlName = builtins.replaceStrings ["+"] ["%2B"] name;
+-  in fetchzip {
+-    url = "https://cef-builds.spotifycdn.com/${urlName}.tar.bz2";
+-    inherit name hash;
+-  };
++      name = "cef_binary_111.2.1+g870da30+chromium-111.0.5563.64_${platform}_minimal";
++      hash = {
++        "linuxarm64" = "sha256-gCDIfWsysXE8lHn7H+YM3Jag+mdbWwTQpJf0GKdXEVs=";
++        "linux64" = "sha256-r+zXTmDN5s/bYLvbCnHufYdXIqQmCDlbWgs5pdOpLTw=";
++      }.${platform};
++      urlName = builtins.replaceStrings [ "+" ] [ "%2B" ] name;
++    in
++    fetchzip {
++      url = "https://cef-builds.spotifycdn.com/${urlName}.tar.bz2";
++      inherit name hash;
++    };
+   clang-fmt = fetchurl {
+     url = "https://storage.googleapis.com/chromium-clang-format/dd736afb28430c9782750fc0fd5f0ed497399263";
+     hash = "sha256-4H6FVO9jdZtxH40CSfS+4VESAHgYgYxfCBFSMHdT0hE=";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bb9b72a8e559..f088ad4bb91b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -32131,6 +32131,7 @@ with pkgs;
+     vmopts = config.jetbrains.vmopts or null;
+     jdk = jetbrains.jdk;
+   }) // {
++    jdk-no-jcef = callPackage ../development/compilers/jetbrains-jdk { withJcef = false; };
+     jdk = callPackage ../development/compilers/jetbrains-jdk {  };
+     jcef = callPackage ../development/compilers/jetbrains-jdk/jcef.nix { };
+   });
