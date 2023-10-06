@@ -1,19 +1,17 @@
-From: "gmemstr" <gmemstr@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] machin: init at 0.5.3
-Date: Thu, 21 Sep 2023 10:23:48 +0000
-Message-ID: <185162.c1729287804@nixpkgs.nixlore.dev>
-In-Reply-To: <185162@nixpkgs.nixlore.dev>
-References: <185162@nixpkgs.nixlore.dev>
+Subject: Re: "Option definition" is confusing
+Date: Fri, 06 Oct 2023 20:15:25 +0000
+Message-ID: <185234.c1751355842@nixpkgs.nixlore.dev>
+In-Reply-To: <185234@nixpkgs.nixlore.dev>
+References: <185234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185162#issuecomment-1729287804
-X-GitHub-Login: gmemstr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185234#issuecomment-1751355842
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 185162` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Reviewing https://github.com/NixOS/nix.dev/pull/725 and giving this thread another read, I came to the conclusion that your proposal https://github.com/NixOS/nixpkgs/issues/185234#issuecomment-1208081317 is perfectly workable.
 
-  1 package built:
-
-- machin
+At some point when we get to working on a gentle introduction to the module system, we should approach the config/option distinction by starting with accessing option values through `options.<option path>.value` to make it perfectly clear, and only then show the shorthand `config.<option path>`.
