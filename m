@@ -1,36 +1,76 @@
 From: "Samuel Tardieu" <sam@rfc1149.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add samueltardieu
-Date: Fri, 06 Oct 2023 05:14:15 +0000
-Message-ID: <259314.patch.45c16fa8b0fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rtthost: init at 0.20.0
+Date: Fri, 06 Oct 2023 05:14:16 +0000
+Message-ID: <259314.patch.cadbdfb42903@nixpkgs.nixlore.dev>
 In-Reply-To: <259314@nixpkgs.nixlore.dev>
 References: <259314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259314/commits/45c16fa8b0fe038b16fa6503fac68d34cd161b77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259314/commits/cadbdfb429030073c7d9bc24ec6dd8348fef3706
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0b8f0c583d9c8144e076db61c5620ba8de39ccf0)
+(cherry picked from commit ab0557da759f336c4338d91db25e72d12ad9842a)
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../tools/rust/rtthost/default.nix            | 33 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  5 +++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/tools/rust/rtthost/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index f03802649d27..28048f18ebb4 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -14087,6 +14087,12 @@
-     githubId = 107703;
-     name = "Samuel Rivas";
-   };
-+  samueltardieu = {
-+    email = "nixpkgs@sam.rfc1149.net";
-+    github = "samueltardieu";
-+    githubId = 44656;
-+    name = "Samuel Tardieu";
+diff --git a/pkgs/development/tools/rust/rtthost/default.nix b/pkgs/development/tools/rust/rtthost/default.nix
+new file mode 100644
+index 000000000000..0fa47e544ae7
+--- /dev/null
++++ b/pkgs/development/tools/rust/rtthost/default.nix
+@@ -0,0 +1,33 @@
++{ lib
++, stdenv
++, rustPlatform
++, fetchCrate
++, pkg-config
++, libusb1
++, DarwinTools
++, AppKit
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "rtthost";
++  version = "0.20.0";
++
++  src = fetchCrate {
++    inherit pname version;
++    hash = "sha256-h/D2LW8tQ2WfVrP+HOLs3Gg7HS2Rd0zXBxbnxvEeiWk=";
 +  };
-   samw = {
-     email = "sam@wlcx.cc";
-     github = "wlcx";
++
++  cargoHash = "sha256-cEzp33y1wuOrKHJBdAPxWUc1ANpT7Sg1MZmaCno1WKA=";
++
++  nativeBuildInputs = [ pkg-config ] ++ lib.optionals stdenv.isDarwin [ DarwinTools ];
++
++  buildInputs = [ libusb1 ] ++ lib.optionals stdenv.isDarwin [ AppKit ];
++
++  meta = with lib; {
++    description = "RTT (Real-Time Transfer) client";
++    homepage = "https://probe.rs/";
++    changelog = "https://github.com/probe-rs/probe-rs/blob/v${version}/CHANGELOG.md";
++    license = with licenses; [ asl20 /* or */ mit ];
++    maintainers = with maintainers; [ samueltardieu ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 11ac31cc4850..af621f4f2247 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -607,6 +607,11 @@ with pkgs;
+     inherit (darwin) DarwinTools;
+   };
+ 
++  rtthost = callPackage ../development/tools/rust/rtthost {
++    inherit (darwin.apple_sdk.frameworks) AppKit;
++    inherit (darwin) DarwinTools;
++  };
++
+   mix2nix = callPackage ../development/tools/mix2nix { };
+ 
+   n98-magerun = callPackage ../development/tools/misc/n98-magerun { };
