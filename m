@@ -1,78 +1,40 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] truvari: 4.0.0 -> 4.1.0
-Date: Fri, 06 Oct 2023 16:39:51 +0000
-Message-ID: <259413.patch.96178c29a414@nixpkgs.nixlore.dev>
-In-Reply-To: <259413@nixpkgs.nixlore.dev>
-References: <259413@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Haskell jailbreak updates
+Date: Fri, 06 Oct 2023 16:44:11 +0000
+Message-ID: <259414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259413/commits/96178c29a4149d07adf4d7d4e2f6c7d2d7f2de0d
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259414
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ACEnglish/truvari/compare/v4.0.0...v4.1.0
+## Description of changes
 
-Changelog: https://github.com/ACEnglish/truvari/releases/tag/v4.1.0
+Removed a jailbreak and added another one.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../science/biology/truvari/default.nix       | 26 ++++++-------------
- 1 file changed, 8 insertions(+), 18 deletions(-)
-
-diff --git a/pkgs/applications/science/biology/truvari/default.nix b/pkgs/applications/science/biology/truvari/default.nix
-index d0ddd0dfb36c..946f4be60632 100644
---- a/pkgs/applications/science/biology/truvari/default.nix
-+++ b/pkgs/applications/science/biology/truvari/default.nix
-@@ -1,6 +1,5 @@
- { lib
- , fetchFromGitHub
--, fetchpatch
- , python3Packages
- , runtimeShell
- , bcftools
-@@ -16,37 +15,28 @@ let
-   };
- in python3Packages.buildPythonApplication rec {
-   pname = "truvari";
--  version = "4.0.0";
-+  version = "4.1.0";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ACEnglish";
-     repo = "truvari";
-     rev = "v${version}";
--    hash = "sha256-UJNMKEV5m2jFqnWvkVAtymkcE2TjPIXp7JqRZpMSqsE=";
-+    hash = "sha256-HFVAv1TTL/nMjr62tQKhMdwh25P/y4nBGzSbxoJxMmo=";
-   };
- 
--  patches = [
--    (fetchpatch {
--      name = "fix-anno-trf-on-darwin.patch";
--      url = "https://github.com/ACEnglish/truvari/commit/f9f36305e8eaa88f951562210e3672a4d4f71265.patch";
--      hash = "sha256-7O9jTQDCC2b8hUBm0qJQCYMzTC9NFtn/E0dTHSfJALU=";
--    })
--    (fetchpatch {
--      name = "fix-anno-grm-on-darwin.patch";
--      url = "https://github.com/ACEnglish/truvari/commit/31416552008a506204ed4e2add55474f10392357.patch";
--      hash = "sha256-42u0ewZU38GCoSfff+XQFv9hEFeO3WlJufTHcl6vkN4=";
--    })
--  ];
--
-   postPatch = ''
--    substituteInPlace setup.py \
--      --replace "rich==" "rich>="
-     substituteInPlace truvari/utils.py \
-       --replace "/bin/bash" "${runtimeShell}"
-     patchShebangs repo_utils/test_files
-   '';
- 
-+  nativeBuildInputs = [
-+    python3Packages.setuptools
-+  ];
-+
-   propagatedBuildInputs = with python3Packages; [
-+    pywfa
-     rich
-     edlib
-     pysam
+GitHub: https://github.com/NixOS/nixpkgs/pull/259414
+base-commit: 00c05bbc65cfdabb7ab09a2e37c78b86381e94ab
