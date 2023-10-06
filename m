@@ -1,37 +1,19 @@
-From: "Muhammad Falak R Wani" <falakreyaz@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go_1_20: 1.20.8 -> 1.20.9
-Date: Fri, 06 Oct 2023 06:26:26 +0000
-Message-ID: <259333.patch.6a59a65f94cf@nixpkgs.nixlore.dev>
-In-Reply-To: <259333@nixpkgs.nixlore.dev>
-References: <259333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sslscan: 2.1.0 -> 2.1.1
+Date: Fri, 06 Oct 2023 06:28:00 +0000
+Message-ID: <259309.r1661192278@nixpkgs.nixlore.dev>
+In-Reply-To: <259309@nixpkgs.nixlore.dev>
+References: <259309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259333/commits/6a59a65f94cfdec77fa914c3c6c0ee8ad3e73c81
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259309#pullrequestreview-1661192278
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://go.dev/doc/devel/release#go1.20
----
- pkgs/development/compilers/go/1.20.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/compilers/go/1.20.nix b/pkgs/development/compilers/go/1.20.nix
-index dfa88fe6132e..eab91f00294e 100644
---- a/pkgs/development/compilers/go/1.20.nix
-+++ b/pkgs/development/compilers/go/1.20.nix
-@@ -46,11 +46,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "go";
--  version = "1.20.8";
-+  version = "1.20.9";
- 
-   src = fetchurl {
-     url = "https://go.dev/dl/go${finalAttrs.version}.src.tar.gz";
--    hash = "sha256-ONcXFPpSeflyQEUZVtjkfjwbal3ny4QTeUnWK13TGC4=";
-+    hash = "sha256-SSOSA4HNcdaLUndhr++lI+oYxYMbR5UDTIJ+GLaFzc8=";
-   };
- 
-   strictDeps = true;
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
