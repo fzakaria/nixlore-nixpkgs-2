@@ -1,13 +1,13 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cudatoolkit: fix evaluation with Nix 2.3
-Date: Fri, 06 Oct 2023 12:09:23 +0000
-Message-ID: <259365.rc1348636960@nixpkgs.nixlore.dev>
-In-Reply-To: <259365.patch.5144dc266996@nixpkgs.nixlore.dev>
-References: <259365@nixpkgs.nixlore.dev> <259365.patch.5144dc266996@nixpkgs.nixlore.dev>
+Date: Fri, 06 Oct 2023 12:11:27 +0000
+Message-ID: <259365.rc1348638842@nixpkgs.nixlore.dev>
+In-Reply-To: <259365.rc1348636960@nixpkgs.nixlore.dev>
+References: <259365@nixpkgs.nixlore.dev> <259365.rc1348636960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259365#discussion_r1348636960
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259365#discussion_r1348638842
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,6 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -      features = processManifest ./manifests/redistrib_features_${fullCudaVersion}.json;
 > +      features = processManifest "./manifests/redistrib_features_${fullCudaVersion}.json";
 
-```suggestion
-      features = processManifest (./manifests + "/redistrib_features_${fullCudaVersion}.json");
-```
+Done and pushed already :-)
