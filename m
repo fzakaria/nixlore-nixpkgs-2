@@ -1,26 +1,27 @@
-From: "jrseliga" <jrseliga@users.noreply.github.com>
+From: "willbush" <willbush@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] unixODBCDrivers.msodbcsql18: init at 18.1.1.1
-Date: Thu, 05 Oct 2023 20:44:55 +0000
-Message-ID: <197607.c1749615690@nixpkgs.nixlore.dev>
+Date: Fri, 06 Oct 2023 01:30:33 +0000
+Message-ID: <197607.c1749867260@nixpkgs.nixlore.dev>
 In-Reply-To: <197607@nixpkgs.nixlore.dev>
 References: <197607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197607#issuecomment-1749615690
-X-GitHub-Login: jrseliga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197607#issuecomment-1749867260
+X-GitHub-Login: willbush
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SamirTalwar hope I'm not too unfairly hijacking this PR.
+@jrseliga I used to do this in a `flake.nix` to get around the issue. The versions below will have to be updated. I'm not sure if this should be done automatically or not. Someone else will have to comment towards that.
 
-I've installed `unixODBCDrivers.msodbcsql18` and `php80Extensions.pdo_sqlsrv`. However, when attempting to make a connection to the SQL Server I receive:
+```nix
+shellHook = ''
+  # see https://www.systutorials.com/docs/linux/man/7-unixODBC/
+  # Overloads path to unixODBC configuration files. By default equals to '/etc'.
+  export ODBCSYSINI=$(realpath ./)
 
+  echo "[ODBC Driver 17 for SQL Server]" > ./odbcinst.ini
+  echo "Description = ODBC Driver 17 for SQL Server" >> ./odbcinst.ini
+  echo "Driver = ${pkgs.unixODBCDrivers.msodbcsql17}/lib/libmsodbcsql-17.7.so.1.1" >> ./odbcinst.ini
+'';
 ```
-This extension requires the Microsoft ODBC Driver for SQL Server to communicate with SQL Server.
-Access the following URL to download the ODBC Driver for SQL Server for x64: https://go.microsoft.com/fwlink/?LinkId=163712
-```
-
-Is it possible `msodbcsql18` is not being properly registered in `obdcinst.ini` after install?
-
-I'm extremely new to the Nix world, but it looks like there is a [mechanism](https://github.com/NixOS/nixpkgs/blob/75565166d67449ecfbb132d81da9e3a4bef29dc3/nixos/modules/config/unix-odbc-drivers.nix#L24C1-L27) intended for `unixODBCDrivers` to be registered in `odbcinst.ini`?
