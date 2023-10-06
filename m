@@ -1,17 +1,15 @@
-From: "3JlOy-PYCCKUi" <3JlOy-PYCCKUi@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: fix typo instalation -> installation
-Date: Fri, 06 Oct 2023 20:25:44 +0000
-Message-ID: <259441.r1662754580@nixpkgs.nixlore.dev>
-In-Reply-To: <259441@nixpkgs.nixlore.dev>
-References: <259441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] blast-bin: 2.13.0 -> 2.14.1
+Date: Fri, 06 Oct 2023 20:25:57 +0000
+Message-ID: <259418.c1751365842@nixpkgs.nixlore.dev>
+In-Reply-To: <259418@nixpkgs.nixlore.dev>
+References: <259418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259441#pullrequestreview-1662754580
-X-GitHub-Login: 3JlOy-PYCCKUi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259418#issuecomment-1751365842
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: 3JlOy-PYCCKUi <3JlOy-PYCCKUi@users.noreply.github.com>
+Please add `sourceProvenance = with sourceTypes; [ binaryNativeCode ];` to `meta` for this package.
