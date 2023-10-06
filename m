@@ -1,17 +1,23 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "rexxDigital" <rexxDigital@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] protobuf: introduce new upstream versioning scheme
-Date: Fri, 06 Oct 2023 05:46:33 +0000
-Message-ID: <258409.r1661144133@nixpkgs.nixlore.dev>
-In-Reply-To: <258409@nixpkgs.nixlore.dev>
-References: <258409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] reactphysics3d: init at 0.9.0
+Date: Fri, 06 Oct 2023 06:35:09 +0000
+Message-ID: <258555.rc1348300469@nixpkgs.nixlore.dev>
+In-Reply-To: <258555.rc1347645806@nixpkgs.nixlore.dev>
+References: <258555@nixpkgs.nixlore.dev> <258555.rc1347645806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258409#pullrequestreview-1661144133
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258555#discussion_r1348300469
+X-GitHub-Login: rexxDigital
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/reactphysics3d/default.nix b/pkgs/development/libraries/reactphysics3d/default.nix
+> @@ -0,0 +1,22 @@
+> +{ lib, stdenv, fetchFromGitHub, cmake }:
+> +
+> +stdenv.mkDerivation rec {
 
-Reviewed-by: tobim <tobim@users.noreply.github.com>
+> Other than that, lgtm if it builds/works, I'll add an approval once this is fixed.
+
+builds, tested using nixpkgs-review
