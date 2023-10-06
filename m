@@ -1,44 +1,40 @@
-From: "Yureka" <yuka@yuka.dev>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] electron_25: 25.8.4 -> 25.9.0
-Date: Fri, 06 Oct 2023 20:40:15 +0000
-Message-ID: <259457.patch.e3c06b3761a9@nixpkgs.nixlore.dev>
-In-Reply-To: <259457@nixpkgs.nixlore.dev>
-References: <259457@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.losant-rest: 1.19.0 -> 1.19.1
+Date: Fri, 06 Oct 2023 20:40:36 +0000
+Message-ID: <259458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259457/commits/e3c06b3761a981d6f66c5040d37261682bbfeb02
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259458
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/electron/info.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/Losant/losant-rest-python/compare/v1.19.0...v1.19.1
 
-diff --git a/pkgs/development/tools/electron/info.json b/pkgs/development/tools/electron/info.json
-index cdf07f5c54cc..a0801c3d9fa0 100644
---- a/pkgs/development/tools/electron/info.json
-+++ b/pkgs/development/tools/electron/info.json
-@@ -1739,10 +1739,10 @@
-         "deps": {
-             "src/electron": {
-                 "fetcher": "fetchFromGitHub",
--                "hash": "sha256-EILoAkFGLQVEbjO+pumbdI5wLkL5jdKdBS24MGwDV78=",
-+                "hash": "sha256-OVPwnoHyiHcxwixTWu0W2sxkJNRtB7uiXqdEzbzi+Fc=",
-                 "owner": "electron",
-                 "repo": "electron",
--                "rev": "v25.8.4"
-+                "rev": "v25.9.0"
-             },
-             "src": {
-                 "fetcher": "fetchFromGitiles",
-@@ -2537,7 +2537,7 @@
-                 "rev": "78d3966b3c331292ea29ec38661b25df0a245948"
-             }
-         },
--        "version": "25.8.4",
-+        "version": "25.9.0",
-         "modules": "116",
-         "chrome": "114.0.5735.289",
-         "node": "18.15.0",
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/259458
+base-commit: efbbd73736b4222d1fd1a4e6a63c093c5d0af80e
