@@ -1,45 +1,70 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "Ivan Mincik" <ivan.mincik@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] qgis: merge qgis and qgis-ltr packages definitions in to one
-Date: Fri, 06 Oct 2023 20:06:30 +0000
-Message-ID: <259445@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] qgis-ltr: alphabetical ordering of buildInputs
+Date: Fri, 06 Oct 2023 20:06:31 +0000
+Message-ID: <259445.patch.b1bc0af66f48@nixpkgs.nixlore.dev>
+In-Reply-To: <259445@nixpkgs.nixlore.dev>
+References: <259445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259445/commits/b1bc0af66f48a478dd9ac1f6a3c7107b5fd4db40
 X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-QGIS and QGIS-LTR derivations are almost identical. Keeping them in two separate files is adding maintenace overhead and can be the cause of some unnecessary inconsistencies.
-
-This change is merging these derivations together while preserving differences when needed.
-
-- qgis-ltr: alphabetical ordering of buildInputs
-- qgis: merge qgis and qgis-ltr derivations in to one
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259445
-base-commit: 3a60f9bf6335d02ae78b9e96919c6bffb4c5bc60
+ pkgs/applications/gis/qgis/unwrapped-ltr.nix | 30 ++++++++++----------
+ 1 file changed, 15 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/applications/gis/qgis/unwrapped-ltr.nix b/pkgs/applications/gis/qgis/unwrapped-ltr.nix
+index 83be13b95996..24db81a27458 100644
+--- a/pkgs/applications/gis/qgis/unwrapped-ltr.nix
++++ b/pkgs/applications/gis/qgis/unwrapped-ltr.nix
+@@ -102,32 +102,32 @@ in mkDerivation rec {
+   ];
+ 
+   buildInputs = [
+-    openssl
+-    proj
+-    geos
+-    sqlite
+-    gsl
+-    qwt
+     exiv2
+-    protobuf
+     fcgi
++    geos
++    gsl
++    hdf5
+     libspatialindex
+     libspatialite
+-    postgresql
+-    txt2tags
+     libzip
+-    hdf5
+     netcdf
+-    qtbase
+-    qtsensors
++    openssl
++    pdal
++    postgresql
++    proj
++    protobuf
+     qca-qt5
+-    qtkeychain
+     qscintilla
++    qt3d
++    qtbase
++    qtkeychain
+     qtlocation
++    qtsensors
+     qtserialport
+     qtxmlpatterns
+-    qt3d
+-    pdal
++    qwt
++    sqlite
++    txt2tags
+     zstd
+   ] ++ lib.optional withGrass grass
+     ++ lib.optional withWebKit qtwebkit
