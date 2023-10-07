@@ -1,38 +1,42 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_rustc_1.72.1_=E2=86=92_1.73.0?=
-Date: Sat, 07 Oct 2023 12:39:29 +0000
-Message-ID: <259575@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python311Packages.zope-deprecation: 4.4.0 -> 5.0; rename from zope_deprecation
+Date: Sat, 07 Oct 2023 13:00:44 +0000
+Message-ID: <259576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259575
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259576
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: rustc
-- Latest released version: 1.73.0
+## Description of changes
 
-- Current version on the unstable channel: 1.72.0
-- Current version on the stable/release channel: 1.69.0
+Changelog: https://github.com/zopefoundation/zope.deprecation/blob/5.0/CHANGES.rst
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+part of #245383
 
-**Notify maintainers**
-@cstrahan
-@Havvy
-@globin
-@figsoda
-@Mic92
-@tjni
-@winterqt
-@zowoq
+## Things done
 
------
-
-Note for maintainers: Please tag this issue in your PR.
-Note: 1.72.1 is currently on staging-next
-https://nixpk.gs/pr-tracker.html?pr=256310
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/259575
+GitHub: https://github.com/NixOS/nixpkgs/pull/259576
+base-commit: 383b753bba523dc42aa6de9ea8b93b7ccfe75b65
