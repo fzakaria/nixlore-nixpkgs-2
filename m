@@ -1,130 +1,139 @@
-From: "woojiq" <yurii.shymon@gmail.com>
+From: "pimvh" <pimvh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/keyd: add `extraConfig` option
-Date: Sat, 07 Oct 2023 09:07:55 +0000
-Message-ID: <259549.patch.fee1832e8456@nixpkgs.nixlore.dev>
-In-Reply-To: <259549@nixpkgs.nixlore.dev>
-References: <259549@nixpkgs.nixlore.dev>
+Subject: Failure: running taskwarrior (2.6.2) on NixOS Stoat (23.05) results in segmentation fault
+Date: Sat, 07 Oct 2023 09:08:55 +0000
+Message-ID: <259550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259549/commits/fee1832e8456407c706818e92b5f2e44c9509777
-X-GitHub-Login: woojiq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259550
+X-GitHub-Login: pimvh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/hardware/keyd.nix | 32 ++++++++++++++++--------
- nixos/tests/keyd.nix                     | 23 +++++++++++------
- 2 files changed, 36 insertions(+), 19 deletions(-)
+### Describe the bug
 
-diff --git a/nixos/modules/services/hardware/keyd.nix b/nixos/modules/services/hardware/keyd.nix
-index ead2f456a202..724e9b956847 100644
---- a/nixos/modules/services/hardware/keyd.nix
-+++ b/nixos/modules/services/hardware/keyd.nix
-@@ -2,7 +2,6 @@
- with lib;
- let
-   cfg = config.services.keyd;
--  settingsFormat = pkgs.formats.ini { };
- 
-   keyboardOptions = { ... }: {
-     options = {
-@@ -16,7 +15,7 @@ let
-       };
- 
-       settings = mkOption {
--        type = settingsFormat.type;
-+        type = (pkgs.formats.ini { }).type;
-         default = { };
-         example = {
-           main = {
-@@ -37,6 +36,20 @@ let
-           See <https://github.com/rvaiya/keyd> how to configure.
-         '';
-       };
-+
-+      extraConfig = mkOption {
-+        type = types.lines;
-+        default = "";
-+        example = ''
-+          [control+shift]
-+          h = left
-+        '';
-+        description = lib.mdDoc ''
-+          Extra configuration that is appended to the end of the file.
-+          **Do not** write `ids` section here, use a separate option for it.
-+          You can use this option to define compound layers that must always be defined after the layer they are comprised.
-+        '';
-+      };
-     };
-   };
- in
-@@ -85,15 +98,12 @@ in
-     environment.etc = mapAttrs'
-       (name: options:
-         nameValuePair "keyd/${name}.conf" {
--          source = pkgs.runCommand "${name}.conf"
--            {
--              ids = ''
--                [ids]
--                ${concatStringsSep "\n" options.ids}
--              '';
--              passAsFile = [ "ids" ];
--            } ''
--            cat $idsPath <(echo) ${settingsFormat.generate "keyd-${name}.conf" options.settings} >$out
-+          text = ''
-+            [ids]
-+            ${concatStringsSep "\n" options.ids}
-+
-+            ${generators.toINI {} options.settings}
-+            ${options.extraConfig}
-           '';
-         })
-       cfg.keyboards;
-diff --git a/nixos/tests/keyd.nix b/nixos/tests/keyd.nix
-index 1ee08b4101f7..bfc4558b64bb 100644
---- a/nixos/tests/keyd.nix
-+++ b/nixos/tests/keyd.nix
-@@ -26,13 +26,13 @@ let
-   '';
- 
- 
--  mkKeyboardTest = name: { settings, test }: with pkgs.lib; makeTest {
-+  mkKeyboardTest = name: { default, test }: with pkgs.lib; makeTest {
-     inherit name;
- 
-     nodes.machine = {
-       services.keyd = {
-         enable = true;
--        keyboards.default = { inherit settings; };
-+        keyboards = { inherit default; };
-       };
-     };
- 
-@@ -70,13 +70,20 @@ let
- in
- pkgs.lib.mapAttrs mkKeyboardTest {
-   swap-ab_and_ctrl-as-shift = {
--    test.press = [ "a" "ctrl-b" "c" ];
--    test.expect = [ "b" "A" "c" ];
-+    test.press = [ "a" "ctrl-b" "c" "alt_r-h" ];
-+    test.expect = [ "b" "A" "c" "q" ];
- 
--    settings.main = {
--      "a" = "b";
--      "b" = "a";
--      "control" = "oneshot(shift)";
-+    default = {
-+      settings.main = {
-+        "a" = "b";
-+        "b" = "a";
-+        "control" = "oneshot(shift)";
-+        "rightalt" = "layer(rightalt)";
-+      };
-+      extraConfig = ''
-+        [rightalt:G]
-+        h = q
-+      '';
-     };
-   };
- }
+Taskwarrior produces a segmentation fault when run. This happens when the directory specified in the config does not exist. It might be productive to create this directory, but I am not sure how that would be achieved.
+
+After doing triage, this is an upstream issue, which could in some way be solved by Nix, but the best solution is probably upstream.
+
+I'll open an issue there later, and will reference it here.
+
+### Steps To Reproduce
+
+Steps to reproduce the behavior:
+1. build *taskwarrior*
+2. configuration:
+```
+data.location=/home/user/.local/share/task
+```
+3. run the program.
+
+When the path (data.location) exists, it works fine, otherwise:
+```console
+➜ task
+zsh: segmentation fault (core dumped)  task
+```
+I am running zsh here, but the shell does not seem to matter (bash gives same result).
+
+4. Create the directory specific in `data.location`
+3. run program again
+5. it works.
+
+### Expected behavior
+
+The program should run instead, and not seg-fault.
+
+### Additional context
+
+Build log: https://gist.github.com/pimvh/ad763decacb8b9eaccfed984b2d15a49
+
+The build completes fine, and all tests pass. The issue does not occur there, but during run-time.
+
+It looks it might be related to:
+- https://github.com/GothenburgBitFactory/taskwarrior/issues/2708
+- https://github.com/GothenburgBitFactory/taskwarrior/issues/3103 (duplicate)
+
+I've tried debugging the program with gdb, but I am not super familiar with C++ debugging.
+```console
+➜ nix-shell -p taskwarrior gdb
+
+[nix-shell:~/.config/home-manager]$ which task
+/nix/store/wjzarj754yqmsy3jshwzv6fq9sca95vy-taskwarrior-2.6.2/bin/task
+
+[nix-shell:~/.config/home-manager]$ gdb
+GNU gdb (GDB) 13.1
+...
+For help, type "help".
+Type "apropos word" to search for commands related to "word".
+(gdb) file /nix/store/wjzarj754yqmsy3jshwzv6fq9sca95vy-taskwarrior-2.6.2/bin/task
+Reading symbols from /nix/store/wjzarj754yqmsy3jshwzv6fq9sca95vy-taskwarrior-2.6.2/bin/task...
+(No debugging symbols found in /nix/store/wjzarj754yqmsy3jshwzv6fq9sca95vy-taskwarrior-2.6.2/bin/task)
+(gdb) run
+Starting program: /nix/store/wjzarj754yqmsy3jshwzv6fq9sca95vy-taskwarrior-2.6.2/bin/task
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/nix/store/46m4xx889wlhsdj72j38fnlyyvvvvbyb-glibc-2.37-8/lib/libthread_db.so.1".
+
+Program received signal SIGSEGV, Segmentation fault.
+0x0000000000646cf4 in Path::expand(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) ()
+(gdb) bt
+#0  0x0000000000646cf4 in Path::expand(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) ()
+#1  0x000000000064734c in Path::Path(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) ()
+#2  0x00000000006475dd in File::File(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) ()
+#3  0x0000000000647a49 in Directory::Directory(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) ()
+#4  0x000000000064a711 in Directory::create(int) ()
+```
+I've both tried running this package as part of a NixOS configuration, and a Home-manager one, which both did not work. This leads me to the conclusion that something is wrong with the package.
+
+I cannot test it, but it seems to work fine on:
+``` 
+❯ nixos-version
+23.11pre533083.e462c9172c68 (Tapir)
+```
+But not for:
+```
+➜ nixos-version
+23.05.20231003.3b79cc4 (Stoat)
+```
+I've tried both the version from the current unstable (snippet from flake.lock below) and the version from NixOs Stoat (23.05), both on Stoat.
+``` 
+    "nixpkgs-unstable": {
+      "locked": {
+        "lastModified": 1696375444,
+        "narHash": "sha256-Sv0ICt/pXfpnFhTGYTsX6lUr1SljnuXWejYTI2ZqHa4=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "81e8f48ebdecf07aab321182011b067aafc78896",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+
+```
+As mentioned above, the issue occurs due to the path in data.location not being created, and the application not having enough rights to create it.
+
+### Notify maintainers
+
+The maintainers: @marcweber @oxalica
+The file was also edited by: @doronbehar
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.55, NixOS, 23.05 (Stoat), 23.05.20231003.3b79cc4`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.5`
+ - channels(superpim): `"home-manager-23.05.tar.gz"`
+ - nixpkgs: `/nix/store/v4vrwzcjk2aa9nv7l22j157l6v3dd0vn-source`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/259550
