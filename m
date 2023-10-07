@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox Speech Synthesis option should be enabled by default
-Date: Sat, 07 Oct 2023 09:34:09 +0000
-Message-ID: <259497.closed.1696671249@nixpkgs.nixlore.dev>
-In-Reply-To: <259497@nixpkgs.nixlore.dev>
-References: <259497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lnd: 0.16.3-beta -> 0.17.0-beta
+Date: Sat, 07 Oct 2023 09:34:40 +0000
+Message-ID: <259548.merged.1696671280@nixpkgs.nixlore.dev>
+In-Reply-To: <259548@nixpkgs.nixlore.dev>
+References: <259548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259497
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259548
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 88ae8008ae6c8dbbc8215cb48351ca97476db526.
