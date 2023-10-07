@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/tsm-client: migrate to freeform settings (RFC42)
-Date: Sat, 07 Oct 2023 04:34:10 +0000
-Message-ID: <253428.c1751596947@nixpkgs.nixlore.dev>
-In-Reply-To: <253428@nixpkgs.nixlore.dev>
-References: <253428@nixpkgs.nixlore.dev>
+Subject: Re: vscode: How to use fhs with overrideAttrs
+Date: Sat, 07 Oct 2023 23:39:10 +0000
+Message-ID: <253276.c1751865988@nixpkgs.nixlore.dev>
+In-Reply-To: <253276@nixpkgs.nixlore.dev>
+References: <253276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253428#issuecomment-1751596947
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253276#issuecomment-1751865988
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2728
+https://github.com/NixOS/nixpkgs/pull/259654
