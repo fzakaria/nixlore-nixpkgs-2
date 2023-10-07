@@ -1,15 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "felixsanz" <felixsanz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: $SOURCE_DATE_EPOCH is always 1 if `src=` points to a local directory
-Date: Wed, 20 Sep 2023 07:57:16 +0000
-Message-ID: <112595.c1727174851@nixpkgs.nixlore.dev>
-In-Reply-To: <112595@nixpkgs.nixlore.dev>
-References: <112595@nixpkgs.nixlore.dev>
+Subject: Re: Include support for rootless container and user creation in oci-containers
+Date: Sat, 07 Oct 2023 13:21:05 +0000
+Message-ID: <112902.c1751711800@nixpkgs.nixlore.dev>
+In-Reply-To: <112902@nixpkgs.nixlore.dev>
+References: <112902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112595#issuecomment-1727174851
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112902#issuecomment-1751711800
+X-GitHub-Login: felixsanz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not for local directories, but if you're interested in `SOURCE_DATE_EPOCH` you might be interested in https://github.com/NixOS/nixpkgs/pull/256270
+it is not possible to just add an option like `podmanUser: "1000:100";` and use that User inside systemd's generated service file? the `podman run` command will be executed by the user specified in that option
