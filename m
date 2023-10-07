@@ -1,42 +1,75 @@
-From: "mjm" <mjm@users.noreply.github.com>
+From: "Matt Moriarity" <matt@mattmoriarity.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] beeper: 3.71.16 -> 3.80.17
-Date: Sat, 07 Oct 2023 21:32:18 +0000
-Message-ID: <259636@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] beeper: add update script
+Date: Sat, 07 Oct 2023 21:32:19 +0000
+Message-ID: <259636.patch.be596a5aab0c@nixpkgs.nixlore.dev>
+In-Reply-To: <259636@nixpkgs.nixlore.dev>
+References: <259636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259636/commits/be596a5aab0c485cf56da9956a72e305abe3e954
 X-GitHub-Login: mjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Bumping to latest version.
-
-More importantly, I added an update script. It seems like the current version has a somewhat different filename structure than before, so I removed the `${version}` in the construction of the URL in favor of just using exactly what is provided in the `latest-linux.yml`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259636
-base-commit: 5434390aeb974328ab5fd75aa2201f680a158a60
+ .../instant-messengers/beeper/default.nix     | 30 +++++++++++++++++--
+ 1 file changed, 27 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/beeper/default.nix b/pkgs/applications/networking/instant-messengers/beeper/default.nix
+index c523b59fb199..30e78a7652dd 100644
+--- a/pkgs/applications/networking/instant-messengers/beeper/default.nix
++++ b/pkgs/applications/networking/instant-messengers/beeper/default.nix
+@@ -1,10 +1,20 @@
+-{ lib, fetchurl, mkDerivation, appimageTools, libsecret, makeWrapper }:
++{ lib
++, fetchurl
++, mkDerivation
++, appimageTools
++, libsecret
++, makeWrapper
++, writeShellApplication
++, curl
++, yq
++, common-updater-scripts
++}:
+ let
+   pname = "beeper";
+   version = "3.71.16";
+   name = "${pname}-${version}";
+   src = fetchurl {
+-    url = "https://download.todesktop.com/2003241lzgn20jd/beeper-${version}.AppImage";
++    url = "https://download.todesktop.com/2003241lzgn20jd/beeper-3.71.16.AppImage";
+     hash = "sha256-Ho5zFmhNzkOmzo/btV+qZfP2GGx5XvV/1JncEKlH4vc=";
+   };
+   appimage = appimageTools.wrapType2 {
+@@ -16,7 +26,7 @@ let
+   };
+ in
+ mkDerivation rec {
+-  inherit name pname;
++  inherit name pname version;
+ 
+   src = appimage;
+ 
+@@ -44,6 +54,20 @@ mkDerivation rec {
+     runHook postInstall
+   '';
+ 
++  passthru = {
++    updateScript = lib.getExe (writeShellApplication {
++      name = "update-beeper";
++      runtimeInputs = [ curl yq common-updater-scripts ];
++      text = ''
++        set -o errexit
++        latestLinux="$(curl -s https://download.todesktop.com/2003241lzgn20jd/latest-linux.yml)"
++        version="$(echo "$latestLinux" | yq -r .version)"
++        filename="$(echo "$latestLinux" | yq -r '.files[] | .url | select(. | endswith(".AppImage"))')"
++        update-source-version beeper "$version" "" "https://download.todesktop.com/2003241lzgn20jd/$filename" --source-key=src.src
++      '';
++    });
++  };
++
+   meta = with lib; {
+     description = "Universal chat app.";
+     longDescription = ''
