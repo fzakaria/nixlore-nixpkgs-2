@@ -1,27 +1,27 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "mbalatsko" <mbalatsko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] onedriver: init at 0.13.0-2
-Date: Sat, 07 Oct 2023 19:15:22 +0000
-Message-ID: <255640.rc1349563802@nixpkgs.nixlore.dev>
-In-Reply-To: <255640.patch.82284b1600ab@nixpkgs.nixlore.dev>
-References: <255640@nixpkgs.nixlore.dev> <255640.patch.82284b1600ab@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.gluonts: init at 0.13.5
+Date: Sat, 07 Oct 2023 19:42:42 +0000
+Message-ID: <255682.rc1349566393@nixpkgs.nixlore.dev>
+In-Reply-To: <255682.rc1334965167@nixpkgs.nixlore.dev>
+References: <255682@nixpkgs.nixlore.dev> <255682.rc1334965167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255640#discussion_r1349563802
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255682#discussion_r1349566393
+X-GitHub-Login: mbalatsko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/onedriver/default.nix b/pkgs/applications/networking/onedriver/default.nix
-> @@ -0,0 +1,56 @@
+> diff --git a/pkgs/development/python-modules/cpflows/default.nix b/pkgs/development/python-modules/cpflows/default.nix
+> @@ -0,0 +1,78 @@
 > [...]
-> +, glib
-> +, fuse
-> +, installShellFiles
-> +}:
+> +    rev = "96307119fe734c3226b0f685ddaf10f0004fb177"; # gluonts-dependency branch head
+> +    hash = "sha256-VtDDjpOv85GbBqv0wyyw4A4XOV+8aoLz8XGM0IB2Fec=";
+> +  };
 > +
-> +buildGoModule rec {
-> +  pname = "onedriver";
-> +  version = "0.13.0-2";
+> +  patches = [
+> +    ./fix-dependencies.patch
+> +  ];
+> +
 
-[v0.14.0](https://github.com/jstaf/onedriver/releases/tag/v0.14.0) is out. It makes sense to package this directly.
+Fixed
