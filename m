@@ -1,66 +1,55 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `python310Packages.cupy` build failure on x86_64-linux as of `400bf6db`
-Date: Sat, 07 Oct 2023 01:09:33 +0000
-Message-ID: <259494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] open-interpreter: 0.1.4 -> 0.1.7
+Date: Sat, 07 Oct 2023 01:14:19 +0000
+Message-ID: <259493.c1751542352@nixpkgs.nixlore.dev>
+In-Reply-To: <259493@nixpkgs.nixlore.dev>
+References: <259493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259494
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259493#issuecomment-1751542352
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Result of `nixpkgs-review pr 259493` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-## Issue description
-Build of `python310Packages.cupy` failed on x86_64-linux as of 400bf6dbad094788320b03df4ecac1330fb90ba8. This is currently breaking `python3Packages.einops`.
+  2 packages built:
 
+- open-interpreter
+- open-interpreter.dist
+```bash
+❯ ./results/open-interpreter/bin/interpreter -h
+usage: interpreter [-h] [-s SYSTEM_MESSAGE] [-l] [-y] [-d] [-m MODEL] [-t TEMPERATURE] [-c CONTEXT_WINDOW] [-x MAX_TOKENS] [-b MAX_BUDGET] [-ab API_BASE] [-ak API_KEY]
+                   [-safe {off,ask,auto}] [--config] [--conversations] [-f] [--version]
+
+Open Interpreter
+
+options:
+  -h, --help            show this help message and exit
+  -s SYSTEM_MESSAGE, --system_message SYSTEM_MESSAGE
+                        prompt / custom instructions for the language model
+  -l, --local           run in local mode
+  -y, --auto_run        automatically run the interpreter
+  -d, --debug_mode      run in debug mode
+  -m MODEL, --model MODEL
+                        model to use for the language model
+  -t TEMPERATURE, --temperature TEMPERATURE
+                        optional temperature setting for the language model
+  -c CONTEXT_WINDOW, --context_window CONTEXT_WINDOW
+                        optional context window size for the language model
+  -x MAX_TOKENS, --max_tokens MAX_TOKENS
+                        optional maximum number of tokens for the language model
+  -b MAX_BUDGET, --max_budget MAX_BUDGET
+                        optionally set the max budget (in USD) for your llm calls
+  -ab API_BASE, --api_base API_BASE
+                        optionally set the API base URL for your llm calls (this will override environment variables)
+  -ak API_KEY, --api_key API_KEY
+                        optionally set the API key for your llm calls (this will override environment variables)
+  -safe {off,ask,auto}, --safe_mode {off,ask,auto}
+                        optionally enable safety mechanisms like code scanning; valid options are off, ask, and auto
+  --config              open config.yaml file in text editor
+  --conversations       list conversations to resume
+  -f, --fast            (depracated) runs `interpreter --model gpt-3.5-turbo`
+  --version             get Open Interpreter's version number
 ```
-error: builder for '/nix/store/5wfwsi29l4ansnf76hivdx3dgy3amqnc-python3.10-cupy-12.2.0.drv' failed with exit code 1;
-       last 10 log lines:
-       >   File "/build/cupy-12.2.0/install/cupy_builder/_compiler.py", line 206, in compile
-       >     self._compile_unix_nvcc(obj, src, ext)
-       >   File "/build/cupy-12.2.0/install/cupy_builder/_compiler.py", line 227, in _compile_unix_nvcc
-       >     self.spawn(compiler_so + base_opts + cc_args + [src, '-o', obj] +
-       >   File "/build/cupy-12.2.0/install/cupy_builder/_compiler.py", line 197, in spawn
-       >     subprocess.check_call(commands)
-       >   File "/nix/store/pzf6dnxg8gf04xazzjdwarm7s03cbrgz-python3-3.10.12/lib/python3.10/subprocess.py", line 369, in check_call
-       >     raise CalledProcessError(retcode, cmd)
-       > subprocess.CalledProcessError: Command '['/nix/store/izaqzlav74p7q86bjwk8201wab14q4cs-cudatoolkit-11.8.0/bin/nvcc', '-D_FORCE_INLINES=1', '-DCUPY_CUB_VERSION_CODE=101501', '-DCUPY_JITIFY_VERSION_CODE=-1', '-I/nix/store/izaqzlav74p7q86bjwk8201wab14q4cs-cudatoolkit-11.8.0/include/cub', '-I/build/cupy-12.2.0/cupy/_core/include', '-I/nix/store/izaqzlav74p7q86bjwk8201wab14q4cs-cudatoolkit-11.8.0/include', '-c', 'cupy/cuda/cupy_thrust.cu', '-o', 'build/temp.device_objects/cupy/cuda/cupy_thrust.cu.o', '--generate-code=arch=compute_35,code=sm_35', '--generate-code=arch=compute_37,code=sm_37', '--generate-code=arch=compute_50,code=sm_50', '--generate-code=arch=compute_52,code=sm_52', '--generate-code=arch=compute_60,code=sm_60', '--generate-code=arch=compute_61,code=sm_61', '--generate-code=arch=compute_70,code=sm_70', '--generate-code=arch=compute_75,code=sm_75', '--generate-code=arch=compute_80,code=sm_80', '--generate-code=arch=compute_86,code=sm_86', '--generate-code=arch=compute_89,code=sm_89', '--generate-code=arch=compute_90,code=sm_90', '--generate-code=arch=compute_90,code=compute_90', '-Xfatbin=-compress-all', '-O2', '--compiler-options="-fPIC"', '--std=c++14', '-t2', '-Xcompiler=-fno-gnu-unique']' returned non-zero exit status 255.
-       > /nix/store/3pfjacvdg9f491lfqc9qb2d0nknx73fb-stdenv-linux/setup: line 1596: pop_var_context: head of shell_variables not a function context
-       For full logs, run 'nix log /nix/store/5wfwsi29l4ansnf76hivdx3dgy3amqnc-python3.10-cupy-12.2.0.drv'.
-error: 1 dependencies of derivation '/nix/store/b8z8flnrap15f74capcm1vkl2k3sr5fr-python3.10-chainer-7.8.1.post1.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/npdy0y9wh56r6r9qr238wzmvmi8i68bi-python3.10-einops-0.6.0.drv' failed to build
-```
-
-[full build log](https://github.com/samuela/nixpkgs-upkeep/actions/runs/6437639567)
-
-python3Packages.einops maintainers cc: @yl3dy
-python310Packages.cupy maintainers cc: @hyphon81
-Other cc: n/a
-
-### Steps to reproduce
-1. Checkout nixpkgs at commit 400bf6dbad094788320b03df4ecac1330fb90ba8
-2. Run `nix-build -A python310Packages.cupy`
-
-## Technical details
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 6.2.0-1012-azure, Ubuntu, 22.04.3 LTS (Jammy Jellyfish), nobuild`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.16.1`
- - nixpkgs: `/nix/store/lymb2q2p7jimrs1pfg7zdbdw9ka1p2fl-source`
-```
-
-Contents of `~/.config/nixpkgs/config.nix`:
-```
-{ allowUnfree = true; cudaSupport = true; cudaCapabilities = ["8.0"]; }
-```
-
-## Misc.
-This issue was automatically generated by [nixpkgs-upkeep](https://github.com/samuela/nixpkgs-upkeep).
-- [CI workflow](https://github.com/samuela/nixpkgs-upkeep/actions/runs/6437639567) that created this issue.
-- Internal tags: 8746504016425067243 -8675802148312855261
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/259494
