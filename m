@@ -1,16 +1,15 @@
-From: "NorfairKing" <NorfairKing@users.noreply.github.com>
+From: "bouchardm" <bouchardm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: automatically generate completion for haskell packages with optparse-applicative
-Date: Wed, 04 Oct 2023 10:58:28 +0000
-Message-ID: <147722.c1746637178@nixpkgs.nixlore.dev>
-In-Reply-To: <147722@nixpkgs.nixlore.dev>
-References: <147722@nixpkgs.nixlore.dev>
+Subject: Re: VBoxClient --vmsvga fails
+Date: Sat, 07 Oct 2023 23:33:13 +0000
+Message-ID: <147971.c1751859600@nixpkgs.nixlore.dev>
+In-Reply-To: <147971@nixpkgs.nixlore.dev>
+References: <147971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147722#issuecomment-1746637178
-X-GitHub-Login: NorfairKing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147971#issuecomment-1751859600
+X-GitHub-Login: bouchardm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this might accidentally companion libraries for optparse-applicative that don't provide a binary.
-Or packages that have optparse-applicative as a now-obsolete dependency.
+`services.xserver.displayManager.gdm.enable = false` also fix it for me (on a fresh nixos 23.05 install)
