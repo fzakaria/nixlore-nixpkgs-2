@@ -1,30 +1,17 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-lambda: 0.18.1 -> 0.21.1
-Date: Sat, 07 Oct 2023 07:15:37 +0000
-Message-ID: <259528.rc1349477801@nixpkgs.nixlore.dev>
-In-Reply-To: <259528.patch.d48011b75d56@nixpkgs.nixlore.dev>
-References: <259528@nixpkgs.nixlore.dev> <259528.patch.d48011b75d56@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] go_1_20: 1.20.8 -> 1.20.9
+Date: Sat, 07 Oct 2023 07:16:46 +0000
+Message-ID: <259516.c1751631847@nixpkgs.nixlore.dev>
+In-Reply-To: <259516@nixpkgs.nixlore.dev>
+References: <259516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259528#discussion_r1349477801
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259516#issuecomment-1751631847
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rust/cargo-lambda/default.nix b/pkgs/development/tools/rust/cargo-lambda/default.nix
-> @@ -14,13 +14,13 @@
-> [...]
-> +  version = "0.21.1";
->  
->    src = fetchFromGitHub {
->      owner = pname;
->      repo = pname;
->      rev = "v${version}";
-> -    sha256 = "sha256-un+GQflxhMHCMH5UEeUVsYx59ryn7MR4ApooeOuhccc=";
-> +    sha256 = "sha256-QlTAYfd0taXfK370nzqictwK7bZ4bnh1oPBJKZzhnMo=";
+Considering this as the same commit that qbit and kalbasit had already approved.
 
-non-blocking
-```suggestion
-    hash = "sha256-QlTAYfd0taXfK370nzqictwK7bZ4bnh1oPBJKZzhnMo=";
-```
+Merging into staging-next since main branch would be a mass rebuild and on staging-next/staging a small rebuild, staging-next should make it to the main branch in a shorter timespan than staging.
