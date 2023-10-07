@@ -1,39 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ppenguin" <ppenguin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.django-auth-ldap: 4.5.0 -> 4.6.0
-Date: Sat, 07 Oct 2023 14:51:58 +0000
-Message-ID: <259587.patch.513329eee1ed@nixpkgs.nixlore.dev>
-In-Reply-To: <259587@nixpkgs.nixlore.dev>
-References: <259587@nixpkgs.nixlore.dev>
+Subject: `users.users.<name>.autoSubUidGidRange = true` creates overlapping Ids for normal and system users
+Date: Sat, 07 Oct 2023 15:08:09 +0000
+Message-ID: <259588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259587/commits/513329eee1ed7302052f5b4e5a6d60ad6f9400da
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259588
+X-GitHub-Login: ppenguin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/django-auth-ldap/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/python-modules/django-auth-ldap/default.nix b/pkgs/development/python-modules/django-auth-ldap/default.nix
-index 89432c28198c..3fa84658b6d0 100644
---- a/pkgs/development/python-modules/django-auth-ldap/default.nix
-+++ b/pkgs/development/python-modules/django-auth-ldap/default.nix
-@@ -17,14 +17,14 @@
- 
- buildPythonPackage rec {
-   pname = "django-auth-ldap";
--  version = "4.5.0";
-+  version = "4.6.0";
-   format = "pyproject";
- 
-   disabled = isPy27;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-B6L+NbQCUIluErjWLROW0eQ3AEYwNwN2BJPOzXkfqI8=";
-+    hash = "sha256-muK/h/m2Nnts/ZSgRRiWy8co5UAO2By/vVjOdDwJCaI=";
-   };
- 
-   nativeBuildInputs = [
+Setting `users.users.<name>.autoSubUidGidRange = true` for a few normal and a few system users creates overlapping Ids, where it appears that the "counter" starts at the beginning for the system and normal user category.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Set `users.users.<name>.autoSubUidGidRange = true` for a few normal users
+2. Set `users.users.<name>.autoSubUidGidRange = true` for a few system users
+3. Observe overlapping IDs in `/etc/sub*id`
+
+### Expected behavior
+
+ID ranges count linearly to avoid overlap, considering both system and normal users the same.
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.5.5-zen1, NixOS, 23.11 (Tapir), 23.11.20231004.7131f3c`
+ - multi-user?: `yes`
+ - sandbox: `relaxed`
+ - version: `nix-env (Nix) 2.17.0`
+ - nixpkgs: `/nix/store/hcdnrkjkrm30lg62aakdiah076iwjxhl-9gzb6bb0ghi5njm63sghyl7ia47n1ncn-source`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/259588
