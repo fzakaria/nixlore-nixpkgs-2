@@ -1,257 +1,250 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] openjdk: refactor meta on darwin
-Date: Sat, 07 Oct 2023 19:52:42 +0000
-Message-ID: <259622.patch.725145104997@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] openjdk: generalize platforms for zulu builds
+Date: Sat, 07 Oct 2023 19:52:43 +0000
+Message-ID: <259622.patch.e075853151b4@nixpkgs.nixlore.dev>
 In-Reply-To: <259622@nixpkgs.nixlore.dev>
 References: <259622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259622/commits/7251451049971ba332507d84dcba7b9ff310a123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259622/commits/e075853151b4bb579beecd5946719ef3327f672f
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../compilers/openjdk/darwin/11.nix            |  5 ++---
- .../compilers/openjdk/darwin/16.nix            |  5 ++---
- .../compilers/openjdk/darwin/17.nix            |  5 ++---
- .../compilers/openjdk/darwin/18.nix            |  5 ++---
- .../compilers/openjdk/darwin/19.nix            |  5 ++---
- .../compilers/openjdk/darwin/20.nix            |  5 ++---
- .../development/compilers/openjdk/darwin/8.nix |  5 ++---
- .../compilers/openjdk/darwin/common.nix        | 18 ++++++++++++++++--
- .../compilers/openjdk/darwin/meta.nix          |  4 ----
- 9 files changed, 30 insertions(+), 27 deletions(-)
- delete mode 100644 pkgs/development/compilers/openjdk/darwin/meta.nix
+ .../compilers/openjdk/darwin/11.nix            |  4 +---
+ .../compilers/openjdk/darwin/16.nix            |  4 +---
+ .../compilers/openjdk/darwin/17.nix            |  4 +---
+ .../compilers/openjdk/darwin/18.nix            |  4 +---
+ .../compilers/openjdk/darwin/19.nix            |  4 +---
+ .../compilers/openjdk/darwin/20.nix            |  4 +---
+ .../development/compilers/openjdk/darwin/8.nix |  4 +---
+ .../compilers/openjdk/darwin/common.nix        | 18 +++++++++++++++---
+ 8 files changed, 22 insertions(+), 24 deletions(-)
 
 diff --git a/pkgs/development/compilers/openjdk/darwin/11.nix b/pkgs/development/compilers/openjdk/darwin/11.nix
-index d4785e4308ac..4d64d887c498 100644
+index 4d64d887c498..03880066f890 100644
 --- a/pkgs/development/compilers/openjdk/darwin/11.nix
 +++ b/pkgs/development/compilers/openjdk/darwin/11.nix
-@@ -1,13 +1,12 @@
- { callPackage
- , enableJavaFX ? false
--, stdenv
- , ...
+@@ -4,11 +4,10 @@
  }@args:
  
  callPackage ./common.nix ({
-   # Details from https://www.azul.com/downloads/?version=java-11-lts&os=macos&package=jdk
+-  # Details from https://www.azul.com/downloads/?version=java-11-lts&os=macos&package=jdk
++  # Details from https://www.azul.com/downloads/?version=java-11-lts&package=jdk
    # Note that the latest build may differ by platform
--  dist = {
-+  dists = {
+   dists = {
      x86_64-darwin = {
-       arch = "x64";
+-      arch = "x64";
        zuluVersion = "11.66.15";
-@@ -25,5 +24,5 @@ callPackage ./common.nix ({
-         if enableJavaFX then "sha256-VoZo34SCUU+HHnTl6iLe0QBC+4VDkPP14N98oqSg9EQ="
-         else "sha256-djK8Kfikt9SSuT87x1p7YWMIlNuF0TZFYDWrKiTTiIU=";
+       jdkVersion = "11.0.20";
+       hash =
+@@ -17,7 +16,6 @@ callPackage ./common.nix ({
      };
--  }."${stdenv.hostPlatform.system}";
-+  };
- } // builtins.removeAttrs args [ "callPackage" ])
+ 
+     aarch64-darwin = {
+-      arch = "aarch64";
+       zuluVersion = "11.66.15";
+       jdkVersion = "11.0.20";
+       hash =
 diff --git a/pkgs/development/compilers/openjdk/darwin/16.nix b/pkgs/development/compilers/openjdk/darwin/16.nix
-index 80d80c4ebf6f..cb44fb6c9978 100644
+index cb44fb6c9978..941a7e8d64f9 100644
 --- a/pkgs/development/compilers/openjdk/darwin/16.nix
 +++ b/pkgs/development/compilers/openjdk/darwin/16.nix
-@@ -1,13 +1,12 @@
- { callPackage
- , enableJavaFX ? false
--, stdenv
- , ...
+@@ -4,11 +4,10 @@
  }@args:
  
  callPackage ./common.nix ({
-   # Details from https://www.azul.com/downloads/?version=java-16-sts&os=macos&package=jdk
+-  # Details from https://www.azul.com/downloads/?version=java-16-sts&os=macos&package=jdk
++  # Details from https://www.azul.com/downloads/?version=java-16-sts&package=jdk
    # Note that the latest build may differ by platform
--  dist = {
-+  dists = {
+   dists = {
      x86_64-darwin = {
-       arch = "x64";
+-      arch = "x64";
        zuluVersion = "16.32.15";
-@@ -25,5 +24,5 @@ callPackage ./common.nix ({
-         if enableJavaFX then "sha256-QuyhIAxUY3Vv1adGihW+LIsXtpDX2taCmFsMFj9o5vs="
-         else "sha256-3bUfDcLLyahLeURFAgLAVapBZHvqtam8GHbWTA6MQog=";
+       jdkVersion = "16.0.2";
+       hash =
+@@ -17,7 +16,6 @@ callPackage ./common.nix ({
      };
--  }."${stdenv.hostPlatform.system}";
-+  };
- } // builtins.removeAttrs args [ "callPackage" ])
+ 
+     aarch64-darwin = {
+-      arch = "aarch64";
+       zuluVersion = "16.32.15";
+       jdkVersion = "16.0.2";
+       hash =
 diff --git a/pkgs/development/compilers/openjdk/darwin/17.nix b/pkgs/development/compilers/openjdk/darwin/17.nix
-index 01750e39fe1d..0a4b05bcbcaf 100644
+index 0a4b05bcbcaf..7d1ec7cf473f 100644
 --- a/pkgs/development/compilers/openjdk/darwin/17.nix
 +++ b/pkgs/development/compilers/openjdk/darwin/17.nix
-@@ -1,13 +1,12 @@
- { callPackage
- , enableJavaFX ? false
--, stdenv
- , ...
+@@ -4,11 +4,10 @@
  }@args:
  
  callPackage ./common.nix ({
-   # Details from https://www.azul.com/downloads/?version=java-17-lts&os=macos&package=jdk
+-  # Details from https://www.azul.com/downloads/?version=java-17-lts&os=macos&package=jdk
++  # Details from https://www.azul.com/downloads/?version=java-17-lts&package=jdk
    # Note that the latest build may differ by platform
--  dist = {
-+  dists = {
+   dists = {
      x86_64-darwin = {
-       arch = "x64";
+-      arch = "x64";
        zuluVersion = "17.44.53";
-@@ -25,5 +24,5 @@ callPackage ./common.nix ({
-         if enableJavaFX then "sha256-udYW3nOADclWqVcVtS9dgjSY0w6xf2nsBpLzPmQCYlI="
-         else "sha256-MUsEVo7Arps2ugPJy9Qq3J4SZfdGeJI7GSl9ZuuE3Mo=";
+       jdkVersion = "17.0.8.1";
+       hash =
+@@ -17,7 +16,6 @@ callPackage ./common.nix ({
      };
--  }."${stdenv.hostPlatform.system}";
-+  };
- } // builtins.removeAttrs args [ "callPackage" ])
+ 
+     aarch64-darwin = {
+-      arch = "aarch64";
+       zuluVersion = "17.44.53";
+       jdkVersion = "17.0.8.1";
+       hash =
 diff --git a/pkgs/development/compilers/openjdk/darwin/18.nix b/pkgs/development/compilers/openjdk/darwin/18.nix
-index 00ee57628441..5a0f07d22faf 100644
+index 5a0f07d22faf..cbee8ac6e5bd 100644
 --- a/pkgs/development/compilers/openjdk/darwin/18.nix
 +++ b/pkgs/development/compilers/openjdk/darwin/18.nix
-@@ -1,13 +1,12 @@
- { callPackage
- , enableJavaFX ? false
--, stdenv
- , ...
+@@ -4,11 +4,10 @@
  }@args:
  
  callPackage ./common.nix ({
-   # Details from https://www.azul.com/downloads/?version=java-18-sts&os=macos&package=jdk
+-  # Details from https://www.azul.com/downloads/?version=java-18-sts&os=macos&package=jdk
++  # Details from https://www.azul.com/downloads/?version=java-18-sts&package=jdk
    # Note that the latest build may differ by platform
--  dist = {
-+  dists = {
+   dists = {
      x86_64-darwin = {
-       arch = "x64";
+-      arch = "x64";
        zuluVersion = "18.32.13";
-@@ -25,5 +24,5 @@ callPackage ./common.nix ({
-         if enableJavaFX then "sha256-tNx0a1u9iamcN9VFOJ3eqDEA6C204dtIBJZvuAH2Vjk="
-         else "sha256-jAZDgxtWMq/74yKAxA69oOU0C9nXvKG5MjmZLsK04iM=";
+       jdkVersion = "18.0.2.1";
+       hash =
+@@ -17,7 +16,6 @@ callPackage ./common.nix ({
      };
--  }."${stdenv.hostPlatform.system}";
-+  };
- } // builtins.removeAttrs args [ "callPackage" ])
+ 
+     aarch64-darwin = {
+-      arch = "aarch64";
+       zuluVersion = "18.32.13";
+       jdkVersion = "18.0.2.1";
+       hash =
 diff --git a/pkgs/development/compilers/openjdk/darwin/19.nix b/pkgs/development/compilers/openjdk/darwin/19.nix
-index f8611517bdca..d7a8bb1c3c94 100644
+index d7a8bb1c3c94..28dbf5887616 100644
 --- a/pkgs/development/compilers/openjdk/darwin/19.nix
 +++ b/pkgs/development/compilers/openjdk/darwin/19.nix
-@@ -1,13 +1,12 @@
- { callPackage
- , enableJavaFX ? false
--, stdenv
- , ...
+@@ -4,11 +4,10 @@
  }@args:
  
  callPackage ./common.nix ({
-   # Details from https://www.azul.com/downloads/?version=java-19-sts&os=macos&package=jdk
+-  # Details from https://www.azul.com/downloads/?version=java-19-sts&os=macos&package=jdk
++  # Details from https://www.azul.com/downloads/?version=java-19-sts&package=jdk
    # Note that the latest build may differ by platform
--  dist = {
-+  dists = {
+   dists = {
      x86_64-darwin = {
-       arch = "x64";
+-      arch = "x64";
        zuluVersion = if enableJavaFX then "19.32.15" else "19.32.13";
-@@ -25,5 +24,5 @@ callPackage ./common.nix ({
-         if enableJavaFX then "sha256-/R2rrcBr64qPGEtvhruXBhPwnvurt/hiR1ICzZAdYxE="
-         else "sha256-F30FjZaLL756X/Xs6xjNwW9jds4pEATxoxOeeLL7Y5E=";
+       jdkVersion = "19.0.2";
+       hash =
+@@ -17,7 +16,6 @@ callPackage ./common.nix ({
      };
--  }."${stdenv.hostPlatform.system}";
-+  };
- } // builtins.removeAttrs args [ "callPackage" ])
+ 
+     aarch64-darwin = {
+-      arch = "aarch64";
+       zuluVersion = if enableJavaFX then "19.32.15" else "19.32.13";
+       jdkVersion = "19.0.2";
+       hash =
 diff --git a/pkgs/development/compilers/openjdk/darwin/20.nix b/pkgs/development/compilers/openjdk/darwin/20.nix
-index f414b4fad26a..4d21e52b9602 100644
+index 4d21e52b9602..38083a881f51 100644
 --- a/pkgs/development/compilers/openjdk/darwin/20.nix
 +++ b/pkgs/development/compilers/openjdk/darwin/20.nix
-@@ -1,13 +1,12 @@
- { callPackage
- , enableJavaFX ? false
--, stdenv
- , ...
+@@ -4,11 +4,10 @@
  }@args:
  
  callPackage ./common.nix ({
-   # Details from https://www.azul.com/downloads/?version=java-19-sts&os=macos&package=jdk
+-  # Details from https://www.azul.com/downloads/?version=java-19-sts&os=macos&package=jdk
++  # Details from https://www.azul.com/downloads/?version=java-20-sts&package=jdk
    # Note that the latest build may differ by platform
--  dist = {
-+  dists = {
+   dists = {
      x86_64-darwin = {
-       arch = "x64";
+-      arch = "x64";
        zuluVersion = "20.32.11";
-@@ -25,5 +24,5 @@ callPackage ./common.nix ({
-         if enableJavaFX then "sha256-iPQzZS4CwaoqT8cSzg4kWCT1OyGBSJLq+NETcbucLo4="
-         else "sha256-15uNZ6uMfSASV3QU2q2oA/jBk2PCHOfSjn1GY7/7qIY=";
+       jdkVersion = "20.0.2";
+       hash =
+@@ -17,7 +16,6 @@ callPackage ./common.nix ({
      };
--  }."${stdenv.hostPlatform.system}";
-+  };
- } // builtins.removeAttrs args [ "callPackage" ])
+ 
+     aarch64-darwin = {
+-      arch = "aarch64";
+       zuluVersion = "20.32.11";
+       jdkVersion = "20.0.2";
+       hash =
 diff --git a/pkgs/development/compilers/openjdk/darwin/8.nix b/pkgs/development/compilers/openjdk/darwin/8.nix
-index f2648b35db55..d6379dc60b65 100644
+index d6379dc60b65..b42681999cf7 100644
 --- a/pkgs/development/compilers/openjdk/darwin/8.nix
 +++ b/pkgs/development/compilers/openjdk/darwin/8.nix
-@@ -1,13 +1,12 @@
- { callPackage
- , enableJavaFX ? false
--, stdenv
- , ...
+@@ -4,11 +4,10 @@
  }@args:
  
  callPackage ./common.nix ({
-   # Details from https://www.azul.com/downloads/?version=java-8-lts&os=macos&package=jdk
+-  # Details from https://www.azul.com/downloads/?version=java-8-lts&os=macos&package=jdk
++  # Details from https://www.azul.com/downloads/?version=java-8-lts&package=jdk
    # Note that the latest build may differ by platform
--  dist = {
-+  dists = {
+   dists = {
      x86_64-darwin = {
-       arch = "x64";
+-      arch = "x64";
        zuluVersion = "8.72.0.17";
-@@ -25,5 +24,5 @@ callPackage ./common.nix ({
-         if enableJavaFX then "sha256-FkQ+0MzSZWUzc/HmiDVZEHGOrdKAVCdK5pm9wXXzzaU="
-         else "sha256-rN5AI4xAWppE4kJlzMod0JmGyHdHjTXYtx8/wOW6CFk=";
+       jdkVersion = "8.0.382";
+       hash =
+@@ -17,7 +16,6 @@ callPackage ./common.nix ({
      };
--  }."${stdenv.hostPlatform.system}";
-+  };
- } // builtins.removeAttrs args [ "callPackage" ])
+ 
+     aarch64-darwin = {
+-      arch = "aarch64";
+       zuluVersion = "8.72.0.17";
+       jdkVersion = "8.0.382";
+       hash =
 diff --git a/pkgs/development/compilers/openjdk/darwin/common.nix b/pkgs/development/compilers/openjdk/darwin/common.nix
-index ed1778bcecc2..e5fea19c0d30 100644
+index e5fea19c0d30..89ac0718ec28 100644
 --- a/pkgs/development/compilers/openjdk/darwin/common.nix
 +++ b/pkgs/development/compilers/openjdk/darwin/common.nix
-@@ -4,9 +4,12 @@
- , unzip
- , setJavaClassPath
- , enableJavaFX ? false
--, dist
-+, dists
- }:
- let
-+  dist = dists.${stdenv.hostPlatform.system}
-+    or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+@@ -10,6 +10,18 @@ let
+   dist = dists.${stdenv.hostPlatform.system}
+     or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+ 
++  arch = {
++    "aarch64" = "aarch64";
++    "x86_64" = "x64";
++  }.${stdenv.hostPlatform.parsed.cpu.name}
++    or (throw "Unsupported architecture: ${stdenv.hostPlatform.parsed.cpu.name}");
++
++  platform = {
++    "darwin" = "macosx";
++    "linux" = "linux";
++  }.${stdenv.hostPlatform.parsed.kernel.name}
++    or (throw "Unsupported platform: ${stdenv.hostPlatform.parsed.kernel.name}");
 +
    jce-policies = fetchurl {
      url = "https://web.archive.org/web/20211126120343/http://cdn.azul.com/zcek/bin/ZuluJCEPolicies.zip";
      hash = "sha256-gCGii4ysQbRPFCH9IQoKCCL8r4jWLS5wo1sv9iioZ1o=";
-@@ -69,7 +72,18 @@ let
-       home = jdk;
-     };
+@@ -24,7 +36,7 @@ let
+     version = dist.jdkVersion;
  
--    meta = import ./meta.nix lib version;
-+    meta = (import ../../openjdk/meta.nix lib version) // {
-+      description = "Certified builds of OpenJDK";
-+      longDescription = ''
-+        Certified builds of OpenJDK that can be deployed across multiple
-+        operating systems, containers, hypervisors and Cloud platforms.
-+      '';
-+      homepage = "https://www.azul.com/products/zulu/";
-+      mainProgram = "java";
-+      maintainers = [ ];
-+      platforms = builtins.attrNames dists;
-+      sourceProvenance = with lib.sourceTypes; [ binaryBytecode binaryNativeCode ];
-+    };
-   };
- in
- jdk
-diff --git a/pkgs/development/compilers/openjdk/darwin/meta.nix b/pkgs/development/compilers/openjdk/darwin/meta.nix
-deleted file mode 100644
-index f07a7f38a45b..000000000000
---- a/pkgs/development/compilers/openjdk/darwin/meta.nix
-+++ /dev/null
-@@ -1,4 +0,0 @@
--lib: version: (removeAttrs (import ../meta.nix lib version) [ "maintainers" ]) // {
--  platforms = lib.platforms.darwin;
--  homepage = "https://www.azul.com/";
--}
+     src = fetchurl {
+-      url = "https://cdn.azul.com/zulu/bin/zulu${dist.zuluVersion}-${javaPackage}${dist.jdkVersion}-macosx_${dist.arch}.tar.gz";
++      url = "https://cdn.azul.com/zulu/bin/zulu${dist.zuluVersion}-${javaPackage}${dist.jdkVersion}-${platform}_${arch}.tar.gz";
+       inherit (dist) hash;
+       curlOpts = "-H Referer:https://www.azul.com/downloads/zulu/";
+     };
+@@ -39,7 +51,7 @@ let
+       mv -f ZuluJCEPolicies/*.jar $out/${lib.optionalString isJdk8 "jre/"}lib/security/
+ 
+       # jni.h expects jni_md.h to be in the header search path.
+-      ln -s $out/include/darwin/*_md.h $out/include/
++      ln -s $out/include/${stdenv.hostPlatform.parsed.kernel.name}/*_md.h $out/include/
+ 
+       if [ -f $out/LICENSE ]; then
+         install -D $out/LICENSE $out/share/zulu/LICENSE
+@@ -62,7 +74,7 @@ let
+ 
+     # fixupPhase is moving the man to share/man which breaks it because it's a
+     # relative symlink.
+-    postFixup = ''
++    postFixup = lib.optionalString stdenv.isDarwin ''
+       ln -nsf ../zulu-${lib.versions.major version}.jdk/Contents/Home/man $out/share/man
+     '';
+ 
