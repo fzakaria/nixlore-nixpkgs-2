@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stressapptest: 1.0.9 -> 1.0.11
-Date: Sat, 07 Oct 2023 07:18:56 +0000
-Message-ID: <259527.merged.1696663136@nixpkgs.nixlore.dev>
-In-Reply-To: <259527@nixpkgs.nixlore.dev>
-References: <259527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] go_1_20: 1.20.8 -> 1.20.9
+Date: Sat, 07 Oct 2023 07:18:57 +0000
+Message-ID: <259516.c1751632382@nixpkgs.nixlore.dev>
+In-Reply-To: <259516@nixpkgs.nixlore.dev>
+References: <259516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259527
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259516#issuecomment-1751632382
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d604c4a964bcd78d4c00298552fcaba2150b06fc.
+https://nixpk.gs/pr-tracker.html?pr=259516
