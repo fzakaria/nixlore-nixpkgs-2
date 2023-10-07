@@ -1,34 +1,267 @@
-From: "PassiveLemon" <PassiveLemon@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lesbar: init at 1.1.0
-Date: Sat, 07 Oct 2023 13:42:47 +0000
-Message-ID: <259581.rc1349523022@nixpkgs.nixlore.dev>
-In-Reply-To: <259581.patch.0eb06a8d376d@nixpkgs.nixlore.dev>
-References: <259581@nixpkgs.nixlore.dev> <259581.patch.0eb06a8d376d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.zope-deprecation: 4.4.0 -> 5.0; rename from zope_deprecation
+Date: Sat, 07 Oct 2023 13:46:05 +0000
+Message-ID: <259576.c1751717111@nixpkgs.nixlore.dev>
+In-Reply-To: <259576@nixpkgs.nixlore.dev>
+References: <259576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259581#discussion_r1349523022
-X-GitHub-Login: PassiveLemon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259576#issuecomment-1751717111
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/lesbar/default.nix b/pkgs/applications/window-managers/lesbar/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  fetchFromSourcehut,
-> +  pkgs,
-> +}:
-> +stdenv.mkDerivation (finalAttrs: let
-> +  version = "1.1.0";
-> +in {
-> +  inherit version;
-> +  pname = "lesbar";
+Result of `nixpkgs-review pr 259576` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I think you should use this instead:
-```
-stdenv.mkDerivation rec {
-  pname = "lesbar";
-  version = "1.10";
-  ...
-```
-rec allows you to use attributes defined in the same scope
+  8 packages marked as broken and skipped:
+
+- devpi-client
+- devpi-client.dist
+- devpi-server
+- devpi-server.dist
+- python310Packages.pyramid_beaker
+- python310Packages.pyramid_beaker.dist
+- python311Packages.pyramid_beaker
+- python311Packages.pyramid_beaker.dist
+
+  2 packages failed to build:
+
+- privacyidea
+- privacyidea.dist
+
+  230 packages built:
+
+- apache-airflow
+- apache-airflow.dist
+- awslimitchecker
+- awslimitchecker.dist
+- backblaze-b2
+- backblaze-b2.dist
+- buildbot
+- buildbot-full
+- buildbot-ui
+- buildbot.dist
+- bump2version
+- bump2version.dist
+- certbot (python310Packages.certbot)
+- certbot-full
+- certbot.dist (python310Packages.certbot.dist)
+- check-esxi-hardware
+- deja-dup
+- duplicity
+- duplicity.dist
+- duply
+- fusesoc
+- fusesoc.dist
+- giara
+- home-assistant-component-tests.google
+- home-assistant-component-tests.local_calendar
+- home-assistant-component-tests.openerz
+- home-assistant-component-tests.rainbird
+- home-assistant-component-tests.reddit
+- mailman
+- mailman-hyperkitty
+- mailman-hyperkitty.dist
+- mailman.dist
+- pdb2pqr (python310Packages.pdb2pqr)
+- pdb2pqr.dist (python310Packages.pdb2pqr.dist)
+- python310Packages.aiohttp-apispec
+- python310Packages.aiohttp-apispec.dist
+- python310Packages.approvaltests
+- python310Packages.approvaltests.dist
+- python310Packages.b2sdk
+- python310Packages.b2sdk.dist
+- python310Packages.certbot-dns-cloudflare
+- python310Packages.certbot-dns-cloudflare.dist
+- python310Packages.certbot-dns-google
+- python310Packages.certbot-dns-google.dist
+- python310Packages.certbot-dns-inwx
+- python310Packages.certbot-dns-inwx.dist
+- python310Packages.certbot-dns-rfc2136
+- python310Packages.certbot-dns-rfc2136.dist
+- python310Packages.certbot-dns-route53
+- python310Packages.certbot-dns-route53.dist
+- python310Packages.connexion
+- python310Packages.connexion.dist
+- python310Packages.cornice
+- python310Packages.cornice.dist
+- python310Packages.cypherpunkpay
+- python310Packages.cypherpunkpay.dist
+- python310Packages.deform
+- python310Packages.deform.dist
+- python310Packages.django-simple-captcha
+- python310Packages.django-simple-captcha.dist
+- python310Packages.gcal-sync
+- python310Packages.gcal-sync.dist
+- python310Packages.ical
+- python310Packages.ical.dist
+- python310Packages.logfury
+- python310Packages.logfury.dist
+- python310Packages.okonomiyaki
+- python310Packages.okonomiyaki.dist
+- python310Packages.openerz-api
+- python310Packages.openerz-api.dist
+- python310Packages.praw
+- python310Packages.praw.dist
+- python310Packages.prawcore
+- python310Packages.prawcore.dist
+- python310Packages.pykwalify
+- python310Packages.pykwalify.dist
+- python310Packages.pypugjs
+- python310Packages.pypugjs.dist
+- python310Packages.pyradiomics
+- python310Packages.pyradiomics.dist
+- python310Packages.pyrainbird
+- python310Packages.pyrainbird.dist
+- python310Packages.pyramid
+- python310Packages.pyramid-jinja2
+- python310Packages.pyramid-jinja2.dist
+- python310Packages.pyramid.dist
+- python310Packages.pyramid_chameleon
+- python310Packages.pyramid_chameleon.dist
+- python310Packages.pyramid_exclog
+- python310Packages.pyramid_exclog.dist
+- python310Packages.pyramid_mako
+- python310Packages.pyramid_mako.dist
+- python310Packages.pyramid_multiauth
+- python310Packages.pyramid_multiauth.dist
+- python310Packages.pytest-golden
+- python310Packages.pytest-golden.dist
+- python310Packages.pywbem
+- python310Packages.pywbem.dist
+- python310Packages.robotframework-selenium2library
+- python310Packages.robotframework-selenium2library.dist
+- python310Packages.robotframework-seleniumlibrary
+- python310Packages.robotframework-seleniumlibrary.dist
+- python310Packages.scrapy
+- python310Packages.scrapy-deltafetch
+- python310Packages.scrapy-deltafetch.dist
+- python310Packages.scrapy-fake-useragent
+- python310Packages.scrapy-fake-useragent.dist
+- python310Packages.scrapy-splash
+- python310Packages.scrapy-splash.dist
+- python310Packages.scrapy.dist
+- python310Packages.simplesat
+- python310Packages.simplesat.dist
+- python310Packages.slack-bolt
+- python310Packages.slack-bolt.dist
+- python310Packages.sopel
+- python310Packages.sopel.dist
+- python310Packages.testfixtures
+- python310Packages.testfixtures.dist
+- python310Packages.webargs
+- python310Packages.webargs.dist
+- python310Packages.west
+- python310Packages.west.dist
+- python310Packages.zope-component
+- python310Packages.zope-component.dist
+- python310Packages.zope-deprecation
+- python310Packages.zope-deprecation.dist
+- python310Packages.zope_lifecycleevent
+- python310Packages.zope_lifecycleevent.dist
+- python311Packages.aiohttp-apispec
+- python311Packages.aiohttp-apispec.dist
+- python311Packages.approvaltests
+- python311Packages.approvaltests.dist
+- python311Packages.b2sdk
+- python311Packages.b2sdk.dist
+- python311Packages.certbot
+- python311Packages.certbot-dns-cloudflare
+- python311Packages.certbot-dns-cloudflare.dist
+- python311Packages.certbot-dns-google
+- python311Packages.certbot-dns-google.dist
+- python311Packages.certbot-dns-inwx
+- python311Packages.certbot-dns-inwx.dist
+- python311Packages.certbot-dns-rfc2136
+- python311Packages.certbot-dns-rfc2136.dist
+- python311Packages.certbot-dns-route53
+- python311Packages.certbot-dns-route53.dist
+- python311Packages.certbot.dist
+- python311Packages.connexion
+- python311Packages.connexion.dist
+- python311Packages.cornice
+- python311Packages.cornice.dist
+- python311Packages.cypherpunkpay
+- python311Packages.cypherpunkpay.dist
+- python311Packages.deform
+- python311Packages.deform.dist
+- python311Packages.django-simple-captcha
+- python311Packages.django-simple-captcha.dist
+- python311Packages.gcal-sync
+- python311Packages.gcal-sync.dist
+- python311Packages.ical
+- python311Packages.ical.dist
+- python311Packages.logfury
+- python311Packages.logfury.dist
+- python311Packages.okonomiyaki
+- python311Packages.okonomiyaki.dist
+- python311Packages.openerz-api
+- python311Packages.openerz-api.dist
+- python311Packages.pdb2pqr
+- python311Packages.pdb2pqr.dist
+- python311Packages.praw
+- python311Packages.praw.dist
+- python311Packages.prawcore
+- python311Packages.prawcore.dist
+- python311Packages.pykwalify
+- python311Packages.pykwalify.dist
+- python311Packages.pypugjs
+- python311Packages.pypugjs.dist
+- python311Packages.pyradiomics
+- python311Packages.pyradiomics.dist
+- python311Packages.pyrainbird
+- python311Packages.pyrainbird.dist
+- python311Packages.pyramid
+- python311Packages.pyramid-jinja2
+- python311Packages.pyramid-jinja2.dist
+- python311Packages.pyramid.dist
+- python311Packages.pyramid_chameleon
+- python311Packages.pyramid_chameleon.dist
+- python311Packages.pyramid_exclog
+- python311Packages.pyramid_exclog.dist
+- python311Packages.pyramid_mako
+- python311Packages.pyramid_mako.dist
+- python311Packages.pyramid_multiauth
+- python311Packages.pyramid_multiauth.dist
+- python311Packages.pytest-golden
+- python311Packages.pytest-golden.dist
+- python311Packages.pywbem
+- python311Packages.pywbem.dist
+- python311Packages.robotframework-selenium2library
+- python311Packages.robotframework-selenium2library.dist
+- python311Packages.robotframework-seleniumlibrary
+- python311Packages.robotframework-seleniumlibrary.dist
+- python311Packages.scrapy
+- python311Packages.scrapy-deltafetch
+- python311Packages.scrapy-deltafetch.dist
+- python311Packages.scrapy-fake-useragent
+- python311Packages.scrapy-fake-useragent.dist
+- python311Packages.scrapy-splash
+- python311Packages.scrapy-splash.dist
+- python311Packages.scrapy.dist
+- python311Packages.simplesat
+- python311Packages.simplesat.dist
+- python311Packages.slack-bolt
+- python311Packages.slack-bolt.dist
+- python311Packages.sopel
+- python311Packages.sopel.dist
+- python311Packages.testfixtures
+- python311Packages.testfixtures.dist
+- python311Packages.webargs
+- python311Packages.webargs.dist
+- python311Packages.west
+- python311Packages.west.dist
+- python311Packages.zope-component
+- python311Packages.zope-component.dist
+- python311Packages.zope-deprecation
+- python311Packages.zope-deprecation.dist
+- python311Packages.zope_lifecycleevent
+- python311Packages.zope_lifecycleevent.dist
+- seahub
+- tribler
+- visidata
+- visidata.dist
+
+privacyidea is already broken on master.
+https://hydra.nixos.org/build/237331560
