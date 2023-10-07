@@ -1,15 +1,15 @@
-From: "jsoo1" <jsoo1@users.noreply.github.com>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Please restore versioned ArangoDB package(s)
-Date: Fri, 06 Oct 2023 20:55:16 +0000
-Message-ID: <254866.c1751393303@nixpkgs.nixlore.dev>
-In-Reply-To: <254866@nixpkgs.nixlore.dev>
-References: <254866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: use lib.getExe more
+Date: Sat, 07 Oct 2023 05:06:16 +0000
+Message-ID: <255055.closed.1696655176@nixpkgs.nixlore.dev>
+In-Reply-To: <255055@nixpkgs.nixlore.dev>
+References: <255055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254866#issuecomment-1751393303
-X-GitHub-Login: jsoo1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255055
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just an update - I've been very busy but I hope to look at it this weekend. Thank you for your patience.
+Closed without merging.
