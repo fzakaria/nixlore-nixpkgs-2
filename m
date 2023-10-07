@@ -1,27 +1,15 @@
-From: "aqrln" <aqrln@users.noreply.github.com>
+From: "alois31" <alois31@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.protoc-gen-ts: init at 2.9.1
-Date: Sat, 07 Oct 2023 00:15:35 +0000
-Message-ID: <256170.rc1349403757@nixpkgs.nixlore.dev>
-In-Reply-To: <256170.rc1349398382@nixpkgs.nixlore.dev>
-References: <256170@nixpkgs.nixlore.dev> <256170.rc1349398382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sysctl: Stop disabling yama by default
+Date: Sat, 07 Oct 2023 06:55:02 +0000
+Message-ID: <256159.c1751626947@nixpkgs.nixlore.dev>
+In-Reply-To: <256159@nixpkgs.nixlore.dev>
+References: <256159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256170#discussion_r1349403757
-X-GitHub-Login: aqrln
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256159#issuecomment-1751626947
+X-GitHub-Login: alois31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/node-packages/overrides.nix b/pkgs/development/node-packages/overrides.nix
-> @@ -274,6 +274,9 @@ final: prev: {
->      };
->    };
->  
-> +  protoc-gen-ts =
-> +    final."@protobuf-ts/plugin".override { name = "protoc-gen-ts"; };
-
-```suggestion
-  protoc-gen-ts = prev."@protobuf-ts/plugin".override {
-    name = "protoc-gen-ts";
-  };
-```
+I think it would be better if the title was something like "stop disabling yama by default". This change does not explicitly enable anything, it just stops overriding the upstream default. That said, I think it's a good change (there's a reason why this is the upstream default, and I've always set it to 1 when the distro disabled it).
