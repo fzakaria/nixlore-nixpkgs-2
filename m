@@ -1,19 +1,17 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/oci-containers: add labels option
-Date: Sat, 07 Oct 2023 06:01:13 +0000
-Message-ID: <259240.c1751613459@nixpkgs.nixlore.dev>
-In-Reply-To: <259240@nixpkgs.nixlore.dev>
-References: <259240@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_net-tools:_allow_building_by_adhering_to_the_co?= =?utf-8?q?rrect_gentoo_distfiles=E2=80=A6?=
+Date: Sat, 07 Oct 2023 06:25:39 +0000
+Message-ID: <259203.r1663007979@nixpkgs.nixlore.dev>
+In-Reply-To: <259203@nixpkgs.nixlore.dev>
+References: <259203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259240#issuecomment-1751613459
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259203#pullrequestreview-1663007979
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, and welcome! :tada:
+Approved.
 
-Have you given any thought to representing the labels as an attrset instead of a list? It appears a more natural fit to me at first glance. I'm guessing you modelled this after `volumes` but if you read its description, it has a specific reason for no using an attrset, which may not apply here.
-
-I'd like to hear your thoughts. :)
+Reviewed-by: ck3d <ck3d@users.noreply.github.com>
