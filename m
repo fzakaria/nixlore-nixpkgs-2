@@ -1,50 +1,91 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] doq: 0.9.1 -> 0.10.0; add some python-modules as dependencies
-Date: Sat, 07 Oct 2023 04:39:44 +0000
-Message-ID: <259515@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python311Packages.help2man: init at 0.0.9
+Date: Sat, 07 Oct 2023 04:39:45 +0000
+Message-ID: <259515.patch.0e7049572177@nixpkgs.nixlore.dev>
+In-Reply-To: <259515@nixpkgs.nixlore.dev>
+References: <259515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259515/commits/0e70495721771ff2f16b2031c1d1f59ce9698f36
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- doq
-Diff: https://github.com/heavenshell/py-doq/compare/refs/tags/0.9.1...0.10.0
-Changelog: https://github.com/heavenshell/py-doq/releases/tag/refs/tags/0.10.0
-
-- python311Packages.help2man: init at 0.0.9
-https://github.com/Freed-Wu/help2man
-
-- python311Packages.setuptools-generate: init at 0.0.6
-https://github.com/Freed-Wu/setuptools-generate
-
-cc @Freed-Wu
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259515
-base-commit: f3593eaad41d107365b95d418e7a20ac3fe85d07
+ .../python-modules/help2man/default.nix       | 52 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/python-modules/help2man/default.nix
+
+diff --git a/pkgs/development/python-modules/help2man/default.nix b/pkgs/development/python-modules/help2man/default.nix
+new file mode 100644
+index 000000000000..38cff88b4a12
+--- /dev/null
++++ b/pkgs/development/python-modules/help2man/default.nix
+@@ -0,0 +1,52 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pythonOlder
++, jinja2
++, setuptools-scm
++, shtab
++, tomli
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "help2man";
++  version = "0.0.9";
++  pyproject = true;
++
++  disabled = pythonOlder "3.9";
++
++  src = fetchFromGitHub {
++    owner = "Freed-Wu";
++    repo = "help2man";
++    rev = version;
++    hash = "sha256-BIDn+LQzBtDHUtFvIRL3NMXNouO3cMLibuYBoFtCUxI=";
++  };
++
++  env.SETUPTOOLS_SCM_PRETEND_VERSION = version;
++
++  nativeBuildInputs = [
++    jinja2
++    setuptools-scm
++    shtab
++    tomli
++  ];
++
++  propagatedBuildInputs = [
++    jinja2
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "help2man" ];
++
++  meta = with lib; {
++    description = "Convert --help and --version to man page";
++    homepage = "https://github.com/Freed-Wu/help2man";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ natsukium ];
++    mainProgram = "help2man";
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c02f4d85f3d0..b507256ddb04 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4891,6 +4891,8 @@ self: super: with self; {
+ 
+   heatzypy = callPackage ../development/python-modules/heatzypy { };
+ 
++  help2man = callPackage ../development/python-modules/help2man { };
++
+   helpdev = callPackage ../development/python-modules/helpdev { };
+ 
+   helper = callPackage ../development/python-modules/helper { };
