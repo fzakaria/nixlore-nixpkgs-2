@@ -1,15 +1,15 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "yl3dy" <yl3dy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webcord: 4.4.1 -> 4.4.2
-Date: Sat, 07 Oct 2023 11:10:47 +0000
-Message-ID: <259521.c1751683967@nixpkgs.nixlore.dev>
-In-Reply-To: <259521@nixpkgs.nixlore.dev>
-References: <259521@nixpkgs.nixlore.dev>
+Subject: Re: `python310Packages.cupy` build failure on x86_64-linux as of `400bf6db`
+Date: Sat, 07 Oct 2023 11:18:18 +0000
+Message-ID: <259494.c1751685508@nixpkgs.nixlore.dev>
+In-Reply-To: <259494@nixpkgs.nixlore.dev>
+References: <259494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259521#issuecomment-1751683967
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259494#issuecomment-1751685508
+X-GitHub-Login: yl3dy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please update the description.
+Seems like the same issue as in #251873
