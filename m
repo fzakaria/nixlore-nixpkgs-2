@@ -1,19 +1,15 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ballerina: 2201.6.0 -> 2201.8.1
-Date: Sat, 07 Oct 2023 06:35:26 +0000
-Message-ID: <259514.r1663009063@nixpkgs.nixlore.dev>
-In-Reply-To: <259514@nixpkgs.nixlore.dev>
-References: <259514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Kernel updates for 2023-10-07
+Date: Sat, 07 Oct 2023 06:35:41 +0000
+Message-ID: <259451.c1751623123@nixpkgs.nixlore.dev>
+In-Reply-To: <259451@nixpkgs.nixlore.dev>
+References: <259451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259514#pullrequestreview-1663009063
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259451#issuecomment-1751623123
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-❯ ./results/ballerina/bin/.bal-wrapped 
-Error: JAVA_HOME is not defined correctly.
-```
-Probably a me issue, seems to build fine.
+Please merge https://github.com/NixOS/nixpkgs/pull/254723 at the same time.
