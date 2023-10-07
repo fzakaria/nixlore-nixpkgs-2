@@ -1,15 +1,15 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amdvlk: 2023.Q3.2 -> 2023.Q3.3
-Date: Sat, 07 Oct 2023 18:16:57 +0000
-Message-ID: <258313.merged.1696702617@nixpkgs.nixlore.dev>
-In-Reply-To: <258313@nixpkgs.nixlore.dev>
-References: <258313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] recyclarr: 5.3.1 -> 6.0.1
+Date: Sat, 07 Oct 2023 18:18:01 +0000
+Message-ID: <258376.merged.1696702681@nixpkgs.nixlore.dev>
+In-Reply-To: <258376@nixpkgs.nixlore.dev>
+References: <258376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258376
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 416c1e4efdd4dfa76296d7b27964a6a70786d4b9.
+Merged into master as 33b800cbf26f77647c8770e81982f33b904eccc3.
