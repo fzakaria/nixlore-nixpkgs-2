@@ -1,38 +1,23 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gcc: add fallback to condition
-Date: Sat, 07 Oct 2023 15:30:26 +0000
-Message-ID: <259592.patch.fa54cb146a9c@nixpkgs.nixlore.dev>
-In-Reply-To: <259592@nixpkgs.nixlore.dev>
-References: <259592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] brave: 1.58.135 -> 1.58.137
+Date: Sat, 07 Oct 2023 15:31:07 +0000
+Message-ID: <259561.r1663067824@nixpkgs.nixlore.dev>
+In-Reply-To: <259561@nixpkgs.nixlore.dev>
+References: <259561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259592/commits/fa54cb146a9c06e919d24e0b2cb1257da172a603
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259561#pullrequestreview-1663067824
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-> pkgsMusl.nix
-error: attribute 'useLLVM' missing
+Approved.
 
-$ nix eval -f . pkgsMusl.pkgsStatic.stdenv.targetPlatform.useLLVM
-error: attribute 'useLLVM' in selection path 'pkgsMusl.pkgsStatic.stdenv.targetPlatform.useLLVM' not found
-```
----
- pkgs/development/compilers/gcc/common/pre-configure.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 259561` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/compilers/gcc/common/pre-configure.nix b/pkgs/development/compilers/gcc/common/pre-configure.nix
-index 88a0bda3d0c6..6c36c0a21e2b 100644
---- a/pkgs/development/compilers/gcc/common/pre-configure.nix
-+++ b/pkgs/development/compilers/gcc/common/pre-configure.nix
-@@ -122,7 +122,7 @@ in lib.optionalString (hostPlatform.isSunOS && hostPlatform.is64bit) ''
- + lib.optionalString (targetPlatform != hostPlatform &&
-                       withoutTargetLibc &&
-                       targetPlatform.config == hostPlatform.config &&
--                      (stdenv.cc.isClang || stdenv.targetPlatform.useLLVM)) ''
-+                      (stdenv.cc.isClang || stdenv.targetPlatform.useLLVM or false)) ''
-   export inhibit_libc=true
- ''
- 
+  1 package built:
+
+- brave
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
