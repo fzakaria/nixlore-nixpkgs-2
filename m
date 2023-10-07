@@ -1,23 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] netdata: fix build without cloud support
-Date: Sat, 07 Oct 2023 17:56:52 +0000
-Message-ID: <258801.rc1349552611@nixpkgs.nixlore.dev>
-In-Reply-To: <258801.rc1349544971@nixpkgs.nixlore.dev>
-References: <258801@nixpkgs.nixlore.dev> <258801.rc1349544971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dex: fix start with latest systemd update
+Date: Sat, 07 Oct 2023 17:59:14 +0000
+Message-ID: <258853.c1751782702@nixpkgs.nixlore.dev>
+In-Reply-To: <258853@nixpkgs.nixlore.dev>
+References: <258853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258801#discussion_r1349552611
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258853#issuecomment-1751782702
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -10229,6 +10229,10 @@ with pkgs;
->      inherit (darwin.apple_sdk.frameworks) CoreFoundation IOKit;
->      protobuf = protobuf3_21;
->    };
-> +  netdataCloud = netdata.override {
-> +    withCloud = !stdenv.isDarwin;;
-
-Fixed :)
+Let's maybe merge the quickfix, mitigating current dex unusability — and then do the rest? @Flakebi
