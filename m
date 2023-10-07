@@ -1,42 +1,58 @@
-From: "running-grass" <running-grass@users.noreply.github.com>
+From: "running-grass" <hi@grass.show>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] listen1: init at 2.31.0
-Date: Sat, 07 Oct 2023 01:36:19 +0000
-Message-ID: <259496@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] listen1: init at 2.31.0
+Date: Sat, 07 Oct 2023 01:36:20 +0000
+Message-ID: <259496.patch.1da7b4223d94@nixpkgs.nixlore.dev>
+In-Reply-To: <259496@nixpkgs.nixlore.dev>
+References: <259496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259496
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259496/commits/1da7b4223d94d85bee556db9a373cb14ef168462
 X-GitHub-Login: running-grass
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add https://github.com/listen1/listen1_desktop
-
-one for all free music in china (Windows, Mac, Linux desktop)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259496
-base-commit: 57cea6b6fdde7258a9610dc41f229d9388b002fb
+ pkgs/by-name/li/listen1/package.nix | 33 +++++++++++++++++++++++++++++
+ 1 file changed, 33 insertions(+)
+ create mode 100644 pkgs/by-name/li/listen1/package.nix
+
+diff --git a/pkgs/by-name/li/listen1/package.nix b/pkgs/by-name/li/listen1/package.nix
+new file mode 100644
+index 000000000000..0cd662dc1813
+--- /dev/null
++++ b/pkgs/by-name/li/listen1/package.nix
+@@ -0,0 +1,33 @@
++{ lib, fetchurl, appimageTools, makeWrapper }:
++
++let
++  pname = "listen1";
++  version = "2.31.0";
++  src = fetchurl {
++    url = "https://github.com/listen1/listen1_desktop/releases/download/v${version}/listen1_${version}_linux_x86_64.AppImage";
++    hash = "sha256-nYDKexVzVuwPmv/eK9cB0oASgXEZbrPrzqPu5OHk6NQ=";
++  };
++  appimageContents = appimageTools.extractType2 { inherit pname version src; };
++in
++appimageTools.wrapType2 {
++  inherit pname version src;
++
++  extraInstallCommands = ''
++    mv $out/bin/${pname}-${version} $out/bin/${pname}
++    install -m 444 -D ${appimageContents}/listen1.desktop -t $out/share/applications
++    substituteInPlace $out/share/applications/listen1.desktop \
++      --replace 'Exec=AppRun' 'Exec=${pname}'
++    install -m 444 -D ${appimageContents}/usr/share/icons/hicolor/512x512/apps/listen1.png \
++      $out/share/icons/hicolor/512x512/apps/listen1.png
++  '';
++
++  meta = with lib; {
++    description = "One for all free music in China";
++    homepage = "http://listen1.github.io/listen1/";
++    license = licenses.mit;
++    maintainers = with maintainers; [ running-grass ];
++    platforms = [ "x86_64-linux" ];
++    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
++    mainProgram = "Listen1";
++  };
++}
