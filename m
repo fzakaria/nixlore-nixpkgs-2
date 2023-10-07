@@ -1,15 +1,21 @@
-From: "ppenguin" <ppenguin@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `users.users.<name>.autoSubUidGidRange = true` creates overlapping Ids for normal and system users
-Date: Sat, 07 Oct 2023 15:24:39 +0000
-Message-ID: <259588.c1751738164@nixpkgs.nixlore.dev>
-In-Reply-To: <259588@nixpkgs.nixlore.dev>
-References: <259588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mediawiki: 1.40.0 -> 1.40.1
+Date: Sat, 07 Oct 2023 15:27:27 +0000
+Message-ID: <259564.r1663067488@nixpkgs.nixlore.dev>
+In-Reply-To: <259564@nixpkgs.nixlore.dev>
+References: <259564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259588#issuecomment-1751738164
-X-GitHub-Login: ppenguin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259564#pullrequestreview-1663067488
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I noticed that here (https://github.com/NixOS/nixpkgs/blob/81e8f48ebdecf07aab321182011b067aafc78896/nixos/modules/config/users-groups.nix#L355C27-L355C27) the default for normal users is to generate sub*ids if none are specified and not explicitly disabled, which is ok (most system users wouldn't need to run podman), but I coundn't find where the actual generation script resides...
+Approved.
+
+Tested some basic MW actions, looks good.
+
+https://gerrit.wikimedia.org/r/plugins/gitiles/mediawiki/core/+/ce9d1839f4fa2d9376052f7463326a0673633929/RELEASE-NOTES-1.40
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
