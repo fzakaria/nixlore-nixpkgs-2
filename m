@@ -1,10 +1,12 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vscode: fix using the fhs with overrideAttrs
-Date: Sat, 07 Oct 2023 23:38:46 +0000
-Message-ID: <259654@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vscode: fix using the fhs with overrideAttrs
+Date: Sat, 07 Oct 2023 23:38:47 +0000
+Message-ID: <259654.patch.2afc24430767@nixpkgs.nixlore.dev>
+In-Reply-To: <259654@nixpkgs.nixlore.dev>
+References: <259654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259654/commits/2afc2443076783e147b9e8c923ee5135cec8390d
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,36 +23,152 @@ fixes
   });
 })).fhs
 ```
+
 NOTE: sha256 isn't stable
-
-Fixes https://github.com/NixOS/nixpkgs/issues/253276
-
-Hide whitespace changes when reviewing
-![image](https://github.com/NixOS/nixpkgs/assets/56650223/8b53d886-38ee-4f71-ae74-04109b6bdd2c)
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259654
-base-commit: 20cd4548b2a1488e67a2b2f28b9758069773ce56
+ pkgs/applications/editors/vscode/generic.nix | 128 +++++++++----------
+ 1 file changed, 64 insertions(+), 64 deletions(-)
+
+diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
+index e8ae861bf2fb..1bbeafd2d158 100644
+--- a/pkgs/applications/editors/vscode/generic.nix
++++ b/pkgs/applications/editors/vscode/generic.nix
+@@ -20,8 +20,69 @@
+ , ripgrep
+ }:
+ 
+-let
+-  unwrapped = stdenv.mkDerivation {
++  stdenv.mkDerivation (finalAttrs:
++  let
++
++  # Vscode and variants allow for users to download and use extensions
++  # which often include the usage of pre-built binaries.
++  # This has been an on-going painpoint for many users, as
++  # a full extension update cycle has to be done through nixpkgs
++  # in order to create or update extensions.
++  # See: #83288 #91179 #73810 #41189
++  #
++  # buildFHSEnv allows for users to use the existing vscode
++  # extension tooling without significant pain.
++  fhs = { additionalPkgs ? pkgs: [] }: buildFHSEnv {
++    # also determines the name of the wrapped command
++    name = executableName;
++
++    # additional libraries which are commonly needed for extensions
++    targetPkgs = pkgs: (with pkgs; [
++      # ld-linux-x86-64-linux.so.2 and others
++      glibc
++
++      # dotnet
++      curl
++      icu
++      libunwind
++      libuuid
++      lttng-ust
++      openssl
++      zlib
++
++      # mono
++      krb5
++    ]) ++ additionalPkgs pkgs;
++
++    extraBwrapArgs = [
++      "--bind-try /etc/nixos/ /etc/nixos/"
++    ];
++
++    # symlink shared assets, including icons and desktop entries
++    extraInstallCommands = ''
++      ln -s "${finalAttrs.finalPackage}/share" "$out/"
++    '';
++
++    runScript = "${finalAttrs.finalPackage}/bin/${executableName}";
++
++    # vscode likes to kill the parent so that the
++    # gui application isn't attached to the terminal session
++    dieWithParent = false;
++
++    passthru = {
++      inherit executableName;
++      inherit (finalAttrs.finalPackage) pname version; # for home-manager module
++    };
++
++    meta = meta // {
++      description = ''
++        Wrapped variant of ${pname} which launches in a FHS compatible environment.
++        Should allow for easy usage of extensions without nix-specific modifications.
++      '';
++    };
++  };
++  in
++  {
+ 
+     inherit pname version src sourceRoot dontFixup;
+ 
+@@ -158,65 +219,4 @@ let
+     '';
+ 
+     inherit meta;
+-  };
+-
+-  # Vscode and variants allow for users to download and use extensions
+-  # which often include the usage of pre-built binaries.
+-  # This has been an on-going painpoint for many users, as
+-  # a full extension update cycle has to be done through nixpkgs
+-  # in order to create or update extensions.
+-  # See: #83288 #91179 #73810 #41189
+-  #
+-  # buildFHSEnv allows for users to use the existing vscode
+-  # extension tooling without significant pain.
+-  fhs = { additionalPkgs ? pkgs: [] }: buildFHSEnv {
+-    # also determines the name of the wrapped command
+-    name = executableName;
+-
+-    # additional libraries which are commonly needed for extensions
+-    targetPkgs = pkgs: (with pkgs; [
+-      # ld-linux-x86-64-linux.so.2 and others
+-      glibc
+-
+-      # dotnet
+-      curl
+-      icu
+-      libunwind
+-      libuuid
+-      lttng-ust
+-      openssl
+-      zlib
+-
+-      # mono
+-      krb5
+-    ]) ++ additionalPkgs pkgs;
+-
+-    extraBwrapArgs = [
+-      "--bind-try /etc/nixos/ /etc/nixos/"
+-    ];
+-
+-    # symlink shared assets, including icons and desktop entries
+-    extraInstallCommands = ''
+-      ln -s "${unwrapped}/share" "$out/"
+-    '';
+-
+-    runScript = "${unwrapped}/bin/${executableName}";
+-
+-    # vscode likes to kill the parent so that the
+-    # gui application isn't attached to the terminal session
+-    dieWithParent = false;
+-
+-    passthru = {
+-      inherit executableName;
+-      inherit (unwrapped) pname version; # for home-manager module
+-    };
+-
+-    meta = meta // {
+-      description = ''
+-        Wrapped variant of ${pname} which launches in a FHS compatible environment.
+-        Should allow for easy usage of extensions without nix-specific modifications.
+-      '';
+-    };
+-  };
+-in
+-  unwrapped
++  })
