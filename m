@@ -1,40 +1,39 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "Yaya" <github@uwu.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] snipe-it: 6.2.1 -> 6.2.2
-Date: Sat, 07 Oct 2023 19:52:19 +0000
-Message-ID: <259621@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] snipe-it: 6.2.1 -> 6.2.2
+Date: Sat, 07 Oct 2023 19:52:20 +0000
+Message-ID: <259621.patch.4bf1ec4409cf@nixpkgs.nixlore.dev>
+In-Reply-To: <259621@nixpkgs.nixlore.dev>
+References: <259621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259621
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259621/commits/4bf1ec4409cf36d4a44c24302f2dff95205cbc69
 X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
 https://github.com/snipe/snipe-it/releases/tag/v6.2.2
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259621
-base-commit: 679733b3adb6ab06154adb93c345e75fd3f1c2ab
+ pkgs/servers/web-apps/snipe-it/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/web-apps/snipe-it/default.nix b/pkgs/servers/web-apps/snipe-it/default.nix
+index 7d511db2654d..a4fa8aee8b59 100644
+--- a/pkgs/servers/web-apps/snipe-it/default.nix
++++ b/pkgs/servers/web-apps/snipe-it/default.nix
+@@ -36,13 +36,13 @@ let
+ 
+ in package.override rec {
+   pname = "snipe-it";
+-  version = "6.2.1";
++  version = "6.2.2";
+ 
+   src = fetchFromGitHub {
+     owner = "snipe";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0kx5j9a2fbj9zy0i9r01z3lsbqlf488kn5b42fjs47nfzk1yznvx";
++    sha256 = "11i9ijkl7am5k48y7r5k6nki2827cd7mw3dr1xj8dvb8diwaskqi";
+   };
+ 
+   passthru.tests = nixosTests.snipe-it;
