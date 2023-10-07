@@ -1,89 +1,49 @@
-From: "Otavio Salvador" <otavio@ossystems.com.br>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bitbake-language-server: init at 0.0.6
-Date: Sat, 07 Oct 2023 22:28:06 +0000
-Message-ID: <259645.patch.97d158a09537@nixpkgs.nixlore.dev>
-In-Reply-To: <259645@nixpkgs.nixlore.dev>
-References: <259645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-23.05] chromium,ungoogled-chromium,chromedriver: 117.0.5938.92/132 -> 117.0.5938.149
+Date: Sat, 07 Oct 2023 22:28:26 +0000
+Message-ID: <259570.r1663116755@nixpkgs.nixlore.dev>
+In-Reply-To: <259570@nixpkgs.nixlore.dev>
+References: <259570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259645/commits/97d158a0953783cb53a3cffd2238587264d06ae5
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259570#pullrequestreview-1663116755
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Otavio Salvador <otavio@ossystems.com.br>
----
- .../bi/bitbake-language-server/package.nix    | 63 +++++++++++++++++++
- 1 file changed, 63 insertions(+)
- create mode 100644 pkgs/by-name/bi/bitbake-language-server/package.nix
+Approved.
 
-diff --git a/pkgs/by-name/bi/bitbake-language-server/package.nix b/pkgs/by-name/bi/bitbake-language-server/package.nix
-new file mode 100644
-index 000000000000..8d314053e7bc
---- /dev/null
-+++ b/pkgs/by-name/bi/bitbake-language-server/package.nix
-@@ -0,0 +1,63 @@
-+{ lib
-+, nix-update-script
-+, python3
-+, fetchFromGitHub
-+, cmake
-+, ninja
-+}:
-+let
-+  tree-sitter-bitbake = fetchFromGitHub {
-+    owner = "amaanq";
-+    repo = "tree-sitter-bitbake";
-+    rev = "v1.0.0";
-+    hash = "sha256-HfWUDYiBCmtlu5fFX287BSDHyCiD7gqIVFDTxH5APAE=";
-+  };
-+in
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "bitbake-language-server";
-+  version = "0.0.6";
-+  format = "pyproject";
-+
-+  src = fetchFromGitHub {
-+    owner = "Freed-Wu";
-+    repo = pname;
-+    rev = version;
-+    hash = "sha256-UOeOvaQplDn7jM+3sUZip1f05TbczoaRQKMxVm+euDU=";
-+  };
-+
-+  nativeBuildInputs = with python3.pkgs; [
-+    cmake
-+    ninja
-+    pathspec
-+    pyproject-metadata
-+    scikit-build-core
-+    setuptools-scm
-+  ];
-+
-+  propagatedBuildInputs = with python3.pkgs; [
-+    lsprotocol
-+    platformdirs
-+    pygls
-+    tree-sitter
-+  ];
-+
-+  SETUPTOOLS_SCM_PRETEND_VERSION = version;
-+
-+  # The scikit-build-core runs CMake internally so we must let it run the configure step itself.
-+  dontUseCmakeConfigure = true;
-+  SKBUILD_CMAKE_ARGS = lib.strings.concatStringsSep ";" [
-+    "-DFETCHCONTENT_FULLY_DISCONNECTED=ON"
-+    "-DFETCHCONTENT_QUIET=OFF"
-+    "-DFETCHCONTENT_SOURCE_DIR_TREE-SITTER-BITBAKE=${tree-sitter-bitbake}"
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = with lib; {
-+    description = "Language server for bitbake";
-+    homepage = "https://github.com/Freed-Wu/bitbake-language-server";
-+    changelog = "https://github.com/Freed-Wu/bitbake-language-server/releases/tag/v${version}";
-+    license = licenses.gpl3;
-+    maintainers = with maintainers; [ otavio ];
-+  };
-+}
+Result of `nixpkgs-review pr 259570` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  20 packages built:
+
+- chromedriver
+- chromium
+- chromium.sandbox
+- fast-cli
+- google-chrome
+- netflix
+- playwright-test
+- puppeteer-cli
+- python310Packages.pytest-playwright
+- python310Packages.pytest-playwright.dist
+- python311Packages.pytest-playwright
+- python311Packages.pytest-playwright.dist
+- reveal-md
+- selendroid
+- selenium-server-standalone
+- sharedown
+- ungoogled-chromium
+- ungoogled-chromium.sandbox
+- vhs
+- wayback
+
+---
+```
+❯ nix-build nixos/tests/chromium.nix -A ungoogled -A stable
+/nix/store/fzdbp4c1cly19rpg7ix2qqbxv9nfhxs0-vm-test-run-chromium-ungoogled
+/nix/store/060s4cfdmmspjllvfcpzghmrwvijgvck-vm-test-run-chromium-stable
+```
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
