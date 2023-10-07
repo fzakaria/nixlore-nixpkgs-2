@@ -1,15 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ejabberd:_23.01_=E2=86=92_23.10?=
-Date: Sat, 07 Oct 2023 15:28:46 +0000
-Message-ID: <257225.c1751738915@nixpkgs.nixlore.dev>
-In-Reply-To: <257225@nixpkgs.nixlore.dev>
-References: <257225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lexmark-aex: init at 1.0
+Date: Sat, 07 Oct 2023 16:37:22 +0000
+Message-ID: <257224.c1751765389@nixpkgs.nixlore.dev>
+In-Reply-To: <257224@nixpkgs.nixlore.dev>
+References: <257224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257225#issuecomment-1751738915
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257224#issuecomment-1751765389
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff lgtm, can't test since I'm afk until monday
+Result of `nixpkgs-review pr 257224` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- lexmark-aex
