@@ -1,10 +1,12 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "Maxine Aubrey" <maxeaubrey@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] docker_20_10: 20.10.25 -> 20.10.26
-Date: Sat, 07 Oct 2023 21:50:06 +0000
-Message-ID: <259638@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] docker_20_10: 20.10.25 -> 20.10.26
+Date: Sat, 07 Oct 2023 21:50:07 +0000
+Message-ID: <259638.patch.1f5aa3b5e2e9@nixpkgs.nixlore.dev>
+In-Reply-To: <259638@nixpkgs.nixlore.dev>
+References: <259638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259638/commits/1f5aa3b5e2e919d7537d120aaa5a7cbf37275022
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,62 @@ Content-Transfer-Encoding: 8bit
 https://github.com/moby/moby/releases/tag/v20.10.26
 https://github.com/containerd/containerd/releases/tag/v1.6.22
 https://github.com/opencontainers/runc/releases/tag/v1.1.8
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259638
-base-commit: 6282564d8aae7fca2a744f82ca2fc0029a27552f
+ .../virtualization/docker/default.nix         | 28 +++++--------------
+ 1 file changed, 7 insertions(+), 21 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
+index 392bb4dacc50..e98739616411 100644
+--- a/pkgs/applications/virtualization/docker/default.nix
++++ b/pkgs/applications/virtualization/docker/default.nix
+@@ -106,12 +106,6 @@ rec {
+           url = "https://github.com/moby/moby/pull/43136.patch";
+           hash = "sha256-1WZfpVnnqFwLMYqaHLploOodls0gHF8OCp7MrM26iX8=";
+         })
+-      ] ++ lib.optionals (lib.versionOlder version "23.0.5") [
+-        (fetchpatch {
+-          name = "fix-issue-with-go-1.20.6.patch";
+-          url = "https://github.com/moby/moby/pull/45972.patch";
+-          hash = "sha256-zxFh/bI6+INOYSg6QFs0S9rdl9Z21KUIZFmzpNVjpSA=";
+-        })
+       ];
+ 
+       postPatch = ''
+@@ -190,14 +184,6 @@ rec {
+       glibc.static
+     ];
+ 
+-    patches = lib.optionals (lib.versionOlder version "23.0.5") [
+-      (fetchpatch {
+-        name = "fix-issue-with-go-1.20.6.patch";
+-        url = "https://github.com/docker/cli/pull/4441.patch";
+-        hash = "sha256-F4ueSbdBk1w8OqC4Dgh8+4Ql4zTjehaM368ET7k6Yx8=";
+-      })
+-    ];
+-
+     postPatch = ''
+       patchShebangs man scripts/build/
+       substituteInPlace ./scripts/build/.variables --replace "set -eu" ""
+@@ -283,15 +269,15 @@ rec {
+   # Get revisions from
+   # https://github.com/moby/moby/tree/${version}/hack/dockerfile/install/*
+   docker_20_10 = callPackage dockerGen rec {
+-    version = "20.10.25";
++    version = "20.10.26";
+     cliRev = "v${version}";
+-    cliHash = "sha256-Wi/NHn8erqvKEVEJqkc99cO/sfPHptwMT44Savcuw2M=";
++    cliHash = "sha256-EPhsng0kLnweVbC8ZnH0NK1/yHlYSA5Sred4rWJX/Gs=";
+     mobyRev = "v${version}";
+-    mobyHash = "sha256-trJjQMYF/Uog7nvUlELyUYbsTPGz8Rn21v1/V5xhu+A=";
+-    runcRev = "v1.1.5";
+-    runcHash = "sha256-r5as3hb0zt+XPfxAPeH+YIc/n6IRlscPOZMGfhVE5C4=";
+-    containerdRev = "v1.6.20";
+-    containerdHash = "sha256-Nd3S6hmvA8LBFUN4XaQJMApbmwGIp6GTnFQimnYagZg=";
++    mobyHash = "sha256-IJ7m2mQnsLiom0EuZLpuLY6fYEko7rEy35igJv1AY04=";
++    runcRev = "v1.1.8";
++    runcHash = "sha256-rDJYEc64KW4Qa3Eg2oUjJqIKrg6THb5hxQFFbvb9Zp4=";
++    containerdRev = "v1.6.22";
++    containerdHash = "sha256-In7OkK3xm7Cz3H1jzG9b4tsZbmo44QCq8pNU+PPy8dY=";
+     tiniRev = "v0.19.0";
+     tiniHash = "sha256-ZDKu/8yE5G0RYFJdhgmCdN3obJNyRWv6K/Gd17zc1sI=";
+   };
