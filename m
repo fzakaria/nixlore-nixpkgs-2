@@ -1,15 +1,22 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Secure Boot support
-Date: Sat, 07 Oct 2023 17:17:20 +0000
-Message-ID: <255643.closed.1696699040@nixpkgs.nixlore.dev>
-In-Reply-To: <255643@nixpkgs.nixlore.dev>
-References: <255643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] onedriver: init at 0.13.0-2
+Date: Sat, 07 Oct 2023 19:12:07 +0000
+Message-ID: <255640.rc1349563530@nixpkgs.nixlore.dev>
+In-Reply-To: <255640.patch.253f15acb103@nixpkgs.nixlore.dev>
+References: <255640@nixpkgs.nixlore.dev> <255640.patch.253f15acb103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255643
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255640#discussion_r1349563530
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
+> @@ -118,6 +118,8 @@ In addition to numerous new and updated packages, this release has the following
+>  
+>  - [nimdow](https://github.com/avahe-kellenberger/nimdow), a window manager written in Nim, inspired by dwm. Available as [services.xserver.windowManager.nimdow.enable](options.html#opt-services.xserver.windowManager.nimdow.enable).
+>  
+> +- [onedriver](https://github.com/jstaf/onedriver), a network filesystem that gives your computer direct access to your files on Microsoft OneDrive.
+
+This should go into the 23.11 release notes now.
