@@ -1,77 +1,40 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "meskill" <meskill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfsUnstable: 2.2.0-rc4 -> 2.2.0-rc5
-Date: Sat, 07 Oct 2023 21:04:15 +0000
-Message-ID: <259625.c1751817651@nixpkgs.nixlore.dev>
-In-Reply-To: <259625@nixpkgs.nixlore.dev>
-References: <259625@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions.vadimcn.vscode-lldb: 1.9.2 -> 1.10.0
+Date: Sat, 07 Oct 2023 21:12:00 +0000
+Message-ID: <259630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259625#issuecomment-1751817651
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259630
+X-GitHub-Login: meskill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+## Description of changes
 
-Result of `nixpkgs-review pr 259625` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+[Link to changelog](https://github.com/vadimcn/codelldb/releases/tag/v1.10.0)
 
-  23 packages built:
+## Things done
 
-- linuxKernel.packages.linux_4_14.zfsUnstable
-- linuxKernel.packages.linux_4_14_hardened.zfsUnstable
-- linuxKernel.packages.linux_4_19.zfsUnstable
-- linuxKernel.packages.linux_4_19_hardened.zfsUnstable
-- linuxKernel.packages.linux_5_10.zfsUnstable
-- linuxKernel.packages.linux_5_10_hardened.zfsUnstable
-- linuxKernel.packages.linux_5_15.zfsUnstable
-- linuxKernel.packages.linux_5_15_hardened.zfsUnstable
-- linuxKernel.packages.linux_5_4.zfsUnstable
-- linuxKernel.packages.linux_5_4_hardened.zfsUnstable
-- linuxKernel.packages.linux_6_1.zfsUnstable
-- linuxKernel.packages.linux_hardened.zfsUnstable (linuxKernel.packages.linux_6_1_hardened.zfsUnstable)
-- linuxKernel.packages.linux_6_5.zfsUnstable
-- linuxKernel.packages.linux_6_5_hardened.zfsUnstable
-- linuxKernel.packages.linux_latest_libre.zfsUnstable
-- linuxKernel.packages.linux_libre.zfsUnstable
-- linuxKernel.packages.linux_lqx.zfsUnstable
-- linuxKernel.packages.linux_testing_bcachefs.zfsUnstable
-- linuxKernel.packages.linux_xanmod.zfsUnstable
-- linuxKernel.packages.linux_xanmod_latest.zfsUnstable (linuxKernel.packages.linux_xanmod_stable.zfsUnstable)
-- linuxKernel.packages.linux_zen.zfsUnstable
-- zfsUnstable
-- zfsUnstable.dev
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
------
-
-Result of `nixpkgs-review pr 259625` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  9 packages marked as broken and skipped:
-
-- linuxKernel.packages.linux_6_5.zfsUnstable
-- linuxKernel.packages.linux_6_5_hardened.zfsUnstable
-- linuxKernel.packages.linux_latest_libre.zfsUnstable
-- linuxKernel.packages.linux_lqx.zfsUnstable
-- linuxKernel.packages.linux_testing_bcachefs.zfsUnstable
-- linuxKernel.packages.linux_xanmod.zfsUnstable
-- linuxKernel.packages.linux_xanmod_latest.zfsUnstable
-- linuxKernel.packages.linux_xanmod_stable.zfsUnstable
-- linuxKernel.packages.linux_zen.zfsUnstable
-
-  15 packages built:
-
-- linuxKernel.packages.linux_4_14.zfsUnstable
-- linuxKernel.packages.linux_4_14_hardened.zfsUnstable
-- linuxKernel.packages.linux_4_19.zfsUnstable
-- linuxKernel.packages.linux_4_19_hardened.zfsUnstable
-- linuxKernel.packages.linux_5_10.zfsUnstable
-- linuxKernel.packages.linux_5_10_hardened.zfsUnstable
-- linuxKernel.packages.linux_5_15.zfsUnstable
-- linuxKernel.packages.linux_5_15_hardened.zfsUnstable
-- linuxKernel.packages.linux_5_4.zfsUnstable
-- linuxKernel.packages.linux_5_4_hardened.zfsUnstable
-- linuxKernel.packages.linux_6_1.zfsUnstable
-- linuxKernel.packages.linux_hardened.zfsUnstable (linuxKernel.packages.li
-nux_6_1_hardened.zfsUnstable)
-- linuxKernel.packages.linux_libre.zfsUnstable
-- zfsUnstable
-- zfsUnstable.dev
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/259630
+base-commit: 2705caa784bfc2c19a4cb21636167289740f5b3d
