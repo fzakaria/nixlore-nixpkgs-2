@@ -1,20 +1,20 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] exiv2: 0.27.6 -> 0.28.0
-Date: Fri, 06 Oct 2023 19:01:45 +0000
-Message-ID: <231244.c1751279728@nixpkgs.nixlore.dev>
+Date: Sat, 07 Oct 2023 15:36:06 +0000
+Message-ID: <231244.c1751740285@nixpkgs.nixlore.dev>
 In-Reply-To: <231244@nixpkgs.nixlore.dev>
 References: <231244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231244#issuecomment-1751279728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231244#issuecomment-1751740285
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 231244` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 231244` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  36 packages marked as broken and skipped:
+  37 packages marked as broken and skipped:
 
 - cataract
 - cataract-unstable
@@ -36,6 +36,7 @@ Result of `nixpkgs-review pr 231244` run on aarch64-darwin [1](https://github.co
 - libsForQt5.parachute
 - lightly-boehs
 - lightly-qt
+- merkaartor
 - plasma5Packages.arianna
 - plasma5Packages.bismuth
 - plasma5Packages.krohnkite
@@ -53,10 +54,9 @@ Result of `nixpkgs-review pr 231244` run on aarch64-darwin [1](https://github.co
 - vimiv-qt
 - vimiv-qt.dist
 
-  2 packages failed to build:
+  1 package failed to build:
 
 - darktable
-- merkaartor
 
   24 packages built:
 
