@@ -1,17 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Scons: refactor
-Date: Sat, 07 Oct 2023 01:05:28 +0000
-Message-ID: <253347.c1751539545@nixpkgs.nixlore.dev>
-In-Reply-To: <253347@nixpkgs.nixlore.dev>
-References: <253347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/tsm-client: migrate to freeform settings (RFC42)
+Date: Sat, 07 Oct 2023 04:34:10 +0000
+Message-ID: <253428.c1751596947@nixpkgs.nixlore.dev>
+In-Reply-To: <253428@nixpkgs.nixlore.dev>
+References: <253428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253347#issuecomment-1751539545
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253428#issuecomment-1751596947
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> scons does not pass any os environment by default, some variables(like `NIX_CFLAGS_COMPILE`) important to cc-wrapper are also ignored. Hope this problem can be solved, otherwise many packages require patching to build
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-maybe it requires a setup hook that compiles absolutely all environment vars?
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2728
