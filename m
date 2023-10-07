@@ -1,27 +1,17 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sqids: init at 0.3.0
-Date: Sat, 07 Oct 2023 11:52:30 +0000
-Message-ID: <257352.rc1349510966@nixpkgs.nixlore.dev>
-In-Reply-To: <257352.rc1349434738@nixpkgs.nixlore.dev>
-References: <257352@nixpkgs.nixlore.dev> <257352.rc1349434738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duplicacy: 3.1.0 -> 3.2.3
+Date: Sat, 07 Oct 2023 13:29:22 +0000
+Message-ID: <257113.c1751713569@nixpkgs.nixlore.dev>
+In-Reply-To: <257113@nixpkgs.nixlore.dev>
+References: <257113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257352#discussion_r1349510966
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257113#issuecomment-1751713569
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sqids/default.nix b/pkgs/development/python-modules/sqids/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    setuptools-scm
-> +  ];
-> +
-> +  doCheck = true;
-> +
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Thanks, I will apply your suggestions next time when there is an upstream update.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2730
