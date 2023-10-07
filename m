@@ -1,42 +1,62 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] open-interpreter: 0.1.4 -> 0.1.7
-Date: Sat, 07 Oct 2023 01:09:09 +0000
-Message-ID: <259493@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] open-interpreter: 0.1.4 -> 0.1.7
+Date: Sat, 07 Oct 2023 01:09:10 +0000
+Message-ID: <259493.patch.96ee12b2b2cc@nixpkgs.nixlore.dev>
+In-Reply-To: <259493@nixpkgs.nixlore.dev>
+References: <259493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259493/commits/96ee12b2b2cc8620ec64ce8dc7ebd971680992a0
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Diff: https://github.com/KillianLucas/open-interpreter/compare/v0.1.4...v0.1.7
 
 Changelog: https://github.com/KillianLucas/open-interpreter/releases/tag/v0.1.7
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259493
-base-commit: 52b3abb3acaec156112f23707e60aebfb7475a2f
+ pkgs/tools/llm/open-interpreter/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/llm/open-interpreter/default.nix b/pkgs/tools/llm/open-interpreter/default.nix
+index f5353c650684..7099c05d9886 100644
+--- a/pkgs/tools/llm/open-interpreter/default.nix
++++ b/pkgs/tools/llm/open-interpreter/default.nix
+@@ -1,9 +1,10 @@
+ { lib
+ , python3
+ , fetchFromGitHub
++, semgrep
+ }:
+ let
+-  version = "0.1.4";
++  version = "0.1.7";
+ in
+ python3.pkgs.buildPythonApplication {
+   pname = "open-interpreter";
+@@ -14,7 +15,7 @@ python3.pkgs.buildPythonApplication {
+     owner = "KillianLucas";
+     repo = "open-interpreter";
+     rev = "v${version}";
+-    hash = "sha256-3a4pRV8o+NBZGgOuXng97KjRVU8xVqBp+B9sXsCqHtk=";
++    hash = "sha256-U+GKvlFY9vkjXaPI0H5RsoMFLlLq1+IuSy/cOj/LNSw=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -31,11 +32,15 @@ python3.pkgs.buildPythonApplication {
+     openai
+     # pyreadline3 # this is a windows deps
+     python-dotenv
++    pyyaml
+     rich
+     six
+     tiktoken
+     tokentrim
+     wget
++    yaspin
++  ] ++ [
++    semgrep
+   ];
+ 
+   # the import check phase fails trying to do a network request to openai
