@@ -1,29 +1,27 @@
-From: "oluceps" <oluceps@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] eunomia-cc: init at 1.0.11
-Date: Fri, 06 Oct 2023 17:09:11 +0000
-Message-ID: <212119.rc1348995219@nixpkgs.nixlore.dev>
-In-Reply-To: <212119.rc1348438176@nixpkgs.nixlore.dev>
-References: <212119@nixpkgs.nixlore.dev> <212119.rc1348438176@nixpkgs.nixlore.dev>
+Date: Sat, 07 Oct 2023 09:45:50 +0000
+Message-ID: <212119.rc1349496706@nixpkgs.nixlore.dev>
+In-Reply-To: <212119.patch.8d14f6d2fdfb@nixpkgs.nixlore.dev>
+References: <212119@nixpkgs.nixlore.dev> <212119.patch.8d14f6d2fdfb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212119#discussion_r1348995219
-X-GitHub-Login: oluceps
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212119#discussion_r1349496706
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/eunomia-bpf/eunomia-cc/default.nix b/pkgs/development/compilers/eunomia-bpf/eunomia-cc/default.nix
-> @@ -0,0 +1,114 @@
+> diff --git a/pkgs/by-name/ec/ecc/package.nix b/pkgs/by-name/ec/ecc/package.nix
+> @@ -0,0 +1,115 @@
 > [...]
-> +    export HOME=$NIX_BUILD_TOP
-> +  '';
+> +      owner = "eunomia-bpf";
+> +      repo = "bpftool";
+> +      rev = "05940344f5db18d0cb1bc1c42e628f132bc93123";
+> +      hash = "sha256-g2gjixfuGwVnFlqCMGLWVPbtKOSpQI+vZwIZciXFPTc=";
+> +      fetchSubmodules = true;
+> +    };
 > +
-> +  checkFlags = [
-> +    # requires network access
-> +    "--skip=bpf_compiler::tests::test_generate_custom_btf"
-> +
-> +    # FIXME: requires dynamic link `libclang` or clang binary which are not found in check env
+> +    buildInputs = [ llvmPackages_16.clang llvmPackages_16.libllvm.dev elfutils zlib ];
 
-> Interesting. What if you set `LIBCLANG_PATH` and `PATH`, in `preCheck`? like you do in `postFixup`?
-
-Tried exporting LIBCLANG_PATH and PATH in preCheck phase but none works.
+@oluceps sorry for all of those iterations, but I was wondering now. Why is `clang` here? Could it be it belongs to `nativeBuildInputs`? And why do you explicitly specify version 16 here? I'm guessing you wanted the same llvm as used by rust? I have tested the changes I just pushed to this PR, and it seems fine. Tell me what do you think, and if you like it. Please squash my commits.
