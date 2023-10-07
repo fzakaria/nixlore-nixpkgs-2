@@ -1,15 +1,19 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] netdata-go-plugins: 0.54.1 -> 0.56.1, netdata: 1.42.2 -> 1.42.4
-Date: Sat, 07 Oct 2023 15:12:19 +0000
-Message-ID: <256359.merged.1696691539@nixpkgs.nixlore.dev>
-In-Reply-To: <256359@nixpkgs.nixlore.dev>
-References: <256359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] goodhosts: init at v1.1.1
+Date: Sat, 07 Oct 2023 16:48:45 +0000
+Message-ID: <256548.c1751767659@nixpkgs.nixlore.dev>
+In-Reply-To: <256548@nixpkgs.nixlore.dev>
+References: <256548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256359
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256548#issuecomment-1751767659
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 286fd480aede43bcff84e57269bb4ee054535978.
+Result of `nixpkgs-review pr 256548` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- goodhosts
