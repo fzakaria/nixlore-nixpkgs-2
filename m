@@ -1,28 +1,31 @@
 From: "NiklasGollenstede" <NiklasGollenstede@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/syncoid: enable N:N dataset mappings
-Date: Sat, 07 Oct 2023 02:55:22 +0000
-Message-ID: <236729.rc1349444000@nixpkgs.nixlore.dev>
-In-Reply-To: <236729.patch.098dba42c16f@nixpkgs.nixlore.dev>
-References: <236729@nixpkgs.nixlore.dev> <236729.patch.098dba42c16f@nixpkgs.nixlore.dev>
+Date: Sat, 07 Oct 2023 03:37:58 +0000
+Message-ID: <236729.rc1349453616@nixpkgs.nixlore.dev>
+In-Reply-To: <236729.rc1329630660@nixpkgs.nixlore.dev>
+References: <236729@nixpkgs.nixlore.dev> <236729.rc1329630660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236729#discussion_r1349444000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236729#discussion_r1349453616
 X-GitHub-Login: NiklasGollenstede
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/backup/syncoid.nix b/nixos/modules/services/backup/syncoid.nix
-> @@ -301,42 +227,103 @@ in
+> @@ -138,21 +67,19 @@ in
 > [...]
-> +                # Recursively remove any residual permissions
-> +                # given on local+descendant datasets (source, target or target's parent)
-> +                # to any currently unknown (hence unused) systemd dynamic users (UID/GID range 61184…65519),
-> +                # which happens when a crash has occurred
-> +                # during any previous run of a syncoid-*.service (not only this one).
-> +                map
-> +                  (dataset:
-> +                    "+" + pkgs.writeShellScript "zfs-unallow-unused-dynamic-users" ''
+>          for available permissions.
+>        '';
+>      };
+> 
+>      localTargetAllow = mkOption {
+>        type = types.listOf types.str;
+> -      default = [ "change-key" "compression" "create" "mount" "mountpoint" "receive" "rollback" ];
+> +      default = [ "change-key" "compression" "create" "destroy" "mount" "mountpoint" "receive" "rollback" ];
 
-The script looks good. I would much rather, though, see it called right after booting (if possible only if the system did not cleanly shut down before?).
-If a crash/reboot interrupts the service (and persistent timers are disabled?), it takes a complete timer period until the service runs again, which could be quite a while ...
+Yes, unfortunately it is possible to get stuck in multiple different situations in which aborts or partial resets are required to recover, and ZFS demands the `destroy` permission to do that.
+
+Instead of giving the remote user the `destroy` permission, though, I think it is a much safer, if more complicated, approach to have a local service periodically reset any datasets that are stuck.
+Here is my Implementation of that:
+https://github.com/NiklasGollenstede/nix-wiplib/tree/master/modules/services/zfs/utils/reset-recv.sh
