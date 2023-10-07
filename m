@@ -1,38 +1,62 @@
-From: "JerrySM64" <JerrySM64@users.noreply.github.com>
+From: "Jerry Starke" <42114389+JerrySM64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] linuxKernel.kernels.linux_zen: 6.5.5-zen1 -> 6.5.6-zen2; linuxKernel.kernels.linux_lqx: 6.5.5-lqx2 -> 6.5.6-lqx1
-Date: Sat, 07 Oct 2023 22:58:43 +0000
-Message-ID: <259650@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linuxKernel.kernels.linux_zen: 6.5.5-zen1 -> 6.5.6-zen2
+Date: Sat, 07 Oct 2023 22:58:44 +0000
+Message-ID: <259650.patch.bf4e3fedee1f@nixpkgs.nixlore.dev>
+In-Reply-To: <259650@nixpkgs.nixlore.dev>
+References: <259650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259650
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259650/commits/bf4e3fedee1f01202d888e9dd47b32383a0bdafb
 X-GitHub-Login: JerrySM64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259650
-base-commit: d09cd1d7d177a30af5b2efbbc853842b6af9f546
+ maintainers/maintainer-list.nix               | 6 ++++++
+ pkgs/os-specific/linux/kernel/zen-kernels.nix | 8 ++++----
+ 2 files changed, 10 insertions(+), 4 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 2e7d6171ea0f..ef73ac03f4d5 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -8039,6 +8039,12 @@
+     githubId = 854319;
+     name = "Matt McHenry";
+   };
++  jerrysm64 = {
++    email = "jerry.starke@icloud.com";
++    github = "jerrysm64";
++    githubId = 42114389;
++    name = "Jerry Starke";
++  };
+   jeschli = {
+     email = "jeschli@gmail.com";
+     github = "0mbi";
+diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
+index 2006b8f1e6d7..9e00a9d91f7f 100644
+--- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
++++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
+@@ -4,9 +4,9 @@ let
+   # comments with variant added for update script
+   # ./update-zen.py zen
+   zenVariant = {
+-    version = "6.5.5"; #zen
+-    suffix = "zen1"; #zen
+-    sha256 = "069hxkww14dpz7k5hd93qnv6clc0dkpd3ncf1wzr5k84a0i9syj8"; #zen
++    version = "6.5.6"; #zen
++    suffix = "zen2"; #zen
++    sha256 = "0q7zk9r8qp88sg6h9kig1f55h5xl0wyp13d57cpi5s5xa8w3l8wa"; #zen
+     isLqx = false;
+   };
+   # ./update-zen.py lqx
+@@ -102,7 +102,7 @@ let
+ 
+     extraMeta = {
+       branch = lib.versions.majorMinor version + "/master";
+-      maintainers = with lib.maintainers; [ thiagokokada ];
++      maintainers = with lib.maintainers; [ thiagokokada jerrysm64 ];
+       description = "Built using the best configuration and kernel sources for desktop, multimedia, and gaming workloads." +
+         lib.optionalString isLqx " (Same as linux_zen, but less aggressive release schedule and additional extra config)";
+       broken = stdenv.isAarch64;
