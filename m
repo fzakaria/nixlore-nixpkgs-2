@@ -1,25 +1,32 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/bit-representation: init
-Date: Sat, 07 Oct 2023 14:39:19 +0000
-Message-ID: <258834.c1751728441@nixpkgs.nixlore.dev>
-In-Reply-To: <258834@nixpkgs.nixlore.dev>
-References: <258834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] netdata: fix build without cloud support
+Date: Sat, 07 Oct 2023 15:08:49 +0000
+Message-ID: <258801.rc1349532816@nixpkgs.nixlore.dev>
+In-Reply-To: <258801.patch.4b3012c59fcf@nixpkgs.nixlore.dev>
+References: <258801@nixpkgs.nixlore.dev> <258801.patch.4b3012c59fcf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258834#issuecomment-1751728441
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258801#discussion_r1349532816
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> These char -> int attribute sets should not be exposed in the interface, it's an implementation detail.
-> 
-> There's also already `lib.toHexString` and `lib.toBaseDigits` which this PR should unify with.
-> 
-> I also think it should be called `lib.intRepresentations` or so, "bit" would only match for binary.
+> diff --git a/pkgs/tools/system/netdata/default.nix b/pkgs/tools/system/netdata/default.nix
+> @@ -2,13 +2,13 @@
+> [...]
+> +, bash, curl, jemalloc, json_c, libuv, zlib, libyaml
+>  , libcap, libuuid, lm_sensors, protobuf
+>  , withCups ? false, cups
+>  , withDBengine ? true, lz4
+>  , withIpmi ? (!stdenv.isDarwin), freeipmi
+>  , withNetfilter ? (!stdenv.isDarwin), libmnl, libnetfilter_acct
+> -, withCloud ? (!stdenv.isDarwin), json_c
+> +, withCloud ? false || (false && (!stdenv.isDarwin))
 
-I changed the implementation of toHexString to use `intRepresentations` and added the possibility for one to only pass the name of the base instead of the mapping.
+This makes no sense, please simplify the boolean condition:
+```suggestion
+, withCloud ? false
+```
 
-I also refactored the mapping logic to be a list and when parsing it also builds a lookup table that makes that attrset so lookups are faster and it's harder to provide invalid inputs.
-
-I am not sure if I should keep that lookup table function there or move somewhere else tho.
+you should put `stdenv.isDarwin` somewhere **else**
