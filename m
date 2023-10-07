@@ -1,15 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cosmic-{comp,panel,applets}: init
-Date: Sat, 07 Oct 2023 16:11:41 +0000
-Message-ID: <251365.merged.1696695101@nixpkgs.nixlore.dev>
-In-Reply-To: <251365@nixpkgs.nixlore.dev>
-References: <251365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinygo: 0.26.0 -> 0.30.0
+Date: Sat, 07 Oct 2023 21:13:44 +0000
+Message-ID: <251527.rc1349575069@nixpkgs.nixlore.dev>
+In-Reply-To: <251527.rc1344703736@nixpkgs.nixlore.dev>
+References: <251527@nixpkgs.nixlore.dev> <251527.rc1344703736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251365
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251527#discussion_r1349575069
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 4309990c6fffe6c810d6aba0b12ecb350970f0c4.
+> diff --git a/pkgs/development/compilers/tinygo/default.nix b/pkgs/development/compilers/tinygo/default.nix
+> @@ -121,27 +122,30 @@ buildGoModule rec {
+> [...]
+> +      finalRoot=$out/share/tinygo
+> +
+> +      for target in thumbv6m-unknown-unknown-eabi-cortex-m0 thumbv6m-unknown-unknown-eabi-cortex-m0plus thumbv7em-unknown-unknown-eabi-cortex-m4; do
+> +        mkdir -p $finalRoot/pkg/$target
+> +        for lib in compiler-rt picolibc; do
+> +          ${tinygoForBuild} build-library -target=''${target#*eabi-} -o $finalRoot/pkg/$target/$lib $lib
+> +        done
+>        done
+
+removed
