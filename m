@@ -1,23 +1,27 @@
-From: "zeuner" <zeuner@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tensorflow: 2.11.1 -> 2.13.0
-Date: Fri, 06 Oct 2023 14:33:59 +0000
-Message-ID: <255998.c1750785647@nixpkgs.nixlore.dev>
-In-Reply-To: <255998@nixpkgs.nixlore.dev>
-References: <255998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build-npm-package: give a hint when npm prune fails
+Date: Sat, 07 Oct 2023 19:55:40 +0000
+Message-ID: <255984.rc1349567661@nixpkgs.nixlore.dev>
+In-Reply-To: <255984.rc1348094554@nixpkgs.nixlore.dev>
+References: <255984@nixpkgs.nixlore.dev> <255984.rc1348094554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255998#issuecomment-1750785647
-X-GitHub-Login: zeuner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255984#discussion_r1349567661
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I rebased against `master` on September 24th, GitHub says it's mergeable.
-> 
-> My bad, the enormous number of rebuild comes from the change you made to protobuf. Usually, the changes to protobuf are merged to `staging` as they trigger many rebuilds.
+> diff --git a/pkgs/build-support/node/build-npm-package/hooks/npm-install-hook.sh b/pkgs/build-support/node/build-npm-package/hooks/npm-install-hook.sh
+> @@ -34,7 +34,16 @@ npmInstallHook() {
+> [...]
+> -            npm prune --omit=dev --no-save ${npmWorkspace+--workspace=$npmWorkspace} $npmPruneFlags "${npmPruneFlagsArray[@]}" $npmFlags "${npmFlagsArray[@]}"
+> +            if ! npm prune --omit=dev --no-save ${npmWorkspace+--workspace=$npmWorkspace} $npmPruneFlags "${npmPruneFlagsArray[@]}" $npmFlags "${npmFlagsArray[@]}"; then
+> +              echo
+> +              echo
+> +              echo 'ERROR: `npm prune --omit=dev` failed'
+> +              echo
+> +              echo 'If npm tried to download additional dependencies above, try setting `dontNpmPrune = true`'
+> +              echo
 
-Yeah, I initially went against `staging` until @mweinelt suggested this should go into `master`. But since then, I touched `protobuf` because we need `python/google/protobuf/proto_api.h` from it.
-
-I'll try to get access to `protobuf`'s `python` directory similarly to how `pythonModules.protobuf` does it, so we can leave `protobuf` alone.
-
-Might be interesting to figure out whether there are more packages that need access to `protobuf`'s Python API without going through `pythonModules.protobuf`, which might be a reason to permanently export the headers from `protobuf`.
+Makes total sense, I should have come up with that myself. Thanks. Ammended.
