@@ -1,119 +1,40 @@
-From: "Jeremy" <jtbx@duck.com>
+From: "jtbx" <jtbx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dcd: init at 0.15.2
+Subject: [PATCH 0/1] dscanner: init at 0.15.2
 Date: Sat, 07 Oct 2023 18:52:31 +0000
-Message-ID: <259612.patch.8f68d9c95d11@nixpkgs.nixlore.dev>
-In-Reply-To: <259612@nixpkgs.nixlore.dev>
-References: <259612@nixpkgs.nixlore.dev>
+Message-ID: <259613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259612/commits/8f68d9c95d117a185f2e276f191c592fd9c42134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259613
 X-GitHub-Login: jtbx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/language-servers/dcd/default.nix    | 49 +++++++++++++++++++
- .../tools/language-servers/dcd/makefile.diff  | 23 +++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 3 files changed, 74 insertions(+)
- create mode 100644 pkgs/development/tools/language-servers/dcd/default.nix
- create mode 100644 pkgs/development/tools/language-servers/dcd/makefile.diff
+## Description of changes
 
-diff --git a/pkgs/development/tools/language-servers/dcd/default.nix b/pkgs/development/tools/language-servers/dcd/default.nix
-new file mode 100644
-index 000000000000..e8ecc47f258f
---- /dev/null
-+++ b/pkgs/development/tools/language-servers/dcd/default.nix
-@@ -0,0 +1,49 @@
-+{ lib, stdenv, ldc, fetchFromGitHub }:
-+
-+let
-+  dcdVersion = "0.15.2";
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "dcd";
-+  version = dcdVersion;
-+
-+  src = fetchFromGitHub {
-+    owner = "dlang-community";
-+    repo = "dcd";
-+    rev = "v${dcdVersion}";
-+    hash = "sha256-c5PAUjS2+DvY1QfI+whu0bqFQl0wDUzUUtfHjRFoieA=";
-+    fetchSubmodules = true;
-+  };
-+
-+  patches = [ ./makefile.diff ];
-+
-+  nativeBuildInputs = [ ldc ];
-+
-+  configurePhase = ''
-+    runHook preConfigure
-+    mkdir -p bin
-+    printf "%s" "${dcdVersion}" >bin/githash.txt
-+    runHook postConfigure
-+  '';
-+
-+  buildPhase = ''
-+    runHook preBuild
-+    make ldc
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/bin
-+    cp bin/{dcd-client,dcd-server} $out/bin
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "Language server for the D programming language";
-+    homepage = "https://github.com/dlang-community/DCD";
-+    license = licenses.gpl3Plus;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ jtbx ];
-+  };
-+})
-diff --git a/pkgs/development/tools/language-servers/dcd/makefile.diff b/pkgs/development/tools/language-servers/dcd/makefile.diff
-new file mode 100644
-index 000000000000..7ff3719e9bd2
---- /dev/null
-+++ b/pkgs/development/tools/language-servers/dcd/makefile.diff
-@@ -0,0 +1,23 @@
-+--- a/makefile
-++++ b/makefile
-+@@ -10,7 +10,6 @@
-+ DPARSE_DIR := libdparse
-+ DSYMBOL_DIR := dsymbol
-+ 
-+-SHELL:=/bin/bash
-+ 
-+ githash:
-+ 	@mkdir -p bin
-+@@ -130,10 +130,10 @@
-+ 	mkdir -p bin
-+ 	${GDC} ${SERVER_SRC} ${GDC_SERVER_FLAGS}
-+ 
-+-ldcclient: githash
-++ldcclient:
-+ 	${LDC} ${CLIENT_SRC} ${LDC_CLIENT_FLAGS} -oq -of=bin/dcd-client
-+ 
-+-ldcserver: githash
-++ldcserver:
-+ 	${LDC} $(LDC_SERVER_FLAGS) ${SERVER_SRC} -oq -of=bin/dcd-server
-+ 
-+ test: debugserver dmdclient
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9718a46468eb..deca4af1d96a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7352,6 +7352,8 @@ with pkgs;
- 
-   dbench = callPackage ../development/tools/misc/dbench { };
- 
-+  dcd = callPackage ../development/tools/language-servers/dcd { };
-+
-   dclxvi = callPackage ../development/libraries/dclxvi { };
- 
-   dconf2nix = callPackage ../development/tools/haskell/dconf2nix { };
+Adds dscanner, a Swiss-army knife for source code written in the D programming language. It does static analysis, syntax highlighting, token counting, and more.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/259613
+base-commit: 5c78e5b4aa516bd7c34718e219abfefe6bc62e55
