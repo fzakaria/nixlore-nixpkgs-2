@@ -1,15 +1,23 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_imhex_1.30.1=E2=86=92_1.31.0?=
-Date: Sat, 07 Oct 2023 15:41:10 +0000
-Message-ID: <258674.closed.1696693270@nixpkgs.nixlore.dev>
-In-Reply-To: <258674@nixpkgs.nixlore.dev>
-References: <258674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] netdata: fix build without cloud support
+Date: Sat, 07 Oct 2023 15:46:20 +0000
+Message-ID: <258801.rc1349537183@nixpkgs.nixlore.dev>
+In-Reply-To: <258801.rc1349532877@nixpkgs.nixlore.dev>
+References: <258801@nixpkgs.nixlore.dev> <258801.rc1349532877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258674
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258801#discussion_r1349537183
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -10229,6 +10229,10 @@ with pkgs;
+>      inherit (darwin.apple_sdk.frameworks) CoreFoundation IOKit;
+>      protobuf = protobuf3_21;
+>    };
+> +  netdataCloud = netdata.override {
+> +    withCloud = true;
+
+Thanks, fixed.
