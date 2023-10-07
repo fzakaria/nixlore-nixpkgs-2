@@ -1,17 +1,16 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "lelgenio" <lelgenio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.jupyter-server: disable failing test_copy_big_dir on all linux
-Date: Sat, 07 Oct 2023 23:07:53 +0000
-Message-ID: <259428.c1751849982@nixpkgs.nixlore.dev>
-In-Reply-To: <259428@nixpkgs.nixlore.dev>
-References: <259428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dart-sass: 1.68.0 -> 1.69.0
+Date: Sat, 07 Oct 2023 23:09:09 +0000
+Message-ID: <259277.c1751850162@nixpkgs.nixlore.dev>
+In-Reply-To: <259277@nixpkgs.nixlore.dev>
+References: <259277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259428#issuecomment-1751849982
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259277#issuecomment-1751850162
+X-GitHub-Login: lelgenio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Since I have no idea about this application nor how to provide more useful details upstream, I don't think I could open a useful issue beyond this log.
-
-I think the maintainers @natsukium @GaetanLepage should do so.
+@ianmjones The build failure is unrelated to this change, It's already failing on master.
+Opened an issue at: https://github.com/NixOS/nixpkgs/issues/259651
