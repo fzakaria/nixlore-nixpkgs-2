@@ -1,15 +1,15 @@
-From: "dkwo" <dkwo@users.noreply.github.com>
+From: "chayleaf" <chayleaf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/wireless: reimplement secrets using ext_password_backend
-Date: Mon, 25 Sep 2023 13:19:52 +0000
-Message-ID: <180872.c1733698909@nixpkgs.nixlore.dev>
-In-Reply-To: <180872@nixpkgs.nixlore.dev>
-References: <180872@nixpkgs.nixlore.dev>
+Subject: Re: Sshd Always Killed in Initrd
+Date: Sat, 07 Oct 2023 16:11:53 +0000
+Message-ID: <180776.c1751747890@nixpkgs.nixlore.dev>
+In-Reply-To: <180776@nixpkgs.nixlore.dev>
+References: <180776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180872#issuecomment-1733698909
-X-GitHub-Login: dkwo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180776#issuecomment-1751747890
+X-GitHub-Login: chayleaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks a lot, that works indeed.
+I can confirm this is still happening
