@@ -1,38 +1,45 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.hledger-iadd: unmark broken
-Date: Sat, 07 Oct 2023 23:57:17 +0000
-Message-ID: <259655@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.hledger-iadd: unmark broken
+Date: Sat, 07 Oct 2023 23:57:18 +0000
+Message-ID: <259655.patch.91ddd9eeba36@nixpkgs.nixlore.dev>
+In-Reply-To: <259655@nixpkgs.nixlore.dev>
+References: <259655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259655/commits/91ddd9eeba367c8708213af42f6b1250d6164a81
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259655
-base-commit: 20cd4548b2a1488e67a2b2f28b9758069773ce56
+ .../haskell-modules/configuration-hackage2nix/broken.yaml       | 1 -
+ pkgs/development/haskell-modules/hackage-packages.nix           | 2 --
+ 2 files changed, 3 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index d610dd360fd0..b340848b01a8 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -2379,7 +2379,6 @@ broken-packages:
+   - hledger-chart # failure in job https://hydra.nixos.org/build/233205387 at 2023-09-02
+   - hledger-diff # failure in job https://hydra.nixos.org/build/233199639 at 2023-09-02
+   - hledger-flow # failure in job https://hydra.nixos.org/build/233252169 at 2023-09-02
+-  - hledger-iadd # failure in job https://hydra.nixos.org/build/233198670 at 2023-09-02
+   - hledger-irr # failure in job https://hydra.nixos.org/build/233230276 at 2023-09-02
+   - hledger-makeitso # failure in job https://hydra.nixos.org/build/233213046 at 2023-09-02
+   - hledger-vty # failure in job https://hydra.nixos.org/build/233191782 at 2023-09-02
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index f7749e4094a9..1f461ba37095 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -147458,9 +147458,7 @@ self: {
+        testToolDepends = [ hspec-discover ];
+        description = "A terminal UI as drop-in replacement for hledger add";
+        license = lib.licenses.bsd3;
+-       hydraPlatforms = lib.platforms.none;
+        mainProgram = "hledger-iadd";
+-       broken = true;
+      }) {};
+ 
+   "hledger-interest" = callPackage
