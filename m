@@ -1,55 +1,40 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "hcur" <hcur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] open-interpreter: 0.1.4 -> 0.1.7
-Date: Sat, 07 Oct 2023 01:14:19 +0000
-Message-ID: <259493.c1751542352@nixpkgs.nixlore.dev>
-In-Reply-To: <259493@nixpkgs.nixlore.dev>
-References: <259493@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hyprsome: init at 0.1.11
+Date: Sat, 07 Oct 2023 01:32:53 +0000
+Message-ID: <259495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259493#issuecomment-1751542352
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259495
+X-GitHub-Login: hcur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 259493` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  2 packages built:
+Adds [hyprsome](https://github.com/sopa0/hyprsome), a tool for interacting with hyprland workspaces.
 
-- open-interpreter
-- open-interpreter.dist
-```bash
-❯ ./results/open-interpreter/bin/interpreter -h
-usage: interpreter [-h] [-s SYSTEM_MESSAGE] [-l] [-y] [-d] [-m MODEL] [-t TEMPERATURE] [-c CONTEXT_WINDOW] [-x MAX_TOKENS] [-b MAX_BUDGET] [-ab API_BASE] [-ak API_KEY]
-                   [-safe {off,ask,auto}] [--config] [--conversations] [-f] [--version]
+## Things done
 
-Open Interpreter
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-options:
-  -h, --help            show this help message and exit
-  -s SYSTEM_MESSAGE, --system_message SYSTEM_MESSAGE
-                        prompt / custom instructions for the language model
-  -l, --local           run in local mode
-  -y, --auto_run        automatically run the interpreter
-  -d, --debug_mode      run in debug mode
-  -m MODEL, --model MODEL
-                        model to use for the language model
-  -t TEMPERATURE, --temperature TEMPERATURE
-                        optional temperature setting for the language model
-  -c CONTEXT_WINDOW, --context_window CONTEXT_WINDOW
-                        optional context window size for the language model
-  -x MAX_TOKENS, --max_tokens MAX_TOKENS
-                        optional maximum number of tokens for the language model
-  -b MAX_BUDGET, --max_budget MAX_BUDGET
-                        optionally set the max budget (in USD) for your llm calls
-  -ab API_BASE, --api_base API_BASE
-                        optionally set the API base URL for your llm calls (this will override environment variables)
-  -ak API_KEY, --api_key API_KEY
-                        optionally set the API key for your llm calls (this will override environment variables)
-  -safe {off,ask,auto}, --safe_mode {off,ask,auto}
-                        optionally enable safety mechanisms like code scanning; valid options are off, ask, and auto
-  --config              open config.yaml file in text editor
-  --conversations       list conversations to resume
-  -f, --fast            (depracated) runs `interpreter --model gpt-3.5-turbo`
-  --version             get Open Interpreter's version number
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/259495
+base-commit: 52b3abb3acaec156112f23707e60aebfb7475a2f
