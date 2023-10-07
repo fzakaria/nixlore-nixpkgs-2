@@ -1,19 +1,17 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitea: Add option to supply the metrics token via file
-Date: Sat, 07 Oct 2023 04:43:58 +0000
-Message-ID: <259498.r1662996425@nixpkgs.nixlore.dev>
-In-Reply-To: <259498@nixpkgs.nixlore.dev>
-References: <259498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] go_1_20: 1.20.8 -> 1.20.9
+Date: Sat, 07 Oct 2023 04:45:18 +0000
+Message-ID: <259516.r1662996552@nixpkgs.nixlore.dev>
+In-Reply-To: <259516@nixpkgs.nixlore.dev>
+References: <259516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259498#pullrequestreview-1662996425
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259516#pullrequestreview-1662996552
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Ah, small nit, the commit message should follow the conventions: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions
-
-(that is, it should be `nixos/gitea: added metricsTokenFile option` (that is, since it relates to a module, it should have the nixos/ prefix)
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
