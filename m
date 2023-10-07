@@ -1,34 +1,23 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "6t8k" <6t8k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_17: init
-Date: Sat, 07 Oct 2023 20:21:26 +0000
-Message-ID: <258614.c1751810272@nixpkgs.nixlore.dev>
-In-Reply-To: <258614@nixpkgs.nixlore.dev>
-References: <258614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openssh*: 9.4p1 -> 9.5p1
+Date: Sat, 07 Oct 2023 20:33:49 +0000
+Message-ID: <259051.r1663106468@nixpkgs.nixlore.dev>
+In-Reply-To: <259051@nixpkgs.nixlore.dev>
+References: <259051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258614#issuecomment-1751810272
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259051#pullrequestreview-1663106468
+X-GitHub-Login: 6t8k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @misuzu Looks like the patch isn't relevant anymore? Tried updating it but the section of the file which it applied for doesn't exist anymore. I've removed the patch so it should work now.
+Approved.
 
-It doesn't build:
-```
--- Performing Test HAVE_CXX_ATOMICS_WITHOUT_LIB
--- Performing Test HAVE_CXX_ATOMICS_WITHOUT_LIB - Success
--- Performing Test HAVE_CXX_ATOMICS64_WITHOUT_LIB
--- Performing Test HAVE_CXX_ATOMICS64_WITHOUT_LIB - Success
--- Performing Test LLVM_HAS_ATOMICS
--- Performing Test LLVM_HAS_ATOMICS - Success
-CMake Error at cmake/modules/LLDBStandalone.cmake:141 (message):
-  Expected directory for clang-resource-headers not found:
-  /nix/store/ni26fhzwkncna6h5rbm301s6yzzarbq7-clang-17.0.2-dev/lib/cmake/clang/../../..//lib/clang/17
-Call Stack (most recent call first):
-  CMakeLists.txt:34 (include)
+On `x86_64-linux`, I manually tested basic functionality of all resulting binary files of `openssh`, `openssh_hpn` and `openssh_gssapi` on this branch with a positive result. 
 
+Did not specifically test the unique features of `openssh_hpn` or `openssh_gssapi`.
 
--- Configuring incomplete, errors occurred!
-```
-Full log: [lldb-17.0.2.log](https://github.com/NixOS/nixpkgs/files/12838858/lldb-17.0.2.log)
+`nix-build -A nixosTests.openssh` succeeds.
+
+Reviewed-by: 6t8k <6t8k@users.noreply.github.com>
