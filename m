@@ -1,40 +1,115 @@
-From: "jtbx" <jtbx@users.noreply.github.com>
+From: "Jeremy" <jtbx@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dscanner: init at 0.15.2
-Date: Sat, 07 Oct 2023 18:52:31 +0000
-Message-ID: <259613@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dscanner: init at 0.15.2
+Date: Sat, 07 Oct 2023 18:52:32 +0000
+Message-ID: <259613.patch.4b39af07f2e8@nixpkgs.nixlore.dev>
+In-Reply-To: <259613@nixpkgs.nixlore.dev>
+References: <259613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259613/commits/4b39af07f2e8c8d5682dba023522b7c2851ee13d
 X-GitHub-Login: jtbx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds dscanner, a Swiss-army knife for source code written in the D programming language. It does static analysis, syntax highlighting, token counting, and more.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259613
-base-commit: 5c78e5b4aa516bd7c34718e219abfefe6bc62e55
+ pkgs/development/tools/dscanner/default.nix   | 49 +++++++++++++++++++
+ pkgs/development/tools/dscanner/makefile.diff | 19 +++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 3 files changed, 70 insertions(+)
+ create mode 100644 pkgs/development/tools/dscanner/default.nix
+ create mode 100644 pkgs/development/tools/dscanner/makefile.diff
+
+diff --git a/pkgs/development/tools/dscanner/default.nix b/pkgs/development/tools/dscanner/default.nix
+new file mode 100644
+index 000000000000..f61e021ac02a
+--- /dev/null
++++ b/pkgs/development/tools/dscanner/default.nix
+@@ -0,0 +1,49 @@
++{ lib, stdenv, ldc, fetchFromGitHub }:
++
++let
++  dscannerVersion = "0.15.2";
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "dscanner";
++  version = dscannerVersion;
++
++  src = fetchFromGitHub {
++    owner = "dlang-community";
++    repo = "d-scanner";
++    rev = "v${dscannerVersion}";
++    hash = "sha256-TJ3aoU4q0lJdaL85LhuEJcYyZ7wOpGBwwmSz/bKnh9M=";
++    fetchSubmodules = true;
++  };
++
++  patches = [ ./makefile.diff ];
++
++  nativeBuildInputs = [ ldc ];
++
++  configurePhase = ''
++    runHook preConfigure
++    mkdir -p bin
++    printf "%s" "${dscannerVersion}" >bin/githash.txt
++    runHook postConfigure
++  '';
++
++  buildPhase = ''
++    runHook preBuild
++    make DC=ldc2
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out/bin
++    cp bin/dscanner $out/bin
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "Swiss-army knife for D source code";
++    homepage = "https://github.com/dlang-community/d-scanner";
++    license = licenses.boost;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ jtbx ];
++  };
++})
+diff --git a/pkgs/development/tools/dscanner/makefile.diff b/pkgs/development/tools/dscanner/makefile.diff
+new file mode 100644
+index 000000000000..ebc1130437dc
+--- /dev/null
++++ b/pkgs/development/tools/dscanner/makefile.diff
+@@ -0,0 +1,19 @@
++--- a/makefile
+++++ b/makefile
++@@ -86,7 +86,6 @@
++ 	WRITE_TO_TARGET_NAME = -o $@
++ endif
++ 
++-SHELL:=/usr/bin/env bash
++ 
++ GITHASH = bin/githash.txt
++ 
++@@ -97,7 +96,7 @@
++ $(UT_OBJ_DIR)/$(DC)/%.o: %.d
++ 	${DC} ${DC_TEST_FLAGS} ${VERSIONS} ${INCLUDE_PATHS} -c $< ${WRITE_TO_TARGET_NAME}
++ 
++-${DSCANNER_BIN}: ${GITHASH} ${OBJ_BY_DC} | ${DSCANNER_BIN_DIR}
+++${DSCANNER_BIN}: ${OBJ_BY_DC} | ${DSCANNER_BIN_DIR}
++ 	${DC} ${OBJ_BY_DC} ${WRITE_TO_TARGET_NAME}
++ 
++ ${OBJ_BY_DC}: | ${OBJ_BY_DC_DIR}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9718a46468eb..67b5fb722bc8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7487,6 +7487,8 @@ with pkgs;
+ 
+   diffutils = callPackage ../tools/text/diffutils { };
+ 
++  dscanner = callPackage ../development/tools/dscanner { };
++
+   dsp = callPackage ../tools/audio/dsp { };
+ 
+   dirdiff = callPackage ../tools/text/dirdiff { };
