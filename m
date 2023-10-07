@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fetchgit: fix private fetching via netrc
-Date: Sat, 07 Oct 2023 19:45:25 +0000
-Message-ID: <259177.rc1349566586@nixpkgs.nixlore.dev>
+Date: Sat, 07 Oct 2023 19:48:56 +0000
+Message-ID: <259177.rc1349566942@nixpkgs.nixlore.dev>
 In-Reply-To: <259177.rc1347975169@nixpkgs.nixlore.dev>
 References: <259177@nixpkgs.nixlore.dev> <259177.rc1347975169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259177#discussion_r1349566586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259177#discussion_r1349566942
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  HOME="$tmpHomePath"
 > +ln -s /build/.netrc "$HOME/"
 
-Good catch! This was more of a proposal to move this into the right direction.
+#259620
