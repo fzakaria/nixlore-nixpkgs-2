@@ -1,31 +1,34 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] services.openssh: remove authorizedKeysCommand*
-Date: Fri, 06 Oct 2023 22:30:00 +0000
-Message-ID: <215397.c1751467209@nixpkgs.nixlore.dev>
+Date: Sat, 07 Oct 2023 08:57:14 +0000
+Message-ID: <215397.c1751656301@nixpkgs.nixlore.dev>
 In-Reply-To: <215397@nixpkgs.nixlore.dev>
 References: <215397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215397#issuecomment-1751467209
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215397#issuecomment-1751656301
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@infinisil as the RFC42 champion do you have any advice for our situation?
+Thanks for the kind ping @aanderse! ❤️
 
-the ssh file format will sometimes require that `key` of `type = listOf x` be transformed into `key x1 x2 x3 ...`, sometimes into `key x1,x2,x3,...`, and sometimes `key x1\nkey x2\nkey x3`... obviously this is problematic when we try to use a `settings` option for a file format like this
+This sounds like a case where it's appropriate to not rely on `pkgs.formats`, and instead write a custom, sshd-local format with the exact semantics needed.
 
-it almost feels as if adding a new overridable attribute called `toString` to `mkOption` would be useful... then we could do something like this:
+I can imagine it looking a bit like this:
+
 ```
-key = mkOption {
-  type = with types; listOf str;
-  toString = x: concatStringsSep " " x; # vs `x: concatStringsSep "," x;` vs ... something something `listAsDuplicates = true`...? 🤔
-};
+let
+  # Any keys not specified here will be rendered on separate lines
+  exceptionalKeyRenderKind = {
+    SomeOption = "spaces";
+    AnotherOption = "commas";
+  };
+
+  generate = ...;
+in
+...
 ```
 
-at the same time that feels very overkill for a problem that _rarely_ occurs for us
-
-i'm not expecting you to pull a rabbit out of your hat but i find it is usually worth pinging you on topics like this... so why not :smile:
-
-any ideas? :heart:
+It's of course a bit against the RFC42 spirit, because it makes the module more tied to upstream, but this seems unavoidable. I hope the list of keys that need such special rendering doesn't change often over time!
