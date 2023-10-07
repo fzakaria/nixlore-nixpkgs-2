@@ -1,20 +1,43 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "networkException" <git@nwex.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-23.05] chromium,ungoogled-chromium,chromedriver: 117.0.5938.92/132 -> 117.0.5938.149
-Date: Sat, 07 Oct 2023 12:04:11 +0000
-Message-ID: <259570@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] chromium: 117.0.5938.132 -> 117.0.5938.149
+Date: Sat, 07 Oct 2023 12:04:12 +0000
+Message-ID: <259570.patch.0224985e3e3f@nixpkgs.nixlore.dev>
+In-Reply-To: <259570@nixpkgs.nixlore.dev>
+References: <259570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259570/commits/0224985e3e3fd3f57e407b7add8d1781b9ad3427
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.05`, triggered by a label in #259169.
+https://chromereleases.googleblog.com/2023/10/stable-channel-update-for-desktop.html
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+This update includes 1 security fix.
 
+CVEs:
+CVE-2023-5346
+
+(cherry picked from commit adb4aca6f0a39f42a59b805d0ce036ef7ac92f92)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259570
-base-commit: 79c53a21aaec7f03f6b77e00769c491759139c67
+ .../networking/browsers/chromium/upstream-info.nix          | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+index 2761a5052038..8240e5844fc5 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+@@ -41,9 +41,9 @@
+         version = "2023-08-01";
+       };
+     };
+-    sha256 = "1bdfvcywj6ggrn6fz6g7hqhikg0cjdj8llgcm4wji52i7897gw18";
+-    sha256bin64 = "05a2sggxm76kc6m5wcpb4gibnxa07j291m7292zdvyg32kffqxjr";
+-    version = "117.0.5938.132";
++    sha256 = "1pyrqxzxxibz0yp218kw6z186x8y6kd5a1l0mcbhj70rpm9cimyx";
++    sha256bin64 = "1zly8dpxmhyqdsqd381r0yzjrf8nkfigfjhabm3dbf1ih7qma40z";
++    version = "117.0.5938.149";
+   };
+   ungoogled-chromium = {
+     deps = {
