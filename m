@@ -1,15 +1,16 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "purepani" <purepani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [23.05] zabbix: 6.0.14 -> 6.0.21, zabbix50: 5.0.33 -> 5.0.37, zabbix40: 4.0.44 -> 4.0.48
-Date: Sat, 07 Oct 2023 10:52:44 +0000
-Message-ID: <256759.merged.1696675964@nixpkgs.nixlore.dev>
-In-Reply-To: <256759@nixpkgs.nixlore.dev>
-References: <256759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Refactor pianoteq.
+Date: Sat, 07 Oct 2023 16:30:11 +0000
+Message-ID: <256927.c1751756207@nixpkgs.nixlore.dev>
+In-Reply-To: <256927@nixpkgs.nixlore.dev>
+References: <256927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256759
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256927#issuecomment-1751756207
+X-GitHub-Login: purepani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 79c53a21aaec7f03f6b77e00769c491759139c67.
+Are there any other packages in the nix store that have to solve similar problems?
+In this case, the problem being, we can't even download the binary without credentials.
