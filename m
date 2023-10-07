@@ -1,22 +1,15 @@
-From: "nbdd0121" <nbdd0121@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dnsmasq: allow custom package
-Date: Sat, 07 Oct 2023 10:51:48 +0000
-Message-ID: <259228.rc1349504085@nixpkgs.nixlore.dev>
-In-Reply-To: <259228.rc1348759327@nixpkgs.nixlore.dev>
-References: <259228@nixpkgs.nixlore.dev> <259228.rc1348759327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/syncthing: match stale ids by subtracting in jq
+Date: Sat, 07 Oct 2023 11:06:49 +0000
+Message-ID: <259259.c1751683215@nixpkgs.nixlore.dev>
+In-Reply-To: <259259@nixpkgs.nixlore.dev>
+References: <259259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259228#discussion_r1349504085
-X-GitHub-Login: nbdd0121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259259#issuecomment-1751683215
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/dnsmasq.nix b/nixos/modules/services/networking/dnsmasq.nix
-> @@ -53,6 +53,15 @@ in
->          '';
->        };
->  
-> +      package = lib.mkOption {
-
-Updated
+I removed the 2nd commit from this PR. And marked this PR to fix #259256. Will open a new issue for the `curl -X DELETE` topic downstream and upstream today.
