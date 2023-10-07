@@ -1,16 +1,21 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] cp2k: enable SIRIUS planewave code and optimisations
-Date: Sat, 07 Oct 2023 11:08:34 +0000
-Message-ID: <258863.c1751683529@nixpkgs.nixlore.dev>
-In-Reply-To: <258863@nixpkgs.nixlore.dev>
-References: <258863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/bit-representation: init
+Date: Sat, 07 Oct 2023 13:38:30 +0000
+Message-ID: <258834.c1751715501@nixpkgs.nixlore.dev>
+In-Reply-To: <258834@nixpkgs.nixlore.dev>
+References: <258834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258863#issuecomment-1751683529
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258834#issuecomment-1751715501
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still does not build on `aarch64-darwin`. Keep in mind that CP2K is limited to `x86_64-linux` here also.
-Maybe it's best to limit all new packages to `linux`? If someone wants to use them on darwin, they can turn it back on and test it properly.
+> These char -> int attribute sets should not be exposed in the interface, it's an implementation detail.
+> 
+> There's also already `lib.toHexString` and `lib.toBaseDigits` which this PR should unify with.
+> 
+> I also think it should be called `lib.intRepresentations` or so, "bit" would only match for binary.
+
+Whoa, I didn't know about `toBaseDigits`. It's almost the same thing I am trying to do here lol.
