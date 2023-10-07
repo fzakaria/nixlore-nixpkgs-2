@@ -1,12 +1,12 @@
 From: "aqrln" <aqrln@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nodePackages.protoc-gen-ts: init at 2.9.1
-Date: Sat, 07 Oct 2023 00:14:42 +0000
-Message-ID: <256170.rc1349403628@nixpkgs.nixlore.dev>
+Date: Sat, 07 Oct 2023 00:15:35 +0000
+Message-ID: <256170.rc1349403757@nixpkgs.nixlore.dev>
 In-Reply-To: <256170.rc1349398382@nixpkgs.nixlore.dev>
 References: <256170@nixpkgs.nixlore.dev> <256170.rc1349398382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256170#discussion_r1349403628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256170#discussion_r1349403757
 X-GitHub-Login: aqrln
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,8 @@ Content-Transfer-Encoding: 8bit
 > +  protoc-gen-ts =
 > +    final."@protobuf-ts/plugin".override { name = "protoc-gen-ts"; };
 
-also, s/final/prev?
+```suggestion
+  protoc-gen-ts = prev."@protobuf-ts/plugin".override {
+    name = "protoc-gen-ts";
+  };
+```
