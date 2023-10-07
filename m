@@ -1,44 +1,38 @@
-From: "Robert James Hernandez" <rob@sarcasticadmin.com>
+From: "hellwolf" <hellwolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goreleaser: add version test
-Date: Sat, 07 Oct 2023 21:22:28 +0000
-Message-ID: <259633.patch.f19ab9bab9ed@nixpkgs.nixlore.dev>
-In-Reply-To: <259633@nixpkgs.nixlore.dev>
-References: <259633@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] owncloud-client: 4.2.0 -> 5.0.0
+Date: Sat, 07 Oct 2023 21:24:29 +0000
+Message-ID: <259634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259633/commits/f19ab9bab9edc6d745466f0d378f79141d026c62
-X-GitHub-Login: sarcasticadmin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259634
+X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/goreleaser/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/tools/misc/goreleaser/default.nix b/pkgs/tools/misc/goreleaser/default.nix
-index 58056f2f77a3..dcef5f026270 100644
---- a/pkgs/tools/misc/goreleaser/default.nix
-+++ b/pkgs/tools/misc/goreleaser/default.nix
-@@ -4,6 +4,8 @@
- , fetchFromGitHub
- , installShellFiles
- , buildPackages
-+, testers
-+, goreleaser
- }:
- buildGoModule rec {
-   pname = "goreleaser";
-@@ -37,6 +39,12 @@ buildGoModule rec {
-         --zsh  <(${emulator} $out/bin/goreleaser completion zsh)
-     '';
- 
-+  passthru.tests.version = testers.testVersion {
-+    package = goreleaser;
-+    command = "goreleaser -v";
-+    inherit version;
-+  };
-+
-   meta = with lib; {
-     description = "Deliver Go binaries as fast and easily as possible";
-     homepage = "https://goreleaser.com";
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/259634
+base-commit: 3406dd96b3aa82d67c1cfceb6e47322c6abb0125
