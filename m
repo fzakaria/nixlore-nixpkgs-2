@@ -1,15 +1,27 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "paveloom" <paveloom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NVMe Issues on recent kernels.
-Date: Sat, 07 Oct 2023 05:59:52 +0000
-Message-ID: <257159.c1751613236@nixpkgs.nixlore.dev>
-In-Reply-To: <257159@nixpkgs.nixlore.dev>
-References: <257159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.slpp: init at 1.2.3
+Date: Sat, 07 Oct 2023 08:10:59 +0000
+Message-ID: <257442.rc1349484645@nixpkgs.nixlore.dev>
+In-Reply-To: <257442.rc1349431423@nixpkgs.nixlore.dev>
+References: <257442@nixpkgs.nixlore.dev> <257442.rc1349431423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257159#issuecomment-1751613236
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257442#discussion_r1349484645
+X-GitHub-Login: paveloom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok yes it's definitely a different bug (no realtek devices, no possible way it could be my bug). But I'm glad it's fixed I guess.
+> diff --git a/pkgs/development/python-modules/slpp/default.nix b/pkgs/development/python-modules/slpp/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  propagatedBuildInputs = [
+> +    six
+> +  ];
+> +
+> +  pythonImportsCheck = [
+> +    "slpp"
+> +  ];
+> +
+
+They don't have any tests packaged in the PyPI archive, though.
