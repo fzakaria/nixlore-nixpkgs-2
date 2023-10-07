@@ -1,39 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "paperdigits" <paperdigits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.zodbpickle: 3.0.1 -> 3.1
-Date: Sat, 07 Oct 2023 02:07:15 +0000
-Message-ID: <259500.patch.ff0ab164d7ed@nixpkgs.nixlore.dev>
-In-Reply-To: <259500@nixpkgs.nixlore.dev>
-References: <259500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darktable: fix build on darwin
+Date: Sat, 07 Oct 2023 02:17:59 +0000
+Message-ID: <259466.c1751564409@nixpkgs.nixlore.dev>
+In-Reply-To: <259466@nixpkgs.nixlore.dev>
+References: <259466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259500/commits/ff0ab164d7ed5ea62e2cd2b5c7daed06b51fb4ca
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259466#issuecomment-1751564409
+X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/zodbpickle/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Does this build on Darwin? Nothing seems to have run any test builds
 
-diff --git a/pkgs/development/python-modules/zodbpickle/default.nix b/pkgs/development/python-modules/zodbpickle/default.nix
-index 9b529e9f5c3e..38abffac75ac 100644
---- a/pkgs/development/python-modules/zodbpickle/default.nix
-+++ b/pkgs/development/python-modules/zodbpickle/default.nix
-@@ -6,14 +6,14 @@
- 
- buildPythonPackage rec {
-   pname = "zodbpickle";
--  version = "3.0.1";
-+  version = "3.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-Dwl1vdSnYVMg50rysLi+R2PHPPi/fEISq3IEQonndJg=";
-+    hash = "sha256-uewy5wbHuAi3mlOnrZZgkRfpQoN3K0AO52VSEHqrzBE=";
-   };
- 
-   # fails..
+On October 6, 2023 3:40:11 PM PDT, "ofborg[bot]" ***@***.***> wrote:
+>@ofborg[bot] requested your review on: NixOS/nixpkgs#259466 darktable: fix build on darwin.
+>
+>-- 
+>Reply to this email directly or view it on GitHub:
+>https://github.com/NixOS/nixpkgs/pull/259466#event-10580248234
+>You are receiving this because your review was requested.
+>
+>Message ID: ***@***.***>
