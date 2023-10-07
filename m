@@ -1,19 +1,23 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] duplicacy: 3.1.0 -> 3.2.3
-Date: Sat, 07 Oct 2023 14:42:42 +0000
-Message-ID: <257113.c1751729143@nixpkgs.nixlore.dev>
-In-Reply-To: <257113@nixpkgs.nixlore.dev>
-References: <257113@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ejabberd:_23.01_=E2=86=92_23.10?=
+Date: Sat, 07 Oct 2023 15:09:00 +0000
+Message-ID: <257225.rc1349532856@nixpkgs.nixlore.dev>
+In-Reply-To: <257225.patch.99a06ca66a29@nixpkgs.nixlore.dev>
+References: <257225@nixpkgs.nixlore.dev> <257225.patch.99a06ca66a29@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257113#issuecomment-1751729143
-X-GitHub-Login: devusb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257225#discussion_r1349532856
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 257113` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/servers/xmpp/ejabberd/default.nix b/pkgs/servers/xmpp/ejabberd/default.nix
+> @@ -27,7 +27,7 @@ in stdenv.mkDerivation rec {
+>  
+>    src = fetchurl {
+>      url = "https://www.process-one.net/downloads/downloads-action.php?file=/${version}/ejabberd-${version}.tar.gz";
+> -    sha256 = "sha256-K4P+A2u/Hbina4b3GP8T3wmPoQxiv88GuB4KZOb2+cA=";
+> +    sha256 = "b/HUGh/2JhoMhGGTZH2OwUPoIUKFm/HP3GIpkCLOsq0=";
 
-  1 package built:
-
-- duplicacy
+Please use the new hash format, `hash = "sha256-xyz...";`
