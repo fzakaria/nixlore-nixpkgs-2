@@ -1,42 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.fschat: 0.2.28 -> 0.2.30
-Date: Sat, 07 Oct 2023 11:57:17 +0000
-Message-ID: <259569.patch.a55ee9d5ad59@nixpkgs.nixlore.dev>
-In-Reply-To: <259569@nixpkgs.nixlore.dev>
-References: <259569@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-23.05] chromium,ungoogled-chromium,chromedriver: 117.0.5938.92/132 -> 117.0.5938.149
+Date: Sat, 07 Oct 2023 12:04:11 +0000
+Message-ID: <259570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259569/commits/a55ee9d5ad59f037dded74cb48cc4eb573edbbce
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259570
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/fschat/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-23.05`, triggered by a label in #259169.
 
-diff --git a/pkgs/development/python-modules/fschat/default.nix b/pkgs/development/python-modules/fschat/default.nix
-index 26f69132ed0c..ee42f4ce8ac9 100644
---- a/pkgs/development/python-modules/fschat/default.nix
-+++ b/pkgs/development/python-modules/fschat/default.nix
-@@ -29,7 +29,7 @@
- , protobuf
- }:
- let
--  version = "0.2.28";
-+  version = "0.2.30";
- in
- buildPythonPackage {
-   pname = "fschat";
-@@ -39,8 +39,8 @@ buildPythonPackage {
-   src = fetchFromGitHub {
-     owner = "lm-sys";
-     repo = "FastChat";
--    rev = "v${version}";
--    hash = "sha256-nTP4zY6mJykzKb6LBWosg77mwE33vq9eiYSpAlZU5NI=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-SkrdRpmbxnt/Xn8TTmozxhr3fPeAFPP7X0cM9vJC9Sc=";
-   };
- 
-   nativeBuildInputs = [
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/259570
+base-commit: 79c53a21aaec7f03f6b77e00769c491759139c67
