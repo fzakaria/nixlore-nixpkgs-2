@@ -1,53 +1,80 @@
 From: "Adrian Pistol" <vifino@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] sigrok-cli: 0.7.2 -> 0.7.2-unstable-2023-04-10
-Date: Sat, 07 Oct 2023 20:58:31 +0000
-Message-ID: <259629.patch.1fa018a84fd3@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] pulseview: 0.4.2 -> 0.4.2-unstable-2024-01-26
+Date: Sat, 07 Oct 2023 20:58:32 +0000
+Message-ID: <259629.patch.8b712406e6e7@nixpkgs.nixlore.dev>
 In-Reply-To: <259629@nixpkgs.nixlore.dev>
 References: <259629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259629/commits/1fa018a84fd3706faff71ab6b70ddf9bebb882c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259629/commits/8b712406e6e7c7d6c6d54c37571892fe4e426ca9
 X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/sigrok-cli/default.nix | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+ .../science/electronics/pulseview/default.nix | 36 +++++++------------
+ 1 file changed, 12 insertions(+), 24 deletions(-)
 
-diff --git a/pkgs/development/tools/sigrok-cli/default.nix b/pkgs/development/tools/sigrok-cli/default.nix
-index b1ba0402a3e7..0e8d697ef36d 100644
---- a/pkgs/development/tools/sigrok-cli/default.nix
-+++ b/pkgs/development/tools/sigrok-cli/default.nix
-@@ -1,15 +1,16 @@
--{ lib, stdenv, fetchurl, pkg-config, glib, libsigrok, libsigrokdecode }:
-+{ lib, stdenv, fetchgit, autoreconfHook, pkg-config, glib, libsigrok, libsigrokdecode }:
+diff --git a/pkgs/applications/science/electronics/pulseview/default.nix b/pkgs/applications/science/electronics/pulseview/default.nix
+index 7472fa30e7ff..cab42731c336 100644
+--- a/pkgs/applications/science/electronics/pulseview/default.nix
++++ b/pkgs/applications/science/electronics/pulseview/default.nix
+@@ -1,45 +1,33 @@
+-{ lib, stdenv, fetchurl, fetchpatch, pkg-config, cmake, glib, boost, libsigrok
+-, libsigrokdecode, libserialport, libzip, udev, libusb1, libftdi1, glibmm
+-, pcre, python3, qtsvg, qttools, wrapQtAppsHook, desktopToDarwinBundle
++{ lib, stdenv, fetchgit, pkg-config, cmake, glib, boost, libsigrok
++, libsigrokdecode, libserialport, libzip, libftdi1, hidapi, glibmm
++, pcre, python3, qtsvg, qttools, bluez
++, wrapQtAppsHook, desktopToDarwinBundle
+ }:
  
  stdenv.mkDerivation rec {
-   pname = "sigrok-cli";
--  version = "0.7.2";
-+  version = "0.7.2-unstable-2023-04-10";
+   pname = "pulseview";
+-  version = "0.4.2";
++  version = "0.4.2-unstable-2024-01-26";
  
 -  src = fetchurl {
--    url = "https://sigrok.org/download/source/${pname}/${pname}-${version}.tar.gz";
--    sha256 = "sha256-cdBEPzaJe/Vlcy3sIGgw2+oPJ4m2YBzxBTayhtEUCrg=";
+-    url = "https://sigrok.org/download/source/pulseview/pulseview-${version}.tar.gz";
+-    hash = "sha256-8EL3ej4bNb8wZmMw427Dj6uNJIw2k8N7fjXUAcO/q8s=";
 +  src = fetchgit {
-+    url = "git://sigrok.org/sigrok-cli";
-+    rev = "9d9f7b82008e3b3665bda12a63a3339e9f7aabc3";
-+    hash = "sha256-B2FJxRkfKELrtqxZDv5QTvntpu9zJnTK15CAUYbf+5M=";
++    url = "git://sigrok.org/pulseview";
++    rev = "9b8b7342725491d626609017292fa9259f7d5e0e";
++    hash = "sha256-UEJunADzc1WRRfchO/n8qqxnyrSo4id1p7gLkD3CKaM=";
    };
  
--  nativeBuildInputs = [ pkg-config ];
-+  nativeBuildInputs = [ autoreconfHook pkg-config ];
-   buildInputs = [ glib libsigrok libsigrokdecode ];
+   nativeBuildInputs = [ cmake pkg-config qttools wrapQtAppsHook ]
+     ++ lib.optional stdenv.isDarwin desktopToDarwinBundle;
+ 
+   buildInputs = [
+-    glib boost libsigrok libsigrokdecode libserialport libzip libusb1 libftdi1 glibmm
++    glib boost libsigrok libsigrokdecode libserialport libzip libftdi1 hidapi glibmm
+     pcre python3
+     qtsvg
+-  ] ++ lib.optional stdenv.isLinux udev;
+-
+-  patches = [
+-    # Allow building with glib 2.68
+-    # PR at https://github.com/sigrokproject/pulseview/pull/39
+-    (fetchpatch {
+-      url = "https://github.com/sigrokproject/pulseview/commit/fb89dd11f2a4a08b73c498869789e38677181a8d.patch";
+-      hash = "sha256-0PlE/z4tbN1JFfAUBeZiXc3ENzwuhCaulIBRmXTULh4=";
+-    })
+-    # Fixes replaced/obsolete Qt methods
+-    (fetchpatch {
+-      url = "https://github.com/sigrokproject/pulseview/commit/ae726b70a7ada9a4be5808e00f0c951318479684.patch";
+-      hash = "sha256-6bFXFAnTO+MBUmslw55gWWSCCPwnejqKGpHeJOoH0e8=";
+-    })
+-  ];
++  ] ++ lib.optionals stdenv.isLinux [ bluez ];
  
    meta = with lib; {
-@@ -17,6 +18,6 @@ stdenv.mkDerivation rec {
+     description = "Qt-based LA/scope/MSO GUI for sigrok (a signal analysis software suite)";
      homepage = "https://sigrok.org/";
      license = licenses.gpl3Plus;
-     platforms = platforms.linux ++ platforms.darwin;
--    maintainers = [ maintainers.bjornfor ];
+-    maintainers = with maintainers; [ bjornfor ];
 +    maintainers = with maintainers; [ bjornfor vifino ];
+     platforms = platforms.unix;
    };
  }
