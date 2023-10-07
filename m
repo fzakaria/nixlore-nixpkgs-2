@@ -1,39 +1,78 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] catppuccin-bat: init at unstable-2022-11-10
-Date: Sat, 07 Oct 2023 04:03:13 +0000
-Message-ID: <259511@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] catppuccin-bat: init at unstable-2022-11-10
+Date: Sat, 07 Oct 2023 04:03:14 +0000
+Message-ID: <259511.patch.b1abc21cbfe8@nixpkgs.nixlore.dev>
+In-Reply-To: <259511@nixpkgs.nixlore.dev>
+References: <259511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259511
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259511/commits/b1abc21cbfe8582827c9d7a51e412a6753df0417
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Tested with home-manager bat theme config. https://github.com/nix-community/home-manager/blob/master/modules/programs/bat.nix#L48
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259511
-base-commit: de711334a3a5ce8e166a1a061f59482ba6272893
+ pkgs/data/themes/catppuccin-bat/default.nix | 39 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/data/themes/catppuccin-bat/default.nix
+
+diff --git a/pkgs/data/themes/catppuccin-bat/default.nix b/pkgs/data/themes/catppuccin-bat/default.nix
+new file mode 100644
+index 000000000000..cfde47c684a3
+--- /dev/null
++++ b/pkgs/data/themes/catppuccin-bat/default.nix
+@@ -0,0 +1,39 @@
++{ fetchFromGitHub
++, lib
++, stdenvNoCC
++, variant ? "macchiato"
++}:
++let
++  pname = "catppuccin-bat";
++  validVariants = [ "latte" "frappe" "macchiato" "mocha" ];
++in
++lib.checkListOfEnum "${pname}: color variant" validVariants [ variant ]
++
++stdenvNoCC.mkDerivation {
++  inherit pname;
++  version = "unstable-2022-11-10";
++
++  src = fetchFromGitHub {
++    owner = "catppuccin";
++    repo = "bat";
++    rev = "ba4d16880d63e656acced2b7d4e034e4a93f74b1";
++    hash = "sha256-6WVKQErGdaqb++oaXnY3i6/GuH2FhTgK0v4TN4Y0Wbw=";
++  };
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out
++    cp "Catppuccin-${variant}.tmTheme" $out
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Soothing pastel theme for bat";
++    homepage = "https://github.com/catppuccin/bat";
++    license = lib.licenses.mit;
++    platforms = lib.platforms.all;
++    maintainers = [ lib.maintainers.khaneliman ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index faa6d3e35a8c..a1b73d61efe2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -430,6 +430,8 @@ with pkgs;
+ 
+   catatonit = callPackage ../applications/virtualization/catatonit { };
+ 
++  catppuccin-bat = callPackage ../data/themes/catppuccin-bat { };
++
+   catppuccin-catwalk = callPackage ../development/tools/misc/catppuccin-catwalk { };
+ 
+   catppuccin-gtk = callPackage ../data/themes/catppuccin-gtk { };
