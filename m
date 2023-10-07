@@ -1,49 +1,60 @@
-From: "vifino" <vifino@users.noreply.github.com>
+From: "Adrian Pistol" <vifino@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] sigrok and friends: Update to nightly
-Date: Sat, 07 Oct 2023 20:58:27 +0000
-Message-ID: <259629@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] sigrok-firmware-fx2lafw: 0.1.7 -> 0.1.7-unstable-2024-02-03
+Date: Sat, 07 Oct 2023 20:58:28 +0000
+Message-ID: <259629.patch.cf88f1149cef@nixpkgs.nixlore.dev>
+In-Reply-To: <259629@nixpkgs.nixlore.dev>
+References: <259629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259629
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259629/commits/cf88f1149cefc25b95c2a5d132bba035d78a6888
 X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The Sigrok project hasn't had a release in a long time and there is no timeline on when that happens.
-
-However, development is far from stopped.
-On the project's site, it is recommended to use the nightly builds.
-I asked on IRC about it and it was recommended to package nightly releases until the project publishes releases again.
-
-This advances the packaged version roughly two years or more.
-All in one PR, as it doesn't make sense to update one or the other.
-
-In addition, I packaged smuview, which is also "a sigrok project", even though it doesn't use the sigrok.org Git.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x]  Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259629
-base-commit: 568803dcd30db8c8fbd413b77fab3f2d7216fccb
+ .../tools/sigrok-firmware-fx2lafw/default.nix    | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/tools/sigrok-firmware-fx2lafw/default.nix b/pkgs/development/tools/sigrok-firmware-fx2lafw/default.nix
+index 86b1f3be33c1..44a095bf59f9 100644
+--- a/pkgs/development/tools/sigrok-firmware-fx2lafw/default.nix
++++ b/pkgs/development/tools/sigrok-firmware-fx2lafw/default.nix
+@@ -1,21 +1,23 @@
+ { lib
+ , stdenv
+-, fetchurl
++, fetchgit
++, autoreconfHook
+ , sdcc
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "sigrok-firmware-fx2lafw";
+-  version = "0.1.7";
++  version = "0.1.7-unstable-2024-02-03";
+ 
+-  src = fetchurl {
+-    url = "https://sigrok.org/download/source/sigrok-firmware-fx2lafw/sigrok-firmware-fx2lafw-${version}.tar.gz";
+-    sha256 = "sha256-o/RA1qhSpG4sXRmfwcjk2s0Aa8BODVV2KY7lXQVqzjs=";
++  src = fetchgit {
++    url = "git://sigrok.org/sigrok-firmware-fx2lafw";
++    rev = "0f2d3242ffb5582e5b9a018ed9ae9812d517a56e";
++    hash = "sha256-xveVcwAwtqKGD3/UvnBz5ASvTyg/6jAlTedZElhV2HE=";
+   };
+ 
+   enableParallelBuilding = true;
+ 
+-  nativeBuildInputs = [ sdcc ];
++  nativeBuildInputs = [ autoreconfHook sdcc ];
+ 
+   meta = with lib; {
+     description = "Firmware for FX2 logic analyzers";
+@@ -30,6 +32,6 @@ stdenv.mkDerivation rec {
+ 
+     sourceProvenance = with sourceTypes; [ fromSource ];
+     platforms = platforms.all;
+-    maintainers = with maintainers; [ panicgh ];
++    maintainers = with maintainers; [ panicgh vifino ];
+   };
+ }
