@@ -1,46 +1,59 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xfig: 3.2.8b -> 3.2.9
-Date: Sat, 07 Oct 2023 09:51:23 +0000
-Message-ID: <259554@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xfig: 3.2.8b -> 3.2.9
+Date: Sat, 07 Oct 2023 09:51:24 +0000
+Message-ID: <259554.patch.eb51e1375b4c@nixpkgs.nixlore.dev>
+In-Reply-To: <259554@nixpkgs.nixlore.dev>
+References: <259554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259554
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259554/commits/eb51e1375b4c4c7ef0ee6fee34f619fc17477869
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 https://sourceforge.net/p/mcj/xfig/ci/3.2.9/tree/CHANGES
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- xfig
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259554
-base-commit: de2c04356c6517928f78291319f931af7be749e8
+ pkgs/applications/graphics/xfig/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/graphics/xfig/default.nix b/pkgs/applications/graphics/xfig/default.nix
+index 69190511ed69..00e736731f2f 100644
+--- a/pkgs/applications/graphics/xfig/default.nix
++++ b/pkgs/applications/graphics/xfig/default.nix
+@@ -9,16 +9,17 @@
+ , libXp
+ , Xaw3d
+ , libXaw
++, libXft
+ , fig2dev
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "xfig";
+-  version = "3.2.8b";
++  version = "3.2.9";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/mcj/xfig-${version}.tar.xz";
+-    sha256 = "0fndgbm1mkqb1sn2v2kj3nx9mxj70jbp31y2bjvzcmmkry0q3k5j";
++    hash = "sha256-E+2dBNG7wt7AnafvSc7sJ4OC0pD2zZJkdMLy0Bb+wvc=";
+   };
+ 
+   nativeBuildInputs = [ imagemagick makeWrapper ];
+@@ -30,6 +31,7 @@ stdenv.mkDerivation rec {
+     libXp
+     Xaw3d
+     libXaw
++    libXft
+   ];
+ 
+   postPatch = ''
+@@ -57,6 +59,7 @@ stdenv.mkDerivation rec {
+   enableParallelBuilding = true;
+ 
+   meta = with lib; {
++    changelog = "https://sourceforge.net/p/mcj/xfig/ci/${version}/tree/CHANGES";
+     description = "An interactive drawing tool for X11";
+     longDescription = ''
+       Note that you need to have the <literal>netpbm</literal> tools
