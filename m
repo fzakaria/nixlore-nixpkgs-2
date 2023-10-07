@@ -1,15 +1,15 @@
-From: "jtrees" <jtrees@users.noreply.github.com>
+From: "nessdoor" <nessdoor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openmw: 0.47.0 -> 0.48.0
-Date: Fri, 06 Oct 2023 18:54:19 +0000
-Message-ID: <245433.c1751272072@nixpkgs.nixlore.dev>
-In-Reply-To: <245433@nixpkgs.nixlore.dev>
-References: <245433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/29] sourcehut: update all component; lots of fixes
+Date: Sat, 07 Oct 2023 16:11:29 +0000
+Message-ID: <245394.c1751747821@nixpkgs.nixlore.dev>
+In-Reply-To: <245394@nixpkgs.nixlore.dev>
+References: <245394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245433#issuecomment-1751272072
-X-GitHub-Login: jtrees
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245394#issuecomment-1751747821
+X-GitHub-Login: nessdoor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peterhoeg Does it look ok to you now? Can we merge this?
+@christoph-heiss try drawing attention over at Discourse
