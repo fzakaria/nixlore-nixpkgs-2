@@ -1,15 +1,17 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "chewblacka" <chewblacka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dnsmasq: allow custom package
-Date: Sat, 07 Oct 2023 13:04:22 +0000
-Message-ID: <259228.merged.1696683862@nixpkgs.nixlore.dev>
-In-Reply-To: <259228@nixpkgs.nixlore.dev>
-References: <259228@nixpkgs.nixlore.dev>
+Subject: Re: anki: NixOS 23.05: Received signal 11 SEGV_ACCERR 7fe40a36a75a
+Date: Sat, 07 Oct 2023 13:05:42 +0000
+Message-ID: <259379.c1751708237@nixpkgs.nixlore.dev>
+In-Reply-To: <259379@nixpkgs.nixlore.dev>
+References: <259379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259228
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259379#issuecomment-1751708237
+X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4a5f3d5a501555d2551a6720846242b4d8c76c66.
+> If I'm reading the above correctly, this means I'm using Anki 2.1.61 from the NixOS cache.
+
+Ok I have the same anki installed with the same hashes. Not sure what the issue could be, but it might be related to your particular config. You could try temporarily disabling overlays and or anything else which could possibly be linked?
