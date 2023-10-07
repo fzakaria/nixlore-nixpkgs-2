@@ -1,15 +1,20 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.syrupy: 6.1.1 -> 7.0.4
-Date: Sat, 12 Dec 2026 19:05:24 +0000
-Message-ID: <601133.merged.1797102324@nixpkgs.nixlore.dev>
-In-Reply-To: <601133@nixpkgs.nixlore.dev>
-References: <601133@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] palemoon-bin: 32.4.0.1 -> 32.4.1
+Date: Sat, 07 Oct 2023 09:55:28 +0000
+Message-ID: <259556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601133
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259556
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 75ea9f9fcedd4dfc03dfb1a23ef0113d7e013999.
+Bot-based backport to `release-23.05`, triggered by a label in #259204.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/259556
+base-commit: a8b21f03648692feec095ed41cc695cd226d4aea
