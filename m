@@ -1,23 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] netdata: fix build without cloud support
-Date: Sat, 07 Oct 2023 15:46:20 +0000
-Message-ID: <258801.rc1349537183@nixpkgs.nixlore.dev>
-In-Reply-To: <258801.rc1349532877@nixpkgs.nixlore.dev>
-References: <258801@nixpkgs.nixlore.dev> <258801.rc1349532877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] u-boot: 2023.07.02 -> 2023.10
+Date: Sat, 07 Oct 2023 15:59:12 +0000
+Message-ID: <258701.c1751745122@nixpkgs.nixlore.dev>
+In-Reply-To: <258701@nixpkgs.nixlore.dev>
+References: <258701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258801#discussion_r1349537183
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258701#issuecomment-1751745122
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -10229,6 +10229,10 @@ with pkgs;
->      inherit (darwin.apple_sdk.frameworks) CoreFoundation IOKit;
->      protobuf = protobuf3_21;
->    };
-> +  netdataCloud = netdata.override {
-> +    withCloud = true;
-
-Thanks, fixed.
+I submitted the patch upstream; we'll see what they think: https://patchwork.ozlabs.org/project/uboot/patch/20231007155535.1699567-1-benwolsieffer@gmail.com/
