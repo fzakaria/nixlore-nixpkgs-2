@@ -1,42 +1,68 @@
-From: "ianmjones" <ianmjones@users.noreply.github.com>
+From: "Ian M. Jones" <ian@ianmjones.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] scd2html: init at 1.0.0
-Date: Sat, 07 Oct 2023 13:30:46 +0000
-Message-ID: <259582@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] scd2html: init at 1.0.0
+Date: Sat, 07 Oct 2023 13:30:47 +0000
+Message-ID: <259582.patch.7ee3760c985b@nixpkgs.nixlore.dev>
+In-Reply-To: <259582@nixpkgs.nixlore.dev>
+References: <259582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259582/commits/7ee3760c985b40fe4e0edf79e27408d4a822441b
 X-GitHub-Login: ianmjones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add scd2html - generates HTML from scdoc source files.
-
-Home page:- https://git.sr.ht/~bitfehler/scd2html
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259582
-base-commit: 2bbf67d3c76927b5c3148f32c0e93c14e5dbc2d9
+ pkgs/by-name/sc/scd2html/package.nix | 43 ++++++++++++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+ create mode 100644 pkgs/by-name/sc/scd2html/package.nix
+
+diff --git a/pkgs/by-name/sc/scd2html/package.nix b/pkgs/by-name/sc/scd2html/package.nix
+new file mode 100644
+index 000000000000..17cd4f211685
+--- /dev/null
++++ b/pkgs/by-name/sc/scd2html/package.nix
+@@ -0,0 +1,43 @@
++{ lib
++, stdenv
++, fetchFromSourcehut
++, scdoc
++}:
++
++stdenv.mkDerivation rec {
++  pname = "scd2html";
++  version = "1.0.0";
++
++  src = fetchFromSourcehut {
++    owner = "~bitfehler";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-oZSHv5n/WOrvy77tC94Z8pYugLpHkcv7U1PrzR+8fHM=";
++  };
++
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    scdoc
++  ];
++
++  postPatch = ''
++    substituteInPlace Makefile \
++      --replace "LDFLAGS+=-static" "LDFLAGS+="
++  '';
++
++  makeFlags = [
++    "PREFIX=${placeholder "out"}"
++  ];
++
++  enableParallelBuilding = true;
++
++  meta = with lib; {
++    description = "scd2html generates HTML from scdoc source files";
++    homepage = "https://git.sr.ht/~bitfehler/scd2html";
++    license = licenses.mit;
++    maintainers = with maintainers; [ ianmjones ];
++    platforms = platforms.linux;
++    mainProgram = "scd2html";
++  };
++}
