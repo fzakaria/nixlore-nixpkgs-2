@@ -1,15 +1,15 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] imhex: 1.30.1 -> unstable-2023-10-01
-Date: Sat, 07 Oct 2023 15:41:08 +0000
-Message-ID: <258964.merged.1696693268@nixpkgs.nixlore.dev>
-In-Reply-To: <258964@nixpkgs.nixlore.dev>
-References: <258964@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_imhex_1.30.1=E2=86=92_1.31.0?=
+Date: Sat, 07 Oct 2023 15:41:10 +0000
+Message-ID: <258674.closed.1696693270@nixpkgs.nixlore.dev>
+In-Reply-To: <258674@nixpkgs.nixlore.dev>
+References: <258674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258674
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2cedfab914a4cbc4aaf48e557dcc5686b47b9938.
+Closed.
