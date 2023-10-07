@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "bwkam" <bwkam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GNOME shell 44 crashes if GNOME boxes from Nix shell installs Debian 11 x86_64 (netinst)
-Date: Fri, 06 Oct 2023 13:36:06 +0000
-Message-ID: <226355.closed.1696599366@nixpkgs.nixlore.dev>
-In-Reply-To: <226355@nixpkgs.nixlore.dev>
-References: <226355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.luv: 0.5.11 -> 0.5.12
+Date: Sat, 07 Oct 2023 10:31:07 +0000
+Message-ID: <226435.c1751676460@nixpkgs.nixlore.dev>
+In-Reply-To: <226435@nixpkgs.nixlore.dev>
+References: <226435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226355
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226435#issuecomment-1751676460
+X-GitHub-Login: bwkam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+is this ready for merge?
