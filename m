@@ -1,38 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] icingaweb2-thirdparty: 0.11.0 -> 0.12.0
-Date: Sat, 07 Oct 2023 07:07:03 +0000
-Message-ID: <259536.patch.920cbea46cff@nixpkgs.nixlore.dev>
-In-Reply-To: <259536@nixpkgs.nixlore.dev>
-References: <259536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.pyyardian: init at 1.1.1
+Date: Sat, 07 Oct 2023 07:12:48 +0000
+Message-ID: <259535.c1751630908@nixpkgs.nixlore.dev>
+In-Reply-To: <259535@nixpkgs.nixlore.dev>
+References: <259535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259536/commits/920cbea46cffae0273f7135071f3d62abf5804e1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259535#issuecomment-1751630908
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/icingaweb2/thirdparty.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 259535` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/icingaweb2/thirdparty.nix b/pkgs/servers/icingaweb2/thirdparty.nix
-index 72726d4d7581..cc3f2c502ad4 100644
---- a/pkgs/servers/icingaweb2/thirdparty.nix
-+++ b/pkgs/servers/icingaweb2/thirdparty.nix
-@@ -2,13 +2,13 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "icingaweb2-thirdparty";
--  version = "0.11.0";
-+  version = "0.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "Icinga";
-     repo = "icinga-php-thirdparty";
-     rev = "v${version}";
--    sha256 = "sha256-TQq80raZO4SjrQTT6IKHXxbiprSV1vtR/FzNmh4bIt8=";
-+    sha256 = "sha256-ZKERh8lssN5TF6W2eUY1j+kSslxOmGj72dV45a23o7Q=";
-   };
- 
-   installPhase = ''
+  5 packages built:
+
+- home-assistant-component-tests.yardian
+- python310Packages.pyyardian
+- python310Packages.pyyardian.dist
+- python311Packages.pyyardian
+- python311Packages.pyyardian.dist
