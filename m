@@ -1,40 +1,62 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zfsUnstable: 2.2.0-rc4 -> 2.2.0-rc5
-Date: Sat, 07 Oct 2023 20:14:42 +0000
-Message-ID: <259625@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zfsUnstable: 2.2.0-rc4 -> 2.2.0-rc5
+Date: Sat, 07 Oct 2023 20:14:43 +0000
+Message-ID: <259625.patch.37c7768047ed@nixpkgs.nixlore.dev>
+In-Reply-To: <259625@nixpkgs.nixlore.dev>
+References: <259625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259625/commits/37c7768047edc6c6f5acb0bbe513d2ce31da2aa8
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/openzfs/zfs/releases/tag/zfs-2.2.0-rc5
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259625
-base-commit: 36aa2d9072233ff2a27f8643a3b64b42a7a079a3
+ pkgs/os-specific/linux/zfs/generic.nix  |  3 +++
+ pkgs/os-specific/linux/zfs/unstable.nix | 10 ++++++----
+ 2 files changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/zfs/generic.nix b/pkgs/os-specific/linux/zfs/generic.nix
+index 41aa909532fd..1065ea998dec 100644
+--- a/pkgs/os-specific/linux/zfs/generic.nix
++++ b/pkgs/os-specific/linux/zfs/generic.nix
+@@ -83,6 +83,9 @@ stdenv'.mkDerivation {
+       substituteInPlace ./udev/vdev_id \
+         --replace "PATH=/bin:/sbin:/usr/bin:/usr/sbin" \
+          "PATH=${makeBinPath [ coreutils gawk gnused gnugrep systemd ]}"
++      substituteInPlace ./config/zfs-build.m4 \
++        --replace "bashcompletiondir=/etc/bash_completion.d" \
++          "bashcompletiondir=$out/share/bash-completion/completions"
+     '' else ''
+       substituteInPlace ./etc/zfs/Makefile.am --replace "\$(sysconfdir)/zfs" "$out/etc/zfs"
+ 
+diff --git a/pkgs/os-specific/linux/zfs/unstable.nix b/pkgs/os-specific/linux/zfs/unstable.nix
+index 45b7dd6c7478..23882322c093 100644
+--- a/pkgs/os-specific/linux/zfs/unstable.nix
++++ b/pkgs/os-specific/linux/zfs/unstable.nix
+@@ -12,18 +12,20 @@ in
+ callPackage ./generic.nix args {
+   # check the release notes for compatible kernels
+   kernelCompatible = if stdenv'.isx86_64 || removeLinuxDRM
+-    then kernel.kernelOlder "6.5"
++    then kernel.kernelOlder "6.6"
+     else kernel.kernelOlder "6.2";
+ 
+-  latestCompatibleLinuxPackages = linuxKernel.packages.linux_6_1;
++  latestCompatibleLinuxPackages = if stdenv'.isx86_64 || removeLinuxDRM
++    then linuxKernel.packages.linux_6_5
++    else linuxKernel.packages.linux_6_1;
+ 
+   # this package should point to a version / git revision compatible with the latest kernel release
+   # IMPORTANT: Always use a tagged release candidate or commits from the
+   # zfs-<version>-staging branch, because this is tested by the OpenZFS
+   # maintainers.
+-  version = "2.2.0-rc4";
++  version = "2.2.0-rc5";
+ 
+-  sha256 = "sha256-zTG6iujlWB2H8j6i+t59zdyztoDFk373AjgHzC8x5mQ=";
++  sha256 = "sha256-97dTmSneAuhDR7LrJxG7/xPpI1hGv5mDDuq8HRTZKx0=";
+ 
+   isUnstable = true;
+ }
