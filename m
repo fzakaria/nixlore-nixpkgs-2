@@ -1,17 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] prometheus-pgbouncer-exporter: init at 0.7.0
-Date: Sat, 07 Oct 2023 11:37:00 +0000
-Message-ID: <252800.r1663043712@nixpkgs.nixlore.dev>
+Date: Sat, 07 Oct 2023 11:37:07 +0000
+Message-ID: <252800.merged.1696678627@nixpkgs.nixlore.dev>
 In-Reply-To: <252800@nixpkgs.nixlore.dev>
 References: <252800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252800#pullrequestreview-1663043712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252800
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: marsam <marsam@users.noreply.github.com>
+Merged into master as 5103716b448a737cdfaae50382c53834026ab670.
