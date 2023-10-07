@@ -1,23 +1,21 @@
-From: "alerque" <alerque@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] bump luarocks packages
-Date: Sat, 07 Oct 2023 19:43:19 +0000
-Message-ID: <258819.rc1349566441@nixpkgs.nixlore.dev>
-In-Reply-To: <258819.patch.8b7a6ef57e6d@nixpkgs.nixlore.dev>
-References: <258819@nixpkgs.nixlore.dev> <258819.patch.8b7a6ef57e6d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] release.nix: generate bootstrap tools for musl
+Date: Sat, 07 Oct 2023 19:45:07 +0000
+Message-ID: <258564.c1751803580@nixpkgs.nixlore.dev>
+In-Reply-To: <258564@nixpkgs.nixlore.dev>
+References: <258564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258819#discussion_r1349566441
-X-GitHub-Login: alerque
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258564#issuecomment-1751803580
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
-> @@ -270,6 +270,13 @@ with prev;
->    });
->  
->    lua-iconv = prev.lua-iconv.overrideAttrs (oa: {
-> +    # rockspec is broken https://github.com/ittner/lua-iconv/issues/8
-> +    src = fetchFromGitHub {
+I've now pushed a third attempt at this, that avoids the complexity the second attempt still hadn't figured out.
 
-This workaround should be obsolete, you can go back to just using the default LuaRock.
+The problem in both previous attempts has been that converting everything to use config triples is a huge job, with various side effects like renaming almost every single Hydra job.
+
+This new attempt recognises that the list of platforms with bootstrap tools built on Hydra was already distinct from the list of platforms everything else was built for, so it just makes that a bit clearer, and then changes just that list to config triples.  This way, we can achieve the goal of musl bootstrap tools built by Hydra, without doing a total overhaul of Hydra job generation in Nixpkgs.
+
+More info in commit messages.
