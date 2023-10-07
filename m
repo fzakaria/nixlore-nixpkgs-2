@@ -1,15 +1,17 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "calavera" <calavera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Kernel updates for 2023-10-07
-Date: Sat, 07 Oct 2023 19:47:06 +0000
-Message-ID: <259451.c1751803960@nixpkgs.nixlore.dev>
-In-Reply-To: <259451@nixpkgs.nixlore.dev>
-References: <259451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-lambda: 0.18.1 -> 0.21.1
+Date: Sat, 07 Oct 2023 19:51:47 +0000
+Message-ID: <259528.r1663103414@nixpkgs.nixlore.dev>
+In-Reply-To: <259528@nixpkgs.nixlore.dev>
+References: <259528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259451#issuecomment-1751803960
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259528#pullrequestreview-1663103414
+X-GitHub-Login: calavera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixed the hardened update script, pushing hardened updates to this branch as well.
+Approved.
+
+Reviewed-by: calavera <calavera@users.noreply.github.com>
