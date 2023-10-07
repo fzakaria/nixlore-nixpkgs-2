@@ -1,25 +1,30 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.azure-storage-blob: 12.17.0 -> 12.18.2
-Date: Fri, 06 Oct 2023 22:16:41 +0000
-Message-ID: <257923.c1751457795@nixpkgs.nixlore.dev>
-In-Reply-To: <257923@nixpkgs.nixlore.dev>
-References: <257923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glow: 1.5.0 -> 1.5.1
+Date: Sat, 07 Oct 2023 01:37:03 +0000
+Message-ID: <257931.rc1349426880@nixpkgs.nixlore.dev>
+In-Reply-To: <257931.patch.4f1206ff05bd@nixpkgs.nixlore.dev>
+References: <257931@nixpkgs.nixlore.dev> <257931.patch.4f1206ff05bd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257923#issuecomment-1751457795
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257931#discussion_r1349426880
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-looks like the build failures went away:
+> diff --git a/pkgs/applications/editors/glow/default.nix b/pkgs/applications/editors/glow/default.nix
+> @@ -3,19 +3,27 @@
+> [...]
+> +  vendorHash = "sha256-VLuhkpibcm7t0lDMR+tZyV+tMZeIqe58UuRiU0Drjgw=";
+> +
+> +  # Remove whenever https://github.com/charmbracelet/glow/pull/496 is merged and a release with it is available
+> +  patches = [(fetchpatch {
+> +    url = "https://github.com/charmbracelet/glow/pull/496.patch";
+> +    name = "go-1-17-patch";
+> +    hash = "sha256-J6zjOdWz2P7/AGbV5cAQiC6n4ndWWAeilcBuDJoTZcQ=";
+> +  })];
 
-```
-https://github.com/NixOS/nixpkgs/pull/257923
+Can we use this commit instead?
+https://github.com/charmbracelet/glow/commit/f0734709f0be19a34e648caaf63340938a50caa2
 
-4 packages marked as broken and skipped:
-python310Packages.dalle-mini python310Packages.dalle-mini.dist python311Packages.dalle-mini python311Packages.dalle-mini.dist
-
-115 packages built:
-appdaemon appdaemon.dist azure-cli azure-cli.dist barman barman.dist baserow baserow.dist browsr browsr.dist dvc-with-remotes dvc-with-remotes.dist openai-full openai-full.dist pentestgpt pentestgpt.dist python310Packages.adlfs python310Packages.adlfs.dist python310Packages.azure-storage-blob python310Packages.azure-storage-blob.dist python310Packages.django-storages python310Packages.django-storages.dist python310Packages.dvc-azure python310Packages.dvc-azure.dist python310Packages.fastai python310Packages.fastai.dist python310Packages.fuzzytm python310Packages.fuzzytm.dist python310Packages.gensim python310Packages.gensim.dist python310Packages.k-diffusion python310Packages.k-diffusion.dist python310Packages.kbcstorage python310Packages.kbcstorage.dist python310Packages.langchain python310Packages.langchain.dist python310Packages.natasha python310Packages.natasha.dist python310Packages.navec python310Packages.navec.dist python310Packages.pathy python310Packages.pathy.dist python310Packages.ray python310Packages.ray.dist python310Packages.skrl python310Packages.skrl.dist python310Packages.slovnet python310Packages.slovnet.dist python310Packages.smart-open python310Packages.smart-open.dist python310Packages.spacy python310Packages.spacy-loggers python310Packages.spacy-loggers.dist python310Packages.spacy-lookups-data python310Packages.spacy-lookups-data.dist python310Packages.spacy-transformers python310Packages.spacy-transformers.dist python310Packages.spacy.dist python310Packages.textacy python310Packages.textacy.dist python310Packages.textnets python310Packages.textnets.dist python310Packages.wandb python310Packages.wandb.dist python311Packages.adlfs python311Packages.adlfs.dist python311Packages.azure-storage-blob python311Packages.azure-storage-blob.dist python311Packages.django-storages python311Packages.django-storages.dist python311Packages.dvc-azure python311Packages.dvc-azure.dist python311Packages.fastai python311Packages.fastai.dist python311Packages.fuzzytm python311Packages.fuzzytm.dist python311Packages.gensim python311Packages.gensim.dist python311Packages.k-diffusion python311Packages.k-diffusion.dist python311Packages.kbcstorage python311Packages.kbcstorage.dist python311Packages.natasha python311Packages.natasha.dist python311Packages.navec python311Packages.navec.dist python311Packages.pathy python311Packages.pathy.dist python311Packages.ray python311Packages.ray.dist python311Packages.skrl python311Packages.skrl.dist python311Packages.slovnet python311Packages.slovnet.dist python311Packages.smart-open python311Packages.smart-open.dist python311Packages.spacy python311Packages.spacy-loggers python311Packages.spacy-loggers.dist python311Packages.spacy-lookups-data python311Packages.spacy-lookups-data.dist python311Packages.spacy-transformers python311Packages.spacy-transformers.dist python311Packages.spacy.dist python311Packages.textacy python311Packages.textacy.dist python311Packages.textnets python311Packages.textnets.dist python311Packages.wandb python311Packages.wandb.dist snakemake snakemake.dist tandoor-recipes tts tts.dist
-```
+Also, the diff of the pull request may change, so please get the patch from a commit.
