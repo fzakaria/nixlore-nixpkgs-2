@@ -1,17 +1,19 @@
-From: "Spongecade" <Spongecade@users.noreply.github.com>
+From: "Spongecade" <spongecade.129@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Update Minecraft wiki links to new domain
-Date: Sat, 07 Oct 2023 20:48:02 +0000
-Message-ID: <259627@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/minecraft-server: update wiki links
+Date: Sat, 07 Oct 2023 20:48:03 +0000
+Message-ID: <259627.patch.ffcbe0fc3826@nixpkgs.nixlore.dev>
+In-Reply-To: <259627@nixpkgs.nixlore.dev>
+References: <259627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259627
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259627/commits/ffcbe0fc3826b5aab95f547b62da06400abd1172
 X-GitHub-Login: Spongecade
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Minecraft Fandom wiki has been forked to a new domain: minecraft.wiki. Learn more here: https://minecraft.wiki/w/Minecraft_Wiki:Moving_from_Fandom. This PR updates all wiki URLs, which are mostly comments, accordingly
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259627
-base-commit: 35c640b19a189ce3a86698ce2fdcd87d085a339b
+[nixlore: this commit changes 37475 files, too many to show as a patch.]
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/ffcbe0fc3826b5aab95f547b62da06400abd1172.patch
