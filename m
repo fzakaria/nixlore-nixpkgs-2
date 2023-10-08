@@ -1,39 +1,93 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "Yaya" <github@uwu.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixosTests.forgejo: Cover forgejo-actions-runner registration
-Date: Sun, 08 Oct 2023 22:17:12 +0000
-Message-ID: <259856@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixosTests.forgejo: Cover forgejo-actions-runner registration
+Date: Sun, 08 Oct 2023 22:17:13 +0000
+Message-ID: <259856.patch.b8c4aedcac6c@nixpkgs.nixlore.dev>
+In-Reply-To: <259856@nixpkgs.nixlore.dev>
+References: <259856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259856/commits/b8c4aedcac6cfbb8f8a9ce944d249a5897e10321
 X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Extends the NixOS test by additionally testing the runner registration with forgejo-actions-runner.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This tests the runner registration with forgejo-actions-runner in
+addition to the existing gitea-actions-runner test case.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259856
-base-commit: d88d7ed8462db3613c1c89a19525076d2a4242fd
+ nixos/tests/forgejo.nix | 48 ++++++++++++++++++++++++-----------------
+ 1 file changed, 28 insertions(+), 20 deletions(-)
+
+diff --git a/nixos/tests/forgejo.nix b/nixos/tests/forgejo.nix
+index b326819e3190..a4b0a256cbe9 100644
+--- a/nixos/tests/forgejo.nix
++++ b/nixos/tests/forgejo.nix
+@@ -23,6 +23,25 @@ let
+   signingPrivateKeyId = "4D642DE8B678C79D";
+ 
+   supportedDbTypes = [ "mysql" "postgres" "sqlite3" ];
++  supportedRunners = [ "gitea-actions-runner" "forgejo-actions-runner" ];
++  mkRunnerSpecialisation = runnerName: (mkMerge [
++    {
++      inheritParentConfig = true;
++      configuration.services.gitea-actions-runner.instances."test" = {
++        enable = true;
++        name = "ci";
++        url = "http://localhost:3000";
++        labels = [
++          # don't require docker/podman
++          "native:host"
++        ];
++        tokenFile = "/var/lib/forgejo/runner_token";
++      };
++    }
++    (optionalAttrs (runnerName == "forgejo-actions-runner") {
++      configuration.services.gitea-actions-runner.package = pkgs.forgejo-actions-runner;
++    })
++  ]);
+   makeGForgejoTest = type: nameValuePair type (makeTest {
+     name = "forgejo-${type}";
+     meta.maintainers = with maintainers; [ bendlas emilylange ];
+@@ -40,19 +59,7 @@ let
+         environment.systemPackages = [ config.services.forgejo.package pkgs.gnupg pkgs.jq ];
+         services.openssh.enable = true;
+ 
+-        specialisation.runner = {
+-          inheritParentConfig = true;
+-          configuration.services.gitea-actions-runner.instances."test" = {
+-            enable = true;
+-            name = "ci";
+-            url = "http://localhost:3000";
+-            labels = [
+-              # don't require docker/podman
+-              "native:host"
+-            ];
+-            tokenFile = "/var/lib/forgejo/runner_token";
+-          };
+-        };
++        specialisation = genAttrs supportedRunners mkRunnerSpecialisation;
+       };
+       client1 = { config, pkgs, ... }: {
+         environment.systemPackages = [ pkgs.git ];
+@@ -143,13 +150,14 @@ let
+             timeout=10
+         )
+ 
+-        with subtest("Testing runner registration"):
+-            server.succeed(
+-                "su -l forgejo -c 'GITEA_WORK_DIR=/var/lib/forgejo gitea actions generate-runner-token' | sed 's/^/TOKEN=/' | tee /var/lib/forgejo/runner_token"
+-            )
+-            server.succeed("${serverSystem}/specialisation/runner/bin/switch-to-configuration test")
+-            server.wait_for_unit("gitea-runner-test.service")
+-            server.succeed("journalctl -o cat -u gitea-runner-test.service | grep -q 'Runner registered successfully'")
++        for runner_specialisation in [${concatStringsSep ", " (map (runnerName: ''"${runnerName}"'') supportedRunners)}]:
++            with subtest(f"Testing {runner_specialisation} registration"):
++                server.succeed(
++                    "su -l forgejo -c 'GITEA_WORK_DIR=/var/lib/forgejo gitea actions generate-runner-token' | sed 's/^/TOKEN=/' | tee /var/lib/forgejo/runner_token"
++                )
++                server.succeed(f"${serverSystem}/specialisation/{runner_specialisation}/bin/switch-to-configuration test")
++                server.wait_for_unit("gitea-runner-test.service")
++                server.succeed("journalctl -o cat -u gitea-runner-test.service | grep -q 'Runner registered successfully'")
+       '';
+   });
+ in
