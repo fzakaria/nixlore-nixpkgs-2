@@ -1,27 +1,20 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shared-mime-info: 2.2 -> 2.3
-Date: Sun, 08 Oct 2023 14:43:10 +0000
-Message-ID: <259727.rc1349707953@nixpkgs.nixlore.dev>
-In-Reply-To: <259727.patch.69308fb32f6f@nixpkgs.nixlore.dev>
-References: <259727@nixpkgs.nixlore.dev> <259727.patch.69308fb32f6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] firefox-beta-bin-unwrapped: 119.0b2 -> 119.0b6
+Date: Sun, 08 Oct 2023 14:43:38 +0000
+Message-ID: <259777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259727#discussion_r1349707953
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259777
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/misc/shared-mime-info/default.nix b/pkgs/data/misc/shared-mime-info/default.nix
-> @@ -23,9 +23,15 @@ stdenv.mkDerivation rec {
-> [...]
->      rev = version;
-> -    sha256 = "sha256-QrRe/DcjpTMejHXDSOLbjpJywod8qIjP6/leTZ21rhE=";
-> +    sha256 = "sha256-cEfknRVtOJykEO9Iqlb0UoiayYtu+ugvmmZqAD5cGnE=";
->    };
->  
-> +  patches = [
-> +    # Submitted upstream at
-> +    # https://gitlab.freedesktop.org/xdg/shared-mime-info/-/issues/211.
+Bot-based backport to `release-23.05`, triggered by a label in #258249.
 
-Maybe remove the period here, GitHub considers it a part of the link :crying_cat_face:
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/259777
+base-commit: 6c2f66c2a83f37c25265931c35af28f8d2f925cc
