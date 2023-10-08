@@ -1,42 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cargo-binstall: 1.4.2 -> 1.4.3
-Date: Sun, 08 Oct 2023 17:26:22 +0000
-Message-ID: <259794.patch.3745b57677ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cargo-binstall: fix build on darwin
+Date: Sun, 08 Oct 2023 17:26:23 +0000
+Message-ID: <259794.patch.3451225bcbdc@nixpkgs.nixlore.dev>
 In-Reply-To: <259794@nixpkgs.nixlore.dev>
 References: <259794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259794/commits/3745b57677ea55a20c192499c992fd6d28732a63
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259794/commits/3451225bcbdc9505e9a6e8b4b2a58bce60eed326
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/rust/cargo-binstall/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/rust/cargo-binstall/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/tools/rust/cargo-binstall/default.nix b/pkgs/development/tools/rust/cargo-binstall/default.nix
-index 177029648f12..9d05ace68ef6 100644
+index 9d05ace68ef6..ea860cc0896b 100644
 --- a/pkgs/development/tools/rust/cargo-binstall/default.nix
 +++ b/pkgs/development/tools/rust/cargo-binstall/default.nix
-@@ -11,16 +11,16 @@
+@@ -31,7 +31,7 @@ rustPlatform.buildRustPackage rec {
+     xz
+     zstd
+   ] ++ lib.optionals stdenv.isDarwin [
+-    darwin.apple_sdk.frameworks.Security
++    darwin.apple_sdk.frameworks.SystemConfiguration
+   ];
  
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-binstall";
--  version = "1.4.2";
-+  version = "1.4.3";
- 
-   src = fetchFromGitHub {
-     owner = "cargo-bins";
-     repo = "cargo-binstall";
-     rev = "v${version}";
--    hash = "sha256-x+fjngKdSS3ujWs2FbdcRSLi99wEuhi3f7uf7wEAvY8=";
-+    hash = "sha256-z69uGnXyzV4spa3pNMwZrqOX1i0RYCgo8dwfZ86MBlA=";
-   };
- 
--  cargoHash = "sha256-p/O8v08GjccJGMTvSdAFgOZAMG9jjXmvlJykzyne84w=";
-+  cargoHash = "sha256-/eXdbHDVzM4hHRfP/gw+IXZVDuZcergGyotnvQEKEiw=";
- 
-   nativeBuildInputs = [
-     pkg-config
+   buildNoDefaultFeatures = true;
