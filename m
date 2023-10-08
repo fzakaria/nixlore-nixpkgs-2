@@ -1,49 +1,40 @@
-From: "Antoine Eiche" <lewo@abesis.fr>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rspamd: 3.6 -> 3.7.1
-Date: Sun, 08 Oct 2023 08:07:40 +0000
-Message-ID: <259728.patch.1397167a1a65@nixpkgs.nixlore.dev>
-In-Reply-To: <259728@nixpkgs.nixlore.dev>
-References: <259728@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.factory-boy: rename from factory_boy
+Date: Sun, 08 Oct 2023 08:09:11 +0000
+Message-ID: <259729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259728/commits/1397167a1a65547b07051f993c056b02bfa1a07a
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259729
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mail/rspamd/default.nix | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/servers/mail/rspamd/default.nix b/pkgs/servers/mail/rspamd/default.nix
-index eb96fa9738e3..004490c8687a 100644
---- a/pkgs/servers/mail/rspamd/default.nix
-+++ b/pkgs/servers/mail/rspamd/default.nix
-@@ -28,24 +28,15 @@ assert withHyperscan -> stdenv.isx86_64;
- 
- stdenv.mkDerivation rec {
-   pname = "rspamd";
--  version = "3.6";
-+  version = "3.7.1";
- 
-   src = fetchFromGitHub {
-     owner = "rspamd";
-     repo = "rspamd";
-     rev = version;
--    hash = "sha256-GuWuJK73RE+cS8451m+bcmpZNQEzmZtexm19xgdDQeU=";
-+    hash = "sha256-emxvSqtpTcv0LZjzhMncvnApRLXFDeyFVmkoeSVp6f4=";
-   };
- 
--  patches = [
--    # Fix leak in `gzip` function
--    # https://github.com/rspamd/rspamd/issues/4564
--    (fetchpatch2 {
--      url = "https://github.com/rspamd/rspamd/commit/ffbab4fbf218514845b8e5209aec044621b1f460.patch";
--      hash = "sha256-ltkC/mZcYmGoSFILaTTRB/UWSn36flEbuJP4Buys05Y=";
--    })
--  ];
--
-   hardeningEnable = [ "pie" ];
- 
-   nativeBuildInputs = [ cmake pkg-config perl ];
+part of #245383
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/259729
+base-commit: 20fa19f5292240cc7aae26d0aed125ddc3f95248
