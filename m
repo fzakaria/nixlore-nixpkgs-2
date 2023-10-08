@@ -1,15 +1,22 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zulu16: drop
-Date: Sun, 08 Oct 2023 21:16:10 +0000
-Message-ID: <259830.closed.1696799770@nixpkgs.nixlore.dev>
-In-Reply-To: <259830@nixpkgs.nixlore.dev>
-References: <259830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add haruki7049
+Date: Sun, 08 Oct 2023 21:17:17 +0000
+Message-ID: <259839.rc1349778140@nixpkgs.nixlore.dev>
+In-Reply-To: <259839.patch.7064a5489fb8@nixpkgs.nixlore.dev>
+References: <259839@nixpkgs.nixlore.dev> <259839.patch.7064a5489fb8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259830
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259839#discussion_r1349778140
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -6795,6 +6795,10 @@
+>      githubId = 33523827;
+>      name = "Harrison Thorne";
+>    };
+> +  haruki7049 = {
+
+The `name` attribute is required.
