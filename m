@@ -1,15 +1,15 @@
 From: "haruki7049" <haruki7049@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] Add udev-gothic-font and udev-gothic-nf-font
-Date: Sun, 08 Oct 2023 12:34:23 +0000
-Message-ID: <259668.c1752017105@nixpkgs.nixlore.dev>
+Date: Sun, 08 Oct 2023 14:02:25 +0000
+Message-ID: <259668.c1752036140@nixpkgs.nixlore.dev>
 In-Reply-To: <259668@nixpkgs.nixlore.dev>
 References: <259668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259668#issuecomment-1752017105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259668#issuecomment-1752036140
 X-GitHub-Login: haruki7049
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-oops, commit message is not correct...
+Is this OK?
