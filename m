@@ -1,19 +1,15 @@
-From: "qjoly" <qjoly@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terragrunt: 0.51.7 -> 0.52.0
-Date: Sun, 08 Oct 2023 05:28:52 +0000
-Message-ID: <259687.r1663163509@nixpkgs.nixlore.dev>
-In-Reply-To: <259687@nixpkgs.nixlore.dev>
-References: <259687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goreleaser: add version test
+Date: Sun, 08 Oct 2023 05:31:05 +0000
+Message-ID: <259633.c1751926817@nixpkgs.nixlore.dev>
+In-Reply-To: <259633@nixpkgs.nixlore.dev>
+References: <259633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259687#pullrequestreview-1663163509
-X-GitHub-Login: qjoly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259633#issuecomment-1751926817
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff LGTM
-
-Reviewed-by: qjoly <qjoly@users.noreply.github.com>
+Thanks
