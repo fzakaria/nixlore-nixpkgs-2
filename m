@@ -1,65 +1,58 @@
-From: "aldosierra" <aldosierra@users.noreply.github.com>
+From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Tilix open-tilix script fails to add terminal with nautilus-python
-Date: Sun, 08 Oct 2023 07:45:38 +0000
-Message-ID: <259724@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] circt: add shared libs
+Date: Sun, 08 Oct 2023 07:45:48 +0000
+Message-ID: <259725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259724
-X-GitHub-Login: aldosierra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259725
+X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Tilix open-tilix script fails to add terminal with nautilus-python
+This changes adds circt's shared libs.
 
-It doesn't add open tilix function, i use "nautilus -q" to reload the nautilus and it promts this error
-"  File "/etc/profiles/per-user/wolf/share/nautilus-python/extensions/open-tilix.py", line 17, in <module>
-    require_version('Nautilus', '3.0')
-  File "/nix/store/5di6lhp9vf2629iz4qg1i7y0avp8xrd6-python3.10-pygobject-3.44.1/lib/python3.10/site-packages/gi/__init__.py", line 117, in require_version
-    raise ValueError('Namespace %s is already loaded with version %s' %
-ValueError: Namespace Nautilus is already loaded with version 4.0"
+Previous circt only included some binaries related to circt, but with this change it will include shared libs and some files from LLVM used by circt. In the future, it might be nice to split the files into smaller packages (e.g. binaries, libs, llvm stuff, ...) but for now I think this should be all right.
 
-So i go to the file /nix/store/<checksum>-tilix-1.9.5/share/nautilus-python/extensions/open-tilix.py, in that file it requires gtk 3.0 and nautilus 3.0 wich is wrong because it should use 4.0 in both cases.
-
-This
-``` python
-require_version('Gtk', '3.0')
-require_version('Nautilus', '3.0')
+Previous version
+```bash
+$ find -L result | wc -l
+10
+$ du -shL result
+276M	result
 ```
-To this
-``` python
-require_version('Gtk', '4.0')
-require_version('Nautilus', '4.0')
+New version
+```bash
+$ find -L result | wc -l
+5229
+$ du -shL result
+450M	result
 ```
-I
+CC: @sequencer
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Add gnome.nautilus-python to nixos config
-2. Rebuild and switch
-3. Open nautilus and do right click to open menu
+## Description of changes
 
-Steps to reproduce error message:
-1. Open terminal
-2. Type "nautilus -q"
+## Things done
 
-### Expected behavior
-Add open in Tilix in nautilus menu.
-
-### Notify maintainers
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.55, NixOS, 23.05 (Stoat), 23.05.4076.8a4c17493e5c`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.5`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/259724
+GitHub: https://github.com/NixOS/nixpkgs/pull/259725
+base-commit: a99cbd99e170ba4d69711fb9e3ebcec179db11b4
