@@ -1,17 +1,19 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "qjoly" <qjoly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bpftrace: 0.19.0 -> 0.19.1
-Date: Sun, 08 Oct 2023 05:28:24 +0000
-Message-ID: <259653.c1751926236@nixpkgs.nixlore.dev>
-In-Reply-To: <259653@nixpkgs.nixlore.dev>
-References: <259653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terragrunt: 0.51.7 -> 0.52.0
+Date: Sun, 08 Oct 2023 05:28:52 +0000
+Message-ID: <259687.r1663163509@nixpkgs.nixlore.dev>
+In-Reply-To: <259687@nixpkgs.nixlore.dev>
+References: <259687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259653#issuecomment-1751926236
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259687#pullrequestreview-1663163509
+X-GitHub-Login: qjoly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This version doesn't have anything for us (only newer LLVM support), but sure.
+Approved.
 
-tests passed so no problem from me either.
+Diff LGTM
+
+Reviewed-by: qjoly <qjoly@users.noreply.github.com>
