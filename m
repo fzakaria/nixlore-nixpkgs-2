@@ -1,42 +1,53 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/vaultwarden: create backupDir using tmpfiles.d
-Date: Sun, 08 Oct 2023 21:24:59 +0000
-Message-ID: <259849@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/vaultwarden: create backupDir using tmpfiles.d
+Date: Sun, 08 Oct 2023 21:25:00 +0000
+Message-ID: <259849.patch.80ea6a21fb85@nixpkgs.nixlore.dev>
+In-Reply-To: <259849@nixpkgs.nixlore.dev>
+References: <259849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259849/commits/80ea6a21fb8563e94cdd1f55bac6ab421d7bc037
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-It would seem quite useful if we just create the backup directory if the option is enabled.
-
-One caveat: if the user chooses to override `User` and `Group` of the backup service, this might cause issues.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259849
-base-commit: d83aa9730a6a9c2c43e90b050857c7d060aa9485
+ nixos/modules/services/security/vaultwarden/backup.sh   | 4 ++--
+ nixos/modules/services/security/vaultwarden/default.nix | 7 +++++++
+ 2 files changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/security/vaultwarden/backup.sh b/nixos/modules/services/security/vaultwarden/backup.sh
+index 2a3de0ab1dee..7668da5bc88f 100644
+--- a/nixos/modules/services/security/vaultwarden/backup.sh
++++ b/nixos/modules/services/security/vaultwarden/backup.sh
+@@ -1,8 +1,8 @@
+ #!/usr/bin/env bash
+ 
+ # Based on: https://github.com/dani-garcia/vaultwarden/wiki/Backing-up-your-vault
+-if ! mkdir -p "$BACKUP_FOLDER"; then
+-  echo "Could not create backup folder '$BACKUP_FOLDER'" >&2
++if [ ! -d "$BACKUP_FOLDER" ]; then
++  echo "Backup folder '$BACKUP_FOLDER' does not exist" >&2
+   exit 1
+ fi
+ 
+diff --git a/nixos/modules/services/security/vaultwarden/default.nix b/nixos/modules/services/security/vaultwarden/default.nix
+index 14bbfa95a9ca..638a56f56610 100644
+--- a/nixos/modules/services/security/vaultwarden/default.nix
++++ b/nixos/modules/services/security/vaultwarden/default.nix
+@@ -230,6 +230,13 @@ in {
+       };
+       wantedBy = [ "multi-user.target" ];
+     };
++
++    systemd.tmpfiles.settings = mkIf (cfg.backupDir != null) {
++      "10-vaultwarden".${cfg.backupDir}.d = {
++        inherit user group;
++        mode = "0770";
++      };
++    };
+   };
+ 
+   # uses attributes of the linked package
