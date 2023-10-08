@@ -1,82 +1,99 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] python311Packages.polling: init at 0.3.0
-Date: Sun, 08 Oct 2023 13:12:09 +0000
-Message-ID: <259762.patch.3bfa033e5745@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] python311Packages.urwid: 2.1.2 -> 2.2.1
+Date: Sun, 08 Oct 2023 13:12:10 +0000
+Message-ID: <259762.patch.57a5cbaae9ed@nixpkgs.nixlore.dev>
 In-Reply-To: <259762@nixpkgs.nixlore.dev>
 References: <259762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259762/commits/3bfa033e57455861bc9a678edb953f0a947f1c50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259762/commits/57a5cbaae9edc34772f4b434dcffb7a7786aa2ec
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Packaged for linode-api.
+https://github.com/urwid/urwid/releases/tag/2.2.0
+https://github.com/urwid/urwid/releases/tag/2.2.1
 ---
- .../python-modules/polling/default.nix        | 42 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/python-modules/polling/default.nix
+ .../python-modules/urwid/default.nix          | 48 ++++++++++++-------
+ 1 file changed, 31 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/development/python-modules/polling/default.nix b/pkgs/development/python-modules/polling/default.nix
-new file mode 100644
-index 000000000000..22e7e0c3916d
---- /dev/null
-+++ b/pkgs/development/python-modules/polling/default.nix
-@@ -0,0 +1,42 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
+diff --git a/pkgs/development/python-modules/urwid/default.nix b/pkgs/development/python-modules/urwid/default.nix
+index 014382b21501..7f9512be2cb1 100644
+--- a/pkgs/development/python-modules/urwid/default.nix
++++ b/pkgs/development/python-modules/urwid/default.nix
+@@ -1,43 +1,57 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
+-, fetchpatch
+-, isPy3k
++
++# build-system
 +, setuptools
++, setuptools-scm
 +, wheel
-+, mock
++
++# tests
+ , glibcLocales
 +, pytestCheckHook
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "polling";
-+  version = "0.3.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "justiniso";
-+    repo = "polling";
-+    rev = "v${version}";
-+    hash = "sha256-Qy2QxCWzAjZMJ6yxZiDT/80I2+rLimoG8/SYxq960Tk=";
-+  };
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "urwid";
+-  version = "2.1.2";
+-  format = "setuptools";
++  version = "2.2.1";
++  format = "pyproject";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "588bee9c1cb208d0906a9f73c613d2bd32c3ed3702012f51efe318a3f2127eae";
++    hash = "sha256-4zkRqxjyxz/dvpvyFtAh504gstWqm+MEA8WPVRMbuKE=";
+   };
+ 
+-  patches = [
+-    # https://github.com/urwid/urwid/pull/517
+-    (fetchpatch {
+-      name = "python311-compat.patch";
+-      url = "https://github.com/urwid/urwid/commit/42c1ed1eeb663179b265bae9b384d7ec11c8a9b5.patch";
+-      hash = "sha256-Oz8O/M6AdqbB6C/BB5rtxp8FgdGhZUxkSxKIyq5Dmho=";
+-    })
++  postPatch = ''
++    sed -i '/addopts =/d' pyproject.toml
++  '';
 +
 +  nativeBuildInputs = [
 +    setuptools
++    setuptools-scm
 +    wheel
-+  ];
-+
-+  pythonImportsCheck = [
-+    "polling"
-+  ];
-+
+   ];
+ 
+-  # tests need to be able to set locale
+-  LC_ALL = "en_US.UTF-8";
+-  nativeCheckInputs = [ glibcLocales ];
 +  nativeCheckInputs = [
-+    mock
++    glibcLocales
 +    pytestCheckHook
 +  ];
 +
-+  meta = with lib; {
-+    description = "Powerful polling utility in Python";
-+    homepage = "http://github.com/justiniso/polling";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 67955c81d236..54114f0cd441 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8573,6 +8573,8 @@ self: super: with self; {
++  env.LC_ALL = "en_US.UTF8";
  
-   polarizationsolver = callPackage ../development/python-modules/polarizationsolver { };
+-  # tests which assert on strings don't decode results correctly
+-  doCheck = isPy3k;
++  disabledTestPaths = [
++    # expect call hangs
++    "urwid/tests/test_vterm.py"
++  ];
  
-+  polling = callPackage ../development/python-modules/polling { };
-+
-   polib = callPackage ../development/python-modules/polib { };
+   pythonImportsCheck = [
+     "urwid"
+   ];
  
-   policy-sentry = callPackage ../development/python-modules/policy-sentry { };
+   meta = with lib; {
++    changelog = "https://github.com/urwid/urwid/releases/tag/${version}";
+     description = "A full-featured console (xterm et al.) user interface library";
++    downloadPage = "https://github.com/urwid/urwid";
+     homepage = "https://urwid.org/";
+     license = licenses.lgpl21Plus;
+     maintainers = with maintainers; [ ];
