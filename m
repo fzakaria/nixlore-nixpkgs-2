@@ -1,41 +1,44 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kubo: cleanup
-Date: Sun, 08 Oct 2023 17:23:31 +0000
-Message-ID: <259793@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kubo: cleanup
+Date: Sun, 08 Oct 2023 17:23:32 +0000
+Message-ID: <259793.patch.73a8ba2724b3@nixpkgs.nixlore.dev>
+In-Reply-To: <259793@nixpkgs.nixlore.dev>
+References: <259793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259793/commits/73a8ba2724b3ee24f722dd444bb755d7acf6c43f
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
 Remove two unused function arguments. They became superfluous with 73b773d57469c17ca5f757908658260e20258bcc.
 Also put every function argument into its own line so new additions and removals create a nicer git diff.
 Also fix a typo in a comment.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259793
-base-commit: 2181204bc2c2c53517bde4ffeae3627b81a8eda5
+ pkgs/applications/networking/kubo/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/kubo/default.nix b/pkgs/applications/networking/kubo/default.nix
+index 793f8b8d8613..defb898b4472 100644
+--- a/pkgs/applications/networking/kubo/default.nix
++++ b/pkgs/applications/networking/kubo/default.nix
+@@ -1,4 +1,8 @@
+-{ lib, buildGoModule, fetchurl, nixosTests, openssl, pkg-config }:
++{ lib
++, buildGoModule
++, fetchurl
++, nixosTests
++}:
+ 
+ buildGoModule rec {
+   pname = "kubo";
+@@ -7,7 +11,7 @@ buildGoModule rec {
+ 
+   passthru.repoVersion = "14"; # Also update kubo-migrator when changing the repo version
+ 
+-  # Kubo makes changes to it's source tarball that don't match the git source.
++  # Kubo makes changes to its source tarball that don't match the git source.
+   src = fetchurl {
+     url = "https://github.com/ipfs/kubo/releases/download/${rev}/kubo-source.tar.gz";
+     hash = "sha256-TX5ZM8Kyj3LZ12Ro7MsHRd+P5XLk/mU7DUxZaopSEV0=";
