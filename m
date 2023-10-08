@@ -1,32 +1,31 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/33] postgresql16Packages.pg_safeupdate: fix build on darwin
-Date: Sun, 08 Oct 2023 09:05:56 +0000
-Message-ID: <259734.patch.cb7bcf0ace5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/33] postgresql16Packages.pg_similarity: fix build on darwin
+Date: Sun, 08 Oct 2023 09:05:57 +0000
+Message-ID: <259734.patch.2c81b4ba39a5@nixpkgs.nixlore.dev>
 In-Reply-To: <259734@nixpkgs.nixlore.dev>
 References: <259734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259734/commits/cb7bcf0ace5f535156ad7ca3a2501e04f869e9d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259734/commits/2c81b4ba39a502a5725caa7d3c0811d5ef146f4b
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/sql/postgresql/ext/pg_safeupdate.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/servers/sql/postgresql/ext/pg_similarity.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pg_safeupdate.nix b/pkgs/servers/sql/postgresql/ext/pg_safeupdate.nix
-index 5e9976c014d3..06b8ce690982 100644
---- a/pkgs/servers/sql/postgresql/ext/pg_safeupdate.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pg_safeupdate.nix
-@@ -14,8 +14,7 @@ stdenv.mkDerivation rec {
-   };
- 
+diff --git a/pkgs/servers/sql/postgresql/ext/pg_similarity.nix b/pkgs/servers/sql/postgresql/ext/pg_similarity.nix
+index a4a8e6b0fe37..227ea8357861 100644
+--- a/pkgs/servers/sql/postgresql/ext/pg_similarity.nix
++++ b/pkgs/servers/sql/postgresql/ext/pg_similarity.nix
+@@ -14,7 +14,7 @@ stdenv.mkDerivation {
+   buildInputs = [ postgresql gcc ];
+   buildPhase = "USE_PGXS=1 make";
    installPhase = ''
--    mkdir -p $out/bin # for buildEnv, see https://github.com/NixOS/nixpkgs/issues/22653
--    install -D safeupdate.so -t $out/lib
-+    install -D safeupdate${postgresql.dlSuffix} -t $out/lib
+-    install -D pg_similarity.so -t $out/lib/
++    install -D pg_similarity${postgresql.dlSuffix} -t $out/lib/
+     install -D ./{pg_similarity--unpackaged--1.0.sql,pg_similarity--1.0.sql,pg_similarity.control} -t $out/share/postgresql/extension
    '';
  
-   meta = with lib; {
