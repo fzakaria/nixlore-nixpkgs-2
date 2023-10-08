@@ -1,56 +1,42 @@
-From: "pennae" <github@quasiparticle.net>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] manual: fix parsing differences for markdown-it-py 3
-Date: Sun, 08 Oct 2023 13:12:26 +0000
-Message-ID: <259762.patch.d793c3b8b04d@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] python311Packages.sqlalchemy: 2.0.19 -> 2.0.21
+Date: Sun, 08 Oct 2023 13:12:27 +0000
+Message-ID: <259762.patch.fc2a518a9c33@nixpkgs.nixlore.dev>
 In-Reply-To: <259762@nixpkgs.nixlore.dev>
 References: <259762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259762/commits/d793c3b8b04d27e420bdd8cd5d0267925668f0ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259762/commits/fc2a518a9c33d8c9d64816e6e98adcdd0fa8bb58
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-version 3 now recognizes these replacements as escaped, but neither look
-like they should be.
+https://github.com/sqlalchemy/sqlalchemy/releases/tag/rel_2_0_20
+https://github.com/sqlalchemy/sqlalchemy/releases/tag/rel_2_0_21
 ---
- nixos/doc/manual/development/settings-options.section.md | 2 +-
- nixos/doc/manual/release-notes/rl-1509.section.md        | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/sqlalchemy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/doc/manual/development/settings-options.section.md b/nixos/doc/manual/development/settings-options.section.md
-index 5060dd98f58f..3a4800742b04 100644
---- a/nixos/doc/manual/development/settings-options.section.md
-+++ b/nixos/doc/manual/development/settings-options.section.md
-@@ -58,7 +58,7 @@ have a predefined type and string generator already declared under
-     and returning a set with YAML-specific attributes `type` and
-     `generate` as specified [below](#pkgs-formats-result).
+diff --git a/pkgs/development/python-modules/sqlalchemy/default.nix b/pkgs/development/python-modules/sqlalchemy/default.nix
+index 2f5f5d1a8e2c..95e357cabda9 100644
+--- a/pkgs/development/python-modules/sqlalchemy/default.nix
++++ b/pkgs/development/python-modules/sqlalchemy/default.nix
+@@ -40,7 +40,7 @@
  
--`pkgs.formats.ini` { *`listsAsDuplicateKeys`* ? false, *`listToValue`* ? null, \... }
-+`pkgs.formats.ini` { *`listsAsDuplicateKeys`* ? false, *`listToValue`* ? null, \.\.\. }
+ buildPythonPackage rec {
+   pname = "SQLAlchemy";
+-  version = "2.0.19";
++  version = "2.0.21";
+   format = "pyproject";
  
- :   A function taking an attribute set with values
+   disabled = pythonOlder "3.7";
+@@ -49,7 +49,7 @@ buildPythonPackage rec {
+     owner = "sqlalchemy";
+     repo = "sqlalchemy";
+     rev = "refs/tags/rel_${lib.replaceStrings [ "." ] [ "_" ] version}";
+-    hash = "sha256-97q04wQVtlV2b6VJHxvnQ9ep76T5umn1KI3hXh6a8kU=";
++    hash = "sha256-ldBn+pdZfqnBKdYkOcG47ScH/hBgeJBeIvn1hCIBw/A=";
+   };
  
-diff --git a/nixos/doc/manual/release-notes/rl-1509.section.md b/nixos/doc/manual/release-notes/rl-1509.section.md
-index 1422ae4c299c..f47d13008185 100644
---- a/nixos/doc/manual/release-notes/rl-1509.section.md
-+++ b/nixos/doc/manual/release-notes/rl-1509.section.md
-@@ -2,7 +2,7 @@
- 
- In addition to numerous new and upgraded packages, this release has the following highlights:
- 
--- The [Haskell](http://haskell.org/) packages infrastructure has been re-designed from the ground up ("Haskell NG"). NixOS now distributes the latest version of every single package registered on [Hackage](http://hackage.haskell.org/) \-- well in excess of 8,000 Haskell packages. Detailed instructions on how to use that infrastructure can be found in the [User's Guide to the Haskell Infrastructure](https://nixos.org/nixpkgs/manual/#users-guide-to-the-haskell-infrastructure). Users migrating from an earlier release may find helpful information below, in the list of backwards-incompatible changes. Furthermore, we distribute 51(!) additional Haskell package sets that provide every single [LTS Haskell](http://www.stackage.org/) release since version 0.0 as well as the most recent [Stackage Nightly](http://www.stackage.org/) snapshot. The announcement ["Full Stackage Support in Nixpkgs"](https://nixos.org/nix-dev/2015-September/018138.html) gives additional details.
-+- The [Haskell](http://haskell.org/) packages infrastructure has been re-designed from the ground up ("Haskell NG"). NixOS now distributes the latest version of every single package registered on [Hackage](http://hackage.haskell.org/) -- well in excess of 8,000 Haskell packages. Detailed instructions on how to use that infrastructure can be found in the [User's Guide to the Haskell Infrastructure](https://nixos.org/nixpkgs/manual/#users-guide-to-the-haskell-infrastructure). Users migrating from an earlier release may find helpful information below, in the list of backwards-incompatible changes. Furthermore, we distribute 51(!) additional Haskell package sets that provide every single [LTS Haskell](http://www.stackage.org/) release since version 0.0 as well as the most recent [Stackage Nightly](http://www.stackage.org/) snapshot. The announcement ["Full Stackage Support in Nixpkgs"](https://nixos.org/nix-dev/2015-September/018138.html) gives additional details.
- 
- - Nix has been updated to version 1.10, which among other improvements enables cryptographic signatures on binary caches for improved security.
- 
-@@ -178,7 +178,7 @@ The new option `system.stateVersion` ensures that certain configuration changes
- 
- - Nix now requires binary caches to be cryptographically signed. If you have unsigned binary caches that you want to continue to use, you should set `nix.requireSignedBinaryCaches = false`.
- 
--- Steam now doesn't need root rights to work. Instead of using `*-steam-chrootenv`, you should now just run `steam`. `steamChrootEnv` package was renamed to `steam`, and old `steam` package \-- to `steamOriginal`.
-+- Steam now doesn't need root rights to work. Instead of using `*-steam-chrootenv`, you should now just run `steam`. `steamChrootEnv` package was renamed to `steam`, and old `steam` package -- to `steamOriginal`.
- 
- - CMPlayer has been renamed to bomi upstream. Package `cmplayer` was accordingly renamed to `bomi`
- 
+   nativeBuildInputs =[
