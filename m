@@ -1,40 +1,45 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] eval-config.nix: set nixpkgs.pkgs instead of _module.args.pkgs
-Date: Sun, 08 Oct 2023 17:42:00 +0000
-Message-ID: <259797@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] eval-config.nix: set nixpkgs.pkgs instead of _module.args.pkgs
+Date: Sun, 08 Oct 2023 17:42:01 +0000
+Message-ID: <259797.patch.93cfbb253c2b@nixpkgs.nixlore.dev>
+In-Reply-To: <259797@nixpkgs.nixlore.dev>
+References: <259797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259797/commits/93cfbb253c2b088272ae36e419694017551c4a17
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This allows nixpkgs.overlays to work, and also the nixpkgs.config check.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259797
-base-commit: aff5032dfb1ac64246e3ceac8babbba788be64d4
+ nixos/lib/eval-config.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/lib/eval-config.nix b/nixos/lib/eval-config.nix
+index 81a5ea1750de..c00ba1bdc04e 100644
+--- a/nixos/lib/eval-config.nix
++++ b/nixos/lib/eval-config.nix
+@@ -34,9 +34,6 @@ evalConfigArgs@
+                  in lib.optional (e != "") (import e)
+ }:
+ 
+-let pkgs_ = pkgs;
+-in
+-
+ let
+   inherit (lib) optional;
+ 
+@@ -58,8 +55,9 @@ let
+         nixpkgs.system = lib.mkDefault system;
+       })
+       ++
+-      (optional (pkgs_ != null) {
+-        _module.args.pkgs = lib.mkForce pkgs_;
++      (optional (pkgs != null) {
++        # This should be default priority, so it conflicts with any user-defined pkgs.
++        nixpkgs.pkgs = pkgs;
+       })
+     );
+   };
