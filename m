@@ -1,30 +1,249 @@
-From: "Icy-Thought" <icy-thought@pm.me>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tree-sitter-grammars: generate typst parser
-Date: Sun, 08 Oct 2023 15:08:57 +0000
-Message-ID: <259779.patch.df9c6eb7815f@nixpkgs.nixlore.dev>
-In-Reply-To: <259779@nixpkgs.nixlore.dev>
-References: <259779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/33] postgresql: update extensions
+Date: Sun, 08 Oct 2023 15:10:55 +0000
+Message-ID: <259734.c1752051018@nixpkgs.nixlore.dev>
+In-Reply-To: <259734@nixpkgs.nixlore.dev>
+References: <259734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259779/commits/df9c6eb7815f69edb4f69c48c97d9e848318b626
-X-GitHub-Login: Icy-Thought
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259734#issuecomment-1752051018
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/parsing/tree-sitter/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 259734` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/parsing/tree-sitter/default.nix b/pkgs/development/tools/parsing/tree-sitter/default.nix
-index 804f771cdca3..f5c20e128ddb 100644
---- a/pkgs/development/tools/parsing/tree-sitter/default.nix
-+++ b/pkgs/development/tools/parsing/tree-sitter/default.nix
-@@ -64,6 +64,7 @@ let
-         { tree-sitter-org-nvim = grammars'.tree-sitter-org-nvim // { language = "org"; }; } //
-         { tree-sitter-typescript = grammars'.tree-sitter-typescript // { location = "typescript"; }; } //
-         { tree-sitter-tsx = grammars'.tree-sitter-typescript // { location = "tsx"; }; } //
-+        { tree-sitter-typst = grammars'.tree-sitter-typst // { generate = true; }; } //
-         { tree-sitter-markdown = grammars'.tree-sitter-markdown // { location = "tree-sitter-markdown"; }; } //
-         { tree-sitter-markdown-inline = grammars'.tree-sitter-markdown // { language = "markdown_inline"; location = "tree-sitter-markdown-inline"; }; } //
-         { tree-sitter-wing = grammars'.tree-sitter-wing // { location = "libs/tree-sitter-wing"; generate = true; }; };
+  14 packages marked as broken and skipped:
+
+- postgresql11JitPackages.pg_ivm
+- postgresql11JitPackages.pg_net
+- postgresql11JitPackages.pg_partman
+- postgresql11JitPackages.plpgsql_check
+- postgresql11Packages.pg_ivm
+- postgresql11Packages.pg_net
+- postgresql11Packages.pg_partman
+- postgresql11Packages.plpgsql_check
+- postgresql12JitPackages.pg_ivm
+- postgresql12JitPackages.pg_partman
+- postgresql12Packages.pg_ivm
+- postgresql12Packages.pg_partman
+- postgresql13JitPackages.pg_partman
+- postgresql13Packages.pg_partman
+
+  214 packages built:
+
+- postgresql11JitPackages.jsonb_deep_sum
+- postgresql11JitPackages.pg_bigm
+- postgresql11JitPackages.pg_cron
+- postgresql11JitPackages.pg_hll
+- postgresql11JitPackages.pg_rational
+- postgresql11JitPackages.pg_safeupdate
+- postgresql11JitPackages.pg_topn
+- postgresql11JitPackages.pgaudit
+- postgresql11JitPackages.pgrouting
+- postgresql11JitPackages.pgtap
+- postgresql11JitPackages.repmgr
+- postgresql11JitPackages.tds_fdw
+- postgresql11JitPackages.temporal_tables
+- postgresql11Packages.jsonb_deep_sum
+- postgresql11Packages.pg_bigm
+- postgresql11Packages.pg_cron
+- postgresql11Packages.pg_hll
+- postgresql11Packages.pg_rational
+- postgresql11Packages.pg_safeupdate
+- postgresql11Packages.pg_topn
+- postgresql11Packages.pgaudit
+- postgresql11Packages.pgrouting
+- postgresql11Packages.pgtap
+- postgresql11Packages.repmgr
+- postgresql11Packages.tds_fdw
+- postgresql11Packages.temporal_tables
+- postgresql12JitPackages.jsonb_deep_sum
+- postgresql12JitPackages.pg_bigm
+- postgresql12JitPackages.pg_cron
+- postgresql12JitPackages.pg_hll
+- postgresql12JitPackages.pg_net
+- postgresql12JitPackages.pg_rational
+- postgresql12JitPackages.pg_safeupdate
+- postgresql12JitPackages.pg_topn
+- postgresql12JitPackages.pgaudit
+- postgresql12JitPackages.pgrouting
+- postgresql12JitPackages.pgtap
+- postgresql12JitPackages.plpgsql_check
+- postgresql12JitPackages.repmgr
+- postgresql12JitPackages.tds_fdw
+- postgresql12JitPackages.temporal_tables
+- postgresql12Packages.jsonb_deep_sum
+- postgresql12Packages.pg_bigm
+- postgresql12Packages.pg_cron
+- postgresql12Packages.pg_hll
+- postgresql12Packages.pg_net
+- postgresql12Packages.pg_rational
+- postgresql12Packages.pg_safeupdate
+- postgresql12Packages.pg_topn
+- postgresql12Packages.pgaudit
+- postgresql12Packages.pgrouting
+- postgresql12Packages.pgtap
+- postgresql12Packages.plpgsql_check
+- postgresql12Packages.repmgr
+- postgresql12Packages.tds_fdw
+- postgresql12Packages.temporal_tables
+- postgresql13JitPackages.jsonb_deep_sum
+- postgresql13JitPackages.pg_bigm
+- postgresql13JitPackages.pg_cron
+- postgresql13JitPackages.pg_hll
+- postgresql13JitPackages.pg_ivm
+- postgresql13JitPackages.pg_net
+- postgresql13JitPackages.pg_rational
+- postgresql13JitPackages.pg_safeupdate
+- postgresql13JitPackages.pg_topn
+- postgresql13JitPackages.pgaudit
+- postgresql13JitPackages.pgrouting
+- postgresql13JitPackages.pgtap
+- postgresql13JitPackages.plpgsql_check
+- postgresql13JitPackages.repmgr
+- postgresql13JitPackages.tds_fdw
+- postgresql13JitPackages.temporal_tables
+- postgresql13Packages.jsonb_deep_sum
+- postgresql13Packages.pg_bigm
+- postgresql13Packages.pg_cron
+- postgresql13Packages.pg_hll
+- postgresql13Packages.pg_ivm
+- postgresql13Packages.pg_net
+- postgresql13Packages.pg_rational
+- postgresql13Packages.pg_safeupdate
+- postgresql13Packages.pg_topn
+- postgresql13Packages.pgaudit
+- postgresql13Packages.pgrouting
+- postgresql13Packages.pgtap
+- postgresql13Packages.plpgsql_check
+- postgresql13Packages.repmgr
+- postgresql13Packages.tds_fdw
+- postgresql13Packages.temporal_tables
+- postgresqlJitPackages.jsonb_deep_sum (postgresql14JitPackages.jsonb_deep_sum)
+- postgresqlJitPackages.pg_bigm (postgresql14JitPackages.pg_bigm)
+- postgresqlJitPackages.pg_cron (postgresql14JitPackages.pg_cron)
+- postgresqlJitPackages.pg_hll (postgresql14JitPackages.pg_hll)
+- postgresqlJitPackages.pg_ivm (postgresql14JitPackages.pg_ivm)
+- postgresqlJitPackages.pg_net (postgresql14JitPackages.pg_net)
+- postgresqlJitPackages.pg_partman (postgresql14JitPackages.pg_partman)
+- postgresqlJitPackages.pg_rational (postgresql14JitPackages.pg_rational)
+- postgresqlJitPackages.pg_safeupdate (postgresql14JitPackages.pg_safeupdate)
+- postgresqlJitPackages.pg_topn (postgresql14JitPackages.pg_topn)
+- postgresqlJitPackages.pgaudit (postgresql14JitPackages.pgaudit)
+- postgresqlJitPackages.pgrouting (postgresql14JitPackages.pgrouting)
+- postgresqlJitPackages.pgtap (postgresql14JitPackages.pgtap)
+- postgresqlJitPackages.plpgsql_check (postgresql14JitPackages.plpgsql_check)
+- postgresqlJitPackages.repmgr (postgresql14JitPackages.repmgr)
+- postgresqlJitPackages.tds_fdw (postgresql14JitPackages.tds_fdw)
+- postgresqlJitPackages.temporal_tables (postgresql14JitPackages.temporal_tables)
+- postgresql14Packages.jsonb_deep_sum
+- postgresql14Packages.pg_bigm
+- postgresql14Packages.pg_cron
+- postgresql14Packages.pg_hll
+- postgresql14Packages.pg_ivm
+- postgresql14Packages.pg_net
+- postgresql14Packages.pg_partman
+- postgresql14Packages.pg_rational
+- postgresql14Packages.pg_safeupdate
+- postgresql14Packages.pg_topn
+- postgresql14Packages.pgaudit
+- postgresql14Packages.pgrouting
+- postgresql14Packages.pgtap
+- postgresql14Packages.plpgsql_check
+- postgresql14Packages.repmgr
+- postgresql14Packages.tds_fdw
+- postgresql14Packages.temporal_tables
+- postgresql15JitPackages.jsonb_deep_sum
+- postgresql15JitPackages.pg_bigm
+- postgresql15JitPackages.pg_cron
+- postgresql15JitPackages.pg_hll
+- postgresql15JitPackages.pg_ivm
+- postgresql15JitPackages.pg_net
+- postgresql15JitPackages.pg_partman
+- postgresql15JitPackages.pg_rational
+- postgresql15JitPackages.pg_safeupdate
+- postgresql15JitPackages.pg_topn
+- postgresql15JitPackages.pgaudit
+- postgresql15JitPackages.pgrouting
+- postgresql15JitPackages.pgtap
+- postgresql15JitPackages.plpgsql_check
+- postgresql15JitPackages.repmgr
+- postgresql15JitPackages.tds_fdw
+- postgresql15JitPackages.temporal_tables
+- postgresql15Packages.jsonb_deep_sum
+- postgresql15Packages.pg_bigm
+- postgresql15Packages.pg_cron
+- postgresql15Packages.pg_hll
+- postgresql15Packages.pg_ivm
+- postgresql15Packages.pg_net
+- postgresql15Packages.pg_partman
+- postgresql15Packages.pg_rational
+- postgresql15Packages.pg_safeupdate
+- postgresql15Packages.pg_topn
+- postgresql15Packages.pgaudit
+- postgresql15Packages.pgrouting
+- postgresql15Packages.pgtap
+- postgresql15Packages.plpgsql_check
+- postgresql15Packages.repmgr
+- postgresql15Packages.tds_fdw
+- postgresql15Packages.temporal_tables
+- postgresql16JitPackages.jsonb_deep_sum
+- postgresql16JitPackages.periods
+- postgresql16JitPackages.pg_bigm
+- postgresql16JitPackages.pg_cron
+- postgresql16JitPackages.pg_hint_plan
+- postgresql16JitPackages.pg_hll
+- postgresql16JitPackages.pg_ivm
+- postgresql16JitPackages.pg_net
+- postgresql16JitPackages.pg_partman
+- postgresql16JitPackages.pg_rational
+- postgresql16JitPackages.pg_relusage
+- postgresql16JitPackages.pg_repack
+- postgresql16JitPackages.pg_safeupdate
+- postgresql16JitPackages.pg_similarity
+- postgresql16JitPackages.pg_topn
+- postgresql16JitPackages.pgaudit
+- postgresql16JitPackages.pgroonga
+- postgresql16JitPackages.pgrouting
+- postgresql16JitPackages.pgsql-http
+- postgresql16JitPackages.pgtap
+- postgresql16JitPackages.pgvector
+- postgresql16JitPackages.plpgsql_check
+- postgresql16JitPackages.plr
+- postgresql16JitPackages.repmgr
+- postgresql16JitPackages.rum
+- postgresql16JitPackages.tds_fdw
+- postgresql16JitPackages.temporal_tables
+- postgresql16JitPackages.tsearch_extras
+- postgresql16JitPackages.wal2json
+- postgresql16Packages.jsonb_deep_sum
+- postgresql16Packages.periods
+- postgresql16Packages.pg_bigm
+- postgresql16Packages.pg_cron
+- postgresql16Packages.pg_hint_plan
+- postgresql16Packages.pg_hll
+- postgresql16Packages.pg_ivm
+- postgresql16Packages.pg_net
+- postgresql16Packages.pg_partman
+- postgresql16Packages.pg_rational
+- postgresql16Packages.pg_relusage
+- postgresql16Packages.pg_repack
+- postgresql16Packages.pg_safeupdate
+- postgresql16Packages.pg_similarity
+- postgresql16Packages.pg_topn
+- postgresql16Packages.pgaudit
+- postgresql16Packages.pgroonga
+- postgresql16Packages.pgrouting
+- postgresql16Packages.pgsql-http
+- postgresql16Packages.pgtap
+- postgresql16Packages.pgvector
+- postgresql16Packages.plpgsql_check
+- postgresql16Packages.plr
+- postgresql16Packages.repmgr
+- postgresql16Packages.rum
+- postgresql16Packages.tds_fdw
+- postgresql16Packages.temporal_tables
+- postgresql16Packages.tsearch_extras
+- postgresql16Packages.wal2json
