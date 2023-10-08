@@ -1,26 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginx: add missing nginx.8 manpage
-Date: Sun, 08 Oct 2023 00:48:57 +0000
-Message-ID: <258652.rc1349603420@nixpkgs.nixlore.dev>
-In-Reply-To: <258652.rc1349603364@nixpkgs.nixlore.dev>
-References: <258652@nixpkgs.nixlore.dev> <258652.rc1349603364@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_23.11_=E2=80=94_Feature_Freeze_&_Release_Blockers?=
+Date: Sun, 08 Oct 2023 01:17:21 +0000
+Message-ID: <259040.c1751883569@nixpkgs.nixlore.dev>
+In-Reply-To: <259040@nixpkgs.nixlore.dev>
+References: <259040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258652#discussion_r1349603420
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259040#issuecomment-1751883569
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/nginx/generic.nix b/pkgs/servers/http/nginx/generic.nix
-> @@ -166,6 +166,9 @@ stdenv.mkDerivation {
->    preInstall = ''
->      mkdir -p $doc
->      cp -r ${nginx-doc}/* $doc
-> +
-> +    mkdir -p $man/share/man/man8
-> +    cp man/nginx.8 $man/share/man/man8
-
-```suggestion
-    [[ -e man/nginx.8 ]] && installManPage man/nginx.8 
-```
+AFAIK the current ROCm derivations and dependents we have work, so there shouldn't be any blockers there.
+It would be nice to get #258328 and maybe #259068 in before breaking changes are restricted however.
