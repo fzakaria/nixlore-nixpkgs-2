@@ -1,64 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.google-generativeai: 0.1.0 -> 0.2.1
-Date: Sun, 08 Oct 2023 07:36:05 +0000
-Message-ID: <259722.patch.d6c1c5f2ba88@nixpkgs.nixlore.dev>
-In-Reply-To: <259722@nixpkgs.nixlore.dev>
-References: <259722@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] minimal-bootstrap.stage0-posix: support aarch64-linux
+Date: Sun, 08 Oct 2023 07:41:16 +0000
+Message-ID: <259723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259722/commits/d6c1c5f2ba88a4c217e5ae2aab72bff19821e633
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259723
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/google/generative-ai-python/compare/refs/tags/v0.1.0...v0.2.1
+## Description of changes
 
-Changelog: https://github.com/google/generative-ai-python/releases/tag/v0.2.1
+Related #227914
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../python-modules/google-generativeai/default.nix   | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/google-generativeai/default.nix b/pkgs/development/python-modules/google-generativeai/default.nix
-index ffab9af49802..2131255d5a85 100644
---- a/pkgs/development/python-modules/google-generativeai/default.nix
-+++ b/pkgs/development/python-modules/google-generativeai/default.nix
-@@ -2,13 +2,17 @@
- , buildPythonPackage
- , fetchFromGitHub
- , google-ai-generativelanguage
-+, google-api-core
-+, google-auth
-+, protobuf
- , pythonOlder
- , pythonRelaxDepsHook
-+, tqdm
- }:
- 
- buildPythonPackage rec {
-   pname = "google-generativeai";
--  version = "0.1.0";
-+  version = "0.2.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.9";
-@@ -17,7 +21,7 @@ buildPythonPackage rec {
-     owner = "google";
-     repo = "generative-ai-python";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-caFq7BZKRuNU7fKJWeWSbbDFNpav7OrIET4OQSHkPz4=";
-+    hash = "sha256-zlLfA8wlXCsBXvzTHNW8y30/DvWMgf7DnpShsvjZXZ4=";
-   };
- 
-   pythonRelaxDeps = [
-@@ -30,6 +34,10 @@ buildPythonPackage rec {
- 
-   propagatedBuildInputs = [
-     google-ai-generativelanguage
-+    google-auth
-+    google-api-core
-+    protobuf
-+    tqdm
-   ];
- 
-   # Issue with the google.ai module. Check with the next release
+GitHub: https://github.com/NixOS/nixpkgs/pull/259723
+base-commit: 546637df9d1832176640b959b9f5562ea4b474c2
