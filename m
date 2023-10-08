@@ -1,70 +1,39 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perl-debug-adapter: init at 1.0.5
-Date: Sun, 08 Oct 2023 10:01:09 +0000
-Message-ID: <259741.patch.e6656031649f@nixpkgs.nixlore.dev>
-In-Reply-To: <259741@nixpkgs.nixlore.dev>
-References: <259741@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] eza: 0.14.0 -> 0.14.1
+Date: Sun, 08 Oct 2023 10:08:39 +0000
+Message-ID: <259742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259741/commits/e6656031649fb46d4cd0b5dcca4620be5dfe1c83
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259742
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../by-name/pe/perl-debug-adapter/package.nix | 45 +++++++++++++++++++
- 1 file changed, 45 insertions(+)
- create mode 100644 pkgs/by-name/pe/perl-debug-adapter/package.nix
+## Description of changes
+Changelog: https://github.com/eza-community/eza/releases/tag/v0.14.1
 
-diff --git a/pkgs/by-name/pe/perl-debug-adapter/package.nix b/pkgs/by-name/pe/perl-debug-adapter/package.nix
-new file mode 100644
-index 000000000000..4b1dd4e09ee6
---- /dev/null
-+++ b/pkgs/by-name/pe/perl-debug-adapter/package.nix
-@@ -0,0 +1,45 @@
-+{ lib
-+, buildNpmPackage
-+, fetchFromGitHub
-+, fetchpatch
-+, makeWrapper
-+, perl
-+# Needed if you want to use it for a perl script with dependencies.
-+, extraPerlPackages ? []
-+}:
-+
-+let
-+  perlInterpreter = perl.withPackages(ps: [
-+    ps.PadWalker
-+  ] ++ extraPerlPackages);
-+in buildNpmPackage rec {
-+  pname = "perl-debug-adapter";
-+  version = "1.0.6";
-+
-+  src = fetchFromGitHub {
-+    owner = "Nihilus118";
-+    repo = "perl-debug-adapter";
-+    rev = version;
-+    hash = "sha256-IXXKhk4rzsWSPA0RT0L3CZuKlgTWtweZ4dQtruTigRs=";
-+  };
-+
-+  npmDepsHash = "sha256-iw7+YC4qkrTVEJuZ9lnjNlUopTCp+fMNoIjFLutmrMw=";
-+
-+  npmBuildScript = "compile";
-+
-+  makeWrapperArgs = [
-+    "--prefix" "PATH" ":" (lib.makeBinPath [ perlInterpreter ])
-+  ];
-+  passthru = {
-+    inherit perlInterpreter;
-+  };
-+
-+  meta = {
-+    description = "Debug adapter, invokes perl -d and handles communication with VS Code or other editors";
-+    homepage = "https://github.com/Nihilus118/perl-debug-adapter";
-+    changelog = "https://github.com/Nihilus118/perl-debug-adapter/blob/${version}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ doronbehar ];
-+    mainProgram = "perl-debug-adapter";
-+  };
-+}
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/259742
+base-commit: 65f57275fe5df2dc061c0e9014541816bc1bb77c
