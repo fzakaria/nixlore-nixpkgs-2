@@ -1,19 +1,27 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "aldoborrero" <aldoborrero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Kernel updates for 2023-10-07
-Date: Sat, 07 Oct 2023 22:41:23 +0000
-Message-ID: <259451.c1751845870@nixpkgs.nixlore.dev>
-In-Reply-To: <259451@nixpkgs.nixlore.dev>
-References: <259451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catppuccin-bat: init at unstable-2022-11-10
+Date: Sun, 08 Oct 2023 00:09:03 +0000
+Message-ID: <259511.rc1349600550@nixpkgs.nixlore.dev>
+In-Reply-To: <259511.patch.b1abc21cbfe8@nixpkgs.nixlore.dev>
+References: <259511@nixpkgs.nixlore.dev> <259511.patch.b1abc21cbfe8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259451#issuecomment-1751845870
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259511#discussion_r1349600550
+X-GitHub-Login: aldoborrero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built and booted into 6.5.6-hardened1
+> diff --git a/pkgs/data/themes/catppuccin-bat/default.nix b/pkgs/data/themes/catppuccin-bat/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  '';
+> +
+> +  meta = {
+> +    description = "Soothing pastel theme for bat";
+> +    homepage = "https://github.com/catppuccin/bat";
+> +    license = lib.licenses.mit;
+> +    platforms = lib.platforms.linux;
+> +    maintainers = [ ];
 
-Regarding https://github.com/NixOS/nixpkgs/pull/254723, sure can merge both together though I don't want to self merge this PR #259451, specially without a review/approve. :C
-
-On the other hand 6.5.6 does seem to fix nvme issues (other that those addressed by the rptx revert / patch in NixOS) so if there isn't any opposition I could merge both by end of day in Americas/Mexico_City timezone.
+Why not add yourself to the maintainers list?  @khaneliman khaneliman
