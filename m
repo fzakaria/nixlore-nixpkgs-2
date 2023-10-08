@@ -1,53 +1,40 @@
-From: "dmytrokyrychuk" <dmytrokyrychuk@users.noreply.github.com>
+From: "lunik1" <lunik1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] spice-autorandr: init at 0.0.2
-Date: Sun, 08 Oct 2023 20:24:03 +0000
-Message-ID: <259784.rc1349771872@nixpkgs.nixlore.dev>
-In-Reply-To: <259784.rc1349761786@nixpkgs.nixlore.dev>
-References: <259784@nixpkgs.nixlore.dev> <259784.rc1349761786@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iosevka: 27.1.0 -> 27.2.0
+Date: Sun, 08 Oct 2023 20:24:52 +0000
+Message-ID: <259834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259784#discussion_r1349771872
-X-GitHub-Login: dmytrokyrychuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259834
+X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/spice-autorandr/default.nix b/pkgs/applications/misc/spice-autorandr/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +
-> +  nativeBuildInputs = [ pkg-config ];
-> +  buildInputs = [ autoconf automake libX11 libXrandr ];
-> +  buildPhase = ''
-> +    autoreconf -is
-> +    ./configure
-> +    make
-> +  '';
+## Description of changes
 
-After further testing I realized that I was still testing the previous version of the package with `buildPhase` still included. After removing `buildPhase` the build eventually failed during `installPhase` like so:
+Diff: https://github.com/be5invis/iosevka/compare/v27.1.0...v27.2.0
 
-```
-❯ nix-build -A spice-autorandr
-this derivation will be built:
-  /nix/store/jhkrw793y0i52h037yip6b0lj5b2kqwr-spice-autorandr.drv
-building '/nix/store/jhkrw793y0i52h037yip6b0lj5b2kqwr-spice-autorandr.drv'...
-unpacking sources
-unpacking source archive /nix/store/06dq89f8lip7z46ibq2dx861iipjk5bb-source
-source root is source
-patching sources
-updateAutotoolsGnuConfigScriptsPhase
-configuring
-no configure script, doing nothing
-building
-no Makefile or custom buildPhase, doing nothing
-installing
-cp: cannot stat 'spice-autorandr': No such file or directory
-```
+## Things done
 
-I corrected this by adding
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-```
-  preConfigure = ''
-    autoreconf -is
-  '';
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/259834
+base-commit: 4befebc9b7912b821cc898c2dfa60cb9c3ecd1e8
