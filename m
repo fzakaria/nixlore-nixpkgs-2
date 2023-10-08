@@ -1,52 +1,79 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] python311Packages.pydantic: 1.10.9 -> 1.10.12
-Date: Sun, 08 Oct 2023 13:12:28 +0000
-Message-ID: <259762.patch.5be3e19aec48@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] python311Packages.pydal: disable failing tests
+Date: Sun, 08 Oct 2023 13:12:29 +0000
+Message-ID: <259762.patch.f38d4876e0c1@nixpkgs.nixlore.dev>
 In-Reply-To: <259762@nixpkgs.nixlore.dev>
 References: <259762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259762/commits/5be3e19aec48df8356b613046cae0db41c3dc839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259762/commits/f38d4876e0c1f9e06679641e04ed880144f51485
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pydantic/pydantic/blob/v1.10.12/HISTORY.md
 ---
- .../development/python-modules/pydantic/default.nix | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
+ .../python-modules/pydal/default.nix          | 38 +++++++++----------
+ 1 file changed, 19 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pydantic/default.nix b/pkgs/development/python-modules/pydantic/default.nix
-index ea4943a06506..4384e51db22b 100644
---- a/pkgs/development/python-modules/pydantic/default.nix
-+++ b/pkgs/development/python-modules/pydantic/default.nix
-@@ -33,7 +33,7 @@
- 
- buildPythonPackage rec {
-   pname = "pydantic";
--  version = "1.10.9";
-+  version = "1.10.12";
-   format = "setuptools";
- 
-   outputs = [
-@@ -48,18 +48,9 @@ buildPythonPackage rec {
-     owner = "pydantic";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-POqMxBJUFFS1TnO9h5W7jYwFlukBOng0zbtq4kzmMB4=";
-+    hash = "sha256-3XnbPGU90wLCPEryFAOky6Iy73Dvgzzh+GbOKW8hZ4U=";
+diff --git a/pkgs/development/python-modules/pydal/default.nix b/pkgs/development/python-modules/pydal/default.nix
+index 2e84d0305da2..18fd4dc70b4a 100644
+--- a/pkgs/development/python-modules/pydal/default.nix
++++ b/pkgs/development/python-modules/pydal/default.nix
+@@ -1,7 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
+-, python
++, pytestCheckHook
+ , pythonOlder
+ , setuptools
+ }:
+@@ -18,29 +18,29 @@ buildPythonPackage rec {
+     hash = "sha256-EEeKYeYnxbjLdpH39+v3IQhFSFMWST0310DCl/ttGEU=";
    };
  
--  patches = [
--    # Fixes racy doctests build failures on really fast machines
--    # FIXME: remove after next release
--    (fetchpatch {
--      url = "https://github.com/pydantic/pydantic/pull/6103/commits/f05014a30340e608155683aaca17d275f93a0380.diff";
--      hash = "sha256-sr47hpl37SSFFbK+/h3hGlF6Pl6L8XPKDU0lZZV7Vzs=";
--    })
--  ];
+-  postPatch = ''
+-    # this test has issues with an import statement
+-    # rm tests/tags.py
+-    sed -i '/from .tags import/d' tests/__init__.py
 -
-   postPatch = ''
-     sed -i '/flake8/ d' Makefile
-   '';
+-    # this assertion errors without obvious reason
+-    sed -i '/self.assertEqual(csv0, str(r4))/d' tests/caching.py
+-
+-    # some sql tests fail against sqlite engine
+-    sed -i '/from .sql import/d' tests/__init__.py
+-  '';
+-
+   nativeBuildInputs = [
+     setuptools
+   ];
+ 
+-  pythonImportsCheck = [ "pydal" ];
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  pytestFlagsArray = [
++    "tests/*.py"
++    # these tests already seem to be broken on the upstream
++    "--deselect=tests/nosql.py::TestFields::testRun"
++    "--deselect=tests/nosql.py::TestSelect::testGroupByAndDistinct"
++    "--deselect=tests/nosql.py::TestExpressions::testOps"
++    "--deselect=tests/nosql.py::TestExpressions::testRun"
++    "--deselect=tests/nosql.py::TestImportExportUuidFields::testRun"
++    "--deselect=tests/nosql.py::TestConnection::testRun"
++    "--deselect=tests/validation.py::TestValidateAndInsert::testRun"
++    "--deselect=tests/validation.py::TestValidateUpdateInsert::testRun"
++    "--deselect=tests/validators.py::TestValidators::test_IS_IN_DB"
++  ];
+ 
+-  checkPhase = ''
+-    runHook preCheck
+-    ${python.interpreter} -m unittest tests
+-    runHook postCheck
+-  '';
++  pythonImportsCheck = ["pydal"];
+ 
+   meta = with lib; {
+     description = "Python Database Abstraction Layer";
