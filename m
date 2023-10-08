@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uxplay: 1.65.3 -> 1.66
-Date: Sun, 08 Oct 2023 15:14:14 +0000
-Message-ID: <259195.merged.1696778054@nixpkgs.nixlore.dev>
-In-Reply-To: <259195@nixpkgs.nixlore.dev>
-References: <259195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uhd: pill upstream fix for gcc-13
+Date: Sun, 08 Oct 2023 15:28:15 +0000
+Message-ID: <259354.c1752064589@nixpkgs.nixlore.dev>
+In-Reply-To: <259354@nixpkgs.nixlore.dev>
+References: <259354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259195
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259354#issuecomment-1752064589
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8939146a88ad15e73cf34f1dbcdc84eeb25e3f12.
+@ofborg eval
