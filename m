@@ -1,43 +1,53 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "pennae" <github@quasiparticle.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] python311Packages.astroquery: unbreak tests
-Date: Sun, 08 Oct 2023 13:12:24 +0000
-Message-ID: <259762.patch.0706efa1bc11@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] nixos-render-docs: fix tests for markdown-it-py 3
+Date: Sun, 08 Oct 2023 13:12:25 +0000
+Message-ID: <259762.patch.e11cac622e76@nixpkgs.nixlore.dev>
 In-Reply-To: <259762@nixpkgs.nixlore.dev>
 References: <259762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259762/commits/0706efa1bc11b97cd2ce8be36c91367144c6f308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259762/commits/e11cac622e7608327d17d2a140a580370476b0e4
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+parsing of escaped text has changed internally, but apart from Token
+field contents that we only inspect in tests the change is *mostly*
+invisible to us. some bits of documentation now parse differently and
+need to be adjusted, but those were slightly questionable to begin with.
 ---
- pkgs/development/python-modules/astroquery/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/tools/nix/nixos-render-docs/src/tests/test_plugins.py | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/astroquery/default.nix b/pkgs/development/python-modules/astroquery/default.nix
-index 7b5a24378dde..610238559a2c 100644
---- a/pkgs/development/python-modules/astroquery/default.nix
-+++ b/pkgs/development/python-modules/astroquery/default.nix
-@@ -53,6 +53,11 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
-+  pytestFlagsArray = [
-+    # DeprecationWarning: 'cgi' is deprecated and slated for removal in Python 3.13
-+    "-W" "ignore::DeprecationWarning"
-+  ];
-+
-   # Tests must be run in the build directory. The tests create files
-   # in $HOME/.astropy so we need to set HOME to $TMPDIR.
-   preCheck = ''
-@@ -66,8 +71,6 @@ buildPythonPackage rec {
-     description = "Functions and classes to access online data resources";
-     homepage = "https://astroquery.readthedocs.io/";
-     license = licenses.bsd3;
--    # Broken since a certain astropy update, due to API incompatibility
--    broken = true;
-     maintainers = [ maintainers.smaret ];
-   };
- }
+diff --git a/pkgs/tools/nix/nixos-render-docs/src/tests/test_plugins.py b/pkgs/tools/nix/nixos-render-docs/src/tests/test_plugins.py
+index 8564297efdd3..26fdcea907dd 100644
+--- a/pkgs/tools/nix/nixos-render-docs/src/tests/test_plugins.py
++++ b/pkgs/tools/nix/nixos-render-docs/src/tests/test_plugins.py
+@@ -208,7 +208,7 @@ def test_attr_span_escaping() -> None:
+               content='\\[a]{#bar}', markup='', info='', meta={}, block=True, hidden=False,
+               children=[
+                   Token(type='text', tag='', nesting=0, attrs={}, map=None, level=0, children=None,
+-                        content='[a]{#bar}', markup='', info='', meta={}, block=False, hidden=False)
++                        content='[a]{#bar}', markup='\\[', info='escape', meta={}, block=False, hidden=False)
+               ]),
+         Token(type='paragraph_close', tag='p', nesting=-1, attrs={}, map=None, level=0, children=None,
+               content='', markup='', info='', meta={}, block=True, hidden=False)
+@@ -220,7 +220,7 @@ def test_attr_span_escaping() -> None:
+               content='\\\\[a]{#bar}', markup='', info='', meta={}, block=True, hidden=False,
+               children=[
+                   Token(type='text', tag='', nesting=0, attrs={}, map=None, level=0, children=None,
+-                        content='\\', markup='', info='', meta={}, block=False, hidden=False),
++                        content='\\', markup='\\\\', info='escape', meta={}, block=False, hidden=False),
+                   Token(type='attr_span_begin', tag='span', nesting=1, attrs={'id': 'bar'}, map=None, level=0,
+                         children=None, content='', markup='', info='', meta={}, block=False, hidden=False),
+                   Token(type='text', tag='', nesting=0, attrs={}, map=None, level=1, children=None,
+@@ -237,7 +237,7 @@ def test_attr_span_escaping() -> None:
+         Token(type='inline', tag='', nesting=0, attrs={}, map=[0, 1], level=1,
+               children=[
+                   Token(type='text', tag='', nesting=0, attrs={}, map=None, level=0, children=None,
+-                        content='\\[a]{#bar}', markup='', info='', meta={}, block=False, hidden=False)
++                        content='\\[a]{#bar}', markup='\\\\', info='escape', meta={}, block=False, hidden=False)
+               ],
+               content='\\\\\\[a]{#bar}', markup='', info='', meta={}, block=True, hidden=False),
+         Token(type='paragraph_close', tag='p', nesting=-1, attrs={}, map=None, level=0, children=None,
