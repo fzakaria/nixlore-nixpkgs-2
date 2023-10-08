@@ -1,38 +1,39 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] python311Packages.ppft: add changelog to meta
-Date: Sun, 08 Oct 2023 13:12:04 +0000
-Message-ID: <259762.patch.2707ba5a632a@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] python311Packages.dill: disable on unsupported Python releases
+Date: Sun, 08 Oct 2023 13:12:05 +0000
+Message-ID: <259762.patch.6ecc372d5966@nixpkgs.nixlore.dev>
 In-Reply-To: <259762@nixpkgs.nixlore.dev>
 References: <259762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259762/commits/2707ba5a632ad3727d283925c179ce3defd06561
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259762/commits/6ecc372d596625b933be889248f209bc19942634
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ppft/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/python-modules/dill/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/python-modules/ppft/default.nix b/pkgs/development/python-modules/ppft/default.nix
-index 3a868d78d86d..cd801f497a8c 100644
---- a/pkgs/development/python-modules/ppft/default.nix
-+++ b/pkgs/development/python-modules/ppft/default.nix
-@@ -25,6 +25,7 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/dill/default.nix b/pkgs/development/python-modules/dill/default.nix
+index 4107e62c7ed1..2f366abf602d 100644
+--- a/pkgs/development/python-modules/dill/default.nix
++++ b/pkgs/development/python-modules/dill/default.nix
+@@ -2,6 +2,7 @@
+ , buildPythonPackage
+ , fetchFromGitHub
+ , python
++, pythonOlder
+ , setuptools
  
-   # darwin seems to hang
-   doCheck = !stdenv.isDarwin;
+ # passthru tests
+@@ -14,6 +15,8 @@ buildPythonPackage rec {
+   version = "0.3.7";
+   format = "pyproject";
+ 
++  disabled = pythonOlder "3.7";
 +
-   checkPhase = ''
-     runHook preCheck
-     ${python.interpreter} -m ppft.tests
-@@ -38,6 +39,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Distributed and parallel Python";
-     homepage = "https://ppft.readthedocs.io/";
-+    changelog = "https://github.com/uqfoundation/ppft/releases/tag/ppft-${version}";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ ];
-   };
+   src = fetchFromGitHub {
+     owner = "uqfoundation";
+     repo = pname;
