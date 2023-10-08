@@ -1,123 +1,42 @@
-From: "K900" <me@0upti.me>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ktailctl: init at 0.9.0
-Date: Sun, 08 Oct 2023 18:37:17 +0000
-Message-ID: <259815.patch.e7ebeb758023@nixpkgs.nixlore.dev>
-In-Reply-To: <259815@nixpkgs.nixlore.dev>
-References: <259815@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git-mit: 5.12.155 -> 5.12.156
+Date: Sun, 08 Oct 2023 18:38:15 +0000
+Message-ID: <259816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259815/commits/e7ebeb7580235d597db79cd12dec3acb82941509
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259816
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Finally a native Qt Tailscale client.
----
- .../networking/ktailctl/default.nix           | 83 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 85 insertions(+)
- create mode 100644 pkgs/applications/networking/ktailctl/default.nix
+Diff: https://github.com/PurpleBooth/git-mit/compare/v5.12.155...v5.12.156
 
-diff --git a/pkgs/applications/networking/ktailctl/default.nix b/pkgs/applications/networking/ktailctl/default.nix
-new file mode 100644
-index 000000000000..e166e156da4b
---- /dev/null
-+++ b/pkgs/applications/networking/ktailctl/default.nix
-@@ -0,0 +1,83 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, buildGo121Module
-+, cmake
-+, extra-cmake-modules
-+, git
-+, go_1_21
-+, wrapQtAppsHook
-+, qtbase
-+, qtquickcontrols2
-+, kconfig
-+, kcoreaddons
-+, kguiaddons
-+, ki18n
-+, kirigami2
-+, kirigami-addons
-+, knotifications
-+}:
-+
-+let
-+  version = "0.9.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "f-koehler";
-+    repo = "KTailctl";
-+    rev = "v${version}";
-+    hash = "sha256-nY6DEHkDVWIlvc64smXb9KshrhNgNLKiilYydbMKCqc=";
-+  };
-+
-+  goDeps = (buildGo121Module {
-+    pname = "tailwrap";
-+    inherit src version;
-+    modRoot = "tailwrap";
-+    vendorHash = "sha256-Y9xhoTf3vCtiNi5qOPg020EQmASo58BZI3rAoUEC8qE=";
-+  }).goModules;
-+in stdenv.mkDerivation {
-+  pname = "ktailctl";
-+  inherit version src;
-+
-+  postPatch = ''
-+    cp -r --reflink=auto ${goDeps} tailwrap/vendor
-+  '';
-+
-+  # needed for go build to work
-+  preBuild = ''
-+    export HOME=$TMPDIR
-+  '';
-+
-+  cmakeFlags = [
-+    # actually just disables Go vendoring updates
-+    "-DKTAILCTL_FLATPAK_BUILD=ON"
-+  ];
-+
-+  nativeBuildInputs = [
-+    cmake
-+    extra-cmake-modules
-+    git
-+    go_1_21
-+    wrapQtAppsHook
-+  ];
-+
-+  buildInputs = [
-+    qtbase
-+    qtquickcontrols2
-+    kconfig
-+    kcoreaddons
-+    kguiaddons
-+    ki18n
-+    kirigami2
-+    kirigami-addons
-+    knotifications
-+  ];
-+
-+  meta = with lib; {
-+    description = "A GUI to monitor and manage Tailscale on your Linux desktop";
-+    homepage = "https://github.com/f-koehler/KTailctl";
-+    license = licenses.gpl3Only;
-+    maintainers = with maintainers; [ k900 ];
-+    mainProgram = "ktailctl";
-+    platforms = platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c8dfe4e6b480..ada749c2e447 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10316,6 +10316,8 @@ with pkgs;
- 
-   keama = callPackage ../tools/networking/keama { };
- 
-+  ktailctl = libsForQt5.callPackage ../applications/networking/ktailctl {};
-+
-   iredis = callPackage ../tools/admin/iredis { };
- 
-   ispell = callPackage ../tools/text/ispell { };
+Changelog: https://github.com/PurpleBooth/git-mit/releases/tag/v5.12.156
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/259816
+base-commit: 398ccb45923cb2bb7129b359b2b863f218911e54
