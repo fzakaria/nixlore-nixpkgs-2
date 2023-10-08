@@ -1,17 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nginx: Allow empty port for listen directive (for unix socket)
-Date: Sun, 08 Oct 2023 12:40:31 +0000
-Message-ID: <257262.c1752018382@nixpkgs.nixlore.dev>
-In-Reply-To: <257262@nixpkgs.nixlore.dev>
-References: <257262@nixpkgs.nixlore.dev>
+Date: Sun, 08 Oct 2023 12:40:42 +0000
+Message-ID: <257262.rc1349690649@nixpkgs.nixlore.dev>
+In-Reply-To: <257262.patch.e5c2c7128024@nixpkgs.nixlore.dev>
+References: <257262@nixpkgs.nixlore.dev> <257262.patch.e5c2c7128024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257262#issuecomment-1752018382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257262#discussion_r1349690649
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Since nginx defaults to port 80 when the port isn't specified (but the address is), we can change the default for the option to null as well without changing any behaviour.
+> diff --git a/nixos/modules/services/web-servers/nginx/vhost-options.nix b/nixos/modules/services/web-servers/nginx/vhost-options.nix
+> @@ -31,12 +31,12 @@ with lib;
+> [...]
+> +            description = lib.mdDoc "Listen address.";
+>            };
+>            port = mkOption {
+> -            type = port;
+> +            type = types.nullOr port;
+>              description = lib.mdDoc "Port number.";
+> -            default = 80;
+> +            default = null;
 
-I would still keep the default of 80 because it is more obvious for people reading the code.
+```suggestion
+            default = 80;
+```
