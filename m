@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] espup: 0.5.0 -> 0.6.1
-Date: Sun, 08 Oct 2023 12:24:41 +0000
-Message-ID: <259754.patch.219b22b3880b@nixpkgs.nixlore.dev>
-In-Reply-To: <259754@nixpkgs.nixlore.dev>
-References: <259754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] uhd: 4.4.0.0 -> 4.5.0.0
+Date: Sun, 08 Oct 2023 12:26:04 +0000
+Message-ID: <259749.c1752015406@nixpkgs.nixlore.dev>
+In-Reply-To: <259749@nixpkgs.nixlore.dev>
+References: <259749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259754/commits/219b22b3880b757c2c393aea6d10ff7df37c8f40
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259749#issuecomment-1752015406
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/espup/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/espup/default.nix b/pkgs/development/tools/espup/default.nix
-index fdc21ffe63ec..927f002e547a 100644
---- a/pkgs/development/tools/espup/default.nix
-+++ b/pkgs/development/tools/espup/default.nix
-@@ -15,16 +15,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "espup";
--  version = "0.5.0";
-+  version = "0.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "esp-rs";
-     repo = "espup";
-     rev = "v${version}";
--    hash = "sha256-Eb0Q+Ju5nTXL0XvNhAo4Mc+ZP/vOfld313H9/oI3I2U=";
-+    hash = "sha256-2LSlnGte65eemlDw67mPhmf+RuLwnbavNyMYMLgrx/E=";
-   };
- 
--  cargoHash = "sha256-ZKku6ElEtYXxwqeWTDKcCuZ4Wgqonc0B9nMyNd0VcdU=";
-+  cargoHash = "sha256-4Gm8nQIsZzaPYtqf7eAyX0iX0rUFBnEiavJR1qcc8/g=";
- 
-   nativeBuildInputs = [
-     pkg-config
+I'm more looking for a review regarding the utilities for instance, which I'm pretty sure you use :). And if you use a device supported that's even better.
