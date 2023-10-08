@@ -1,67 +1,42 @@
-From: "figsoda" <figsoda@pm.me>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-semver-checks: 0.23.0 -> 0.24.0
-Date: Sun, 08 Oct 2023 18:11:11 +0000
-Message-ID: <259806.patch.dd968e476983@nixpkgs.nixlore.dev>
-In-Reply-To: <259806@nixpkgs.nixlore.dev>
-References: <259806@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gtree: 1.9.11 -> 1.9.12
+Date: Sun, 08 Oct 2023 18:14:07 +0000
+Message-ID: <259807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259806/commits/dd968e476983bfa0d54420667d641fcdfa92e862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259807
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/obi1kenobi/cargo-semver-checks/compare/v0.23.0...v0.24.0
+Diff: https://github.com/ddddddO/gtree/compare/v1.9.11...v1.9.12
 
-Changelog: https://github.com/obi1kenobi/cargo-semver-checks/releases/tag/v0.24.0
+Changelog: https://github.com/ddddddO/gtree/releases/tag/v1.9.12
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../tools/rust/cargo-semver-checks/default.nix   | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/development/tools/rust/cargo-semver-checks/default.nix b/pkgs/development/tools/rust/cargo-semver-checks/default.nix
-index 5f7d213dc90d..3bf3add13e16 100644
---- a/pkgs/development/tools/rust/cargo-semver-checks/default.nix
-+++ b/pkgs/development/tools/rust/cargo-semver-checks/default.nix
-@@ -1,8 +1,7 @@
- { lib
- , rustPlatform
- , fetchFromGitHub
--, pkg-config
--, libgit2_1_6
-+, cmake
- , zlib
- , stdenv
- , darwin
-@@ -11,24 +10,25 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-semver-checks";
--  version = "0.23.0";
-+  version = "0.24.0";
- 
-   src = fetchFromGitHub {
-     owner = "obi1kenobi";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-/yMZ7ZmvCPFkrnuobbNGmgGNw16J8yT0DEUza7PD/Ow=";
-+    hash = "sha256-K6csc/jJ0iDegK9ZSOy1aNb0GSxSXHMSOVUtFEYUBhc=";
-   };
- 
--  cargoHash = "sha256-u8hja6+T3NwcNub181TfuhI9+QFuIrgqIBlb1lm8+yk=";
-+  cargoHash = "sha256-9tWzJ64UlMHQ61SRbEXACNDA+4hTPjQTBzSjEO+0rik=";
- 
--  nativeBuildInputs = [ pkg-config ];
-+  nativeBuildInputs = [
-+    cmake
-+  ];
- 
-   buildInputs = [
--    libgit2_1_6
-     zlib
-   ] ++ lib.optionals stdenv.isDarwin [
--    darwin.apple_sdk.frameworks.Security
-+    darwin.apple_sdk.frameworks.SystemConfiguration
-   ];
- 
-   nativeCheckInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/259807
+base-commit: 4873e6174a07386f6ef90b9db59b1e874fc28b7b
