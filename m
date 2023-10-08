@@ -1,36 +1,42 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tpm2-pkcs11: Remove myself as maintainer
-Date: Sun, 08 Oct 2023 07:21:13 +0000
-Message-ID: <259709.patch.e67666d989de@nixpkgs.nixlore.dev>
-In-Reply-To: <259709@nixpkgs.nixlore.dev>
-References: <259709@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.msgspec: 0.18.3 -> 0.18.4
+Date: Sun, 08 Oct 2023 07:24:12 +0000
+Message-ID: <259710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259709/commits/e67666d989de9fa0a0a95e5e48ff1a683ba2ea1e
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259710
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I do not feel qualified for maintaining this package any longer.
-IIRC I took it from lschuermann after they left the nixpkgs community,
-but I see now that I am not able to maintain this.
+Diff: https://github.com/jcrist/msgspec/compare/refs/tags/0.18.3...0.18.4
 
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
+Changelog: https://github.com/jcrist/msgspec/releases/tag/0.18.4
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/misc/tpm2-pkcs11/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/misc/tpm2-pkcs11/default.nix b/pkgs/misc/tpm2-pkcs11/default.nix
-index 3898c9880c53..48ec7839d3e1 100644
---- a/pkgs/misc/tpm2-pkcs11/default.nix
-+++ b/pkgs/misc/tpm2-pkcs11/default.nix
-@@ -80,7 +80,7 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/tpm2-software/tpm2-pkcs11";
-     license = licenses.bsd2;
-     platforms = platforms.linux;
--    maintainers = with maintainers; [ matthiasbeyer ];
-+    maintainers = with maintainers; [ ];
-     mainProgram = "tpm2_ptool";
-   };
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/259710
+base-commit: 546637df9d1832176640b959b9f5562ea4b474c2
