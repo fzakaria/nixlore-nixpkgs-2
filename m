@@ -1,74 +1,38 @@
-From: "Luflosi" <luflosi@luflosi.de>
+From: "foo-dogsquared" <foo-dogsquared@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubo: 0.22.0 -> 0.23.0
-Date: Sun, 08 Oct 2023 10:38:04 +0000
-Message-ID: <259745.patch.70c8adce8d3b@nixpkgs.nixlore.dev>
-In-Reply-To: <259745@nixpkgs.nixlore.dev>
-References: <259745@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: update foo-dogsquared's info
+Date: Sun, 08 Oct 2023 10:39:12 +0000
+Message-ID: <259746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259745/commits/70c8adce8d3b399d9e6e9b6528d3407588b35db6
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259746
+X-GitHub-Login: foo-dogsquared
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ipfs/kubo/releases/tag/v0.23.0
+## Description of changes
 
-Support for /quic (Draft 29) was removed, so remove it from `services.kubo.settings.Addresses.Swarm`.
+## Things done
 
-The changelog says that there have been some fixes to the FUSE mountpoint functionality but the test still requires the workaround, so leave that unchanged.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/modules/services/network-filesystems/kubo.nix |  2 --
- pkgs/applications/networking/kubo/default.nix       | 10 +++++-----
- 2 files changed, 5 insertions(+), 7 deletions(-)
-
-diff --git a/nixos/modules/services/network-filesystems/kubo.nix b/nixos/modules/services/network-filesystems/kubo.nix
-index 5a355f3441d8..bc746bed31f2 100644
---- a/nixos/modules/services/network-filesystems/kubo.nix
-+++ b/nixos/modules/services/network-filesystems/kubo.nix
-@@ -203,10 +203,8 @@ in
-               default = [
-                 "/ip4/0.0.0.0/tcp/4001"
-                 "/ip6/::/tcp/4001"
--                "/ip4/0.0.0.0/udp/4001/quic"
-                 "/ip4/0.0.0.0/udp/4001/quic-v1"
-                 "/ip4/0.0.0.0/udp/4001/quic-v1/webtransport"
--                "/ip6/::/udp/4001/quic"
-                 "/ip6/::/udp/4001/quic-v1"
-                 "/ip6/::/udp/4001/quic-v1/webtransport"
-               ];
-diff --git a/pkgs/applications/networking/kubo/default.nix b/pkgs/applications/networking/kubo/default.nix
-index 793f8b8d8613..9539c282c056 100644
---- a/pkgs/applications/networking/kubo/default.nix
-+++ b/pkgs/applications/networking/kubo/default.nix
-@@ -2,15 +2,15 @@
- 
- buildGoModule rec {
-   pname = "kubo";
--  version = "0.22.0"; # When updating, also check if the repo version changed and adjust repoVersion below
-+  version = "0.23.0"; # When updating, also check if the repo version changed and adjust repoVersion below
-   rev = "v${version}";
- 
--  passthru.repoVersion = "14"; # Also update kubo-migrator when changing the repo version
-+  passthru.repoVersion = "15"; # Also update kubo-migrator when changing the repo version
- 
-   # Kubo makes changes to it's source tarball that don't match the git source.
-   src = fetchurl {
-     url = "https://github.com/ipfs/kubo/releases/download/${rev}/kubo-source.tar.gz";
--    hash = "sha256-TX5ZM8Kyj3LZ12Ro7MsHRd+P5XLk/mU7DUxZaopSEV0=";
-+    hash = "sha256-ycXn8h8sFGJXVMldneN51lZgXoPaZ/XeXLtqqJ4w6H0=";
-   };
- 
-   # tarball contains multiple files/directories
-@@ -33,9 +33,9 @@ buildGoModule rec {
- 
-   postPatch = ''
-     substituteInPlace 'misc/systemd/ipfs.service' \
--      --replace '/usr/bin/ipfs' "$out/bin/ipfs"
-+      --replace '/usr/local/bin/ipfs' "$out/bin/ipfs"
-     substituteInPlace 'misc/systemd/ipfs-hardened.service' \
--      --replace '/usr/bin/ipfs' "$out/bin/ipfs"
-+      --replace '/usr/local/bin/ipfs' "$out/bin/ipfs"
-   '';
- 
-   postInstall = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/259746
+base-commit: ac434f1bd77cc5ff199c7aab1087a4ae67038393
