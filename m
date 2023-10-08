@@ -1,29 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "purepani" <purepani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python310Packages.jupyterlab: 3.6.3 -> 4.0.3
-Date: Fri, 06 Oct 2023 18:18:22 +0000
-Message-ID: <244209.rc1349173898@nixpkgs.nixlore.dev>
-In-Reply-To: <244209.patch.1f820d2c571e@nixpkgs.nixlore.dev>
-References: <244209@nixpkgs.nixlore.dev> <244209.patch.1f820d2c571e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] netclient: init at 0.21.0
+Date: Sun, 08 Oct 2023 06:40:42 +0000
+Message-ID: <244197.c1751938231@nixpkgs.nixlore.dev>
+In-Reply-To: <244197@nixpkgs.nixlore.dev>
+References: <244197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244209#discussion_r1349173898
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244197#issuecomment-1751938231
+X-GitHub-Login: purepani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jupyter-server/default.nix b/pkgs/development/python-modules/jupyter-server/default.nix
-> @@ -85,11 +89,16 @@ buildPythonPackage rec {
-> [...]
->      # attempts to use trashcan, build env doesn't allow this
->      "test_delete"
->      # test is presumable broken in sandbox
->      "test_authorized_requests"
-> +    # Insufficient access privileges for operation
-> +    "test_regression_is_hidden"
-> +  ] ++ lib.optionals (stdenv.isLinux && stdenv.isAarch64) [
-> +    "test_copy_big_dir"
-
-This now seems to fail on x86_64-linux, too
-
-Fix in #259428
+@wegank Do you think you can merge this?
