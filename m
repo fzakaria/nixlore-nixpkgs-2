@@ -1,29 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyod: init at 1.1.0
-Date: Sun, 08 Oct 2023 09:22:38 +0000
-Message-ID: <259610.rc1349659904@nixpkgs.nixlore.dev>
-In-Reply-To: <259610.patch.4832011de4ca@nixpkgs.nixlore.dev>
-References: <259610@nixpkgs.nixlore.dev> <259610.patch.4832011de4ca@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] api-linter: 1.57.1 -> 1.58.1
+Date: Sun, 08 Oct 2023 09:31:08 +0000
+Message-ID: <259632.merged.1696757468@nixpkgs.nixlore.dev>
+In-Reply-To: <259632@nixpkgs.nixlore.dev>
+References: <259632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259610#discussion_r1349659904
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259632
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyod/default.nix b/pkgs/development/python-modules/pyod/default.nix
-> @@ -0,0 +1,98 @@
-> [...]
-> +    # pythresh required
-> +    "pyod/test/test_thresholds.py"
-> +  ];
-> +
-> +  pythonImportsCheck = [ "pyod" ];
-> +
-> +  meta = with lib; {
-> +    description = "A Comprehensive and Scalable Python Library for Outlier Detection (Anomaly Detection";
-
-```suggestion
-    description = "A Comprehensive and Scalable Python Library for Outlier Detection (Anomaly Detection)";
-```
+Merged into master as ba4ef30816c5ce2989265de8774bfe943ed7e524.
