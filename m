@@ -1,58 +1,40 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.python-lsp-server: 1.8.0 -> 1.8.1
-Date: Sun, 08 Oct 2023 07:59:21 +0000
-Message-ID: <259719.c1751953995@nixpkgs.nixlore.dev>
-In-Reply-To: <259719@nixpkgs.nixlore.dev>
-References: <259719@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wine-staging: 8.17 -> 8.17.1
+Date: Sun, 08 Oct 2023 07:59:44 +0000
+Message-ID: <259726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259719#issuecomment-1751953995
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259726
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 259719` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Upstream rebased the patches wrong, so here's a hotfix release.
 
-  40 packages built:
+## Description of changes
 
-- python310Packages.pyls-flake8
-- python310Packages.pyls-flake8.dist
-- python310Packages.pyls-isort
-- python310Packages.pyls-isort.dist
-- python310Packages.pyls-memestra
-- python310Packages.pyls-memestra.dist
-- python310Packages.pyls-spyder
-- python310Packages.pyls-spyder.dist
-- python310Packages.pylsp-mypy
-- python310Packages.pylsp-mypy.dist
-- python310Packages.pylsp-rope
-- python310Packages.pylsp-rope.dist
-- python310Packages.python-lsp-black
-- python310Packages.python-lsp-black.dist
-- python310Packages.python-lsp-ruff
-- python310Packages.python-lsp-ruff.dist
-- python310Packages.python-lsp-server
-- python310Packages.python-lsp-server.dist
-- spyder (python310Packages.spyder)
-- spyder.dist (python310Packages.spyder.dist)
-- python311Packages.pyls-flake8
-- python311Packages.pyls-flake8.dist
-- python311Packages.pyls-isort
-- python311Packages.pyls-isort.dist
-- python311Packages.pyls-memestra
-- python311Packages.pyls-memestra.dist
-- python311Packages.pyls-spyder
-- python311Packages.pyls-spyder.dist
-- python311Packages.pylsp-mypy
-- python311Packages.pylsp-mypy.dist
-- python311Packages.pylsp-rope
-- python311Packages.pylsp-rope.dist
-- python311Packages.python-lsp-black
-- python311Packages.python-lsp-black.dist
-- python311Packages.python-lsp-ruff
-- python311Packages.python-lsp-ruff.dist
-- python311Packages.python-lsp-server
-- python311Packages.python-lsp-server.dist
-- python311Packages.spyder
-- python311Packages.spyder.dist
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/259726
+base-commit: 16d864f8c063ce05d8623d99a7d57bf654391b40
