@@ -1,15 +1,15 @@
-From: "Infinidoge" <Infinidoge@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openjdk21, openjfx21: init at 21
-Date: Sun, 08 Oct 2023 18:15:59 +0000
-Message-ID: <258507.c1752121714@nixpkgs.nixlore.dev>
+Date: Sun, 08 Oct 2023 18:19:48 +0000
+Message-ID: <258507.c1752122392@nixpkgs.nixlore.dev>
 In-Reply-To: <258507@nixpkgs.nixlore.dev>
 References: <258507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258507#issuecomment-1752121714
-X-GitHub-Login: Infinidoge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258507#issuecomment-1752122392
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wegank What did you change(?)
+Nothing significant, just a rebase. This should not solve the ofborg eval error.
