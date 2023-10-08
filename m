@@ -1,43 +1,63 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python: simplify ABI name detection
-Date: Sun, 08 Oct 2023 11:51:51 +0000
-Message-ID: <259752@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python: simplify ABI name detection
+Date: Sun, 08 Oct 2023 11:51:52 +0000
+Message-ID: <259752.patch.c8d40a3e559e@nixpkgs.nixlore.dev>
+In-Reply-To: <259752@nixpkgs.nixlore.dev>
+References: <259752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259752/commits/c8d40a3e559efaca4d7f0b103da0b877412be821
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Two motivations:
-
-- Python 3.11 has started distinguishing musl and glibc, so our logic as no longer accurate => Fixes pkgsMusl.tdb on staging-next
-- The list of supported supported abis is no longer accurate. In python 3.12 loongson gnusf and gnuf32 abis are added. Keeping this list up to date is harder than inverting it to a list of unsupported abis.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259752
-base-commit: 127210daa305da909c7b45a6c1bb321f457eb72b
+ .../interpreters/python/cpython/default.nix   | 33 +++++++++----------
+ 1 file changed, 15 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+index 6778dc460e05..4e60b15ba4cb 100644
+--- a/pkgs/development/interpreters/python/cpython/default.nix
++++ b/pkgs/development/interpreters/python/cpython/default.nix
+@@ -195,25 +195,22 @@ let
+         if parsed.cpu.significantByte.name == "littleEndian" then "arm" else "armeb"
+       else if isx86_32 then "i386"
+       else parsed.cpu.name;
+-    # Python doesn't distinguish musl and glibc and always prefixes with "gnu"
+-    gnuAbiName = replaceStrings [ "musl" ] [ "gnu" ] parsed.abi.name;
+-    pythonAbiName =
+-      # python's build doesn't support every gnu<extension>, and doesn't
+-      # differentiate between musl and glibc, so we list those supported in
+-      # here:
++
++    pythonAbiName = let
++      # python's build doesn't match the nixpkgs abi in some cases.
+       # https://github.com/python/cpython/blob/e488e300f5c01289c10906c2e53a8e43d6de32d8/configure.ac#L724
+-      # Note: this is an approximation, as it doesn't take into account the CPU
+-      # family, or the nixpkgs abi naming conventions.
+-      if elem gnuAbiName [
+-        "gnux32"
+-        "gnueabihf"
+-        "gnueabi"
+-        "gnuabin32"
+-        "gnuabi64"
+-        "gnuspe"
+-      ]
+-      then gnuAbiName
+-      else "gnu";
++      nixpkgsPythonAbiMappings = {
++        "gnuabielfv2" = "gnu";
++        "muslabielfv2" = "musl";
++      };
++      pythonAbi = nixpkgsPythonAbiMappings.${parsed.abi.name} or parsed.abi.name;
++    in
++      # Python <3.11 doesn't distinguish musl and glibc and always prefixes with "gnu"
++      if lib.versionOlder version "3.11" then
++        replaceStrings [ "musl" ] [ "gnu" ] pythonAbi
++      else
++        pythonAbi;
++
+     multiarch =
+       if isDarwin then "darwin"
+       else if isWindows then ""
