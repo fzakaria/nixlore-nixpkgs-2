@@ -1,15 +1,15 @@
-From: "Infinidoge" <Infinidoge@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openjdk21, openjfx21: init at 21
-Date: Sun, 08 Oct 2023 18:52:58 +0000
-Message-ID: <258507.c1752130073@nixpkgs.nixlore.dev>
-In-Reply-To: <258507@nixpkgs.nixlore.dev>
-References: <258507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/30] rocm-related: 5.4.X -> 5.7.0
+Date: Sun, 08 Oct 2023 19:23:27 +0000
+Message-ID: <258328.c1752139251@nixpkgs.nixlore.dev>
+In-Reply-To: <258328@nixpkgs.nixlore.dev>
+References: <258328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258507#issuecomment-1752130073
-X-GitHub-Login: Infinidoge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258328#issuecomment-1752139251
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Missed a spot when I was splitting the original commit, *now* it should eval :)
+You need to add all the top-level packages you renamed/moved around to https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/aliases.nix
