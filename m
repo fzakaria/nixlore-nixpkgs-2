@@ -1,17 +1,15 @@
-From: "Wulfsta" <Wulfsta@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Sage cannot start Jupyter notebook
-Date: Sun, 08 Oct 2023 18:00:49 +0000
-Message-ID: <258458.c1752118396@nixpkgs.nixlore.dev>
-In-Reply-To: <258458@nixpkgs.nixlore.dev>
-References: <258458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bluefish: 2.2.12 -> 2.2.14
+Date: Sun, 08 Oct 2023 18:04:20 +0000
+Message-ID: <258493.merged.1696788260@nixpkgs.nixlore.dev>
+In-Reply-To: <258493@nixpkgs.nixlore.dev>
+References: <258493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258458#issuecomment-1752118396
-X-GitHub-Login: Wulfsta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258493
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @Wulfsta Is `sage -n nbclassic` an acceptable alternative?
-
-I haven’t really been using the notebook, just writing code and then running it by calling sage. I’m not sure how much benefit there is to using the notebook (I used to use them a lot, but my workflow doesn’t feel any different doing this).
+Merged into master as 6303f02bd9acd11b89893a007f4ff18726ce5822.
