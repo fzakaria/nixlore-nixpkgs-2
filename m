@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zfsUnstable: 2.1.13 -> 2.2.0-rc4
-Date: Sun, 08 Oct 2023 18:50:41 +0000
-Message-ID: <246163.rc1349760578@nixpkgs.nixlore.dev>
-In-Reply-To: <246163.patch.32883aecc942@nixpkgs.nixlore.dev>
-References: <246163@nixpkgs.nixlore.dev> <246163.patch.32883aecc942@nixpkgs.nixlore.dev>
+Date: Sun, 08 Oct 2023 20:53:31 +0000
+Message-ID: <246163.rc1349775364@nixpkgs.nixlore.dev>
+In-Reply-To: <246163.rc1349760578@nixpkgs.nixlore.dev>
+References: <246163@nixpkgs.nixlore.dev> <246163.rc1349760578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246163#discussion_r1349760578
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246163#discussion_r1349775364
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +  then linuxKernel.packages.linux_6_4
 > +  else linuxKernel.packages.linux_6_1;
 
-This is inconsistent with the rest of the file
+Why are you nitpicking a formatting inconsistency 3 weeks after a PR was merged?
