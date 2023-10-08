@@ -1,40 +1,82 @@
-From: "chayleaf" <chayleaf@users.noreply.github.com>
+From: "chayleaf" <chayleaf-git@pavluk.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maubot: 0.4.1 -> 0.4.2
-Date: Sun, 08 Oct 2023 04:50:31 +0000
-Message-ID: <259688@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maubot: 0.4.1 -> 0.4.2
+Date: Sun, 08 Oct 2023 04:50:32 +0000
+Message-ID: <259688.patch.3601729b71b0@nixpkgs.nixlore.dev>
+In-Reply-To: <259688@nixpkgs.nixlore.dev>
+References: <259688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259688/commits/3601729b71b030d257dcd2329b53b5723931b242
 X-GitHub-Login: chayleaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-I'm running this in production
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259688
-base-commit: 0cbdedb436366db9863df099a934306028ed21ca
+ pkgs/tools/networking/maubot/default.nix | 36 +++++++-----------------
+ 1 file changed, 10 insertions(+), 26 deletions(-)
+
+diff --git a/pkgs/tools/networking/maubot/default.nix b/pkgs/tools/networking/maubot/default.nix
+index 4242ffcf9984..e2b9e543a8b4 100644
+--- a/pkgs/tools/networking/maubot/default.nix
++++ b/pkgs/tools/networking/maubot/default.nix
+@@ -17,25 +17,6 @@ let
+           hash = "sha256-yPGSKqjOz1EY5/V0oKz2EiZ90q2O4TINoXdxHuB7Gqk=";
+         };
+       });
+-      # mautrix>=0.19.8,<0.20
+-      mautrix = prev.mautrix.overridePythonAttrs (old: rec {
+-        version = "0.19.16";
+-        disabled = final.pythonOlder "3.8";
+-        checkInputs = old.checkInputs ++ [ final.sqlalchemy ];
+-        SQLALCHEMY_SILENCE_UBER_WARNING = true;
+-        src = old.src.override {
+-          rev = "refs/tags/v${version}";
+-          hash = "sha256-aZlc4+J5Q+N9qEzGUMhsYguPdUy+E5I06wrjVyqvVDk=";
+-        };
+-      });
+-      # mautrix has a runtime error with new ruamel-yaml since 0.17.22 changed the interface
+-      ruamel-yaml = prev.ruamel-yaml.overridePythonAttrs (prev: rec {
+-        version = "0.17.21";
+-        src = prev.src.override {
+-          version = version;
+-          hash = "sha256-i3zml6LyEnUqNcGsQURx3BbEJMlXO+SSa1b/P10jt68=";
+-        };
+-      });
+       # SQLAlchemy>=1,<1.4
+       # SQLAlchemy 2.0's derivation is very different, so don't override, just write it from scratch
+       # (see https://github.com/NixOS/nixpkgs/blob/65dbed73949e4c0207e75dcc7271b29f9e457670/pkgs/development/python-modules/sqlalchemy/default.nix)
+@@ -60,12 +41,12 @@ let
+ 
+   maubot = python.pkgs.buildPythonPackage rec {
+     pname = "maubot";
+-    version = "0.4.1";
+-    disabled = python.pythonOlder "3.8";
++    version = "0.4.2";
++    disabled = python.pythonOlder "3.9";
+ 
+     src = fetchPypi {
+       inherit pname version;
+-      sha256 = "sha256-Ro2PPgF8818F8JewPZ3AlbfWFNNHKTZkQq+1zpm3kk4=";
++      hash = "sha256-svdg7KpCy/+T9Hu+FbsgLNU8nVuIn0flPg7qyn7I+30=";
+     };
+ 
+     patches = [
+@@ -107,10 +88,13 @@ let
+       rm $out/example-config.yaml
+     '';
+ 
+-    passthru.tests = {
+-      simple = runCommand "${pname}-tests" { } ''
+-        ${maubot}/bin/mbc --help > $out
+-      '';
++    passthru = {
++      inherit python;
++      tests = {
++        simple = runCommand "${pname}-tests" { } ''
++          ${maubot}/bin/mbc --help > $out
++        '';
++      };
+     };
+ 
+     # Setuptools is trying to do python -m maubot test
