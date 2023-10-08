@@ -1,34 +1,31 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] python3.pkgs.scipy: 1.11.2 -> 1.11.3
-Date: Sun, 08 Oct 2023 13:13:13 +0000
-Message-ID: <259762.patch.6f3be7791f06@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] python3.pkgs.scipy: update pybind11 version substitution
+Date: Sun, 08 Oct 2023 13:13:14 +0000
+Message-ID: <259762.patch.2dd3d3a01456@nixpkgs.nixlore.dev>
 In-Reply-To: <259762@nixpkgs.nixlore.dev>
 References: <259762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259762/commits/6f3be7791f06ca192998e0d1149ce34088709e75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259762/commits/2dd3d3a01456e61483ef7cefdbdb9bfb581b5277
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/scipy/scipy/compare/v1.11.2...v1.11.3
 ---
- pkgs/development/python-modules/scipy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/scipy/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/scipy/default.nix b/pkgs/development/python-modules/scipy/default.nix
-index b875c452b43e..c8b48246a538 100644
+index c8b48246a538..2c5ecd42585c 100644
 --- a/pkgs/development/python-modules/scipy/default.nix
 +++ b/pkgs/development/python-modules/scipy/default.nix
-@@ -32,8 +32,8 @@ let
-   #     nix-shell maintainers/scripts/update.nix --argstr package python3.pkgs.scipy
-   #
-   # The update script uses sed regexes to replace them with the updated hashes.
--  version = "1.11.2";
--  srcHash = "sha256-7FE740/yKUXtujVX60fQB/xvCZFfV69FRihvSi6+UWo=";
-+  version = "1.11.3";
-+  srcHash = "sha256-swxRfFjTcKjKQv6GFdWNR6IKhdJQYhZSR7UWLtcnrXw=";
-   datasetsHashes = {
-     ascent = "1qjp35ncrniq9rhzb14icwwykqg2208hcssznn3hz27w39615kh3";
-     ecg = "1bwbjp43b7znnwha5hv6wiz3g0bhwrpqpi75s12zidxrbwvd62pj";
+@@ -81,7 +81,7 @@ in buildPythonPackage {
+     substituteInPlace pyproject.toml \
+       --replace 'meson-python>=0.12.1,<0.14.0' 'meson-python' \
+       --replace 'numpy==' 'numpy>=' \
+-      --replace "pybind11>=2.10.4,<2.11.0" "pybind11>=2.10.4,<2.12.0" \
++      --replace "pybind11>=2.10.4,<2.11.1" "pybind11>=2.10.4,<2.12.0" \
+       --replace 'wheel<0.41.0' 'wheel'
+   '';
+ 
