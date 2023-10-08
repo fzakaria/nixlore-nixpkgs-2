@@ -1,45 +1,42 @@
-From: "figsoda" <figsoda@pm.me>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jaq: 0.10.1 -> 1.0.0
-Date: Sun, 08 Oct 2023 18:40:59 +0000
-Message-ID: <259818.patch.a5009b514b74@nixpkgs.nixlore.dev>
-In-Reply-To: <259818@nixpkgs.nixlore.dev>
-References: <259818@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-shuttle: 0.28.0 -> 0.28.1
+Date: Sun, 08 Oct 2023 18:45:53 +0000
+Message-ID: <259819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259818/commits/a5009b514b7444faeb6a33c79e9ebbaebfee5b92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259819
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/01mf02/jaq/compare/v0.10.1...v1.0.0
+Diff: https://github.com/shuttle-hq/shuttle/compare/v0.28.0...v0.28.1
 
-Changelog: https://github.com/01mf02/jaq/releases/tag/v1.0.0
+Changelog: https://github.com/shuttle-hq/shuttle/releases/tag/v0.28.1
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/tools/jaq/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/jaq/default.nix b/pkgs/development/tools/jaq/default.nix
-index b176869aa084..6ab2cb3210ec 100644
---- a/pkgs/development/tools/jaq/default.nix
-+++ b/pkgs/development/tools/jaq/default.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "jaq";
--  version = "0.10.1";
-+  version = "1.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "01mf02";
-     repo = "jaq";
-     rev = "v${version}";
--    hash = "sha256-P1NWkqRotL8h87iqxdVJhGVy9dw47fXeL10db1xsk00=";
-+    hash = "sha256-Snn34Jl6GXtGUwOXBwo0icmuNfesLHUwA7sIvdv0xlY=";
-   };
- 
--  cargoHash = "sha256-ZsY3PwbjNILYR+dYSp1RVqw0QV9PVB5bPSX1RdVUZUg=";
-+  cargoHash = "sha256-sL884chxQntagj5/h4yWLtDS8T7hbRFjHIqNbbzcsmI=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [
-     darwin.apple_sdk.frameworks.Security
+GitHub: https://github.com/NixOS/nixpkgs/pull/259819
+base-commit: 398ccb45923cb2bb7129b359b2b863f218911e54
