@@ -1,29 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: Allow empty port for listen directive (for unix socket)
-Date: Sun, 08 Oct 2023 12:40:42 +0000
-Message-ID: <257262.rc1349690649@nixpkgs.nixlore.dev>
-In-Reply-To: <257262.patch.e5c2c7128024@nixpkgs.nixlore.dev>
-References: <257262@nixpkgs.nixlore.dev> <257262.patch.e5c2c7128024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pzip: init at 0.2.0
+Date: Sun, 08 Oct 2023 15:17:30 +0000
+Message-ID: <257498.rc1349712704@nixpkgs.nixlore.dev>
+In-Reply-To: <257498.rc1338323213@nixpkgs.nixlore.dev>
+References: <257498@nixpkgs.nixlore.dev> <257498.rc1338323213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257262#discussion_r1349690649
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257498#discussion_r1349712704
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/nginx/vhost-options.nix b/nixos/modules/services/web-servers/nginx/vhost-options.nix
-> @@ -31,12 +31,12 @@ with lib;
-> [...]
-> +            description = lib.mdDoc "Listen address.";
->            };
->            port = mkOption {
-> -            type = port;
-> +            type = types.nullOr port;
->              description = lib.mdDoc "Port number.";
-> -            default = 80;
-> +            default = null;
+> diff --git a/pkgs/by-name/pz/pzip/package.nix b/pkgs/by-name/pz/pzip/package.nix
+> @@ -0,0 +1,34 @@
+> +{ lib
+> +, buildGo121Module
 
-```suggestion
-            default = 80;
-```
+> i was recently just happy that there was a document stating how something should be done
+
+I really hope that part is only about migrating existing packages, but it's not. I don't see forcing generic attributes in new packages as a consequence of RFC 140, I'd like to ask @infinisil for clarification.
+
+> as otherwise there are lots of different "styles" in the nixpkgs.
+
+The use of `buildGo121Module` is indeed [already very divided](https://github.com/search?q=repo%3ANixOS%2Fnixpkgs%20buildGo121Module&type=code) in nixpkgs.
+
+> Thus, please feel free to either ignore my comment or adjust the code to guidelines.
+
+I see your point, and I'm not approving this PR for an unresolved conservation.
