@@ -1,52 +1,58 @@
 From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] wayfirePlugins.wf-shell: 0.7.0 -> 0.8.0
-Date: Sun, 08 Oct 2023 12:27:16 +0000
-Message-ID: <259755.patch.92fc6409784f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] wayfirePlugins.wcm: 0.7.5 -> 0.8.0
+Date: Sun, 08 Oct 2023 12:27:17 +0000
+Message-ID: <259755.patch.deb37c517b05@nixpkgs.nixlore.dev>
 In-Reply-To: <259755@nixpkgs.nixlore.dev>
 References: <259755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259755/commits/92fc6409784fa2ff80ed29c9ed67fad40ce34f5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259755/commits/deb37c517b051ff75bf6e51948052f7beff138bd
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/window-managers/wayfire/wf-shell.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/applications/window-managers/wayfire/wcm.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/window-managers/wayfire/wf-shell.nix b/pkgs/applications/window-managers/wayfire/wf-shell.nix
-index 7af794db7886..229a87234924 100644
---- a/pkgs/applications/window-managers/wayfire/wf-shell.nix
-+++ b/pkgs/applications/window-managers/wayfire/wf-shell.nix
-@@ -11,18 +11,19 @@
- , gtkmm3
- , gtk-layer-shell
- , pulseaudio
-+, libdbusmenu-gtk3
+diff --git a/pkgs/applications/window-managers/wayfire/wcm.nix b/pkgs/applications/window-managers/wayfire/wcm.nix
+index 48be049560b5..1acd161e6211 100644
+--- a/pkgs/applications/window-managers/wayfire/wcm.nix
++++ b/pkgs/applications/window-managers/wayfire/wcm.nix
+@@ -12,20 +12,22 @@
+ , wayland-scanner
+ , wayland-protocols
+ , gtk3
++, gtkmm3
+ , libevdev
+ , libxml2
++, libxkbcommon
  }:
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "wf-shell";
--  version = "0.7.0";
+   pname = "wcm";
+-  version = "0.7.5";
 +  version = "0.8.0";
  
    src = fetchFromGitHub {
      owner = "WayfireWM";
-     repo = "wf-shell";
+     repo = "wcm";
      rev = "v${finalAttrs.version}";
      fetchSubmodules = true;
--    hash = "sha256-iQUBuNjbZuf51A69RC6NsMHFZCFRv+d9XZ0HtP6OpOA=";
-+    hash = "sha256-K5g9DfFlqZyPHDUswx3vtzh0D9ogOQ1p87ZrqyH35vs=";
+-    hash = "sha256-LJR9JGl49o4O6LARofz3jOeAqseGcmzVhMnhk/aobUU=";
++    hash = "sha256-UwHJ4Wi83ATnA1CQKNSt8Qga7ooLnAY7QARz2FXvUIo=";
    };
  
    nativeBuildInputs = [
-@@ -39,6 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
-     gtkmm3
-     gtk-layer-shell
-     pulseaudio
-+    libdbusmenu-gtk3
+@@ -43,8 +45,10 @@ stdenv.mkDerivation (finalAttrs: {
+     wayland
+     wayland-protocols
+     gtk3
++    gtkmm3
+     libevdev
+     libxml2
++    libxkbcommon
    ];
  
-   mesonFlags = [ "--sysconfdir /etc" ];
+   mesonFlags = [
