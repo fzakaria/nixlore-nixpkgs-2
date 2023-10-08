@@ -1,17 +1,19 @@
-From: "LudovicoPiero" <LudovicoPiero@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webcord-vencord: override electron to use electron_24
-Date: Sun, 08 Oct 2023 15:03:08 +0000
-Message-ID: <255802.c1752049185@nixpkgs.nixlore.dev>
-In-Reply-To: <255802@nixpkgs.nixlore.dev>
-References: <255802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] filebot: 5.0.3 -> 5.1.1
+Date: Sun, 08 Oct 2023 19:41:30 +0000
+Message-ID: <255698.c1752144337@nixpkgs.nixlore.dev>
+In-Reply-To: <255698@nixpkgs.nixlore.dev>
+References: <255698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255802#issuecomment-1752049185
-X-GitHub-Login: LudovicoPiero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255698#issuecomment-1752144337
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I believe wayland should work on electron_26
+Result of `nixpkgs-review pr 255698` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-IIRC, electron_26 has some weird grey screen bug. For example, #254539.
+  1 package built:
+
+- filebot
