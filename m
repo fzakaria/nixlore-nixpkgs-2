@@ -1,15 +1,17 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NVMe Issues on recent kernels.
-Date: Sun, 08 Oct 2023 05:52:40 +0000
-Message-ID: <257159.closed.1696744360@nixpkgs.nixlore.dev>
-In-Reply-To: <257159@nixpkgs.nixlore.dev>
-References: <257159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pgadmin4: 7.5 -> 7.7
+Date: Sun, 08 Oct 2023 08:54:21 +0000
+Message-ID: <257119.c1751967022@nixpkgs.nixlore.dev>
+In-Reply-To: <257119@nixpkgs.nixlore.dev>
+References: <257119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257159
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257119#issuecomment-1751967022
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1147
