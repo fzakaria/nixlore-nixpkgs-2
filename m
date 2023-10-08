@@ -1,38 +1,15 @@
-From: "mdarocha" <git@mdarocha.pl>
+From: "SharzyL" <SharzyL@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fsautocomplete: 0.64.0 -> 0.64.1
-Date: Sun, 08 Oct 2023 14:19:23 +0000
-Message-ID: <259772.patch.02e466646c7a@nixpkgs.nixlore.dev>
-In-Reply-To: <259772@nixpkgs.nixlore.dev>
-References: <259772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] circt: add shared libs
+Date: Sun, 08 Oct 2023 14:22:59 +0000
+Message-ID: <259725.c1752040632@nixpkgs.nixlore.dev>
+In-Reply-To: <259725@nixpkgs.nixlore.dev>
+References: <259725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259772/commits/02e466646c7ad85a5797ba6d2ed591f7bdfc3775
-X-GitHub-Login: mdarocha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259725#issuecomment-1752040632
+X-GitHub-Login: SharzyL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/fsautocomplete/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/fsautocomplete/default.nix b/pkgs/development/tools/fsautocomplete/default.nix
-index 8b5d14779196..caba7da6411c 100644
---- a/pkgs/development/tools/fsautocomplete/default.nix
-+++ b/pkgs/development/tools/fsautocomplete/default.nix
-@@ -5,13 +5,13 @@ let
- in
- buildDotnetModule rec {
-   pname = "fsautocomplete";
--  version = "0.64.0";
-+  version = "0.64.1";
- 
-   src = fetchFromGitHub {
-     owner = "fsharp";
-     repo = "FsAutoComplete";
-     rev = "v${version}";
--    sha256 = "sha256-C01CsGHRy0/FFEofEN8xLM/QgnMI8aq2tr4qkEbxlsQ=";
-+    sha256 = "sha256-/1XJ09NKOlTjBLe3PvAceIIhk1AiSXenBOFjERKDZko=";
-   };
- 
-   nugetDeps = ./deps.nix;
+The default install contains too many binaries and libraries from LLVM. I am trying multiple outputs.
