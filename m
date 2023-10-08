@@ -1,43 +1,99 @@
-From: "aprilthepink" <aprilthepink@users.noreply.github.com>
+From: "April John" <aprl@acab.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sharkey: init at 2023.9.1.beta5
-Date: Sun, 08 Oct 2023 19:44:23 +0000
-Message-ID: <259829@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sharkey: init at 2023.9.1.beta5
+Date: Sun, 08 Oct 2023 19:44:24 +0000
+Message-ID: <259829.patch.d90ae23af91a@nixpkgs.nixlore.dev>
+In-Reply-To: <259829@nixpkgs.nixlore.dev>
+References: <259829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259829/commits/d90ae23af91af97d38ff22ec4b19743fbea9049f
 X-GitHub-Login: aprilthepink
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Initial binary build for Sharkey.
 Building from source is currently too difficult,
 as that would require us to utilize pnpm,
 which manages packages in a unreproducible way at the moment.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259829
-base-commit: a12a3714b7e23a199b53cf3f60296c30b5e09150
+ pkgs/servers/sharkey/default.nix | 56 ++++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix  |  2 ++
+ 2 files changed, 58 insertions(+)
+ create mode 100644 pkgs/servers/sharkey/default.nix
+
+diff --git a/pkgs/servers/sharkey/default.nix b/pkgs/servers/sharkey/default.nix
+new file mode 100644
+index 000000000000..02ff2c6206e3
+--- /dev/null
++++ b/pkgs/servers/sharkey/default.nix
+@@ -0,0 +1,56 @@
++{ lib
++, stdenv
++, fetchurl
++, autoPatchelfHook
++, nodejs
++, nodePackages
++, python3
++, glib
++, glibc
++, vips
++, musl
++}:
++stdenv.mkDerivation rec {
++  pname = "sharkey";
++  version = "2023.9.1.beta5";
++
++  nativeBuildInputs = [
++    autoPatchelfHook
++    nodejs
++    nodePackages.pnpm
++    python3
++  ];
++
++  buildInputs = [
++    glib
++    vips
++    glibc
++    musl
++  ];
++
++  src = fetchurl {
++    url = "https://github.com/transfem-org/Sharkey/releases/download/${version}/sharkey-linux-x64.tar.gz";
++    hash = "sha256-JxaeL/uaRifVUKFiMB584+AMQXePEhPFNgDmAldmeQ8=";
++  };
++
++  sourceRoot = ".";
++
++  installPhase = ''
++    mkdir -p $out/packages/frontend
++    ln -s /var/lib/sharkey $out/files
++    ln -s /run/sharkey $out/.config
++    cp -r locales fluent-emojis misskey-assets node_modules built $out
++    cp -r packages/backend $out/packages/backend
++    cp -r packages/frontend/assets $out/packages/frontend/assets
++  '';
++
++  meta = with lib; {
++    description = "A Sharkish microblogging platform";
++    homepage = "https://joinsharkey.org";
++    platforms = platforms.linux;
++    architectures = [ "amd64" ];
++    changelog = "https://github.com/transfem-org/Sharkey/releases/tag/${version}";
++    license = licenses.agpl3;
++    maintainers = with maintainers; [ aprl ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c527c613c979..46f44b1edbce 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -27024,6 +27024,8 @@ with pkgs;
+ 
+   quark = callPackage ../servers/http/quark { };
+ 
++  sharkey = callPackage ../servers/sharkey { };
++
+   soft-serve = callPackage ../servers/soft-serve { };
+ 
+   sympa = callPackage ../servers/mail/sympa { };
