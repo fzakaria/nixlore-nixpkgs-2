@@ -1,36 +1,63 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] python311Packages.blspy: fix setuptools import error
-Date: Sun, 08 Oct 2023 13:11:59 +0000
-Message-ID: <259762.patch.36d2c4f0e292@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] python311Packages.charset-normalizer: add changelog to meta
+Date: Sun, 08 Oct 2023 13:12:00 +0000
+Message-ID: <259762.patch.12fc2d420764@nixpkgs.nixlore.dev>
 In-Reply-To: <259762@nixpkgs.nixlore.dev>
 References: <259762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259762/commits/36d2c4f0e29217eff99d58c9cde9df6ba4570cb7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259762/commits/12fc2d4207641f2808772fd5f6264816210f757d
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/blspy/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ .../python-modules/charset-normalizer/default.nix   | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/blspy/default.nix b/pkgs/development/python-modules/blspy/default.nix
-index 41d8c13dc56e..929f1c90b7ce 100644
---- a/pkgs/development/python-modules/blspy/default.nix
-+++ b/pkgs/development/python-modules/blspy/default.nix
-@@ -48,6 +48,13 @@ buildPythonPackage rec {
-     })
-   ];
+diff --git a/pkgs/development/python-modules/charset-normalizer/default.nix b/pkgs/development/python-modules/charset-normalizer/default.nix
+index c36c266ed983..c2856a49060f 100644
+--- a/pkgs/development/python-modules/charset-normalizer/default.nix
++++ b/pkgs/development/python-modules/charset-normalizer/default.nix
+@@ -1,11 +1,9 @@
+ { lib
++, aiohttp
+ , buildPythonPackage
+ , fetchFromGitHub
+ , pytestCheckHook
+ , pythonOlder
+-
+-  # popular downstream dependencies
+-, aiohttp
+ , requests
+ }:
  
-+  # ImportError: cannot import name 'setuptools' from 'setuptools'
-+  # this is resolved in the next release, v2
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace "from setuptools import Extension, setup, setuptools" "from setuptools import Extension, setup"
-+  '';
+@@ -23,15 +21,15 @@ buildPythonPackage rec {
+     hash = "sha256-CfL5rlrwJs9453z+1xPUzs1B3OyjFBaU6klzY7gJCzA=";
+   };
+ 
+-  nativeCheckInputs = [
+-    pytestCheckHook
+-  ];
+-
+   postPatch = ''
+     substituteInPlace setup.cfg \
+       --replace " --cov=charset_normalizer --cov-report=term-missing" ""
+   '';
+ 
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
 +
-   nativeBuildInputs = [ cmake setuptools-scm ];
- 
-   buildInputs = [ boost gmp.static pybind11 ];
+   pythonImportsCheck = [
+     "charset_normalizer"
+   ];
+@@ -41,6 +39,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Python module for encoding and language detection";
+     homepage = "https://charset-normalizer.readthedocs.io/";
++    changelog = "https://github.com/Ousret/charset_normalizer/blob/${version}/CHANGELOG.md";
+     license = licenses.mit;
+     maintainers = with maintainers; [ fab ];
+   };
