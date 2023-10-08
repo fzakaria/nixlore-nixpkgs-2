@@ -1,15 +1,19 @@
-From: "haruki7049" <haruki7049@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add haruki7049
-Date: Sun, 08 Oct 2023 22:51:32 +0000
-Message-ID: <259839.c1752183298@nixpkgs.nixlore.dev>
-In-Reply-To: <259839@nixpkgs.nixlore.dev>
-References: <259839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] photoqt: 3.3 -> 3.4
+Date: Sun, 08 Oct 2023 22:53:14 +0000
+Message-ID: <259850.c1752183657@nixpkgs.nixlore.dev>
+In-Reply-To: <259850@nixpkgs.nixlore.dev>
+References: <259850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259839#issuecomment-1752183298
-X-GitHub-Login: haruki7049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259850#issuecomment-1752183657
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added some attribute
+Result of `nixpkgs-review pr 259850` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- photoqt
