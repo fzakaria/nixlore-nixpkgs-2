@@ -1,249 +1,42 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/33] postgresql: update extensions
-Date: Sun, 08 Oct 2023 15:10:55 +0000
-Message-ID: <259734.c1752051018@nixpkgs.nixlore.dev>
-In-Reply-To: <259734@nixpkgs.nixlore.dev>
-References: <259734@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] whisper-ctranslate2: 0.2.7 -> 0.3.1
+Date: Sun, 08 Oct 2023 15:11:33 +0000
+Message-ID: <259780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259734#issuecomment-1752051018
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259780
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 259734` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  14 packages marked as broken and skipped:
+Update and fix  `whisper-ctranslate2`.
 
-- postgresql11JitPackages.pg_ivm
-- postgresql11JitPackages.pg_net
-- postgresql11JitPackages.pg_partman
-- postgresql11JitPackages.plpgsql_check
-- postgresql11Packages.pg_ivm
-- postgresql11Packages.pg_net
-- postgresql11Packages.pg_partman
-- postgresql11Packages.plpgsql_check
-- postgresql12JitPackages.pg_ivm
-- postgresql12JitPackages.pg_partman
-- postgresql12Packages.pg_ivm
-- postgresql12Packages.pg_partman
-- postgresql13JitPackages.pg_partman
-- postgresql13Packages.pg_partman
+cc @happysalada
 
-  214 packages built:
+## Things done
 
-- postgresql11JitPackages.jsonb_deep_sum
-- postgresql11JitPackages.pg_bigm
-- postgresql11JitPackages.pg_cron
-- postgresql11JitPackages.pg_hll
-- postgresql11JitPackages.pg_rational
-- postgresql11JitPackages.pg_safeupdate
-- postgresql11JitPackages.pg_topn
-- postgresql11JitPackages.pgaudit
-- postgresql11JitPackages.pgrouting
-- postgresql11JitPackages.pgtap
-- postgresql11JitPackages.repmgr
-- postgresql11JitPackages.tds_fdw
-- postgresql11JitPackages.temporal_tables
-- postgresql11Packages.jsonb_deep_sum
-- postgresql11Packages.pg_bigm
-- postgresql11Packages.pg_cron
-- postgresql11Packages.pg_hll
-- postgresql11Packages.pg_rational
-- postgresql11Packages.pg_safeupdate
-- postgresql11Packages.pg_topn
-- postgresql11Packages.pgaudit
-- postgresql11Packages.pgrouting
-- postgresql11Packages.pgtap
-- postgresql11Packages.repmgr
-- postgresql11Packages.tds_fdw
-- postgresql11Packages.temporal_tables
-- postgresql12JitPackages.jsonb_deep_sum
-- postgresql12JitPackages.pg_bigm
-- postgresql12JitPackages.pg_cron
-- postgresql12JitPackages.pg_hll
-- postgresql12JitPackages.pg_net
-- postgresql12JitPackages.pg_rational
-- postgresql12JitPackages.pg_safeupdate
-- postgresql12JitPackages.pg_topn
-- postgresql12JitPackages.pgaudit
-- postgresql12JitPackages.pgrouting
-- postgresql12JitPackages.pgtap
-- postgresql12JitPackages.plpgsql_check
-- postgresql12JitPackages.repmgr
-- postgresql12JitPackages.tds_fdw
-- postgresql12JitPackages.temporal_tables
-- postgresql12Packages.jsonb_deep_sum
-- postgresql12Packages.pg_bigm
-- postgresql12Packages.pg_cron
-- postgresql12Packages.pg_hll
-- postgresql12Packages.pg_net
-- postgresql12Packages.pg_rational
-- postgresql12Packages.pg_safeupdate
-- postgresql12Packages.pg_topn
-- postgresql12Packages.pgaudit
-- postgresql12Packages.pgrouting
-- postgresql12Packages.pgtap
-- postgresql12Packages.plpgsql_check
-- postgresql12Packages.repmgr
-- postgresql12Packages.tds_fdw
-- postgresql12Packages.temporal_tables
-- postgresql13JitPackages.jsonb_deep_sum
-- postgresql13JitPackages.pg_bigm
-- postgresql13JitPackages.pg_cron
-- postgresql13JitPackages.pg_hll
-- postgresql13JitPackages.pg_ivm
-- postgresql13JitPackages.pg_net
-- postgresql13JitPackages.pg_rational
-- postgresql13JitPackages.pg_safeupdate
-- postgresql13JitPackages.pg_topn
-- postgresql13JitPackages.pgaudit
-- postgresql13JitPackages.pgrouting
-- postgresql13JitPackages.pgtap
-- postgresql13JitPackages.plpgsql_check
-- postgresql13JitPackages.repmgr
-- postgresql13JitPackages.tds_fdw
-- postgresql13JitPackages.temporal_tables
-- postgresql13Packages.jsonb_deep_sum
-- postgresql13Packages.pg_bigm
-- postgresql13Packages.pg_cron
-- postgresql13Packages.pg_hll
-- postgresql13Packages.pg_ivm
-- postgresql13Packages.pg_net
-- postgresql13Packages.pg_rational
-- postgresql13Packages.pg_safeupdate
-- postgresql13Packages.pg_topn
-- postgresql13Packages.pgaudit
-- postgresql13Packages.pgrouting
-- postgresql13Packages.pgtap
-- postgresql13Packages.plpgsql_check
-- postgresql13Packages.repmgr
-- postgresql13Packages.tds_fdw
-- postgresql13Packages.temporal_tables
-- postgresqlJitPackages.jsonb_deep_sum (postgresql14JitPackages.jsonb_deep_sum)
-- postgresqlJitPackages.pg_bigm (postgresql14JitPackages.pg_bigm)
-- postgresqlJitPackages.pg_cron (postgresql14JitPackages.pg_cron)
-- postgresqlJitPackages.pg_hll (postgresql14JitPackages.pg_hll)
-- postgresqlJitPackages.pg_ivm (postgresql14JitPackages.pg_ivm)
-- postgresqlJitPackages.pg_net (postgresql14JitPackages.pg_net)
-- postgresqlJitPackages.pg_partman (postgresql14JitPackages.pg_partman)
-- postgresqlJitPackages.pg_rational (postgresql14JitPackages.pg_rational)
-- postgresqlJitPackages.pg_safeupdate (postgresql14JitPackages.pg_safeupdate)
-- postgresqlJitPackages.pg_topn (postgresql14JitPackages.pg_topn)
-- postgresqlJitPackages.pgaudit (postgresql14JitPackages.pgaudit)
-- postgresqlJitPackages.pgrouting (postgresql14JitPackages.pgrouting)
-- postgresqlJitPackages.pgtap (postgresql14JitPackages.pgtap)
-- postgresqlJitPackages.plpgsql_check (postgresql14JitPackages.plpgsql_check)
-- postgresqlJitPackages.repmgr (postgresql14JitPackages.repmgr)
-- postgresqlJitPackages.tds_fdw (postgresql14JitPackages.tds_fdw)
-- postgresqlJitPackages.temporal_tables (postgresql14JitPackages.temporal_tables)
-- postgresql14Packages.jsonb_deep_sum
-- postgresql14Packages.pg_bigm
-- postgresql14Packages.pg_cron
-- postgresql14Packages.pg_hll
-- postgresql14Packages.pg_ivm
-- postgresql14Packages.pg_net
-- postgresql14Packages.pg_partman
-- postgresql14Packages.pg_rational
-- postgresql14Packages.pg_safeupdate
-- postgresql14Packages.pg_topn
-- postgresql14Packages.pgaudit
-- postgresql14Packages.pgrouting
-- postgresql14Packages.pgtap
-- postgresql14Packages.plpgsql_check
-- postgresql14Packages.repmgr
-- postgresql14Packages.tds_fdw
-- postgresql14Packages.temporal_tables
-- postgresql15JitPackages.jsonb_deep_sum
-- postgresql15JitPackages.pg_bigm
-- postgresql15JitPackages.pg_cron
-- postgresql15JitPackages.pg_hll
-- postgresql15JitPackages.pg_ivm
-- postgresql15JitPackages.pg_net
-- postgresql15JitPackages.pg_partman
-- postgresql15JitPackages.pg_rational
-- postgresql15JitPackages.pg_safeupdate
-- postgresql15JitPackages.pg_topn
-- postgresql15JitPackages.pgaudit
-- postgresql15JitPackages.pgrouting
-- postgresql15JitPackages.pgtap
-- postgresql15JitPackages.plpgsql_check
-- postgresql15JitPackages.repmgr
-- postgresql15JitPackages.tds_fdw
-- postgresql15JitPackages.temporal_tables
-- postgresql15Packages.jsonb_deep_sum
-- postgresql15Packages.pg_bigm
-- postgresql15Packages.pg_cron
-- postgresql15Packages.pg_hll
-- postgresql15Packages.pg_ivm
-- postgresql15Packages.pg_net
-- postgresql15Packages.pg_partman
-- postgresql15Packages.pg_rational
-- postgresql15Packages.pg_safeupdate
-- postgresql15Packages.pg_topn
-- postgresql15Packages.pgaudit
-- postgresql15Packages.pgrouting
-- postgresql15Packages.pgtap
-- postgresql15Packages.plpgsql_check
-- postgresql15Packages.repmgr
-- postgresql15Packages.tds_fdw
-- postgresql15Packages.temporal_tables
-- postgresql16JitPackages.jsonb_deep_sum
-- postgresql16JitPackages.periods
-- postgresql16JitPackages.pg_bigm
-- postgresql16JitPackages.pg_cron
-- postgresql16JitPackages.pg_hint_plan
-- postgresql16JitPackages.pg_hll
-- postgresql16JitPackages.pg_ivm
-- postgresql16JitPackages.pg_net
-- postgresql16JitPackages.pg_partman
-- postgresql16JitPackages.pg_rational
-- postgresql16JitPackages.pg_relusage
-- postgresql16JitPackages.pg_repack
-- postgresql16JitPackages.pg_safeupdate
-- postgresql16JitPackages.pg_similarity
-- postgresql16JitPackages.pg_topn
-- postgresql16JitPackages.pgaudit
-- postgresql16JitPackages.pgroonga
-- postgresql16JitPackages.pgrouting
-- postgresql16JitPackages.pgsql-http
-- postgresql16JitPackages.pgtap
-- postgresql16JitPackages.pgvector
-- postgresql16JitPackages.plpgsql_check
-- postgresql16JitPackages.plr
-- postgresql16JitPackages.repmgr
-- postgresql16JitPackages.rum
-- postgresql16JitPackages.tds_fdw
-- postgresql16JitPackages.temporal_tables
-- postgresql16JitPackages.tsearch_extras
-- postgresql16JitPackages.wal2json
-- postgresql16Packages.jsonb_deep_sum
-- postgresql16Packages.periods
-- postgresql16Packages.pg_bigm
-- postgresql16Packages.pg_cron
-- postgresql16Packages.pg_hint_plan
-- postgresql16Packages.pg_hll
-- postgresql16Packages.pg_ivm
-- postgresql16Packages.pg_net
-- postgresql16Packages.pg_partman
-- postgresql16Packages.pg_rational
-- postgresql16Packages.pg_relusage
-- postgresql16Packages.pg_repack
-- postgresql16Packages.pg_safeupdate
-- postgresql16Packages.pg_similarity
-- postgresql16Packages.pg_topn
-- postgresql16Packages.pgaudit
-- postgresql16Packages.pgroonga
-- postgresql16Packages.pgrouting
-- postgresql16Packages.pgsql-http
-- postgresql16Packages.pgtap
-- postgresql16Packages.pgvector
-- postgresql16Packages.plpgsql_check
-- postgresql16Packages.plr
-- postgresql16Packages.repmgr
-- postgresql16Packages.rum
-- postgresql16Packages.tds_fdw
-- postgresql16Packages.temporal_tables
-- postgresql16Packages.tsearch_extras
-- postgresql16Packages.wal2json
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/259780
+base-commit: a79d21862422f84aacedf02463851c1a64d820ab
