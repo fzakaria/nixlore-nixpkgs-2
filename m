@@ -1,25 +1,26 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] uiua: 0.0.16 -> 0.0.17
-Date: Sun, 08 Oct 2023 16:59:26 +0000
-Message-ID: <259677.rc1349746642@nixpkgs.nixlore.dev>
-In-Reply-To: <259677.rc1349652397@nixpkgs.nixlore.dev>
-References: <259677@nixpkgs.nixlore.dev> <259677.rc1349652397@nixpkgs.nixlore.dev>
+Subject: Re: nautilus-open-any-terminal appears not to create relevant schemas
+Date: Sun, 08 Oct 2023 17:06:33 +0000
+Message-ID: <259586.c1752107159@nixpkgs.nixlore.dev>
+In-Reply-To: <259586@nixpkgs.nixlore.dev>
+References: <259586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259677#discussion_r1349746642
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259586#issuecomment-1752107159
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ui/uiua/package.nix b/pkgs/by-name/ui/uiua/package.nix
-> @@ -37,6 +41,13 @@ rustPlatform.buildRustPackage rec {
->  
->    buildFeatures = lib.optional audioSupport "audio";
->  
-> +  passthru.tests.run = runCommand "uiua-test-run" {nativeBuildInputs = [uiua];} ''
-> +    uiua init;
-> +    a=$(uiua run main.ua);
-> +    [[ $a == '"Hello, World!"' ]];
+@vcunat apologies, you appeared knowledgeable on the schemas over at #26702.
+@jtojnar's script didn't work for me directly, given the schema wasn't in the given locations for me (`./share/gsettings-schemas/*/glib-2.0/schemas` of any `nix-store --query --references "$profile"` of a nix profile).
+with a bit of trial and error knowing where it got installed tho, for me it managed to run a:
 
-ohh, I see, I had tunnelvision just making a test, doing it with the diff is much nicer!
+```sh
+env XDG_DATA_DIRS="/nix/store/clxazrcbdjf64fc2hb4fq39c7vs9ky70-python3.10-nautilus-open-any-terminal-0.4.0/share/gsettings-schemas/python3.10-nautilus-open-any-terminal-0.4.0/" gsettings set com.github.stunkymonkey.nautilus-open-any-terminal terminal wezterm
+```
+
+i guess this raises questions:
+
+- might nixos users (e.g. at https://nixos.wiki/wiki/GNOME) be instructed to use `gsettings` in the way suggested by @jtojnar for in as far as they might be willing to put up with potential conflicts?
+- might the packager consider any particular locations to provide/link schemas?
