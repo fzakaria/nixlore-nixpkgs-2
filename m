@@ -1,19 +1,15 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "Infinidoge" <Infinidoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/30] rocm-related: 5.4.X -> 5.7.0
-Date: Sun, 08 Oct 2023 18:15:23 +0000
-Message-ID: <258328.c1752121616@nixpkgs.nixlore.dev>
-In-Reply-To: <258328@nixpkgs.nixlore.dev>
-References: <258328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openjdk21, openjfx21: init at 21
+Date: Sun, 08 Oct 2023 18:15:59 +0000
+Message-ID: <258507.c1752121714@nixpkgs.nixlore.dev>
+In-Reply-To: <258507@nixpkgs.nixlore.dev>
+References: <258507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258328#issuecomment-1752121616
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258507#issuecomment-1752121714
+X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Skipped `klee` with `--skip-package-regex "klee"` because it's been over 12 hours and `checkPhase` is still not finished.
-The `torchWithRocm` failure seem to be specific to python-3.11, something to do with `setuptools` not being found.
-Shouldn't be a problem as long as you use normal `python3Packages` and AFAIK is out-of-scope for this PR.
-
-Note: I'm pretty sure I can just add `setuptools` to the `nativeBuildInputs`, but given that it's apparently not available in python-3.11 I'm hesitant to do so.
+@wegank What did you change(?)
