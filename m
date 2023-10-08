@@ -1,58 +1,54 @@
-From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
+From: "Shogo Takata" <peshogo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] circt: add shared libs
-Date: Sun, 08 Oct 2023 07:45:48 +0000
-Message-ID: <259725@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] circt: Add shared libs
+Date: Sun, 08 Oct 2023 07:45:49 +0000
+Message-ID: <259725.patch.209248f90989@nixpkgs.nixlore.dev>
+In-Reply-To: <259725@nixpkgs.nixlore.dev>
+References: <259725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259725/commits/209248f9098956ac7de13a5a939fef27ce3c155b
 X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This changes adds circt's shared libs.
-
-Previous circt only included some binaries related to circt, but with this change it will include shared libs and some files from LLVM used by circt. In the future, it might be nice to split the files into smaller packages (e.g. binaries, libs, llvm stuff, ...) but for now I think this should be all right.
-
-Previous version
-```bash
-$ find -L result | wc -l
-10
-$ du -shL result
-276M	result
-```
-New version
-```bash
-$ find -L result | wc -l
-5229
-$ du -shL result
-450M	result
-```
-CC: @sequencer
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259725
-base-commit: a99cbd99e170ba4d69711fb9e3ebcec179db11b4
+ pkgs/development/compilers/circt/default.nix | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/compilers/circt/default.nix b/pkgs/development/compilers/circt/default.nix
+index f8eaae9a0401..bdb1622d6573 100644
+--- a/pkgs/development/compilers/circt/default.nix
++++ b/pkgs/development/compilers/circt/default.nix
+@@ -29,6 +29,7 @@ stdenv.mkDerivation rec {
+ 
+   cmakeDir = "../llvm/llvm";
+   cmakeFlags = [
++    "-DBUILD_SHARED_LIBS=ON"
+     "-DLLVM_ENABLE_BINDINGS=OFF"
+     "-DLLVM_ENABLE_OCAMLDOC=OFF"
+     "-DLLVM_BUILD_EXAMPLES=OFF"
+@@ -60,13 +61,17 @@ stdenv.mkDerivation rec {
+     substituteInPlace cmake/modules/GenVersionFile.cmake --replace "unknown git version" "${src.rev}"
+   '';
+ 
+-  installPhase = ''
+-    runHook preInstall
+-    mkdir -p $out/bin
+-    mv bin/{{fir,hls}tool,circt-{as,dis,lsp-server,opt,reduce,translate}} $out/bin
+-    runHook postInstall
++  # Only keep circt-related binaries in $bin/bin
++  # Also note that bin/llvm-config may contain $dev string in its content, causing cycle references between $bin and $dev
++  postInstall = ''
++    mkdir -p $dev/bin bin-backup
++    mv $bin/bin/{fir,hls}tool $bin/bin/circt-* bin-backup
++    mv $bin/bin/* $dev/bin
++    mv bin-backup/* $bin/bin
+   '';
+ 
++  outputs = [ "bin" "lib" "dev" "out" ];
++
+   doCheck = true;
+   checkTarget = "check-circt check-circt-integration";
+ 
