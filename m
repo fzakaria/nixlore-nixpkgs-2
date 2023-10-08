@@ -1,39 +1,38 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] wayfire-with-plugins: 0.7.5 -> 0.8.0
-Date: Sun, 08 Oct 2023 12:27:13 +0000
-Message-ID: <259755@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] wf-config: 0.7.1 -> 0.8.0
+Date: Sun, 08 Oct 2023 12:27:14 +0000
+Message-ID: <259755.patch.d60ec4fe579e@nixpkgs.nixlore.dev>
+In-Reply-To: <259755@nixpkgs.nixlore.dev>
+References: <259755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259755/commits/d60ec4fe579e24521b616ad15965e54975fecd7e
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-https://wayfire.org/2023/10/07/Wayfire-0-8.html
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259755
-base-commit: dfdc60c3b2db0e49957c0351cc36e37d041bf376
+ pkgs/applications/window-managers/wayfire/wf-config.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/window-managers/wayfire/wf-config.nix b/pkgs/applications/window-managers/wayfire/wf-config.nix
+index 923c3930c9b8..0151ad66f4c4 100644
+--- a/pkgs/applications/window-managers/wayfire/wf-config.nix
++++ b/pkgs/applications/window-managers/wayfire/wf-config.nix
+@@ -13,13 +13,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "wf-config";
+-  version = "0.7.1";
++  version = "0.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "WayfireWM";
+     repo = "wf-config";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-ADUBvDJcPYEB9ZvaFIgTfemo1WYwiWgCWX/z2yrEPtA=";
++    hash = "sha256-4QszCGlJqehnavTOdR2vZ95XuHKiNUIsA893sa9qph8=";
+   };
+ 
+   nativeBuildInputs = [
