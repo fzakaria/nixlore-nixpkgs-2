@@ -1,15 +1,15 @@
-From: "sequencer" <sequencer@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] circt: add shared libs
-Date: Sun, 08 Oct 2023 08:13:31 +0000
-Message-ID: <259725.c1751957516@nixpkgs.nixlore.dev>
-In-Reply-To: <259725@nixpkgs.nixlore.dev>
-References: <259725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shared-mime-info: 2.2 -> 2.3
+Date: Sun, 08 Oct 2023 08:15:18 +0000
+Message-ID: <259727.c1751957920@nixpkgs.nixlore.dev>
+In-Reply-To: <259727@nixpkgs.nixlore.dev>
+References: <259727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259725#issuecomment-1751957516
-X-GitHub-Login: sequencer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259727#issuecomment-1751957920
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ask for review by @SharzyL
+Related to #234710.
