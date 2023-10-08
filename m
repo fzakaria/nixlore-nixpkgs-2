@@ -1,12 +1,12 @@
 From: "Emily Trau" <emily@downunderctf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] minimal-bootstrap.gcc8: init at 8.5.0
-Date: Sun, 08 Oct 2023 01:22:34 +0000
-Message-ID: <259666.patch.0d6f7d244cb3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] minimal-bootstrap.gcc-latest: init at 13.2.0
+Date: Sun, 08 Oct 2023 01:22:35 +0000
+Message-ID: <259666.patch.936f9cc50415@nixpkgs.nixlore.dev>
 In-Reply-To: <259666@nixpkgs.nixlore.dev>
 References: <259666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259666/commits/0d6f7d244cb365e7875573b9b02f46491e36902b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259666/commits/936f9cc50415e024c73524113e77c058f25912a2
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,20 +14,20 @@ Content-Transfer-Encoding: 8bit
 
 ---
  .../linux/minimal-bootstrap/default.nix       |   9 ++
- .../linux/minimal-bootstrap/gcc/8.nix         | 140 ++++++++++++++++++
- 2 files changed, 149 insertions(+)
- create mode 100644 pkgs/os-specific/linux/minimal-bootstrap/gcc/8.nix
+ .../linux/minimal-bootstrap/gcc/latest.nix    | 136 ++++++++++++++++++
+ 2 files changed, 145 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/minimal-bootstrap/gcc/latest.nix
 
 diff --git a/pkgs/os-specific/linux/minimal-bootstrap/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
-index 5cf7c1638cf2..0727d46a6442 100644
+index 0727d46a6442..0725e3808c2c 100644
 --- a/pkgs/os-specific/linux/minimal-bootstrap/default.nix
 +++ b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
-@@ -99,6 +99,14 @@ lib.makeScope
+@@ -107,6 +107,14 @@ lib.makeScope
        gawk = gawk-mes;
      };
  
-+    gcc8 = callPackage ./gcc/8.nix {
-+      gcc = gcc46-cxx;
++    gcc-latest = callPackage ./gcc/latest.nix {
++      gcc = gcc8;
 +      gnumake = gnumake-musl;
 +      gnutar = gnutar-latest;
 +      # FIXME: not sure why new gawk doesn't work
@@ -37,20 +37,20 @@ index 5cf7c1638cf2..0727d46a6442 100644
      inherit (callPackage ./glibc {
        bash = bash_2_05;
        gnused = gnused-mes;
-@@ -214,6 +222,7 @@ lib.makeScope
-       echo ${gcc2-mes.tests.get-version}
+@@ -223,6 +231,7 @@ lib.makeScope
        echo ${gcc46.tests.get-version}
        echo ${gcc46-cxx.tests.hello-world}
-+      echo ${gcc8.tests.hello-world}
+       echo ${gcc8.tests.hello-world}
++      echo ${gcc-latest.tests.hello-world}
        echo ${gnugrep.tests.get-version}
        echo ${gnused.tests.get-version}
        echo ${gnused-mes.tests.get-version}
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gcc/8.nix b/pkgs/os-specific/linux/minimal-bootstrap/gcc/8.nix
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gcc/latest.nix b/pkgs/os-specific/linux/minimal-bootstrap/gcc/latest.nix
 new file mode 100644
-index 000000000000..d6a6560e01e7
+index 000000000000..f8a7d2126b8d
 --- /dev/null
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/gcc/8.nix
-@@ -0,0 +1,140 @@
++++ b/pkgs/os-specific/linux/minimal-bootstrap/gcc/latest.nix
+@@ -0,0 +1,136 @@
 +{ lib
 +, buildPlatform
 +, hostPlatform
@@ -73,18 +73,17 @@ index 000000000000..d6a6560e01e7
 +}:
 +let
 +  pname = "gcc";
-+  version = "8.5.0";
++  version = "13.2.0";
 +
 +  src = fetchurl {
 +    url = "mirror://gnu/gcc/gcc-${version}/gcc-${version}.tar.xz";
-+    hash = "sha256-0wiEGlEbuDCmEAOXsAQtskzhH2Qtq26m7kSELlMl7VA=";
++    hash = "sha256-4nXnZEKmBnNBon8Exca4PYYTFEAEwEE1KIY9xrXHQ9o=";
 +  };
 +
-+  # last version to compile with gcc 4.6
-+  gmpVersion = "6.2.1";
++  gmpVersion = "6.3.0";
 +  gmp = fetchurl {
 +    url = "mirror://gnu/gmp/gmp-${gmpVersion}.tar.xz";
-+    hash = "sha256-/UgpkSzd0S+EGBw0Ucx1K+IkZD6H+sSXtp7d2txJtPI=";
++    hash = "sha256-o8K4AgG4nmhhb0rTC8Zq7kknw85Q4zkpyoGdXENTiJg=";
 +  };
 +
 +  mpfrVersion = "4.2.1";
@@ -161,15 +160,13 @@ index 000000000000..d6a6560e01e7
 +  ln -s ../isl-${islVersion} isl
 +
 +  # Patch
-+  # doesn't recognise musl
++  # force musl even if host triple is gnu
 +  sed -i 's|"os/gnu-linux"|"os/generic"|' libstdc++-v3/configure.host
 +
 +  # Configure
 +  export CC="gcc -Wl,-dynamic-linker -Wl,${musl}/lib/libc.so"
 +  export CXX="g++ -Wl,-dynamic-linker -Wl,${musl}/lib/libc.so"
 +  export CFLAGS_FOR_TARGET="-Wl,-dynamic-linker -Wl,${musl}/lib/libc.so"
-+  export C_INCLUDE_PATH="${musl}/include"
-+  export CPLUS_INCLUDE_PATH="$C_INCLUDE_PATH"
 +  export LIBRARY_PATH="${musl}/lib"
 +
 +  bash ./configure \
@@ -180,7 +177,6 @@ index 000000000000..d6a6560e01e7
 +    --with-sysroot=${musl} \
 +    --enable-languages=c,c++ \
 +    --disable-bootstrap \
-+    --disable-libmpx \
 +    --disable-libsanitizer \
 +    --disable-lto \
 +    --disable-multilib
