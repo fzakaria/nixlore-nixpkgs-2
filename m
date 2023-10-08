@@ -1,15 +1,15 @@
-From: "haruki7049" <haruki7049@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Add udev-gothic-font and udev-gothic-nf-font
-Date: Sun, 08 Oct 2023 14:02:25 +0000
-Message-ID: <259668.c1752036140@nixpkgs.nixlore.dev>
-In-Reply-To: <259668@nixpkgs.nixlore.dev>
-References: <259668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] vscode-extensions.firefox-devtools.vscode-firefox-debug: 2.9.8 -> 2.9.10
+Date: Sun, 08 Oct 2023 14:17:46 +0000
+Message-ID: <259701.merged.1696774666@nixpkgs.nixlore.dev>
+In-Reply-To: <259701@nixpkgs.nixlore.dev>
+References: <259701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259668#issuecomment-1752036140
-X-GitHub-Login: haruki7049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259701
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this OK?
+Merged into release-23.05 as 8fbec9c69bc388989066406f4706f32fb509c5fd.
