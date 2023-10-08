@@ -1,41 +1,40 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] MPI related packages: use multiple outputs
-Date: Sun, 08 Oct 2023 19:10:05 +0000
-Message-ID: <259736.rc1349762945@nixpkgs.nixlore.dev>
-In-Reply-To: <259736.rc1349747781@nixpkgs.nixlore.dev>
-References: <259736@nixpkgs.nixlore.dev> <259736.rc1349747781@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] zulu17, zulu21: init
+Date: Sun, 08 Oct 2023 19:11:55 +0000
+Message-ID: <259825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259736#discussion_r1349762945
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259825
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/openmpi/default.nix b/pkgs/development/libraries/openmpi/default.nix
-> @@ -66,13 +68,13 @@ in stdenv.mkDerivation rec {
-> [...]
-> +    ++ lib.optionals fabricSupport [ "--with-psm2=${lib.getDev libpsm2}" "--with-libfabric=${lib.getDev libfabric}" ]
->      ;
->  
->    enableParallelBuilding = true;
->  
->    postInstall = ''
-> -    rm -f $out/lib/*.la
-> +    find $out/lib/ -name "*.la" -exec rm -f \{} \;
+## Description of changes
 
-It actually has la files in `lib/` and the one in `lib/openmpi` (the old version just removed them):
-```
-result/lib/libmpi.la
-result/lib/libmpi_usempif08.la
-result/lib/libompitrace.la
-result/lib/openmpi/libompi_dbg_msgq.la
-result/lib/libmpi_usempi_ignore_tkr.la
-result/lib/libmpi_mpifh.la
-result/lib/liboshmem.la
-result/lib/libopen-pal.la
-result/lib/libmpi_cxx.la
-result/lib/libopen-rte.la
-```
+These Zulu packages were previously only available on Darwin as `openjdk17` and `openjdk21`, this PR adds the Linux sources and exposes the packages.
 
-A far as I am aware, these libtool files are not needed for anything on Linux (or on Darwin). The idea here is to simply to reduce the output size/number of files in the output.
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/259825
+base-commit: 82c294f13af5b364083f6043a6b0ac8a4581cfc2
