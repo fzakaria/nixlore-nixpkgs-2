@@ -1,44 +1,17 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pymc: 5.3.1 -> 5.9.0
-Date: Sun, 08 Oct 2023 15:29:09 +0000
-Message-ID: <259783.patch.a09e31a65a58@nixpkgs.nixlore.dev>
-In-Reply-To: <259783@nixpkgs.nixlore.dev>
-References: <259783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liblinphone: add back QR support
+Date: Sun, 08 Oct 2023 15:38:31 +0000
+Message-ID: <259771.r1663296849@nixpkgs.nixlore.dev>
+In-Reply-To: <259771@nixpkgs.nixlore.dev>
+References: <259771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259783/commits/a09e31a65a5854f84215267693ff0b6968e4407b
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259771#pullrequestreview-1663296849
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pymc/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/pymc/default.nix b/pkgs/development/python-modules/pymc/default.nix
-index 14df8ba37147..3120a5a844e9 100644
---- a/pkgs/development/python-modules/pymc/default.nix
-+++ b/pkgs/development/python-modules/pymc/default.nix
-@@ -14,16 +14,16 @@
- 
- buildPythonPackage rec {
-   pname = "pymc";
--  version = "5.3.1";
--  format = "setuptools";
-+  version = "5.9.0";
-+  pyproject = true;
- 
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.9";
- 
-   src = fetchFromGitHub {
-     owner = "pymc-devs";
--    repo = pname;
-+    repo = "pymc";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-TtRIYgsPlire4li4/9Ls7Rh1SIkDGi5uCSN7huSrelA=";
-+    hash = "sha256-iaX1+SHGAJ9V2Jv76as5BcL5DcxURwX3aGa+R9YVtXY=";
-   };
- 
-   propagatedBuildInputs = [
+Reviewed-by: wegank <wegank@users.noreply.github.com>
