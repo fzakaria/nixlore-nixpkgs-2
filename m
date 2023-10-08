@@ -1,34 +1,35 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] pmix: use getDev to get includes
-Date: Sun, 08 Oct 2023 09:23:39 +0000
-Message-ID: <259736.patch.e5b27235e0c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] pmix: remove libtool .la files
+Date: Sun, 08 Oct 2023 09:23:40 +0000
+Message-ID: <259736.patch.47c6341abbaa@nixpkgs.nixlore.dev>
 In-Reply-To: <259736@nixpkgs.nixlore.dev>
 References: <259736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259736/commits/e5b27235e0c1ac60f1766e6654f717f2248df343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259736/commits/47c6341abbaa6699835f5ae78c1328e8d782eac4
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The libtool files are not needed. Clear the .la files from
+the output to reduce the number files.
 ---
- pkgs/development/libraries/pmix/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/pmix/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/development/libraries/pmix/default.nix b/pkgs/development/libraries/pmix/default.nix
-index 1f16ba86b3ba..372e2655a87e 100644
+index 372e2655a87e..3f1b2e2cf368 100644
 --- a/pkgs/development/libraries/pmix/default.nix
 +++ b/pkgs/development/libraries/pmix/default.nix
-@@ -23,9 +23,9 @@ stdenv.mkDerivation rec {
-   buildInputs = [ libevent hwloc munge zlib ];
+@@ -32,6 +32,10 @@ stdenv.mkDerivation rec {
+     ./autogen.pl
+   '';
  
-   configureFlags = [
--    "--with-libevent=${libevent.dev}"
-+    "--with-libevent=${lib.getDev libevent}"
-     "--with-munge=${munge}"
--    "--with-hwloc=${hwloc.dev}"
-+    "--with-hwloc=${lib.getDev hwloc}"
-   ];
++  postInstall = ''
++    find $out/lib/ -name "*.la" -exec rm -f \{} \;
++  '';
++
+   enableParallelBuilding = true;
  
-   preConfigure = ''
+   meta = with lib; {
