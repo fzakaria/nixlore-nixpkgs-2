@@ -1,64 +1,42 @@
-From: "tpwrules" <tpwrules@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Python `setuptoolsShellHook` is broken due to now-missing `pip`
-Date: Sun, 08 Oct 2023 18:31:52 +0000
-Message-ID: <259812@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-component: unstable-2023-09-20 -> 0.2.0
+Date: Sun, 08 Oct 2023 18:32:06 +0000
+Message-ID: <259813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259812
-X-GitHub-Login: tpwrules
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259813
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When using `nix-shell` or `nix develop` to run a dev shell in a directory which has a `setup.py` file and that shell is for that package, `pip` is automatically used to install the package in editable mode for quick and easy development. This is a very useful feature that was broken recently.
+Diff: https://github.com/bytecodealliance/cargo-component/compare/9bfbdeabee2e91894059c1f061f0c18931428823...v0.2.0
 
-I bisected the break down to 6c85fff302615c62bf4f632bca661bc48298b0a3 or thereabouts, which makes sense looking at the changes.
+Changelog: https://github.com/bytecodealliance/cargo-component/releases/tag/v0.2.0
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Download and extract  [example.zip](https://github.com/NixOS/nixpkgs/files/12841398/example.zip)
-2. Run `nix-shell` in the extracted directory with the `shell.nix`
-3. Observe that the following output is reported:
-```
-Executing setuptoolsShellHook
-/nix/store/pzf6dnxg8gf04xazzjdwarm7s03cbrgz-python3-3.10.12/bin/python3.10: No module named pip
-Finished executing setuptoolsShellHook
-```
-4. Observe that the `hello` command the shell should have installed is not found.
+## Description of changes
 
-### Expected behavior
-This worked back on commit e.g. 98da3dd0de6660d4abed7bb74e748694bd803413 .
+## Things done
 
-Expected output:
-```
-Executing setuptoolsShellHook
-Obtaining file:///home/<user>/example
-  Preparing metadata (setup.py) ... done
-Installing collected packages: hello
-  Running setup.py develop for hello
-Successfully installed hello-0.0.1
-
-[notice] A new release of pip is available: 23.0.1 -> 23.2.1
-[notice] To update, run: python3.10 -m pip install --upgrade pip
-Finished executing setuptoolsShellHook
-```
-It's also expected that the `hello` command be found and print `hello` when run.
-
-### Additional context
-
-I tried to resolve this issue by adding `pip` as an input [here](https://github.com/NixOS/nixpkgs/blob/398ccb45923cb2bb7129b359b2b863f218911e54/pkgs/development/interpreters/python/hooks/default.nix#L171) but could not work out how to without causing infinite recursion.
-
-### Notify maintainers
-
-@FRidh @mweinelt @K900 @tjni
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-output here
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/259812
+GitHub: https://github.com/NixOS/nixpkgs/pull/259813
+base-commit: 398ccb45923cb2bb7129b359b2b863f218911e54
