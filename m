@@ -1,40 +1,37 @@
-From: "al3xtjames" <al3xtjames@users.noreply.github.com>
+From: "Alex James" <git@alextjam.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] transmission_4: update AppArmor rules
-Date: Sun, 08 Oct 2023 00:59:33 +0000
-Message-ID: <259663@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] transmission_4: fix web UI path in AppArmor rules
+Date: Sun, 08 Oct 2023 00:59:34 +0000
+Message-ID: <259663.patch.922c530087f0@nixpkgs.nixlore.dev>
+In-Reply-To: <259663@nixpkgs.nixlore.dev>
+References: <259663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259663/commits/922c530087f04e5f076addf274628e0bd5d4d4da
 X-GitHub-Login: al3xtjames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+The web UI directory was renamed from transmission/web in 3.00 [1] to
+transmission/public_html in 4.0.0 [2]. This change updates the AppArmor
+rules to fix the web UI when AppArmor is enabled.
 
-This PR updates the AppArmor rules for transmission-daemon in the transmission_4 derivation. The path to the web UI resources has been updated for Transmission 4.0.x (it has changed since 3.00). An option has also been added to the derivation to allow additional read-only paths to be added to the AppArmor rules.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+[1]: https://github.com/transmission/transmission/blob/3.00/libtransmission/platform.c#L627
+[2]: https://github.com/transmission/transmission/blob/4.0.x/libtransmission/platform.cc#L324
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259663
-base-commit: 961e8be9ea254565380d3ca8a65a87cfd6296d73
+ pkgs/applications/networking/p2p/transmission/4.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/p2p/transmission/4.nix b/pkgs/applications/networking/p2p/transmission/4.nix
+index 78f5b6cf2543..68a072687cc1 100644
+--- a/pkgs/applications/networking/p2p/transmission/4.nix
++++ b/pkgs/applications/networking/p2p/transmission/4.nix
+@@ -134,7 +134,7 @@ stdenv.mkDerivation (finalAttrs: {
+       r @{PROC}/@{pid}/mounts,
+       rwk /tmp/tr_session_id_*,
+ 
+-      r $out/share/transmission/web/**,
++      r $out/share/transmission/public_html/**,
+ 
+       include <local/bin.transmission-daemon>
+     }
