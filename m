@@ -1,13 +1,13 @@
-From: "the-furry-hubofeverything" <the-furry-hubofeverything@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] blender: implement multiple versions, move to fetchFromGitea
-Date: Sun, 08 Oct 2023 14:05:17 +0000
-Message-ID: <257780.rc1349702508@nixpkgs.nixlore.dev>
+Date: Sun, 08 Oct 2023 14:18:52 +0000
+Message-ID: <257780.rc1349704297@nixpkgs.nixlore.dev>
 In-Reply-To: <257780.rc1345827740@nixpkgs.nixlore.dev>
 References: <257780@nixpkgs.nixlore.dev> <257780.rc1345827740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257780#discussion_r1349702508
-X-GitHub-Login: the-furry-hubofeverything
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257780#discussion_r1349704297
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +let
 > +  python = python310Packages.python;
 
-> .... I've realized that I have no idea how to test `withPackages`, so I need your help. I have no idea if it works.
-> 
-> I also don't know how to help you modify your package so it works with the new system.
+The same way you would test `python3.withPackages`, the only difference is that the blender derivation hints about which python version it's based and pass the package scope to the function you pass to withPackages. That's the reason it exists.
 
-@lucasew
+And to open a python REPL inside blender you run it with `blender --background --python-console`. You can also pass a script with `blender --python script.py` to check for the imports.
