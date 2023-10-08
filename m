@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.requests: add some key reverse-dependencies to `passthru.tests`
-Date: Thu, 28 Sep 2023 23:03:50 +0000
-Message-ID: <234410.c1740105869@nixpkgs.nixlore.dev>
-In-Reply-To: <234410@nixpkgs.nixlore.dev>
-References: <234410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minimal-bootstrap.live-bootstrap: add helper for fetching useful files
+Date: Sun, 08 Oct 2023 01:25:41 +0000
+Message-ID: <234468.c1751885006@nixpkgs.nixlore.dev>
+In-Reply-To: <234468@nixpkgs.nixlore.dev>
+References: <234468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234410#issuecomment-1740105869
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234468#issuecomment-1751885006
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Is this still relevant/necessary, if so please rebase.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2699
+@emilytrau you should apply for a commit bit in issue 50105.
