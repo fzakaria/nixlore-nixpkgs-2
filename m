@@ -1,39 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Majiir" <Majiir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] calc: 2.14.3.5 -> 2.15.0.1
-Date: Sun, 08 Oct 2023 00:14:05 +0000
-Message-ID: <259657.patch.703a27178bb9@nixpkgs.nixlore.dev>
-In-Reply-To: <259657@nixpkgs.nixlore.dev>
-References: <259657@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/network-interfaces-systemd: fix WakeOnLan
+Date: Sun, 08 Oct 2023 00:30:54 +0000
+Message-ID: <259658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259657/commits/703a27178bb9bf649b987b050dc8777d8709ea1e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259658
+X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/math/calc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/science/math/calc/default.nix b/pkgs/applications/science/math/calc/default.nix
-index 0c70a6e03b2c..4cfc4fb182b8 100644
---- a/pkgs/applications/science/math/calc/default.nix
-+++ b/pkgs/applications/science/math/calc/default.nix
-@@ -10,14 +10,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "calc";
--  version = "2.14.3.5";
-+  version = "2.15.0.1";
- 
-   src = fetchurl {
-     urls = [
-       "https://github.com/lcn2/calc/releases/download/v${finalAttrs.version}/calc-${finalAttrs.version}.tar.bz2"
-       "http://www.isthe.com/chongo/src/calc/calc-${finalAttrs.version}.tar.bz2"
-     ];
--    hash = "sha256-4eXs6NDfsJO5Vr9Mo2jC16hTRAyt++1s+Z/JrWDKwUk=";
-+    hash = "sha256-u/mt9y4805IWYDdEHz94dPb4V+d4YVrrhzz8v3B+q24=";
-   };
- 
-   postPatch = ''
+`WakeOnLan=` was configured when using the scripted backend but not the networkd backend. The other link options are set in the `.network` file when using networkd, but `WakeOnLan=` is only available in a `.link` file.
+
+I tried to write a test for this, but the network adapter in the test VM doesn't support wake-on-LAN. I tested this change by building a system configuration with wake-on-LAN enabled using both the scripted backend and networkd, and manually verified the config generated config files.
+
+Since both backends need the same link configuration for wake-on-LAN, the second commit combines them into a shared configuration.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/259658
+base-commit: cd039f0f4b1661f47bc33276974504094f7b8a4b
