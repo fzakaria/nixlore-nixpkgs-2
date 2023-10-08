@@ -1,41 +1,79 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gromacs: use multiple outputs
-Date: Sun, 08 Oct 2023 09:27:55 +0000
-Message-ID: <259737@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gromacs: split outputs
+Date: Sun, 08 Oct 2023 09:27:56 +0000
+Message-ID: <259737.patch.e3638150f27c@nixpkgs.nixlore.dev>
+In-Reply-To: <259737@nixpkgs.nixlore.dev>
+References: <259737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259737/commits/e3638150f27cdf6b8fa0cfeb695e7455c5d62fd5
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-The Gromacs library can be used build extensions.  However the header files not needed at runtime.
-Also split the man pages into `man`.
-Fix patching of pkgconfig files (replace with proper patch).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+fix patching of pkgconfig files
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259737
-base-commit: de9b58ea427b643de1a71b534342c707994375c8
+ .../molecular-dynamics/gromacs/default.nix    | 10 ++++----
+ .../gromacs/pkgconfig.patch                   | 24 +++++++++++++++++++
+ 2 files changed, 30 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/applications/science/molecular-dynamics/gromacs/pkgconfig.patch
+
+diff --git a/pkgs/applications/science/molecular-dynamics/gromacs/default.nix b/pkgs/applications/science/molecular-dynamics/gromacs/default.nix
+index f6301ff6fce6..cb1dbc15b336 100644
+--- a/pkgs/applications/science/molecular-dynamics/gromacs/default.nix
++++ b/pkgs/applications/science/molecular-dynamics/gromacs/default.nix
+@@ -27,6 +27,10 @@ in stdenv.mkDerivation rec {
+     sha256 = "sha256-vOFIByfksruQBBO3XZmjJm81B4d9pPWy1JHfeY+fza4=";
+   };
+ 
++  patches = [ ./pkgconfig.patch ];
++
++  outputs = [ "out" "dev" "man" ];
++
+   nativeBuildInputs = [ cmake ];
+ 
+   buildInputs = [
+@@ -64,10 +68,8 @@ in stdenv.mkDerivation rec {
+      ]
+   ) ++ lib.optional enableCuda "-DGMX_GPU=CUDA";
+ 
+-  postFixup = ''
+-    substituteInPlace "$out"/lib/pkgconfig/*.pc \
+-      --replace '=''${prefix}//' '=/' \
+-      --replace "$out/$out/" "$out/"
++  postInstall = ''
++    moveToOutput share/cmake $dev
+   '';
+ 
+   meta = with lib; {
+diff --git a/pkgs/applications/science/molecular-dynamics/gromacs/pkgconfig.patch b/pkgs/applications/science/molecular-dynamics/gromacs/pkgconfig.patch
+new file mode 100644
+index 000000000000..6740d2312369
+--- /dev/null
++++ b/pkgs/applications/science/molecular-dynamics/gromacs/pkgconfig.patch
+@@ -0,0 +1,24 @@
++diff --git a/src/external/muparser/muparser.pc.in b/src/external/muparser/muparser.pc.in
++index 646787cb53..9b97ad57f7 100644
++--- a/src/external/muparser/muparser.pc.in
+++++ b/src/external/muparser/muparser.pc.in
++@@ -1,7 +1,5 @@
++-prefix=@CMAKE_INSTALL_PREFIX@
++-exec_prefix=${prefix}
++-libdir=${prefix}/@CMAKE_INSTALL_LIBDIR@
++-includedir=${prefix}/@CMAKE_INSTALL_INCLUDEDIR@
+++libdir=@CMAKE_INSTALL_FULL_LIBDIR@
+++includedir=@CMAKE_INSTALL_FULL_INCLUDEDIR@
++ 
++ Name: @PACKAGE_NAME@
++ Description: Mathematical expressions parser library
++diff --git a/src/gromacs/libgromacs.pc.cmakein b/src/gromacs/libgromacs.pc.cmakein
++index ec1ed6684e..ca1105474a 100644
++--- a/src/gromacs/libgromacs.pc.cmakein
+++++ b/src/gromacs/libgromacs.pc.cmakein
++@@ -1,4 +1,4 @@
++-libdir=@CMAKE_INSTALL_PREFIX@/@CMAKE_INSTALL_LIBDIR@
+++libdir=@CMAKE_INSTALL_FULL_LIBDIR@
++ 
++ Name: libgromacs@GMX_LIBS_SUFFIX@
++ Description: Gromacs library
