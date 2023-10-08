@@ -1,18 +1,20 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2023-09-28
-Date: Sun, 08 Oct 2023 17:20:40 +0000
-Message-ID: <257792.c1752109963@nixpkgs.nixlore.dev>
-In-Reply-To: <257792@nixpkgs.nixlore.dev>
-References: <257792@nixpkgs.nixlore.dev>
+Subject: Re: Package request: llvmPackages_17
+Date: Sun, 08 Oct 2023 20:25:55 +0000
+Message-ID: <257654.c1752153965@nixpkgs.nixlore.dev>
+In-Reply-To: <257654@nixpkgs.nixlore.dev>
+References: <257654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257792#issuecomment-1752109963
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257654#issuecomment-1752153965
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @Madouura might know what can be done about the rocm breakage: https://hydra.nixos.org/build/236770928#tabs-buildsteps
+I have a couple of Darwin-related questions:
 
-Looks like a couple of the `clang-unwrapped` tests are failing.
-You can just delete them in `postPatch` or let it break because #258328 is ready for review and deprecates 5.4.4.
+1. #256590 fixes Darwin cross. Should I wait for that to be merged before suggesting Darwin cross changes (or do it in a separate PR depending on timing)?
+2. libc++ 17 [requires][1] the 10.13. SDK to build. Is the plan to revert https://github.com/llvm/llvm-project/commit/c73c3a078a130c4180a9d3626dcbc408992d53f9 (and hope nothing else requiring 10.13 has crept into libc++), or is x86_64-darwin going to be broken until the SDK is bumped?
+
+[1]: https://discourse.llvm.org/t/libc-bumping-minimal-deployment-target-for-building-the-dylib-static-library-on-macos/68912
