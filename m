@@ -1,15 +1,30 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "bashfulrobot" <bashfulrobot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minimal-bootstrap.stage0-posix: support aarch64-linux
-Date: Sun, 08 Oct 2023 17:26:31 +0000
-Message-ID: <259723.merged.1696785991@nixpkgs.nixlore.dev>
-In-Reply-To: <259723@nixpkgs.nixlore.dev>
-References: <259723@nixpkgs.nixlore.dev>
+Subject: Package request: raffi
+Date: Sun, 08 Oct 2023 17:28:18 +0000
+Message-ID: <259795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259723
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259795
+X-GitHub-Login: bashfulrobot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f5245f70208a95071d926be9fda1e4ca7bb6d0f6.
+**Project description**
+
+raffi is a launcher for fuzzel, it uses a yaml config file to define the commands to be executed.
+
+![](https://user-images.githubusercontent.com/98980/271586274-04d6af0f-2a80-47d5-a2ec-95443a629305.png)
+
+- Sample [config](https://github.com/chmouel/raffi/blob/main/examples/raffi.yaml) file
+- written in rust
+
+**Metadata**
+
+* homepage URL: https://github.com/chmouel/raffi
+* source URL: https://github.com/chmouel/raffi
+* license: apache2
+* platforms: Linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/259795
