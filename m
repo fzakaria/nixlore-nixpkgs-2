@@ -1,17 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] minimal-bootstrap.live-bootstrap: add helper for fetching useful files
-Date: Sun, 08 Oct 2023 01:25:41 +0000
-Message-ID: <234468.c1751885006@nixpkgs.nixlore.dev>
+Date: Sun, 08 Oct 2023 20:12:50 +0000
+Message-ID: <234468.c1752151366@nixpkgs.nixlore.dev>
 In-Reply-To: <234468@nixpkgs.nixlore.dev>
 References: <234468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234468#issuecomment-1751885006
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234468#issuecomment-1752151366
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this still relevant/necessary, if so please rebase.
+I can trim down the list to what we currently need if the others think its valuable.
 
-@emilytrau you should apply for a commit bit in issue 50105.
+I think its quite clean and makes the names nicer in a big dependency graph
