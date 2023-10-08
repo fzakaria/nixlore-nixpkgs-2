@@ -1,15 +1,15 @@
-From: "npulidomateo" <npulidomateo@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Reinit typora
-Date: Sun, 08 Oct 2023 09:16:28 +0000
-Message-ID: <259450.c1751972677@nixpkgs.nixlore.dev>
-In-Reply-To: <259450@nixpkgs.nixlore.dev>
-References: <259450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iosevka-bin: 27.0.1 -> 27.1.0
+Date: Sun, 08 Oct 2023 09:29:27 +0000
+Message-ID: <259525.merged.1696757367@nixpkgs.nixlore.dev>
+In-Reply-To: <259525@nixpkgs.nixlore.dev>
+References: <259525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259450#issuecomment-1751972677
-X-GitHub-Login: npulidomateo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259525
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @jensbin thanks for reviewing! I'll remove you from the maintainer array when this PR is settled.
+Merged into master as de9b58ea427b643de1a71b534342c707994375c8.
