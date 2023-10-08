@@ -1,40 +1,58 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] zulu17, zulu21: init
-Date: Sun, 08 Oct 2023 19:11:55 +0000
-Message-ID: <259825@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] zulu17: init at 17.0.8.1
+Date: Sun, 08 Oct 2023 19:11:56 +0000
+Message-ID: <259825.patch.473e08752304@nixpkgs.nixlore.dev>
+In-Reply-To: <259825@nixpkgs.nixlore.dev>
+References: <259825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259825/commits/473e08752304b1c4957e5c563c39d6aa3ccd30ad
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-These Zulu packages were previously only available on Darwin as `openjdk17` and `openjdk21`, this PR adds the Linux sources and exposes the packages.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259825
-base-commit: 82c294f13af5b364083f6043a6b0ac8a4581cfc2
+ pkgs/development/compilers/zulu/17.nix | 16 ++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  1 +
+ 2 files changed, 17 insertions(+)
+
+diff --git a/pkgs/development/compilers/zulu/17.nix b/pkgs/development/compilers/zulu/17.nix
+index 7d1ec7cf473f..fcfe39af10ac 100644
+--- a/pkgs/development/compilers/zulu/17.nix
++++ b/pkgs/development/compilers/zulu/17.nix
+@@ -7,6 +7,22 @@ callPackage ./common.nix ({
+   # Details from https://www.azul.com/downloads/?version=java-17-lts&package=jdk
+   # Note that the latest build may differ by platform
+   dists = {
++    x86_64-linux = {
++      zuluVersion = "17.44.53";
++      jdkVersion = "17.0.8.1";
++      hash =
++        if enableJavaFX then "sha256-R6VJcSjpKFfsO3l32+8s+wlcuAVoXcSsW5Dg2M/hjpI="
++        else "sha256-uUgvIwShpophTfrN3PKVaacvD6wy5sdPg9wbmhV7g0A=";
++    };
++
++    aarch64-linux = {
++      zuluVersion = "17.44.53";
++      jdkVersion = "17.0.8.1";
++      hash =
++        if enableJavaFX then throw "JavaFX is not available for aarch64-linux"
++        else "sha256-ZTHO9h5BbVp7aRVVyM8r3/aJIBuKAB/0WrZ0AGK0QxM=";
++    };
++
+     x86_64-darwin = {
+       zuluVersion = "17.44.53";
+       jdkVersion = "17.0.8.1";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f43722ed384a..579a388ba302 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17694,6 +17694,7 @@ with pkgs;
+ 
+   zulu8 = callPackage ../development/compilers/zulu/8.nix { };
+   zulu11 = callPackage ../development/compilers/zulu/11.nix { };
++  zulu17 = callPackage ../development/compilers/zulu/17.nix { };
+   zulu = zulu11;
+ 
+   ### DEVELOPMENT / INTERPRETERS
