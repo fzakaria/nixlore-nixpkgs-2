@@ -1,57 +1,35 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] python311Packages.seaborn: refactor
-Date: Sun, 08 Oct 2023 13:12:41 +0000
-Message-ID: <259762.patch.82a7af66ba4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] qt5.qtwebengine: fix compatibility with python3.11
+Date: Sun, 08 Oct 2023 13:12:42 +0000
+Message-ID: <259762.patch.ea1f9e3d1900@nixpkgs.nixlore.dev>
 In-Reply-To: <259762@nixpkgs.nixlore.dev>
 References: <259762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259762/commits/82a7af66ba4b6bd39370958dcbacf38ed509e19b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259762/commits/ea1f9e3d19000f914e44c5f3aed9ffb5fc9e8db3
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- add meta.changelog
-- add optional-dependencies
 ---
- pkgs/development/python-modules/seaborn/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/qt-5/modules/qtwebengine.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/python-modules/seaborn/default.nix b/pkgs/development/python-modules/seaborn/default.nix
-index b9839793c8d4..de5bbed11998 100644
---- a/pkgs/development/python-modules/seaborn/default.nix
-+++ b/pkgs/development/python-modules/seaborn/default.nix
-@@ -10,6 +10,7 @@
- , pandas
- , pythonOlder
- , scipy
-+, statsmodels
- }:
+diff --git a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
+index 7326fa54fd38..777430af0217 100644
+--- a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
++++ b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
+@@ -57,6 +57,12 @@ qtModule {
  
- buildPythonPackage rec {
-@@ -34,9 +35,15 @@ buildPythonPackage rec {
-     matplotlib
-     numpy
-     pandas
--    scipy
-   ];
- 
-+  passthru.optional-dependencies = {
-+    stats = [
-+      scipy
-+      statsmodels
-+    ];
-+  };
+       # TODO: be more precise
+       patchShebangs .
 +
-   nativeCheckInputs = [
-     pytest-xdist
-     pytestCheckHook
-@@ -61,6 +68,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Statistical data visualization";
-     homepage = "https://seaborn.pydata.org/";
-+    changelog = "https://github.com/mwaskom/seaborn/blob/master/doc/whatsnew/${src.rev}.rst";
-     license = with licenses; [ bsd3 ];
-     maintainers = with maintainers; [ fridh ];
-   };
++      # Fix compatibility with python3.11
++      substituteInPlace tools/metrics/ukm/ukm_model.py \
++        --replace "r'^(?i)(|true|false)$'" "r'(?i)^(|true|false)$'"
++      substituteInPlace tools/grit/grit/util.py \
++        --replace "mode = 'rU'" "mode = 'r'"
+     )
+   ''
+   # Prevent Chromium build script from making the path to `clang` relative to
