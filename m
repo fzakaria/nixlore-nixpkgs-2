@@ -1,46 +1,41 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] ucx: split outputs -> out, doc, dev
-Date: Sun, 08 Oct 2023 09:23:42 +0000
-Message-ID: <259736.patch.a0a2fe7d60dc@nixpkgs.nixlore.dev>
-In-Reply-To: <259736@nixpkgs.nixlore.dev>
-References: <259736@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gromacs: use multiple outputs
+Date: Sun, 08 Oct 2023 09:27:55 +0000
+Message-ID: <259737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259736/commits/a0a2fe7d60dc14a13e5fa3426fd402517b64ed5e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259737
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/ucx/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+## Description of changes
+The Gromacs library can be used build extensions.  However the header files not needed at runtime.
+Also split the man pages into `man`.
+Fix patching of pkgconfig files (replace with proper patch).
 
-diff --git a/pkgs/development/libraries/ucx/default.nix b/pkgs/development/libraries/ucx/default.nix
-index a6dfb9f85c80..6b4d0b76a96e 100644
---- a/pkgs/development/libraries/ucx/default.nix
-+++ b/pkgs/development/libraries/ucx/default.nix
-@@ -30,6 +30,8 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-VxIxrk9qKM6Ncfczl4p2EhXiLNgPaYTmjhqi6/w2ZNY=";
-   };
- 
-+  outputs = [ "out" "doc" "dev" ];
-+
-   nativeBuildInputs = [ autoreconfHook doxygen pkg-config ];
- 
-   buildInputs = [
-@@ -51,6 +53,14 @@ stdenv.mkDerivation rec {
-   ] ++ lib.optional enableCuda "--with-cuda=${cudatoolkit'}"
-   ++ lib.optional enableRocm "--with-rocm=${rocm}";
- 
-+  postInstall = ''
-+    find $out/lib/ -name "*.la" -exec rm -f \{} \;
-+
-+    moveToOutput bin/ucx_info $dev
-+
-+    moveToOutput share/ucx/examples $doc
-+  '';
-+
-   enableParallelBuilding = true;
- 
-   meta = with lib; {
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/259737
+base-commit: de9b58ea427b643de1a71b534342c707994375c8
