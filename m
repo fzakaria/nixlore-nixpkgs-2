@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] segger-jlink: init at 794a, nrfconnect: init at 4.3.0, nrf-command-line-tools: init at 10.23.2
-Date: Sun, 08 Oct 2023 18:45:35 +0000
-Message-ID: <255185.rc1349759893@nixpkgs.nixlore.dev>
+Date: Sun, 08 Oct 2023 18:45:58 +0000
+Message-ID: <255185.rc1349759936@nixpkgs.nixlore.dev>
 In-Reply-To: <255185@nixpkgs.nixlore.dev>
 References: <255185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255185#discussion_r1349759893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255185#discussion_r1349759936
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,23 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,76 @@
 > [...]
 > +    };
-> +  };
-> +
-> +  platform = supported.${stdenv.system} or (throw "unsupported platform ${stdenv.system}");
-> +
-> +  version = "10.23.0";
-> +
-> +  url = "https://nsscprodmedia.blob.core.windows.net/prod/software-and-other-downloads/desktop-software/nrf-command-line-tools/sw/versions-${lib.versions.major version}-x-x/${lib.versions.major version}-${lib.versions.minor version}-${lib.versions.patch version}/nrf-command-line-tools-${lib.versions.major version}.${lib.versions.minor version}.${lib.versions.patch version}_${platform.name}.tar.gz";
+> +    aarch64-linux = {
+> +      name = "linux-arm64";
+> +      sha256 = "bcad32f9340c60374589e6613aa773dd9255e0cea7c50b9bd83ee47ca170a536";
+> +    };
+> +    armv7l-linux = {
+> +      name = "linux-armhf";
+> +      sha256 = "7b217b434e675dba4ae3a6f611fb9e15835bbe106fd1a4a4052ae68954111a2e";
 
-We should deduplicate the code by using a let in here.
+```suggestion
+      hash = "1b69272c704f4526b8560fe3c64b92769626261c2a285258bde550d3dd218873";
+    };
+    aarch64-linux = {
+      name = "linux-arm64";
+      hash = "bcad32f9340c60374589e6613aa773dd9255e0cea7c50b9bd83ee47ca170a536";
+    };
+    armv7l-linux = {
+      name = "linux-armhf";
+      hash = "7b217b434e675dba4ae3a6f611fb9e15835bbe106fd1a4a4052ae68954111a2e";
+```
+we should also use sri hashes here
