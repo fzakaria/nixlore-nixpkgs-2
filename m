@@ -1,89 +1,57 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/33] postgresql16Packages.pgaudit: 1.7.0 -> 16.0
-Date: Sun, 08 Oct 2023 09:05:39 +0000
-Message-ID: <259734.patch.994ba38473c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/33] postgresql16Packages.tds_fdw: unstable-2021-12-14 -> unstable-2023-07-20
+Date: Sun, 08 Oct 2023 09:05:40 +0000
+Message-ID: <259734.patch.87ced975e705@nixpkgs.nixlore.dev>
 In-Reply-To: <259734@nixpkgs.nixlore.dev>
 References: <259734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259734/commits/994ba38473c8ff77cdabbc21cc5170579b339430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259734/commits/87ced975e705c7edd10324fbff8a6b51e97c34df
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pgaudit/pgaudit/compare/1.7.0...16.0
-
-Changelog: https://github.com/pgaudit/pgaudit/releases/tag/16.0
 ---
- pkgs/servers/sql/postgresql/ext/pgaudit.nix | 39 ++++++++++++++++++---
- 1 file changed, 34 insertions(+), 5 deletions(-)
+ pkgs/servers/sql/postgresql/ext/tds_fdw.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pgaudit.nix b/pkgs/servers/sql/postgresql/ext/pgaudit.nix
-index c5e536363fda..188451f1b884 100644
---- a/pkgs/servers/sql/postgresql/ext/pgaudit.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pgaudit.nix
-@@ -1,14 +1,42 @@
- { lib, stdenv, fetchFromGitHub, libkrb5, openssl, postgresql }:
+diff --git a/pkgs/servers/sql/postgresql/ext/tds_fdw.nix b/pkgs/servers/sql/postgresql/ext/tds_fdw.nix
+index 49c3ee044b2b..e84f8792e10e 100644
+--- a/pkgs/servers/sql/postgresql/ext/tds_fdw.nix
++++ b/pkgs/servers/sql/postgresql/ext/tds_fdw.nix
+@@ -1,26 +1,28 @@
+-{ lib, stdenv, fetchFromGitHub, postgresql, freetds }:
++{ lib, stdenv, fetchFromGitHub, postgresql, freetds, unstableGitUpdater }:
  
--stdenv.mkDerivation rec {
-+let
-+  source = {
-+    "16" = {
-+      version = "16.0";
-+      hash = "sha256-8+tGOl1U5y9Zgu+9O5UDDE4bec4B0JC/BQ6GLhHzQzc=";
-+    };
-+    "15" = {
-+      version = "1.7.0";
-+      hash = "sha256-8pShPr4HJaJQPjW1iPJIpj3CutTx8Tgr+rOqoXtgCcw=";
-+    };
-+    "14" = {
-+      version = "1.6.2";
-+      hash = "sha256-Bl7Jk2B0deZUDiI391vk4nilwuVGHd1wuaQRSCoA3Mk=";
-+    };
-+    "13" = {
-+      version = "1.5.2";
-+      hash = "sha256-fyf2Ym0fAAXjc28iFCGDEftPAyDLXmEgi/0DaTJJiIg=";
-+    };
-+    "12" = {
-+      version = "1.4.3";
-+      hash = "sha256-c8/xUFIHalu2bMCs57DeylK0oW0VnQwmUCpdp+tYqk4=";
-+    };
-+    "11" = {
-+      version = "1.3.4";
-+      hash = "sha256-UEnwD36ejeYWyKRHZ4mPt6/Ru76Gy8s/rgIvmgermiM=";
-+    };
-+  }.${lib.versions.major postgresql.version} or (throw "Source for pgaudit is not available for ${postgresql.version}");
-+in
-+stdenv.mkDerivation {
-   pname = "pgaudit";
--  version = "1.7.0";
-+  inherit (source) version;
+ stdenv.mkDerivation rec {
+   pname = "tds_fdw";
+   # Move to stable version when it's released.
+-  version = "unstable-2021-12-14";
++  version = "unstable-2023-07-20";
+ 
+   buildInputs = [ postgresql freetds ];
  
    src = fetchFromGitHub {
-     owner = "pgaudit";
-     repo = "pgaudit";
--    rev = version;
--    hash = "sha256-8pShPr4HJaJQPjW1iPJIpj3CutTx8Tgr+rOqoXtgCcw=";
-+    rev = source.version;
-+    hash = source.hash;
+     owner  = "tds-fdw";
+-    repo   =  pname;
+-    rev    = "1611a2805f85d84f463ae50c4e0765cb9bed72dc";
+-    sha256 = "sha256-SYHo/o9fJjB1yzN4vLJB0RrF3HEJ4MzmEO44/Jih/20=";
++    repo   = "tds_fdw";
++    rev    = "2323efe2007d012b043fe91ea97a736b85eddce3";
++    hash   = "sha256-QdIQVQvOIY8dPi5KcbPQ/9crtD59hXstKOkHRfM1kNI=";
    };
  
-   buildInputs = [ libkrb5 openssl postgresql ];
-@@ -16,7 +44,7 @@ stdenv.mkDerivation rec {
-   makeFlags = [ "USE_PGXS=1" ];
- 
    installPhase = ''
--    install -D -t $out/lib *.so
-+    install -D -t $out/lib pgaudit${postgresql.dlSuffix}
-     install -D -t $out/share/postgresql/extension *.sql
-     install -D -t $out/share/postgresql/extension *.control
+     version="$(sed -En "s,^default_version *= *'([^']*)'.*,\1,p" tds_fdw.control)"
+-    install -D tds_fdw.so      -t $out/lib
++    install -D tds_fdw${postgresql.dlSuffix} -t $out/lib
+     install -D sql/tds_fdw.sql    "$out/share/postgresql/extension/tds_fdw--$version.sql"
+     install -D tds_fdw.control -t $out/share/postgresql/extension
    '';
-@@ -24,6 +52,7 @@ stdenv.mkDerivation rec {
+ 
++  passthru.updateScript = unstableGitUpdater { };
++
    meta = with lib; {
-     description = "Open Source PostgreSQL Audit Logging";
-     homepage = "https://github.com/pgaudit/pgaudit";
-+    changelog = "https://github.com/pgaudit/pgaudit/releases/tag/${source.version}";
-     maintainers = with maintainers; [ idontgetoutmuch ];
-     platforms = postgresql.meta.platforms;
-     license = licenses.postgresql;
+     description = "A PostgreSQL foreign data wrapper to connect to TDS databases (Sybase and Microsoft SQL Server)";
+     homepage    = "https://github.com/tds-fdw/tds_fdw";
