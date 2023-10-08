@@ -1,10 +1,12 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rsonpath: 0.8.2 -> 0.8.3
-Date: Sun, 08 Oct 2023 18:50:45 +0000
-Message-ID: <259823@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rsonpath: 0.8.2 -> 0.8.3
+Date: Sun, 08 Oct 2023 18:50:46 +0000
+Message-ID: <259823.patch.98ff20beeacc@nixpkgs.nixlore.dev>
+In-Reply-To: <259823@nixpkgs.nixlore.dev>
+References: <259823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259823/commits/98ff20beeacc4710a32e923136671d89d74e7516
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,31 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/v0ldek/rsonpath/compare/v0.8.2...v0.8.3
 
 Changelog: https://github.com/v0ldek/rsonpath/blob/v0.8.3/CHANGELOG.md
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259823
-base-commit: 398ccb45923cb2bb7129b359b2b863f218911e54
+ pkgs/development/tools/misc/rsonpath/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/rsonpath/default.nix b/pkgs/development/tools/misc/rsonpath/default.nix
+index 30f04fe95987..fc9b48793faf 100644
+--- a/pkgs/development/tools/misc/rsonpath/default.nix
++++ b/pkgs/development/tools/misc/rsonpath/default.nix
+@@ -5,16 +5,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "rsonpath";
+-  version = "0.8.2";
++  version = "0.8.3";
+ 
+   src = fetchFromGitHub {
+     owner = "v0ldek";
+     repo = "rsonpath";
+     rev = "v${version}";
+-    hash = "sha256-3/xhYfo23aps3UjjUEcuLYg8JALfIpbCf6LO0F2IS20=";
++    hash = "sha256-gAoxWdczeaN4VqeQY0qJeLK8aABGhuwXf41QFKUxAG0=";
+   };
+ 
+-  cargoHash = "sha256-2HVPqSkQU90ZAFG0tPbysCVIkd433fpTtTO1y4+ZUTU=";
++  cargoHash = "sha256-UXPVqc4RNIFKx0f/BPCfkJxilioXbRZSAgqQv1MzK7k=";
+ 
+   cargoBuildFlags = [ "-p=rsonpath" ];
+   cargoTestFlags = cargoBuildFlags;
