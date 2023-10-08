@@ -1,36 +1,39 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] python311Packages.keystoneauth1: disable failing test
-Date: Sun, 08 Oct 2023 13:12:38 +0000
-Message-ID: <259762.patch.650b953b72d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] python311Packages.preshed: 3.0.8 -> 3.0.9
+Date: Sun, 08 Oct 2023 13:12:39 +0000
+Message-ID: <259762.patch.585fb3d7f1e1@nixpkgs.nixlore.dev>
 In-Reply-To: <259762@nixpkgs.nixlore.dev>
 References: <259762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259762/commits/650b953b72d4ca3013e81a5a5cfc0760f09ed1af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259762/commits/585fb3d7f1e182f0f54e1d7254734d1ed4cac5d9
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it is incompatible with urllib3 2.0.0
 ---
- pkgs/development/python-modules/keystoneauth1/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/preshed/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/keystoneauth1/default.nix b/pkgs/development/python-modules/keystoneauth1/default.nix
-index 504cc8ee4c66..134f5af0632f 100644
---- a/pkgs/development/python-modules/keystoneauth1/default.nix
-+++ b/pkgs/development/python-modules/keystoneauth1/default.nix
-@@ -62,8 +62,11 @@ buildPythonPackage rec {
-     testtools
-   ];
+diff --git a/pkgs/development/python-modules/preshed/default.nix b/pkgs/development/python-modules/preshed/default.nix
+index b253525aacd1..e0d37c51a2b1 100644
+--- a/pkgs/development/python-modules/preshed/default.nix
++++ b/pkgs/development/python-modules/preshed/default.nix
+@@ -11,14 +11,14 @@
  
-+  # test_keystoneauth_betamax_fixture is incompatible with urllib3 2.0.0
-+  # https://bugs.launchpad.net/keystoneauth/+bug/2020112
-   checkPhase = ''
--    stestr run
-+    stestr run \
-+      -E "keystoneauth1.tests.unit.test_betamax_fixture.TestBetamaxFixture.test_keystoneauth_betamax_fixture"
-   '';
+ buildPythonPackage rec {
+   pname = "preshed";
+-  version = "3.0.8";
++  version = "3.0.9";
+   format = "setuptools";
  
-   pythonImportsCheck = [ "keystoneauth1" ];
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-bHTHAHiAm/3doXvpZIPEHQbXF5NLB8q3khAR2BdYs1c=";
++    hash = "sha256-chhjxSRP/NJlGtCSiVGix8d7EC9OEaJRrYXTfudiFmA=";
+   };
+ 
+   nativeBuildInputs = [
