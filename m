@@ -1,79 +1,87 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] python311Packages.pydal: disable failing tests
-Date: Sun, 08 Oct 2023 13:12:29 +0000
-Message-ID: <259762.patch.f38d4876e0c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] python311Packages.python-ulid: init at 2.2.0
+Date: Sun, 08 Oct 2023 13:12:30 +0000
+Message-ID: <259762.patch.21aa8c0b7e25@nixpkgs.nixlore.dev>
 In-Reply-To: <259762@nixpkgs.nixlore.dev>
 References: <259762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259762/commits/f38d4876e0c1f9e06679641e04ed880144f51485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259762/commits/21aa8c0b7e254340afb5cae96c3ec66704bb780f
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pydal/default.nix          | 38 +++++++++----------
- 1 file changed, 19 insertions(+), 19 deletions(-)
+ .../python-modules/python-ulid/default.nix    | 48 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/development/python-modules/python-ulid/default.nix
 
-diff --git a/pkgs/development/python-modules/pydal/default.nix b/pkgs/development/python-modules/pydal/default.nix
-index 2e84d0305da2..18fd4dc70b4a 100644
---- a/pkgs/development/python-modules/pydal/default.nix
-+++ b/pkgs/development/python-modules/pydal/default.nix
-@@ -1,7 +1,7 @@
- { lib
- , buildPythonPackage
- , fetchPypi
--, python
+diff --git a/pkgs/development/python-modules/python-ulid/default.nix b/pkgs/development/python-modules/python-ulid/default.nix
+new file mode 100644
+index 000000000000..db1456dc3186
+--- /dev/null
++++ b/pkgs/development/python-modules/python-ulid/default.nix
+@@ -0,0 +1,48 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pythonOlder
++, hatch-fancy-pypi-readme
++, hatch-vcs
++, hatchling
++, freezegun
 +, pytestCheckHook
- , pythonOlder
- , setuptools
- }:
-@@ -18,29 +18,29 @@ buildPythonPackage rec {
-     hash = "sha256-EEeKYeYnxbjLdpH39+v3IQhFSFMWST0310DCl/ttGEU=";
-   };
- 
--  postPatch = ''
--    # this test has issues with an import statement
--    # rm tests/tags.py
--    sed -i '/from .tags import/d' tests/__init__.py
--
--    # this assertion errors without obvious reason
--    sed -i '/self.assertEqual(csv0, str(r4))/d' tests/caching.py
--
--    # some sql tests fail against sqlite engine
--    sed -i '/from .sql import/d' tests/__init__.py
--  '';
--
-   nativeBuildInputs = [
-     setuptools
-   ];
- 
--  pythonImportsCheck = [ "pydal" ];
++}:
++
++buildPythonPackage rec {
++  pname = "python-ulid";
++  version = "2.2.0";
++  pyproject = true;
++
++  disabled = pythonOlder "3.9";
++
++  src = fetchFromGitHub {
++    owner = "mdomke";
++    repo = "python-ulid";
++    rev = "refs/tags/${version}";
++    hash = "sha256-d5jCPxWUOfw/OCtbA9Db9+s1D5DAdL+vbPR8zavgbbo=";
++  };
++
++  env.SETUPTOOLS_SCM_PRETEND_VERSION = version;
++
++  nativeBuildInputs = [
++    hatch-fancy-pypi-readme
++    hatch-vcs
++    hatchling
++  ];
++
 +  nativeCheckInputs = [
++    freezegun
 +    pytestCheckHook
 +  ];
 +
-+  pytestFlagsArray = [
-+    "tests/*.py"
-+    # these tests already seem to be broken on the upstream
-+    "--deselect=tests/nosql.py::TestFields::testRun"
-+    "--deselect=tests/nosql.py::TestSelect::testGroupByAndDistinct"
-+    "--deselect=tests/nosql.py::TestExpressions::testOps"
-+    "--deselect=tests/nosql.py::TestExpressions::testRun"
-+    "--deselect=tests/nosql.py::TestImportExportUuidFields::testRun"
-+    "--deselect=tests/nosql.py::TestConnection::testRun"
-+    "--deselect=tests/validation.py::TestValidateAndInsert::testRun"
-+    "--deselect=tests/validation.py::TestValidateUpdateInsert::testRun"
-+    "--deselect=tests/validators.py::TestValidators::test_IS_IN_DB"
-+  ];
++  pythonImportsCheck = [ "ulid" ];
++
++  meta = with lib; {
++    description = "ULID implementation for Python";
++    homepage = "https://github.com/mdomke/python-ulid";
++    changelog = "https://github.com/mdomke/python-ulid/blob/${src.rev}/CHANGELOG.rst";
++    license = licenses.mit;
++    maintainers = with maintainers; [ natsukium ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 54114f0cd441..a7b69b82d470 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10738,6 +10738,8 @@ self: super: with self; {
  
--  checkPhase = ''
--    runHook preCheck
--    ${python.interpreter} -m unittest tests
--    runHook postCheck
--  '';
-+  pythonImportsCheck = ["pydal"];
+   python-uinput = callPackage ../development/python-modules/python-uinput { };
  
-   meta = with lib; {
-     description = "Python Database Abstraction Layer";
++  python-ulid = callPackage ../development/python-modules/python-ulid { };
++
+   python-unshare = callPackage ../development/python-modules/python-unshare { };
+ 
+   python-utils = callPackage ../development/python-modules/python-utils { };
