@@ -1,74 +1,42 @@
-From: "rewine" <luhongxu@deepin.org>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] wayfirePlugins.wayfire-plugins-extra: 0.7.5 -> 0.8.0
-Date: Sun, 08 Oct 2023 12:27:18 +0000
-Message-ID: <259755.patch.14ab9be9bbf7@nixpkgs.nixlore.dev>
-In-Reply-To: <259755@nixpkgs.nixlore.dev>
-References: <259755@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.pydiscovergy: 2.0.3 -> 2.0.4
+Date: Sun, 08 Oct 2023 12:34:22 +0000
+Message-ID: <259756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259755/commits/14ab9be9bbf7fa87ff852f3acc20cae8fe8df4bb
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259756
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../wayfire/wayfire-plugins-extra.nix           | 17 +++++++++++++++--
- 1 file changed, 15 insertions(+), 2 deletions(-)
+Diff: https://github.com/jpbede/pydiscovergy/compare/refs/tags/2.0.3...2.0.4
 
-diff --git a/pkgs/applications/window-managers/wayfire/wayfire-plugins-extra.nix b/pkgs/applications/window-managers/wayfire/wayfire-plugins-extra.nix
-index 110fcfe75ff8..965266444369 100644
---- a/pkgs/applications/window-managers/wayfire/wayfire-plugins-extra.nix
-+++ b/pkgs/applications/window-managers/wayfire/wayfire-plugins-extra.nix
-@@ -1,6 +1,7 @@
- { stdenv
- , lib
- , fetchFromGitHub
-+, fetchpatch
- , meson
- , ninja
- , pkg-config
-@@ -8,22 +9,32 @@
- , wf-config
- , gtkmm3
- , gtk-layer-shell
-+, libevdev
-+, libinput
- , libxkbcommon
- , xcbutilwm
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "wayfire-plugins-extra";
--  version = "0.7.5";
-+  version = "0.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "WayfireWM";
-     repo = "wayfire-plugins-extra";
-     rev = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-hnsRwIrl0+pRKhRlrF/Wdlu6HkzLfYukGk4Hzx3wNeo=";
-+    hash = "sha256-OVyP1AgZ1d9DXFkbHnROwtSQIquEX5ccVIkcmCdDZtA=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "check-dependency-libevdev.patch";
-+      url = "https://github.com/WayfireWM/wayfire-plugins-extra/commit/f3bbf1fcbafd28016e36be7a5043bd82574ac9e4.patch";
-+      hash = "sha256-8X1lpf8H8NuA845cIslahKDQKW/IA/KiMExU4Snk72o=";
-+    })
-+  ];
-+
-   postPatch = ''
-     substituteInPlace metadata/meson.build \
-       --replace "wayfire.get_variable(pkgconfig: 'metadatadir')" "join_paths(get_option('prefix'), 'share/wayfire/metadata')"
-@@ -38,6 +49,8 @@ stdenv.mkDerivation (finalAttrs: {
-   buildInputs = [
-     wayfire
-     wf-config
-+    libevdev
-+    libinput
-     libxkbcommon
-     xcbutilwm
-     gtkmm3
+Changelog: https://github.com/jpbede/pydiscovergy/releases/tag/2.0.4
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/259756
+base-commit: dfdc60c3b2db0e49957c0351cc36e37d041bf376
