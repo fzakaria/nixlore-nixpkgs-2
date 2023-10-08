@@ -1,38 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clipboard-jh: 0.8.1 -> 0.8.3
-Date: Sun, 08 Oct 2023 02:58:32 +0000
-Message-ID: <259676.patch.94d47258849d@nixpkgs.nixlore.dev>
-In-Reply-To: <259676@nixpkgs.nixlore.dev>
-References: <259676@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] uiua: 0.0.16 -> 0.0.17
+Date: Sun, 08 Oct 2023 02:59:56 +0000
+Message-ID: <259677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259676/commits/94d47258849d539ee3007ac55cafe58dc8991037
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259677
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/clipboard-jh/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
+Changelog: https://github.com/uiua-lang/uiua/releases/tag/0.0.17
 
-diff --git a/pkgs/tools/misc/clipboard-jh/default.nix b/pkgs/tools/misc/clipboard-jh/default.nix
-index fe4f18eea8d2..1c9ccfe41b1b 100644
---- a/pkgs/tools/misc/clipboard-jh/default.nix
-+++ b/pkgs/tools/misc/clipboard-jh/default.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "clipboard-jh";
--  version = "0.8.1";
-+  version = "0.8.3";
- 
-   src = fetchFromGitHub {
-     owner = "Slackadays";
-     repo = "clipboard";
-     rev = version;
--    hash = "sha256-UlN2BjtzS54oImAGM2Kl+j/LwfAyDXtbEMhsijBh/yg=";
-+    hash = "sha256-G0zOr56dR9rmymQ9MwPNnMZ2LZuuz4NiswRQIvdS9MY=";
-   };
- 
-   postPatch = ''
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/259677
+base-commit: 26a7cb60c57b9802da3eca617945feb04ef05fb5
