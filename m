@@ -1,17 +1,15 @@
-From: "LudovicoPiero" <LudovicoPiero@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] armcord: 3.2.4 -> 3.2.4-libwebp
-Date: Sun, 08 Oct 2023 09:07:57 +0000
-Message-ID: <259594.r1663192332@nixpkgs.nixlore.dev>
-In-Reply-To: <259594@nixpkgs.nixlore.dev>
-References: <259594@nixpkgs.nixlore.dev>
+Subject: Re: nautilus-open-any-terminal appears not to create relevant schemas
+Date: Sun, 08 Oct 2023 09:09:13 +0000
+Message-ID: <259586.c1751970776@nixpkgs.nixlore.dev>
+In-Reply-To: <259586@nixpkgs.nixlore.dev>
+References: <259586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259594#pullrequestreview-1663192332
-X-GitHub-Login: LudovicoPiero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259586#issuecomment-1751970776
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: LudovicoPiero <LudovicoPiero@users.noreply.github.com>
+can confirm as well, but I do not know the fix for it...
