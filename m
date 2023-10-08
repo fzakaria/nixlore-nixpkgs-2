@@ -1,29 +1,19 @@
 From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.catboost: 1.0.5 -> 1.2.2; build with cmake
-Date: Sun, 08 Oct 2023 04:16:05 +0000
-Message-ID: <235226.c1751915128@nixpkgs.nixlore.dev>
+Date: Sun, 08 Oct 2023 04:17:56 +0000
+Message-ID: <235226.r1663153697@nixpkgs.nixlore.dev>
 In-Reply-To: <235226@nixpkgs.nixlore.dev>
 References: <235226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235226#issuecomment-1751915128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235226#pullrequestreview-1663153697
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 235226` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages marked as broken and skipped:
+LGTM
 
-- python310Packages.shap
-- python310Packages.shap.dist
-
-  6 packages built:
-
-- catboost
-- catboost.dev
-- python310Packages.catboost
-- python310Packages.catboost.dist
-- python311Packages.catboost
-- python311Packages.catboost.dist
+Reviewed-by: veprbl <veprbl@users.noreply.github.com>
