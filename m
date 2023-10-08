@@ -1,106 +1,15 @@
-From: "Ryan Lahfa" <masterancpp@gmail.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] Merge pull request #252766 from Ma27/systemctl-edit-runtime-suggest
-Date: Sun, 08 Oct 2023 13:13:22 +0000
-Message-ID: <259762.patch.2ab7fc113d5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] Merge master into staging-next
+Date: Sun, 08 Oct 2023 13:13:23 +0000
+Message-ID: <259762.patch.bd2b03a095d2@nixpkgs.nixlore.dev>
 In-Reply-To: <259762@nixpkgs.nixlore.dev>
 References: <259762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259762/commits/2ab7fc113d5bf8d6fbbe70bec2b1838111828958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259762/commits/bd2b03a095d214a56cb00f9fa4c1c8d308c4296d
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/systemd.nix                       | 11 +++++
- ...uggest-systemdctl-edit-runtime-on-sy.patch | 45 +++++++++++++++++++
- pkgs/os-specific/linux/systemd/default.nix    |  1 +
- 3 files changed, 57 insertions(+)
- create mode 100644 pkgs/os-specific/linux/systemd/0019-systemctl-edit-suggest-systemdctl-edit-runtime-on-sy.patch
-
-diff --git a/nixos/tests/systemd.nix b/nixos/tests/systemd.nix
-index 3c36291b733d..5a1c4b67f221 100644
---- a/nixos/tests/systemd.nix
-+++ b/nixos/tests/systemd.nix
-@@ -76,6 +76,17 @@ import ./make-test-python.nix ({ pkgs, ... }: {
-     # wait for user services
-     machine.wait_for_unit("default.target", "alice")
- 
-+    with subtest("systemctl edit suggests --runtime"):
-+        # --runtime is suggested when using `systemctl edit`
-+        ret, out = machine.execute("systemctl edit testservice1.service 2>&1")
-+        assert ret == 1
-+        assert out.rstrip("\n") == "The unit-directory '/etc/systemd/system' is read-only on NixOS, so it's not possible to edit system-units directly. Use 'systemctl edit --runtime' instead."
-+        # editing w/o `--runtime` is possible for user-services, however
-+        # it's not possible because we're not in a tty when grepping
-+        # (i.e. hacky way to ensure that the error from above doesn't appear here).
-+        _, out = machine.execute("systemctl --user edit testservice2.service 2>&1")
-+        assert out.rstrip("\n") == "Cannot edit units if not on a tty."
-+
-     # Regression test for https://github.com/NixOS/nixpkgs/issues/105049
-     with subtest("systemd reads timezone database in /etc/zoneinfo"):
-         timer = machine.succeed("TZ=UTC systemctl show --property=TimersCalendar oncalendar-test.timer")
-diff --git a/pkgs/os-specific/linux/systemd/0019-systemctl-edit-suggest-systemdctl-edit-runtime-on-sy.patch b/pkgs/os-specific/linux/systemd/0019-systemctl-edit-suggest-systemdctl-edit-runtime-on-sy.patch
-new file mode 100644
-index 000000000000..dd9af6738c4e
---- /dev/null
-+++ b/pkgs/os-specific/linux/systemd/0019-systemctl-edit-suggest-systemdctl-edit-runtime-on-sy.patch
-@@ -0,0 +1,45 @@
-+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-+From: Maximilian Bosch <maximilian@mbosch.me>
-+Date: Fri, 1 Sep 2023 09:57:02 +0200
-+Subject: [PATCH] systemctl-edit: suggest `systemdctl edit --runtime` on system
-+ scope
-+
-+This is a NixOS-specific change. When trying to modify a unit with
-+`systemctl edit` on NixOS, it'll fail with "Read-only file system":
-+
-+    $ systemctl edit libvirtd
-+    Failed to open "/etc/systemd/system/libvirtd.service.d/.#override.conffa9825a0c9a249eb": Read-only file system
-+
-+This is because `/etc/systemd/system` is a symlink into the store. In
-+fact, I'd consider this a feature rather than a bug since this ensures I
-+don't introduce state imperatively.
-+
-+However, people wrongly assume that it's not possible to edit units
-+ad-hoc and re-deploy their system for quick&dirty debugging where this
-+would be absolutely fine (and doable with `--runtime` which adds a
-+transient and non-persistent unit override in `/run`).
-+
-+To make sure that people learn about it quicker, this patch
-+throws an error which suggests using `--runtime` when running
-+`systemctl edit` on the system scope.
-+
-+For the user scope this isn't needed because user-level unit overrides
-+are written into `$XDG_CONFIG_HOME/systemd/user`.
-+---
-+ src/systemctl/systemctl-edit.c | 3 +++
-+ 1 file changed, 3 insertions(+)
-+
-+diff --git a/src/systemctl/systemctl-edit.c b/src/systemctl/systemctl-edit.c
-+index e3f25d52d5..81c9c6f6b7 100644
-+--- a/src/systemctl/systemctl-edit.c
-++++ b/src/systemctl/systemctl-edit.c
-+@@ -323,6 +323,9 @@ int verb_edit(int argc, char *argv[], void *userdata) {
-+         sd_bus *bus;
-+         int r;
-+ 
-++        if (!arg_runtime && arg_runtime_scope == RUNTIME_SCOPE_SYSTEM)
-++                return log_error_errno(SYNTHETIC_ERRNO(EINVAL), "The unit-directory '/etc/systemd/system' is read-only on NixOS, so it's not possible to edit system-units directly. Use 'systemctl edit --runtime' instead.");
-++
-+         if (!on_tty())
-+                 return log_error_errno(SYNTHETIC_ERRNO(EINVAL), "Cannot edit units if not on a tty.");
-+ 
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index 5e95ee86898d..260255c7bd8c 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -201,6 +201,7 @@ stdenv.mkDerivation (finalAttrs: {
-     ./0016-inherit-systemd-environment-when-calling-generators.patch
-     ./0017-core-don-t-taint-on-unmerged-usr.patch
-     ./0018-tpm2_context_init-fix-driver-name-checking.patch
-+    ./0019-systemctl-edit-suggest-systemdctl-edit-runtime-on-sy.patch
-   ] ++ lib.optional stdenv.hostPlatform.isMusl (
-     let
-       oe-core = fetchzip {
+[nixlore: commit bd2b03a095d214a56cb00f9fa4c1c8d308c4296d is a merge and has no patch of its own.]
