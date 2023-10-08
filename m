@@ -1,19 +1,15 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lnd: 0.16.3-beta -> 0.17.0-beta
-Date: Sun, 08 Oct 2023 03:54:00 +0000
-Message-ID: <259548.c1751911470@nixpkgs.nixlore.dev>
-In-Reply-To: <259548@nixpkgs.nixlore.dev>
-References: <259548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Kernel updates for 2023-10-07
+Date: Sun, 08 Oct 2023 05:52:39 +0000
+Message-ID: <259451.merged.1696744359@nixpkgs.nixlore.dev>
+In-Reply-To: <259451@nixpkgs.nixlore.dev>
+References: <259451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259548#issuecomment-1751911470
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259451
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I'd note that it did seems to fail building for me
-> 
-> Can you post the build log? It went just fine in the Nix CI.
-
-seems it works now, no idea what caused it not to ¯\\_(ツ)_/¯
+Merged into master as 7c12f9d7ab68bfb3ef98a18dde0e4cb4969a8d0b.
