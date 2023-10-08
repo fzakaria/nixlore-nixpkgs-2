@@ -1,31 +1,31 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/33] postgresql16Packages.rum: fix build on darwin
-Date: Sun, 08 Oct 2023 09:06:02 +0000
-Message-ID: <259734.patch.ac7d7f10a7fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/33] postgresql16Packages.tsearch-extras: fix build on darwin
+Date: Sun, 08 Oct 2023 09:06:03 +0000
+Message-ID: <259734.patch.baedf9c0b8c3@nixpkgs.nixlore.dev>
 In-Reply-To: <259734@nixpkgs.nixlore.dev>
 References: <259734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259734/commits/ac7d7f10a7fb7f460ac5a00b6de7e1ac77d3fdd1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259734/commits/baedf9c0b8c371e9c1fb0300463969b33b6eaab2
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/sql/postgresql/ext/rum.nix | 2 +-
+ pkgs/servers/sql/postgresql/ext/tsearch_extras.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/sql/postgresql/ext/rum.nix b/pkgs/servers/sql/postgresql/ext/rum.nix
-index 8edd9a2fb47b..0fb6635529ae 100644
---- a/pkgs/servers/sql/postgresql/ext/rum.nix
-+++ b/pkgs/servers/sql/postgresql/ext/rum.nix
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
-   makeFlags = [ "USE_PGXS=1" ];
+diff --git a/pkgs/servers/sql/postgresql/ext/tsearch_extras.nix b/pkgs/servers/sql/postgresql/ext/tsearch_extras.nix
+index 582451b3ba44..b42095acd715 100644
+--- a/pkgs/servers/sql/postgresql/ext/tsearch_extras.nix
++++ b/pkgs/servers/sql/postgresql/ext/tsearch_extras.nix
+@@ -14,7 +14,7 @@ stdenv.mkDerivation {
+   buildInputs = [ postgresql ];
  
    installPhase = ''
--    install -D -t $out/lib *.so
-+    install -D -t $out/lib *${postgresql.dlSuffix}
-     install -D -t $out/share/postgresql/extension *.control
-     install -D -t $out/share/postgresql/extension *.sql
+-    install -D tsearch_extras.so -t $out/lib/
++    install -D tsearch_extras${postgresql.dlSuffix} -t $out/lib/
+     install -D ./{tsearch_extras--1.0.sql,tsearch_extras.control} -t $out/share/postgresql/extension
    '';
+ 
