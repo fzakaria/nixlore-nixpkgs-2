@@ -1,19 +1,27 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "tchinmai7" <tchinmai7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] goodhosts: init at v1.1.1
-Date: Sun, 08 Oct 2023 03:21:20 +0000
-Message-ID: <256548.r1663149660@nixpkgs.nixlore.dev>
+Date: Sun, 08 Oct 2023 03:27:53 +0000
+Message-ID: <256548.c1751907429@nixpkgs.nixlore.dev>
 In-Reply-To: <256548@nixpkgs.nixlore.dev>
 References: <256548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256548#pullrequestreview-1663149660
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256548#issuecomment-1751907429
+X-GitHub-Login: tchinmai7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This looks like a upstream bug to me, okay if I revert to v1.1.0?
+
+On Oct 7, 2023, at 8:21 PM, Christina Sørensen ***@***.***> wrote:
+
+﻿
+
+@cafkafk commented on this pull request.
+
 fails to build for me:
-```
+
 ❯ nix log /nix/store/y0988yjvgr9hnzcfcrlaicpp4329am29-goodhosts-1.1.1.drv
 warning: The interpretation of store paths arguments ending in `.drv` recently changed. If this command is now failing try again with '/nix/store/y0988yjvgr9hnzcfcrlaicpp4329am29-goodhosts-1.1.1.drv^*'
 @nix { "action": "setPhase", "phase": "unpackPhase" }
@@ -30,21 +38,24 @@ configuring
 building
 Building subPackage .
 go: inconsistent vendoring in /build/source:
-        github.com/goodhosts/hostsfile@v0.1.2: is explicitly required in go.mod, but not marked as explicit in vendor/modules.txt
-        github.com/olekukonko/tablewriter@v0.0.4: is explicitly required in go.mod, but not marked as explicit in vendor/modules.txt
-        github.com/sirupsen/logrus@v1.4.2: is explicitly required in go.mod, but not marked as explicit in vendor/modules.txt
-        github.com/t-tomalak/logrus-easy-formatter@v0.0.0-20190827215021-c074f06c5816: is explicitly required in go.mod, but not marked as explicit in vend>
-        github.com/urfave/cli/v2@v2.1.1: is explicitly required in go.mod, but not marked as explicit in vendor/modules.txt
-        github.com/asaskevich/govalidator@v0.0.0-20210307081110-f21760c49a8d: is explicitly required in go.mod, but not marked as explicit in vendor/module>
-        github.com/cpuguy83/go-md2man/v2@v2.0.0-20190314233015-f79a8a8ca69d: is explicitly required in go.mod, but not marked as explicit in vendor/modules>
-        github.com/dimchansky/utfbom@v1.1.1: is explicitly required in go.mod, but not marked as explicit in vendor/modules.txt
-        github.com/konsorten/go-windows-terminal-sequences@v1.0.1: is explicitly required in go.mod, but not marked as explicit in vendor/modules.txt
-        github.com/mattn/go-runewidth@v0.0.7: is explicitly required in go.mod, but not marked as explicit in vendor/modules.txt
-        github.com/russross/blackfriday/v2@v2.0.1: is explicitly required in go.mod, but not marked as explicit in vendor/modules.txt
-        github.com/shurcooL/sanitized_anchor_name@v1.0.0: is explicitly required in go.mod, but not marked as explicit in vendor/modules.txt
-        golang.org/x/sys@v0.0.0-20190422165155-953cdadca894: is explicitly required in go.mod, but not marked as explicit in vendor/modules.txt
+        ***@***.***: is explicitly required in go.mod, but not marked as explicit in vendor/modules.txt
+        ***@***.***: is explicitly required in go.mod, but not marked as explicit in vendor/modules.txt
+        ***@***.***: is explicitly required in go.mod, but not marked as explicit in vendor/modules.txt
+        ***@***.***: is explicitly required in go.mod, but not marked as explicit in vend>
+        ***@***.***: is explicitly required in go.mod, but not marked as explicit in vendor/modules.txt
+        ***@***.***: is explicitly required in go.mod, but not marked as explicit in vendor/module>
+        ***@***.***: is explicitly required in go.mod, but not marked as explicit in vendor/modules>
+        ***@***.***: is explicitly required in go.mod, but not marked as explicit in vendor/modules.txt
+        ***@***.***: is explicitly required in go.mod, but not marked as explicit in vendor/modules.txt
+        ***@***.***: is explicitly required in go.mod, but not marked as explicit in vendor/modules.txt
+        ***@***.***: is explicitly required in go.mod, but not marked as explicit in vendor/modules.txt
+        ***@***.***: is explicitly required in go.mod, but not marked as explicit in vendor/modules.txt
+        ***@***.***: is explicitly required in go.mod, but not marked as explicit in vendor/modules.txt
 
         To ignore the vendor directory, use -mod=readonly or -mod=mod.
         To sync the vendor directory, run:
                 go mod vendor
-```
+
+—
+Reply to this email directly, view it on GitHub<https://urldefense.com/v3/__https://github.com/NixOS/nixpkgs/pull/256548*pullrequestreview-1663149660__;Iw!!GjvTz_vk!V5K09mDMcPUwAC5_znVlCyYGqkH_-jrqkdhI56BRCPUdQSHR3-gG9cjO9FjJRGHowrWfhjvsNOOYNXSHgDo8Lwg$>, or unsubscribe<https://urldefense.com/v3/__https://github.com/notifications/unsubscribe-auth/AQXLJLP2USWCVNPVSWVFDVLX6IL3ZAVCNFSM6AAAAAA5B55WEGVHI2DSMVQWIX3LMV43YUDVNRWFEZLROVSXG5CSMV3GSZLXHMYTMNRTGE2DSNRWGA__;!!GjvTz_vk!V5K09mDMcPUwAC5_znVlCyYGqkH_-jrqkdhI56BRCPUdQSHR3-gG9cjO9FjJRGHowrWfhjvsNOOYNXSHhVpQnds$>.
+You are receiving this because you modified the open/close state.Message ID: ***@***.***>
