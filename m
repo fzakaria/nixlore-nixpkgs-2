@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_vscode-extensions.asvetliakov.vscode-neovim?= =?utf-8?q?_0.0.97_=E2=86=92_0.6.1?=
-Date: Sun, 08 Oct 2023 01:51:25 +0000
-Message-ID: <258498.closed.1696729885@nixpkgs.nixlore.dev>
-In-Reply-To: <258498@nixpkgs.nixlore.dev>
-References: <258498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cassandra: use cassandra_4
+Date: Sun, 08 Oct 2023 04:51:50 +0000
+Message-ID: <258207.c1751920483@nixpkgs.nixlore.dev>
+In-Reply-To: <258207@nixpkgs.nixlore.dev>
+References: <258207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258498
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258207#issuecomment-1751920483
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2731
