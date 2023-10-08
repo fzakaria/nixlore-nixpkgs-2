@@ -1,40 +1,15 @@
-From: "Lily Foster" <lily@lily.flowers>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] python3Packages.gst-python: 1.22.5 -> 1.22.6
-Date: Sun, 08 Oct 2023 13:12:59 +0000
-Message-ID: <259762.patch.f03716c59e3d@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] Merge master into staging-next
+Date: Sun, 08 Oct 2023 13:13:00 +0000
+Message-ID: <259762.patch.b31b0a50f656@nixpkgs.nixlore.dev>
 In-Reply-To: <259762@nixpkgs.nixlore.dev>
 References: <259762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259762/commits/f03716c59e3d143eaa0bfa0166e7b41635015fde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259762/commits/b31b0a50f656f813d0abac828734bd95b6981b27
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/gst-python/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/gst-python/default.nix b/pkgs/development/python-modules/gst-python/default.nix
-index efa4fba8513a..2f9ced5aec75 100644
---- a/pkgs/development/python-modules/gst-python/default.nix
-+++ b/pkgs/development/python-modules/gst-python/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "gst-python";
--  version = "1.22.5";
-+  version = "1.22.6";
- 
-   format = "other";
- 
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
- 
-   src = fetchurl {
-     url = "${meta.homepage}/src/gst-python/${pname}-${version}.tar.xz";
--    hash = "sha256-vwUjJBXPYBgUKuUd07iXu3NDJoe1zheGv0btximM5bA=";
-+    hash = "sha256-Ud4tbROxLOCV6sl8C5TuWcKuujcSu3Rit4xNV93hdsU=";
-   };
- 
-   # Python 2.x is not supported.
+[nixlore: commit b31b0a50f656f813d0abac828734bd95b6981b27 is a merge and has no patch of its own.]
