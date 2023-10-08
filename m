@@ -1,19 +1,15 @@
-From: "e1mo" <e1mo@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bird: 2.13.1 -> 2.14
-Date: Sun, 08 Oct 2023 17:11:04 +0000
-Message-ID: <259602.r1663386715@nixpkgs.nixlore.dev>
-In-Reply-To: <259602@nixpkgs.nixlore.dev>
-References: <259602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] minimal-bootstrap.gcc-latest: init at 13.2.0
+Date: Sun, 08 Oct 2023 17:24:16 +0000
+Message-ID: <259666.c1752110906@nixpkgs.nixlore.dev>
+In-Reply-To: <259666@nixpkgs.nixlore.dev>
+References: <259666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259602#pullrequestreview-1663386715
-X-GitHub-Login: e1mo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259666#issuecomment-1752110906
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Seems to be working without any problems on a few of my OSPF nodes.
-
-Reviewed-by: e1mo <e1mo@users.noreply.github.com>
+@emilytrau I don't mind if you just self-merge these things because the stuff I cared about we agreed to return to afterwards.
