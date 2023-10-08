@@ -1,15 +1,17 @@
-From: "dacioromero" <dacioromero@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] gnome-feeds: 0.16.2 -> 2.2.0
-Date: Mon, 18 Sep 2023 19:07:17 +0000
-Message-ID: <217060.reopened.1695064037@nixpkgs.nixlore.dev>
-In-Reply-To: <217060@nixpkgs.nixlore.dev>
-References: <217060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh: set environment variables in zshenv instead of zprofile
+Date: Sun, 08 Oct 2023 00:55:52 +0000
+Message-ID: <217205.c1751879998@nixpkgs.nixlore.dev>
+In-Reply-To: <217205@nixpkgs.nixlore.dev>
+References: <217205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217060
-X-GitHub-Login: dacioromero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217205#issuecomment-1751879998
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/home-manager-not-setting-sessionvariables-or-shellaliases/33947/2
