@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eksctl: 0.160.0 -> 0.161.0
-Date: Sun, 08 Oct 2023 11:15:03 +0000
-Message-ID: <259750.patch.1af1392dbf9b@nixpkgs.nixlore.dev>
-In-Reply-To: <259750@nixpkgs.nixlore.dev>
-References: <259750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shared-mime-info: 2.2 -> 2.3
+Date: Sun, 08 Oct 2023 11:30:22 +0000
+Message-ID: <259727.r1663221957@nixpkgs.nixlore.dev>
+In-Reply-To: <259727@nixpkgs.nixlore.dev>
+References: <259727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259750/commits/1af1392dbf9ba7ca21e9007796b0db8804245a06
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259727#pullrequestreview-1663221957
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ek/eksctl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ek/eksctl/package.nix b/pkgs/by-name/ek/eksctl/package.nix
-index 8b26b891829f..91f98463a85c 100644
---- a/pkgs/by-name/ek/eksctl/package.nix
-+++ b/pkgs/by-name/ek/eksctl/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "eksctl";
--  version = "0.160.0";
-+  version = "0.161.0";
- 
-   src = fetchFromGitHub {
-     owner = "weaveworks";
-     repo = pname;
-     rev = version;
--    hash = "sha256-fhsv4iiUO69TenK4MIGfQcVCBeYkKBcAEVZJPoNAixk=";
-+    hash = "sha256-hlHwzZ0U3G6IGJjeHZPlO2+thJ1UKxHhRb28EQ39pZk=";
-   };
- 
--  vendorHash = "sha256-LiRzPJ7DBV0gsE9pJQ18l2grgk2WLkD8i83Fvr9asMM=";
-+  vendorHash = "sha256-9rT2zkgwxDQlxTWF1zHpYOOI7uK5Q/GYFWIrKgP2GaQ=";
- 
-   doCheck = false;
- 
+Reviewed-by: mimame <mimame@users.noreply.github.com>
