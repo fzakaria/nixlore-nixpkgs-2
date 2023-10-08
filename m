@@ -1,15 +1,15 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildNpmPackage: support makeWrapperArgs
-Date: Sun, 08 Oct 2023 09:38:34 +0000
-Message-ID: <258384.merged.1696757914@nixpkgs.nixlore.dev>
-In-Reply-To: <258384@nixpkgs.nixlore.dev>
-References: <258384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] transmission: sent a warning and alias it to transmission_3
+Date: Sun, 08 Oct 2023 10:19:09 +0000
+Message-ID: <258058.c1751986254@nixpkgs.nixlore.dev>
+In-Reply-To: <258058@nixpkgs.nixlore.dev>
+References: <258058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258058#issuecomment-1751986254
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d090cd9af4c1b5db84e5f19052dcb1c24497a434.
+Just fixed evaluation from the rebase in the last force push. I think I'll come back to this later, and I'll give upstream a chance to respond to the issues presented to them, and suggest a solution afterwards.
