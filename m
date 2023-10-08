@@ -1,47 +1,41 @@
-From: "figsoda" <figsoda@pm.me>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-mit: 5.12.155 -> 5.12.156
-Date: Sun, 08 Oct 2023 18:38:16 +0000
-Message-ID: <259816.patch.0451fa5cf582@nixpkgs.nixlore.dev>
-In-Reply-To: <259816@nixpkgs.nixlore.dev>
-References: <259816@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] celeste: 0.5.8 -> 0.7.0
+Date: Sun, 08 Oct 2023 18:40:33 +0000
+Message-ID: <259817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259816/commits/0451fa5cf582f060b0106c11fce8b3010d466cda
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259817
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/PurpleBooth/git-mit/compare/v5.12.155...v5.12.156
+## Description of changes
+Diff: https://github.com/hwittenborn/celeste/compare/v0.5.8...v0.7.0
 
-Changelog: https://github.com/PurpleBooth/git-mit/releases/tag/v5.12.156
+Changelog: https://github.com/hwittenborn/celeste/blob/v0.7.0/CHANGELOG.md
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/version-management/git-mit/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/version-management/git-mit/default.nix b/pkgs/applications/version-management/git-mit/default.nix
-index 7e7de848ecad..e2d185b97f29 100644
---- a/pkgs/applications/version-management/git-mit/default.nix
-+++ b/pkgs/applications/version-management/git-mit/default.nix
-@@ -10,7 +10,7 @@
- }:
- 
- let
--  version = "5.12.155";
-+  version = "5.12.156";
- in
- rustPlatform.buildRustPackage {
-   pname = "git-mit";
-@@ -20,10 +20,10 @@ rustPlatform.buildRustPackage {
-     owner = "PurpleBooth";
-     repo = "git-mit";
-     rev = "v${version}";
--    hash = "sha256-Hz/FGPnrY3EqlVuSks82UO6/7uHGEgnGgTddFKnj3AQ=";
-+    hash = "sha256-AY+1zJsH4KgMiOfGDuNGxn5XmmYrWARapqiEZhckako=";
-   };
- 
--  cargoHash = "sha256-SiYj05OMUWn0hpJeMLEz846QQLTJuv4dtiSG/ow2yHI=";
-+  cargoHash = "sha256-Rz0bgSlvekay5c/TYCu8FJUN3xnXjVFMa0wcUB72nw8=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/259817
+base-commit: 398ccb45923cb2bb7129b359b2b863f218911e54
