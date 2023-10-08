@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] thunderbird-unwrapped: 115.3.0 -> 115.3.1
-Date: Sun, 08 Oct 2023 08:23:28 +0000
-Message-ID: <258441.merged.1696753408@nixpkgs.nixlore.dev>
-In-Reply-To: <258441@nixpkgs.nixlore.dev>
-References: <258441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildNpmPackage: support makeWrapperArgs
+Date: Sun, 08 Oct 2023 09:38:34 +0000
+Message-ID: <258384.merged.1696757914@nixpkgs.nixlore.dev>
+In-Reply-To: <258384@nixpkgs.nixlore.dev>
+References: <258384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258441
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258384
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as d1d85bb346a2e400c6d14f48a984fd313d2fdfd8.
+Merged into master as d090cd9af4c1b5db84e5f19052dcb1c24497a434.
