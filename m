@@ -1,20 +1,34 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: =?utf-8?q?Felix_Schr=C3=B6ter?= <dev@felschr.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.05] vscode-extensions.firefox-devtools.vscode-firefox-debug: 2.9.8 -> 2.9.10
-Date: Sun, 08 Oct 2023 06:56:20 +0000
-Message-ID: <259701@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.firefox-devtools.vscode-firefox-debug: 2.9.8 -> 2.9.10
+Date: Sun, 08 Oct 2023 06:56:21 +0000
+Message-ID: <259701.patch.72cfb4d99651@nixpkgs.nixlore.dev>
+In-Reply-To: <259701@nixpkgs.nixlore.dev>
+References: <259701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259701/commits/72cfb4d996514c59f18deb61b2da40f4d6bbb5fe
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.05`, triggered by a label in #258685.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit e026e949349d1ba66ee22f3330fb67ac36ba7046)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259701
-base-commit: 44ce07f95451f977cfef00bafa6103e0fa3f2d63
+ pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index 4c3738429089..69fb1fec48c7 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -1214,8 +1214,8 @@ let
+         mktplcRef = {
+           name = "vscode-firefox-debug";
+           publisher = "firefox-devtools";
+-          version = "2.9.8";
+-          sha256 = "sha256-MCL562FPgEfhUM1KH5LMl7BblbjIkQ4UEwB67RlO5Mk=";
++          version = "2.9.10";
++          sha256 = "sha256-xuvlE8L/qjOn8Qhkv9sutn/xRbwC9V/IIfEr4Ixm1vA=";
+         };
+         meta = {
+           changelog = "https://marketplace.visualstudio.com/items/firefox-devtools.vscode-firefox-debug/changelog";
