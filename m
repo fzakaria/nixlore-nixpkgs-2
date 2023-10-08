@@ -1,17 +1,15 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/30] rocm-related: 5.4.X -> 5.7.0
-Date: Sun, 08 Oct 2023 20:42:10 +0000
-Message-ID: <258328.c1752157125@nixpkgs.nixlore.dev>
-In-Reply-To: <258328@nixpkgs.nixlore.dev>
-References: <258328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openjdk21, openjfx21: init at 21
+Date: Sun, 08 Oct 2023 21:01:55 +0000
+Message-ID: <258507.c1752160793@nixpkgs.nixlore.dev>
+In-Reply-To: <258507@nixpkgs.nixlore.dev>
+References: <258507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258328#issuecomment-1752157125
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258507#issuecomment-1752160793
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You need to add all the top-level packages you renamed/moved around to https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/aliases.nix
-
-Done!
+@ofborg build openjdk21 openjfx21
