@@ -1,38 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] victoriametrics: 1.93.3 -> 1.93.5
-Date: Sun, 08 Oct 2023 01:35:59 +0000
-Message-ID: <259668.patch.57bca3b518ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] palemoon-bin: 32.4.0.1 -> 32.4.1
+Date: Sun, 08 Oct 2023 01:36:00 +0000
+Message-ID: <259668.patch.6eb53074e82e@nixpkgs.nixlore.dev>
 In-Reply-To: <259668@nixpkgs.nixlore.dev>
 References: <259668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259668/commits/57bca3b518adeb42695496cc46930fc1e912586b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259668/commits/6eb53074e82e6703f58faf0a9910c604d1df9c0a
 X-GitHub-Login: haruki7049
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/nosql/victoriametrics/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/browsers/palemoon/bin.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/servers/nosql/victoriametrics/default.nix b/pkgs/servers/nosql/victoriametrics/default.nix
-index 1dfad02606ac..95435b4ea776 100644
---- a/pkgs/servers/nosql/victoriametrics/default.nix
-+++ b/pkgs/servers/nosql/victoriametrics/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/applications/networking/browsers/palemoon/bin.nix b/pkgs/applications/networking/browsers/palemoon/bin.nix
+index a97d2b6ee81a..79020e18b9f3 100644
+--- a/pkgs/applications/networking/browsers/palemoon/bin.nix
++++ b/pkgs/applications/networking/browsers/palemoon/bin.nix
+@@ -14,12 +14,11 @@
+ , makeDesktopItem
+ , wrapGAppsHook
+ , testers
+-, palemoon-bin
+ }:
  
- buildGoModule rec {
-   pname = "VictoriaMetrics";
--  version = "1.93.3";
-+  version = "1.93.5";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "palemoon-bin";
+-  version = "32.4.0.1";
++  version = "32.4.1";
  
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-FR1EeRg9epVCnYF8QmyXGTdv3dITa3Cj50PAY500bJk=";
-+    hash = "sha256-AC3tQAgGHKl86MakfSWnFMX1Lr5r7RwZfomXtp5/oBs=";
+   src = fetchzip {
+     urls = [
+@@ -27,9 +26,9 @@ stdenv.mkDerivation (finalAttrs: {
+       "https://rm-us.palemoon.org/release/palemoon-${finalAttrs.version}.linux-x86_64-gtk${if withGTK3 then "3" else "2"}.tar.xz"
+     ];
+     hash = if withGTK3 then
+-      "sha256-kGt3pIgCjVeSD6UXRvj5w9opWrMx3q3B/Y0S55kKS08="
++      "sha256-c/rfnMpiLWqlNZppqPRNWXsgAQ1FofAdel5EFnK+mrY="
+     else
+-      "sha256-kNvUC/ir7TKjvKXYFoEDOPAY75CEgeixmEV1tuB/WIM=";
++      "sha256-27njFdqq2DUctlz/UOtH5tlOduQNpoapuCYS+48K9dk=";
    };
  
-   vendorHash = null;
+   preferLocalBuild = true;
+@@ -155,7 +154,7 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
+ 
+   passthru.tests.version = testers.testVersion {
+-    package = palemoon-bin;
++    package = finalAttrs.finalPackage;
+   };
+ 
+   meta = with lib; {
