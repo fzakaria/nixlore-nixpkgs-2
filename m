@@ -1,15 +1,16 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.05] rtthost: init at 0.20.0
-Date: Sun, 08 Oct 2023 05:58:23 +0000
-Message-ID: <259314.merged.1696744703@nixpkgs.nixlore.dev>
-In-Reply-To: <259314@nixpkgs.nixlore.dev>
-References: <259314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtthost: 0.20.0 -> 0.21.0
+Date: Sun, 08 Oct 2023 06:00:33 +0000
+Message-ID: <259396.c1751931068@nixpkgs.nixlore.dev>
+In-Reply-To: <259396@nixpkgs.nixlore.dev>
+References: <259396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259314
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259396#issuecomment-1751931068
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 44ce07f95451f977cfef00bafa6103e0fa3f2d63.
+Successfully created backport PR for `release-23.05`:
+- #259696
