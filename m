@@ -1,40 +1,72 @@
-From: "0b11stan" <0b11stan@users.noreply.github.com>
+From: "Tristan Pinaudeau" <tristan@tic.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] exegol: init at 4.3.1
-Date: Sun, 08 Oct 2023 15:51:14 +0000
-Message-ID: <259785@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] exegol: init at 4.3.1
+Date: Sun, 08 Oct 2023 15:51:15 +0000
+Message-ID: <259785.patch.d42c54bbb73b@nixpkgs.nixlore.dev>
+In-Reply-To: <259785@nixpkgs.nixlore.dev>
+References: <259785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259785/commits/d42c54bbb73b5f8af767a9b58ac1885414705311
 X-GitHub-Login: 0b11stan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-[Exegol](https://github.com/ThePorgs/Exegol/) is a community-driven hacking environment. Something like Kali Linux but based on containers (docker). It's used more and more by the french and international pentesting and infosec community.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Arne Keller <2012gdwu+github@posteo.de>
+Co-authored-by: Fabian Affolter <mail@fabian-affolter.ch>
+Co-authored-by: Janik <80165193+Janik-Haag@users.noreply.github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259785
-base-commit: 3361ace59392c4de25928e73bbb0772919787cb8
+ pkgs/by-name/ex/exegol/package.nix | 44 ++++++++++++++++++++++++++++++
+ 1 file changed, 44 insertions(+)
+ create mode 100644 pkgs/by-name/ex/exegol/package.nix
+
+diff --git a/pkgs/by-name/ex/exegol/package.nix b/pkgs/by-name/ex/exegol/package.nix
+new file mode 100644
+index 000000000000..033a46f0467e
+--- /dev/null
++++ b/pkgs/by-name/ex/exegol/package.nix
+@@ -0,0 +1,44 @@
++{
++  fetchPypi,
++  lib,
++  python3,
++}:
++python3.pkgs.buildPythonApplication rec {
++  pname = "Exegol";
++  version = "4.3.1";
++  format = "setuptools";
++
++  # Project has no unit tests
++  doCheck = false;
++
++  propagatedBuildInputs = with python3.pkgs; [
++    pyyaml
++    gitpython
++    docker
++    requests
++    rich
++    argcomplete
++  ];
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-cMbMmkG52A104iHVwe+6k1Fazi7fISeU/doWJqw5Whw=";
++  };
++
++  meta = with lib; {
++    description = "Fully featured and community-driven hacking environment";
++    longDescription = ''
++      Exegol is a community-driven hacking environment, powerful and yet
++      simple enough to be used by anyone in day to day engagements. Exegol is
++      the best solution to deploy powerful hacking environments securely,
++      easily, professionally. Exegol fits pentesters, CTF players, bug bounty
++      hunters, researchers, beginners and advanced users, defenders, from
++      stylish macOS users and corporate Windows pros to UNIX-like power users.
++    '';
++    homepage = "https://github.com/ThePorgs/Exegol";
++    changelog = "https://github.com/ThePorgs/Exegol/releases/tag/${version}";
++    license = licenses.gpl3Only;
++    mainProgram = "exegol";
++    maintainers = with maintainers; [ _0b11stan ];
++  };
++}
