@@ -1,38 +1,50 @@
-From: "haruki7049" <haruki7049@users.noreply.github.com>
+From: "haruki7049" <tontonkirikiri@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] udev-gothic: init at 1.3.1
-Date: Sun, 08 Oct 2023 20:54:30 +0000
-Message-ID: <259843@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] udev-gothic: init at 1.3.1
+Date: Sun, 08 Oct 2023 20:54:31 +0000
+Message-ID: <259843.patch.77950f840ff6@nixpkgs.nixlore.dev>
+In-Reply-To: <259843@nixpkgs.nixlore.dev>
+References: <259843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259843/commits/77950f840ff6fd847d8c76bfe61d0a6d6f082539
 X-GitHub-Login: haruki7049
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259843
-base-commit: 38aa96fc39c9719994f08100f791c27d31ee7892
+ pkgs/by-name/ud/udev-gothic/package.nix | 25 +++++++++++++++++++++++++
+ 1 file changed, 25 insertions(+)
+ create mode 100644 pkgs/by-name/ud/udev-gothic/package.nix
+
+diff --git a/pkgs/by-name/ud/udev-gothic/package.nix b/pkgs/by-name/ud/udev-gothic/package.nix
+new file mode 100644
+index 000000000000..ef50de5d6000
+--- /dev/null
++++ b/pkgs/by-name/ud/udev-gothic/package.nix
+@@ -0,0 +1,25 @@
++{ lib, stdenvNoCC, fetchzip }:
++
++stdenvNoCC.mkDerivation rec {
++  pname = "udev-gothic";
++  version = "1.3.1";
++
++  src = fetchzip {
++    url = "https://github.com/yuru7/udev-gothic/releases/download/v${version}/UDEVGothic_v${version}.zip";
++    hash = "sha256-W1ekR3fWuS/ks1reCBAvZ5lR+aGh9qfaxn80Q2KlRM0=";
++  };
++
++  installPhase = ''
++    runHook preInstall
++    install -Dm644 *.ttf -t $out/share/fonts/${pname}
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "A programming font that combines BIZ UD Gothic and JetBrains Mono";
++    homepage = "https://github.com/yuru7/udev-gothic";
++    license = licenses.ofl;
++    maintainers = with maintainers; [ haruki7049 ];
++    platforms = platforms.all;
++  };
++}
