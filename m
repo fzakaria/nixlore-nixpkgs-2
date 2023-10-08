@@ -1,15 +1,15 @@
-From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
+From: "presto8" <presto8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oelint-adv: init at 3.21.4
-Date: Thu, 05 Oct 2023 14:51:55 +0000
-Message-ID: <230566.closed.1696517515@nixpkgs.nixlore.dev>
-In-Reply-To: <230566@nixpkgs.nixlore.dev>
-References: <230566@nixpkgs.nixlore.dev>
+Subject: Re: Package request: zwave-js-ui
+Date: Sun, 08 Oct 2023 15:43:52 +0000
+Message-ID: <230686.c1752089688@nixpkgs.nixlore.dev>
+In-Reply-To: <230686@nixpkgs.nixlore.dev>
+References: <230686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230566
-X-GitHub-Login: christoph-heiss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230686#issuecomment-1752089688
+X-GitHub-Login: presto8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Caused by v2 yarn.lock I think, see #148042
