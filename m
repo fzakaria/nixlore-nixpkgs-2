@@ -1,43 +1,42 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] lynx: 2.8.9 -> 2.9.0dev.12
-Date: Sun, 08 Oct 2023 13:11:55 +0000
-Message-ID: <259762@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] python311Packages.python-uinput: disable tests
+Date: Sun, 08 Oct 2023 13:11:56 +0000
+Message-ID: <259762.patch.8221464375dd@nixpkgs.nixlore.dev>
+In-Reply-To: <259762@nixpkgs.nixlore.dev>
+References: <259762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259762/commits/8221464375dde8a808f45aad733df4233a3f3251
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The 2.8.9 release is pretty dated and fails to compile with newer clang versions.
-https://lynx.invisible-island.net/current/CHANGES.html
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Related to #234710.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259762
-base-commit: 41f3887abd90b9c5fda4b350be264a731cd8eda4
+ .../development/python-modules/python-uinput/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/python-uinput/default.nix b/pkgs/development/python-modules/python-uinput/default.nix
+index efb1288943af..8a187257ca76 100644
+--- a/pkgs/development/python-modules/python-uinput/default.nix
++++ b/pkgs/development/python-modules/python-uinput/default.nix
+@@ -1,5 +1,8 @@
+-{ lib, buildPythonPackage, fetchPypi
+-, udev }:
++{ lib
++, buildPythonPackage
++, fetchPypi
++, udev
++}:
+ 
+ buildPythonPackage rec {
+   pname = "python-uinput";
+@@ -14,6 +17,8 @@ buildPythonPackage rec {
+ 
+   NIX_CFLAGS_LINK = "-ludev";
+ 
++  doCheck = false; # no tests
++
+   meta = with lib; {
+     description = "Pythonic API to Linux uinput kernel module";
+     homepage = "https://tjjr.fi/sw/python-uinput/";
