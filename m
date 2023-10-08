@@ -1,15 +1,19 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxKernel.kernels.linux_zen: 6.5.5-zen1 -> 6.5.6-zen2; linuxKernel.kernels.linux_lqx: 6.5.5-lqx2 -> 6.5.6-lqx1
-Date: Sun, 08 Oct 2023 09:57:31 +0000
-Message-ID: <259650.merged.1696759051@nixpkgs.nixlore.dev>
-In-Reply-To: <259650@nixpkgs.nixlore.dev>
-References: <259650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Add udev-gothic-font and udev-gothic-nf-font
+Date: Sun, 08 Oct 2023 10:27:25 +0000
+Message-ID: <259668.rc1349672766@nixpkgs.nixlore.dev>
+In-Reply-To: <259668.r1663212975@nixpkgs.nixlore.dev>
+References: <259668@nixpkgs.nixlore.dev> <259668.r1663212975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259650
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259668#discussion_r1349672766
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 65f57275fe5df2dc061c0e9014541816bc1bb77c.
+> diff --git a/pkgs/data/fonts/udev-gothic/default.nix b/pkgs/data/fonts/udev-gothic/default.nix
+> @@ -0,0 +1,28 @@
+> +with import <nixpkgs>{};
+
+This line is not needed.
