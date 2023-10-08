@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] impression: init at 2.1
-Date: Sat, 07 Oct 2023 23:14:31 +0000
-Message-ID: <258669.merged.1696720471@nixpkgs.nixlore.dev>
-In-Reply-To: <258669@nixpkgs.nixlore.dev>
-References: <258669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liblinphone: fix build
+Date: Sun, 08 Oct 2023 00:32:30 +0000
+Message-ID: <258637.merged.1696725150@nixpkgs.nixlore.dev>
+In-Reply-To: <258637@nixpkgs.nixlore.dev>
+References: <258637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258669
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258637
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 20cd4548b2a1488e67a2b2f28b9758069773ce56.
+Merged into master as 4d1d2bb3cbefd257770ddbfb51634e4c13367da7.
