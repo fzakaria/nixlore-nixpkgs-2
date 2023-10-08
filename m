@@ -1,17 +1,15 @@
-From: "qbit" <qbit@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ktailctl: init at 0.9.0
-Date: Sun, 08 Oct 2023 20:05:03 +0000
-Message-ID: <259815.r1663594777@nixpkgs.nixlore.dev>
-In-Reply-To: <259815@nixpkgs.nixlore.dev>
-References: <259815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-mit: 5.12.155 -> 5.12.156
+Date: Sun, 08 Oct 2023 20:08:52 +0000
+Message-ID: <259816.merged.1696795732@nixpkgs.nixlore.dev>
+In-Reply-To: <259816@nixpkgs.nixlore.dev>
+References: <259816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259815#pullrequestreview-1663594777
-X-GitHub-Login: qbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259816
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: qbit <qbit@users.noreply.github.com>
+Merged into master as 8890b43a648bf8bfab8d2ba4f770a005cf575815.
