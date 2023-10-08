@@ -1,15 +1,19 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fsautocomplete: 0.64.0 -> 0.64.1
-Date: Sun, 08 Oct 2023 17:47:58 +0000
-Message-ID: <259772.merged.1696787278@nixpkgs.nixlore.dev>
-In-Reply-To: <259772@nixpkgs.nixlore.dev>
-References: <259772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/33] postgresql: update extensions
+Date: Sun, 08 Oct 2023 17:49:08 +0000
+Message-ID: <259734.r1663436041@nixpkgs.nixlore.dev>
+In-Reply-To: <259734@nixpkgs.nixlore.dev>
+References: <259734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259772
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259734#pullrequestreview-1663436041
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e9a2fb697e847b3b8d2d934f54fcac74a7f7d621.
+Approved.
+
+lgtm, the `dlSuffix` fix is one I had in mind for a very long time...
+
+Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>
