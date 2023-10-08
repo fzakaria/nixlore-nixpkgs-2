@@ -1,17 +1,15 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] theforceengine: 1.09.300 -> 1.09.540
-Date: Sat, 07 Oct 2023 18:56:31 +0000
-Message-ID: <257365.c1751794534@nixpkgs.nixlore.dev>
-In-Reply-To: <257365@nixpkgs.nixlore.dev>
-References: <257365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.davidanson.vscode-markdownlint: 0.51.0 -> 0.52.0
+Date: Sun, 08 Oct 2023 01:52:56 +0000
+Message-ID: <257217.merged.1696729976@nixpkgs.nixlore.dev>
+In-Reply-To: <257217@nixpkgs.nixlore.dev>
+References: <257217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257365#issuecomment-1751794534
-X-GitHub-Login: devusb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257217
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> v1.09.530-13-gd029fe2b
-
-Just double-checked the hash and tree -- looks like an upstream issue, the commit that actually bumped the version string printed at startup isn't part of this tag -- it was added right after.
+Merged into master as 0cbdedb436366db9863df099a934306028ed21ca.
