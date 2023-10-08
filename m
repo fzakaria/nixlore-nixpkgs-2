@@ -1,40 +1,34 @@
-From: "Alvar Penning" <post@0x21.biz>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spdx-license-list-data: 3.21 -> 3.22
-Date: Sun, 08 Oct 2023 10:40:10 +0000
-Message-ID: <259747.patch.109c6a5f5c13@nixpkgs.nixlore.dev>
-In-Reply-To: <259747@nixpkgs.nixlore.dev>
-References: <259747@nixpkgs.nixlore.dev>
+Subject: Syncthing service doesn't delete folders when `overrideFolders = true`, and folder IDs contain a `/`.
+Date: Sun, 08 Oct 2023 10:42:05 +0000
+Message-ID: <259748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259747/commits/109c6a5f5c13e16410a24a062f3c681d9cce341d
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259748
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://github.com/spdx/license-list-data/releases/tag/v3.22
-- https://github.com/spdx/license-list-XML/releases/tag/v3.22
----
- pkgs/data/misc/spdx-license-list-data/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/data/misc/spdx-license-list-data/default.nix b/pkgs/data/misc/spdx-license-list-data/default.nix
-index 44b5e7423d59..e20872482d58 100644
---- a/pkgs/data/misc/spdx-license-list-data/default.nix
-+++ b/pkgs/data/misc/spdx-license-list-data/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "spdx-license-list-data";
--  version = "3.21";
-+  version = "3.22";
- 
-   src = fetchFromGitHub {
-     owner = "spdx";
-     repo = "license-list-data";
-     rev = "v${version}";
--    hash = "sha256-dv8aC4giD0JqaYN19eCHzEbmwXhqX+ZrKrwit9tzf5Y=";
-+    hash = "sha256-ZADijP8TKMSXJApY7pVTJoqsEPPL8PX7dUFJHFX5utw=";
-   };
- 
-   # List of file formats to package.
+As described in #259256, apparently the `curl -X DELETE` command fails for folders that contain "/". we are not really sure whether that is related to bash quoting, or is it an upstream issue. Upstream does accepts IDs with `/` in them, and accepts them in a `curl -X PUT` that includes a full config with a `/` in a directory ID.
+
+### Steps To Reproduce
+
+This is theoretical - I haven't done it myself. I think this is reproducible without even changing the NixOS configuration.
+
+1. Via the web interface, create a folder with an ID such as `test/id`.
+2. Try to `curl -X DELETE` it via the API (haven't constructed a command yet).
+3. Observe that the folder is not deleted.
+
+### Expected behavior
+
+The folder is deleted.
+
+### Additional context
+
+@Lassulus observed this issue in #259256.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/259748
