@@ -1,27 +1,27 @@
-From: "jue89" <jue89@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.horizon-eda: init at 2.5.0
-Date: Sat, 07 Oct 2023 21:08:43 +0000
-Message-ID: <250633.rc1349574598@nixpkgs.nixlore.dev>
-In-Reply-To: <250633.rc1344320881@nixpkgs.nixlore.dev>
-References: <250633@nixpkgs.nixlore.dev> <250633.rc1344320881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] texlive: multi-output packages (subset of #250805)
+Date: Sun, 08 Oct 2023 18:40:34 +0000
+Message-ID: <250963.rc1349759281@nixpkgs.nixlore.dev>
+In-Reply-To: <250963.rc1307739006@nixpkgs.nixlore.dev>
+References: <250963@nixpkgs.nixlore.dev> <250963.rc1307739006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250633#discussion_r1349574598
-X-GitHub-Login: jue89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250963#discussion_r1349759281
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/horizon-eda/default.nix b/pkgs/development/python-modules/horizon-eda/default.nix
-> @@ -0,0 +1,49 @@
+> diff --git a/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix b/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix
+> @@ -15,17 +15,27 @@
 > [...]
-> +, pkgs
-> +, pycairo
-> +, python
-> +, pythonOlder
-> +}:
+> +/* Convert an attribute set extracted from tlpdb.nix (with the deps attribute
+> +  already processed) to a fake multi-output derivation with possible outputs
+> +  [ "tex" "texdoc" "texsource" "tlpkg" "out" "man" "info" ]
+> +*/
 > +
-> +let
-> +  base = callPackage ../../../applications/science/electronics/horizon-eda/base.nix { };
+> +# TODO stabilise a generic interface decoupled from the finer details of the
+> +# translation from texlive.tlpdb to tlpdb.nix
+> +lib.makeOverridable({ pname
 
-I exposed the `base` object itself instead of the path. Should work as well, right?
+For clarity: I removed `makeOverridable` because the interface of `buildTeXLivePackage` is still unstable, so I am marking this as resolved. It will need to be addressed, but presumably after 23.11.
