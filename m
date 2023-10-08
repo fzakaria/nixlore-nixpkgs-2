@@ -1,17 +1,19 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plrust: init at 1.2.6
-Date: Sun, 08 Oct 2023 06:49:08 +0000
-Message-ID: <259146.c1751939725@nixpkgs.nixlore.dev>
-In-Reply-To: <259146@nixpkgs.nixlore.dev>
-References: <259146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-update: 13.0.4 -> 13.1.0
+Date: Sun, 08 Oct 2023 06:53:23 +0000
+Message-ID: <259215.c1751940557@nixpkgs.nixlore.dev>
+In-Reply-To: <259215@nixpkgs.nixlore.dev>
+References: <259215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259146#issuecomment-1751939725
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259215#issuecomment-1751940557
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/search?q=PGRX_HOME&type=code
+Result of `nixpkgs-review pr 259215` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-There's also a pkgs/development/tools/rust/cargo-pgrx/buildPgrxExtension.nix
+  1 package built:
+
+- cargo-update
