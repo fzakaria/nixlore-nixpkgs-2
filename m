@@ -1,53 +1,40 @@
-From: "Nicolas Benes" <nbenes.gh@xandea.de>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fastcdr: 2.0.0 -> 2.1.0
-Date: Mon, 09 Oct 2023 17:07:46 +0000
-Message-ID: <260019.patch.eae8afb091c5@nixpkgs.nixlore.dev>
-In-Reply-To: <260019@nixpkgs.nixlore.dev>
-References: <260019@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fortune-kind: init at 0.1.3
+Date: Mon, 09 Oct 2023 17:08:37 +0000
+Message-ID: <260020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260019/commits/eae8afb091c51bb029494ec456f2634ef29783f1
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260020
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/eProsima/Fast-CDR/releases/tag/v2.1.0
----
- pkgs/development/libraries/fastcdr/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+## Description of changes
+Homepage: https://github.com/cafkafk/fortune-kind
+Changelogs: https://github.com/cafkafk/fortune-kind/blob/main/CHANGELOG.md
 
-diff --git a/pkgs/development/libraries/fastcdr/default.nix b/pkgs/development/libraries/fastcdr/default.nix
-index e5b29158bbea..b5372514e542 100644
---- a/pkgs/development/libraries/fastcdr/default.nix
-+++ b/pkgs/development/libraries/fastcdr/default.nix
-@@ -6,17 +6,18 @@
- , withDocs ? true
- , doxygen
- , graphviz-nox
-+, nix-update-script
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fastcdr";
--  version = "2.0.0";
-+  version = "2.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "eProsima";
-     repo = "Fast-CDR";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-Pe1h8dHS+wWql0oimfPlLHvXbgLEo2kiRNKMD8EvNZ0=";
-+    hash = "sha256-tYDVQ3165k1L0tJZxZtm/en6pn9m1MvuDHgs0KBsfnY=";
-   };
- 
-   patches = [
-@@ -41,6 +42,8 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   checkInputs = [ gtest ];
- 
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = with lib; {
-     homepage = "https://github.com/eProsima/Fast-CDR";
-     description = "Serialization library for OMG's Common Data Representation (CDR)";
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/260020
+base-commit: 514b109a314498c66dad5c1982423f692253cdd2
