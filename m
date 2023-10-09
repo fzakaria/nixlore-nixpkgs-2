@@ -1,27 +1,39 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freeswitch: patch CVE-2023-5217 and CVE-2023-44488
-Date: Mon, 09 Oct 2023 13:57:28 +0000
-Message-ID: <259881.rc1350346750@nixpkgs.nixlore.dev>
-In-Reply-To: <259881.rc1350340846@nixpkgs.nixlore.dev>
-References: <259881@nixpkgs.nixlore.dev> <259881.rc1350340846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hwdata: 0.374 -> 0.375
+Date: Mon, 09 Oct 2023 13:58:23 +0000
+Message-ID: <259913.r1664517156@nixpkgs.nixlore.dev>
+In-Reply-To: <259913@nixpkgs.nixlore.dev>
+References: <259913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259881#discussion_r1350346750
-X-GitHub-Login: MikaelFangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259913#pullrequestreview-1664517156
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sip/freeswitch/default.nix b/pkgs/servers/sip/freeswitch/default.nix
-> @@ -110,6 +126,15 @@ stdenv.mkDerivation rec {
-> [...]
->    '';
->  
-> +  ## TODO Validate with the next upstream release
-> +  pathces = [
-> +    (fetchpatch {
-> +       name = "CVE-2023-5217.patch";
-> +       url = "https://github.com/signalwire/freeswitch/commit/f1fb05214e4f427dcf922f531431ab649cf0622b.patch";
-> +       sha256 = "sha256-6GMebE6O2EBx60NE2LSRVljaiLm9T4zTrkIpwGvaB08=";
+Approved.
 
-Thanks!
+Current vs this hwdata:
+```console
+╰─λ nix build nixpkgs#hwdata
+╰─λ find result/ -type f
+result/share/pkgconfig/hwdata.pc
+result/share/hwdata/usb.ids
+result/share/hwdata/pci.ids
+result/share/hwdata/pnp.ids
+result/share/hwdata/iab.txt
+result/share/hwdata/oui.txt
+result/lib/modprobe.d/dist-blacklist.conf
+╰─λ nix build .#hwdata
+╰─λ find result/ -type f
+result/lib/modprobe.d/dist-blacklist.conf
+result/share/hwdata/oui.txt
+result/share/hwdata/pnp.ids
+result/share/hwdata/iab.txt
+result/share/hwdata/pci.ids
+result/share/hwdata/usb.ids
+result/share/pkgconfig/hwdata.pc
+```
+
+Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>
