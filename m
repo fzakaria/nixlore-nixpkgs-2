@@ -1,29 +1,43 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nextcloud: 27.1.0 -> 27.1.2, update nginx, drop nextcloud25
-Date: Mon, 09 Oct 2023 14:03:22 +0000
-Message-ID: <259967.rc1350353890@nixpkgs.nixlore.dev>
-In-Reply-To: <259967.rc1350246159@nixpkgs.nixlore.dev>
-References: <259967@nixpkgs.nixlore.dev> <259967.rc1350246159@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.mmcv: 2.0.0 -> 2.0.1
+Date: Mon, 09 Oct 2023 14:05:06 +0000
+Message-ID: <259994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259967#discussion_r1350353890
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259994
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
-> @@ -1,17 +1,14 @@
-> [...]
->    generic = {
->      version, hash
->    , eol ? false, extraVulnerabilities ? []
->    , packages
-> -  }: let
-> -    major = lib.versions.major version;
-> -  in stdenv.mkDerivation rec {
-> +  }: stdenv.mkDerivation rec {
+## Description of changes
 
-It is not really important but since we are not using any compilers we might as well not download them or check for makefiles or similar.
+Update and fix `mmcv`.
+Changelog: https://github.com/open-mmlab/mmcv/releases/tag/v2.0.1
 
-Anyway, Ma27 can decide what to do with this. I just thought if we are cleaning up I might bring this up, there is no need to start a discussion here.
+cc @benxiao
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/259994
+base-commit: 429d5f4194dcaafce7fe6dd8641477c4be03fc5b
