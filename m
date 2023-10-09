@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-install fails with getting attributes of path /nix/store/...: No such file or directory
-Date: Thu, 24 Aug 2023 15:30:10 +0000
-Message-ID: <126141.c1691902774@nixpkgs.nixlore.dev>
-In-Reply-To: <126141@nixpkgs.nixlore.dev>
-References: <126141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aliza: update source URL
+Date: Mon, 09 Oct 2023 18:59:06 +0000
+Message-ID: <126512.c1753501096@nixpkgs.nixlore.dev>
+In-Reply-To: <126512@nixpkgs.nixlore.dev>
+References: <126512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126141#issuecomment-1691902774
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126512#issuecomment-1753501096
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/substituters-on-a-remote-builder-for-a-flake-causes-build-to-fail-with-no-such-file/32140/1
+Closing, `aliza` was removed in fd9213cf753a19cc371b215d29edabf31e1ac4cb.
