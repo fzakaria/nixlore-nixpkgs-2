@@ -1,25 +1,42 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/x11: refactor XKB options into a single attrset
-Date: Mon, 09 Oct 2023 02:34:11 +0000
-Message-ID: <259891.c1752269915@nixpkgs.nixlore.dev>
-In-Reply-To: <259891@nixpkgs.nixlore.dev>
-References: <259891@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] difftastic: 0.51.1 -> 0.52.0
+Date: Mon, 09 Oct 2023 02:36:38 +0000
+Message-ID: <259895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259891#issuecomment-1752269915
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259895
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needs deprecation warnings
+Diff: https://github.com/wilfred/difftastic/compare/0.51.1...0.52.0
 
-```nix
-imports = [
-  (lib.mkRenamedOptionModuleWith { sinceRelease = 2311; from = [ "services" "xserver" "layout" ]; to = [ "services" "xserver" "xkb" "layout" ]; })
-  (lib.mkRenamedOptionModuleWith { sinceRelease = 2311; from = [ "services" "xserver" "xkbModel" ]; to = [ "services" "xserver" "xkb" "model" ]; })
-  (lib.mkRenamedOptionModuleWith { sinceRelease = 2311; from = [ "services" "xserver" "xkbOptions" ]; to = [ "services" "xserver" "xkb" "options" ]; })
-  (lib.mkRenamedOptionModuleWith { sinceRelease = 2311; from = [ "services" "xserver" "xkbVariant" ]; to = [ "services" "xserver" "xkb" "variant" ]; })
-  (lib.mkRenamedOptionModuleWith { sinceRelease = 2311; from = [ "services" "xserver" "xkbDir" ]; to = [ "services" "xserver" "xkb" "dir" ]; })
-];
-```
+Changelog: https://github.com/Wilfred/difftastic/blob/0.52.0/CHANGELOG.md
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/259895
+base-commit: de711334a3a5ce8e166a1a061f59482ba6272893
