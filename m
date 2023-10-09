@@ -1,15 +1,19 @@
-From: "jshholland" <jshholland@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jujutsu: use default features
-Date: Mon, 09 Oct 2023 22:01:28 +0000
-Message-ID: <260088.c1753945298@nixpkgs.nixlore.dev>
-In-Reply-To: <260088@nixpkgs.nixlore.dev>
-References: <260088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] link to documentation on IFD in the Nix manual
+Date: Mon, 09 Oct 2023 22:17:40 +0000
+Message-ID: <260087.r1665399911@nixpkgs.nixlore.dev>
+In-Reply-To: <260087@nixpkgs.nixlore.dev>
+References: <260087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260088#issuecomment-1753945298
-X-GitHub-Login: jshholland
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260087#pullrequestreview-1665399911
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm undecided on whether to add watchman as a propagated input, so leaving this as the minimal fix for now.
+Approved.
+
+Nice!
+
+Reviewed-by: infinisil <infinisil@users.noreply.github.com>
