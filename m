@@ -1,52 +1,17 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] migra: init at 3.0.1647431138
-Date: Mon, 09 Oct 2023 12:13:13 +0000
-Message-ID: <253004.c1752895372@nixpkgs.nixlore.dev>
+Date: Mon, 09 Oct 2023 12:13:17 +0000
+Message-ID: <253004.r1664316409@nixpkgs.nixlore.dev>
 In-Reply-To: <253004@nixpkgs.nixlore.dev>
 References: <253004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253004#issuecomment-1752895372
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253004#pullrequestreview-1664316409
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM, good work!
+Approved.
 
-@ofborg build migra
-
----
-
-Result of `nixpkgs-review pr 253004` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  10 packages built:
-
-- migra
-- migra.dist
-- python310Packages.schemainspect
-- python310Packages.schemainspect.dist
-- python310Packages.sqlbag
-- python310Packages.sqlbag.dist
-- python311Packages.schemainspect
-- python311Packages.schemainspect.dist
-- python311Packages.sqlbag
-- python311Packages.sqlbag.dist
-
----
-
-- [x] package path fits guidelines
-- [x] package name fits guidelines
-- [x] package version fits guidelines
-- [x] package build on x86_&4-linux
-- [x] executables tested on x86_&4-linux
-- [x] `meta.description` is set and fits guidelines
-- [x] `meta.license` fits upstream license
-- [x] `meta.platforms` is set
-- [x] `meta.maintainers` is set
-- [x] build time only dependencies are declared in `nativeBuildInputs`
-- [x] source is fetched using the appropriate function
-- [x] the list of `phases` is not overridden
-- [x] when a phase (like `installPhase`) is overridden it starts with `runHook preInstall` and ends with `runHook postInstall`.
-- [x] patches have a comment describing either the upstream URL or a reason why the patch wasn't upstreamed
-- [x] patches that are remotely available are fetched rather than vendored
+Reviewed-by: pbsds <pbsds@users.noreply.github.com>
