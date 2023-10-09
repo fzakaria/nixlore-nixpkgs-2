@@ -1,29 +1,17 @@
-From: "vifino" <vifino@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] sigrok and friends: Update to nightly
-Date: Mon, 09 Oct 2023 16:42:51 +0000
-Message-ID: <259629.rc1350543132@nixpkgs.nixlore.dev>
-In-Reply-To: <259629.rc1349762941@nixpkgs.nixlore.dev>
-References: <259629@nixpkgs.nixlore.dev> <259629.rc1349762941@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_agda_2.6.3_=E2=86=92_2.6.4?=
+Date: Mon, 09 Oct 2023 16:44:04 +0000
+Message-ID: <259572.c1753339265@nixpkgs.nixlore.dev>
+In-Reply-To: <259572@nixpkgs.nixlore.dev>
+References: <259572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259629#discussion_r1350543132
-X-GitHub-Login: vifino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259572#issuecomment-1753339265
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/electronics/smuview/default.nix b/pkgs/applications/science/electronics/smuview/default.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +, libzip
-> +, libftdi1
-> +, hidapi
-> +, glibmm
-> +, python3
-> +, qtsvg
-> +, qwt
-> +, qttools
+No, it should not necessarily. If everything goes well, the agda libraries still compile after an agda update, and nothing is blocked. Worst case, some agda libraries don't compile, and will be marked broken. Then people can fix them independently of haskell updates.
 
-I looked into the [building guide](https://sigrok.org/wiki/Building#SmuView) for the dependencies, but I guess they might be outdated as well.
-
-I'll remove them.
+In https://github.com/NixOS/nixpkgs/pull/213896#issuecomment-1424078194 I meant that it's a good idea to find out early if the agda packages are all fit for the new agda version, and therefore it's a good idea to make a branch with a new agda version and test them. That way, we don't have to mark agda libraries as broken when agda is updated. But I wouldn't merge such a PR ahead of haskell updates if it's not necessary.
