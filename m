@@ -1,40 +1,35 @@
-From: "kidonng" <kidonng@users.noreply.github.com>
+From: "Kid" <44045911+kidonng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/system-path: remove nano from defaultPackages description
-Date: Mon, 09 Oct 2023 06:15:20 +0000
-Message-ID: <259918@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/system-path: remove nano from defaultPackages description
+Date: Mon, 09 Oct 2023 06:15:21 +0000
+Message-ID: <259918.patch.bb2c03f0a185@nixpkgs.nixlore.dev>
+In-Reply-To: <259918@nixpkgs.nixlore.dev>
+References: <259918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259918/commits/bb2c03f0a185b5434923ed9384404588120e23ee
 X-GitHub-Login: kidonng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Follow up to #244324
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259918
-base-commit: 85f158659acf63d1a44ff30e5a680ddffd3400ff
+ nixos/modules/config/system-path.nix | 6 ------
+ 1 file changed, 6 deletions(-)
+
+diff --git a/nixos/modules/config/system-path.nix b/nixos/modules/config/system-path.nix
+index 7e623dec4b1c..71274ea8999f 100644
+--- a/nixos/modules/config/system-path.nix
++++ b/nixos/modules/config/system-path.nix
+@@ -89,12 +89,6 @@ in
+           for a running system, entries can be removed for a more
+           minimal NixOS installation.
+ 
+-          Note: If `pkgs.nano` is removed from this list,
+-          make sure another editor is installed and the
+-          `EDITOR` environment variable is set to it.
+-          Environment variables can be set using
+-          {option}`environment.variables`.
+-
+           Like with systemPackages, packages are installed to
+           {file}`/run/current-system/sw`. They are
+           automatically available to all users, and are
