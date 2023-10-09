@@ -1,15 +1,15 @@
-From: "presto8" <presto8@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: zwave-js-ui
-Date: Sun, 08 Oct 2023 15:43:52 +0000
-Message-ID: <230686.c1752089688@nixpkgs.nixlore.dev>
-In-Reply-To: <230686@nixpkgs.nixlore.dev>
-References: <230686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] CONTRIBUTING.md: add small blurb for first time contributors
+Date: Mon, 09 Oct 2023 14:50:11 +0000
+Message-ID: <230994.c1753158853@nixpkgs.nixlore.dev>
+In-Reply-To: <230994@nixpkgs.nixlore.dev>
+References: <230994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230686#issuecomment-1752089688
-X-GitHub-Login: presto8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230994#issuecomment-1753158853
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Caused by v2 yarn.lock I think, see #148042
+Closing as this seems to have been implemented elsewhere already.
