@@ -1,49 +1,53 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] maintainers/fix-maintainers.pl: fix and run script
-Date: Mon, 09 Oct 2023 13:20:56 +0000
-Message-ID: <259990@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers/fix-maintainers.pl: handle null github handles
+Date: Mon, 09 Oct 2023 13:20:57 +0000
+Message-ID: <259990.patch.116ab287c59d@nixpkgs.nixlore.dev>
+In-Reply-To: <259990@nixpkgs.nixlore.dev>
+References: <259990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259990/commits/116ab287c59d9861ecc1404488bff0219cba6d69
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- `maintainers/fix-maintainers.pl`: handle null github handles
-  - use attrname in log messages instead of github handle
-  - don't remove users simply for empty github handles, if their github account still exists (prevents #259555)
-- `maintainers/fix-maintainers.pl`: error on unset GH_TOKEN
-- `maintainers`: Fix github account names
-
-Sample output if a user has no gh handle listed in the maintainers file:
-```
-_0qq has no github handle
-_0qq is known on github as 0qq.
-```
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+* use attrname in log messages instead of github handle
+* don't remove users simply for empty github handles, if their user
+  still exists (prevents #259555)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259990
-base-commit: 0e8352388dc039d32076c7056854d54573bffb6b
+ maintainers/scripts/fix-maintainers.pl | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/maintainers/scripts/fix-maintainers.pl b/maintainers/scripts/fix-maintainers.pl
+index a83df9ec0cf0..6432f0ca83e1 100755
+--- a/maintainers/scripts/fix-maintainers.pl
++++ b/maintainers/scripts/fix-maintainers.pl
+@@ -18,7 +18,6 @@ while(my($k, $v) = each %$maintainers_json) {
+     my $current_user = %$v{'github'};
+     if (!defined $current_user) {
+         print "$k has no github handle\n";
+-        next;
+     }
+     my $github_id = %$v{'githubId'};
+     if (!defined $github_id) {
+@@ -37,13 +36,16 @@ while(my($k, $v) = each %$maintainers_json) {
+         sleep($ratelimit_reset - time() + 5);
+     }
+     if ($resp->code != 200) {
+-        print $current_user . " likely deleted their github account\n";
++        print "$k likely deleted their github account\n";
+         next;
+     }
+     my $resp_json = from_json($resp->content);
+     my $api_user = %$resp_json{"login"};
+-    if (lc($current_user) ne lc($api_user)) {
+-        print $current_user . " is now known on github as " . $api_user . ". Editing maintainer-list.nix…\n";
++    if (!defined $current_user) {
++        print "$k is known on github as $api_user.\n";
++    }
++    elsif (lc($current_user) ne lc($api_user)) {
++        print "$k is now known on github as $api_user. Editing maintainer-list.nix…\n";
+         my $file = path($maintainers_list_nix);
+         my $data = $file->slurp_utf8;
+         $data =~ s/github = "$current_user";$/github = "$api_user";/m;
