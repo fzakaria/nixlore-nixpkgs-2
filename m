@@ -1,19 +1,17 @@
-From: "wahjava" <wahjava@users.noreply.github.com>
+From: "samueltardieu" <samueltardieu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssh: enable ldns
-Date: Mon, 09 Oct 2023 10:12:00 +0000
-Message-ID: <259459.r1664128730@nixpkgs.nixlore.dev>
-In-Reply-To: <259459@nixpkgs.nixlore.dev>
-References: <259459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] french-numbers: init at 1.2.0
+Date: Mon, 09 Oct 2023 11:31:03 +0000
+Message-ID: <259476.c1752834458@nixpkgs.nixlore.dev>
+In-Reply-To: <259476@nixpkgs.nixlore.dev>
+References: <259476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259459#pullrequestreview-1664128730
-X-GitHub-Login: wahjava
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259476#issuecomment-1752834458
+X-GitHub-Login: samueltardieu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Maybe by-name?
 
-Thanks!
-
-Reviewed-by: wahjava <wahjava@users.noreply.github.com>
+Indeed, this is better.
