@@ -1,37 +1,38 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] nextcloud: stdenv -> stdenvNoCC
-Date: Mon, 09 Oct 2023 10:29:55 +0000
-Message-ID: <259967.patch.391a1245b6d9@nixpkgs.nixlore.dev>
-In-Reply-To: <259967@nixpkgs.nixlore.dev>
-References: <259967@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Python 3: update 3.11 and 3.12
+Date: Mon, 09 Oct 2023 10:31:01 +0000
+Message-ID: <259968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259967/commits/391a1245b6d9b04abb8c42d9145593a15e4e2d56
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259968
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nextcloud/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
-index b87242f16303..37b01b738735 100644
---- a/pkgs/servers/nextcloud/default.nix
-+++ b/pkgs/servers/nextcloud/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, nixosTests
-+{ lib, stdenvNoCC, fetchurl, nixosTests
- , nextcloud27Packages
- , nextcloud26Packages
- }:
-@@ -8,7 +8,7 @@ let
-     version, hash
-   , eol ? false, extraVulnerabilities ? []
-   , packages
--  }: stdenv.mkDerivation rec {
-+  }: stdenvNoCC.mkDerivation rec {
-     pname = "nextcloud";
-     inherit version;
- 
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/259968
+base-commit: b5f8ec6be261dfc44c3b56b220e2793d1b61512b
