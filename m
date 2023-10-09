@@ -1,15 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-mockery: 2.34.1 -> 2.35.2
-Date: Mon, 09 Oct 2023 12:45:47 +0000
-Message-ID: <259894.merged.1696855547@nixpkgs.nixlore.dev>
-In-Reply-To: <259894@nixpkgs.nixlore.dev>
-References: <259894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nextcloud: 27.1.0 -> 27.1.2, update nginx, drop nextcloud25
+Date: Mon, 09 Oct 2023 12:46:11 +0000
+Message-ID: <259967.rc1350262034@nixpkgs.nixlore.dev>
+In-Reply-To: <259967.rc1350246159@nixpkgs.nixlore.dev>
+References: <259967@nixpkgs.nixlore.dev> <259967.rc1350246159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259894
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259967#discussion_r1350262034
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b8b7f1117c10acf0746b3d07374ac991eb0fbc35.
+> diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
+> @@ -1,17 +1,14 @@
+> [...]
+>    generic = {
+>      version, hash
+>    , eol ? false, extraVulnerabilities ? []
+>    , packages
+> -  }: let
+> -    major = lib.versions.major version;
+> -  in stdenv.mkDerivation rec {
+> +  }: stdenv.mkDerivation rec {
+
+Can you please explain what kind of benefits should we see thanks to using this stdenv?
