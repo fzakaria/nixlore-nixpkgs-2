@@ -1,30 +1,30 @@
-From: "SeineEloquenz" <SeineEloquenz@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_fishPlugins.tide_5.6.0_=E2=86=92_6.0.1?=
-Date: Mon, 09 Oct 2023 18:20:21 +0000
-Message-ID: <260037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] furnace: Change updateScript
+Date: Mon, 09 Oct 2023 18:24:23 +0000
+Message-ID: <260017.rc1350658871@nixpkgs.nixlore.dev>
+In-Reply-To: <260017.patch.5987f095ef0c@nixpkgs.nixlore.dev>
+References: <260017@nixpkgs.nixlore.dev> <260017.patch.5987f095ef0c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260037
-X-GitHub-Login: SeineEloquenz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260017#discussion_r1350658871
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: fishPlugins.tide
-- Latest released version: 6.0.1
+> diff --git a/pkgs/applications/audio/furnace/default.nix b/pkgs/applications/audio/furnace/default.nix
+> @@ -104,9 +103,7 @@ stdenv.mkDerivation rec {
+>    '';
+>  
+>    passthru = {
+> -    updateScript = gitUpdater {
+> -      rev-prefix = "v";
+> -    };
+> +    updateScript = ./update.sh;
 
-- Current version on the unstable channel: 5.6.0
-- Current version on the stable/release channel: 5.5.1
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-
-@jocelynthode
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/260037
+```suggestion
+    updateScript = gitUpdater {
+      rev-prefix = "v";
+      ignoredVersions = "pre";
+    };
+```
