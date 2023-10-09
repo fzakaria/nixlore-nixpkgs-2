@@ -1,26 +1,23 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/22] treewide: make patch urls reproducible
-Date: Mon, 09 Oct 2023 06:11:14 +0000
-Message-ID: <258431.rc1349888475@nixpkgs.nixlore.dev>
-In-Reply-To: <258431.rc1349879542@nixpkgs.nixlore.dev>
-References: <258431@nixpkgs.nixlore.dev> <258431.rc1349879542@nixpkgs.nixlore.dev>
+Date: Mon, 09 Oct 2023 06:12:26 +0000
+Message-ID: <258431.c1752397006@nixpkgs.nixlore.dev>
+In-Reply-To: <258431@nixpkgs.nixlore.dev>
+References: <258431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258431#discussion_r1349888475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258431#issuecomment-1752397006
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/udatetime/default.nix b/pkgs/development/python-modules/udatetime/default.nix
-> @@ -15,8 +15,9 @@ buildPythonPackage rec {
->  
->    patches = [
->      # fix build with python 3.9
-> +    # https://github.com/freach/udatetime/33
->      (fetchpatch {
-> -      url = "https://github.com/freach/udatetime/pull/33.patch";
-> +      url = "https://github.com/freach/udatetime/compare/75a07891426364f8bf0b44305b00bb1dd90534ae...2cfbc92cb274a80476a45c6c0d387c19e77a9f6e.patch";
->        sha256 = "02wm7ivkv1viqn2wflgd10dgpddfqfrwacmrldigb1mwb79n554j";
+Other than my reviews it should be OK
 
-@globin
+We can instantly see the benefits of using reproducible url's :)
+
+verified with
+```sh
+for attr in "paulstretch" "autotrace" "volnoti" "neomutt" "freenet" "vampire" "hub" "kodi" "docker" "arrpc" "openjpeg" "python311Packages.markdown-macros" "python311Packages.pympler" "python311Packages.rocket-errbot" "python311Packages.sqlalchemy-migrate" "python311Packages.udatetime" "orthorobot" "numatop" "pam_p11" "sacd" "ciel" "certmgr"; do nix build -f . "$attr.patches" --substituters ""; done
+```
+(there's definitely a better way to do that)
