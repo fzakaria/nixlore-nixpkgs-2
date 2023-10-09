@@ -1,15 +1,15 @@
-From: "justinlime" <justinlime@users.noreply.github.com>
+From: "oliverpauffley" <oliverpauffley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-tui: 0.7.1 -> 0.8.0
-Date: Sun, 08 Oct 2023 13:33:02 +0000
-Message-ID: <256162.c1752029910@nixpkgs.nixlore.dev>
-In-Reply-To: <256162@nixpkgs.nixlore.dev>
-References: <256162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.protoc-gen-ts: init at 2.9.1
+Date: Mon, 09 Oct 2023 08:21:17 +0000
+Message-ID: <256170.c1752543131@nixpkgs.nixlore.dev>
+In-Reply-To: <256170@nixpkgs.nixlore.dev>
+References: <256170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256162#issuecomment-1752029910
-X-GitHub-Login: justinlime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256170#issuecomment-1752543131
+X-GitHub-Login: oliverpauffley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM
+@aqrln Rebased and updated the commit message as suggested. Thanks for the review :+1:
