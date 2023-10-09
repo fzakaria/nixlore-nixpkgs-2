@@ -1,13 +1,13 @@
-From: "Majiir" <Majiir@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] nixos/pam: assemble rules from modular configuration
-Date: Mon, 09 Oct 2023 18:24:25 +0000
-Message-ID: <255547.rc1350658949@nixpkgs.nixlore.dev>
+Date: Mon, 09 Oct 2023 19:04:07 +0000
+Message-ID: <255547.rc1350707351@nixpkgs.nixlore.dev>
 In-Reply-To: <255547.rc1350421919@nixpkgs.nixlore.dev>
 References: <255547@nixpkgs.nixlore.dev> <255547.rc1350421919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255547#discussion_r1350658949
-X-GitHub-Login: Majiir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255547#discussion_r1350707351
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +                settings = mkOption {
 > +                  type = types.attrs;
 
-Is it preferred to include types like `int` that we can `toString`, or to leave such conversion up to the user? There are quite a few cases where numeric types or store paths are given as values.
+I guess it would be convenient and I see no problem with it. Note that you can use `types.oneOf` then.
