@@ -1,17 +1,17 @@
-From: "NovaViper" <NovaViper@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/howdy: init
-Date: Fri, 06 Oct 2023 19:31:07 +0000
-Message-ID: <216245.c1751310771@nixpkgs.nixlore.dev>
-In-Reply-To: <216245@nixpkgs.nixlore.dev>
-References: <216245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-get: init at 0.5.0
+Date: Mon, 09 Oct 2023 20:54:38 +0000
+Message-ID: <216516.r1665274346@nixpkgs.nixlore.dev>
+In-Reply-To: <216516@nixpkgs.nixlore.dev>
+References: <216516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216245#issuecomment-1751310771
-X-GitHub-Login: NovaViper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216516#pullrequestreview-1665274346
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Running it without sudo should prompt the polkit authentication. I don't have one enabled currently so I can't test further.
+Changes requested.
 
-Yeah it prompts polkit but then it just doesn't open and says that permission error.
+Great PR! Though this need to be moved into `pkgs/by-name/`, or add a line to `all-packages.nix`.
