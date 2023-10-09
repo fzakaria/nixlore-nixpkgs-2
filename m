@@ -1,66 +1,40 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mov-cli: unstable-2022-06-30 -> 1.5.4
-Date: Mon, 09 Oct 2023 20:29:31 +0000
-Message-ID: <260066.patch.a62003e729fa@nixpkgs.nixlore.dev>
-In-Reply-To: <260066@nixpkgs.nixlore.dev>
-References: <260066@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postgresql: reorganize musl patches
+Date: Mon, 09 Oct 2023 20:32:18 +0000
+Message-ID: <260067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260066/commits/a62003e729fa81ad3f9ff84d8929cb99d8b72f6e
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260067
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add mpv dependency, and more dependencies.
----
- pkgs/applications/video/mov-cli/default.nix | 26 ++++++++++++++-------
- 1 file changed, 18 insertions(+), 8 deletions(-)
+This also adds support for building postgresql 15 and 16 under musl.
 
-diff --git a/pkgs/applications/video/mov-cli/default.nix b/pkgs/applications/video/mov-cli/default.nix
-index 35789cb395f3..23954a05c5aa 100644
---- a/pkgs/applications/video/mov-cli/default.nix
-+++ b/pkgs/applications/video/mov-cli/default.nix
-@@ -1,24 +1,34 @@
- { lib
- , python3
- , fetchFromGitHub
-+, mpv
- }:
- 
- python3.pkgs.buildPythonPackage rec {
-   pname = "mov-cli";
--  version = "unstable-2022-06-30";
-+  version = "1.5.4";
-+  format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "mov-cli";
-     repo = "mov-cli";
--    rev = "b89e807e8ffc830b0b18c8e98712441c03774b8e";
--    sha256 = "sha256-D+OeXcLdkbG4ASbPQYIWf7J1CRZ9jH3UXxfTL4WleY0=";
-+    rev = version;
-+    sha256 = "sha256-WhoP4FcoO9+O9rfpC3oDQkVIpVOqxfdLRygHgf1O01g=";
-   };
-+  makeWrapperArgs = [
-+    "--prefix" "PATH" ":" "${lib.getBin mpv}/bin"
-+  ];
- 
--  propagatedBuildInputs = with python3.pkgs; [ setuptools httpx click beautifulsoup4 colorama ];
--
--  postPatch = ''
--    substituteInPlace setup.py --replace "bs4" "beautifulsoup4"
--  '';
-+  propagatedBuildInputs = with python3.pkgs; [
-+    poetry-core
-+    krfzf-py
-+    pycrypto
-+    setuptools
-+    httpx
-+    click
-+    beautifulsoup4
-+    colorama
-+  ];
- 
-   meta = with lib; {
-     homepage = "https://github.com/mov-cli/mov-cli";
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/260067
+base-commit: 50f499010a4206c17d9a13cb67c25208597c3d61
