@@ -1,30 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] furnace: Change updateScript
-Date: Mon, 09 Oct 2023 18:24:23 +0000
-Message-ID: <260017.rc1350658871@nixpkgs.nixlore.dev>
-In-Reply-To: <260017.patch.5987f095ef0c@nixpkgs.nixlore.dev>
-References: <260017@nixpkgs.nixlore.dev> <260017.patch.5987f095ef0c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nextcloud: 27.1.0 -> 27.1.2, update nginx, drop nextcloud25
+Date: Mon, 09 Oct 2023 18:26:21 +0000
+Message-ID: <259967.r1665061225@nixpkgs.nixlore.dev>
+In-Reply-To: <259967@nixpkgs.nixlore.dev>
+References: <259967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260017#discussion_r1350658871
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259967#pullrequestreview-1665061225
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/furnace/default.nix b/pkgs/applications/audio/furnace/default.nix
-> @@ -104,9 +103,7 @@ stdenv.mkDerivation rec {
->    '';
->  
->    passthru = {
-> -    updateScript = gitUpdater {
-> -      rev-prefix = "v";
-> -    };
-> +    updateScript = ./update.sh;
+Approved.
 
-```suggestion
-    updateScript = gitUpdater {
-      rev-prefix = "v";
-      ignoredVersions = "pre";
-    };
-```
+deployed, the error on the admin page is cleared and so far everything continued to work
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
