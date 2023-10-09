@@ -1,17 +1,20 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/x11: refactor XKB options into a single attrset
-Date: Mon, 09 Oct 2023 07:03:47 +0000
-Message-ID: <259891.c1752445486@nixpkgs.nixlore.dev>
-In-Reply-To: <259891@nixpkgs.nixlore.dev>
-References: <259891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hax11: unstable-2022-12-10 -> unstable-2023-09-25
+Date: Mon, 09 Oct 2023 07:04:22 +0000
+Message-ID: <259905.c1752446112@nixpkgs.nixlore.dev>
+In-Reply-To: <259905@nixpkgs.nixlore.dev>
+References: <259905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259891#issuecomment-1752445486
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259905#issuecomment-1752446112
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> services.xserver.layout is an XKB option, but this is not obvious from its name. Putting it with the other XKB options clarifies this.
+Result of `nixpkgs-review pr 259905` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-It makes sense to me, though I don't think the average user knows what XKB is.
+  2 packages built:
+
+- hax11
+- hax11.doc
