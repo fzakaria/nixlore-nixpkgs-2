@@ -1,15 +1,19 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/manual: no DocBook for mkPackageOption
-Date: Mon, 09 Oct 2023 19:56:37 +0000
-Message-ID: <259927.c1753651496@nixpkgs.nixlore.dev>
-In-Reply-To: <259927@nixpkgs.nixlore.dev>
-References: <259927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stress-ng: 0.16.04 -> 0.17.00
+Date: Mon, 09 Oct 2023 20:01:06 +0000
+Message-ID: <259939.c1753662762@nixpkgs.nixlore.dev>
+In-Reply-To: <259939@nixpkgs.nixlore.dev>
+References: <259939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259927#issuecomment-1753651496
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259939#issuecomment-1753662762
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Generally I think we should stick to promised timelines and not get ahead of ourselves at the expense of work for users. I don't really know the details though (link to transition timeline?)
+Result of `nixpkgs-review pr 259939` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- stress-ng
