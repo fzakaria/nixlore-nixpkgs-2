@@ -1,19 +1,19 @@
-From: "ocfox" <ocfox@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vyxal: init at 3.4.9
-Date: Mon, 09 Oct 2023 06:36:47 +0000
-Message-ID: <257860.r1663794683@nixpkgs.nixlore.dev>
-In-Reply-To: <257860@nixpkgs.nixlore.dev>
-References: <257860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2023-09-28
+Date: Mon, 09 Oct 2023 07:31:21 +0000
+Message-ID: <257792.c1752477289@nixpkgs.nixlore.dev>
+In-Reply-To: <257792@nixpkgs.nixlore.dev>
+References: <257792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257860#pullrequestreview-1663794683
-X-GitHub-Login: ocfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257792#issuecomment-1752477289
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Hi, is there a shortlist failed builds with most dependents like https://zh.fail/.
 
-Tested, LGTM.
+Yes, linked from the top of every staging-next PR: https://malob.github.io/nix-review-tools-reports/
 
-Reviewed-by: ocfox <ocfox@users.noreply.github.com>
+But in this case there does not seem anything interesting in there.  The failures are individual builds or small groups, except for `nix` on darwin mentioned above.
