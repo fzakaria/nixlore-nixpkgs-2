@@ -1,39 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ctem" <ctem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libbacktrace: unstable-2022-12-16 -> unstable-2023-11-30
-Date: Mon, 09 Oct 2023 11:53:47 +0000
-Message-ID: <259978.patch.ac50a9b2d1bc@nixpkgs.nixlore.dev>
-In-Reply-To: <259978@nixpkgs.nixlore.dev>
-References: <259978@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] ardour: 7.5 -> 8.0
+Date: Mon, 09 Oct 2023 11:55:15 +0000
+Message-ID: <259979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259978/commits/ac50a9b2d1bc92ec7a30bdb3a9692bafb8fc5df1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259979
+X-GitHub-Login: ctem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libbacktrace/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/libraries/libbacktrace/default.nix b/pkgs/development/libraries/libbacktrace/default.nix
-index b188a9cfc38c..288185f92281 100644
---- a/pkgs/development/libraries/libbacktrace/default.nix
-+++ b/pkgs/development/libraries/libbacktrace/default.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation {
-   pname = "libbacktrace";
--  version = "unstable-2022-12-16";
-+  version = "unstable-2023-11-30";
- 
-   src = fetchFromGitHub {
-     owner = "ianlancetaylor";
-     repo = "libbacktrace";
--    rev = "da7eff2f37e38136c5a0c8922957b9dfab5483ef";
--    sha256 = "ADp8n1kUf8OysFY/Jv1ytxKjqgz1Nu2VRcFGlt1k/HM=";
-+    rev = "14818b7783eeb9a56c3f0fca78cefd3143f8c5f6";
-+    sha256 = "DQZQsqzeQ/0v87bfqs6sXqS2M5Tunc1OydTWRSB3PCw=";
-   };
- 
-   patches = [
+This PR includes three commits, only the first of which is necessary to upgrade Ardour. The 6.9 package removal commit is for housekeeping, and the optimization commit is for convenience. If these additional commits are more appropriate in separate PRs, I'm happy to accommodate.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/259979
+base-commit: 43a25ec18092810c81b7b8809a3e1943882c72ad
