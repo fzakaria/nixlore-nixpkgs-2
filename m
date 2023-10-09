@@ -1,25 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unrar: 6.2.11 -> 6.2.12
-Date: Mon, 09 Oct 2023 17:57:19 +0000
-Message-ID: <259848.c1753426532@nixpkgs.nixlore.dev>
-In-Reply-To: <259848@nixpkgs.nixlore.dev>
-References: <259848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustc: 1.72.1 -> 1.73.0
+Date: Mon, 09 Oct 2023 17:58:16 +0000
+Message-ID: <259989.c1753427631@nixpkgs.nixlore.dev>
+In-Reply-To: <259989@nixpkgs.nixlore.dev>
+References: <259989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259848#issuecomment-1753426532
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259989#issuecomment-1753427631
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 259848` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  7 packages built:
-
-- python310Packages.unrardll
-- python310Packages.unrardll.dist
-- python311Packages.unrardll
-- python311Packages.unrardll.dist
-- rarcrack
-- unrar
-- unrar.dev
+Oh, one thing — usually we stick to the same LLVM as Rust upstream, but we don't have LLVM 17 yet (see https://github.com/NixOS/nixpkgs/pull/258614).  IIRC we've been an LLVM behind for Rust before and it hasn't caused any problems.
