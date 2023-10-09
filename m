@@ -1,29 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zwave-js: module init, zwave-js-server: init at 1.33.0
-Date: Tue, 03 Oct 2023 21:18:31 +0000
-Message-ID: <230380.rc1344753390@nixpkgs.nixlore.dev>
-In-Reply-To: <230380.rc1320608347@nixpkgs.nixlore.dev>
-References: <230380@nixpkgs.nixlore.dev> <230380.rc1320608347@nixpkgs.nixlore.dev>
+Subject: Re: 1Password: op-ssh-sign nowhere in PATH
+Date: Mon, 09 Oct 2023 16:16:35 +0000
+Message-ID: <230357.c1753302639@nixpkgs.nixlore.dev>
+In-Reply-To: <230357@nixpkgs.nixlore.dev>
+References: <230357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230380#discussion_r1344753390
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230357#issuecomment-1753302639
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/home-automation/zwave-js.nix b/nixos/modules/services/home-automation/zwave-js.nix
-> @@ -0,0 +1,158 @@
-> [...]
-> +      '';
-> +    };
-> +
-> +    mockDriver = mkOption {
-> +      type = types.bool;
-> +      default = false;
-> +      description = mdDoc ''
-> +        Use a mock USB serial driver (mutually exclusive with serialPort option).
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-> I guess I'm not seeing what downside of the current implementation you're trying to overcome?
-
-The advantage of my suggestion is that we'd get rid of one configuration option.
+https://discourse.nixos.org/t/cant-commit-with-git-after-installing-1password/34021/1
