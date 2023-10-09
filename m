@@ -1,21 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blueman: fix cross-compilation
-Date: Mon, 09 Oct 2023 21:49:56 +0000
-Message-ID: <259941.c1753930348@nixpkgs.nixlore.dev>
-In-Reply-To: <259941@nixpkgs.nixlore.dev>
-References: <259941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eval-config.nix: set nixpkgs.pkgs instead of _module.args.pkgs
+Date: Mon, 09 Oct 2023 21:50:34 +0000
+Message-ID: <259797.c1753930937@nixpkgs.nixlore.dev>
+In-Reply-To: <259797@nixpkgs.nixlore.dev>
+References: <259797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259941#issuecomment-1753930348
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259797#issuecomment-1753930937
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Commit message says
-> 
-> > blueman also needs `iproute2` as host dependency, thus add it there too.
-> 
-> but patch _moves_ iproute2 from buildInputs to nativeBuildInputs. Are we sure it's not needed as a runtime dependency as well?
-
-I checked with [diffing](https://github.com/Artturin/diffing) and it's not required in `buildInputs`, It's already added in `makeWrapperArgs` to `PATH`.
+The `withExtraArgs` stuff still works fine for me, though I'm not super convinced we should be propagating `pkgs` like that - it's probably a better idea to (eventually) plumb the final pkgs to `toplevel.config.pkgs` or whatever and then make `toplevel.pkgs` an alias for that.
