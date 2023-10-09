@@ -1,17 +1,19 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "thillux" <thillux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/x11: refactor XKB options into a single attrset
-Date: Mon, 09 Oct 2023 09:12:13 +0000
-Message-ID: <259891.r1664022071@nixpkgs.nixlore.dev>
-In-Reply-To: <259891@nixpkgs.nixlore.dev>
-References: <259891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esdm: 0.6.0 -> 1.0.0
+Date: Mon, 09 Oct 2023 09:16:33 +0000
+Message-ID: <259945.c1752622993@nixpkgs.nixlore.dev>
+In-Reply-To: <259945@nixpkgs.nixlore.dev>
+References: <259945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259891#pullrequestreview-1664022071
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259945#issuecomment-1752622993
+X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 259945` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
+  1 package built:
+
+- esdm
