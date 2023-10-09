@@ -1,50 +1,19 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "qjoly" <qjoly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/nextcloud: fix ocm-provider for nc 27.1.2
-Date: Mon, 09 Oct 2023 10:38:51 +0000
-Message-ID: <259970.patch.9e429612a71e@nixpkgs.nixlore.dev>
-In-Reply-To: <259970@nixpkgs.nixlore.dev>
-References: <259970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubecfg: 0.34.0 -> 0.34.1
+Date: Mon, 09 Oct 2023 10:43:45 +0000
+Message-ID: <259956.r1664177181@nixpkgs.nixlore.dev>
+In-Reply-To: <259956@nixpkgs.nixlore.dev>
+References: <259956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259970/commits/9e429612a71e8f6ff104595453479c0135f0bc2d
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259956#pullrequestreview-1664177181
+X-GitHub-Login: qjoly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is not a directory anymore, but a dynamic HTTP route.
----
- nixos/modules/services/web-apps/nextcloud.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-index 703117b372b0..2e4973bb5afa 100644
---- a/nixos/modules/services/web-apps/nextcloud.nix
-+++ b/nixos/modules/services/web-apps/nextcloud.nix
-@@ -60,6 +60,8 @@ let
-   mysqlLocal = cfg.database.createLocally && cfg.config.dbtype == "mysql";
-   pgsqlLocal = cfg.database.createLocally && cfg.config.dbtype == "pgsql";
- 
-+  # https://github.com/nextcloud/documentation/pull/11179
-+  ocmProviderIsNotAStaticDirAnymore = versionAtLeast cfg.package.version "27.1.2";
- in {
- 
-   imports = [
-@@ -1141,7 +1143,7 @@ in {
-           "~ ^/(?:\\.(?!well-known)|autotest|occ|issue|indie|db_|console)".extraConfig = ''
-             return 404;
-           '';
--          "~ ^\\/(?:index|remote|public|cron|core\\/ajax\\/update|status|ocs\\/v[12]|updater\\/.+|oc[ms]-provider\\/.+|.+\\/richdocumentscode\\/proxy)\\.php(?:$|\\/)" = {
-+          "~ ^\\/(?:index|remote|public|cron|core\\/ajax\\/update|status|ocs\\/v[12]|updater\\/.+|oc[${optionalString (!ocmProviderIsNotAStaticDirAnymore) "m"}s]-provider\\/.+|.+\\/richdocumentscode\\/proxy)\\.php(?:$|\\/)" = {
-             priority = 500;
-             extraConfig = ''
-               include ${config.services.nginx.package}/conf/fastcgi.conf;
-@@ -1164,7 +1166,7 @@ in {
-             expires 6M;
-             access_log off;
-           '';
--          "~ ^\\/(?:updater|ocs-provider|ocm-provider)(?:$|\\/)".extraConfig = ''
-+          "~ ^\\/(?:updater|ocs-provider${optionalString (!ocmProviderIsNotAStaticDirAnymore) "|ocm-provider"})(?:$|\\/)".extraConfig = ''
-             try_files $uri/ =404;
-             index index.php;
-           '';
+LGTM
+
+Reviewed-by: qjoly <qjoly@users.noreply.github.com>
