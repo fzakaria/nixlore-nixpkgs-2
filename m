@@ -1,15 +1,20 @@
-From: "pdg137" <pdg137@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nginx file uploads now stored in /tmp/nginx_client_body, which gets removed by systemd-tmpfiles after 10 days
-Date: Sun, 08 Oct 2023 20:53:08 +0000
-Message-ID: <259475.c1752159175@nixpkgs.nixlore.dev>
-In-Reply-To: <259475@nixpkgs.nixlore.dev>
-References: <259475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catppuccin-bat: init at unstable-2022-11-10
+Date: Mon, 09 Oct 2023 02:00:01 +0000
+Message-ID: <259511.c1752253773@nixpkgs.nixlore.dev>
+In-Reply-To: <259511@nixpkgs.nixlore.dev>
+References: <259511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259475#issuecomment-1752159175
-X-GitHub-Login: pdg137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259511#issuecomment-1752253773
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I edited the original post with details now that I understand it better.
+@drupol @Artturin  got a few of this trying to make the catppuccin themes i use easier to reference from a config and figured it'd be nice to just put em in nixpkgs. 
+
+- https://github.com/NixOS/nixpkgs/pull/259661
+- https://github.com/NixOS/nixpkgs/pull/259664
+- https://github.com/NixOS/nixpkgs/pull/259665
+- https://github.com/NixOS/nixpkgs/pull/259831
