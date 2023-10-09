@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "GovanifY" <GovanifY@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] httplib: 0.14.0 -> 0.14.1
-Date: Mon, 09 Oct 2023 12:42:42 +0000
-Message-ID: <259914.merged.1696855362@nixpkgs.nixlore.dev>
-In-Reply-To: <259914@nixpkgs.nixlore.dev>
-References: <259914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] komga: 1.4.0 -> 1.5.1
+Date: Mon, 09 Oct 2023 12:43:06 +0000
+Message-ID: <259951.r1664368897@nixpkgs.nixlore.dev>
+In-Reply-To: <259951@nixpkgs.nixlore.dev>
+References: <259951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259914
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259951#pullrequestreview-1664368897
+X-GitHub-Login: GovanifY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3c65823f7ca8d91e85bab4cdd145a01c957f7f86.
+Approved.
+
+Reviewed-by: GovanifY <GovanifY@users.noreply.github.com>
