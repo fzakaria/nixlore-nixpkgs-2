@@ -1,27 +1,28 @@
-From: "rwaweber" <rwaweber@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] confluent-cli: update 3.17.0 -> 3.37.0, add aarch64 darwin and linux
-Date: Mon, 09 Oct 2023 18:18:25 +0000
-Message-ID: <259683.rc1350651581@nixpkgs.nixlore.dev>
-In-Reply-To: <259683.rc1349796781@nixpkgs.nixlore.dev>
-References: <259683@nixpkgs.nixlore.dev> <259683.rc1349796781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] carla: 2.5.6 -> 2.5.7
+Date: Mon, 09 Oct 2023 18:31:23 +0000
+Message-ID: <259608.r1665076866@nixpkgs.nixlore.dev>
+In-Reply-To: <259608@nixpkgs.nixlore.dev>
+References: <259608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259683#discussion_r1350651581
-X-GitHub-Login: rwaweber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259608#pullrequestreview-1665076866
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/confluent-cli/default.nix b/pkgs/development/tools/confluent-cli/default.nix
-> @@ -2,17 +2,29 @@
-> [...]
-> +    # defaults to linux amd64
->      } else {
->        url = "https://s3-us-west-2.amazonaws.com/confluent.cloud/confluent-cli/archives/${version}/confluent_${version}_linux_amd64.tar.gz";
-> -      sha256 = "3243beca4fefd49cf067f9a4df4f5072a8ac5dac91638e9f10ef0b0544d30445";
-> -    });
-> +      hash = "sha256-vJB/0odVA86fZtRh/Cg5KPD8q8CQFENlRzjpI41UOc8=";
-> +    }
-> +  );
+Approved.
 
-Oooh, agreed! I didn’t know a lot of those constructs were possible. Happy to incorporate that. Thanks for the suggestion!
+Works great, thanks!
+
+---
+
+Result of `nixpkgs-review pr 259608` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- carla
+- lmms
+
+Reviewed-by: minijackson <minijackson@users.noreply.github.com>
