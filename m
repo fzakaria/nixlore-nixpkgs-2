@@ -1,17 +1,31 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 1Password: op-ssh-sign nowhere in PATH
-Date: Mon, 09 Oct 2023 16:16:35 +0000
-Message-ID: <230357.c1753302639@nixpkgs.nixlore.dev>
-In-Reply-To: <230357@nixpkgs.nixlore.dev>
-References: <230357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] regols: init at 0.2.2
+Date: Mon, 09 Oct 2023 19:17:35 +0000
+Message-ID: <230297.rc1350716031@nixpkgs.nixlore.dev>
+In-Reply-To: <230297.r1665136305@nixpkgs.nixlore.dev>
+References: <230297@nixpkgs.nixlore.dev> <230297.r1665136305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230357#issuecomment-1753302639
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230297#discussion_r1350716031
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/tools/language-servers/regols/default.nix b/pkgs/development/tools/language-servers/regols/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "kitagry";
+> +    repo = "regols";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-2ZwmIlv3kJ26p15t7NvB9sX2GO+B3ypeNl50b7XA0Iw=";
+> +  };
+> +
+> +  vendorSha256 = "sha256-N6gtkZSNLXz3B961grM3xHzm7x4/kzcLkDOgiFLGp8U=";
 
-https://discourse.nixos.org/t/cant-commit-with-git-after-installing-1password/34021/1
+Nit:
+
+```suggestion
+  vendorHash = "sha256-N6gtkZSNLXz3B961grM3xHzm7x4/kzcLkDOgiFLGp8U=";
+```
