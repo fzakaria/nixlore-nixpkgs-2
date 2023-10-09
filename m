@@ -1,15 +1,26 @@
-From: "BenediktBroich" <BenediktBroich@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audio-sharing: init at 0.2.2
-Date: Mon, 09 Oct 2023 15:58:44 +0000
-Message-ID: <259976.c1753276192@nixpkgs.nixlore.dev>
-In-Reply-To: <259976@nixpkgs.nixlore.dev>
-References: <259976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asap: 5.3.0 -> 6.0.0
+Date: Mon, 09 Oct 2023 15:59:26 +0000
+Message-ID: <259991.r1664866449@nixpkgs.nixlore.dev>
+In-Reply-To: <259991@nixpkgs.nixlore.dev>
+References: <259991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259976#issuecomment-1753276192
-X-GitHub-Login: BenediktBroich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259991#pullrequestreview-1664866449
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you run `nix-shell -p nixpkgs-review --run "nixpkgs-review pr 259976"` inside of you nixpkgs folder? and then run `audio-sharing`
+Approved.
+
+Result of `nixpkgs-review pr 259991` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- asap
+- asap.dev
+
+Plays a SAP export of [Boremloza](https://asma.atari.org/asmadb/#/Composers/Sychowicz_Lukasz/Boremloza.sap), LGTM.
+
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
