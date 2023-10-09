@@ -1,38 +1,19 @@
-From: "1sixth" <1sixth@shinta.ro>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stress-ng: 0.16.04 -> 0.17.00
-Date: Mon, 09 Oct 2023 08:07:16 +0000
-Message-ID: <259939.patch.a0ae335f81e8@nixpkgs.nixlore.dev>
-In-Reply-To: <259939@nixpkgs.nixlore.dev>
-References: <259939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hqplayerd: 4.34.0-100sse42 -> 5.2.0-6
+Date: Mon, 09 Oct 2023 08:08:47 +0000
+Message-ID: <259935.c1752526247@nixpkgs.nixlore.dev>
+In-Reply-To: <259935@nixpkgs.nixlore.dev>
+References: <259935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259939/commits/a0ae335f81e85478cd4a82a447f75c1b78336201
-X-GitHub-Login: 1sixth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259935#issuecomment-1752526247
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/stress-ng/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 259935` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/system/stress-ng/default.nix b/pkgs/tools/system/stress-ng/default.nix
-index f93716ff4332..af29e316c278 100644
---- a/pkgs/tools/system/stress-ng/default.nix
-+++ b/pkgs/tools/system/stress-ng/default.nix
-@@ -4,13 +4,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "stress-ng";
--  version = "0.16.04";
-+  version = "0.17.00";
- 
-   src = fetchFromGitHub {
-     owner = "ColinIanKing";
-     repo = pname;
-     rev = "V${version}";
--    hash = "sha256-Qr1t+xyl0aS2tSB+DyS7oXOkbcJRaSabS6g/qc8hdWc=";
-+    hash = "sha256-VChEuxNDQfkJyherlInbFEBGf6djp5zRQYaZB7w7A3s=";
-   };
- 
-   postPatch = ''
+  1 package built:
+
+- hqplayerd
