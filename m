@@ -1,26 +1,20 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freeswitch: patch CVE-2023-5217 and CVE-2023-44488
-Date: Mon, 09 Oct 2023 19:04:05 +0000
-Message-ID: <259881.rc1350707336@nixpkgs.nixlore.dev>
-In-Reply-To: <259881.rc1350661426@nixpkgs.nixlore.dev>
-References: <259881@nixpkgs.nixlore.dev> <259881.rc1350661426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freetube: 0.19.0 -> 0.19.1
+Date: Mon, 09 Oct 2023 19:05:52 +0000
+Message-ID: <260044.r1665123715@nixpkgs.nixlore.dev>
+In-Reply-To: <260044@nixpkgs.nixlore.dev>
+References: <260044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259881#discussion_r1350707336
-X-GitHub-Login: MikaelFangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260044#pullrequestreview-1665123715
+X-GitHub-Login: cyclic-pentane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sip/freeswitch/default.nix b/pkgs/servers/sip/freeswitch/default.nix
-> @@ -110,6 +126,15 @@ stdenv.mkDerivation rec {
->      done
->    '';
->  
-> +  ## TODO Validate with the next upstream release
-> +  pathces = [
-> +    (fetchpatch {
-> +       name = "CVE-2023-5217.patch";
-> +       url = "https://github.com/signalwire/freeswitch/commit/f1fb05214e4f427dcf922f531431ab649cf0622b.patch";
+Approved.
 
-@LeSuisse - I Have added both patches now and tested that it builds.
+You absolutely did! Thanks for the contribution and welcome to Nixpkgs! :))
+Tested the update, works for me
+
+Reviewed-by: cyclic-pentane <cyclic-pentane@users.noreply.github.com>
