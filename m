@@ -1,48 +1,30 @@
-From: "lelgenio" <lelgenio@users.noreply.github.com>
+From: "lelgenio" <lelgenio@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] blade-formatter: init at 1.41.1
-Date: Mon, 09 Oct 2023 14:42:07 +0000
-Message-ID: <260000@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] blade-formatter: init at 1.41.1
+Date: Mon, 09 Oct 2023 14:42:08 +0000
+Message-ID: <260000.patch.6fe3f6bf8418@nixpkgs.nixlore.dev>
+In-Reply-To: <260000@nixpkgs.nixlore.dev>
+References: <260000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260000/commits/6fe3f6bf8418207eb48944797c6867d1e46ae8a6
 X-GitHub-Login: lelgenio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-A formatter for Blade templates from Laravel PHP framework.
-
-https://github.com/shufo/blade-formatter
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Result of `nixpkgs-review pr 260000` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- blade-formatter
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260000
-base-commit: 7ce0c7abf814852a2e2831da198e1b44dac7c54f
+ .../bl/blade-formatter/package-lock.json      | 13221 ++++++++++++++++
+ pkgs/by-name/bl/blade-formatter/package.nix   |    67 +
+ pkgs/by-name/bl/blade-formatter/update.sh     |    38 +
+ 3 files changed, 13326 insertions(+)
+ create mode 100644 pkgs/by-name/bl/blade-formatter/package-lock.json
+ create mode 100644 pkgs/by-name/bl/blade-formatter/package.nix
+ create mode 100755 pkgs/by-name/bl/blade-formatter/update.sh
+
+[nixlore: this patch is 507774 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/by-name/bl/blade-formatter/package-lock.json b/pkgs/by-name/bl/blade-formatter/package-lock.json
+diff --git a/pkgs/by-name/bl/blade-formatter/package.nix b/pkgs/by-name/bl/blade-formatter/package.nix
+diff --git a/pkgs/by-name/bl/blade-formatter/update.sh b/pkgs/by-name/bl/blade-formatter/update.sh
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/6fe3f6bf8418207eb48944797c6867d1e46ae8a6.patch
