@@ -1,15 +1,15 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "wexder" <wexder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/azure: add contents module option
-Date: Sun, 08 Oct 2023 17:35:14 +0000
-Message-ID: <244364.merged.1696786514@nixpkgs.nixlore.dev>
-In-Reply-To: <244364@nixpkgs.nixlore.dev>
-References: <244364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] netclient: init at 0.21.0
+Date: Mon, 09 Oct 2023 13:27:52 +0000
+Message-ID: <244197.c1753015061@nixpkgs.nixlore.dev>
+In-Reply-To: <244197@nixpkgs.nixlore.dev>
+References: <244197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244364
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244197#issuecomment-1753015061
+X-GitHub-Login: wexder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dccd00027e9f7f16575cc1793a3daf51b4dfe47f.
+@wegank thank you for resolving merge conflicts
