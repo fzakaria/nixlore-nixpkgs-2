@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] oculante: 0.7.6 -> 0.7.7
-Date: Mon, 09 Oct 2023 14:46:27 +0000
-Message-ID: <259859.r1664646480@nixpkgs.nixlore.dev>
+Date: Mon, 09 Oct 2023 14:46:33 +0000
+Message-ID: <259859.merged.1696862793@nixpkgs.nixlore.dev>
 In-Reply-To: <259859@nixpkgs.nixlore.dev>
 References: <259859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259859#pullrequestreview-1664646480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259859
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as c5830a164038fb8567cfe532ec3296e921ff157c.
