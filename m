@@ -1,17 +1,15 @@
-From: "malt3" <malt3@users.noreply.github.com>
+From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uplosi: init at 0.1.1
-Date: Mon, 09 Oct 2023 09:02:45 +0000
-Message-ID: <259947.r1664006498@nixpkgs.nixlore.dev>
-In-Reply-To: <259947@nixpkgs.nixlore.dev>
-References: <259947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kics: 1.7.8 -> 1.7.9
+Date: Mon, 09 Oct 2023 09:03:26 +0000
+Message-ID: <259948.closed.1696842206@nixpkgs.nixlore.dev>
+In-Reply-To: <259948@nixpkgs.nixlore.dev>
+References: <259948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259947#pullrequestreview-1664006498
-X-GitHub-Login: malt3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259948
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: malt3 <malt3@users.noreply.github.com>
+Closed without merging.
