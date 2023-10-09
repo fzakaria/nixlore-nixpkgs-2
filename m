@@ -1,15 +1,20 @@
-From: "nPrevail" <nPrevail@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: freac: fix codec support
-Date: Sat, 29 Jul 2023 15:16:34 +0000
-Message-ID: <196234.c1656756354@nixpkgs.nixlore.dev>
-In-Reply-To: <196234@nixpkgs.nixlore.dev>
-References: <196234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libfrozen: init 1.1.1
+Date: Mon, 09 Oct 2023 18:37:51 +0000
+Message-ID: <196170.c1753475045@nixpkgs.nixlore.dev>
+In-Reply-To: <196170@nixpkgs.nixlore.dev>
+References: <196170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196234#issuecomment-1656756354
-X-GitHub-Login: nPrevail
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196170#issuecomment-1753475045
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I too have this issue. The codecs are still missing.
+Closing due to no OP response. Feel free to ask to reopen. As for the commit log, it should be:
+
+```
+maintainers: add jstranik
+libfrozen: init at 1.1.1
+```
