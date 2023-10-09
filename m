@@ -1,13 +1,13 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] webcord: 4.4.2 -> 4.4.3
-Date: Mon, 09 Oct 2023 03:51:57 +0000
-Message-ID: <259899.rc1349843834@nixpkgs.nixlore.dev>
+Date: Mon, 09 Oct 2023 03:55:36 +0000
+Message-ID: <259899.rc1349844759@nixpkgs.nixlore.dev>
 In-Reply-To: <259899.rc1349842650@nixpkgs.nixlore.dev>
 References: <259899@nixpkgs.nixlore.dev> <259899.rc1349842650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259899#discussion_r1349843834
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259899#discussion_r1349844759
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    maintainers = with lib.maintainers; [ huantian ];
 > +    platforms = lib.platforms.linux;
 
-Ah I see, is there a PR/issue for this that I should take a look at?
+I don't have a link at hand but I *think* there was an issue regarding the `with lib;` usage here in nixpkgs.
