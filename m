@@ -1,17 +1,20 @@
-From: "Icy-Thought" <Icy-Thought@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter-grammars: add typst
-Date: Mon, 09 Oct 2023 05:10:23 +0000
-Message-ID: <259341.c1752355399@nixpkgs.nixlore.dev>
-In-Reply-To: <259341@nixpkgs.nixlore.dev>
-References: <259341@nixpkgs.nixlore.dev>
+Subject: Re: prometheus-alertmanager: files owned by alertmanager:alertmanager are reset to root:root
+Date: Mon, 09 Oct 2023 08:03:26 +0000
+Message-ID: <259435.c1752518877@nixpkgs.nixlore.dev>
+In-Reply-To: <259435@nixpkgs.nixlore.dev>
+References: <259435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259341#issuecomment-1752355399
-X-GitHub-Login: Icy-Thought
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259435#issuecomment-1752518877
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mweinelt noticed that I had made a wrong assumption about the package status by mixing it with another package that I was working on at that time. Apologies for the inconvenience that I have caused.
+There are 2 things going on here:
 
-#259779 should resolve the build issue.
+1. first of all, alertmanager runs via dynamicuser, and this means the `alertmanager` user only exists when the alertmanager service is running.
+2. but there isn't much point in placing stuff directly in `/etc` for alertmanager. When you use the module, it will take the configuration you pass to the module and place it in `/tmp` in order to perform substitutions and then launch alertmanager with the output as the config file.
+
+What exactly is the problem you are trying to solve here by placing stuff in `/etc`?
