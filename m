@@ -1,17 +1,19 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/postgresql: fix `identMap` example
-Date: Mon, 09 Oct 2023 16:20:17 +0000
-Message-ID: <260009.r1664896664@nixpkgs.nixlore.dev>
-In-Reply-To: <260009@nixpkgs.nixlore.dev>
-References: <260009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eval-config.nix: set nixpkgs.pkgs instead of _module.args.pkgs
+Date: Mon, 09 Oct 2023 16:24:38 +0000
+Message-ID: <259797.r1664902605@nixpkgs.nixlore.dev>
+In-Reply-To: <259797@nixpkgs.nixlore.dev>
+References: <259797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260009#pullrequestreview-1664896664
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259797#pullrequestreview-1664902605
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: pennae <pennae@users.noreply.github.com>
+Looking good, but can you confirm that it doesn't mess with the `withExtraArgs` later down this file? That does some `pkgs` propagation.
+
+Reviewed-by: infinisil <infinisil@users.noreply.github.com>
