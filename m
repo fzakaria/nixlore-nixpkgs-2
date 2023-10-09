@@ -1,29 +1,27 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "rwaweber" <rwaweber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] sigrok and friends: Update to nightly
-Date: Mon, 09 Oct 2023 17:30:32 +0000
-Message-ID: <259629.rc1350595221@nixpkgs.nixlore.dev>
-In-Reply-To: <259629.rc1349746431@nixpkgs.nixlore.dev>
-References: <259629@nixpkgs.nixlore.dev> <259629.rc1349746431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] confluent-cli: update 3.17.0 -> 3.37.0, add aarch64 darwin and linux
+Date: Mon, 09 Oct 2023 18:18:25 +0000
+Message-ID: <259683.rc1350651581@nixpkgs.nixlore.dev>
+In-Reply-To: <259683.rc1349796781@nixpkgs.nixlore.dev>
+References: <259683@nixpkgs.nixlore.dev> <259683.rc1349796781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259629#discussion_r1350595221
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259683#discussion_r1350651581
+X-GitHub-Login: rwaweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/electronics/pulseview/default.nix b/pkgs/applications/science/electronics/pulseview/default.nix
-> @@ -1,45 +1,38 @@
+> diff --git a/pkgs/development/tools/confluent-cli/default.nix b/pkgs/development/tools/confluent-cli/default.nix
+> @@ -2,17 +2,29 @@
 > [...]
-> -      url = "https://github.com/sigrokproject/pulseview/commit/ae726b70a7ada9a4be5808e00f0c951318479684.patch";
-> -      hash = "sha256-6bFXFAnTO+MBUmslw55gWWSCCPwnejqKGpHeJOoH0e8=";
-> -    })
-> +  ] ++ lib.optionals stdenv.isLinux [
-> +    bluez
-> +    util-linux
-> +    libselinux
-> +    libsepol
+> +    # defaults to linux amd64
+>      } else {
+>        url = "https://s3-us-west-2.amazonaws.com/confluent.cloud/confluent-cli/archives/${version}/confluent_${version}_linux_amd64.tar.gz";
+> -      sha256 = "3243beca4fefd49cf067f9a4df4f5072a8ac5dac91638e9f10ef0b0544d30445";
+> -    });
+> +      hash = "sha256-vJB/0odVA86fZtRh/Cg5KPD8q8CQFENlRzjpI41UOc8=";
+> +    }
+> +  );
 
-> If they'd be used and not dead code, the linker would emit an unresolved symbol error, right?
-
-Correct. Also sigrok worked fine without those pkgs. The warnings have been around for years.
+Oooh, agreed! I didn’t know a lot of those constructs were possible. Happy to incorporate that. Thanks for the suggestion!
