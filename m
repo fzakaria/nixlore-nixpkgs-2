@@ -1,27 +1,28 @@
 From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qt6Packages.qtspell: init at 1.0.1
-Date: Mon, 09 Oct 2023 02:07:36 +0000
-Message-ID: <258143.rc1349819681@nixpkgs.nixlore.dev>
-In-Reply-To: <258143.patch.142346385c5b@nixpkgs.nixlore.dev>
-References: <258143@nixpkgs.nixlore.dev> <258143.patch.142346385c5b@nixpkgs.nixlore.dev>
+Date: Mon, 09 Oct 2023 02:11:04 +0000
+Message-ID: <258143.rc1349820458@nixpkgs.nixlore.dev>
+In-Reply-To: <258143.rc1344463591@nixpkgs.nixlore.dev>
+References: <258143@nixpkgs.nixlore.dev> <258143.rc1344463591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258143#discussion_r1349819681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258143#discussion_r1349820458
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/libraries/qtspell/default.nix b/pkgs/development/libraries/qtspell/default.nix
-> @@ -0,0 +1,41 @@
+> @@ -0,0 +1,35 @@
 > [...]
-> +, cmake
-> +, enchant
-> +, qttools
-> +, pkg-config
-> +, withDocs ? false
-> +, doxygen
-> +, glib
-> +, llvmPackages_13
+> +    ++ lib.optional withDocs doxygen;
+> +
+> +  dontWrapQtApps = true;
+> +
+> +  meta = with lib;{
+> +    description = "Provides spell-checking to Qt's text widgets, using the enchant spell-checking library";
+> +    homepage = "https://github.com/manisandro/qtspell";
+> +    maintainers = with maintainers; [ dansbandit ];
 
-Can we use `llvmPackages` directly? （Currently 11 and planning to upgrade to 16 https://github.com/NixOS/nixpkgs/pull/241692
+Set meta.platforms still makes sense
+ `platforms = platforms.all;`
