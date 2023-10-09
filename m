@@ -1,25 +1,15 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nextcloud: 27.1.0 -> 27.1.2, update nginx, drop nextcloud25
-Date: Mon, 09 Oct 2023 11:02:12 +0000
-Message-ID: <259967.c1752794437@nixpkgs.nixlore.dev>
-In-Reply-To: <259967@nixpkgs.nixlore.dev>
-References: <259967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lidarr: 1.3.5.3530 -> 1.4.5.3639
+Date: Mon, 09 Oct 2023 11:05:56 +0000
+Message-ID: <259961.merged.1696849556@nixpkgs.nixlore.dev>
+In-Reply-To: <259961@nixpkgs.nixlore.dev>
+References: <259961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259967#issuecomment-1752794437
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259961
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 259967` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package blacklisted:
-
-- nixos-install-tools
-
-  1 package built:
-
-- nextcloud27
-
-`nix-build -A nixosTests.nextcloud` also ok
+Merged into master as 6b78dbceb95404ab4e6b18629bbcc214ab8d823e.
