@@ -1,27 +1,27 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] pywb: Init at 2.7.4
-Date: Mon, 09 Oct 2023 10:04:39 +0000
-Message-ID: <189950.rc1350101351@nixpkgs.nixlore.dev>
-In-Reply-To: <189950.rc1337005757@nixpkgs.nixlore.dev>
-References: <189950@nixpkgs.nixlore.dev> <189950.rc1337005757@nixpkgs.nixlore.dev>
+Date: Mon, 09 Oct 2023 10:06:54 +0000
+Message-ID: <189950.rc1350103803@nixpkgs.nixlore.dev>
+In-Reply-To: <189950.patch.74047d4fd916@nixpkgs.nixlore.dev>
+References: <189950@nixpkgs.nixlore.dev> <189950.patch.74047d4fd916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189950#discussion_r1350101351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189950#discussion_r1350103803
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/tools/misc/pywb/default.nix b/pkgs/tools/misc/pywb/default.nix
-> @@ -0,0 +1,92 @@
+> @@ -0,0 +1,91 @@
 > [...]
-> +      --replace "jinja2<3.0.0" "jinja2" \
-> +      --replace "redis<3.0" "redis" \
-> +      --replace "markupsafe<2.1.0" "markupsafe" \
-> +      --replace "fakeredis<1.0" "fakeredis" \
-> +      --replace "gevent==21.12.0" "gevent"
-> +  '';
+> +    rev = "v-${version}";
+> +    sha256 = "sha256-M44TwBzXuF33HNLB2OjmBKNDG9kt/qhGEOu589YGvsQ=";
+> +    # TODO: We clone the wombat submodule, but we still need to implement
+> +    # building wombat.
+> +    fetchSubmodules = true;
+> +  };
 > +
-> +  propagatedBuildInputs = with python3.pkgs; [
+> +  patches = [ ./pywb.patch ];
 
-bump, please don't propagate pytest
+See [comment](https://github.com/NixOS/nixpkgs/pull/189950#discussion_r1336993837). Please comment why this is needed and why it is not submitted upstream
