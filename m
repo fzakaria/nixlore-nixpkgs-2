@@ -1,71 +1,41 @@
-From: "Nicolas Benes" <nbenes.gh@xandea.de>
+From: "Arjun31415" <Arjun31415@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nitrokey-app2: switch to pypaBuildHook and fix the build
-Date: Mon, 09 Oct 2023 10:13:55 +0000
-Message-ID: <259962.patch.48e6a7c70f7d@nixpkgs.nixlore.dev>
-In-Reply-To: <259962@nixpkgs.nixlore.dev>
-References: <259962@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] prowlarr: 1.7.4.3769 -> 1.8.6.3946
+Date: Mon, 09 Oct 2023 10:14:03 +0000
+Message-ID: <259963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259962/commits/48e6a7c70f7d63abdb5d53b1398d178a54c4c5ca
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259963
+X-GitHub-Login: Arjun31415
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/nitrokey-app2/default.nix | 20 ++++++++++++++++++-
- 1 file changed, 19 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/security/nitrokey-app2/default.nix b/pkgs/tools/security/nitrokey-app2/default.nix
-index 935838a5d60a..3d35b4d07750 100644
---- a/pkgs/tools/security/nitrokey-app2/default.nix
-+++ b/pkgs/tools/security/nitrokey-app2/default.nix
-@@ -8,7 +8,9 @@
- python3.pkgs.buildPythonApplication rec {
-   pname = "nitrokey-app2";
-   version = "2.1.2";
--  format = "flit";
-+  pyproject = true;
-+
-+  disabled = python3.pythonOlder "3.9";
- 
-   src = fetchFromGitHub {
-     owner = "Nitrokey";
-@@ -17,11 +19,22 @@ python3.pkgs.buildPythonApplication rec {
-     hash = "sha256-VyhIFNXxH/FohgjhBeZXoQYppP7PEz+ei0qzsWz1xhk=";
-   };
- 
-+  # https://github.com/Nitrokey/nitrokey-app2/issues/152
-+  #
-+  # pythonRelaxDepsHook does not work here, because it runs in postBuild and
-+  # only modifies the dependencies in the built distribution.
-+  postPatch = ''
-+    substituteInPlace pyproject.toml --replace "pynitrokey ==" "pynitrokey >="
-+  '';
-+
-+  # The pyproject.toml file seems to be incomplete and does not generate
-+  # resources (i.e. run pyrcc5 and pyuic5) but the Makefile does.
-   preBuild = ''
-     make build-ui
-   '';
- 
-   nativeBuildInputs = with python3.pkgs; [
-+    flit-core
-     pyqt5
-     wrapQtAppsHook
-   ];
-@@ -41,9 +54,14 @@ python3.pkgs.buildPythonApplication rec {
-       --set-default CRYPTOGRAPHY_OPENSSL_NO_LEGACY 1
-   '';
- 
-+  pythonImportsCheck = [
-+    "nitrokeyapp"
-+  ];
-+
-   meta = with lib; {
-     description = "This application allows to manage Nitrokey 3 devices";
-     homepage = "https://github.com/Nitrokey/nitrokey-app2";
-+    changelog = "https://github.com/Nitrokey/nitrokey-app2/releases/tag/v${version}";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ _999eagle ];
-     mainProgram = "nitrokeyapp";
+## Description of changes
+
+Released on Sep 10 https://github.com/Prowlarr/Prowlarr/releases/tag/v1.8.6.3946
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/259963
+base-commit: 5afa5669c959e7dc2cca8d3b416ad12b4db49ccd
