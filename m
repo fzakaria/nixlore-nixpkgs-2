@@ -1,45 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "charmoniumQ" <charmoniumQ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] k3s_1_26: 1.26.6+k3s1 -> 1.26.9+k3s1
-Date: Mon, 09 Oct 2023 07:58:18 +0000
-Message-ID: <259936.patch.21411716361e@nixpkgs.nixlore.dev>
-In-Reply-To: <259936@nixpkgs.nixlore.dev>
-References: <259936@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/mosquitto: fix ACL permissions
+Date: Mon, 09 Oct 2023 08:05:01 +0000
+Message-ID: <259937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259936/commits/21411716361eecbe408597578e33b9e02767be36
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259937
+X-GitHub-Login: charmoniumQ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/k3s/1_26/versions.nix     | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/networking/cluster/k3s/1_26/versions.nix b/pkgs/applications/networking/cluster/k3s/1_26/versions.nix
-index 93df5633f5a8..5bbfbcf380a5 100644
---- a/pkgs/applications/networking/cluster/k3s/1_26/versions.nix
-+++ b/pkgs/applications/networking/cluster/k3s/1_26/versions.nix
-@@ -1,14 +1,14 @@
- {
--  k3sVersion = "1.26.6+k3s1";
--  k3sCommit = "3b1919b0d55811707bd1168f0abf11cccc656c26";
--  k3sRepoSha256 = "1g82bkq4w0jpfn1fanj1d24bj46rw908wk50p3cm47rqiqlys72y";
--  k3sVendorHash = "sha256-+a9/q5a28zA9SmAdp2IItHR1MdJvlbMW5796bHTfKBw=";
-+  k3sVersion = "1.26.9+k3s1";
-+  k3sCommit = "4e217286a7ea41b82f1b67ab851d444ecf9a0f9b";
-+  k3sRepoSha256 = "1rf2gzf3ilcd1gc6d4k1w6cficr70x8lwzcq81njpz72dr6883z3";
-+  k3sVendorHash = "sha256-heCQNRaa0qFNkL69KEiIH2qEg+pukgS+fLOSWcwFddA=";
-   chartVersions = import ./chart-versions.nix;
-   k3sRootVersion = "0.12.2";
-   k3sRootSha256 = "1gjynvr350qni5mskgm7pcc7alss4gms4jmkiv453vs8mmma9c9k";
--  k3sCNIVersion = "1.2.0-k3s1";
--  k3sCNISha256 = "0hzcap4vbl94zsiqc66dlwjgql50gw5g6f0adag0p8yqwcy6vaw2";
--  containerdVersion = "1.7.1-k3s1";
--  containerdSha256 = "00k7nkclfxwbzcgnn8s7rkrxyn0zpk57nyy18icf23wsj352gfrn";
-+  k3sCNIVersion = "1.3.0-k3s1";
-+  k3sCNISha256 = "0zma9g4wvdnhs9igs03xlx15bk2nq56j73zns9xgqmfiixd9c9av";
-+  containerdVersion = "1.7.6-k3s1.26";
-+  containerdSha256 = "1bj7nggfmkrrgm5yk08p665z1mw1y376k4g3vjbkqldfglzpx7sq";
-   criCtlVersion = "1.26.0-rc.0-k3s1";
- }
+- Change the configuration files which define user ACLs to be 0400 and owned by mosquitto:mosquitto
+
+Otherwise, we get these warnings:
+
+```
+Warning: File /nix/store/avb8wd844fhsnw14bpkd5pcf0izmjm6q-mosquitto-acl-0.conf has world readable permissions. Future versions will refuse to load this file.
+Warning: File /nix/store/avb8wd844fhsnw14bpkd5pcf0izmjm6q-mosquitto-acl-0.conf owner is not mosquitto. Futuree versions will refuse to load this file.
+Warning: File /nix/store/avb8wd844fhsnw14bpkd5pcf0izmjm6q-mosquitto-acl-0.conf group is not mosquitto. Futuree versions will refuse to load this file.
+```
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/259937
+base-commit: 77ed358e3d7945116cd0641d10928b5ee14c4db1
