@@ -1,13 +1,13 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "allusive-dev" <allusive-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] picom-allusive: init for 0.3.1
-Date: Mon, 09 Oct 2023 04:51:20 +0000
-Message-ID: <258711.rc1349859261@nixpkgs.nixlore.dev>
-In-Reply-To: <258711.patch.0b55e764ad79@nixpkgs.nixlore.dev>
-References: <258711@nixpkgs.nixlore.dev> <258711.patch.0b55e764ad79@nixpkgs.nixlore.dev>
+Date: Mon, 09 Oct 2023 04:55:10 +0000
+Message-ID: <258711.rc1349860350@nixpkgs.nixlore.dev>
+In-Reply-To: <258711.rc1349859261@nixpkgs.nixlore.dev>
+References: <258711@nixpkgs.nixlore.dev> <258711.rc1349859261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258711#discussion_r1349859261
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258711#discussion_r1349860350
+X-GitHub-Login: allusive-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,12 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    chmod +x $out/bin/picom-trans
 > +  '' + oldAttrs.postInstall;
 
-To prevent `postInstall` being removed from the overridden package breaking the eval:
-
-```suggestion
-  '' + (lib.optionalString (oldAttrs ? postInstall) oldAttrs.postInstall);
-```
-
-I would usually prefer/use a set-pattern argument (`{ postInstall ? "", ... }: {/*...*/}`) for this purpose, but `rec` is wrecking (heh) the scope here, meaning `postInstall` would infrec on the attrset's own `postInstall`.
-
-(Otherwise all good from my perspective)
+I have no idea what you are saying. Can you please explain it more simply?
