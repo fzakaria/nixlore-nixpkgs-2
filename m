@@ -1,40 +1,96 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: =?utf-8?q?Christina_S=C3=B8rensen?= <christina@cafkafk.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fortune-kind: init at 0.1.3
-Date: Mon, 09 Oct 2023 17:08:37 +0000
-Message-ID: <260020@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fortune-kind: init at 0.1.3
+Date: Mon, 09 Oct 2023 17:08:38 +0000
+Message-ID: <260020.patch.fa9985b9daad@nixpkgs.nixlore.dev>
+In-Reply-To: <260020@nixpkgs.nixlore.dev>
+References: <260020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260020/commits/fa9985b9daad9623dc42e00d409eb9cbb4da764e
 X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Homepage: https://github.com/cafkafk/fortune-kind
-Changelogs: https://github.com/cafkafk/fortune-kind/blob/main/CHANGELOG.md
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Christina Sørensen <christina@cafkafk.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260020
-base-commit: 514b109a314498c66dad5c1982423f692253cdd2
+ pkgs/by-name/fo/fortune-kind/package.nix | 70 ++++++++++++++++++++++++
+ 1 file changed, 70 insertions(+)
+ create mode 100644 pkgs/by-name/fo/fortune-kind/package.nix
+
+diff --git a/pkgs/by-name/fo/fortune-kind/package.nix b/pkgs/by-name/fo/fortune-kind/package.nix
+new file mode 100644
+index 000000000000..86e37562bf52
+--- /dev/null
++++ b/pkgs/by-name/fo/fortune-kind/package.nix
+@@ -0,0 +1,70 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, rustPlatform
++, darwin
++, libiconv
++, makeBinaryWrapper
++, installShellFiles
++, fortuneAlias ? true
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "fortune-kind";
++  version = "0.1.3";
++
++  src = fetchFromGitHub {
++    owner = "cafkafk";
++    repo = "fortune-kind";
++    rev = "v${version}";
++    hash = "sha256-q4r1Qdyh2L1vTi+CKln+a9lKGgyRAhvg1aJRd0CIEJs=";
++  };
++
++  cargoHash = "sha256-ArVOGWaKbge8nxxGpAT8TttFZYJpuFF5u/tHYC9Qkeo=";
++
++  nativeBuildInputs = [ makeBinaryWrapper installShellFiles ];
++  buildInputs = lib.optionals stdenv.isDarwin [ libiconv darwin.apple_sdk.frameworks.Security ];
++
++  buildNoDefaultFeatures = true;
++
++  MAN_OUT = "./man";
++
++  preBuild = ''
++    mkdir -p "./$MAN_OUT";
++  '';
++
++  preInstall = ''
++    installManPage man/fortune-kind.1
++    installShellCompletion \
++      --fish man/fortune-kind.fish \
++      --bash man/fortune-kind.bash \
++      --zsh  man/_fortune-kind
++    mkdir -p $out
++    cp -r $src/fortunes $out/fortunes;
++  '';
++
++  postInstall = ''
++    wrapProgram $out/bin/fortune-kind \
++      --prefix FORTUNE_DIR : "$out/fortunes"
++  ''+ lib.optionalString fortuneAlias ''
++    ln -s fortune-kind $out/bin/fortune
++  '';
++
++  meta = with lib; {
++    description = "A kinder, curated fortune, written in rust";
++    longDescription = ''
++      Historically, contributions to fortune-mod have had a less-than ideal
++      quality control process, and as such, many of the fortunes that a user may
++      receive from the program read more like cryptic inside jokes, or at the
++      very worst, locker-room banter. One of the major goals of fortune-kind is
++      defining and applying a somewhat more rigorous moderation and editing
++      process to the fortune adoption workflow.
++    '';
++    homepage = "https://github.com/cafkafk/fortune-kind";
++    changelog = "https://github.com/cafkafk/fortune-kind/releases/tag/v${version}";
++    license = licenses.gpl3Only;
++    mainProgram = "fortune-kind";
++    maintainers = with maintainers; [ cafkafk ];
++    platforms = platforms.unix ++ platforms.windows;
++  };
++}
