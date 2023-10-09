@@ -1,8 +1,8 @@
 From: "BenediktBroich" <BenediktBroich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] audio-sharing: init at 0.2.2
-Date: Mon, 09 Oct 2023 14:27:54 +0000
-Message-ID: <259976.closed.1696861674@nixpkgs.nixlore.dev>
+Date: Mon, 09 Oct 2023 14:28:45 +0000
+Message-ID: <259976.reopened.1696861725@nixpkgs.nixlore.dev>
 In-Reply-To: <259976@nixpkgs.nixlore.dev>
 References: <259976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
