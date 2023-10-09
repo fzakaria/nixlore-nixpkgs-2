@@ -1,19 +1,30 @@
-From: "allusive-dev" <allusive-dev@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] picom-allusive: init for 0.3.1
-Date: Mon, 09 Oct 2023 21:59:28 +0000
-Message-ID: <258711.c1753942531@nixpkgs.nixlore.dev>
-In-Reply-To: <258711@nixpkgs.nixlore.dev>
-References: <258711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] iosevka-comfy: 1.3.0 -> 1.4.0
+Date: Mon, 09 Oct 2023 22:32:36 +0000
+Message-ID: <259054.c1753992194@nixpkgs.nixlore.dev>
+In-Reply-To: <259054@nixpkgs.nixlore.dev>
+References: <259054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258711#issuecomment-1753942531
-X-GitHub-Login: allusive-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259054#issuecomment-1753992194
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We don't usually backport new packages in the stable release.
-> 
-> Though with 23.11 upcoming, it won't be too long until a stable release has it in.
+Result of `nixpkgs-review pr 259054` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Awesome, thank you for letting me know.
+  12 packages built:
+
+- iosevka-comfy.comfy
+- iosevka-comfy.comfy-duo
+- iosevka-comfy.comfy-fixed
+- iosevka-comfy.comfy-motion
+- iosevka-comfy.comfy-motion-duo
+- iosevka-comfy.comfy-motion-fixed
+- iosevka-comfy.comfy-wide
+- iosevka-comfy.comfy-wide-duo
+- iosevka-comfy.comfy-wide-fixed
+- iosevka-comfy.comfy-wide-motion
+- iosevka-comfy.comfy-wide-motion-duo
+- iosevka-comfy.comfy-wide-motion-fixed
