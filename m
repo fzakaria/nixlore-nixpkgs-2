@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oculante: 0.7.6 -> 0.7.7
-Date: Mon, 09 Oct 2023 14:46:33 +0000
-Message-ID: <259859.merged.1696862793@nixpkgs.nixlore.dev>
-In-Reply-To: <259859@nixpkgs.nixlore.dev>
-References: <259859@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Document `stdenv.mkDerivation`
+Date: Mon, 09 Oct 2023 14:46:44 +0000
+Message-ID: <260002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259859
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260002
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c5830a164038fb8567cfe532ec3296e921ff157c.
+closes https://github.com/NixOS/nixpkgs/issues/18678
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/260002
+base-commit: c5830a164038fb8567cfe532ec3296e921ff157c
