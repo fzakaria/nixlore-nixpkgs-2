@@ -1,30 +1,25 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.radon: init at 6.0.1
-Date: Mon, 09 Oct 2023 04:28:58 +0000
-Message-ID: <257044.rc1349853133@nixpkgs.nixlore.dev>
-In-Reply-To: <257044.patch.812887a713ad@nixpkgs.nixlore.dev>
-References: <257044@nixpkgs.nixlore.dev> <257044.patch.812887a713ad@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minicom: 2.8 -> 2.9
+Date: Mon, 09 Oct 2023 07:50:43 +0000
+Message-ID: <256771.c1752501515@nixpkgs.nixlore.dev>
+In-Reply-To: <256771@nixpkgs.nixlore.dev>
+References: <256771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257044#discussion_r1349853133
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256771#issuecomment-1752501515
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mando/default.nix b/pkgs/development/python-modules/mando/default.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +    owner = "rubik";
-> +    repo = "mando";
-> +    rev = "v${version}";
-> +    hash = "sha256-Ylrrfo57jqGuWEqCa5RyTT9AagBpUvAfviHkyJPFv08=";
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    poetry-core
+I've been afk for a little while - thank you for your patience @hzeller .
 
-```suggestion
-    setuptools
+We typically don't bring in top-level attrsets such as darwin, but instead pass through the required attributes directly from `all-packages.nix`. Here's an example for minidsp (I don't use this - it's just an example):
+
+```nix
+{
+  minidsp = callPackage ../applications/audio/minidsp {
+    inherit (darwin.apple_sdk.frameworks) AppKit IOKit;
+  };
+}
 ```
-It seems that mando uses setuptools as its build system.
