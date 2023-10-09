@@ -1,15 +1,15 @@
 From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcef: 117.1.5 -> 117.2.4
-Date: Mon, 09 Oct 2023 16:53:25 +0000
-Message-ID: <259531.merged.1696870405@nixpkgs.nixlore.dev>
-In-Reply-To: <259531@nixpkgs.nixlore.dev>
-References: <259531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] noson: 5.4.1 -> 5.6.0
+Date: Mon, 09 Oct 2023 16:54:26 +0000
+Message-ID: <259477.merged.1696870466@nixpkgs.nixlore.dev>
+In-Reply-To: <259477@nixpkgs.nixlore.dev>
+References: <259477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259477
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 27e2bf122084e2c3e6d3131bd7a60cfb6299fd5a.
+Merged into master as fe2474eee6eba7728d8a42d1e292cc3374993ab4.
