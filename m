@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] cairo: 1.16.0 -> 1.18.0
-Date: Mon, 09 Oct 2023 08:32:47 +0000
-Message-ID: <257301.c1752558803@nixpkgs.nixlore.dev>
-In-Reply-To: <257301@nixpkgs.nixlore.dev>
-References: <257301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmo: init at 0.18.4
+Date: Mon, 09 Oct 2023 08:37:29 +0000
+Message-ID: <257247.c1752565246@nixpkgs.nixlore.dev>
+In-Reply-To: <257247@nixpkgs.nixlore.dev>
+References: <257247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257301#issuecomment-1752558803
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257247#issuecomment-1752565246
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I triggered it for x86_64-linux and aarch64-darwin for now.
+> Other than the weird format and lengthy description, LGTM!
+
+What do you mean by the "weird format"?
