@@ -1,20 +1,17 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Treesitter grammar proto
-Date: Mon, 09 Oct 2023 07:02:41 +0000
-Message-ID: <259909.c1752444307@nixpkgs.nixlore.dev>
-In-Reply-To: <259909@nixpkgs.nixlore.dev>
-References: <259909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/x11: refactor XKB options into a single attrset
+Date: Mon, 09 Oct 2023 07:03:47 +0000
+Message-ID: <259891.c1752445486@nixpkgs.nixlore.dev>
+In-Reply-To: <259891@nixpkgs.nixlore.dev>
+References: <259891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259909#issuecomment-1752444307
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259891#issuecomment-1752445486
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 259909` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> services.xserver.layout is an XKB option, but this is not obvious from its name. Putting it with the other XKB options clarifies this.
 
-  2 packages failed to build:
-
-- diffsitter
-- tree-sitter-grammars.tree-sitter-proto
+It makes sense to me, though I don't think the average user knows what XKB is.
