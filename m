@@ -1,40 +1,37 @@
-From: "ymstnt" <ymstnt@users.noreply.github.com>
+From: "YMSTNT" <21342713+YMSTNT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lunatask: 1.7.6 -> 1.7.7
-Date: Mon, 09 Oct 2023 14:16:54 +0000
-Message-ID: <259997@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lunatask: 1.7.6 -> 1.7.7 https://lunatask.app/releases/1.7.7
+Date: Mon, 09 Oct 2023 14:16:55 +0000
+Message-ID: <259997.patch.515781b1b99f@nixpkgs.nixlore.dev>
+In-Reply-To: <259997@nixpkgs.nixlore.dev>
+References: <259997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259997/commits/515781b1b99f5603114434342f8c7526de0d1289
 X-GitHub-Login: ymstnt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Update lunatask to 1.7.7 (https://lunatask.app/releases/1.7.7)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259997
-base-commit: d1194224ddaafd36db46b89b6dad039002db9c91
+ pkgs/applications/misc/lunatask/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/lunatask/default.nix b/pkgs/applications/misc/lunatask/default.nix
+index 0ee3c0eff0c4..87a130ae98c5 100644
+--- a/pkgs/applications/misc/lunatask/default.nix
++++ b/pkgs/applications/misc/lunatask/default.nix
+@@ -1,12 +1,12 @@
+ { lib, appimageTools, fetchurl }:
+ 
+ let
+-  version = "1.7.6";
++  version = "1.7.7";
+   pname = "lunatask";
+ 
+   src = fetchurl {
+     url = "https://lunatask.app/download/Lunatask-${version}.AppImage";
+-    sha256 = "sha256-WmnwFrE9mYDE39DeYnq8+i2KZ7V2F+rRwJvn6delLyc=";
++    sha256 = "sha256-3WiJR+gwudeLs6Mn75SJP4BZ6utwxvvRLOHe/W+1Pfs=";
+   };
+ 
+   appimageContents = appimageTools.extractType2 {
