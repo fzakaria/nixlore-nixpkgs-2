@@ -1,41 +1,36 @@
-From: "zoriya" <zoriya@users.noreply.github.com>
+From: "Zoe Roux" <zoe.roux@zoriya.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Update youtube-music
-Date: Mon, 09 Oct 2023 10:05:09 +0000
-Message-ID: <259958@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Update youtube-music
+Date: Mon, 09 Oct 2023 10:05:10 +0000
+Message-ID: <259958.patch.521a2f654451@nixpkgs.nixlore.dev>
+In-Reply-To: <259958@nixpkgs.nixlore.dev>
+References: <259958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259958/commits/521a2f65445111881302e2eb3879b30eeff3d046
 X-GitHub-Login: zoriya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-[Changelog](https://github.com/th-ch/youtube-music/blob/master/changelog.md).
-
-## Things done
-
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259958
-base-commit: 08170dd535bd9a9512f14088e72a64a6057c1fab
+ pkgs/applications/audio/youtube-music/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/youtube-music/default.nix b/pkgs/applications/audio/youtube-music/default.nix
+index d6313c6bd84f..170180ed2567 100644
+--- a/pkgs/applications/audio/youtube-music/default.nix
++++ b/pkgs/applications/audio/youtube-music/default.nix
+@@ -2,11 +2,11 @@
+ 
+ let
+   pname = "youtube-music";
+-  version = "1.20.0";
++  version = "2.0.3";
+ 
+   src = fetchurl {
+     url = "https://github.com/th-ch/youtube-music/releases/download/v${version}/YouTube-Music-${version}.AppImage";
+-    hash = "sha256-eTPWLD9KUs2ZsLbYRkknnx5uDyrNSbFHPyv6gU+wL/c=";
++    hash = "sha256-VqAKhdo7dqge1k1VUZYGOIxt2RsgMT8IOV5rMJxqzcc=";
+   };
+ 
+   appimageContents = appimageTools.extract { inherit pname version src; };
