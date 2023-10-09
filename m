@@ -1,17 +1,25 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-23.05] dotnet-sdk_6: 6.0.414 -> 6.0.416, dotnet-sdk: 7.0.401 -> 7.0.403, dotnet-sdk_8: 8.0.100-rc.1.23455.8 -> 8.0.100-rc.2.23502.2
-Date: Mon, 09 Oct 2023 18:28:26 +0000
-Message-ID: <258618.c1753464513@nixpkgs.nixlore.dev>
-In-Reply-To: <258618@nixpkgs.nixlore.dev>
-References: <258618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocketchat-desktop: 3.9.8 -> 3.9.9
+Date: Mon, 09 Oct 2023 18:32:58 +0000
+Message-ID: <259038.r1665080511@nixpkgs.nixlore.dev>
+In-Reply-To: <259038@nixpkgs.nixlore.dev>
+References: <259038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258618#issuecomment-1753464513
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259038#pullrequestreview-1665080511
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2738
+"Builds" and from a quick testing it seems to work.
+
+Result of `nixpkgs-review pr 259038` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- rocketchat-desktop
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
