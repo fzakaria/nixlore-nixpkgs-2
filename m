@@ -1,17 +1,16 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] join-desktop: drop
-Date: Mon, 09 Oct 2023 01:00:46 +0000
-Message-ID: <259067.r1663642833@nixpkgs.nixlore.dev>
-In-Reply-To: <259067@nixpkgs.nixlore.dev>
-References: <259067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.{torch,torch-bin}: 2.0.1 -> 2.1.1
+Date: Mon, 09 Oct 2023 01:19:26 +0000
+Message-ID: <259068.c1752231185@nixpkgs.nixlore.dev>
+In-Reply-To: <259068@nixpkgs.nixlore.dev>
+References: <259068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259067#pullrequestreview-1663642833
-X-GitHub-Login: MikaelFangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259068#issuecomment-1752231185
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: MikaelFangel <MikaelFangel@users.noreply.github.com>
+Almost forgot about this.
+``torchWithRocm`` builds just fine with this PR and mine combined, there will be no issues whichever is merged first.
