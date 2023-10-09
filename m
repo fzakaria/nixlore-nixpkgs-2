@@ -1,20 +1,26 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Treesitter grammar proto
-Date: Mon, 09 Oct 2023 18:57:07 +0000
-Message-ID: <259909.c1753495909@nixpkgs.nixlore.dev>
-In-Reply-To: <259909@nixpkgs.nixlore.dev>
-References: <259909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freeswitch: patch CVE-2023-5217 and CVE-2023-44488
+Date: Mon, 09 Oct 2023 18:57:13 +0000
+Message-ID: <259881.rc1350700475@nixpkgs.nixlore.dev>
+In-Reply-To: <259881.rc1350661426@nixpkgs.nixlore.dev>
+References: <259881@nixpkgs.nixlore.dev> <259881.rc1350661426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259909#issuecomment-1753495909
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259881#discussion_r1350700475
+X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 259909` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/servers/sip/freeswitch/default.nix b/pkgs/servers/sip/freeswitch/default.nix
+> @@ -110,6 +126,15 @@ stdenv.mkDerivation rec {
+>      done
+>    '';
+>  
+> +  ## TODO Validate with the next upstream release
+> +  pathces = [
+> +    (fetchpatch {
+> +       name = "CVE-2023-5217.patch";
+> +       url = "https://github.com/signalwire/freeswitch/commit/f1fb05214e4f427dcf922f531431ab649cf0622b.patch";
 
-  2 packages built:
-
-- diffsitter
-- tree-sitter-grammars.tree-sitter-proto
+Oh, I see! I'll fix it right away. Just waiting to see if it builds (:
