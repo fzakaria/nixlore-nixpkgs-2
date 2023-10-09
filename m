@@ -1,27 +1,27 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webcord: 4.4.2 -> 4.4.3
-Date: Mon, 09 Oct 2023 20:42:40 +0000
-Message-ID: <259899.rc1350771987@nixpkgs.nixlore.dev>
-In-Reply-To: <259899.rc1350702581@nixpkgs.nixlore.dev>
-References: <259899@nixpkgs.nixlore.dev> <259899.rc1350702581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Document `stdenv.mkDerivation`
+Date: Mon, 09 Oct 2023 20:48:01 +0000
+Message-ID: <260002.rc1350775352@nixpkgs.nixlore.dev>
+In-Reply-To: <260002.rc1350447457@nixpkgs.nixlore.dev>
+References: <260002@nixpkgs.nixlore.dev> <260002.rc1350447457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259899#discussion_r1350771987
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260002#discussion_r1350775352
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/webcord/default.nix b/pkgs/applications/networking/instant-messengers/webcord/default.nix
-> @@ -2,90 +2,92 @@
+> diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
+> @@ -4,7 +4,92 @@ The standard build environment in the Nix Packages collection provides an enviro
 > [...]
-> -, libpulseaudio
-> -, xdg-utils
->  , electron_25
-> +, libpulseaudio
->  , makeDesktopItem
->  , nix-update-script
-> +, pipewire
-> +, python3
+> +, checkInputs                       ? []
+> +, installCheckInputs                ? []
+> +, nativeCheckInputs                 ? []
+> +, nativeInstallCheckInputs          ? []
+> +
+> +# Configure Phase
+> +, configureFlags ? []
+> +, cmakeFlags ? []
 
-Interesting, I always saw it as lib, stdenv, then arguments in order they're used first. I can't seem to find any docs on this but I'll look a bit harder.
+Many of these vars should not be here, but in the setup hooks...
