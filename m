@@ -1,19 +1,27 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/paperless: fix start with latest systemd
-Date: Mon, 09 Oct 2023 13:55:34 +0000
-Message-ID: <259056.r1664511506@nixpkgs.nixlore.dev>
-In-Reply-To: <259056@nixpkgs.nixlore.dev>
-References: <259056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kapacitor: 1.5.7 -> 1.7.0
+Date: Mon, 09 Oct 2023 15:35:34 +0000
+Message-ID: <259152.rc1350465880@nixpkgs.nixlore.dev>
+In-Reply-To: <259152.patch.d635e36bc699@nixpkgs.nixlore.dev>
+References: <259152@nixpkgs.nixlore.dev> <259152.patch.d635e36bc699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259056#pullrequestreview-1664511506
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259152#discussion_r1350465880
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/servers/monitoring/kapacitor/default.nix b/pkgs/servers/monitoring/kapacitor/default.nix
+> @@ -1,23 +1,94 @@
+> [...]
+> +      mkdir -p $out/include $out/pkgconfig
+> +      cp -r $NIX_BUILD_TOP/source/libflux/include/influxdata $out/include
+> +      substitute $pkgcfgPath $out/pkgconfig/flux.pc \
+> +        --replace /out $out
+> +    '' + lib.optionalString stdenv.isDarwin ''
+> +      install_name_tool -id $out/lib/libflux.dylib $out/lib/libflux.dylib
+> +    '';
+> +  };
 
-LGTM as well, thanks for fixing the service!
-
-Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>
+Why are you packaging libflux inside of this package instaed of making it its own package?
