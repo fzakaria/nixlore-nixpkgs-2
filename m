@@ -1,15 +1,17 @@
-From: "akgrant43" <akgrant43@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glamoroustoolkit: 0.8.1 -> 1.0.1
-Date: Mon, 09 Oct 2023 16:19:06 +0000
-Message-ID: <259833.c1753306243@nixpkgs.nixlore.dev>
-In-Reply-To: <259833@nixpkgs.nixlore.dev>
-References: <259833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/postgresql: fix `identMap` example
+Date: Mon, 09 Oct 2023 16:20:17 +0000
+Message-ID: <260009.r1664896664@nixpkgs.nixlore.dev>
+In-Reply-To: <260009@nixpkgs.nixlore.dev>
+References: <260009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259833#issuecomment-1753306243
-X-GitHub-Login: akgrant43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260009#pullrequestreview-1664896664
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, @NickCao !
+Approved.
+
+Reviewed-by: pennae <pennae@users.noreply.github.com>
