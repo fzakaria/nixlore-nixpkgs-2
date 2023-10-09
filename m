@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] whois: 5.5.18 -> 5.5.19
-Date: Mon, 09 Oct 2023 14:22:18 +0000
-Message-ID: <259969.r1664566875@nixpkgs.nixlore.dev>
+Date: Mon, 09 Oct 2023 14:22:23 +0000
+Message-ID: <259969.merged.1696861343@nixpkgs.nixlore.dev>
 In-Reply-To: <259969@nixpkgs.nixlore.dev>
 References: <259969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259969#pullrequestreview-1664566875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259969
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as ecd950be8177c66aeee25b2b1cadd826957beed9.
