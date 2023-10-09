@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exiv2: 0.27.6 -> 0.28.0
-Date: Sat, 07 Oct 2023 21:07:50 +0000
-Message-ID: <231244.merged.1696712870@nixpkgs.nixlore.dev>
-In-Reply-To: <231244@nixpkgs.nixlore.dev>
-References: <231244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] subxt: init at 0.31.0
+Date: Mon, 09 Oct 2023 19:37:31 +0000
+Message-ID: <231226.rc1350729049@nixpkgs.nixlore.dev>
+In-Reply-To: <231226.r1665156291@nixpkgs.nixlore.dev>
+References: <231226@nixpkgs.nixlore.dev> <231226.r1665156291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231244
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231226#discussion_r1350729049
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3551178fa2a23a2d70fa412454e143efbe6dca1f.
+> diff --git a/pkgs/development/tools/subkey/default.nix b/pkgs/development/tools/subkey/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  # Requires rust wasm compiler
+> +  doCheck = false;
+> +
+> +  # Additional tooling needed
+> +  nativeBuildInputs = [ clang ];
+> +
+> +  PROTOC = "${protobuf}/bin/protoc";
+> +  LIBCLANG_PATH = "${llvmPackages.libclang.lib}/lib";
+
+Nit: Use `rustPlatform.bindgenHook`, maybe `clang` won't be needed now.
