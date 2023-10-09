@@ -1,19 +1,31 @@
-From: "999eagle" <999eagle@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nitrokey-app2: switch to pypaBuildHook and fix the build
-Date: Mon, 09 Oct 2023 12:31:28 +0000
-Message-ID: <259962.r1664331583@nixpkgs.nixlore.dev>
-In-Reply-To: <259962@nixpkgs.nixlore.dev>
-References: <259962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nextcloud: 27.1.0 -> 27.1.2, update nginx, drop nextcloud25
+Date: Mon, 09 Oct 2023 12:31:37 +0000
+Message-ID: <259967.rc1350246159@nixpkgs.nixlore.dev>
+In-Reply-To: <259967.patch.391a1245b6d9@nixpkgs.nixlore.dev>
+References: <259967@nixpkgs.nixlore.dev> <259967.patch.391a1245b6d9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259962#pullrequestreview-1664331583
-X-GitHub-Login: 999eagle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259967#discussion_r1350246159
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
+> @@ -1,17 +1,14 @@
+> [...]
+>    generic = {
+>      version, hash
+>    , eol ? false, extraVulnerabilities ? []
+>    , packages
+> -  }: let
+> -    major = lib.versions.major version;
+> -  in stdenv.mkDerivation rec {
+> +  }: stdenv.mkDerivation rec {
 
-I'd recommend using the `pythonRelaxDepsHook` to make the dependency relaxation more obvious and robust.
+```suggestion
+  }: stdenvNoCC.mkDerivation rec {
+```
 
-Apart from that LGTM and works with my NK3.
+I have this locally for a longer time and thought I suggest it while I fix my merge conflict
