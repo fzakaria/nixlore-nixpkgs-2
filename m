@@ -1,28 +1,15 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "kossLAN" <kossLAN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt6Packages.qtspell: init at 1.0.1
-Date: Mon, 09 Oct 2023 02:11:04 +0000
-Message-ID: <258143.rc1349820458@nixpkgs.nixlore.dev>
-In-Reply-To: <258143.rc1344463591@nixpkgs.nixlore.dev>
-References: <258143@nixpkgs.nixlore.dev> <258143.rc1344463591@nixpkgs.nixlore.dev>
+Subject: Re: insync: sync does not work due to problem regarding /etc/mtab
+Date: Mon, 09 Oct 2023 02:22:13 +0000
+Message-ID: <258359.c1752264148@nixpkgs.nixlore.dev>
+In-Reply-To: <258359@nixpkgs.nixlore.dev>
+References: <258359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258143#discussion_r1349820458
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258359#issuecomment-1752264148
+X-GitHub-Login: kossLAN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qtspell/default.nix b/pkgs/development/libraries/qtspell/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +    ++ lib.optional withDocs doxygen;
-> +
-> +  dontWrapQtApps = true;
-> +
-> +  meta = with lib;{
-> +    description = "Provides spell-checking to Qt's text widgets, using the enchant spell-checking library";
-> +    homepage = "https://github.com/manisandro/qtspell";
-> +    maintainers = with maintainers; [ dansbandit ];
-
-Set meta.platforms still makes sense
- `platforms = platforms.all;`
+That would be because the 23.05 and unstable package are the same package, so the issue persists on both.
