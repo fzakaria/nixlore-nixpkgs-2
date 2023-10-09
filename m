@@ -1,15 +1,15 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc-aarch64-embedded: init at 11.3.rel1
-Date: Mon, 09 Oct 2023 18:47:08 +0000
-Message-ID: <201278.closed.1696877228@nixpkgs.nixlore.dev>
-In-Reply-To: <201278@nixpkgs.nixlore.dev>
-References: <201278@nixpkgs.nixlore.dev>
+Subject: Re: macvim fails to install on MacOS Ventura
+Date: Mon, 09 Oct 2023 22:48:57 +0000
+Message-ID: <201197.c1754011872@nixpkgs.nixlore.dev>
+In-Reply-To: <201197@nixpkgs.nixlore.dev>
+References: <201197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201278
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201197#issuecomment-1754011872
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I just submitted https://github.com/NixOS/nixpkgs/pull/260094 which should fix this.
