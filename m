@@ -1,27 +1,15 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/systemd-lock-handler: init with corresponding package at 2.4.2
-Date: Mon, 09 Oct 2023 16:50:47 +0000
-Message-ID: <259196.rc1350552032@nixpkgs.nixlore.dev>
-In-Reply-To: <259196@nixpkgs.nixlore.dev>
-References: <259196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/oci-containers: add labels option
+Date: Mon, 09 Oct 2023 16:51:16 +0000
+Message-ID: <259240.c1753348286@nixpkgs.nixlore.dev>
+In-Reply-To: <259240@nixpkgs.nixlore.dev>
+References: <259240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259196#discussion_r1350552032
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259240#issuecomment-1753348286
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/system/systemd-lock-handler/default.nix b/nixos/modules/services/system/systemd-lock-handler/default.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +    package = mkPackageOption pkgs "systemd-lock-handler" { };
-> +  };
-> +
-> +  config = mkIf cfg.enable {
-> +    systemd.user = {
-> +      services.systemd-lock-handler = {
-> +        description = "Logind lock event to systemd target translation";
-> +        wantedBy = [ "default.target" ];
-
-Is this the right target? Should it be `graphical-session.target`?
+LGTM, I think you can merge this @srhb :)
