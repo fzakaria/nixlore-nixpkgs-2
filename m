@@ -1,15 +1,15 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bdf2psf: 1.222 -> 1.223
-Date: Mon, 09 Oct 2023 16:03:33 +0000
-Message-ID: <260012.closed.1696867413@nixpkgs.nixlore.dev>
-In-Reply-To: <260012@nixpkgs.nixlore.dev>
-References: <260012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eval-config.nix: set nixpkgs.pkgs instead of _module.args.pkgs
+Date: Mon, 09 Oct 2023 16:05:27 +0000
+Message-ID: <259797.c1753286177@nixpkgs.nixlore.dev>
+In-Reply-To: <259797@nixpkgs.nixlore.dev>
+References: <259797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260012
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259797#issuecomment-1753286177
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Works with my [weird config](https://git.qyliss.net/nixlib/about).
