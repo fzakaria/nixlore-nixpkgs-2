@@ -1,20 +1,27 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "allusive-dev" <allusive-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openssh*: 9.4p1 -> 9.5p1
-Date: Mon, 09 Oct 2023 05:24:21 +0000
-Message-ID: <259051.c1752363951@nixpkgs.nixlore.dev>
-In-Reply-To: <259051@nixpkgs.nixlore.dev>
-References: <259051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] picom-allusive: init for 0.3.1
+Date: Mon, 09 Oct 2023 05:40:48 +0000
+Message-ID: <258711.rc1349875393@nixpkgs.nixlore.dev>
+In-Reply-To: <258711.rc1349859261@nixpkgs.nixlore.dev>
+References: <258711@nixpkgs.nixlore.dev> <258711.rc1349859261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259051#issuecomment-1752363951
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258711#discussion_r1349875393
+X-GitHub-Login: allusive-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The test seems to be flaky on Hydra recently, maybe related?
+> diff --git a/pkgs/applications/window-managers/picom/picom-allusive.nix b/pkgs/applications/window-managers/picom/picom-allusive.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +    repo = "picom-allusive";
+> +    rev = version;
+> +    hash = "sha256-lk4Ll0mi9h3BAqwgOzFQw4WYKnSW9XTl3PjoK2E4WKg=";
+> +  };
+> +
+> +  postInstall = ''
+> +    chmod +x $out/bin/picom-trans
+> +  '' + oldAttrs.postInstall;
 
-```
-server_localhost_only: output: 
-Test "localhost-only" failed with error: "command `ss -nlt | grep '127.0.0.1:22'` failed (exit code 1)"
-```
+Seems quite complex but I think I understand. I'll give it a try now.
