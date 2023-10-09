@@ -1,29 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mig4ng" <mig4ng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.arviz: 0.15.1 -> 0.16.1
-Date: Mon, 09 Oct 2023 13:38:51 +0000
-Message-ID: <259987.c1753034800@nixpkgs.nixlore.dev>
-In-Reply-To: <259987@nixpkgs.nixlore.dev>
-References: <259987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubevpn: 1.2.0 -> 2.0.0
+Date: Mon, 09 Oct 2023 13:38:54 +0000
+Message-ID: <259965.r1664477706@nixpkgs.nixlore.dev>
+In-Reply-To: <259965@nixpkgs.nixlore.dev>
+References: <259965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259987#issuecomment-1753034800
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259965#pullrequestreview-1664477706
+X-GitHub-Login: mig4ng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
--> `bambi` is broken on `master` as well. It is not caused by this update.
+Approved.
 
-Result of `nixpkgs-review pr 259987` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Finally it has the PR I created to show: 
+```
+nix build github:r-ryantm/nixpkgs/ec88e9799a04f6920d50cacdb1e353bb7b499323#kubevpn
+```
 
-  2 packages failed to build:
+Awesome, tested and everything seems to be working.
 
-- python310Packages.bambi
-- python310Packages.bambi.dist
-
-  4 packages built:
-
-- python310Packages.arviz
-- python310Packages.arviz.dist
-- python310Packages.pymc
-- python310Packages.pymc.dist
+Reviewed-by: mig4ng <mig4ng@users.noreply.github.com>
