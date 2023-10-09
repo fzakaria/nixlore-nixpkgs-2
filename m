@@ -1,15 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nextcloud: 27.1.0 -> 27.1.2, update nginx, drop nextcloud25
-Date: Mon, 09 Oct 2023 10:36:05 +0000
-Message-ID: <259967.c1752758717@nixpkgs.nixlore.dev>
-In-Reply-To: <259967@nixpkgs.nixlore.dev>
-References: <259967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webcord: 4.4.2 -> 4.4.3
+Date: Mon, 09 Oct 2023 10:36:55 +0000
+Message-ID: <259899.rc1350133043@nixpkgs.nixlore.dev>
+In-Reply-To: <259899.rc1349843490@nixpkgs.nixlore.dev>
+References: <259899@nixpkgs.nixlore.dev> <259899.rc1349843490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259967#issuecomment-1752758717
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259899#discussion_r1350133043
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is some reference left which we need to adjust/delete to fix the manual build.
+> diff --git a/pkgs/applications/networking/instant-messengers/webcord/default.nix b/pkgs/applications/networking/instant-messengers/webcord/default.nix
+> @@ -56,36 +53,34 @@ buildNpmPackage rec {
+>      install -Dm644 sources/assets/icons/app.png $out/share/icons/hicolor/256x256/apps/webcord.png
+>  
+>      # Add xdg-utils to path via suffix, per PR #181171
+> -    makeWrapper '${electron_25}/bin/electron' $out/bin/webcord \
+> -      --prefix LD_LIBRARY_PATH : ${libPath}:$out/opt/webcord \
+> +    makeWrapper '${lib.getExe electron_25}' $out/bin/webcord \
+> +      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libpulseaudio pipewire ]}:$out/opt/webcord \
+
+Yeah was trying to make it consistent with the bin path
