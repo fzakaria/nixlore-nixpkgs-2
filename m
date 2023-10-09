@@ -1,12 +1,12 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] yajl: 2.1.0 -> unstable-2022-04-20
-Date: Mon, 09 Oct 2023 16:20:45 +0000
-Message-ID: <257470.rc1350517396@nixpkgs.nixlore.dev>
+Date: Mon, 09 Oct 2023 16:22:55 +0000
+Message-ID: <257470.rc1350519910@nixpkgs.nixlore.dev>
 In-Reply-To: <257470.rc1350438756@nixpkgs.nixlore.dev>
 References: <257470@nixpkgs.nixlore.dev> <257470.rc1350438756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257470#discussion_r1350517396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257470#discussion_r1350519910
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +-ADD_LIBRARY(yajl_s STATIC ${SRCS} ${HDRS} ${PUB_HDRS})
 
-Not as it stands, except through pkgsStatic.  If there's a way in CMake to do shared if possible, and static always, that'd be fine.
+I see you're working on a project in the same org as the yajl fork we're now using, so the best thing to do would be to work upstream to have the "containers" yajl fork do whatever the best thing to do is, so we don't need to patch here.  (Make sure it still works with `pkgsStatic`.)
