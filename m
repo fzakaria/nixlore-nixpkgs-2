@@ -1,42 +1,38 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tree-sitter-grammars: fix typst grammar on darwin
-Date: Mon, 09 Oct 2023 17:45:21 +0000
-Message-ID: <260027@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tree-sitter-grammars: fix typst grammar
+Date: Mon, 09 Oct 2023 17:45:22 +0000
+Message-ID: <260027.patch.778f23d04faa@nixpkgs.nixlore.dev>
+In-Reply-To: <260027@nixpkgs.nixlore.dev>
+References: <260027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260027/commits/778f23d04faa095fb3f81a107ab306f6acf6768a
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The latest release tag does not compile on Darwin. This is fixed in upstream master, so update the grammar to an unstable release.
-
-Another fix for #259946 and linked to #259341
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260027
-base-commit: eb40cf9116cd79ccf7fb11bd12502d965ef6eeef
+ .../tree-sitter/grammars/tree-sitter-typst.json        | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-typst.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-typst.json
+index d85d551b9a88..0f35892e4d8e 100644
+--- a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-typst.json
++++ b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-typst.json
+@@ -1,10 +1,10 @@
+ {
+   "url": "https://github.com/uben0/tree-sitter-typst",
+-  "rev": "b8f3ac3a00247b5be0da2123e6b2d79e3dca4aff",
+-  "date": "2023-09-17T16:51:18+02:00",
+-  "path": "/nix/store/k4sh7jiqrry4960ygjbs72qvi9amd3s8-tree-sitter-typst",
+-  "sha256": "1qihml8jkc32ra1ijmrc1crjmqxspdq163k0hhy9rrq6sqgyh33w",
+-  "hash": "sha256-fAzoH9YG55w8hGAOE3C7uuMqMwssVxmDymKwKRGtMOI=",
++  "rev": "791cac478226e3e78809b67ff856010bde709594",
++  "date": "2023-10-01T17:18:34+02:00",
++  "path": "/nix/store/fsdpsqf4g0maba3lqnq7237hvp443wn0-tree-sitter-typst-791cac4",
++  "sha256": "1mwj2qf1k1pfd892lkpw6jsd014209aiz6kdsyh5mhxgnb4893v0",
++  "hash": "sha256-YI+EyLKvw1qg122aH1UCggTQtDT8TioSau6GGRwWktc=",
+   "fetchLFS": false,
+   "fetchSubmodules": false,
+   "deepClone": false,
