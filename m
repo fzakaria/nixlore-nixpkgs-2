@@ -1,41 +1,68 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "Damien Cassou" <damien@cassou.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Treesitter grammar proto
-Date: Mon, 09 Oct 2023 05:00:52 +0000
-Message-ID: <259909@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tree-sitter-grammars: add proto
+Date: Mon, 09 Oct 2023 05:00:53 +0000
+Message-ID: <259909.patch.85e135d302be@nixpkgs.nixlore.dev>
+In-Reply-To: <259909@nixpkgs.nixlore.dev>
+References: <259909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259909/commits/85e135d302be88a6d72fb277d709cb1ce7edc078
 X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-New package.
-https://github.com/mitchellh/tree-sitter-proto/
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The tree-sitter-proto.json file was created by running the update
+script as described in tree-sitter/default.nix.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259909
-base-commit: df4a0780679e3874984c3cf269278c90f4d2ab9b
+ .../tools/parsing/tree-sitter/grammars/default.nix   |  1 +
+ .../tree-sitter/grammars/tree-sitter-proto.json      | 12 ++++++++++++
+ .../development/tools/parsing/tree-sitter/update.nix |  4 ++++
+ 3 files changed, 17 insertions(+)
+ create mode 100644 pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-proto.json
+
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix b/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
+index 0140f1236439..836f0c848538 100644
+--- a/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
++++ b/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
+@@ -66,6 +66,7 @@
+   tree-sitter-php = lib.importJSON ./tree-sitter-php.json;
+   tree-sitter-pioasm = lib.importJSON ./tree-sitter-pioasm.json;
+   tree-sitter-prisma = lib.importJSON ./tree-sitter-prisma.json;
++  tree-sitter-proto = lib.importJSON ./tree-sitter-proto.json;
+   tree-sitter-pug = lib.importJSON ./tree-sitter-pug.json;
+   tree-sitter-python = lib.importJSON ./tree-sitter-python.json;
+   tree-sitter-ql = lib.importJSON ./tree-sitter-ql.json;
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-proto.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-proto.json
+new file mode 100644
+index 000000000000..0bea1a55e3e0
+--- /dev/null
++++ b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-proto.json
+@@ -0,0 +1,12 @@
++{
++  "url": "https://github.com/mitchellh/tree-sitter-proto",
++  "rev": "42d82fa18f8afe59b5fc0b16c207ee4f84cb185f",
++  "date": "2021-06-12T09:29:04-07:00",
++  "path": "/nix/store/dsfx2jxc6nll0324pl3w6qcdv5acvyj5-tree-sitter-proto",
++  "sha256": "001y2z2683fagryqj5f0gs3rcgx2nbw3x3r9afydhss80ihb8zvi",
++  "hash": "sha256-cX+0YARIa9i8UymPPviyoj+Wh37AFYl9fsoNZMQXPgA=",
++  "fetchLFS": false,
++  "fetchSubmodules": false,
++  "deepClone": false,
++  "leaveDotGit": false
++}
+diff --git a/pkgs/development/tools/parsing/tree-sitter/update.nix b/pkgs/development/tools/parsing/tree-sitter/update.nix
+index b2267f33c7bf..274d932dfe7f 100644
+--- a/pkgs/development/tools/parsing/tree-sitter/update.nix
++++ b/pkgs/development/tools/parsing/tree-sitter/update.nix
+@@ -126,6 +126,10 @@ let
+       orga = "MDeiml";
+       repo = "tree-sitter-markdown";
+     };
++    "tree-sitter-proto" = {
++      orga = "mitchellh";
++      repo = "tree-sitter-proto";
++    };
+     "tree-sitter-rego" = {
+       orga = "FallenAngel97";
+       repo = "tree-sitter-rego";
