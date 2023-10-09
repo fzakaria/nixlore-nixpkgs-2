@@ -1,20 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fwupd: 1.9.5 -> 1.9.6
-Date: Mon, 09 Oct 2023 18:46:26 +0000
-Message-ID: <259376.c1753484281@nixpkgs.nixlore.dev>
-In-Reply-To: <259376@nixpkgs.nixlore.dev>
-References: <259376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/sway: add enableRealtime option
+Date: Mon, 09 Oct 2023 18:53:51 +0000
+Message-ID: <259066.merged.1696877631@nixpkgs.nixlore.dev>
+In-Reply-To: <259066@nixpkgs.nixlore.dev>
+References: <259066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259376#issuecomment-1753484281
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259066
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-meson.build:1:0: ERROR: Unknown options: "plugin_dell"
-```
-on aarch64-linux.  Blocking `nixos-unstable` channel.  You know, ofBorg CI did show the error before merging...
-
-EDIT: you even check-boxed that you built on aarch64-linux?  That's really weird.
+Merged into master as e7a621f8e9801d13b9a0506a103024a9971f512e.
