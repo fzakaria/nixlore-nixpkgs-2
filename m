@@ -1,42 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] levant: 0.3.2 -> 0.3.3
-Date: Mon, 09 Oct 2023 11:01:13 +0000
-Message-ID: <259973.patch.de4782d134eb@nixpkgs.nixlore.dev>
-In-Reply-To: <259973@nixpkgs.nixlore.dev>
-References: <259973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nextcloud: 27.1.0 -> 27.1.2, update nginx, drop nextcloud25
+Date: Mon, 09 Oct 2023 11:02:12 +0000
+Message-ID: <259967.c1752794437@nixpkgs.nixlore.dev>
+In-Reply-To: <259967@nixpkgs.nixlore.dev>
+References: <259967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259973/commits/de4782d134eb53f8187a3e5223d4d0fb5438c447
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259967#issuecomment-1752794437
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/levant/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 259967` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/cluster/levant/default.nix b/pkgs/applications/networking/cluster/levant/default.nix
-index 48e07567a853..78458741a5ba 100644
---- a/pkgs/applications/networking/cluster/levant/default.nix
-+++ b/pkgs/applications/networking/cluster/levant/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "levant";
--  version = "0.3.2";
-+  version = "0.3.3";
- 
-   src = fetchFromGitHub {
-     owner = "hashicorp";
-     repo = "levant";
-     rev = "v${version}";
--    sha256 = "sha256-UI8PVvTqk8D4S9kq3sgxrm8dkRokpgkLyTN6pzUXNV0=";
-+    sha256 = "sha256-pinrBLzBMptqzMMiQmZob6B5rNNyQsaEkuECFFyTkrw=";
-   };
- 
--  vendorHash = "sha256-MzKttGfuIg0Pp/iz68EpXuk4I+tFozhIabKlsWuvJ48=";
-+  vendorHash = "sha256-z3QoDcp7l3XUNo4xvgd6iD1Nw6cly2CoxjRtbo+IKQ0=";
- 
-   # The tests try to connect to a Nomad cluster.
-   doCheck = false;
+  1 package blacklisted:
+
+- nixos-install-tools
+
+  1 package built:
+
+- nextcloud27
+
+`nix-build -A nixosTests.nextcloud` also ok
