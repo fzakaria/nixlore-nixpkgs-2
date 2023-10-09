@@ -1,13 +1,13 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] webcord: 4.4.2 -> 4.4.3
-Date: Mon, 09 Oct 2023 03:47:19 +0000
-Message-ID: <259899.rc1349842650@nixpkgs.nixlore.dev>
-In-Reply-To: <259899.patch.f04ac6e5185c@nixpkgs.nixlore.dev>
-References: <259899@nixpkgs.nixlore.dev> <259899.patch.f04ac6e5185c@nixpkgs.nixlore.dev>
+Date: Mon, 09 Oct 2023 03:48:49 +0000
+Message-ID: <259899.rc1349843092@nixpkgs.nixlore.dev>
+In-Reply-To: <259899.rc1349842650@nixpkgs.nixlore.dev>
+References: <259899@nixpkgs.nixlore.dev> <259899.rc1349842650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259899#discussion_r1349842650
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259899#discussion_r1349843092
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    maintainers = with lib.maintainers; [ huantian ];
 > +    platforms = lib.platforms.linux;
 
-Isn't it standard practice to use `with lib;` for `meta`? Even though not the best practice in general, it's often used for meta.
+it used to be, but recently nixpkgs has been moving from `with lib;` to explicit `lib.value` for everything
