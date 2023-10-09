@@ -1,23 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.elmax-api: 0.0.4 -> 0.0.5
-Date: Mon, 09 Oct 2023 21:10:21 +0000
-Message-ID: <259923.c1753880411@nixpkgs.nixlore.dev>
-In-Reply-To: <259923@nixpkgs.nixlore.dev>
-References: <259923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tracker-miners: 3.5.2 -> 3.5.3
+Date: Mon, 09 Oct 2023 21:13:29 +0000
+Message-ID: <260052.c1753887434@nixpkgs.nixlore.dev>
+In-Reply-To: <260052@nixpkgs.nixlore.dev>
+References: <260052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259923#issuecomment-1753880411
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260052#issuecomment-1753887434
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 259923` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages built:
-
-- home-assistant-component-tests.elmax
-- python310Packages.elmax-api
-- python310Packages.elmax-api.dist
-- python311Packages.elmax-api
-- python311Packages.elmax-api.dist
+aarch64 build works, not able to confirm the sandbox change mitigates the exploit in libcue
