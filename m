@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "hughobrien" <hughobrien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build-support: Fix error when building images with many layers
-Date: Thu, 13 Oct 2022 20:45:23 +0000
-Message-ID: <141050.c1278160650@nixpkgs.nixlore.dev>
-In-Reply-To: <141050@nixpkgs.nixlore.dev>
-References: <141050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] dosbox-staging: init at 0.77.1
+Date: Mon, 09 Oct 2023 22:06:39 +0000
+Message-ID: <141044.c1753954560@nixpkgs.nixlore.dev>
+In-Reply-To: <141044@nixpkgs.nixlore.dev>
+References: <141044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141050#issuecomment-1278160650
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141044#issuecomment-1753954560
+X-GitHub-Login: hughobrien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @koenw!
+FYI: [dosbox-x init](https://github.com/NixOS/nixpkgs/pull/258301)
