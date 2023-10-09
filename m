@@ -1,15 +1,15 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "BenediktBroich" <BenediktBroich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubevpn: 1.2.0 -> 2.0.0
-Date: Mon, 09 Oct 2023 17:00:08 +0000
-Message-ID: <259965.merged.1696870808@nixpkgs.nixlore.dev>
-In-Reply-To: <259965@nixpkgs.nixlore.dev>
-References: <259965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audio-sharing: init at 0.2.2
+Date: Mon, 09 Oct 2023 17:02:25 +0000
+Message-ID: <259976.c1753362843@nixpkgs.nixlore.dev>
+In-Reply-To: <259976@nixpkgs.nixlore.dev>
+References: <259976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259965
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259976#issuecomment-1753362843
+X-GitHub-Login: BenediktBroich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e22c2bcad0af7f231d10ab7bbb5f95ec4f4863df.
+Just the terminal output of the `nix-build $NIXPKGS -A audio-sharing --check` command.
