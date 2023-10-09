@@ -1,15 +1,17 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vips: 8.14.4 -> 8.14.5
-Date: Mon, 09 Oct 2023 16:30:45 +0000
-Message-ID: <258311.merged.1696869045@nixpkgs.nixlore.dev>
-In-Reply-To: <258311@nixpkgs.nixlore.dev>
-References: <258311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fable: 4.1.4 -> 4.5.0
+Date: Mon, 09 Oct 2023 18:28:27 +0000
+Message-ID: <258174.c1753464535@nixpkgs.nixlore.dev>
+In-Reply-To: <258174@nixpkgs.nixlore.dev>
+References: <258174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258311
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258174#issuecomment-1753464535
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8f316ade60c57031902853af0da6204755c19550.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2738
