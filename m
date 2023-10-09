@@ -1,15 +1,23 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-dcgm-exporter: 3.1.8-3.1.5 -> 3.2.5-3.1.7
-Date: Mon, 09 Oct 2023 19:56:05 +0000
-Message-ID: <258919.c1753650238@nixpkgs.nixlore.dev>
-In-Reply-To: <258919@nixpkgs.nixlore.dev>
-References: <258919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/bit-representation: init
+Date: Mon, 09 Oct 2023 20:18:03 +0000
+Message-ID: <258834.c1753704210@nixpkgs.nixlore.dev>
+In-Reply-To: <258834@nixpkgs.nixlore.dev>
+References: <258834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258919#issuecomment-1753650238
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258834#issuecomment-1753704210
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you also add a comment to this package and vice versa? Akin to the comments in boto3 and related packages about keeping the two in sync. I've subscribed to the other PR so when I see it reviewed I'll hit merge.
+Hmm still not very happy with the interface, how about something like
+
+- `formatBinary :: Int -> String`: Formats a number as binary
+- `formatOctal :: Int -> String`: Formats a number as octal
+- `formatHex :: Int -> String`: Formats a number as hexadecimal
+
+Also `parseBinary`, `parseOctal`, etc.
+
+But I guess much more importantly, can you show why we need all of these? We shouldn't add functions without use cases to `lib`.
