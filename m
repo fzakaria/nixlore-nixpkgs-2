@@ -1,45 +1,29 @@
-From: "Ctem" <ctem@onebigeyeball.org>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ardour: make build optimization optional
-Date: Mon, 09 Oct 2023 11:55:18 +0000
-Message-ID: <259979.patch.c3fc9b101dbd@nixpkgs.nixlore.dev>
-In-Reply-To: <259979@nixpkgs.nixlore.dev>
-References: <259979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] varnish72: drop, varnish73: drop, varnish74: init
+Date: Mon, 09 Oct 2023 11:58:25 +0000
+Message-ID: <259886.rc1350209718@nixpkgs.nixlore.dev>
+In-Reply-To: <259886.patch.dbe4e6d2c048@nixpkgs.nixlore.dev>
+References: <259886@nixpkgs.nixlore.dev> <259886.patch.dbe4e6d2c048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259979/commits/c3fc9b101dbd2fe221865e3f4c5adf15a5d24c89
-X-GitHub-Login: ctem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259886#discussion_r1350209718
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unoptimized builds enable debug logging to stdout. This is particularly
-useful for Lua DSP script development.
----
- pkgs/applications/audio/ardour/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/servers/varnish/default.nix b/pkgs/servers/varnish/default.nix
+> @@ -51,19 +51,9 @@ let
+> [...]
+>      hash = "sha256-UVkA2+tH/9MOs5BlyuAzFnmD7Pm9A6lDWic2B+HRKNs=";
+>    };
+> -  # EOL 2023-09-15
+> -  varnish72 = common {
+> -    version = "7.2.1";
+> -    hash = "sha256-TZN9FyCo7BnFM/ly2TA6HJiJt7/KdDeJOuXCfPIEqUA=";
+> -  };
+> -  # EOL 2024-03-15
 
-diff --git a/pkgs/applications/audio/ardour/default.nix b/pkgs/applications/audio/ardour/default.nix
-index 9a97b8d3c1be..a0ca97a580ff 100644
---- a/pkgs/applications/audio/ardour/default.nix
-+++ b/pkgs/applications/audio/ardour/default.nix
-@@ -54,6 +54,7 @@
- , vamp-plugin-sdk
- , wafHook
- , xjadeo
-+, optimize ? true # disable to print Lua DSP script output to stdout
- , videoSupport ? true
- }:
- stdenv.mkDerivation rec {
-@@ -155,11 +156,10 @@ stdenv.mkDerivation rec {
-     "--docs"
-     "--freedesktop"
-     "--no-phone-home"
--    "--optimize"
-     "--ptformat"
-     "--run-tests"
-     "--test"
--  ];
-+  ] ++ lib.optional optimize "--optimize";
-   # removed because it fixes https://tracker.ardour.org/view.php?id=8161 and https://tracker.ardour.org/view.php?id=8437
-   # "--use-external-libs"
- 
+This date still matches what's on endoflife.date and hasn't passed yet. However, it will during the maintenance window for 23.11, if that's what you mean.
+
+7.4 is out, but I seem to have missed that.
