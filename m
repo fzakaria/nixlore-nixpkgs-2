@@ -1,15 +1,25 @@
-From: "Infinidoge" <Infinidoge@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] temurin-bin: init at 21
-Date: Mon, 09 Oct 2023 16:10:03 +0000
-Message-ID: <259820.c1753293321@nixpkgs.nixlore.dev>
-In-Reply-To: <259820@nixpkgs.nixlore.dev>
-References: <259820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nitrokey-app2: switch to pypaBuildHook and fix the build
+Date: Mon, 09 Oct 2023 16:13:32 +0000
+Message-ID: <259962.rc1350509120@nixpkgs.nixlore.dev>
+In-Reply-To: <259962.rc1350235865@nixpkgs.nixlore.dev>
+References: <259962@nixpkgs.nixlore.dev> <259962.rc1350235865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259820#issuecomment-1753293321
-X-GitHub-Login: Infinidoge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259962#discussion_r1350509120
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In an [update to their blog post](https://adoptium.net/blog/2023/09/temurin21-delay/), Adoptium just got the tests they needed for producing Temurin 21. Will be keeping an eye out for when it releases so I can finish up this PR.
+> diff --git a/pkgs/tools/security/nitrokey-app2/default.nix b/pkgs/tools/security/nitrokey-app2/default.nix
+> @@ -17,11 +19,19 @@ python3.pkgs.buildPythonApplication rec {
+>      hash = "sha256-VyhIFNXxH/FohgjhBeZXoQYppP7PEz+ei0qzsWz1xhk=";
+>    };
+>  
+> +  # https://github.com/Nitrokey/nitrokey-app2/issues/152
+> +  postPatch = ''
+> +    substituteInPlace pyproject.toml --replace "pynitrokey ==" "pynitrokey >="
+> +  '';
+
+I tried this, but it didn't work.
