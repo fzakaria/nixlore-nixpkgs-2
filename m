@@ -1,23 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] treewide: make patch urls reproducible
-Date: Mon, 09 Oct 2023 06:12:26 +0000
-Message-ID: <258431.c1752397006@nixpkgs.nixlore.dev>
-In-Reply-To: <258431@nixpkgs.nixlore.dev>
-References: <258431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gnupg: add agent.settings option
+Date: Mon, 09 Oct 2023 09:12:56 +0000
+Message-ID: <258347.merged.1696842776@nixpkgs.nixlore.dev>
+In-Reply-To: <258347@nixpkgs.nixlore.dev>
+References: <258347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258431#issuecomment-1752397006
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258347
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Other than my reviews it should be OK
-
-We can instantly see the benefits of using reproducible url's :)
-
-verified with
-```sh
-for attr in "paulstretch" "autotrace" "volnoti" "neomutt" "freenet" "vampire" "hub" "kodi" "docker" "arrpc" "openjpeg" "python311Packages.markdown-macros" "python311Packages.pympler" "python311Packages.rocket-errbot" "python311Packages.sqlalchemy-migrate" "python311Packages.udatetime" "orthorobot" "numatop" "pam_p11" "sacd" "ciel" "certmgr"; do nix build -f . "$attr.patches" --substituters ""; done
-```
-(there's definitely a better way to do that)
+Merged into master as 2e541873997618b1c258306e798bbfa4c45b7d35.
