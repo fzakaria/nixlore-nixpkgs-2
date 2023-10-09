@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] appgate-sdp: 6.2.2 -> 6.2.3
-Date: Mon, 09 Oct 2023 12:41:11 +0000
-Message-ID: <259985.patch.4185690d3de1@nixpkgs.nixlore.dev>
-In-Reply-To: <259985@nixpkgs.nixlore.dev>
-References: <259985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.pantheon: Extend the tests
+Date: Mon, 09 Oct 2023 12:41:32 +0000
+Message-ID: <259787.merged.1696855292@nixpkgs.nixlore.dev>
+In-Reply-To: <259787@nixpkgs.nixlore.dev>
+References: <259787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259985/commits/4185690d3de1a87a1e12d871caa95857543682ee
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259787
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/appgate-sdp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/appgate-sdp/default.nix b/pkgs/applications/networking/appgate-sdp/default.nix
-index bd810cfe7310..93ba2ac105b1 100644
---- a/pkgs/applications/networking/appgate-sdp/default.nix
-+++ b/pkgs/applications/networking/appgate-sdp/default.nix
-@@ -86,11 +86,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "appgate-sdp";
--  version = "6.2.2";
-+  version = "6.2.3";
- 
-   src = fetchurl {
-     url = "https://bin.appgate-sdp.com/${lib.versions.majorMinor version}/client/appgate-sdp_${version}_amd64.deb";
--    sha256 = "sha256-5xbwBCLTlZ0cE273n3ErykZSEr59dZjQWhVTK91W9a4=";
-+    sha256 = "sha256-W6P83+DPd2VRz52UKPJp+D1WcjgDwyXYcx6rViHbmlk=";
-   };
- 
-   # just patch interpreter
+Merged into master as f5ec74729c3afc958328ad208e0d226429e3b504.
