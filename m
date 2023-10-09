@@ -1,27 +1,15 @@
-From: "allusive-dev" <allusive-dev@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] picom-allusive: init for 0.3.1
-Date: Mon, 09 Oct 2023 05:40:48 +0000
-Message-ID: <258711.rc1349875393@nixpkgs.nixlore.dev>
-In-Reply-To: <258711.rc1349859261@nixpkgs.nixlore.dev>
-References: <258711@nixpkgs.nixlore.dev> <258711.rc1349859261@nixpkgs.nixlore.dev>
+Date: Mon, 09 Oct 2023 05:51:20 +0000
+Message-ID: <258711.merged.1696830680@nixpkgs.nixlore.dev>
+In-Reply-To: <258711@nixpkgs.nixlore.dev>
+References: <258711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258711#discussion_r1349875393
-X-GitHub-Login: allusive-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258711
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/picom/picom-allusive.nix b/pkgs/applications/window-managers/picom/picom-allusive.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +    repo = "picom-allusive";
-> +    rev = version;
-> +    hash = "sha256-lk4Ll0mi9h3BAqwgOzFQw4WYKnSW9XTl3PjoK2E4WKg=";
-> +  };
-> +
-> +  postInstall = ''
-> +    chmod +x $out/bin/picom-trans
-> +  '' + oldAttrs.postInstall;
-
-Seems quite complex but I think I understand. I'll give it a try now.
+Merged into master as 85f158659acf63d1a44ff30e5a680ddffd3400ff.
