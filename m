@@ -1,20 +1,29 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] catppuccin-bat: init at unstable-2022-11-10
-Date: Mon, 09 Oct 2023 02:00:01 +0000
-Message-ID: <259511.c1752253773@nixpkgs.nixlore.dev>
-In-Reply-To: <259511@nixpkgs.nixlore.dev>
-References: <259511@nixpkgs.nixlore.dev>
+Date: Mon, 09 Oct 2023 02:53:05 +0000
+Message-ID: <259511.rc1349829396@nixpkgs.nixlore.dev>
+In-Reply-To: <259511.patch.b1abc21cbfe8@nixpkgs.nixlore.dev>
+References: <259511@nixpkgs.nixlore.dev> <259511.patch.b1abc21cbfe8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259511#issuecomment-1752253773
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259511#discussion_r1349829396
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@drupol @Artturin  got a few of this trying to make the catppuccin themes i use easier to reference from a config and figured it'd be nice to just put em in nixpkgs. 
+> diff --git a/pkgs/data/themes/catppuccin-bat/default.nix b/pkgs/data/themes/catppuccin-bat/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +let
+> +  pname = "catppuccin-bat";
+> +  validVariants = [ "latte" "frappe" "macchiato" "mocha" ];
+> +in
+> +lib.checkListOfEnum "${pname}: color variant" validVariants [ variant ]
+> +
+> +  stdenvNoCC.mkDerivation
+> +{
 
-- https://github.com/NixOS/nixpkgs/pull/259661
-- https://github.com/NixOS/nixpkgs/pull/259664
-- https://github.com/NixOS/nixpkgs/pull/259665
-- https://github.com/NixOS/nixpkgs/pull/259831
+```suggestion
+stdenvNoCC.mkDerivation {
+```
