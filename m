@@ -1,19 +1,15 @@
 From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hipfort: 5.6.0 -> 5.7.0
-Date: Mon, 09 Oct 2023 07:05:40 +0000
-Message-ID: <259910.c1752447470@nixpkgs.nixlore.dev>
+Date: Mon, 09 Oct 2023 07:08:28 +0000
+Message-ID: <259910.r1663829577@nixpkgs.nixlore.dev>
 In-Reply-To: <259910@nixpkgs.nixlore.dev>
 References: <259910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259910#issuecomment-1752447470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259910#pullrequestreview-1663829577
 X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 259910` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package marked as broken and skipped:
-
-- hipfort
+seems broken to me
