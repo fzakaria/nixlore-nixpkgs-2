@@ -1,17 +1,34 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "bergkvist" <bergkvist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/testing: factor out VM functionality
-Date: Tue, 19 Sep 2023 06:25:03 +0000
-Message-ID: <139788.c1724897881@nixpkgs.nixlore.dev>
-In-Reply-To: <139788@nixpkgs.nixlore.dev>
-References: <139788@nixpkgs.nixlore.dev>
+Subject: Re: Emscripten tries to write to /nix/store
+Date: Mon, 09 Oct 2023 14:24:19 +0000
+Message-ID: <139943.c1753113985@nixpkgs.nixlore.dev>
+In-Reply-To: <139943@nixpkgs.nixlore.dev>
+References: <139943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139788#issuecomment-1724897881
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139943#issuecomment-1753113985
+X-GitHub-Login: bergkvist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using a framework for physical hardware is very laborious to set up (i have maintained labs with test HW myself) seems very specific (everyone would have sufficiently different HW so that the software setup is significantly different), that i would even consider using a completely different implementation of the test framework (especially because you can't run such a setup in the nix sandbox) more useful than somehow fiddling all this complexity into this one, resulting in niche-usage anyway. I'd prefer not to mix such immense complexity into this relatively simple tool.
-
-As a good backend we could choose any other hypervisor or container solution. Really anything that could be useful to many.
+This worked for me:
+```nix
+{ pkgs ? import (builtins.fetchTarball {
+    url = "https://github.com/NixOS/nixpkgs/archive/refs/tags/23.05.tar.gz";
+    sha256 = "10wn0l08j9lgqcw8177nh2ljrnxdrpri7bp0g7nvrsn9rkawvlbf";
+  }) {}
+}:
+pkgs.mkShell {
+  EM_CONFIG = pkgs.writeText ".emscripten" ''
+    EMSCRIPTEN_ROOT = '${pkgs.emscripten}/share/emscripten'
+    LLVM_ROOT = '${pkgs.emscripten.llvmEnv}/bin'
+    BINARYEN_ROOT = '${pkgs.binaryen}'
+    NODE_JS = '${pkgs.nodejs-18_x}/bin/node'
+    CACHE = '${toString ./.cache}'
+  '';
+  buildInputs = [
+    pkgs.emscripten
+  ];
+}
+```
