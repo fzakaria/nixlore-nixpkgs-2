@@ -1,17 +1,24 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minimal-bootstrap.live-bootstrap: add helper for fetching useful files
-Date: Sun, 08 Oct 2023 23:15:12 +0000
-Message-ID: <234468.c1752188516@nixpkgs.nixlore.dev>
-In-Reply-To: <234468@nixpkgs.nixlore.dev>
-References: <234468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rnginline: 0.0.2 -> 1.0.0
+Date: Mon, 09 Oct 2023 18:57:40 +0000
+Message-ID: <234405.r1665115157@nixpkgs.nixlore.dev>
+In-Reply-To: <234405@nixpkgs.nixlore.dev>
+References: <234405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234468#issuecomment-1752188516
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234405#pullrequestreview-1665115157
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm so sorry the code is good but I'm not convinced this is a necessary abstraction to add for the small amount of live-bootstrap patches we use. I love the intention and effort put into the UX but I don't think it's the right fit for the size of the problem :'(
+Moving to merge this, it is open for quite while and it is low risk as nothing depends on it.
 
-I think this would have been a great UX for `bootstrap-sources` if we didn't have the `make-bootstrap-sources`-in-cache solution
+Result of `nixpkgs-review pr 234405` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- rnginline (python310Packages.rnginline)
+- rnginline.dist (python310Packages.rnginline.dist)
+- python311Packages.rnginline
+- python311Packages.rnginline.dist
