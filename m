@@ -1,25 +1,47 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freeswitch: patch CVE-2023-5217 and CVE-2023-44488
-Date: Mon, 09 Oct 2023 18:10:49 +0000
-Message-ID: <259881.rc1350641650@nixpkgs.nixlore.dev>
-In-Reply-To: <259881.patch.b153175ff378@nixpkgs.nixlore.dev>
-References: <259881@nixpkgs.nixlore.dev> <259881.patch.b153175ff378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter-grammars: fix typst grammar on darwin
+Date: Mon, 09 Oct 2023 18:12:40 +0000
+Message-ID: <260027.c1753446017@nixpkgs.nixlore.dev>
+In-Reply-To: <260027@nixpkgs.nixlore.dev>
+References: <260027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259881#discussion_r1350641650
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260027#issuecomment-1753446017
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sip/freeswitch/default.nix b/pkgs/servers/sip/freeswitch/default.nix
-> @@ -110,6 +126,15 @@ stdenv.mkDerivation rec {
->      done
->    '';
->  
-> +  ## TODO Validate with the next upstream release
-> +  pathces = [
+Result of `nixpkgs-review pr 260027` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-  patches = [
-```
+  2 packages built:
+
+- diffsitter
+- tree-sitter-grammars.tree-sitter-typst
+
+-----
+
+Result of `nixpkgs-review pr 260027` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- diffsitter
+- tree-sitter-grammars.tree-sitter-typst
+
+-----
+
+Result of `nixpkgs-review pr 260027` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- diffsitter
+- tree-sitter-grammars.tree-sitter-typst
+
+-----
+
+Result of `nixpkgs-review pr 260027` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- diffsitter
+- tree-sitter-grammars.tree-sitter-typst
