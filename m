@@ -1,17 +1,25 @@
-From: "giorgiga" <giorgiga@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: prometheus-alertmanager: files owned by alertmanager:alertmanager are reset to root:root
-Date: Mon, 09 Oct 2023 10:40:20 +0000
-Message-ID: <259435.c1752764529@nixpkgs.nixlore.dev>
-In-Reply-To: <259435@nixpkgs.nixlore.dev>
-References: <259435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/chrony: Let Chrony control/track RTC drift
+Date: Mon, 09 Oct 2023 10:56:25 +0000
+Message-ID: <259405.rc1350151073@nixpkgs.nixlore.dev>
+In-Reply-To: <259405.patch.3f6988231a21@nixpkgs.nixlore.dev>
+References: <259405@nixpkgs.nixlore.dev> <259405.patch.3f6988231a21@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259435#issuecomment-1752764529
-X-GitHub-Login: giorgiga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259405#discussion_r1350151073
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What exactly is the problem you are trying to solve here by placing stuff in /etc?
+> diff --git a/nixos/modules/services/networking/ntp/chrony.nix b/nixos/modules/services/networking/ntp/chrony.nix
+> @@ -218,5 +257,18 @@ in
+>            SystemCallFilter = [ "~@cpu-emulation @debug @keyring @mount @obsolete @privileged @resources" "@clock" "@setuid" "capset" "@chown" ];
+>          };
+>        };
+> +
+> +    assertions = [
+> +      {
+> +        assertion = cfg.enableRTCTrimming && builtins.any (line: (builtins.match "^ *rtcsync" line) != null) (lib.strings.splitString "\n" cfg.extraConfig);
 
-What I actually want to do is to give alertmanager access to an agenix secret that contains the smtp password - the `/etc` file was just because if I posted about agenix one could thing it's an agenix issue (I surely did at first).
+I think that it would be better to simply add another option, something like enableRTCSync and then use that insted of searching for rtcsync.
