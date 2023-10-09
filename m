@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thillux" <thillux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] last-resort: 15.000 -> 15.100
-Date: Mon, 09 Oct 2023 10:26:46 +0000
-Message-ID: <259966.patch.0009f65473bc@nixpkgs.nixlore.dev>
-In-Reply-To: <259966@nixpkgs.nixlore.dev>
-References: <259966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esdm: 0.6.0 -> 1.0.0
+Date: Mon, 09 Oct 2023 10:26:51 +0000
+Message-ID: <259945.rc1350123827@nixpkgs.nixlore.dev>
+In-Reply-To: <259945.rc1350086411@nixpkgs.nixlore.dev>
+References: <259945@nixpkgs.nixlore.dev> <259945.rc1350086411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259966/commits/0009f65473bc3d0c4bf30a9bf95b3cf7673d31fe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259945#discussion_r1350123827
+X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/last-resort/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/os-specific/linux/esdm/default.nix b/pkgs/os-specific/linux/esdm/default.nix
+> @@ -9,67 +9,109 @@
+> [...]
+> +, hashSha512 ? false # set the conditioning hash: SHA2-512
+> +, hashSha3_512 ? true # set the conditioning hash: SHA3-512
+> +, openSSLRandProvider ? true # build ESDM provider for OpenSSL 3.x
+> +, botanRng ? true # build ESDM class for Botan 3.x
+> +
+> +# client-related options (handle with care, consult source code and meson options)
+> +# leave as is if in doubt
+> +, connectTimeoutExponent ? 28 # (1 << EXPONENT nanoseconds)
 
-diff --git a/pkgs/data/fonts/last-resort/default.nix b/pkgs/data/fonts/last-resort/default.nix
-index 1932fd6da8a9..b42316dc0270 100644
---- a/pkgs/data/fonts/last-resort/default.nix
-+++ b/pkgs/data/fonts/last-resort/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "last-resort";
--  version = "15.000";
-+  version = "15.100";
- 
-   src = fetchurl {
-     url = "https://github.com/unicode-org/last-resort-font/releases/download/${version}/LastResortHE-Regular.ttf";
--    hash = "sha256-Qyo/tuBvBHnG/LW8sUAy62xpeqlXfyfwjUCbr4vJEag=";
-+    hash = "sha256-dPk6j7Orh1bg6GyzwsB4P9oQvepvl51YF4abpyhOVso=";
-   };
- 
-   dontUnpack = true;
+This is the default of the application, just exposed to be changed. I typically set 22, when I use ESDM, which boils down to a retry every 4ms.
