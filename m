@@ -1,20 +1,17 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_testing: 6.6-rc4 -> 6.6-rc5
-Date: Mon, 09 Oct 2023 14:29:35 +0000
-Message-ID: <259995.c1753123116@nixpkgs.nixlore.dev>
-In-Reply-To: <259995@nixpkgs.nixlore.dev>
-References: <259995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pywlroots: 0.16.5 -> 0.16.6
+Date: Mon, 09 Oct 2023 14:30:38 +0000
+Message-ID: <259931.r1664594206@nixpkgs.nixlore.dev>
+In-Reply-To: <259931@nixpkgs.nixlore.dev>
+References: <259931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259995#issuecomment-1753123116
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259931#pullrequestreview-1664594206
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 259995` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
-
-- linuxKernel.kernels.linux_testing
-- linuxKernel.kernels.linux_testing.dev
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
