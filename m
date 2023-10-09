@@ -1,24 +1,19 @@
-From: "mig4ng" <mig4ng@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubevpn: 1.2.0 -> 2.0.0
-Date: Mon, 09 Oct 2023 13:38:54 +0000
-Message-ID: <259965.r1664477706@nixpkgs.nixlore.dev>
-In-Reply-To: <259965@nixpkgs.nixlore.dev>
-References: <259965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustc: 1.72.1 -> 1.73.0
+Date: Mon, 09 Oct 2023 13:44:51 +0000
+Message-ID: <259989.r1664489685@nixpkgs.nixlore.dev>
+In-Reply-To: <259989@nixpkgs.nixlore.dev>
+References: <259989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259965#pullrequestreview-1664477706
-X-GitHub-Login: mig4ng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259989#pullrequestreview-1664489685
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Finally it has the PR I created to show: 
-```
-nix build github:r-ryantm/nixpkgs/ec88e9799a04f6920d50cacdb1e353bb7b499323#kubevpn
-```
+LGTM.
 
-Awesome, tested and everything seems to be working.
-
-Reviewed-by: mig4ng <mig4ng@users.noreply.github.com>
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
