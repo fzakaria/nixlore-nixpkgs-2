@@ -1,17 +1,15 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocketchat-desktop: 3.9.8 -> 3.9.9
-Date: Mon, 09 Oct 2023 00:58:36 +0000
-Message-ID: <259038.r1663642420@nixpkgs.nixlore.dev>
-In-Reply-To: <259038@nixpkgs.nixlore.dev>
-References: <259038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] u-boot: 2023.07.02 -> 2023.10
+Date: Mon, 09 Oct 2023 01:07:37 +0000
+Message-ID: <258701.c1752225543@nixpkgs.nixlore.dev>
+In-Reply-To: <258701@nixpkgs.nixlore.dev>
+References: <258701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259038#pullrequestreview-1663642420
-X-GitHub-Login: MikaelFangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258701#issuecomment-1752225543
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: MikaelFangel <MikaelFangel@users.noreply.github.com>
+I included the patch here: https://patchwork.ozlabs.org/project/uboot/patch/20230923205017.1754340-1-sjg@chromium.org/raw
