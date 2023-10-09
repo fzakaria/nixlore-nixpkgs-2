@@ -1,43 +1,59 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.mmcv: 2.0.0 -> 2.0.1
-Date: Mon, 09 Oct 2023 14:05:06 +0000
-Message-ID: <259994@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.mmcv: 2.0.0 -> 2.0.1
+Date: Mon, 09 Oct 2023 14:05:07 +0000
+Message-ID: <259994.patch.111751e2708a@nixpkgs.nixlore.dev>
+In-Reply-To: <259994@nixpkgs.nixlore.dev>
+References: <259994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259994/commits/111751e2708ab5eb5c61ebe00507a188a0ca8027
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update and fix `mmcv`.
-Changelog: https://github.com/open-mmlab/mmcv/releases/tag/v2.0.1
-
-cc @benxiao
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259994
-base-commit: 429d5f4194dcaafce7fe6dd8641477c4be03fc5b
+ pkgs/development/python-modules/mmcv/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mmcv/default.nix b/pkgs/development/python-modules/mmcv/default.nix
+index fcc59e417c0c..661c93a70d53 100644
+--- a/pkgs/development/python-modules/mmcv/default.nix
++++ b/pkgs/development/python-modules/mmcv/default.nix
+@@ -12,6 +12,7 @@
+ , addict
+ , ninja
+ , which
++, pybind11
+ , onnx
+ , onnxruntime
+ , scipy
+@@ -49,16 +50,16 @@ let
+ in
+ buildPythonPackage rec {
+   pname = "mmcv";
+-  version = "2.0.0";
++  version = "2.0.1";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "open-mmlab";
+-    repo = pname;
++    repo = "mmcv";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-36PcvoB0bM0VoNb2psURYFo3krmgHG47OufU6PVjHyw=";
++    hash = "sha256-w40R8ftLQIu66F2EtXFAqvLGxR/6wvxLhxxIdsQLZhI=";
+   };
+ 
+   preConfigure = ''
+@@ -96,7 +97,7 @@ buildPythonPackage rec {
+   nativeBuildInputs = [ ninja which ]
+     ++ lib.optionals cudaSupport [ cuda-native-redist ];
+ 
+-  buildInputs = [ torch ] ++ lib.optionals cudaSupport [ cuda-redist ];
++  buildInputs = [ pybind11 torch ] ++ lib.optionals cudaSupport [ cuda-redist ];
+ 
+   nativeCheckInputs = [ pytestCheckHook torchvision lmdb onnx onnxruntime scipy pyturbojpeg tifffile ];
+ 
