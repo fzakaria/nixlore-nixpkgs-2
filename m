@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "0x416E64" <0x416E64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubectl-gadget: 0.20.0 -> 0.21.0
-Date: Mon, 09 Oct 2023 09:52:50 +0000
-Message-ID: <259957.patch.b3e07b55ac07@nixpkgs.nixlore.dev>
-In-Reply-To: <259957@nixpkgs.nixlore.dev>
-References: <259957@nixpkgs.nixlore.dev>
+Subject: Re: Visual studio code (vscode) only show a blank window after a recent update
+Date: Mon, 09 Oct 2023 09:55:57 +0000
+Message-ID: <259929.c1752701643@nixpkgs.nixlore.dev>
+In-Reply-To: <259929@nixpkgs.nixlore.dev>
+References: <259929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259957/commits/b3e07b55ac0715dde128ddbf6b79b09a9cb6ec94
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259929#issuecomment-1752701643
+X-GitHub-Login: 0x416E64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/kubectl-gadget/default.nix           | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Happened to me to, with `code --verbose` was throwing shader compilation error, VS code started with `code  --disable-gpu-driver-bug-workarounds`, so it's somewhere with GPU drivers & electron.
 
-diff --git a/pkgs/applications/networking/cluster/kubectl-gadget/default.nix b/pkgs/applications/networking/cluster/kubectl-gadget/default.nix
-index 0403f5d64319..53e37c554406 100644
---- a/pkgs/applications/networking/cluster/kubectl-gadget/default.nix
-+++ b/pkgs/applications/networking/cluster/kubectl-gadget/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "kubectl-gadget";
--  version = "0.20.0";
-+  version = "0.21.0";
- 
-   src = fetchFromGitHub {
-     owner = "inspektor-gadget";
-     repo = "inspektor-gadget";
-     rev = "v${version}";
--    hash = "sha256-cwzxjK278xMqXwMQLhRhXWR2HhCKYOBMAiM4Y1B7Etk=";
-+    hash = "sha256-e93rQRIF3CmXjQhpACxBp4WnPtQ5IJnm7H5BcHGqH0c=";
-   };
- 
--  vendorHash = "sha256-lBOZe74SWMv+z3quIx8NEK6lqygiQAbiU4AvzuXcOKg=";
-+  vendorHash = "sha256-YkOw4HpbX6e6uIAUa7zQPah/ifRfB4ICi90AxleKNNE=";
- 
-   CGO_ENABLED = 0;
- 
+Removing `~/.config/Code/GPUCache/` fixed the issue for me (and for now, supposedly the issue might return) even without the workaround electron flag.
+
+Forum thread I found and referenced: https://bbs.archlinux.org/viewtopic.php?id=285507
