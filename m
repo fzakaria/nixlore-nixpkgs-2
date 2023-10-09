@@ -1,36 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mpickering" <mpickering@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bdf2psf: 1.222 -> 1.223
-Date: Mon, 09 Oct 2023 16:01:49 +0000
-Message-ID: <260012.patch.435a605c7bc9@nixpkgs.nixlore.dev>
-In-Reply-To: <260012@nixpkgs.nixlore.dev>
-References: <260012@nixpkgs.nixlore.dev>
+Subject: haskell: tls package override is broken on aarch64
+Date: Mon, 09 Oct 2023 16:02:07 +0000
+Message-ID: <260013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260012/commits/435a605c7bc9560d6120eb83a949e57c0f897f81
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260013
+X-GitHub-Login: mpickering
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/bdf2psf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The `tls` package currently has this override in `pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix`
+```
+  tls = appendConfigureFlags
+    (lib.optionals pkgs.stdenv.hostPlatform.isAarch64 [ "--ghc-option=-fllvm" ])
+    super.tls;
+```
+However this doesn't work because `ghc` is not wrapped with a suitable llvm installation so when you attempt to build the package you get errors along the lines of:
+```
+Building library for tls-1.6.0..
 
-diff --git a/pkgs/tools/misc/bdf2psf/default.nix b/pkgs/tools/misc/bdf2psf/default.nix
-index fdcdde0c0401..516e35a082ce 100644
---- a/pkgs/tools/misc/bdf2psf/default.nix
-+++ b/pkgs/tools/misc/bdf2psf/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bdf2psf";
--  version = "1.222";
-+  version = "1.223";
- 
-   src = fetchurl {
-     url = "mirror://debian/pool/main/c/console-setup/bdf2psf_${version}_all.deb";
--    sha256 = "sha256-zGd2t2Qtec8Up1SHAizZp8l/fhFpa0Y1UJbB8XanX6Q=";
-+    sha256 = "sha256-T9tj91mLB3PNRmJs75ohGjvBt1C5wotQr++MCdmyWBI=";
-   };
- 
-   nativeBuildInputs = [ dpkg ];
+<no location info>: error:
+    Warning: Couldn't figure out LLVM version!
+             Make sure you have installed LLVM between [11 and 16)
+
+<no location info>: error:
+    Warning: Couldn't figure out LLVM version!
+             Make sure you have installed LLVM between [11 and 16)
+
+<no location info>: error:
+    Warning: Couldn't figure out LLVM version!
+             Make sure you have installed LLVM between [11 and 16)
+
+<no location info>: error:
+    Warning: Couldn't figure out LLVM version!
+             Make sure you have installed LLVM between [11 and 16)
+
+<no location info>: error:
+    Warning: Couldn't figure out LLVM version!
+             Make sure you have installed LLVM between [11 and 16)
+
+<no location info>: error:
+    Warning: Couldn't figure out LLVM version!
+             Make sure you have installed LLVM between [11 and 16)
+```
+cc @sternenseemann
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/260013
