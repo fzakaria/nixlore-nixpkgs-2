@@ -1,72 +1,40 @@
-From: "Valentin Gagarin" <valentin.gagarin@tweag.io>
+From: "jshholland" <jshholland@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] link to documentation on IFD in the Nix manual
-Date: Mon, 09 Oct 2023 21:58:13 +0000
-Message-ID: <260087.patch.61fa1255f86b@nixpkgs.nixlore.dev>
-In-Reply-To: <260087@nixpkgs.nixlore.dev>
-References: <260087@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jujutsu: use default features
+Date: Mon, 09 Oct 2023 22:00:17 +0000
+Message-ID: <260088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260087/commits/61fa1255f86bd12d81f81dc93391ee7365059647
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260088
+X-GitHub-Login: jshholland
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/languages-frameworks/rust.section.md |  2 +-
- lib/fileset/README.md                    |  2 +-
- pkgs/README.md                           | 12 ++----------
- 3 files changed, 4 insertions(+), 12 deletions(-)
+Since 0.10.0, the watchman feature (which was previously enabled by the "packaging" feature) is included by default.  That feature now does nothing, and the `buildNoDefaultFeatures = true` now in fact disables it.  Fixes #259950.
 
-diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
-index 67e23cc74d4e..3bd8e1c76512 100644
---- a/doc/languages-frameworks/rust.section.md
-+++ b/doc/languages-frameworks/rust.section.md
-@@ -817,7 +817,7 @@ $ cargo test
- ## Using community maintained Rust toolchains {#using-community-maintained-rust-toolchains}
- 
- ::: {.note}
--Note: The following projects cannot be used within nixpkgs since [IFD](#ssec-import-from-derivation) is disallowed.
-+The following projects cannot be used within Nixpkgs since [Import From Derivation](https://nixos.org/manual/nix/unstable/language/import-from-derivation) (IFD) is disallowed in Nixpkgs.
- To package things that require Rust nightly, `RUSTC_BOOTSTRAP = true;` can sometimes be used as a hack.
- :::
- 
-diff --git a/lib/fileset/README.md b/lib/fileset/README.md
-index 1aed7efec4ca..d22158036926 100644
---- a/lib/fileset/README.md
-+++ b/lib/fileset/README.md
-@@ -176,7 +176,7 @@ File sets do not support Nix store paths in strings such as `"/nix/store/...-sou
- 
- Arguments:
- - (+) Such paths are usually produced by derivations, which means `toSource` would either:
--  - Require IFD if `builtins.path` is used as the underlying primitive
-+  - Require [Import From Derivation](https://nixos.org/manual/nix/unstable/language/import-from-derivation) (IFD) if `builtins.path` is used as the underlying primitive
-   - Require importing the entire `root` into the store such that derivations can be used to do the filtering
- - (+) The convenient path coercion like `union ./foo ./bar` wouldn't work for absolute paths, requiring more verbose alternate interfaces:
-   - `let root = "/nix/store/...-source"; in union "${root}/foo" "${root}/bar"`
-diff --git a/pkgs/README.md b/pkgs/README.md
-index 5cc702475816..bfa7e611255d 100644
---- a/pkgs/README.md
-+++ b/pkgs/README.md
-@@ -368,19 +368,11 @@ See the Nixpkgs manual for more details on [standard meta-attributes](https://ni
- 
- ### Import From Derivation
- 
--Import From Derivation (IFD) is disallowed in Nixpkgs for performance reasons:
--[Hydra] evaluates the entire package set, and sequential builds during evaluation would increase evaluation times to become impractical.
--
--[Hydra]: https://github.com/NixOS/hydra
-+[Import From Derivation](https://nixos.org/manual/nix/unstable/language/import-from-derivation) (IFD) is disallowed in Nixpkgs for performance reasons:
-+[Hydra](https://github.com/NixOS/hydra) evaluates the entire package set, and sequential builds during evaluation would increase evaluation times to become impractical.
- 
- Import From Derivation can be worked around in some cases by committing generated intermediate files to version control and reading those instead.
- 
--<!-- TODO: remove the following and link to Nix manual once https://github.com/NixOS/nix/pull/7332 is merged -->
--
--See also [NixOS Wiki: Import From Derivation].
--
--[NixOS Wiki: Import From Derivation]: https://nixos.wiki/wiki/Import_From_Derivation
--
- ## Sources
- 
- ### Fetching Sources
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/260088
+base-commit: ba10489eae3b2b2f665947b516e7043594a235c8
