@@ -1,26 +1,15 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/systemd-lock-handler: init with corresponding package at 2.4.2
-Date: Mon, 09 Oct 2023 16:45:46 +0000
-Message-ID: <259196.rc1350546275@nixpkgs.nixlore.dev>
-In-Reply-To: <259196@nixpkgs.nixlore.dev>
-References: <259196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pypiserver: 1.5.2 -> 2.0.1
+Date: Mon, 09 Oct 2023 16:46:20 +0000
+Message-ID: <259320.merged.1696869980@nixpkgs.nixlore.dev>
+In-Reply-To: <259320@nixpkgs.nixlore.dev>
+References: <259320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259196#discussion_r1350546275
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259320
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
-> @@ -62,6 +62,8 @@
->  
->  - [stalwart-mail](https://stalw.art), an all-in-one email server (SMTP, IMAP, JMAP). Available as [services.stalwart-mail](#opt-services.stalwart-mail.enable).
->  
-> +- [systemd-lock-handler](https://git.sr.ht/~whynothugo/systemd-lock-handler/), a bridge between logind D-Bus events and systemd targets.
-
-Please include a link to the relevant NixOS options:
-
-```
-Available as [services.systemd-lock-handler.enable](#opt-services.systemd-lock-handler.enable).
-```
+Merged into master as 157b37bf8dc9fcd31acc35d8bed29dfef6c1b1d0.
