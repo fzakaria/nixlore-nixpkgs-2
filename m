@@ -1,36 +1,24 @@
-From: "Maxine Aubrey" <maxeaubrey@gmail.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bluez: 5.66 -> 5.70
-Date: Mon, 09 Oct 2023 00:04:29 +0000
-Message-ID: <259876.patch.0278da4d3687@nixpkgs.nixlore.dev>
-In-Reply-To: <259876@nixpkgs.nixlore.dev>
-References: <259876@nixpkgs.nixlore.dev>
+Subject: Architecture issue/PR labels to work around missing GitHub text search negation
+Date: Mon, 09 Oct 2023 00:19:09 +0000
+Message-ID: <259877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259876/commits/0278da4d36872304136b01e17047a365b7712c40
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259877
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/bluez/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Contributors who want to find issues and PRs relevant to themselves currently *can't filter out irrelevant entries* based on strings alone, because GitHub issue/PR search does not support this. For an example (completely arbitrary) which illustrates this, I just tried to exclude issues related to a specific platform by [searching for "is:issue is:open -aarch64-multi"](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+-aarch64-multi). This has exactly the opposite effect: only issues mentioning "aarch64-multi" show up.
 
-diff --git a/pkgs/os-specific/linux/bluez/default.nix b/pkgs/os-specific/linux/bluez/default.nix
-index acb484ba6b6a..c6c7d9d0f509 100644
---- a/pkgs/os-specific/linux/bluez/default.nix
-+++ b/pkgs/os-specific/linux/bluez/default.nix
-@@ -23,11 +23,11 @@
-   ];
- in stdenv.mkDerivation rec {
-   pname = "bluez";
--  version = "5.66";
-+  version = "5.70";
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/bluetooth/${pname}-${version}.tar.xz";
--    sha256 = "sha256-Of6mS1kMlJKYSgwnqJ/CA+HNx0hmCG77j0aYZ3qytXQ=";
-+    sha256 = "sha256-N+Ny6RaVXhRMuIL4iOS+QImPEK47fCE93N1V7pwAkng=";
-   };
- 
-   patches = [
+The [search documentation](https://docs.github.com/en/search-github/searching-on-github/searching-issues-and-pull-requests) gives a hint to improve the situation:
+
+> Use a minus (hyphen) symbol to exclude results that match a qualifier. For example, to ignore issues created by the "octocat" user, you'd use -author:octocat in your search.
+
+If there were architecture labels for issues (and they were used correctly), such as "arch: aarch64-multi", users would be able to exclude them from search results by including `-label:"arch: aarch64-multi"` in their search.
+
+(This issue applies to basically anything people would want to exclude from their searches, but architecture seems like an obvious place to start.)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/259877
