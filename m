@@ -1,27 +1,23 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Document `stdenv.mkDerivation`
-Date: Mon, 09 Oct 2023 20:15:38 +0000
-Message-ID: <260002.rc1350753734@nixpkgs.nixlore.dev>
-In-Reply-To: <260002.rc1350447457@nixpkgs.nixlore.dev>
-References: <260002@nixpkgs.nixlore.dev> <260002.rc1350447457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freeswitch: patch CVE-2023-5217 and CVE-2023-44488
+Date: Mon, 09 Oct 2023 20:18:52 +0000
+Message-ID: <259881.rc1350756103@nixpkgs.nixlore.dev>
+In-Reply-To: <259881.rc1350641650@nixpkgs.nixlore.dev>
+References: <259881@nixpkgs.nixlore.dev> <259881.rc1350641650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260002#discussion_r1350753734
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259881#discussion_r1350756103
+X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
-> @@ -4,7 +4,92 @@ The standard build environment in the Nix Packages collection provides an enviro
-> [...]
-> +, checkInputs                       ? []
-> +, installCheckInputs                ? []
-> +, nativeCheckInputs                 ? []
-> +, nativeInstallCheckInputs          ? []
-> +
-> +# Configure Phase
-> +, configureFlags ? []
-> +, cmakeFlags ? []
+> diff --git a/pkgs/servers/sip/freeswitch/default.nix b/pkgs/servers/sip/freeswitch/default.nix
+> @@ -110,6 +126,15 @@ stdenv.mkDerivation rec {
+>      done
+>    '';
+>  
+> +  ## TODO Validate with the next upstream release
+> +  pathces = [
 
-This is just copypasta from `make-derivation.nix` for now.
+You're correct.
