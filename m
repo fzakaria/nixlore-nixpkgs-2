@@ -1,17 +1,15 @@
-From: "klchen0112" <klchen0112@users.noreply.github.com>
+From: "Ch1keen" <Ch1keen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zotero: add darwin pkgs
-Date: Sun, 08 Oct 2023 04:06:47 +0000
-Message-ID: <248092.c1751913577@nixpkgs.nixlore.dev>
-In-Reply-To: <248092@nixpkgs.nixlore.dev>
-References: <248092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rubyPackages.ronin: init at 2.0.4
+Date: Tue, 10 Oct 2023 12:21:25 +0000
+Message-ID: <248466.c1755270405@nixpkgs.nixlore.dev>
+In-Reply-To: <248466@nixpkgs.nixlore.dev>
+References: <248466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248092#issuecomment-1751913577
-X-GitHub-Login: klchen0112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248466#issuecomment-1755270405
+X-GitHub-Login: Ch1keen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Whoops, looks like #259401 got merged. Could you rebase your branch on top of master?
-
-Branch is already top of master.
+Because it has conflicts and there is a new version of Ronin, I decided to create a new branch and make a new PR.
