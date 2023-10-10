@@ -1,40 +1,61 @@
-From: "arkivm" <arkivm@users.noreply.github.com>
+From: "Vikram Narayanan" <vikram186@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] arxiv-latex-cleaner: init at v1.0.1
-Date: Tue, 10 Oct 2023 00:33:58 +0000
-Message-ID: <260105@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] arxiv-latex-cleaner: init at v1.0.1
+Date: Tue, 10 Oct 2023 00:33:59 +0000
+Message-ID: <260105.patch.6e5cfb845fd7@nixpkgs.nixlore.dev>
+In-Reply-To: <260105@nixpkgs.nixlore.dev>
+References: <260105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260105/commits/6e5cfb845fd70829f38235268cbcf00785ba5513
 X-GitHub-Login: arkivm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Init arxiv-latex-cleaner. It's a python application to prepare the LaTeX code of your paper to submit to arXiv (removes comments, etc).
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260105
-base-commit: cbbc521b43ae382972ce2b64cdffa302858f50bf
+ .../ar/arxiv-latex-cleaner/package.nix        | 36 +++++++++++++++++++
+ 1 file changed, 36 insertions(+)
+ create mode 100644 pkgs/by-name/ar/arxiv-latex-cleaner/package.nix
+
+diff --git a/pkgs/by-name/ar/arxiv-latex-cleaner/package.nix b/pkgs/by-name/ar/arxiv-latex-cleaner/package.nix
+new file mode 100644
+index 000000000000..c1f4a8a3d75b
+--- /dev/null
++++ b/pkgs/by-name/ar/arxiv-latex-cleaner/package.nix
+@@ -0,0 +1,36 @@
++{ lib
++, python3
++, python3Packages
++, fetchFromGitHub
++}:
++python3Packages.buildPythonApplication rec {
++  pname = "arxiv-latex-cleaner";
++  version = "1.0.1";
++
++  src = fetchFromGitHub {
++    owner = "google-research";
++    repo = "arxiv-latex-cleaner";
++    rev = "v${version}";
++    hash = "sha256-1IWSDKEoAM4hBKAEEcPq7X89WYDprifDL2GTEJQtdcQ=";
++  };
++
++  propagatedBuildInputs = with python3Packages; [
++    pillow
++    pyyaml
++    regex
++    absl-py
++  ];
++
++  checkPhase = ''
++    runHook preCheck
++    ${python3.interpreter} -m unittest arxiv_latex_cleaner.tests.arxiv_latex_cleaner_test
++    runHook postCheck
++  '';
++
++  meta = with lib; {
++    homepage = "https://github.com/google-research/arxiv-latex-cleaner";
++    description = "Easily clean the LaTeX code of your paper to submit to arXiv";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ arkivm ];
++  };
++}
