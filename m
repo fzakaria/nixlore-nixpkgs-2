@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "firefly-cpp" <firefly-cpp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] photoview: init at 2.3.13
-Date: Fri, 29 Sep 2023 08:27:58 +0000
-Message-ID: <240207.r1650294993@nixpkgs.nixlore.dev>
-In-Reply-To: <240207@nixpkgs.nixlore.dev>
-References: <240207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.succulent: init at 0.2.3
+Date: Tue, 10 Oct 2023 18:51:40 +0000
+Message-ID: <240097.c1756046312@nixpkgs.nixlore.dev>
+In-Reply-To: <240097@nixpkgs.nixlore.dev>
+References: <240097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240207#pullrequestreview-1650294993
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240097#issuecomment-1756046312
+X-GitHub-Login: firefly-cpp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@SuperSandro2000, @wegank
