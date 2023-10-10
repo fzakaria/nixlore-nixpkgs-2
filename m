@@ -1,17 +1,17 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "Ch1keen" <Ch1keen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xsel: 2020-05-27 -> 1.2.1, add mainProgram, maintainer
-Date: Tue, 10 Oct 2023 15:05:43 +0000
-Message-ID: <260215.rc1352766384@nixpkgs.nixlore.dev>
-In-Reply-To: <260215.rc1352685621@nixpkgs.nixlore.dev>
-References: <260215@nixpkgs.nixlore.dev> <260215.rc1352685621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ronin: 2.0.4 -> 2.0.5
+Date: Tue, 10 Oct 2023 15:08:26 +0000
+Message-ID: <260214.c1755652078@nixpkgs.nixlore.dev>
+In-Reply-To: <260214@nixpkgs.nixlore.dev>
+References: <260214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260215#discussion_r1352766384
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260214#issuecomment-1755652078
+X-GitHub-Login: Ch1keen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/xsel/default.nix b/pkgs/tools/misc/xsel/default.nix
+The Ronin is both applications and a collection of libraries. This is why I used `bundlerEnv` instead of `bundlerApp`.
 
-Ohh I see. It seems super outdated, so I decided to version bump it as well while addressing this.
+Should I consider splitting the packages into two separate entities? In this case, one would be dedicated to the application (the current one), while the other would focus on libraries (rubyPackages.ronin).
