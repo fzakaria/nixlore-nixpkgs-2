@@ -1,39 +1,31 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "Yaya" <github@uwu.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] python311: 3.11.4 -> 3.11.5
-Date: Tue, 10 Oct 2023 07:10:39 +0000
-Message-ID: <260159.patch.ea905396181f@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] curl: fix github src url
+Date: Tue, 10 Oct 2023 07:10:40 +0000
+Message-ID: <260159.patch.18f2279f685f@nixpkgs.nixlore.dev>
 In-Reply-To: <260159@nixpkgs.nixlore.dev>
 References: <260159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260159/commits/ea905396181fec60da6a11195c2509923345d99e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260159/commits/18f2279f685f39191a702b97a89b1be130a3ff8f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.python.org/release/3.11.5/whatsnew/changelog.html
-
-Fixes: CVE-2023-40217
-(cherry picked from commit 6e4b18e12a8b054fd6272ed38a13893cb0244919)
 ---
- pkgs/development/interpreters/python/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/networking/curl/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
-index ff3bf17706cf..e1cc1d5ff51b 100644
---- a/pkgs/development/interpreters/python/default.nix
-+++ b/pkgs/development/interpreters/python/default.nix
-@@ -131,10 +131,10 @@
-       sourceVersion = {
-         major = "3";
-         minor = "11";
--        patch = "4";
-+        patch = "5";
-         suffix = "";
-       };
--      hash = "sha256-Lw5AnfKrV6qfxMvd+5dq9E5OVb9vYZ7ua8XCKXJkp/Y=";
-+      hash = "sha256-hc0S6c8dbVpF8X96/hzr5+5ijTKCKBxJLoat9jbe+j8=";
-     };
+diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
+index d1d80037b5e1..9357b7ef5309 100644
+--- a/pkgs/tools/networking/curl/default.nix
++++ b/pkgs/tools/networking/curl/default.nix
+@@ -52,7 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchurl {
+     urls = [
+       "https://curl.haxx.se/download/curl-${finalAttrs.version}.tar.bz2"
+-      "https://github.com/curl/curl/releases/download/curl-${finalAttrs.version}/curl-${finalAttrs.version}.tar.bz2"
++      "https://github.com/curl/curl/releases/download/curl-${builtins.replaceStrings [ "."  ] [ "_"  ] finalAttrs.version}/curl-${finalAttrs.version}.tar.bz2"
+     ];
+     hash = "sha256-UdKvcieZE7XUyrH+Hzi5RM9wkEyIvuJGtb1XWETnA1o=";
    };
- 
