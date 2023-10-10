@@ -1,15 +1,39 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] Merge staging-next-23.05 into staging-23.05
-Date: Tue, 10 Oct 2023 07:11:15 +0000
-Message-ID: <260159.patch.aa5c19d99fb0@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] ghostscript.tests.test-corpus-render: unstable-2022-12-01 -> unstable-2023-05-19
+Date: Tue, 10 Oct 2023 07:11:16 +0000
+Message-ID: <260159.patch.8752e8b065b3@nixpkgs.nixlore.dev>
 In-Reply-To: <260159@nixpkgs.nixlore.dev>
 References: <260159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260159/commits/aa5c19d99fb00625e93ada50cc4b6089dc0d0c90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260159/commits/8752e8b065b3e32338c9cc9232349be229f328ba
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit aa5c19d99fb00625e93ada50cc4b6089dc0d0c90 is a merge and has no patch of its own.]
+(cherry picked from commit c45a792653d5273d3d99adafadd6df77577f1c94)
+---
+ pkgs/misc/ghostscript/test-corpus-render.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/misc/ghostscript/test-corpus-render.nix b/pkgs/misc/ghostscript/test-corpus-render.nix
+index 26cad916e209..089661293c25 100644
+--- a/pkgs/misc/ghostscript/test-corpus-render.nix
++++ b/pkgs/misc/ghostscript/test-corpus-render.nix
+@@ -5,12 +5,12 @@
+ 
+ stdenv.mkDerivation {
+   pname = "ghostscript-test-corpus-render";
+-  version = "unstable-2022-12-01";
++  version = "unstable-2023-05-19";
+ 
+   src = fetchgit {
+     url = "git://git.ghostscript.com/tests.git";
+-    rev = "e81c3a1d7c679aab8230e9152165d8cffb687242";
+-    hash = "sha256-h+UHpCHASYOhf4xG6gkVJK9TEG85kE3jNx5cD1I3LQg=";
++    rev = "f7d5087d3d6c236707842dcd428818c6cb8fb041";
++    hash = "sha256-xHOEo1ZJG1GCcEKqaXLDpfRRQxpbSy0bzicKju9hG40=";
+   };
+ 
+   dontConfigure = true;
