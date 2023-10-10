@@ -1,94 +1,53 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Fructokinase" <Fructokinase@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] garage_0_7: drop, garage_0_9: init at 0.9.0
-Date: Tue, 10 Oct 2023 19:28:37 +0000
-Message-ID: <260255.c1756095166@nixpkgs.nixlore.dev>
-In-Reply-To: <260255@nixpkgs.nixlore.dev>
-References: <260255@nixpkgs.nixlore.dev>
+Subject: flutter android cannot build
+Date: Tue, 10 Oct 2023 19:29:26 +0000
+Message-ID: <260278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260255#issuecomment-1756095166
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260278
+X-GitHub-Login: Fructokinase
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 260255` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Describe the bug
 
-  1 package built:
+Android apps create from flutter cannot be built. This issue popped up after the recent update. I think it was working for when flutter was still 3.10.0 on nixpkgs. 
 
-- garage_0_9 (garage_0_9_0)
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install flutter (3.13.4), jdk17, and install [android tools](https://dl.google.com/android/repository/commandlinetools-linux-8512546_latest.zip) into $ANDROID_SDK_ROOT
+2. Create a flutter app: `flutter create myapp`
+3. Build the android app: `cd myapp/android && ./gradlew assembleDebug`
 
------
+This issue has also been reported on [stackoverflow](https://stackoverflow.com/questions/77174188/nixos-issues-with-flutter-run)
 
-Result of `nixpkgs-review pr 260255` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Expected behavior
 
-  1 package built:
+`gradlew assembleDebug ` should work
 
-- garage_0_9 (garage_0_9_0)
+### Screenshots
 
------
+Please see the [stackoverflow link](https://stackoverflow.com/questions/77174188/nixos-issues-with-flutter-run)
 
-Both Darwin systems are failing on 0.9 with a bunch of integer type mismatches.
+### Additional context
+
+Specific issues.
+
+1. [Flutter gradle plugin](https://github.com/flutter/flutter/blob/master/packages/flutter_tools/gradle/build.gradle.kts) attempts to be built under $FLUTTER_SDK/flutter_tools/gradle. Since $FLUTTER_SDK is read only in nix, this causes the issue mentioned. As far as I know, [Gradle includeBuild](https://docs.gradle.org/current/userguide/composite_builds.html#ex-including-a-plugin-build) for plugins have no other way of specifying the buildDir other than directly in the plugin build.gradle file itself. A workaround I found was by patching [build.gradle.kts](https://github.com/flutter/flutter/blob/master/packages/flutter_tools/gradle/build.gradle.kts) with a line like buildDir = File(System.getenv("FLUTTER_GRADLE_PLUGIN_BUILDDIR"))
+
+2. FLUTTER_ROOT points to the wrong root? `flutter doctor -v` points to the unwrapped root. In the android folder for example, local.properties ends up pointing to the unwrapped flutter (I'm assuming unwrapped flutter is not intended to be used directly). I workaround I found was by patching FLUTTER_ROOT in [shared.sh](https://github.com/flutter/flutter/blob/master/bin/internal/shared.sh#L185) to point to the wrapped-linked sdk. Related, I also needed to symlink .git dir from wrapped-link to unwrapped. 
+
+### Notify maintainers
+@babariviere @ericdallo @FlafyDev @hacker102
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+output here
 ```
-error[E0308]: mismatched types
-   --> src/rpc/system.rs:902:40
-    |
-902 |                 let avail = x.blocks_available() * x.fragment_size() as u64;
-    |                                                    ^^^^^^^^^^^^^^^^^^^^^^^^ expected `u32`, found `u64`
 
-error[E0277]: cannot multiply `u32` by `u64`
-   --> src/rpc/system.rs:902:38
-    |
-902 |                 let avail = x.blocks_available() * x.fragment_size() as u64;
-    |                                                  ^ no implementation for `u32 * u64`
-    |
-    = help: the trait `Mul<u64>` is not implemented for `u32`
-    = help: the following other types implement trait `Mul<Rhs>`:
-              <u32 as Mul>
-              <u32 as Mul<ByteSize>>
-              <u32 as Mul<std::time::Duration>>
-              <u32 as Mul<&u32>>
-              <&'a u32 as Mul<u32>>
-              <&u32 as Mul<&u32>>
-
-error[E0308]: mismatched types
-   --> src/rpc/system.rs:903:30
-    |
-903 |                 let total = x.blocks() * x.fragment_size() as u64;
-    |                                          ^^^^^^^^^^^^^^^^^^^^^^^^ expected `u32`, found `u64`
-
-error[E0277]: cannot multiply `u32` by `u64`
-   --> src/rpc/system.rs:903:28
-    |
-903 |                 let total = x.blocks() * x.fragment_size() as u64;
-    |                                        ^ no implementation for `u32 * u64`
-    |
-    = help: the trait `Mul<u64>` is not implemented for `u32`
-    = help: the following other types implement trait `Mul<Rhs>`:
-              <u32 as Mul>
-              <u32 as Mul<ByteSize>>
-              <u32 as Mul<std::time::Duration>>
-              <u32 as Mul<&u32>>
-              <&'a u32 as Mul<u32>>
-              <&u32 as Mul<&u32>>
-
-error[E0308]: mismatched types
-   --> src/rpc/system.rs:909:26
-    |
-909 |         self.meta_disk_avail = mount_avail(meta_dir).map(|(_, a, t)| (a, t));
-    |         --------------------   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Option<(u64, u64)>`, found `Option<(u32, u32)>`
-    |         |
-    |         expected due to the type of this binding
-    |
-    = note: expected enum `std::option::Option<(u64, u64)>`
-               found enum `std::option::Option<(u32, u32)>`
-
-error[E0308]: mismatched types
-   --> src/rpc/system.rs:911:32
-    |
-911 |             DataDirEnum::Single(dir) => mount_avail(dir).map(|(_, a, t)| (a, t)),
-    |                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Option<(u64, u64)>`, found `Option<(u32, u32)>`
-    |
-    = note: expected enum `std::option::Option<(u64, u64)>`
-               found enum `std::option::Option<(u32, u32)>`
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/260278
