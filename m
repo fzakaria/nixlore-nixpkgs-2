@@ -1,15 +1,37 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] Merge staging-next-23.05 into staging-23.05
-Date: Tue, 10 Oct 2023 07:10:57 +0000
-Message-ID: <260159.patch.fa0da882ab33@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] openssl: 3.0.10 -> 3.0.11
+Date: Tue, 10 Oct 2023 07:10:58 +0000
+Message-ID: <260159.patch.3d5d46c85d21@nixpkgs.nixlore.dev>
 In-Reply-To: <260159@nixpkgs.nixlore.dev>
 References: <260159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260159/commits/fa0da882ab336ea4b3a43be7f308d2be14e5caaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260159/commits/3d5d46c85d21c6f4f5d6b820d249783c241d2444
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit fa0da882ab336ea4b3a43be7f308d2be14e5caaf is a merge and has no patch of its own.]
+https://github.com/openssl/openssl/blob/openssl-3.0/NEWS.md#major-changes-between-openssl-3010-and-openssl-3011-19-sep-2023
+Fixes CVE-2023-4807
+
+(cherry picked from commit 226f3574fbd590c7f35c7265f9cb27996070ce3b)
+---
+ pkgs/development/libraries/openssl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
+index cf01be879449..69c6e33baa66 100644
+--- a/pkgs/development/libraries/openssl/default.nix
++++ b/pkgs/development/libraries/openssl/default.nix
+@@ -245,8 +245,8 @@ in {
+   };
+ 
+   openssl_3 = common {
+-    version = "3.0.10";
+-    sha256 = "sha256-F2HU9bE6ECi5tvPUuOF/6wztyTcPav5h1xk9LNzoMyM=";
++    version = "3.0.11";
++    sha256 = "sha256-s0JdO7SiIY0Gl+tB9/wM3t4BbtGcpJ0Wi3jo2UeIf1U=";
+     patches = [
+       ./3.0/nix-ssl-cert-file.patch
+ 
