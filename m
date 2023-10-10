@@ -1,54 +1,28 @@
-From: "sgrb" <sgrb@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: ghcjs
-Date: Tue, 10 Oct 2023 18:10:52 +0000
-Message-ID: <260271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tradingview: init at 2.6.1
+Date: Tue, 10 Oct 2023 18:11:56 +0000
+Message-ID: <260133.c1755977420@nixpkgs.nixlore.dev>
+In-Reply-To: <260133@nixpkgs.nixlore.dev>
+References: <260133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260271
-X-GitHub-Login: sgrb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260133#issuecomment-1755977420
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+> Sign in is broken. It's very much still usable thou.
+> 
+> ```
+> 2023-10-10 14:57:44.621   [DBG] AuthenticationHandler.tryObtainTokenFromClipboard()
+> 2023-10-10 14:57:44.627   [DBG] AuthenticationHandler.acceptRedirectUrl()
+> 2023-10-10 14:57:44.627   [DBG] AuthenticationHandler.getTokenFromRedirectUrl()
+> 2023-10-10 14:57:44.627   [ERR] [AuthenticationHandler.getTokenFromRedirectUrl()] Invalid redirect url gh pr checkout 260133
+> ```
+> 
+> Seems like it is trying (and failing) to get the auth token from the clipboard, `gh pr checkout 260133` is my clipboard contents.
 
-Steps to reproduce the behavior:
-`nix-shell -p haskell.compiler.ghcjs`
+[It looks like a bug with TradingView](https://www.reddit.com/r/TradingView/comments/1223avp/comment/jdqrltg/?utm_source=share&utm_medium=web2x&context=3). Interestingly, sign in works just fine for me on KDE/Microsoft Edge.
 
-### Build log
-https://gist.github.com/sgrb/ac7cb89025d1b18de94e8c6980f597b0
-
-### Additional context
-ghcJS in nixpkgs seems to be broken. it fails on configuring of integer-gmp:
-```
-After searching the rest of the dependency tree exhaustively, these were the
-goals I've had most trouble fulfilling: integer-gmp
-Trying configure anyway.
-Configuring integer-gmp-1.0.3.0...
-configure: WARNING: unrecognized options: --with-compiler, --with-hc-pkg
-checking for js-ghcjs-gcc... /nix/store/67wdkwmpfjfzis6a26f4xcpm8zyq3za2-ghcjs-8.10.7/lib/ghcjs-8.10.7/bin/emcc
-checking whether the C compiler works... no
-```
-
-### Notify maintainers
-@obsidian-systems-maintenance
-
-
-### Metadata
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.55, NixOS, 23.11 (Tapir), 23.11.20231004.7131f3c`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.17.0`
- - channels(root): `""`
- - channels(slava): `""`
- - nixpkgs: `/etc/nix/nixpkgs`
-```
-nixpkgs revision: 7131f3c223a2d799568e4b278380cd9dac2b8579
-(the same result observed with current HEAD)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/260271
+**EDIT:** [This](https://www.reddit.com/r/TradingView/comments/1223avp/comment/jkcbhdw/?utm_source=share&utm_medium=web2x&context=3) comment is interesting: does it work with a different browser? Are you using GNOME/Wayland?
