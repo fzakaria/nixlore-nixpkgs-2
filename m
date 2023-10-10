@@ -1,15 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] `lib.fileset.intersection`: init
-Date: Tue, 10 Oct 2023 16:15:27 +0000
-Message-ID: <257356.c1755777032@nixpkgs.nixlore.dev>
-In-Reply-To: <257356@nixpkgs.nixlore.dev>
-References: <257356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] quartus-prime-lite: improvements & fixes
+Date: Tue, 10 Oct 2023 16:30:32 +0000
+Message-ID: <257089.rc1352877393@nixpkgs.nixlore.dev>
+In-Reply-To: <257089.rc1352645899@nixpkgs.nixlore.dev>
+References: <257089@nixpkgs.nixlore.dev> <257089.rc1352645899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257356#issuecomment-1755777032
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257089#discussion_r1352877393
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@roberth This PR is ready to be merged imo, so I'm planning to merge it myself in a couple days unless you have some concerns until then. And if it looks good to you I wouldn't mind it being merged earlier of course :)
+> diff --git a/pkgs/applications/editors/quartus-prime/default.nix b/pkgs/applications/editors/quartus-prime/default.nix
+> @@ -47,46 +57,67 @@ in buildFHSEnvChroot rec {
+> [...]
+> +      "${unwrapped}"/modelsim_ase/bin/{vsim,vlog,vlib,vcom,vdel,vmap}
+> +      "${unwrapped}"/modelsim_ase/linuxaloem/lmutil
+> +    )
+> +
+> +    wrapper=$out/bin/${name}
+> +    progs_wrapped=()
+> +    for prog in ''${progs_to_wrap[@]}; do
+> +        relname="''${prog#"${unwrapped}/"}"
+
+Yes, looks like it.
