@@ -1,29 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] furnace: Change updateScript
-Date: Tue, 10 Oct 2023 16:55:16 +0000
-Message-ID: <260017.rc1352958939@nixpkgs.nixlore.dev>
-In-Reply-To: <260017.patch.5987f095ef0c@nixpkgs.nixlore.dev>
-References: <260017@nixpkgs.nixlore.dev> <260017.patch.5987f095ef0c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] udev-gothic: init at 1.3.1
+Date: Tue, 10 Oct 2023 17:04:19 +0000
+Message-ID: <259843.merged.1696957459@nixpkgs.nixlore.dev>
+In-Reply-To: <259843@nixpkgs.nixlore.dev>
+References: <259843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260017#discussion_r1352958939
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259843
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/furnace/default.nix b/pkgs/applications/audio/furnace/default.nix
-> @@ -104,9 +103,7 @@ stdenv.mkDerivation rec {
->    '';
->  
->    passthru = {
-> -    updateScript = gitUpdater {
-> -      rev-prefix = "v";
-> -    };
-> +    updateScript = ./update.sh;
-
-```suggestion
-    updateScript = nix-update-script { };
-```
-
-This also passes the criterion `running the script on v0.6pre18 updates to v0.6, and v0.6 stays the same`.
+Merged into master as cf20e21cf74684069491d55b58b9a303e4a33a5b.
