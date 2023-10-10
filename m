@@ -1,17 +1,16 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] check nixos-container names for underscores
-Date: Thu, 21 Sep 2023 07:05:44 +0000
-Message-ID: <224666.r1637063431@nixpkgs.nixlore.dev>
-In-Reply-To: <224666@nixpkgs.nixlore.dev>
-References: <224666@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages.torchWithRocm: 2.0.0 unnecessarily requires unfree dependencies
+Date: Tue, 10 Oct 2023 23:11:01 +0000
+Message-ID: <224689.c1756421459@nixpkgs.nixlore.dev>
+In-Reply-To: <224689@nixpkgs.nixlore.dev>
+References: <224689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224666#pullrequestreview-1637063431
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224689#issuecomment-1756421459
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM, but please update the commit message to commit conventions: https://github.com/NixOS/nixpkgs/blob/8ec182e5704dfdbc6540d281e2a3bac38e4fa836/CONTRIBUTING.md#L515-L521
-
-e.g. "check nixos-container names for underscores" should be "nixos/containers: check nixos-container names for underscores"
+Sadly, with the new ROCm updates, I've only made it worse.
+We can't seem to reasonably patch `hsa-amd-aqlprofile` out of `rocprofiler` anymore.
