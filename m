@@ -1,15 +1,182 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spamassassin: install default rules
-Date: Fri, 22 Sep 2023 09:17:02 +0000
-Message-ID: <184788.merged.1695374222@nixpkgs.nixlore.dev>
-In-Reply-To: <184788@nixpkgs.nixlore.dev>
-References: <184788@nixpkgs.nixlore.dev>
+Subject: Re: Thorium Browser
+Date: Tue, 10 Oct 2023 11:09:34 +0000
+Message-ID: <184823.c1755081611@nixpkgs.nixlore.dev>
+In-Reply-To: <184823@nixpkgs.nixlore.dev>
+References: <184823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184788
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/184823#issuecomment-1755081611
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ab9c08b9ed789ac072ef66eefcbe316ef069b1e4.
+I wanted to try Thorium out of curiosity and built this:
+
+package.nix
+```nix
+{ lib
+, stdenv
+, fetchurl
+, autoPatchelfHook
+, dpkg
+, wrapGAppsHook
+, alsa-lib
+, at-spi2-atk
+, at-spi2-core
+, cairo
+, cups
+, curl
+, dbus
+, expat
+, ffmpeg
+, fontconfig
+, freetype
+, glib
+, glibc
+, gtk3
+, gtk4
+, libcanberra
+, liberation_ttf
+, libexif
+, libglvnd
+, libkrb5
+, libnotify
+, libpulseaudio
+, libu2f-host
+, libva
+, libxkbcommon
+, mesa
+, nspr
+, nss
+, pango
+, pciutils
+, pipewire
+, qt6
+, speechd
+, udev
+, unrar
+, vaapiVdpau
+, vulkan-loader
+, wayland
+, wget
+, xdg-utils
+, xfce
+, xorg
+}:
+
+stdenv.mkDerivation rec {
+  pname = "thorium-browser";
+  version = "117.0.5938.157";
+
+  src = fetchurl {
+    url = "https://github.com/Alex313031/thorium/releases/download/M${version}/thorium-browser_${version}_amd64.deb";
+    hash = "sha256-muNBYP6832PmP0et9ESaRpd/BIwYZmwdkHhsMNBLQE4=";
+  };
+
+  nativeBuildInputs = [
+    autoPatchelfHook
+    dpkg
+    wrapGAppsHook
+    qt6.wrapQtAppsHook
+  ];
+
+  buildInputs = [
+    stdenv.cc.cc.lib
+    alsa-lib
+    at-spi2-atk
+    at-spi2-core
+    cairo
+    cups
+    curl
+    dbus
+    expat
+    ffmpeg
+    fontconfig
+    freetype
+    glib
+    glibc
+    gtk3
+    gtk4
+    libcanberra
+    liberation_ttf
+    libexif
+    libglvnd
+    libkrb5
+    libnotify
+    libpulseaudio
+    libu2f-host
+    libva
+    libxkbcommon
+    mesa
+    nspr
+    nss
+    qt6.qtbase
+    pango
+    pciutils
+    pipewire
+    speechd
+    udev
+    unrar
+    vaapiVdpau
+    vulkan-loader
+    wayland
+    wget
+    xdg-utils
+    xfce.exo
+    xorg.libxcb
+    xorg.libX11
+    xorg.libXcursor
+    xorg.libXcomposite
+    xorg.libXdamage
+    xorg.libXext
+    xorg.libXfixes
+    xorg.libXi
+    xorg.libXrandr
+    xorg.libXrender
+    xorg.libXtst
+    xorg.libXxf86vm
+  ];
+
+  autoPatchelfIgnoreMissingDeps = [
+    "libQt5Widgets.so.5"
+    "libQt5Gui.so.5"
+    "libQt5Core.so.5"
+  ];
+
+  installPhase = ''
+    runHook preInstall
+
+    mkdir -p $out
+    cp -r usr/* $out
+    cp -r etc $out
+    cp -r opt $out
+    ln -sf $out/opt/chromium.org/thorium/thorium-browser $out/bin/thorium-browser
+    rm $out/share/applications/thorium-shell.desktop
+
+    substituteInPlace $out/share/applications/thorium-browser.desktop \
+      --replace /usr/bin $out/bin \
+      --replace StartupWMClass=thorium StartupWMClass=thorium-browser \
+      --replace Icon=thorium-browser Icon=$out/opt/chromium.org/thorium/product_logo_256.png
+
+    addAutoPatchelfSearchPath $out/chromium.org/thorium
+    addAutoPatchelfSearchPath $out/chromium.org/thorium/lib
+    substituteInPlace $out/opt/chromium.org/thorium/thorium-browser \
+      --replace 'export LD_LIBRARY_PATH' "export LD_LIBRARY_PATH=\$LD_LIBRARY_PATH:${ lib.makeLibraryPath buildInputs }:$out/chromium.org/thorium:$out/chromium.org/thorium/lib" \
+      --replace /usr $out
+
+    runHook postInstall
+  '';
+
+  meta = with lib; {
+    description = "Compiler-optimized private Chromium fork";
+    homepage = "https://thorium.rocks/index.html";
+    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+    license = licenses.unfree;
+    platforms = [ "x86_64-linux" ];
+    mainProgram = "thorium-browser";
+  };
+}
+```
+But I decided I wasn't going to use it, so I'll leave this here in case it's helpful to anyone. It seems to work just fine, but I haven't tested it very much.
