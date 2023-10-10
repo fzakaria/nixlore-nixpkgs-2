@@ -1,24 +1,22 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Alexandria
-Date: Tue, 10 Oct 2023 14:41:10 +0000
-Message-ID: <260235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geopard: init at 1.4.0
+Date: Tue, 10 Oct 2023 14:43:51 +0000
+Message-ID: <260205.rc1352673419@nixpkgs.nixlore.dev>
+In-Reply-To: <260205.rc1352527024@nixpkgs.nixlore.dev>
+References: <260205@nixpkgs.nixlore.dev> <260205.rc1352527024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260235
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260205#discussion_r1352673419
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
- A minimalistic cross-platform eBook reader built with Tauri, Epub.js, and Typescript
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -8518,6 +8518,8 @@ with pkgs;
+>  
+>    geonkick = callPackage ../applications/audio/geonkick { };
+>  
+> +  geopard = callPackage ../applications/networking/browsers/geopard {};
 
-**Metadata**
-
-* homepage URL: https://github.com/btpf/Alexandria
-* source URL: https://github.com/btpf/Alexandria
-* license: gpl3
-* platforms:  linux (darwin support is planned after 1.0)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/260235
+you still have two commits. maybe removing the older one helps.
