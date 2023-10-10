@@ -1,32 +1,17 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vimPluginsUpdater doesn't work outside nixpkgs
-Date: Tue, 10 Oct 2023 16:21:28 +0000
-Message-ID: <260227.c1755786539@nixpkgs.nixlore.dev>
-In-Reply-To: <260227@nixpkgs.nixlore.dev>
-References: <260227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] minimal-bootstrap: component packages for `bootstrap-tools`
+Date: Tue, 10 Oct 2023 16:22:10 +0000
+Message-ID: <260193.c1755787624@nixpkgs.nixlore.dev>
+In-Reply-To: <260193@nixpkgs.nixlore.dev>
+References: <260193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260227#issuecomment-1755786539
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260193#issuecomment-1755787624
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Talking about documentation and UX, docs say that to reference the generated plugins we can do this:
+> The only missing tool is a gcc that targets glibc, I'm still working on understanding how compiler/libc split works 😅
 
-```nix
-myVimPlugins = pkgs.vimPlugins.extend (
-  (pkgs.callPackage ./generated.nix {})
-);
-```
-
-but it will fail, we have to pass a reference to `buildVimPlugin` and `buildNeovimPlugin`, it's more like this:
-
-```nix
-myVimPlugins = pkgs.vimPlugins.extend (
-  (pkgs.callPackage ./generated.nix {
-      inherit (pkgs.vimUtils) buildVimPlugin;
-      inherit (pkgs.neovimUtils) buildNeovimPlugin;
-  })
-);
-```
+It is not yet good enough for GCC. If we can make it better and a stronger split rather than try to understand what is there, that is good with me.
