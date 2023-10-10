@@ -1,19 +1,20 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_[23.05]_tracker-miners:_3.5.0_=E2=86=92_3.5.3?=
-Date: Tue, 10 Oct 2023 10:32:48 +0000
-Message-ID: <260143.r1667182721@nixpkgs.nixlore.dev>
-In-Reply-To: <260143@nixpkgs.nixlore.dev>
-References: <260143@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] freeswitch: patch CVE-2023-5217 and CVE-2023-44488
+Date: Tue, 10 Oct 2023 10:35:55 +0000
+Message-ID: <260189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260143#pullrequestreview-1667182721
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260189
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-23.05`, triggered by a label in #259881.
 
-Looks good.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-Reviewed-by: amaxine <amaxine@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/260189
+base-commit: c060778d71208a7e44c89b837b178198dc33fea9
