@@ -1,27 +1,31 @@
-From: "nixdrin" <nixdrin@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gtimelog: unstable-2020-05-16 -> unstable-2023-10-05 & cleanup
-Date: Tue, 10 Oct 2023 08:21:21 +0000
-Message-ID: <259395.rc1351846477@nixpkgs.nixlore.dev>
-In-Reply-To: <259395.rc1350782961@nixpkgs.nixlore.dev>
-References: <259395@nixpkgs.nixlore.dev> <259395.rc1350782961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onedrivegui: init at 1.0.3
+Date: Tue, 10 Oct 2023 08:37:59 +0000
+Message-ID: <259224.rc1351867511@nixpkgs.nixlore.dev>
+In-Reply-To: <259224.patch.d559e9cdb130@nixpkgs.nixlore.dev>
+References: <259224@nixpkgs.nixlore.dev> <259224.patch.d559e9cdb130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259395#discussion_r1351846477
-X-GitHub-Login: nixdrin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259224#discussion_r1351867511
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/gtimelog/default.nix b/pkgs/applications/office/gtimelog/default.nix
-> @@ -0,0 +1,59 @@
+> diff --git a/pkgs/by-name/on/onedrivegui/package.nix b/pkgs/by-name/on/onedrivegui/package.nix
+> @@ -0,0 +1,66 @@
 > [...]
-> +    pygobject3
-> +  ];
-> +  checkInputs = with python3Packages; [
-> +    freezegun
-> +  ];
+> +    rev = "v${version}";
+> +    hash = "sha256-HutziAzhIDYP8upNPieL2GNrxPBHUCVs09FFxdSqeBs=";
+> +  };
 > +
-> +  checkPhase = ''
-> +    substituteInPlace runtests --replace "/usr/bin/env python3" "${python3Packages.python.interpreter}"
+> +  nativeBuildInputs = [ copyDesktopItems ];
+> +
+> +  propagatedBuildInputs = [ onedrive ] ++
+> +  builtins.attrValues { inherit (python3Packages) pyside6 requests; };
 
-Fixed, thanks for the hint :)
+I suggest the more canonical way to write this:
+
+```nix
+  propagatedBuildInputs = [ onedrive ] ++ (with python3Packages; [ pyside6 requests ]);
+```
