@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tt-rss: supply --force-yes to update-schema
-Date: Tue, 10 Oct 2023 03:37:50 +0000
-Message-ID: <259604.c1754303416@nixpkgs.nixlore.dev>
-In-Reply-To: <259604@nixpkgs.nixlore.dev>
-References: <259604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] carla: 2.5.6 -> 2.5.7
+Date: Tue, 10 Oct 2023 05:58:52 +0000
+Message-ID: <259608.merged.1696917532@nixpkgs.nixlore.dev>
+In-Reply-To: <259608@nixpkgs.nixlore.dev>
+References: <259608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259604#issuecomment-1754303416
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259608
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2741
+Merged into master as b37de078e5e73ea69bb5175c5d8348792f247109.
