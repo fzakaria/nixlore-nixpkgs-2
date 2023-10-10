@@ -1,45 +1,55 @@
-From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
+From: "Christoph Heiss" <christoph@c8h4.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] floorp: init at 11.5.0
-Date: Tue, 10 Oct 2023 15:41:16 +0000
-Message-ID: <260246@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] buildMozillaMach: allow distinct source and package versions
+Date: Tue, 10 Oct 2023 15:41:17 +0000
+Message-ID: <260246.patch.e51dee59de94@nixpkgs.nixlore.dev>
+In-Reply-To: <260246@nixpkgs.nixlore.dev>
+References: <260246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260246/commits/e51dee59de9457044c41ca7fcadd94f2a17bc57d
 X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Closes #255940.
-
-This adds [Floorp](https://floorp.app/), which is another fork of Firefox.
-It describes itself as being "built on Firefox, built in Japan and is a new browser with excellent privacy & flexibility".
-
-Due to it having its own versioning system, a small adjustment for `buildMozillaMach` was needed - hopefully that is fine.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Christoph Heiss <christoph@c8h4.io>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260246
-base-commit: 5542db35fa99606689c0f3d46f7c835809f00f24
+ pkgs/applications/networking/browsers/firefox/common.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+index bb4b1ba0a85d..8a9cc71d083f 100644
+--- a/pkgs/applications/networking/browsers/firefox/common.nix
++++ b/pkgs/applications/networking/browsers/firefox/common.nix
+@@ -1,5 +1,6 @@
+ { pname
+ , version
++, packageVersion ? version
+ , meta
+ , updateScript ? null
+ , binaryName ? "firefox"
+@@ -206,7 +207,7 @@ in
+ 
+ buildStdenv.mkDerivation {
+   pname = "${pname}-unwrapped";
+-  inherit version;
++  version = packageVersion;
+ 
+   inherit src unpackPhase meta;
+ 
+@@ -557,7 +558,6 @@ buildStdenv.mkDerivation {
+   passthru = {
+     inherit application extraPatches;
+     inherit updateScript;
+-    inherit version;
+     inherit alsaSupport;
+     inherit binaryName;
+     inherit jackSupport;
+@@ -569,6 +569,7 @@ buildStdenv.mkDerivation {
+     inherit tests;
+     inherit gtk3;
+     inherit wasiSysRoot;
++    version = packageVersion;
+   } // extraPassthru;
+ 
+   hardeningDisable = [ "format" ]; # -Werror=format-security
