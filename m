@@ -1,15 +1,21 @@
-From: "slotThe" <slotThe@users.noreply.github.com>
+From: "paulhersch" <paulhersch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: KMonad
-Date: Sat, 07 Oct 2023 08:44:35 +0000
-Message-ID: <224190.c1751653673@nixpkgs.nixlore.dev>
-In-Reply-To: <224190@nixpkgs.nixlore.dev>
-References: <224190@nixpkgs.nixlore.dev>
+Subject: Re: (22.11) openrazer module doesn't make user service available
+Date: Tue, 10 Oct 2023 11:35:58 +0000
+Message-ID: <224371.c1755154275@nixpkgs.nixlore.dev>
+In-Reply-To: <224371@nixpkgs.nixlore.dev>
+References: <224371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224190#issuecomment-1751653673
-X-GitHub-Login: slotThe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224371#issuecomment-1755154275
+X-GitHub-Login: paulhersch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jfvillablanca @sternenseemann I'm terribly sorry that this took as long as it did, but I have just released [0.4.2](https://hackage.haskell.org/package/kmonad-0.4.2) on Hackage, which should hopefully fix the problem.
+Update: still not working as expected in 23.05. Using service exec line to run the service works without any issues (the file is created, just not used by systemd).
+Checked journalctl because this is getting on my nerves again and this is what came up:
+```
+journalctl -b 0 | grep openrazer
+Okt 10 13:21:29 snowstorm systemd[1714]: openrazer-daemon.service: Failed to open /home/paul/.config/systemd/user/openrazer-daemon.service: No such file or directory
+```
+so it seems like running the service/making it run on default.target works, it just doesn't use the derivations output to run it?
