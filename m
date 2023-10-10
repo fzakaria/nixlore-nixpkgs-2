@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "meain" <meain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add network library with IPv4 conversion functions.
-Date: Tue, 10 Oct 2023 01:05:29 +0000
-Message-ID: <258250.c1754150386@nixpkgs.nixlore.dev>
-In-Reply-To: <258250@nixpkgs.nixlore.dev>
-References: <258250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iamb: install manpages
+Date: Tue, 10 Oct 2023 04:09:51 +0000
+Message-ID: <258330.r1666052085@nixpkgs.nixlore.dev>
+In-Reply-To: <258330@nixpkgs.nixlore.dev>
+References: <258330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258250#issuecomment-1754150386
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258330#pullrequestreview-1666052085
+X-GitHub-Login: meain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/manipulate-ip-addresses-in-nix-lang/33363/5
+Reviewed-by: meain <meain@users.noreply.github.com>
