@@ -1,29 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] fetchers: Add `fetchDebianPatch`
-Date: Fri, 06 Oct 2023 19:14:02 +0000
-Message-ID: <252225.rc1349224669@nixpkgs.nixlore.dev>
-In-Reply-To: <252225.rc1347322119@nixpkgs.nixlore.dev>
-References: <252225@nixpkgs.nixlore.dev> <252225.rc1347322119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hipcub: 5.4.4 -> 5.6.1
+Date: Tue, 10 Oct 2023 20:20:40 +0000
+Message-ID: <252262.closed.1696969240@nixpkgs.nixlore.dev>
+In-Reply-To: <252262@nixpkgs.nixlore.dev>
+References: <252262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252225#discussion_r1349224669
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252262
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/builders/fetchers.chapter.md b/doc/builders/fetchers.chapter.md
-> @@ -82,6 +82,53 @@ Note that because the checksum is computed after applying these effects, using o
-> [...]
-> +}
-> +```
-> +
-> +Patches are fetched from `sources.debian.org`, and so must come from a
-> +package version that was uploaded to the Debian archive.  Packages may
-> +be removed from there once that specific version isn't in any suite
-> +anymore (stable, testing, unstable, etc.), so maintainers should use
-> +`copy-tarballs.pl` to archive the patch if it needs to be available
-
-Or we can just mirror the patches
-
-Remember that the repo will never get smaller.
+Closed without merging.
