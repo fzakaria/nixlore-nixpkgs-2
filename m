@@ -1,19 +1,17 @@
-From: "jfvillablanca" <jfvillablanca@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geopard: init at 1.4.0
-Date: Tue, 10 Oct 2023 12:58:45 +0000
-Message-ID: <260205.c1755379729@nixpkgs.nixlore.dev>
-In-Reply-To: <260205@nixpkgs.nixlore.dev>
-References: <260205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] minimal-bootstrap: component packages for `bootstrap-tools`
+Date: Tue, 10 Oct 2023 12:59:59 +0000
+Message-ID: <260193.c1755382278@nixpkgs.nixlore.dev>
+In-Reply-To: <260193@nixpkgs.nixlore.dev>
+References: <260193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260205#issuecomment-1755379729
-X-GitHub-Login: jfvillablanca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260193#issuecomment-1755382278
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 260205` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Very cool. Some of this looks a decent amount simpler e.g. binutils vs binutils-static.
 
-  1 package built:
-
-- geopard
+Thoughts are do we need to keep the non-static version? or are these sufficiently divergent that we can't do an `enableStatic ? true` type thing? (supporting both static and non-static is more work but that's also what we have ATM with the packages here that have both copies)
