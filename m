@@ -1,23 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] french-numbers: init at 1.2.0
-Date: Mon, 09 Oct 2023 22:38:37 +0000
-Message-ID: <259476.rc1350916133@nixpkgs.nixlore.dev>
-In-Reply-To: <259476.rc1350546694@nixpkgs.nixlore.dev>
-References: <259476@nixpkgs.nixlore.dev> <259476.rc1350546694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catppuccin-bat: init at unstable-2022-11-10
+Date: Tue, 10 Oct 2023 00:22:44 +0000
+Message-ID: <259511.merged.1696897364@nixpkgs.nixlore.dev>
+In-Reply-To: <259511@nixpkgs.nixlore.dev>
+References: <259511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259476#discussion_r1350916133
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259511
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -31601,6 +31601,8 @@ with pkgs;
->  
->    fnott = callPackage ../applications/misc/fnott { };
->  
-> +  french-numbers = callPackage ../by-name/fr/french-numbers/package.nix { };
-> +
-
-Btw the plan is to make this an error soon, see https://github.com/NixOS/nixpkgs/pull/256792
+Merged into master as 354d127959044be2ee5bcaf6ed86969a301322aa.
