@@ -1,34 +1,22 @@
-From: "Dominik Ritter" <dritter03@googlemail.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] enpass: 6.9.0.1467 -> 6.9.1.1511
-Date: Tue, 10 Oct 2023 20:31:44 +0000
-Message-ID: <260287.patch.f095a0354bf8@nixpkgs.nixlore.dev>
-In-Reply-To: <260287@nixpkgs.nixlore.dev>
-References: <260287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/synapse: doc: suggest LoadCredential before nixops/sops
+Date: Tue, 10 Oct 2023 20:32:06 +0000
+Message-ID: <260212.c1756183217@nixpkgs.nixlore.dev>
+In-Reply-To: <260212@nixpkgs.nixlore.dev>
+References: <260212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260287/commits/f095a0354bf8334499d7aefe79b60b656de15132
-X-GitHub-Login: dritter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260212#issuecomment-1756183217
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/enpass/data.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Tip: you can use /$CREDENTIALS_DIRECTORY/matrix-shared-secret to trick the check.
 
-diff --git a/pkgs/tools/security/enpass/data.json b/pkgs/tools/security/enpass/data.json
-index dc6ef2049723..4e9aac553e09 100644
---- a/pkgs/tools/security/enpass/data.json
-+++ b/pkgs/tools/security/enpass/data.json
-@@ -1,8 +1,8 @@
- {
-   "amd64": {
--    "path": "pool/main/e/enpass/enpass_6.9.0.1467_amd64.deb",
--    "sha256": "fe405f7119d45822164da3ad009b99c5cd516685198c1d335b7803d84e5ba2ca",
--    "version": "6.9.0.1467"
-+    "path": "pool/main/e/enpass/enpass_6.9.1.1511_amd64.deb",
-+    "sha256": "6a28d0e5c6821d24dfe5c3a205e52caa5bedf11f66f3c7fdd5b1991ee9df8778",
-+    "version": "6.9.1.1511"
-   },
-   "i386": {
-     "path": "pool/main/e/enpass/enpass_5.6.9_i386.deb",
+Oh, that's nice I've updated it to that!
+I don't suppose you have another trick to hide the systemd service name by accessing it through `services.matrix-synapse.something` instead of `sytemd.services.matrix-synapse` ?
+
+> If such a section exists, we should just link it here and remove the rest.
+
+Agreed. There was something so I just built on it, but if there's something common it'd be better to share. Looking for 'LoadCredential" in all *.md files only found ths and a mention in nixos/modules/security/acme/default.md so I can confirm there doesn't seem to be anything yet.
