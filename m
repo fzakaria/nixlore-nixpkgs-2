@@ -1,20 +1,17 @@
-From: "jfvillablanca" <jfvillablanca@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nodePackages.prisma: 5.2.0 -> 5.4.1
-Date: Tue, 10 Oct 2023 02:08:14 +0000
-Message-ID: <259485.c1754207559@nixpkgs.nixlore.dev>
+Date: Tue, 10 Oct 2023 02:12:41 +0000
+Message-ID: <259485.c1754211540@nixpkgs.nixlore.dev>
 In-Reply-To: <259485@nixpkgs.nixlore.dev>
 References: <259485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259485#issuecomment-1754207559
-X-GitHub-Login: jfvillablanca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259485#issuecomment-1754211540
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 259485` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-  2 packages built:
-
-- documenso
-- prisma-engines
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1148
