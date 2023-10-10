@@ -1,19 +1,28 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "gracicot" <gracicot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] vcpkg: init at 2023.10.19
-Date: Tue, 10 Oct 2023 20:51:35 +0000
-Message-ID: <251465.c1756227020@nixpkgs.nixlore.dev>
+Date: Tue, 10 Oct 2023 21:25:38 +0000
+Message-ID: <251465.c1756287308@nixpkgs.nixlore.dev>
 In-Reply-To: <251465@nixpkgs.nixlore.dev>
 References: <251465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251465#issuecomment-1756227020
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251465#issuecomment-1756287308
+X-GitHub-Login: gracicot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested nixpgs-review on aarch64-darwin and it builds fine. vcpkg list seems to want to write to the nix store tho:
+@marcusramberg 
 
-`[nix-shell:~/.cache/nixpkgs-review/pr-251465]$ vcpkg list
-create_directories("/nix/store/0nj7wqcs97i4kchw9h8qfh609kwfzzbl-vcpkg-2023.08.09/share/vcpkg/installed"): Permission denied
-`
+I left the default behaviour when you use vcpkg outside of manifest mode, so it will try to write into its root folder. You can send the argument to specifiy the install root:
+```sh
+$ vcpkg install fmt --x-install-root=$HOME/vcpkg_installed
+```
+
+When using vcpkg in manifest mode, you don't need to do that since it will automatically install in the build dir of your project.
+
+I could make it so it installs into the mutable root in the user directory, but I figure we should not. The reason is that no other package manager in nix do that. Doing `npm install -g yarn` will fail with nix with an error that the nix store is not writable.
+
+Python's pip will also fail if you try to install a package outside of a venv. Only recently it fails with an error that says that the environment is externally managed.
+
+vcpkg's `install` command defaults to install globally, which should fail according to other package manager's behaviour.
