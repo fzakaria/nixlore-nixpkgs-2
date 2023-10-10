@@ -1,17 +1,17 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] systemd-boot-builder: always do syncfs, even after a failure + cleanups
-Date: Tue, 10 Oct 2023 08:35:05 +0000
-Message-ID: <251637.r1666804389@nixpkgs.nixlore.dev>
-In-Reply-To: <251637@nixpkgs.nixlore.dev>
-References: <251637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: Add hack to fix cmake canExecute cross-compilation
+Date: Tue, 10 Oct 2023 09:18:20 +0000
+Message-ID: <251853.c1754793525@nixpkgs.nixlore.dev>
+In-Reply-To: <251853@nixpkgs.nixlore.dev>
+References: <251853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251637#pullrequestreview-1666804389
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251853#issuecomment-1754793525
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Tests are failing now: `nix-build -A pkgsStatic.libjpeg_turbo`
 
-Reviewed-by: lassulus <lassulus@users.noreply.github.com>
+[build.log](https://github.com/NixOS/nixpkgs/files/12855130/build.log)
