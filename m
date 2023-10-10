@@ -1,15 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] lib/options: mkPackageOption: document better, add pkgsText and usePname options, refactor
-Date: Tue, 10 Oct 2023 01:02:08 +0000
-Message-ID: <258866.c1754147175@nixpkgs.nixlore.dev>
-In-Reply-To: <258866@nixpkgs.nixlore.dev>
-References: <258866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vimPluginsUpdater: add missing nix-prefetch-git dependency
+Date: Tue, 10 Oct 2023 06:01:26 +0000
+Message-ID: <259005.c1754443923@nixpkgs.nixlore.dev>
+In-Reply-To: <259005@nixpkgs.nixlore.dev>
+References: <259005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258866#issuecomment-1754147175
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259005#issuecomment-1754443923
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice thanks! `pkgsText` sounds good. `usePname` seems a bit odd, I think it's better to remove it from this PR. Otherwise everything looks good.
+> ty for the work, I've opened a follow up at #260096
+
+Great ! Thank you :)
