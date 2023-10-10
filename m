@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnomeExtensions.easyScreenCast: 1.7.0 -> 1.7.1
-Date: Tue, 10 Oct 2023 04:42:05 +0000
-Message-ID: <260136.patch.dee45a49a4ce@nixpkgs.nixlore.dev>
-In-Reply-To: <260136@nixpkgs.nixlore.dev>
-References: <260136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tradingview: init at 2.6.1
+Date: Tue, 10 Oct 2023 04:42:18 +0000
+Message-ID: <260133.rc1351435138@nixpkgs.nixlore.dev>
+In-Reply-To: <260133.r1666134767@nixpkgs.nixlore.dev>
+References: <260133@nixpkgs.nixlore.dev> <260133.r1666134767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260136/commits/dee45a49a4cec61d3cfb0756dfdd3005549b60bc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260133#discussion_r1351435138
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome/extensions/EasyScreenCast/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/finance/tradingview/default.nix b/pkgs/applications/finance/tradingview/default.nix
+> @@ -0,0 +1,92 @@
+> [...]
+> +  src = fetchurl {
+> +    url = "https://api.snapcraft.io/api/v1/snaps/download/nJdITJ6ZJxdvfu8Ch7n5kH5P99ClzBYV_${revision}.snap";
+> +    sha512 = "1ddd344d68cfb24774403ce9392c100ae330db49d6e27d71c51913d6b03de69cdb5edc3b5c5c6b25d3169335836ee72ea24536a91d9be6da2f007020c3d134b5";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    autoPatchelfHook
+> +    makeWrapper
 
-diff --git a/pkgs/desktops/gnome/extensions/EasyScreenCast/default.nix b/pkgs/desktops/gnome/extensions/EasyScreenCast/default.nix
-index 51c3c8360957..e6bcc1b411d5 100644
---- a/pkgs/desktops/gnome/extensions/EasyScreenCast/default.nix
-+++ b/pkgs/desktops/gnome/extensions/EasyScreenCast/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-shell-extension-EasyScreenCast";
--  version = "1.7.0";
-+  version = "1.7.1";
- 
-   src = fetchFromGitHub {
-     owner = "EasyScreenCast";
-     repo = "EasyScreenCast";
-     rev = finalAttrs.version;
--    hash = "sha256-+cH/gczCdxoSrLp5nD82Spo8bSGyRnUUut3Xkmr9f3o=";
-+    hash = "sha256-G7wdRFA0qL+6inVRLAmKoP0E0IOyvlmQIUwbDv/DbLI=";
-   };
- 
-   patches = [
+```suggestion
+    makeBinaryWrapper
+```
+This is preffered, as can be seen in https://nixos.org/manual/nixpkgs/stable/#fun-makeWrapper
