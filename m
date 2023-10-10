@@ -1,66 +1,40 @@
-From: "diegobfernandez" <diegobfernandez@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: babashka (GraalVM) have broken UTF-8 support
-Date: Tue, 10 Oct 2023 07:25:15 +0000
-Message-ID: <260161@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python310Packages.jupyterlab: add meta.mainProgram
+Date: Tue, 10 Oct 2023 07:26:01 +0000
+Message-ID: <260162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260161
-X-GitHub-Login: diegobfernandez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260162
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Motivation for this change
 
-After #257292 babashka can't display Unicode characters
 
-I have a babashka script that outputs the following JSON:
-```json
-{"text":"󰖨","alt":"light","tooltip":"light","class":["light"]}
-```
-The text is a Nerd Font Symbol code point.
+###### Things done
 
-After 88c5afe1535bc94ee275432ac5fcf50dd6579581 the output is:
-```json
-{"text":"?","alt":"light","tooltip":"light","class":["light"]}
-```
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-```console
-[user@system:~]$ bb -e '(prn "bépo àê")'
-"b??po ????"
-```
-
-### Expected behavior
-```console
-[user@system:~]$ bb -e '(prn "bépo àê")'
-"bépo àê"
-```
-
-### Additional context
-
-This has been fixed in the past by #153457
-
-I did not test other packages that could be affected by the PR.
-
-### Notify maintainers
-
-@thiagokokada 
-
-### Metadata
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.5.5, NixOS, 23.05 (Stoat), 23.05.20231007.5a237ae`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.5`
- - channels(zealouscupuacu): `"nixos-22.11, nixos-unstable"`
- - channels(root): `"nixos-23.05, nixos-unstable"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/260161
+GitHub: https://github.com/NixOS/nixpkgs/pull/260162
+base-commit: 5158d2ef4d3aba5080b128f4fc3387e7731ffb20
