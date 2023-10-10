@@ -1,12 +1,12 @@
 From: "Emily Trau" <emily@downunderctf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/21] minimal-bootstrap.diffutils-static: init at 3.10
-Date: Tue, 10 Oct 2023 11:12:17 +0000
-Message-ID: <260193.patch.cbd17009bf3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/21] minimal-bootstrap.findutils-static: init at 4.9.0
+Date: Tue, 10 Oct 2023 11:12:18 +0000
+Message-ID: <260193.patch.c6d1de0c8467@nixpkgs.nixlore.dev>
 In-Reply-To: <260193@nixpkgs.nixlore.dev>
 References: <260193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260193/commits/cbd17009bf3a87ff115ccfe2135a5cd80146ddea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260193/commits/c6d1de0c8467cf95a83c8a80a797a50e4b255004
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,40 +14,40 @@ Content-Transfer-Encoding: 8bit
 
 ---
  .../linux/minimal-bootstrap/default.nix       |  7 ++
- .../minimal-bootstrap/diffutils/static.nix    | 76 +++++++++++++++++++
+ .../minimal-bootstrap/findutils/static.nix    | 76 +++++++++++++++++++
  2 files changed, 83 insertions(+)
- create mode 100644 pkgs/os-specific/linux/minimal-bootstrap/diffutils/static.nix
+ create mode 100644 pkgs/os-specific/linux/minimal-bootstrap/findutils/static.nix
 
 diff --git a/pkgs/os-specific/linux/minimal-bootstrap/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
-index 30a2a7064cbe..bb4464948a18 100644
+index bb4464948a18..37ca931f8643 100644
 --- a/pkgs/os-specific/linux/minimal-bootstrap/default.nix
 +++ b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
-@@ -75,6 +75,12 @@ lib.makeScope
+@@ -88,6 +88,12 @@ lib.makeScope
        gnutar = gnutar-musl;
      };
  
-+    diffutils-static = callPackage ./diffutils/static.nix {
++    findutils-static = callPackage ./findutils/static.nix {
 +      gcc = gcc-latest;
 +      gnumake = gnumake-musl;
 +      gnutar = gnutar-latest;
 +    };
 +
-     findutils = callPackage ./findutils {
+     gawk = callPackage ./gawk {
        bash = bash_2_05;
        tinycc = tinycc-musl;
-@@ -287,6 +293,7 @@ lib.makeScope
-       echo ${coreutils-musl.tests.get-version}
-       echo ${coreutils-static.tests.get-version}
+@@ -295,6 +301,7 @@ lib.makeScope
        echo ${diffutils.tests.get-version}
-+      echo ${diffutils-static.tests.get-version}
+       echo ${diffutils-static.tests.get-version}
        echo ${findutils.tests.get-version}
++      echo ${findutils-static.tests.get-version}
        echo ${gawk.tests.get-version}
        echo ${gawk-mes.tests.get-version}
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/diffutils/static.nix b/pkgs/os-specific/linux/minimal-bootstrap/diffutils/static.nix
+       echo ${gawk-static.tests.get-version}
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/findutils/static.nix b/pkgs/os-specific/linux/minimal-bootstrap/findutils/static.nix
 new file mode 100644
-index 000000000000..653a5fb042d9
+index 000000000000..9e3222e9a713
 --- /dev/null
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/diffutils/static.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/findutils/static.nix
 @@ -0,0 +1,76 @@
 +{ lib
 +, buildPlatform
@@ -67,12 +67,12 @@ index 000000000000..653a5fb042d9
 +, xz
 +}:
 +let
-+  pname = "diffutils-static";
-+  version = "3.10";
++  pname = "findutils-static";
++  version = "4.9.0";
 +
 +  src = fetchurl {
-+    url = "mirror://gnu/diffutils/diffutils-${version}.tar.xz";
-+    hash = "sha256-kOXpPMck5OvhLt6A3xY0Bjx6hVaSaFkZv+YLVWyb0J4=";
++    url = "mirror://gnu/findutils/findutils-${version}.tar.xz";
++    hash = "sha256-or+4wJ1DZ3DtxZ9Q+kg+eFsWGjt7nVR1c8sIBl/UYv4=";
 +  };
 +in
 +bash.runCommand "${pname}-${version}" {
@@ -94,21 +94,21 @@ index 000000000000..653a5fb042d9
 +
 +  passthru.tests.get-version = result:
 +    bash.runCommand "${pname}-get-version-${version}" {} ''
-+      ${result}/bin/diff --version
++      ${result}/bin/find --version
 +      mkdir $out
 +    '';
 +
 +  meta = with lib; {
-+    description = "Commands for showing the differences between files (diff, cmp, etc.)";
-+    homepage = "https://www.gnu.org/software/diffutils/diffutils.html";
-+    license = licenses.gpl3Only;
++    description = "GNU Find Utilities, the basic directory searching utilities of the GNU operating system";
++    homepage = "https://www.gnu.org/software/findutils";
++    license = licenses.gpl3Plus;
 +    maintainers = teams.minimal-bootstrap.members;
 +    platforms = platforms.unix;
 +  };
 +} ''
 +  # Unpack
 +  tar xf ${src}
-+  cd diffutils-${version}
++  cd findutils-${version}
 +
 +  # Configure
 +  bash ./configure \
@@ -116,12 +116,12 @@ index 000000000000..653a5fb042d9
 +    --build=${buildPlatform.config} \
 +    --host=${hostPlatform.config} \
 +    CC=musl-gcc \
-+    CFLAGS=-static \
-+    ac_cv_path_PR_PROGRAM=pr
++    CFLAGS=-static
 +
 +  # Build
 +  make -j $NIX_BUILD_CORES
 +
 +  # Install
 +  make -j $NIX_BUILD_CORES install
++  rm $out/bin/updatedb
 +''
