@@ -1,49 +1,35 @@
 From: "Will Cohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] emscripten: 3.1.45 -> 3.1.47
-Date: Tue, 10 Oct 2023 17:27:55 +0000
-Message-ID: <260267.patch.9d12e6771c37@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] emscripten: ensure node_modules are available
+Date: Tue, 10 Oct 2023 17:27:56 +0000
+Message-ID: <260267.patch.7f262b6859d9@nixpkgs.nixlore.dev>
 In-Reply-To: <260267@nixpkgs.nixlore.dev>
 References: <260267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260267/commits/9d12e6771c37d977ed064ec48feee926d8680fce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260267/commits/7f262b6859d906516cb480b790f52c5ea23e5162
 X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+If not set, attempts to use emscripten fails when acorn is missing as a
+dependency. These, from emscripten-node-modules, need to be available at
+runtime.
 ---
- pkgs/development/compilers/emscripten/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/compilers/emscripten/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/development/compilers/emscripten/default.nix b/pkgs/development/compilers/emscripten/default.nix
-index 37ccb5f1a02b..5a44175345a0 100644
+index 5a44175345a0..436fda2a0521 100644
 --- a/pkgs/development/compilers/emscripten/default.nix
 +++ b/pkgs/development/compilers/emscripten/default.nix
-@@ -8,7 +8,7 @@
+@@ -85,6 +85,9 @@ stdenv.mkDerivation rec {
+     cp -r . $appdir
+     chmod -R +w $appdir
  
- stdenv.mkDerivation rec {
-   pname = "emscripten";
--  version = "3.1.45";
-+  version = "3.1.47";
- 
-   llvmEnv = symlinkJoin {
-     name = "emscripten-llvm-${version}";
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
-     name = "emscripten-node-modules-${version}";
-     inherit pname version src;
- 
--    npmDepsHash = "sha256-kcWAio1fKuwqFCFlupX9KevjWPbv9W/Z/5EPrihQ6ms=";
-+    npmDepsHash = "sha256-Qft+//za5ed6Oquxtcdpv7g5oOc2WmWuRJ/CDe+FEiI=";
- 
-     dontBuild = true;
- 
-@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "emscripten-core";
-     repo = "emscripten";
--    hash = "sha256-yf0Yb/UjaBQpIEPZzzjaUmR+JzKPSJHMkrYLHxDXwOg=";
-+    hash = "sha256-cRNkQ+7vUqJLNlf5dieeDcyT1jlBUeVxO8avoUvOPHI=";
-     rev = version;
-   };
- 
++    mkdir -p $appdir/node_modules
++    cp -r ${nodeModules}/* $appdir/node_modules
++
+     mkdir -p $out/bin
+     for b in em++ em-config emar embuilder.py emcc emcmake emconfigure emmake emranlib emrun emscons emsize; do
+       makeWrapper $appdir/$b $out/bin/$b \
