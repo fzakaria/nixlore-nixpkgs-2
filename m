@@ -1,15 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "carlthome" <carlthome@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rdc: 5.4.2 -> 5.5.1
-Date: Tue, 10 Oct 2023 20:20:45 +0000
-Message-ID: <231000.closed.1696969245@nixpkgs.nixlore.dev>
-In-Reply-To: <231000@nixpkgs.nixlore.dev>
-References: <231000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] puredata: upgrade to 0.54-0 and enable darwin
+Date: Tue, 10 Oct 2023 22:34:46 +0000
+Message-ID: <230569.c1756360556@nixpkgs.nixlore.dev>
+In-Reply-To: <230569@nixpkgs.nixlore.dev>
+References: <230569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231000
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230569#issuecomment-1756360556
+X-GitHub-Login: carlthome
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Should we merge this anyway or let it sit?
