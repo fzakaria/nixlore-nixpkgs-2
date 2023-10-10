@@ -1,42 +1,77 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] sonic-server: 1.4.0 -> 1.4.3
-Date: Tue, 10 Oct 2023 14:16:15 +0000
-Message-ID: <260230@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] sonic-server: 1.4.0 -> 1.4.3
+Date: Tue, 10 Oct 2023 14:16:16 +0000
+Message-ID: <260230.patch.d7e3b25dea27@nixpkgs.nixlore.dev>
+In-Reply-To: <260230@nixpkgs.nixlore.dev>
+References: <260230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260230/commits/d7e3b25dea27131def18db3b65930ec760e3c9a4
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 https://github.com/valeriansaliou/sonic/releases/tag/v1.4.3
 https://github.com/valeriansaliou/sonic/releases/tag/v1.4.2
 https://github.com/valeriansaliou/sonic/releases/tag/v1.4.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260230
-base-commit: ac911bf685eecc17c2df5b21bdf32678b9f88c92
+ pkgs/servers/search/sonic-server/default.nix | 23 ++++++++++----------
+ 1 file changed, 12 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/servers/search/sonic-server/default.nix b/pkgs/servers/search/sonic-server/default.nix
+index 7d39d8cc759a..4b4d103f2f55 100644
+--- a/pkgs/servers/search/sonic-server/default.nix
++++ b/pkgs/servers/search/sonic-server/default.nix
+@@ -3,19 +3,20 @@
+ , fetchFromGitHub
+ }:
+ 
+-rustPlatform.buildRustPackage {
++rustPlatform.buildRustPackage rec {
+   pname = "sonic-server";
+-  version = "1.4.0";
++  version = "1.4.3";
+ 
+   src = fetchFromGitHub {
+     owner = "valeriansaliou";
+     repo = "sonic";
+-    rev = "f5302f5c424256648ba0be32b3c5909d846821fe";
+-    sha256 = "sha256-WebEluXijgJckZQOka2BDPYn7PqzPTsIcV2T380fxW8=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-V97K4KS46DXje4qKA11O9NEm0s13aTUnM+XW8lGc6fo=";
+   };
+ 
+-  cargoSha256 = "sha256-ObhKGjaIma6fUVUT3xadpy/GPYlnm0nKmRVxFmoePyQ=";
++  cargoHash = "sha256-vWAFWoscV0swwrBQoa3glKXMRgdGYa+QrPprlVCP1QM=";
+ 
++  # Found argument '--test-threads' which wasn't expected, or isn't valid in this context
+   doCheck = false;
+ 
+   nativeBuildInputs = [
+@@ -27,19 +28,19 @@ rustPlatform.buildRustPackage {
+   '';
+ 
+   postInstall = ''
+-    mkdir -p $out/etc/
+-    mkdir -p $out/usr/lib/systemd/system/
+-
+     install -Dm444 -t $out/etc/sonic config.cfg
+-    substitute \
+-      ./examples/config/systemd.service $out/usr/lib/systemd/system/sonic-server.service \
+-      --replace /bin/sonic $out/bin/sonic \
++    install -Dm444 -t $out/lib/systemd/system debian/sonic.service
++
++    substituteInPlace \
++      $out/lib/systemd/system/sonic.service \
++      --replace /usr/bin/sonic $out/bin/sonic \
+       --replace /etc/sonic.cfg $out/etc/sonic/config.cfg
+   '';
+ 
+   meta = with lib; {
+     description = "Fast, lightweight and schema-less search backend";
+     homepage = "https://github.com/valeriansaliou/sonic";
++    changelog = "https://github.com/valeriansaliou/sonic/releases/tag/v${version}";
+     license = licenses.mpl20;
+     platforms = platforms.unix;
+     maintainers = with maintainers; [ pleshevskiy ];
