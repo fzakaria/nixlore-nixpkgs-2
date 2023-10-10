@@ -1,15 +1,17 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] secp256k1: 0.3.2 -> 0.4.0
-Date: Tue, 10 Oct 2023 09:55:55 +0000
-Message-ID: <259552.c1754856026@nixpkgs.nixlore.dev>
-In-Reply-To: <259552@nixpkgs.nixlore.dev>
-References: <259552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/keyd: add `extraConfig` option
+Date: Tue, 10 Oct 2023 16:05:58 +0000
+Message-ID: <259549.c1755760410@nixpkgs.nixlore.dev>
+In-Reply-To: <259549@nixpkgs.nixlore.dev>
+References: <259549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259552#issuecomment-1754856026
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259549#issuecomment-1755760410
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonasnick All good. :) You can review the other PR, than it is more likely to be merged.
+> Would it be possible to generate this ini with your generator?
+
+The comparison function will need to be a bit more complicated, but that should work yeah. As long as the order can always be determined automatically we can write code that does it for us :)
