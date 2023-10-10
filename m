@@ -1,17 +1,17 @@
-From: "dongcarl" <dongcarl@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: Allow empty port for listen directive (for unix socket)
-Date: Tue, 10 Oct 2023 00:58:43 +0000
-Message-ID: <257262.c1754142390@nixpkgs.nixlore.dev>
-In-Reply-To: <257262@nixpkgs.nixlore.dev>
-References: <257262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lune: 0.7.4 -> 0.7.11
+Date: Tue, 10 Oct 2023 02:52:45 +0000
+Message-ID: <257492.c1754256709@nixpkgs.nixlore.dev>
+In-Reply-To: <257492@nixpkgs.nixlore.dev>
+References: <257492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257262#issuecomment-1754142390
-X-GitHub-Login: dongcarl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257492#issuecomment-1754256709
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~Please do not merge this even though there are approvals, there are bugs. Fixing now~~
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Fixed and tested.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2740
