@@ -1,62 +1,24 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcue: apply patch for CVE-2023-43641
-Date: Tue, 10 Oct 2023 13:00:22 +0000
-Message-ID: <260191.c1755383014@nixpkgs.nixlore.dev>
-In-Reply-To: <260191@nixpkgs.nixlore.dev>
-References: <260191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tradingview: init at 2.6.1
+Date: Tue, 10 Oct 2023 13:01:31 +0000
+Message-ID: <260133.r1667668159@nixpkgs.nixlore.dev>
+In-Reply-To: <260133@nixpkgs.nixlore.dev>
+References: <260133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260191#issuecomment-1755383014
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260133#pullrequestreview-1667668159
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 260191` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Sign in is broken. It's very much still usable thou.
 
-  29 packages built:
+```
+2023-10-10 14:57:44.621   [DBG] AuthenticationHandler.tryObtainTokenFromClipboard()
+2023-10-10 14:57:44.627   [DBG] AuthenticationHandler.acceptRedirectUrl()
+2023-10-10 14:57:44.627   [DBG] AuthenticationHandler.getTokenFromRedirectUrl()
+2023-10-10 14:57:44.627   [ERR] [AuthenticationHandler.getTokenFromRedirectUrl()] Invalid redirect url gh pr checkout 260133
+```
 
-- audacious (audaciousQt5)
-- audacious-plugins
-- cinnamon.nemo-fileroller
-- cinnamon.nemo-with-extensions
-- cmus
-- deepin.deepin-music
-- eiciel
-- eiciel.nautilusExtension
-- gjay
-- gnome-photos
-- gnome-photos.installedTests
-- gnome.file-roller
-- gnome.gnome-control-center
-- gnome.gnome-control-center.debug
-- gnome.gnome-terminal
-- gnome.nautilus
-- gnome.nautilus-python
-- gnome.nautilus-python.dev
-- gnome.nautilus-python.devdoc
-- gnome.nautilus-python.doc
-- gnome.nautilus.dev
-- gnome.nautilus.devdoc
-- libcue
-- nautilus-open-any-terminal
-- nautilus-open-any-terminal.dist
-- pantheon.file-roller-contract
-- phosh
-- phosh-mobile-settings
-- tracker-miners
-
-Result of `nixpkgs-review pr 260191` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages marked as broken and skipped:
-
-- gnome.nautilus-python
-- gnome.nautilus-python.dev
-- gnome.nautilus-python.devdoc
-- gnome.nautilus-python.doc
-
-  3 packages built:
-
-- cmus
-- libcue
-- tracker-miners
+Seems like it is trying (and failing) to get the auth token from the clipboard, `gh pr checkout 260133` is my clipboard contents.
