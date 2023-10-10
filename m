@@ -1,26 +1,39 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] staging-next-23.05 iteration 9 - 2023-10-10
-Date: Tue, 10 Oct 2023 07:10:37 +0000
-Message-ID: <260159@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] python310: 3.10.12 -> 3.10.13
+Date: Tue, 10 Oct 2023 07:10:38 +0000
+Message-ID: <260159.patch.53e9eda3bb17@nixpkgs.nixlore.dev>
+In-Reply-To: <260159@nixpkgs.nixlore.dev>
+References: <260159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260159/commits/53e9eda3bb17ffdcbdaf11e410d5cfbe0a3aae43
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- workflow docs: https://nixos.org/manual/nixpkgs/stable/#submitting-changes-stable-release-branches
-- important job: https://hydra.nixos.org/job/nixpkgs/staging-next-23.05/unstable#tabs-constituents
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next-23.05
-  https://hydra.nixos.org/jobset/nixos/staging-next-23.05-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next-23.05 PR: https://github.com/NixOS/nixpkgs/pull/254997
-- - - 
-##### Significant breakages
-(will be edited based on progress)
+https://docs.python.org/release/3.10.13/whatsnew/changelog.html
 
+Fixes: CVE-2023-40217
+(cherry picked from commit c635b4eb823ea6138cd300c1e98f1b68ce3c5b0a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260159
-base-commit: f2fc71d139b6726c06f61b2a6f30fd7346228541
+ pkgs/development/interpreters/python/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
+index f30ca87bbc6e..ff3bf17706cf 100644
+--- a/pkgs/development/interpreters/python/default.nix
++++ b/pkgs/development/interpreters/python/default.nix
+@@ -121,10 +121,10 @@
+       sourceVersion = {
+         major = "3";
+         minor = "10";
+-        patch = "12";
++        patch = "13";
+         suffix = "";
+       };
+-      hash = "sha256-r7dL8ZEw56R9EDEsj154TyTgUnmB6raOIFRs+4ZYMLg=";
++      hash = "sha256-XIiEhmhkDT4VKzW0U27xwjsspL0slX7x7LsFP1cd0/Y=";
+     };
+ 
+     python311 = {
