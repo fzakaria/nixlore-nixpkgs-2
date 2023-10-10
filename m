@@ -1,15 +1,17 @@
-From: "TheBrainScrambler" <TheBrainScrambler@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] serioussam: init at 1.10.6b
-Date: Mon, 09 Oct 2023 16:39:40 +0000
-Message-ID: <249156.c1753333527@nixpkgs.nixlore.dev>
-In-Reply-To: <249156@nixpkgs.nixlore.dev>
-References: <249156@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_libicns:_0.8.1_=E2=86=92_0.8.1-unstable-2022-04?= =?utf-8?q?-10?=
+Date: Tue, 10 Oct 2023 18:21:38 +0000
+Message-ID: <249410.c1755990342@nixpkgs.nixlore.dev>
+In-Reply-To: <249410@nixpkgs.nixlore.dev>
+References: <249410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249156#issuecomment-1753333527
-X-GitHub-Login: TheBrainScrambler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249410#issuecomment-1755990342
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah perfect, then it must be me. I don't have time right now, but once I do I will also add support for the VK version, properly support The Second Encounter and explain in the description that you need the assets for this. Can't say when I will have time though
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2744
