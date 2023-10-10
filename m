@@ -1,68 +1,38 @@
-From: =?utf-8?q?Christina_S=C3=B8rensen?= <christina@cafkafk.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] xsel: 2020-05-27 -> 1.2.1
-Date: Tue, 10 Oct 2023 13:10:22 +0000
-Message-ID: <260215.patch.1bc3823e0917@nixpkgs.nixlore.dev>
-In-Reply-To: <260215@nixpkgs.nixlore.dev>
-References: <260215@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] viceroy: 0.8.1 -> 0.9.1
+Date: Tue, 10 Oct 2023 13:11:00 +0000
+Message-ID: <260216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260215/commits/1bc3823e0917e8e63a7a189e347dfb221e7807c3
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260216
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Christina Sørensen <christina@cafkafk.com>
----
- pkgs/tools/misc/xsel/default.nix | 29 +++++++++++++++++++----------
- 1 file changed, 19 insertions(+), 10 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/misc/xsel/default.nix b/pkgs/tools/misc/xsel/default.nix
-index 1db1cd38734b..f32d0a81a61e 100644
---- a/pkgs/tools/misc/xsel/default.nix
-+++ b/pkgs/tools/misc/xsel/default.nix
-@@ -1,25 +1,34 @@
--{ stdenv, lib, fetchFromGitHub, libX11, autoreconfHook }:
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  pkg-config,
-+  autoreconfHook,
-+  libX11,
-+  libXt
-+}:
- 
--stdenv.mkDerivation {
--  pname = "xsel-unstable";
--  version = "2020-05-27";
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "xsel";
-+  version = "1.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "kfish";
-     repo = "xsel";
--    rev = "062e6d373537c60829fa9b5dcddbcd942986b3c3";
--    sha256 = "0fbf80zsc22vcqp59r9fdx4icxhrkv7l3lphw83326jrmkzy6kri";
-+    rev = finalAttrs.version;
-+    hash = "sha256-F2w/Ad8IWxJNH90/0a9+1M8bLfn1M3m4TH3PNpQmEFI=";
-   };
- 
--  nativeBuildInputs = [ autoreconfHook ];
--  buildInputs = [ libX11 ];
-+  nativeBuildInputs = [pkg-config autoreconfHook];
-+  buildInputs = [libX11 libXt];
- 
-   meta = with lib; {
-     description = "Command-line program for getting and setting the contents of the X selection";
-     homepage = "http://www.kfish.org/software/xsel";
-+    changelog = "https://github.com/kfish/xsel/releases/tag/${finalAttrs.version}";
-     license = licenses.mit;
--    maintainers = with maintainers; [ cafkafk ];
-+    maintainers = with maintainers; [cafkafk];
-     platforms = lib.platforms.unix;
-     mainProgram = "xsel";
-   };
--}
-+})
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/260216
+base-commit: f7858dc1ceb0e93df246ee018ecc76c2e6eef7be
