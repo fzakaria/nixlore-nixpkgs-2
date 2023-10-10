@@ -1,15 +1,19 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freeswitch: patch CVE-2023-5217 and CVE-2023-44488
-Date: Mon, 09 Oct 2023 23:47:00 +0000
-Message-ID: <259881.c1754067908@nixpkgs.nixlore.dev>
-In-Reply-To: <259881@nixpkgs.nixlore.dev>
-References: <259881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tracker-miners: 3.5.2 -> 3.5.3
+Date: Tue, 10 Oct 2023 00:12:20 +0000
+Message-ID: <260052.r1665613933@nixpkgs.nixlore.dev>
+In-Reply-To: <260052@nixpkgs.nixlore.dev>
+References: <260052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259881#issuecomment-1754067908
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260052#pullrequestreview-1665613933
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixpkgs-review` happy, nixos x86_64. `passthru.tests` pass, `pkgsi686Linux` variant builds.
+Approved.
+
+The action should be able to backport this just fine. Changes look fine
+
+Reviewed-by: amaxine <amaxine@users.noreply.github.com>
