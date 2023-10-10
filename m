@@ -1,42 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] editorconfig-checker: 2.7.1 -> 2.7.2
-Date: Tue, 10 Oct 2023 16:27:12 +0000
-Message-ID: <260258.patch.f89471881a25@nixpkgs.nixlore.dev>
-In-Reply-To: <260258@nixpkgs.nixlore.dev>
-References: <260258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vencord: 1.5.5 -> 1.5.6
+Date: Tue, 10 Oct 2023 16:29:51 +0000
+Message-ID: <260250.c1755799247@nixpkgs.nixlore.dev>
+In-Reply-To: <260250@nixpkgs.nixlore.dev>
+References: <260250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260258/commits/f89471881a25a75aca72a39f52ab9cb669fe920d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260250#issuecomment-1755799247
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/tools/misc/editorconfig-checker/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 260250` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/misc/editorconfig-checker/default.nix b/pkgs/development/tools/misc/editorconfig-checker/default.nix
-index a548f599ceac..57e7e79dfd3d 100644
---- a/pkgs/development/tools/misc/editorconfig-checker/default.nix
-+++ b/pkgs/development/tools/misc/editorconfig-checker/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "editorconfig-checker";
--  version = "2.7.1";
-+  version = "2.7.2";
- 
-   src = fetchFromGitHub {
-     owner = "editorconfig-checker";
-     repo = "editorconfig-checker";
-     rev = version;
--    hash = "sha256-TycKc6Zgf9QFTH3lfNC+/O52cp2xhKsKflxuQTac794=";
-+    hash = "sha256-ktZeBj5feJMf4XR4hybKdNrNCIrQD6KPetZffAZjwqI=";
-   };
- 
--  vendorHash = "sha256-S93ZvC92V9nrBicEv1yQ3DEuf1FmxtvFoKPR15e8VmA=";
-+  vendorHash = "sha256-dhvRZ+AYSmSzHsf3yOYBSvZbw7dfwQiILu+VSUX8N3s=";
- 
-   doCheck = false;
- 
+  3 packages built:
+
+- vencord
+- vencord-web-extension
+- webcord-vencord
