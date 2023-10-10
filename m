@@ -1,15 +1,26 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `bootstrapFiles` should be updated periodically to avoid arcane bugs in stale binaries
-Date: Tue, 10 Oct 2023 19:44:59 +0000
-Message-ID: <253713.c1756116473@nixpkgs.nixlore.dev>
-In-Reply-To: <253713@nixpkgs.nixlore.dev>
-References: <253713@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_prosody:_0.12.3_=E2=86=92_0.12.4?=
+Date: Tue, 10 Oct 2023 23:10:51 +0000
+Message-ID: <253639.rc1353600639@nixpkgs.nixlore.dev>
+In-Reply-To: <253639.patch.f14b565e9063@nixpkgs.nixlore.dev>
+References: <253639@nixpkgs.nixlore.dev> <253639.patch.f14b565e9063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253713#issuecomment-1756116473
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253639#discussion_r1353600639
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, convenient that this is going on — I've just got Hydra to start building native bootstrap binaries for x86_64-unknown-linux-musl and aarch64-unknown-linux-musl (previously these were built, uh, not by Hydra), so if those could also be included in any bootstrap update, that'd be great!  The process should be exactly the same as for all the other platforms with native Hydra builds.
+> diff --git a/pkgs/servers/xmpp/prosody/default.nix b/pkgs/servers/xmpp/prosody/default.nix
+> @@ -34,16 +34,16 @@ stdenv.mkDerivation rec {
+>    ];
+>    src = fetchurl {
+>      url = "https://prosody.im/downloads/source/${pname}-${version}.tar.gz";
+> -    sha256 = "sha256-NdoNAx/0YECi1jjgBNQlXiSbYyP+YhLbnd12tAHbIQE=";
+> +    sha256 = "R9cSJzwvKVWMQS9s2uwHMmC7wmt92iQ9tYAzAYPWWFY=";
+
+```
+    hash = "sha256-R9cSJzwvKVWMQS9s2uwHMmC7wmt92iQ9tYAzAYPWWFY=";
+```
+please don't cripple hashes
