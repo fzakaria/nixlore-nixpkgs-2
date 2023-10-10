@@ -1,44 +1,74 @@
-From: "jgoux" <jgoux@users.noreply.github.com>
+From: "jgoux" <hi@jgoux.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] infisical: 0.3.7 -> 0.14.2
-Date: Tue, 10 Oct 2023 20:24:56 +0000
-Message-ID: <260286@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] infisical: 0.3.7 -> 0.14.2
+Date: Tue, 10 Oct 2023 20:24:57 +0000
+Message-ID: <260286.patch.71f562e0e85f@nixpkgs.nixlore.dev>
+In-Reply-To: <260286@nixpkgs.nixlore.dev>
+References: <260286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260286/commits/71f562e0e85f1b3711f9a93aacd0f133fcba7978
 X-GitHub-Login: jgoux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-First PR to nixpkgs, I hope it's not too bad. 😅
-
-changelog: https://infisical.com/docs/changelog/overview
-
-If merged, I think we can close https://github.com/NixOS/nixpkgs/pull/227582
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260286
-base-commit: da359b9289ce0eadf79faa35b90546a3c3e25329
+ maintainers/maintainer-list.nix              |  6 ++++++
+ pkgs/development/tools/infisical/default.nix | 14 +++++++-------
+ 2 files changed, 13 insertions(+), 7 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index bfbf5aa4ccaf..ab8aeaa37b8b 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -8164,6 +8164,12 @@
+     githubId = 6445082;
+     name = "Joseph Lukasik";
+   };
++  jgoux = {
++    email = "hi@jgoux.dev";
++    github = "jgoux";
++    githubId = 1443499;
++    name = "Julien Goux";
++  };
+   jhh = {
+     email = "jeff@j3ff.io";
+     github = "jhh";
+diff --git a/pkgs/development/tools/infisical/default.nix b/pkgs/development/tools/infisical/default.nix
+index 99411a0904d2..a12142d2b733 100644
+--- a/pkgs/development/tools/infisical/default.nix
++++ b/pkgs/development/tools/infisical/default.nix
+@@ -14,18 +14,18 @@ let
+   archive_fmt = "tar.gz";
+ 
+   sha256 = {
+-    x86_64-linux = "194akxb692xpqppakw49aywp5ma43yfcwv5imw4pm05cna0n06b1";
+-    x86_64-darwin = "0bgjx54c00v0nb88rzdv09g92yw9qsf2fxd8565g6fsw591va1pa";
+-    aarch64-linux = "0z07aikjhk9055apbvyaxdp8cgjl291fqgwgfbp9y3826q7s0riq";
+-    aarch64-darwin = "0garlx458jy6dpqbfd0y2p7xj9hagm815cflybbbxf5yz2v9da01";
++    x86_64-linux = "e85c5f2ddca89caa6b44c61554c1dffeacdabc96c25a7e6881dc5722515270d1";
++    x86_64-darwin = "eddbcde10271f791eb1473ba00b85b442aa059cdfee38021b8f8880f33754821";
++    aarch64-linux = "9793a6db476492802ffec7f933d7f8f107a1c89fee09c8eb6bdb975b1fccecea";
++    aarch64-darwin = "46c8a82a71da5731c108d24b4a960a507af66d91bba7b7246dd3a3415afaf7d3";
+   }.${system} or throwSystem;
+ in
+   stdenv.mkDerivation (finalAttrs: {
+     pname = "infisical";
+-    version = "0.3.7";
++    version = "0.14.2";
+ 
+     src = fetchurl {
+-      url = "https://github.com/Infisical/infisical/releases/download/v${finalAttrs.version}/infisical_${finalAttrs.version}_${plat}.tar.gz";
++      url = "https://github.com/Infisical/infisical/releases/download/infisical-cli%2Fv${finalAttrs.version}/infisical_${finalAttrs.version}_${plat}.tar.gz";
+       inherit sha256;
+     };
+ 
+@@ -53,7 +53,7 @@ in
+       homepage = "https://infisical.com/";
+       downloadPage = "https://github.com/Infisical/infisical/releases/";
+       license = licenses.mit;
+-      maintainers = [ maintainers.ivanmoreau ];
++      maintainers = [ maintainers.ivanmoreau maintainers.jgoux ];
+       platforms = [ "x86_64-linux" "x86_64-darwin" "aarch64-darwin" "aarch64-linux" ];
+     };
+   })
