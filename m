@@ -1,129 +1,94 @@
 From: "Siddhartha" <dev@sdht.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] nixos/lib/make-disk-image: Add ability to setup an XBOOTLDR partition
-Date: Tue, 10 Oct 2023 15:08:40 +0000
-Message-ID: <260241.patch.104ce407fdad@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] nixos/qemu-vm: Add ability to configure a disk image with an XBOOTLDR partition
+Date: Tue, 10 Oct 2023 15:08:41 +0000
+Message-ID: <260241.patch.1c73ecd3d7fc@nixpkgs.nixlore.dev>
 In-Reply-To: <260241@nixpkgs.nixlore.dev>
 References: <260241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260241/commits/104ce407fdad38b0f54a037b6dc0daed2dd2737c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260241/commits/1c73ecd3d7fc9913d95103d791a5989f0cb336d3
 X-GitHub-Login: sdht0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/lib/make-disk-image.nix | 55 +++++++++++++++++++++++++----------
- 1 file changed, 39 insertions(+), 16 deletions(-)
+ nixos/modules/virtualisation/qemu-vm.nix | 29 ++++++++++++++++++++----
+ 1 file changed, 24 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/lib/make-disk-image.nix b/nixos/lib/make-disk-image.nix
-index 1a33abd01ea1..14be4c9a2fb4 100644
---- a/nixos/lib/make-disk-image.nix
-+++ b/nixos/lib/make-disk-image.nix
-@@ -56,6 +56,14 @@ This partition table type uses GPT and:
- - creates an FAT32 ESP partition from 8MiB to specified `bootSize` parameter (256MiB by default), set it bootable ;
- - creates an primary ext4 partition starting after the boot partition and extending to the full disk image
+diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
+index 3d7f3ccb62f8..0830af4b2ed6 100644
+--- a/nixos/modules/virtualisation/qemu-vm.nix
++++ b/nixos/modules/virtualisation/qemu-vm.nix
+@@ -54,9 +54,9 @@ let
  
-+#### `efixbootldr`
+   };
+ 
+-  selectPartitionTableLayout = { useEFIBoot, useDefaultFilesystems }:
++  selectPartitionTableLayout = { useEFIBoot, useDefaultFilesystems, useXbootldr }:
+   if useDefaultFilesystems then
+-    if useEFIBoot then "efi" else "legacy"
++    if useEFIBoot then (if useXbootldr then "efixbootldr" else "efi") else "legacy"
+   else "none";
+ 
+   driveCmdline = idx: { file, driveExtraOpts, deviceExtraOpts, ... }:
+@@ -264,6 +264,8 @@ let
+   # Use well-defined and persistent filesystem labels to identify block devices.
+   rootFilesystemLabel = "nixos";
+   espFilesystemLabel = "ESP"; # Hard-coded by make-disk-image.nix
++  xbootldrFilesystemLabel = "BOOT"; # Hard-coded by make-disk-image.nix
++  bootLabel = if cfg.useXbootldr then xbootldrFilesystemLabel else espFilesystemLabel;
+   nixStoreFilesystemLabel = "nix-store";
+ 
+   # The root drive is a raw disk which does not necessarily contain a
+@@ -282,7 +284,7 @@ let
+     format = "qcow2";
+     onlyNixStore = false;
+     label = rootFilesystemLabel;
+-    partitionTableType = selectPartitionTableLayout { inherit (cfg) useDefaultFilesystems useEFIBoot; };
++    partitionTableType = selectPartitionTableLayout { inherit (cfg) useDefaultFilesystems useEFIBoot; inherit (cfg) useXbootldr; };
+     # Bootloader should be installed on the system image only if we are booting through bootloaders.
+     # Though, if a user is not using our default filesystems, it is possible to not have any ESP
+     # or a strange partition table that's incompatible with GRUB configuration.
+@@ -392,8 +394,8 @@ in
+     virtualisation.bootPartition =
+       mkOption {
+         type = types.nullOr types.path;
+-        default = if cfg.useEFIBoot then "/dev/disk/by-label/${espFilesystemLabel}" else null;
+-        defaultText = literalExpression ''if cfg.useEFIBoot then "/dev/disk/by-label/${espFilesystemLabel}" else null'';
++        default = if cfg.useEFIBoot then "/dev/disk/by-label/${bootLabel}" else null;
++        defaultText = literalExpression ''if cfg.useEFIBoot then "/dev/disk/by-label/${bootLabel}" else null'';
+         example = "/dev/disk/by-label/esp";
+         description =
+           lib.mdDoc ''
+@@ -937,6 +939,16 @@ in
+           '';
+       };
+ 
++    virtualisation.useXbootldr =
++      mkOption {
++        type = types.bool;
++        default = false;
++        description =
++          lib.mdDoc ''
++            Enable the XBOOTLDR partition for placing boot files instead of the ESP.
++          '';
++      };
 +
-+This partition table type uses GPT and:
-+
-+- creates an FAT32 ESP partition from 8MiB to 100MiB, set it bootable ;
-+- creates an FAT32 BOOT partition from 100MiB to specified `bootSize` parameter (256MiB by default), set `bls_boot` flag ;
-+- creates an primary ext4 partition starting after the boot partition and extending to the full disk image
-+
- #### `hybrid`
+     virtualisation.useSecureBoot =
+       mkOption {
+         type = types.bool;
+@@ -1241,6 +1253,13 @@ in
+           noCheck = true; # fsck fails on a r/o filesystem
+         };
+       }
++      (lib.optionalAttrs cfg.useXbootldr {
++        "/efi" = {
++          device = "/dev/disk/by-label/${espFilesystemLabel}";
++          fsType = "vfat";
++          noCheck = true; # fsck fails on a r/o filesystem
++        };
++      })
+     ];
  
- This partition table type uses GPT and:
-@@ -111,19 +119,7 @@ To solve this, you can run `fdisk -l $image` and generate `dd if=$image of=$imag
-   # When setting one of `user' or `group', the other needs to be set too.
-   contents ? []
- 
--, # Type of partition table to use; either "legacy", "efi", or "none".
--  # For "efi" images, the GPT partition table is used and a mandatory ESP
--  #   partition of reasonable size is created in addition to the root partition.
--  # For "legacy", the msdos partition table is used and a single large root
--  #   partition is created.
--  # For "legacy+gpt", the GPT partition table is used, a 1MiB no-fs partition for
--  #   use by the bootloader is created, and a single large root partition is
--  #   created.
--  # For "hybrid", the GPT partition table is used and a mandatory ESP
--  #   partition of reasonable size is created in addition to the root partition.
--  #   Also a legacy MBR will be present.
--  # For "none", no partition table is created. Enabling `installBootLoader`
--  #   most likely fails as GRUB will probably refuse to install.
-+, # Type of partition table to use; described in the `Image Partitioning` section above.
-   partitionTableType ? "legacy"
- 
- , # Whether to invoke `switch-to-configuration boot` during image creation
-@@ -193,11 +189,11 @@ To solve this, you can run `fdisk -l $image` and generate `dd if=$image of=$imag
-   additionalPaths ? []
- }:
- 
--assert (lib.assertOneOf "partitionTableType" partitionTableType [ "legacy" "legacy+gpt" "efi" "hybrid" "none" ]);
-+assert (lib.assertOneOf "partitionTableType" partitionTableType [ "legacy" "legacy+gpt" "efi" "efixbootldr" "hybrid" "none" ]);
- assert (lib.assertMsg (fsType == "ext4" && deterministic -> rootFSUID != null) "In deterministic mode with a ext4 partition, rootFSUID must be non-null, by default, it is equal to rootGPUID.");
-   # We use -E offset=X below, which is only supported by e2fsprogs
- assert (lib.assertMsg (partitionTableType != "none" -> fsType == "ext4") "to produce a partition table, we need to use -E offset flag which is support only for fsType = ext4");
--assert (lib.assertMsg (touchEFIVars -> partitionTableType == "hybrid" || partitionTableType == "efi" || partitionTableType == "legacy+gpt") "EFI variables can be used only with a partition table of type: hybrid, efi or legacy+gpt.");
-+assert (lib.assertMsg (touchEFIVars -> partitionTableType == "hybrid" || partitionTableType == "efi" || partitionTableType == "efixbootldr" || partitionTableType == "legacy+gpt") "EFI variables can be used only with a partition table of type: hybrid, efi, efixbootldr, or legacy+gpt.");
-   # If only Nix store image, then: contents must be empty, configFile must be unset, and we should no install bootloader.
- assert (lib.assertMsg (onlyNixStore -> contents == [] && configFile == null && !installBootLoader) "In a only Nix store image, the contents must be empty, no configuration must be provided and no bootloader should be installed.");
- # Either both or none of {user,group} need to be set
-@@ -225,6 +221,7 @@ let format' = format; in let
-     legacy = "1";
-     "legacy+gpt" = "2";
-     efi = "2";
-+    efixbootldr = "3";
-     hybrid = "3";
-   }.${partitionTableType};
- 
-@@ -266,6 +263,23 @@ let format' = format; in let
-           $diskImage
-       ''}
-     '';
-+    efixbootldr = ''
-+      parted --script $diskImage -- \
-+        mklabel gpt \
-+        mkpart ESP fat32 8MiB 100MiB \
-+        set 1 boot on \
-+        mkpart BOOT fat32 100MiB ${bootSize} \
-+        set 2 bls_boot on \
-+        mkpart ROOT ext4 ${bootSize} -1
-+      ${optionalString deterministic ''
-+          sgdisk \
-+          --disk-guid=97FD5997-D90B-4AA3-8D16-C1723AEA73C \
-+          --partition-guid=1:1C06F03B-704E-4657-B9CD-681A087A2FDC  \
-+          --partition-guid=2:970C694F-AFD0-4B99-B750-CDB7A329AB6F  \
-+          --partition-guid=3:${rootGPUID} \
-+          $diskImage
-+      ''}
-+    '';
-     hybrid = ''
-       parted --script $diskImage -- \
-         mklabel gpt \
-@@ -436,7 +450,7 @@ let format' = format; in let
-     diskImage=nixos.raw
- 
-     ${if diskSize == "auto" then ''
--      ${if partitionTableType == "efi" || partitionTableType == "hybrid" then ''
-+      ${if partitionTableType == "efi" || partitionTableType == "efixbootldr" || partitionTableType == "hybrid" then ''
-         # Add the GPT at the end
-         gptSpace=$(( 512 * 34 * 1 ))
-         # Normally we'd need to account for alignment and things, if bootSize
-@@ -567,6 +581,15 @@ let format' = format; in let
- 
-         ${optionalString touchEFIVars "mount -t efivarfs efivarfs /sys/firmware/efi/efivars"}
-       ''}
-+      ${optionalString (partitionTableType == "efixbootldr") ''
-+        mkdir -p /mnt/{boot,efi}
-+        mkfs.vfat -n ESP /dev/vda1
-+        mkfs.vfat -n BOOT /dev/vda2
-+        mount /dev/vda1 /mnt/efi
-+        mount /dev/vda2 /mnt/boot
-+
-+        ${optionalString touchEFIVars "mount -t efivarfs efivarfs /sys/firmware/efi/efivars"}
-+      ''}
- 
-       # Install a configuration.nix
-       mkdir -p /mnt/etc/nixos
+     boot.initrd.systemd = lib.mkIf (config.boot.initrd.systemd.enable && cfg.writableStore) {
