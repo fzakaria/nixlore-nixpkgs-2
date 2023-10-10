@@ -1,15 +1,167 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.apple-weatherkit: init at 1.0.3
-Date: Tue, 10 Oct 2023 08:33:02 +0000
-Message-ID: <255541.merged.1696926782@nixpkgs.nixlore.dev>
-In-Reply-To: <255541@nixpkgs.nixlore.dev>
-References: <255541@nixpkgs.nixlore.dev>
+Subject: Re: Package request: mercury-browser-bin
+Date: Tue, 10 Oct 2023 11:07:48 +0000
+Message-ID: <255399.c1755076626@nixpkgs.nixlore.dev>
+In-Reply-To: <255399@nixpkgs.nixlore.dev>
+References: <255399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255541
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255399#issuecomment-1755076626
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 23752229c5a91bd66456a11889f96c1574dea9f0.
+I wanted to try Mercury out of curiosity and built this:
+
+package.nix
+```nix
+{ lib
+, stdenv
+, fetchurl
+, autoPatchelfHook
+, dpkg
+, wrapGAppsHook
+, alsa-lib
+, browserpass
+, bukubrow
+, cairo
+, cups
+, dbus
+, dbus-glib
+, ffmpeg
+, fontconfig
+, freetype
+, fx-cast-bridge
+, glib
+, glibc
+, gnome-browser-connector
+, gtk3
+, harfbuzz
+, libcanberra
+, libdbusmenu
+, libdbusmenu-gtk3
+, libglvnd
+, libjack2
+, libkrb5
+, libnotify
+, libpulseaudio
+, libva
+, lyx
+, mesa
+, nspr
+, nss
+, opensc
+, pango
+, pciutils
+, pipewire
+, plasma5Packages
+, sndio
+, speechd
+, tridactyl-native
+, udev
+, uget-integrator
+, vulkan-loader
+, xdg-utils
+, xorg
+}:
+
+stdenv.mkDerivation rec {
+  pname = "mercury-browser";
+  version = "115.4.0";
+
+  src = fetchurl {
+    url = "https://github.com/Alex313031/Mercury/releases/download/v.${version}/mercury-browser_${version}_amd64.deb";
+    hash = "sha256-78b2QEgf312TDBIy4lXzYUBtTfdNui3VJBbyDfXqOtc=";
+  };
+
+  nativeBuildInputs = [
+    autoPatchelfHook
+    dpkg
+    wrapGAppsHook
+  ];
+
+  buildInputs = [
+    stdenv.cc.cc.lib
+    alsa-lib
+    browserpass
+    bukubrow
+    cairo
+    cups
+    dbus
+    dbus-glib
+    ffmpeg
+    fontconfig
+    freetype
+    fx-cast-bridge
+    glib
+    glibc
+    gnome-browser-connector
+    gtk3
+    harfbuzz
+    libcanberra
+    libdbusmenu
+    libdbusmenu-gtk3
+    libglvnd
+    libjack2
+    libkrb5
+    libnotify
+    libpulseaudio
+    libva
+    lyx
+    mesa
+    nspr
+    nss
+    opensc
+    pango
+    pciutils
+    pipewire
+    plasma5Packages.plasma-browser-integration
+    sndio
+    speechd
+    tridactyl-native
+    udev
+    uget-integrator
+    vulkan-loader
+    xdg-utils
+    xorg.libxcb
+    xorg.libX11
+    xorg.libXcursor
+    xorg.libXcomposite
+    xorg.libXdamage
+    xorg.libXext
+    xorg.libXfixes
+    xorg.libXi
+    xorg.libXrandr
+    xorg.libXrender
+    xorg.libXtst
+    xorg.libXxf86vm
+  ];
+
+  installPhase = ''
+    runHook preInstall
+
+    mkdir -p $out
+    cp -r usr/* $out
+
+    substituteInPlace $out/share/applications/mercury-browser.desktop \
+      --replace StartupWMClass=mercury StartupWMClass=mercury-default \
+    addAutoPatchelfSearchPath $out/lib/mercury
+    substituteInPlace $out/bin/mercury-browser \
+      --replace 'export LD_LIBRARY_PATH' "export LD_LIBRARY_PATH=\$LD_LIBRARY_PATH:${ lib.makeLibraryPath buildInputs }:$out/lib/mercury" \
+      --replace /usr $out
+
+    runHook postInstall
+  '';
+
+  meta = with lib; {
+    description = "Compiler-optimized private Firefox fork";
+    homepage = "https://thorium.rocks/mercury";
+    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+    license = licenses.unfree;
+    platforms = [ "x86_64-linux" ];
+    mainProgram = "mercury-browser";
+  };
+}
+```
+But I decided I wasn't going to use it, so I'll leave this here in case it's helpful to anyone. It seems to work just fine, but I haven't tested it very much.
