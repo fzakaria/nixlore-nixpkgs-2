@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter-grammars: fix typst grammar on darwin
-Date: Tue, 10 Oct 2023 13:36:27 +0000
-Message-ID: <260027.merged.1696944987@nixpkgs.nixlore.dev>
-In-Reply-To: <260027@nixpkgs.nixlore.dev>
-References: <260027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cntk: drop
+Date: Tue, 10 Oct 2023 13:38:22 +0000
+Message-ID: <260004.merged.1696945102@nixpkgs.nixlore.dev>
+In-Reply-To: <260004@nixpkgs.nixlore.dev>
+References: <260004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260027
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260004
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d6868510d892a9329a68044784fb4f0b9480972.
+Merged into master as 4d34cbeeced65607945be9af329b826794cb81b3.
