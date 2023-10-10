@@ -1,13 +1,13 @@
-From: "aykevl" <aykevl@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tinygo: 0.26.0 -> 0.30.0
-Date: Tue, 10 Oct 2023 22:16:02 +0000
-Message-ID: <251527.rc1353491083@nixpkgs.nixlore.dev>
-In-Reply-To: <251527.patch.16ef368cfbf7@nixpkgs.nixlore.dev>
-References: <251527@nixpkgs.nixlore.dev> <251527.patch.16ef368cfbf7@nixpkgs.nixlore.dev>
+Date: Tue, 10 Oct 2023 22:18:57 +0000
+Message-ID: <251527.rc1353493525@nixpkgs.nixlore.dev>
+In-Reply-To: <251527.rc1353491083@nixpkgs.nixlore.dev>
+References: <251527@nixpkgs.nixlore.dev> <251527.rc1353491083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251527#discussion_r1353491083
-X-GitHub-Login: aykevl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251527#discussion_r1353493525
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +    rm -rf build/release
 
-Checked again and it doesn't look like this line is necessary. Perhaps it was necessary because I replaced the source directory? I used my existing non-clean tinygo source tree that had an existing build/release directory.
+great, thanks for clarification, otherwise I was about to add some comment there
