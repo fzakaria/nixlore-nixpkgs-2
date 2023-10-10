@@ -1,49 +1,37 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rust.lib.envVars: remove target variables
-Date: Tue, 10 Oct 2023 08:00:18 +0000
-Message-ID: <260167.patch.12cec83ddb4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rust.lib.envVars: remove CC_* and CXX_*
+Date: Tue, 10 Oct 2023 08:00:19 +0000
+Message-ID: <260167.patch.fab20ea4fe07@nixpkgs.nixlore.dev>
 In-Reply-To: <260167@nixpkgs.nixlore.dev>
 References: <260167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260167/commits/12cec83ddb4bf5e634d1bd949c3066adbfab9024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260167/commits/fab20ea4fe07ba075cf6e1a930899ed3235b482e
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cargo will never build for the target platform.
-
-Even if cc-rs wanted to, it currently wouldn't work anyway, because
-cc-rs expects its variables (CC_* and CXX_*) not to capitalize the
-target names.
+Since all we care about are the build and host compilers, we can let
+cc-rs find those by using the CC, CXX, HOST_CC, and HOST_CXX
+variables.  There's no need for explicit target names.
 ---
- pkgs/build-support/rust/lib/default.nix | 12 ------------
- 1 file changed, 12 deletions(-)
+ pkgs/build-support/rust/lib/default.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
 diff --git a/pkgs/build-support/rust/lib/default.nix b/pkgs/build-support/rust/lib/default.nix
-index ceca7323176c..deee40d5375c 100644
+index deee40d5375c..f62ff2758a96 100644
 --- a/pkgs/build-support/rust/lib/default.nix
 +++ b/pkgs/build-support/rust/lib/default.nix
-@@ -124,21 +124,9 @@ rec {
+@@ -124,11 +124,7 @@ rec {
      #
      setEnv = ''
      env \
--    ''
--    # Due to a bug in how splicing and targetPackages works, in
--    # situations where targetPackages is irrelevant
--    # targetPackages.stdenv.cc is often simply wrong.  We must omit
--    # the following lines when rustTargetPlatform collides with
--    # rustHostPlatform.
--    + lib.optionalString (rustTargetPlatform != rustHostPlatform) ''
--      "CC_${toRustTargetForUseInEnvVars stdenv.targetPlatform}=${ccForTarget}" \
--      "CXX_${toRustTargetForUseInEnvVars stdenv.targetPlatform}=${cxxForTarget}" \
--      "CARGO_TARGET_${toRustTargetForUseInEnvVars stdenv.targetPlatform}_LINKER=${ccForTarget}" \
--    '' + ''
-       "CC_${toRustTargetForUseInEnvVars stdenv.hostPlatform}=${ccForHost}" \
-       "CXX_${toRustTargetForUseInEnvVars stdenv.hostPlatform}=${cxxForHost}" \
+-      "CC_${toRustTargetForUseInEnvVars stdenv.hostPlatform}=${ccForHost}" \
+-      "CXX_${toRustTargetForUseInEnvVars stdenv.hostPlatform}=${cxxForHost}" \
        "CARGO_TARGET_${toRustTargetForUseInEnvVars stdenv.hostPlatform}_LINKER=${ccForHost}" \
--    '' + ''
-       "CC_${toRustTargetForUseInEnvVars stdenv.buildPlatform}=${ccForBuild}" \
-       "CXX_${toRustTargetForUseInEnvVars stdenv.buildPlatform}=${cxxForBuild}" \
+-      "CC_${toRustTargetForUseInEnvVars stdenv.buildPlatform}=${ccForBuild}" \
+-      "CXX_${toRustTargetForUseInEnvVars stdenv.buildPlatform}=${cxxForBuild}" \
        "CARGO_TARGET_${toRustTargetForUseInEnvVars stdenv.buildPlatform}_LINKER=${ccForBuild}" \
+       "CARGO_BUILD_TARGET=${rustBuildPlatform}" \
+       "HOST_CC=${buildPackages.stdenv.cc}/bin/cc" \
