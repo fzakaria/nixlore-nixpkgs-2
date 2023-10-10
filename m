@@ -1,17 +1,15 @@
-From: "wengxt" <wengxt@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GTK3 immodules.cache causes crashes with custom IME (Fcitx5)
-Date: Tue, 10 Oct 2023 19:55:16 +0000
-Message-ID: <260076.c1756130612@nixpkgs.nixlore.dev>
-In-Reply-To: <260076@nixpkgs.nixlore.dev>
-References: <260076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncstorage-rs: 0.13.6 -> 0.14.0
+Date: Tue, 10 Oct 2023 19:56:57 +0000
+Message-ID: <260062.merged.1696967817@nixpkgs.nixlore.dev>
+In-Reply-To: <260062@nixpkgs.nixlore.dev>
+References: <260062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260076#issuecomment-1756130612
-X-GitHub-Login: wengxt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260062
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi this is fcitx dev here. I came across this bug through google search. I don't think it's a bug relevant to nix os. Instead, it's doing the right thing that allows you to use fcitx im module on nix.
-
-I suggest you open a issue on https://github.com/fcitx/fcitx5-gtk/ and explain how to the step to produce this while using gimp 2.99.
+Merged into master as 429d5f4194dcaafce7fe6dd8641477c4be03fc5b.
