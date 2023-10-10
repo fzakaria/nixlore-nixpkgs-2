@@ -1,41 +1,15 @@
-From: "Yaya" <github@uwu.is>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] cups: 2.4.6 -> 2.4.7
-Date: Tue, 10 Oct 2023 07:11:18 +0000
-Message-ID: <260159.patch.eda23b788346@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] Merge release-23.05 into staging-next-23.05
+Date: Tue, 10 Oct 2023 07:11:19 +0000
+Message-ID: <260159.patch.a9f401f5fe52@nixpkgs.nixlore.dev>
 In-Reply-To: <260159@nixpkgs.nixlore.dev>
 References: <260159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260159/commits/eda23b788346050a27a5265c51bef165f70219f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260159/commits/a9f401f5fe52f05f792f0bbe3469d7d456e366df
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/OpenPrinting/cups/releases/tag/v2.4.7
-
-Fixes CVE-2023-4504
-
-(cherry picked from commit 50bf74d60886666a7180c13bc5893662701fd2d8)
----
- pkgs/misc/cups/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/misc/cups/default.nix b/pkgs/misc/cups/default.nix
-index 99d56af97c3d..ba414d7aec5b 100644
---- a/pkgs/misc/cups/default.nix
-+++ b/pkgs/misc/cups/default.nix
-@@ -23,11 +23,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cups";
--  version = "2.4.6";
-+  version = "2.4.7";
- 
-   src = fetchurl {
-     url = "https://github.com/OpenPrinting/cups/releases/download/v${version}/cups-${version}-source.tar.gz";
--    sha256 = "sha256-WOlwzxlV4cyH0IR8MlJtnCzO4zXl8OOIKygxOLoOcmI=";
-+    sha256 = "sha256-3VQijdkDUmQozn43lhr67SMK0xB4gUHadc66oINiz2w=";
-   };
- 
-   outputs = [ "out" "lib" "dev" "man" ];
+[nixlore: commit a9f401f5fe52f05f792f0bbe3469d7d456e366df is a merge and has no patch of its own.]
