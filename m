@@ -1,40 +1,57 @@
-From: "autrimpo" <autrimpo@users.noreply.github.com>
+From: =?utf-8?q?Michal_Koutensk=C3=BD?= <michal@koutensky.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ferdium: add aarch64-linux
-Date: Tue, 10 Oct 2023 19:34:10 +0000
-Message-ID: <260279@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ferdium: add aarch64-linux
+Date: Tue, 10 Oct 2023 19:34:11 +0000
+Message-ID: <260279.patch.917f9137a7a6@nixpkgs.nixlore.dev>
+In-Reply-To: <260279@nixpkgs.nixlore.dev>
+References: <260279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260279/commits/917f9137a7a6b4ab2926cd0188dad47f2fbee850
 X-GitHub-Login: autrimpo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds support for `aarch64-linux` for Ferdium. Based on the code used for [lidarr](https://github.com/NixOS/nixpkgs/blob/69926af81f20e4d4f71d16f18a1802776fc734e3/pkgs/servers/lidarr/default.nix#L7).
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260279
-base-commit: 69926af81f20e4d4f71d16f18a1802776fc734e3
+ .../instant-messengers/ferdium/default.nix    | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/ferdium/default.nix b/pkgs/applications/networking/instant-messengers/ferdium/default.nix
+index c9c275817020..15fbaa1a8526 100644
+--- a/pkgs/applications/networking/instant-messengers/ferdium/default.nix
++++ b/pkgs/applications/networking/instant-messengers/ferdium/default.nix
+@@ -1,12 +1,21 @@
+-{ lib, mkFranzDerivation, fetchurl, xorg, nix-update-script }:
++{ lib, mkFranzDerivation, fetchurl, xorg, nix-update-script, stdenv }:
+ 
+-mkFranzDerivation rec {
++let
++  arch = {
++    x86_64-linux = "amd64";
++    aarch64-linux = "arm64";
++  }."${stdenv.hostPlatform.system}" or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
++  hash = {
++    amd64-linux_hash = "sha256-Oai5z6/CE/R2rH9LBVhY7eaKpF8eIIYI+3vjJPbq+rw=";
++    arm64-linux_hash = "sha256-bRJTktwnyZgCow8oRZNhTK8FgOhIcjrbESVlYfeaa8E=";
++  }."${arch}-linux_hash";
++in mkFranzDerivation rec {
+   pname = "ferdium";
+   name = "Ferdium";
+   version = "6.4.1";
+   src = fetchurl {
+-    url = "https://github.com/ferdium/ferdium-app/releases/download/v${version}/Ferdium-linux-${version}-amd64.deb";
+-    hash = "sha256-Oai5z6/CE/R2rH9LBVhY7eaKpF8eIIYI+3vjJPbq+rw=";
++    url = "https://github.com/ferdium/ferdium-app/releases/download/v${version}/Ferdium-linux-${version}-${arch}.deb";
++    inherit hash;
+   };
+ 
+   extraBuildInputs = [ xorg.libxshmfence ];
+@@ -22,7 +31,7 @@ mkFranzDerivation rec {
+     homepage = "https://ferdium.org/";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ magnouvean ];
+-    platforms = [ "x86_64-linux" ];
++    platforms = [ "x86_64-linux" "aarch64-linux" ];
+     hydraPlatforms = [ ];
+   };
+ }
