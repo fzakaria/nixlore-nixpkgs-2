@@ -1,17 +1,17 @@
-From: "nephalemsec" <nephalemsec@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] feishin: 0.3.0 -> 0.4.1
-Date: Tue, 10 Oct 2023 06:20:58 +0000
-Message-ID: <257430.c1754479116@nixpkgs.nixlore.dev>
+Date: Tue, 10 Oct 2023 06:33:53 +0000
+Message-ID: <257430.c1754491966@nixpkgs.nixlore.dev>
 In-Reply-To: <257430@nixpkgs.nixlore.dev>
 References: <257430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257430#issuecomment-1754479116
-X-GitHub-Login: nephalemsec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257430#issuecomment-1754491966
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While I appreciate the advice I really don't think there is an overabundance of commits in here that would confuse/disorientate anyone reviewing this PR. 
+I've done it for you, Please remember the advice for your future PRs because other reviewers will say the same.
 
-Feel free to make amendments yourself if you feel so inclined. All the required information for a simple version bump is there.
+Also fixed a deprecation warning during the desktop file build, and added a forgotten `inherit meta` so the package's maintainers get tagged for review.
