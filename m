@@ -1,53 +1,40 @@
-From: "Fructokinase" <Fructokinase@users.noreply.github.com>
+From: "autrimpo" <autrimpo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: flutter android cannot build
-Date: Tue, 10 Oct 2023 19:29:26 +0000
-Message-ID: <260278@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ferdium: add aarch64-linux
+Date: Tue, 10 Oct 2023 19:34:10 +0000
+Message-ID: <260279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260278
-X-GitHub-Login: Fructokinase
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260279
+X-GitHub-Login: autrimpo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+## Description of changes
 
-Android apps create from flutter cannot be built. This issue popped up after the recent update. I think it was working for when flutter was still 3.10.0 on nixpkgs. 
+Adds support for `aarch64-linux` for Ferdium. Based on the code used for [lidarr](https://github.com/NixOS/nixpkgs/blob/69926af81f20e4d4f71d16f18a1802776fc734e3/pkgs/servers/lidarr/default.nix#L7).
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install flutter (3.13.4), jdk17, and install [android tools](https://dl.google.com/android/repository/commandlinetools-linux-8512546_latest.zip) into $ANDROID_SDK_ROOT
-2. Create a flutter app: `flutter create myapp`
-3. Build the android app: `cd myapp/android && ./gradlew assembleDebug`
+## Things done
 
-This issue has also been reported on [stackoverflow](https://stackoverflow.com/questions/77174188/nixos-issues-with-flutter-run)
-
-### Expected behavior
-
-`gradlew assembleDebug ` should work
-
-### Screenshots
-
-Please see the [stackoverflow link](https://stackoverflow.com/questions/77174188/nixos-issues-with-flutter-run)
-
-### Additional context
-
-Specific issues.
-
-1. [Flutter gradle plugin](https://github.com/flutter/flutter/blob/master/packages/flutter_tools/gradle/build.gradle.kts) attempts to be built under $FLUTTER_SDK/flutter_tools/gradle. Since $FLUTTER_SDK is read only in nix, this causes the issue mentioned. As far as I know, [Gradle includeBuild](https://docs.gradle.org/current/userguide/composite_builds.html#ex-including-a-plugin-build) for plugins have no other way of specifying the buildDir other than directly in the plugin build.gradle file itself. A workaround I found was by patching [build.gradle.kts](https://github.com/flutter/flutter/blob/master/packages/flutter_tools/gradle/build.gradle.kts) with a line like buildDir = File(System.getenv("FLUTTER_GRADLE_PLUGIN_BUILDDIR"))
-
-2. FLUTTER_ROOT points to the wrong root? `flutter doctor -v` points to the unwrapped root. In the android folder for example, local.properties ends up pointing to the unwrapped flutter (I'm assuming unwrapped flutter is not intended to be used directly). I workaround I found was by patching FLUTTER_ROOT in [shared.sh](https://github.com/flutter/flutter/blob/master/bin/internal/shared.sh#L185) to point to the wrapped-linked sdk. Related, I also needed to symlink .git dir from wrapped-link to unwrapped. 
-
-### Notify maintainers
-@babariviere @ericdallo @FlafyDev @hacker102
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-output here
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/260278
+GitHub: https://github.com/NixOS/nixpkgs/pull/260279
+base-commit: 69926af81f20e4d4f71d16f18a1802776fc734e3
