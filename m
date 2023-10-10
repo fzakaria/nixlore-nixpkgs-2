@@ -2,14 +2,14 @@ From: "schuelermine" <schuelermine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vscode-extensions.vadimcn.vscode-lldb: remove custom lldb
 Date: Tue, 10 Oct 2023 11:04:11 +0000
-Message-ID: <246652.c1755066263@nixpkgs.nixlore.dev>
+Message-ID: <246652.closed.1696935851@nixpkgs.nixlore.dev>
 In-Reply-To: <246652@nixpkgs.nixlore.dev>
 References: <246652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246652#issuecomment-1755066263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246652
 X-GitHub-Login: schuelermine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh. In that case I’ll close this.
+Closed without merging.
