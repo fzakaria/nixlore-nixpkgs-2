@@ -1,27 +1,24 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "meskill" <meskill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CONTRIBUTING.md: add a section about including patches
-Date: Mon, 09 Oct 2023 12:08:58 +0000
-Message-ID: <246766.rc1350221765@nixpkgs.nixlore.dev>
-In-Reply-To: <246766.rc1306730231@nixpkgs.nixlore.dev>
-References: <246766@nixpkgs.nixlore.dev> <246766.rc1306730231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-extensions.vadimcn.vscode-lldb: remove custom lldb
+Date: Tue, 10 Oct 2023 08:59:03 +0000
+Message-ID: <246652.c1754761011@nixpkgs.nixlore.dev>
+In-Reply-To: <246652@nixpkgs.nixlore.dev>
+References: <246652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246766#discussion_r1350221765
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246652#issuecomment-1754761011
+X-GitHub-Login: meskill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-> @@ -61,6 +61,51 @@ Pull requests should not be squash merged in order to keep complete commit messa
-> [...]
-> +upstream whenever possible. This practice means submitting the patches against
-> +the original software's repository, which has the potential to benefit the
-> +broader user community.
-> +
-> +For out-of-tree patches fetched using `fetchpatch`, avoid linking to GitHub pull
-> +requests, as these are mutable and can change with each new commit or
-> +force-push. Instead, use direct links to specific commit patches such as
-> +`https://github.com/owner/repo/pull/number/commits/sha.patch`. This ensures that
+I've tried to build this version and this is definitely more restricted version related to Rust features than custom lldb.
 
-For multi-commit PRs, the `/compare/base...commit.patch` endpoint is quite good, used in #258431
+I found out this after reading [the discussion](https://github.com/vadimcn/codelldb/discussions/699) and you can find the examples below
+
+Gifs with demonstration
+Here as it works before:
+![Before](https://github.com/NixOS/nixpkgs/assets/8974488/42b11691-466b-4d3d-b486-5339b659df8b)
+
+and after removing custom lldb:
+![After](https://github.com/NixOS/nixpkgs/assets/8974488/380c91ec-3c03-4ea6-a3ad-6ad748e4a84f)
