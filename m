@@ -1,24 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/bit-representation: init
-Date: Tue, 10 Oct 2023 19:03:25 +0000
-Message-ID: <258834.rc1353187087@nixpkgs.nixlore.dev>
-In-Reply-To: <258834.rc1350935896@nixpkgs.nixlore.dev>
-References: <258834@nixpkgs.nixlore.dev> <258834.rc1350935896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nload: enable on darwin
+Date: Tue, 10 Oct 2023 19:34:17 +0000
+Message-ID: <258864.c1756102358@nixpkgs.nixlore.dev>
+In-Reply-To: <258864@nixpkgs.nixlore.dev>
+References: <258864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258834#discussion_r1353187087
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258864#issuecomment-1756102358
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
-> @@ -1870,4 +1870,52 @@ runTests {
->      expr = (with types; either int (listOf (either bool str))).description;
->      expected = "signed integer or list of (boolean or string)";
->    };
-> +
-> +  # BIT REPRESENTATION
-> +  testIntRepresentationsParseZero = with int-representations; {
-
-Done
+Thanks for fixing this up for Darwin, @Kloenk! :beers:
