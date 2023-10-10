@@ -1,37 +1,44 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rust.lib.envVars: remove CC_* and CXX_*
-Date: Tue, 10 Oct 2023 08:00:19 +0000
-Message-ID: <260167.patch.fab20ea4fe07@nixpkgs.nixlore.dev>
-In-Reply-To: <260167@nixpkgs.nixlore.dev>
-References: <260167@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kdiff3: 1.10.5 -> 1.10.6
+Date: Tue, 10 Oct 2023 08:08:01 +0000
+Message-ID: <260168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260167/commits/fab20ea4fe07ba075cf6e1a930899ed3235b482e
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260168
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since all we care about are the build and host compilers, we can let
-cc-rs find those by using the CC, CXX, HOST_CC, and HOST_CXX
-variables.  There's no need for explicit target names.
----
- pkgs/build-support/rust/lib/default.nix | 4 ----
- 1 file changed, 4 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/build-support/rust/lib/default.nix b/pkgs/build-support/rust/lib/default.nix
-index deee40d5375c..f62ff2758a96 100644
---- a/pkgs/build-support/rust/lib/default.nix
-+++ b/pkgs/build-support/rust/lib/default.nix
-@@ -124,11 +124,7 @@ rec {
-     #
-     setEnv = ''
-     env \
--      "CC_${toRustTargetForUseInEnvVars stdenv.hostPlatform}=${ccForHost}" \
--      "CXX_${toRustTargetForUseInEnvVars stdenv.hostPlatform}=${cxxForHost}" \
-       "CARGO_TARGET_${toRustTargetForUseInEnvVars stdenv.hostPlatform}_LINKER=${ccForHost}" \
--      "CC_${toRustTargetForUseInEnvVars stdenv.buildPlatform}=${ccForBuild}" \
--      "CXX_${toRustTargetForUseInEnvVars stdenv.buildPlatform}=${cxxForBuild}" \
-       "CARGO_TARGET_${toRustTargetForUseInEnvVars stdenv.buildPlatform}_LINKER=${ccForBuild}" \
-       "CARGO_BUILD_TARGET=${rustBuildPlatform}" \
-       "HOST_CC=${buildPackages.stdenv.cc}/bin/cc" \
+The segfault on exit was reported elsewhere and fixed upstream.
+
+https://linux.debian.bugs.dist.narkive.com/gJQyW8Ky/bug-1051462-kdiff3-segfault-when-quitting-the-application
+
+Fixes: #259257
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/260168
+base-commit: 21de4a64c06cbef52ca16cb071300b74de6a15dc
