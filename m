@@ -1,42 +1,57 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_[23.05]_tracker-miners:_3.5.0_=E2=86=92_3.5.3?=
-Date: Tue, 10 Oct 2023 05:44:56 +0000
-Message-ID: <260143@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/2]_tracker-miners:_3.5.0_=E2=86=92_3.5.2?=
+Date: Tue, 10 Oct 2023 05:44:57 +0000
+Message-ID: <260143.patch.ce92703a4d07@nixpkgs.nixlore.dev>
+In-Reply-To: <260143@nixpkgs.nixlore.dev>
+References: <260143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260143/commits/ce92703a4d07a162fb4c53392d0539bb968ffb14
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/NixOS/nixpkgs/pull/253627 and https://github.com/NixOS/nixpkgs/pull/260052
-
-CVE-2023-43641
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://gitlab.gnome.org/GNOME/tracker-miners/-/compare/3.5.0...3.5.2
+(cherry picked from commit 31eda7abcaebb9d7076b150a3ad8631afae1b5ec)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260143
-base-commit: 22723a1d7deab53e5c1022906089e4247a5d3e77
+ .../libraries/tracker-miners/default.nix           | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/tracker-miners/default.nix b/pkgs/development/libraries/tracker-miners/default.nix
+index b32df6b026a2..dc849677a584 100644
+--- a/pkgs/development/libraries/tracker-miners/default.nix
++++ b/pkgs/development/libraries/tracker-miners/default.nix
+@@ -1,6 +1,7 @@
+ { stdenv
+ , lib
+ , fetchurl
++, fetchpatch
+ , asciidoc
+ , docbook-xsl-nons
+ , docbook_xml_dtd_45
+@@ -46,13 +47,22 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "tracker-miners";
+-  version = "3.5.0";
++  version = "3.5.2";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "F5ZmA9xDKphSa0kFhqSKzX+fWZNfeJXfxRcppGppAaM=";
++    sha256 = "QPuR+svZRo4m6+zHEdg2Mc2K6TkcYV1o27A8vKsbbGk=";
+   };
+ 
++  patches = [
++    # Use cc.has_header_symbol to check for BTRFS_IOC_INO_LOOKUP
++    # https://github.com/NixOS/nixpkgs/issues/228639
++    (fetchpatch {
++      url = "https://gitlab.gnome.org/GNOME/tracker-miners/-/commit/c08fbe0650d4a2ae915a21764f54c02eda9406d5.patch";
++      sha256 = "U81+yfg2sUkKl4tKMeB7pXJRNSeIE+2loT3/bvnhoKM=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     asciidoc
+     docbook-xsl-nons
