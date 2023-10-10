@@ -1,26 +1,42 @@
-From: "eku" <eku@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: teams
-Date: Tue, 10 Oct 2023 05:32:55 +0000
-Message-ID: <260142@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_[23.05]_tracker-miners:_3.5.0_=E2=86=92_3.5.3?=
+Date: Tue, 10 Oct 2023 05:44:56 +0000
+Message-ID: <260143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260142
-X-GitHub-Login: eku
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260143
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+## Description of changes
 
-There's an existing [Nix package for MS Teams](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/networking/instant-messengers/teams/default.nix). Unfortunately Microsoft dropped the support for Linux and therefore 
-https://github.com/NixOS/nixpkgs/commit/133b5d2343e03c900fa22fba9ab69df3bd4783a1 removes Linux from the package. Fortunately, there is an open-source replacement for Linux that could replace the distant Microsoft implementation.
+https://github.com/NixOS/nixpkgs/pull/253627 and https://github.com/NixOS/nixpkgs/pull/260052
 
-**Metadata**
+CVE-2023-43641
 
-* homepage URL: https://github.com/IsmaelMartinez/teams-for-linux
-* source URL: https://github.com/IsmaelMartinez/teams-for-linux
-* license:gplv3
-* platforms: linux
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/260142
+GitHub: https://github.com/NixOS/nixpkgs/pull/260143
+base-commit: 22723a1d7deab53e5c1022906089e4247a5d3e77
