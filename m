@@ -1,145 +1,104 @@
 From: "Madoura" <madouura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] rocmPackages.rpp: init at 5.7.0
-Date: Tue, 10 Oct 2023 22:17:58 +0000
-Message-ID: <260299.patch.0391a8b04899@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] rapidjson-unstable: init at unstable-2023-09-28
+Date: Tue, 10 Oct 2023 22:17:59 +0000
+Message-ID: <260299.patch.4fa5f7334a83@nixpkgs.nixlore.dev>
 In-Reply-To: <260299@nixpkgs.nixlore.dev>
 References: <260299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260299/commits/0391a8b0489973bc49a32cb4d3641667dedcf78a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260299/commits/4fa5f7334a83dbfc8da2a0d5188d7703f8227222
 X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Also correct rapidjson's src owner
 ---
- pkgs/development/rocm-modules/5/default.nix   | 22 +++++
- .../rocm-modules/5/rpp/default.nix            | 88 +++++++++++++++++++
- 2 files changed, 110 insertions(+)
- create mode 100644 pkgs/development/rocm-modules/5/rpp/default.nix
+ .../libraries/rapidjson/default.nix           |  2 +-
+ .../libraries/rapidjson/unstable.nix          | 50 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 3 files changed, 53 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/libraries/rapidjson/unstable.nix
 
-diff --git a/pkgs/development/rocm-modules/5/default.nix b/pkgs/development/rocm-modules/5/default.nix
-index 1e1aa35fa328..c127cddb1247 100644
---- a/pkgs/development/rocm-modules/5/default.nix
-+++ b/pkgs/development/rocm-modules/5/default.nix
-@@ -269,4 +269,26 @@ in rec {
-     stdenv = llvm.rocmClangStdenv;
-     rocmlir = rocmlir-rock;
-   };
-+
-+  ## GPUOpen-ProfessionalCompute-Libraries ##
-+  rpp = callPackage ./rpp {
-+    inherit rocmUpdateScript rocm-cmake rocm-docs-core clr half;
-+    inherit (llvm) openmp;
-+    stdenv = llvm.rocmClangStdenv;
-+  };
-+
-+  rpp-hip = rpp.override {
-+    useOpenCL = false;
-+    useCPU = false;
-+  };
-+
-+  rpp-opencl = rpp.override {
-+    useOpenCL = true;
-+    useCPU = false;
-+  };
-+
-+  rpp-cpu = rpp.override {
-+    useOpenCL = false;
-+    useCPU = true;
-+  };
- }
-diff --git a/pkgs/development/rocm-modules/5/rpp/default.nix b/pkgs/development/rocm-modules/5/rpp/default.nix
+diff --git a/pkgs/development/libraries/rapidjson/default.nix b/pkgs/development/libraries/rapidjson/default.nix
+index d3233384d3eb..0a6a7a9b9704 100644
+--- a/pkgs/development/libraries/rapidjson/default.nix
++++ b/pkgs/development/libraries/rapidjson/default.nix
+@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
+   version = "1.1.0";
+ 
+   src = fetchFromGitHub {
+-    owner = "miloyip";
++    owner = "Tencent";
+     repo = "rapidjson";
+     rev = "v${version}";
+     sha256 = "1jixgb8w97l9gdh3inihz7avz7i770gy2j2irvvlyrq3wi41f5ab";
+diff --git a/pkgs/development/libraries/rapidjson/unstable.nix b/pkgs/development/libraries/rapidjson/unstable.nix
 new file mode 100644
-index 000000000000..eee10f2ab7c8
+index 000000000000..069f1a48e0ea
 --- /dev/null
-+++ b/pkgs/development/rocm-modules/5/rpp/default.nix
-@@ -0,0 +1,88 @@
++++ b/pkgs/development/libraries/rapidjson/unstable.nix
+@@ -0,0 +1,50 @@
 +{ lib
 +, stdenv
 +, fetchFromGitHub
-+, rocmUpdateScript
++, fetchpatch
++, pkg-config
 +, cmake
-+, rocm-cmake
-+, rocm-docs-core
-+, half
-+, clr
-+, openmp
-+, boost
-+, python3Packages
-+, buildDocs ? false # Needs internet
-+, useOpenCL ? false
-+, useCPU ? false
-+, gpuTargets ? [ ]
++, gtest
++, valgrind
 +}:
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "rpp-" + (
-+    if (!useOpenCL && !useCPU) then "hip"
-+    else if (!useOpenCL && !useCPU) then "opencl"
-+    else "cpu"
-+  );
-+
-+  version = "5.7.0";
++stdenv.mkDerivation rec {
++  pname = "rapidjson";
++  version = "unstable-2023-09-28";
 +
 +  src = fetchFromGitHub {
-+    owner = "GPUOpen-ProfessionalCompute-Libraries";
-+    repo = "rpp";
-+    rev = "rocm-${finalAttrs.version}";
-+    hash = "sha256-s6ODmxPBLpR5f8VALaW6F0p0rZSxSd2LH2+60SEfLCk=";
++    owner = "Tencent";
++    repo = "rapidjson";
++    rev = "f9d53419e912910fd8fa57d5705fa41425428c35";
++    hash = "sha256-rl7iy14jn1K2I5U2DrcZnoTQVEGEDKlxmdaOCF/3hfY=";
 +  };
 +
 +  nativeBuildInputs = [
++    pkg-config
 +    cmake
-+    rocm-cmake
-+    clr
-+  ] ++ lib.optionals buildDocs [
-+    rocm-docs-core
-+    python3Packages.python
 +  ];
 +
-+  buildInputs = [
-+    half
-+    openmp
-+    boost
++  patches = [
++    (fetchpatch {
++      name = "do-not-include-gtest-src-dir.patch";
++      url = "https://git.alpinelinux.org/aports/plain/community/rapidjson/do-not-include-gtest-src-dir.patch?id=9e5eefc7a5fcf5938a8dc8a3be8c75e9e6809909";
++      hash = "sha256-BjSZEwfCXA/9V+kxQ/2JPWbc26jQn35CfN8+8NW24s4=";
++    })
 +  ];
 +
-+  cmakeFlags = [
-+    "-DROCM_PATH=${clr}"
-+  ] ++ lib.optionals (gpuTargets != [ ]) [
-+    "-DAMDGPU_TARGETS=${lib.concatStringsSep ";" gpuTargets}"
-+  ] ++ lib.optionals (!useOpenCL && !useCPU) [
-+    "-DCMAKE_C_COMPILER=hipcc"
-+    "-DCMAKE_CXX_COMPILER=hipcc"
-+    "-DBACKEND=HIP"
-+  ] ++ lib.optionals (useOpenCL && !useCPU) [
-+    "-DBACKEND=OCL"
-+  ] ++ lib.optionals useCPU [
-+    "-DBACKEND=CPU"
-+  ];
++  # for tests, adding gtest to checkInputs does not work
++  # https://github.com/NixOS/nixpkgs/pull/212200
++  buildInputs = [ gtest ];
++  cmakeFlags = [ "-DGTEST_SOURCE_DIR=${gtest.dev}/include" ];
 +
-+  postPatch = lib.optionalString (!useOpenCL && !useCPU) ''
-+    # Bad path
-+    substituteInPlace CMakeLists.txt \
-+      --replace "COMPILER_FOR_HIP \''${ROCM_PATH}/llvm/bin/clang++" "COMPILER_FOR_HIP ${clr}/bin/hipcc"
-+  '';
-+
-+  postBuild = lib.optionalString buildDocs ''
-+    python3 -m sphinx -T -E -b html -d _build/doctrees -D language=en ../docs _build/html
-+  '';
-+
-+  passthru.updateScript = rocmUpdateScript {
-+    name = finalAttrs.pname;
-+    owner = finalAttrs.src.owner;
-+    repo = finalAttrs.src.repo;
-+  };
++  nativeCheckInputs = [ valgrind ];
++  doCheck = !stdenv.hostPlatform.isStatic && !stdenv.isDarwin;
 +
 +  meta = with lib; {
-+    description = "Comprehensive high-performance computer vision library for AMD processors";
-+    homepage = "https://github.com/GPUOpen-ProfessionalCompute-Libraries/rpp";
-+    license = with licenses; [ mit ];
-+    maintainers = teams.rocm.members;
-+    platforms = platforms.linux;
-+    broken = versions.minor finalAttrs.version != versions.minor stdenv.cc.version;
++    description = "Fast JSON parser/generator for C++ with both SAX/DOM style API";
++    homepage = "http://rapidjson.org/";
++    license = licenses.mit;
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ Madouura ];
 +  };
-+})
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fa4bbb17ad2a..9108d62c8da5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24699,6 +24699,8 @@ with pkgs;
+ 
+   rapidjson = callPackage ../development/libraries/rapidjson { };
+ 
++  rapidjson-unstable = callPackage ../development/libraries/rapidjson/unstable.nix { };
++
+   rapidxml = callPackage ../development/libraries/rapidxml { };
+ 
+   rapidyaml = callPackage ../development/libraries/rapidyaml {};
