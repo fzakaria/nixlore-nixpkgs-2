@@ -1,54 +1,74 @@
 From: "Emily Trau" <emily@downunderctf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/21] minimal-bootstrap.gnugrep-static: init at 3.11
-Date: Tue, 10 Oct 2023 11:12:13 +0000
-Message-ID: <260193.patch.ca93e23df072@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/21] minimal-bootstrap.gawk-static: init at 5.2.2
+Date: Tue, 10 Oct 2023 11:12:14 +0000
+Message-ID: <260193.patch.76d1c9861547@nixpkgs.nixlore.dev>
 In-Reply-To: <260193@nixpkgs.nixlore.dev>
 References: <260193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260193/commits/ca93e23df0722a419d3d137cc3e2d41bed71c31f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260193/commits/76d1c9861547297a5ccece340c4d0882d53cc25a
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../linux/minimal-bootstrap/default.nix       |  7 ++
- .../minimal-bootstrap/gnugrep/static.nix      | 77 +++++++++++++++++++
- 2 files changed, 84 insertions(+)
- create mode 100644 pkgs/os-specific/linux/minimal-bootstrap/gnugrep/static.nix
+ .../linux/minimal-bootstrap/default.nix       | 19 +++--
+ .../linux/minimal-bootstrap/gawk/static.nix   | 69 +++++++++++++++++++
+ 2 files changed, 82 insertions(+), 6 deletions(-)
+ create mode 100644 pkgs/os-specific/linux/minimal-bootstrap/gawk/static.nix
 
 diff --git a/pkgs/os-specific/linux/minimal-bootstrap/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
-index f80f608bcad6..eeff5611b355 100644
+index eeff5611b355..6391d8b1916e 100644
 --- a/pkgs/os-specific/linux/minimal-bootstrap/default.nix
 +++ b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
-@@ -132,6 +132,12 @@ lib.makeScope
-       tinycc = tinycc-mes;
+@@ -82,18 +82,24 @@ lib.makeScope
+       gnutar = gnutar-musl;
      };
  
-+    gnugrep-static = callPackage ./gnugrep/static.nix {
-+      gcc = gcc-latest;
++    gawk = callPackage ./gawk {
++      bash = bash_2_05;
++      tinycc = tinycc-musl;
 +      gnumake = gnumake-musl;
-+      gnutar = gnutar-latest;
++      gnutar = gnutar-musl;
++      bootGawk = gawk-mes;
 +    };
 +
-     gnum4 = callPackage ./gnum4 {
-       gcc = gcc-latest;
+     gawk-mes = callPackage ./gawk/mes.nix {
+       bash = bash_2_05;
+       tinycc = tinycc-mes;
+       gnused = gnused-mes;
+     };
+ 
+-    gawk = callPackage ./gawk {
+-      bash = bash_2_05;
+-      tinycc = tinycc-musl;
++    gawk-static = callPackage ./gawk/static.nix {
++      gcc = gcc-latest;
        gnumake = gnumake-musl;
-@@ -270,6 +276,7 @@ lib.makeScope
+-      gnutar = gnutar-musl;
+-      bootGawk = gawk-mes;
++      gnutar = gnutar-latest;
+     };
+ 
+     gcc46 = callPackage ./gcc/4.6.nix {
+@@ -269,8 +275,9 @@ lib.makeScope
+       echo ${coreutils-static.tests.get-version}
+       echo ${diffutils.tests.get-version}
+       echo ${findutils.tests.get-version}
+-      echo ${gawk-mes.tests.get-version}
+       echo ${gawk.tests.get-version}
++      echo ${gawk-mes.tests.get-version}
++      echo ${gawk-static.tests.get-version}
+       echo ${gcc46.tests.get-version}
+       echo ${gcc46-cxx.tests.hello-world}
        echo ${gcc8.tests.hello-world}
-       echo ${gcc-latest.tests.hello-world}
-       echo ${gnugrep.tests.get-version}
-+      echo ${gnugrep-static.tests.get-version}
-       echo ${gnum4.tests.get-version}
-       echo ${gnused.tests.get-version}
-       echo ${gnused-mes.tests.get-version}
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gnugrep/static.nix b/pkgs/os-specific/linux/minimal-bootstrap/gnugrep/static.nix
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gawk/static.nix b/pkgs/os-specific/linux/minimal-bootstrap/gawk/static.nix
 new file mode 100644
-index 000000000000..7ec7922d82a1
+index 000000000000..dfd8eccb3d7f
 --- /dev/null
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/gnugrep/static.nix
-@@ -0,0 +1,77 @@
++++ b/pkgs/os-specific/linux/minimal-bootstrap/gawk/static.nix
+@@ -0,0 +1,69 @@
 +{ lib
 +, buildPlatform
 +, hostPlatform
@@ -64,19 +84,20 @@ index 000000000000..7ec7922d82a1
 +, diffutils
 +, findutils
 +, gnutar
-+, xz
++, gzip
 +}:
 +let
-+  pname = "gnugrep-static";
-+  version = "3.11";
++  inherit (import ./common.nix { inherit lib; }) meta;
++  pname = "gawk-static";
++  version = "5.2.2";
 +
 +  src = fetchurl {
-+    url = "mirror://gnu/grep/grep-${version}.tar.xz";
-+    hash = "sha256-HbKu3eidDepCsW2VKPiUyNFdrk4ZC1muzHj1qVEnbqs=";
++    url = "mirror://gnu/gawk/gawk-${version}.tar.gz";
++    hash = "sha256-lFrvfM/xAfILIqEIArwAXplKsrjqPnJMwaGXxi9B9lA=";
 +  };
 +in
 +bash.runCommand "${pname}-${version}" {
-+  inherit pname version;
++  inherit pname version meta;
 +
 +  nativeBuildInputs = [
 +    gcc
@@ -89,27 +110,18 @@ index 000000000000..7ec7922d82a1
 +    diffutils
 +    findutils
 +    gnutar
-+    xz
++    gzip
 +  ];
 +
 +  passthru.tests.get-version = result:
 +    bash.runCommand "${pname}-get-version-${version}" {} ''
-+      ${result}/bin/grep --version
++      ${result}/bin/awk --version
 +      mkdir $out
 +    '';
-+
-+  meta = with lib; {
-+    description = "GNU implementation of the Unix grep command";
-+    homepage = "https://www.gnu.org/software/grep";
-+    license = licenses.gpl3Plus;
-+    maintainers = teams.minimal-bootstrap.members;
-+    mainProgram = "grep";
-+    platforms = platforms.unix;
-+  };
 +} ''
 +  # Unpack
 +  tar xf ${src}
-+  cd grep-${version}
++  cd gawk-${version}
 +
 +  # Configure
 +  bash ./configure \
@@ -124,5 +136,5 @@ index 000000000000..7ec7922d82a1
 +
 +  # Install
 +  make -j $NIX_BUILD_CORES install
-+  rm $out/bin/{egrep,fgrep}
++  rm $out/bin/gawkbug
 +''
