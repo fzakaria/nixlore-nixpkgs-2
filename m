@@ -1,98 +1,79 @@
 From: "Emily Trau" <emily@downunderctf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/21] minimal-bootstrap.busybox-static: init at 1.36.1
-Date: Tue, 10 Oct 2023 11:12:12 +0000
-Message-ID: <260193.patch.82d2a1613d9a@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/21] minimal-bootstrap.gnugrep-static: init at 3.11
+Date: Tue, 10 Oct 2023 11:12:13 +0000
+Message-ID: <260193.patch.ca93e23df072@nixpkgs.nixlore.dev>
 In-Reply-To: <260193@nixpkgs.nixlore.dev>
 References: <260193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260193/commits/82d2a1613d9ad115d2a4c737cb72eb066e03eb50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260193/commits/ca93e23df0722a419d3d137cc3e2d41bed71c31f
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../busybox/busybox-in-store.patch            | 23 +++++
- .../minimal-bootstrap/busybox/static.nix      | 88 +++++++++++++++++++
  .../linux/minimal-bootstrap/default.nix       |  7 ++
- 3 files changed, 118 insertions(+)
- create mode 100644 pkgs/os-specific/linux/minimal-bootstrap/busybox/busybox-in-store.patch
- create mode 100644 pkgs/os-specific/linux/minimal-bootstrap/busybox/static.nix
+ .../minimal-bootstrap/gnugrep/static.nix      | 77 +++++++++++++++++++
+ 2 files changed, 84 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/minimal-bootstrap/gnugrep/static.nix
 
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/busybox/busybox-in-store.patch b/pkgs/os-specific/linux/minimal-bootstrap/busybox/busybox-in-store.patch
-new file mode 100644
-index 000000000000..2d356b66b3ae
---- /dev/null
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/busybox/busybox-in-store.patch
-@@ -0,0 +1,23 @@
-+Allow BusyBox to be invoked as "<something>-busybox". This is
-+necessary when it's run from the Nix store as <hash>-busybox during
-+stdenv bootstrap.
-+--- a/libbb/appletlib.c
-++++ b/libbb/appletlib.c
-+@@ -947,7 +947,7 @@ void FAST_FUNC run_applet_no_and_exit(int applet_no, const char *name, char **ar
-+ static NORETURN void run_applet_and_exit(const char *name, char **argv)
-+ {
-+ #  if ENABLE_BUSYBOX
-+-	if (is_prefixed_with(name, "busybox"))
-++	if (strstr(name, "busybox") != 0)
-+ 		exit(busybox_main(/*unused:*/ 0, argv));
-+ #  endif
-+ #  if NUM_APPLETS > 0
-+@@ -1045,7 +1045,7 @@ int main(int argc UNUSED_PARAM, char **argv)
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
+index f80f608bcad6..eeff5611b355 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/default.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
+@@ -132,6 +132,12 @@ lib.makeScope
+       tinycc = tinycc-mes;
+     };
+ 
++    gnugrep-static = callPackage ./gnugrep/static.nix {
++      gcc = gcc-latest;
++      gnumake = gnumake-musl;
++      gnutar = gnutar-latest;
++    };
 +
-+ 	lbb_prepare("busybox" IF_FEATURE_INDIVIDUAL(, argv));
-+ # if !ENABLE_BUSYBOX
-+-	if (argv[1] && is_prefixed_with(bb_basename(argv[0]), "busybox"))
-++	if (argv[1] && strstr(bb_basename(argv[0]), "busybox") != 0)
-+ 		argv++;
-+ # endif
-+ 	applet_name = argv[0];
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/busybox/static.nix b/pkgs/os-specific/linux/minimal-bootstrap/busybox/static.nix
+     gnum4 = callPackage ./gnum4 {
+       gcc = gcc-latest;
+       gnumake = gnumake-musl;
+@@ -270,6 +276,7 @@ lib.makeScope
+       echo ${gcc8.tests.hello-world}
+       echo ${gcc-latest.tests.hello-world}
+       echo ${gnugrep.tests.get-version}
++      echo ${gnugrep-static.tests.get-version}
+       echo ${gnum4.tests.get-version}
+       echo ${gnused.tests.get-version}
+       echo ${gnused-mes.tests.get-version}
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gnugrep/static.nix b/pkgs/os-specific/linux/minimal-bootstrap/gnugrep/static.nix
 new file mode 100644
-index 000000000000..a7c508a9dd89
+index 000000000000..7ec7922d82a1
 --- /dev/null
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/busybox/static.nix
-@@ -0,0 +1,88 @@
++++ b/pkgs/os-specific/linux/minimal-bootstrap/gnugrep/static.nix
+@@ -0,0 +1,77 @@
 +{ lib
++, buildPlatform
++, hostPlatform
 +, fetchurl
 +, bash
 +, gcc
 +, musl
 +, binutils
-+, linux-headers
 +, gnumake
-+, gnupatch
 +, gnused
 +, gnugrep
 +, gawk
 +, diffutils
 +, findutils
 +, gnutar
-+, bzip2
++, xz
 +}:
 +let
-+  pname = "busybox-static";
-+  version = "1.36.1";
++  pname = "gnugrep-static";
++  version = "3.11";
 +
 +  src = fetchurl {
-+    url = "https://busybox.net/downloads/busybox-${version}.tar.bz2";
-+    hash = "sha256-uMwkyVdNgJ5yecO+NJeVxdXOtv3xnKcJ+AzeUOR94xQ=";
++    url = "mirror://gnu/grep/grep-${version}.tar.xz";
++    hash = "sha256-HbKu3eidDepCsW2VKPiUyNFdrk4ZC1muzHj1qVEnbqs=";
 +  };
-+
-+  patches = [
-+    ./busybox-in-store.patch
-+  ];
-+
-+  busyboxConfig = [
-+    "CC=musl-gcc"
-+    "HOSTCC=musl-gcc"
-+    "CFLAGS=-I${linux-headers}/include"
-+    "KCONFIG_NOTIMESTAMP=y"
-+    "CONFIG_PREFIX=${placeholder "out"}"
-+    "CONFIG_STATIC=y"
-+  ];
 +in
 +bash.runCommand "${pname}-${version}" {
 +  inherit pname version;
@@ -102,69 +83,46 @@ index 000000000000..a7c508a9dd89
 +    musl
 +    binutils
 +    gnumake
-+    gnupatch
 +    gnused
 +    gnugrep
 +    gawk
 +    diffutils
 +    findutils
 +    gnutar
-+    bzip2
++    xz
 +  ];
 +
 +  passthru.tests.get-version = result:
 +    bash.runCommand "${pname}-get-version-${version}" {} ''
-+      ${result}
++      ${result}/bin/grep --version
 +      mkdir $out
 +    '';
 +
 +  meta = with lib; {
-+    description = "Tiny versions of common UNIX utilities in a single small executable";
-+    homepage = "https://busybox.net/";
-+    license = licenses.gpl2Only;
++    description = "GNU implementation of the Unix grep command";
++    homepage = "https://www.gnu.org/software/grep";
++    license = licenses.gpl3Plus;
 +    maintainers = teams.minimal-bootstrap.members;
-+    platforms = platforms.linux;
++    mainProgram = "grep";
++    platforms = platforms.unix;
 +  };
 +} ''
 +  # Unpack
 +  tar xf ${src}
-+  cd busybox-${version}
-+
-+  # Patch
-+  ${lib.concatMapStringsSep "\n" (f: "patch -Np1 -i ${f}") patches}
++  cd grep-${version}
 +
 +  # Configure
-+  BUSYBOX_FLAGS="${lib.concatStringsSep " " busyboxConfig}"
-+  make -j $NIX_BUILD_CORES $BUSYBOX_FLAGS defconfig
++  bash ./configure \
++    --prefix=$out \
++    --build=${buildPlatform.config} \
++    --host=${hostPlatform.config} \
++    CC=musl-gcc \
++    CFLAGS=-static
 +
 +  # Build
-+  make -j $NIX_BUILD_CORES $BUSYBOX_FLAGS
++  make -j $NIX_BUILD_CORES
 +
 +  # Install
-+  cp busybox $out
++  make -j $NIX_BUILD_CORES install
++  rm $out/bin/{egrep,fgrep}
 +''
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
-index 78073a62ef3d..f80f608bcad6 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/default.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
-@@ -42,6 +42,12 @@ lib.makeScope
-       gnutar = gnutar-latest;
-     };
- 
-+    busybox-static = callPackage ./busybox/static.nix {
-+      gcc = gcc-latest;
-+      gnumake = gnumake-musl;
-+      gnutar = gnutar-latest;
-+    };
-+
-     bzip2 = callPackage ./bzip2 {
-       bash = bash_2_05;
-       tinycc = tinycc-musl;
-@@ -251,6 +257,7 @@ lib.makeScope
-       echo ${binutils.tests.get-version}
-       echo ${binutils-static.tests.get-version}
-       echo ${bison.tests.get-version}
-+      echo ${busybox-static.tests.get-version}
-       echo ${bzip2.tests.get-version}
-       echo ${coreutils-musl.tests.get-version}
-       echo ${coreutils-static.tests.get-version}
