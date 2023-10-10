@@ -1,22 +1,53 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "mobsenpai" <mobsenpai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/synapse: doc: suggest LoadCredential before nixops/sops
-Date: Tue, 10 Oct 2023 20:32:06 +0000
-Message-ID: <260212.c1756183217@nixpkgs.nixlore.dev>
-In-Reply-To: <260212@nixpkgs.nixlore.dev>
-References: <260212@nixpkgs.nixlore.dev>
+Subject: error: path '/nix/store/52k8rqihijagzc2lkv17f4lw9kmh4ki6-gnugrep-3.11-info' is not valid
+Date: Tue, 10 Oct 2023 20:32:59 +0000
+Message-ID: <260288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260212#issuecomment-1756183217
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260288
+X-GitHub-Login: mobsenpai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Tip: you can use /$CREDENTIALS_DIRECTORY/matrix-shared-secret to trick the check.
+### Describe the bug
+This is the error I am having after latest 'nix flake update' and then 'sudo nixos-rebuild switch --flake ...'
+```
+error: path '/nix/store/52k8rqihijagzc2lkv17f4lw9kmh4ki6-gnugrep-3.11-info' is not valid
+```
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. nix flake update
+2. sudo nixos-rebuild switch --flake .#acer
 
-Oh, that's nice I've updated it to that!
-I don't suppose you have another trick to hide the systemd service name by accessing it through `services.matrix-synapse.something` instead of `sytemd.services.matrix-synapse` ?
+### Expected behavior
+nixos-rebuild should succeed without error
 
-> If such a section exists, we should just link it here and remove the rest.
+### Screenshots
+If applicable, add screenshots to help explain your problem.
 
-Agreed. There was something so I just built on it, but if there's something common it'd be better to share. Looking for 'LoadCredential" in all *.md files only found ths and a mention in nixos/modules/security/acme/default.md so I can confirm there doesn't seem to be anything yet.
+### Additional context
+This happened with me around one week ago, and then I had to revert back to previous update. I thought if would be fixed in the new updates but even now I am not able to build. Please help!
+my dotfile: https://github.com/MobSenpai/dotfiles.git
+
+### Notify maintainers
+
+### Metadata
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.5.5, NixOS, 23.11 (Tapir), 23.11.20230925.6500b45`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.17.0`
+ - nixpkgs: `/nix/store/i6hq63805y784dml4j8pgkrz3lryxzld-source`
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.5.5, NixOS, 23.11 (Tapir), 23.11.20230925.6500b45`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.17.0`
+ - nixpkgs: `/nix/store/i6hq63805y784dml4j8pgkrz3lryxzld-source`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/260288
