@@ -1,107 +1,44 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.bitstring: 4.0.2 -> 4.1.2
-Date: Tue, 10 Oct 2023 07:56:40 +0000
-Message-ID: <260163.c1754619153@nixpkgs.nixlore.dev>
-In-Reply-To: <260163@nixpkgs.nixlore.dev>
-References: <260163@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] rust.lib.envVars: clean up unnecessary variables
+Date: Tue, 10 Oct 2023 08:00:17 +0000
+Message-ID: <260167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260163#issuecomment-1754619153
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260167
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 260163` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  5 packages failed to build:
+See commit messages.
 
-- chia-dev-tools
-- chia-dev-tools.dist
-- electrum-ltc
-- electrum-ltc.dist
-- nitrokey-app2
+I'm very confident that we don't need all the variables I removed, except for `CC_${target platform}` and `CXX_${target platform}`.  Those technically would be required if we were building a single-target compiler written in Rust that for some reason also needed to compile C code for its target.  But I find it very unlikely that such a package exists.
 
-  81 packages built:
+A good example of a package that uses the remaining env vars is rav1e — it builds C code for the build platform, so it needs CC_HOST, and won't cross compile if that's removed.  It's also easy to verify that any package using the cc crate to build for the host platform (which is most of them) still works due to the CC and CXX variables set by stdenv.
 
-- cantoolz
-- cantoolz.dist
-- chia
-- chia.dist
-- electrum
-- electrum-grs
-- electrum-grs.dist
-- electrum.dist
-- esphome
-- esphome.dist
-- esptool
-- esptool.dist
-- esptool_3
-- esptool_3.dist
-- home-assistant-component-tests.edl21
-- home-assistant-component-tests.lifx
-- opsdroid
-- opsdroid.dist
-- pynitrokey
-- pynitrokey.dist
-- python310Packages.ailment
-- python310Packages.ailment.dist
-- python310Packages.aiolifx
-- python310Packages.aiolifx-connection
-- python310Packages.aiolifx-connection.dist
-- python310Packages.aiolifx-effects
-- python310Packages.aiolifx-effects.dist
-- python310Packages.aiolifx-themes
-- python310Packages.aiolifx-themes.dist
-- python310Packages.aiolifx.dist
-- python310Packages.angr
-- python310Packages.angr.dist
-- python310Packages.angrcli
-- python310Packages.angrcli.dist
-- python310Packages.angrop
-- python310Packages.angrop.dist
-- python310Packages.bitstring
-- python310Packages.bitstring.dist
-- python310Packages.cle
-- python310Packages.cle.dist
-- python310Packages.cypherpunkpay
-- python310Packages.cypherpunkpay.dist
-- python310Packages.pysml
-- python310Packages.pysml.dist
-- python310Packages.pyvex
-- python310Packages.pyvex.dist
-- python310Packages.sourmash
-- python310Packages.sourmash.dist
-- python310Packages.spsdk
-- python310Packages.spsdk.dist
-- python311Packages.ailment
-- python311Packages.ailment.dist
-- python311Packages.aiolifx
-- python311Packages.aiolifx-connection
-- python311Packages.aiolifx-connection.dist
-- python311Packages.aiolifx-effects
-- python311Packages.aiolifx-effects.dist
-- python311Packages.aiolifx-themes
-- python311Packages.aiolifx-themes.dist
-- python311Packages.aiolifx.dist
-- python311Packages.angr
-- python311Packages.angr.dist
-- python311Packages.angrcli
-- python311Packages.angrcli.dist
-- python311Packages.angrop
-- python311Packages.angrop.dist
-- python311Packages.bitstring
-- python311Packages.bitstring.dist
-- python311Packages.cle
-- python311Packages.cle.dist
-- python311Packages.cypherpunkpay
-- python311Packages.cypherpunkpay.dist
-- python311Packages.pysml
-- python311Packages.pysml.dist
-- python311Packages.pyvex
-- python311Packages.pyvex.dist
-- python311Packages.sourmash
-- python311Packages.sourmash.dist
-- python311Packages.spsdk
-- python311Packages.spsdk.dist
-- resp-app
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/260167
+base-commit: 7cd09e80731865a639fa1af801ca770fbd26283a
