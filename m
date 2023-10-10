@@ -1,42 +1,215 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "Emily Trau" <emily@downunderctf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/21] minimal-bootstrap: component packages for `bootstrap-tools`
-Date: Tue, 10 Oct 2023 11:12:03 +0000
-Message-ID: <260193@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/21] minimal-bootstrap.coreutils-static: init at 9.4
+Date: Tue, 10 Oct 2023 11:12:04 +0000
+Message-ID: <260193.patch.63bbc321564c@nixpkgs.nixlore.dev>
+In-Reply-To: <260193@nixpkgs.nixlore.dev>
+References: <260193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260193/commits/63bbc321564c1df209d5ea465182aa8e773593ae
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Packages many components of `bootstrap-tools` as statically linked binaries. The only missing tool is a `gcc` that targets `glibc`, I'm still working on understanding how compiler/libc split works 😅
-
-Related #227914
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260193
-base-commit: 0b2036cad0c49e9aeb0c9b9feac9f734016460d3
+ .../minimal-bootstrap/coreutils/common.nix    | 10 +++
+ .../minimal-bootstrap/coreutils/default.nix   | 11 +--
+ .../minimal-bootstrap/coreutils/musl.nix      | 11 +--
+ .../minimal-bootstrap/coreutils/static.nix    | 74 +++++++++++++++++++
+ .../linux/minimal-bootstrap/default.nix       |  6 ++
+ 5 files changed, 94 insertions(+), 18 deletions(-)
+ create mode 100644 pkgs/os-specific/linux/minimal-bootstrap/coreutils/common.nix
+ create mode 100644 pkgs/os-specific/linux/minimal-bootstrap/coreutils/static.nix
+
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/coreutils/common.nix b/pkgs/os-specific/linux/minimal-bootstrap/coreutils/common.nix
+new file mode 100644
+index 000000000000..78698eead1c6
+--- /dev/null
++++ b/pkgs/os-specific/linux/minimal-bootstrap/coreutils/common.nix
+@@ -0,0 +1,10 @@
++{ lib }:
++{
++  meta = with lib; {
++    description = "The GNU Core Utilities";
++    homepage = "https://www.gnu.org/software/coreutils";
++    license = licenses.gpl3Plus;
++    maintainers = teams.minimal-bootstrap.members;
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/coreutils/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/coreutils/default.nix
+index 9d7480d239f2..a0a2cdc90a5d 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/coreutils/default.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/coreutils/default.nix
+@@ -6,6 +6,7 @@
+ , gnupatch
+ }:
+ let
++  inherit (import ./common.nix { inherit lib; }) meta;
+   pname = "bootstrap-coreutils";
+   version = "5.0";
+ 
+@@ -71,21 +72,13 @@ let
+   ];
+ in
+ kaem.runCommand "${pname}-${version}" {
+-  inherit pname version;
++  inherit pname version meta;
+ 
+   nativeBuildInputs = [
+     tinycc.compiler
+     gnumake
+     gnupatch
+   ];
+-
+-  meta = with lib; {
+-    description = "The GNU Core Utilities";
+-    homepage = "https://www.gnu.org/software/coreutils";
+-    license = licenses.gpl3Plus;
+-    maintainers = teams.minimal-bootstrap.members;
+-    platforms = platforms.unix;
+-  };
+ } ''
+   # Unpack
+   ungz --file ${src} --output coreutils.tar
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/coreutils/musl.nix b/pkgs/os-specific/linux/minimal-bootstrap/coreutils/musl.nix
+index 14584e0a7e6d..244e04ab9a8d 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/coreutils/musl.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/coreutils/musl.nix
+@@ -12,6 +12,7 @@
+ , gzip
+ }:
+ let
++  inherit (import ./common.nix { inherit lib; }) meta;
+   pname = "bootstrap-coreutils-musl";
+   version = "9.4";
+ 
+@@ -31,7 +32,7 @@ let
+   ];
+ in
+ bash.runCommand "${pname}-${version}" {
+-  inherit pname version;
++  inherit pname version meta;
+ 
+   nativeBuildInputs = [
+     tinycc.compiler
+@@ -48,14 +49,6 @@ bash.runCommand "${pname}-${version}" {
+       ${result}/bin/cat --version
+       mkdir $out
+     '';
+-
+-  meta = with lib; {
+-    description = "The GNU Core Utilities";
+-    homepage = "https://www.gnu.org/software/coreutils";
+-    license = licenses.gpl3Plus;
+-    maintainers = teams.minimal-bootstrap.members;
+-    platforms = platforms.unix;
+-  };
+ } ''
+   # Unpack
+   tar xzf ${src}
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/coreutils/static.nix b/pkgs/os-specific/linux/minimal-bootstrap/coreutils/static.nix
+new file mode 100644
+index 000000000000..dd79f2030b79
+--- /dev/null
++++ b/pkgs/os-specific/linux/minimal-bootstrap/coreutils/static.nix
+@@ -0,0 +1,74 @@
++{ lib
++, buildPlatform
++, hostPlatform
++, fetchurl
++, bash
++, gcc
++, musl
++, binutils
++, gnumake
++, gnused
++, gnugrep
++, gawk
++, diffutils
++, findutils
++, gnutar
++, gzip
++}:
++let
++  inherit (import ./common.nix { inherit lib; }) meta;
++  pname = "coreutils-static";
++  version = "9.4";
++
++  src = fetchurl {
++    url = "mirror://gnu/coreutils/coreutils-${version}.tar.gz";
++    hash = "sha256-X2ANkJOXOwr+JTk9m8GMRPIjJlf0yg2V6jHHAutmtzk=";
++  };
++
++  configureFlags = [
++    "--prefix=${placeholder "out"}"
++    "--build=${buildPlatform.config}"
++    "--host=${hostPlatform.config}"
++    # libstdbuf.so fails in static builds
++    "--enable-no-install-program=stdbuf"
++    "--enable-single-binary=symlinks"
++    "CC=musl-gcc"
++    "CFLAGS=-static"
++  ];
++in
++bash.runCommand "${pname}-${version}" {
++  inherit pname version meta;
++
++  nativeBuildInputs = [
++    gcc
++    musl
++    binutils
++    gnumake
++    gnused
++    gnugrep
++    gawk
++    diffutils
++    findutils
++    gnutar
++    gzip
++  ];
++
++  passthru.tests.get-version = result:
++    bash.runCommand "${pname}-get-version-${version}" {} ''
++      ${result}/bin/coreutils --version
++      mkdir $out
++    '';
++} ''
++  # Unpack
++  tar xzf ${src}
++  cd coreutils-${version}
++
++  # Configure
++  bash ./configure ${lib.concatStringsSep " " configureFlags}
++
++  # Build
++  make -j $NIX_BUILD_CORES
++
++  # Install
++  make -j $NIX_BUILD_CORES install
++''
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
+index 11b7f5b11a6f..d07263128cb8 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/default.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
+@@ -44,6 +44,11 @@ lib.makeScope
+       gnumake = gnumake-musl;
+       gnutar = gnutar-musl;
+     };
++    coreutils-static = callPackage ./coreutils/static.nix {
++      gcc = gcc-latest;
++      gnumake = gnumake-musl;
++      gnutar = gnutar-latest;
++    };
+ 
+     diffutils = callPackage ./diffutils {
+       bash = bash_2_05;
+@@ -206,6 +211,7 @@ lib.makeScope
+       echo ${binutils.tests.get-version}
+       echo ${bzip2.tests.get-version}
+       echo ${coreutils-musl.tests.get-version}
++      echo ${coreutils-static.tests.get-version}
+       echo ${diffutils.tests.get-version}
+       echo ${findutils.tests.get-version}
+       echo ${gawk-mes.tests.get-version}
