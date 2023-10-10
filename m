@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/activation: Add pre-switch checks
-Date: Sat, 23 Sep 2023 03:53:31 +0000
-Message-ID: <236375.c1732201011@nixpkgs.nixlore.dev>
-In-Reply-To: <236375@nixpkgs.nixlore.dev>
-References: <236375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/matrix-synapse: add override for PostgreSQL database assertion
+Date: Tue, 10 Oct 2023 09:41:07 +0000
+Message-ID: <236062.closed.1696930867@nixpkgs.nixlore.dev>
+In-Reply-To: <236062@nixpkgs.nixlore.dev>
+References: <236062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236375#issuecomment-1732201011
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236062
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2678
+Closed without merging.
