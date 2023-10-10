@@ -1,15 +1,17 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "0xB10C" <0xB10C@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calls: 44.2 -> 45.0
-Date: Tue, 10 Oct 2023 14:51:32 +0000
-Message-ID: <260054.merged.1696949492@nixpkgs.nixlore.dev>
-In-Reply-To: <260054@nixpkgs.nixlore.dev>
-References: <260054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bugfix/bitcoind-enable
+Date: Tue, 10 Oct 2023 15:18:27 +0000
+Message-ID: <259765.c1755673488@nixpkgs.nixlore.dev>
+In-Reply-To: <259765@nixpkgs.nixlore.dev>
+References: <259765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260054
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259765#issuecomment-1755673488
+X-GitHub-Login: 0xB10C
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7a33f51e82f3af1c304fece151ba5d22d5fdc9ed.
+I think it makes sense to fix this. The fix looks good. 
+
+There's a slight chance that it might break some users configs, which are using a `bitcoind` service but don't have `enable` set to `true`.
