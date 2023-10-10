@@ -1,104 +1,43 @@
-From: "Christoph Heiss" <christoph@c8h4.io>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] floorp: init at 11.5.0
-Date: Tue, 10 Oct 2023 15:41:18 +0000
-Message-ID: <260246.patch.8b6acac9de56@nixpkgs.nixlore.dev>
-In-Reply-To: <260246@nixpkgs.nixlore.dev>
-References: <260246@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python310Packages.rapidfuzz: 3.3.1 -> 3.4.0
+Date: Tue, 10 Oct 2023 15:42:39 +0000
+Message-ID: <260247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260246/commits/8b6acac9de563ce3ebca39036c2eb8c8882b5ff5
-X-GitHub-Login: christoph-heiss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260247
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Christoph Heiss <christoph@c8h4.io>
----
- nixos/tests/all-tests.nix                     |  1 +
- .../networking/browsers/floorp/default.nix    | 49 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  4 ++
- 3 files changed, 54 insertions(+)
- create mode 100644 pkgs/applications/networking/browsers/floorp/default.nix
+## Description of changes
+Diff: https://github.com/maxbachmann/RapidFuzz/compare/refs/tags/v3.3.1...v3.4.0
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 3f19ed548121..1c8fe54d5acc 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -284,6 +284,7 @@ in {
-   firewall-nftables = handleTest ./firewall.nix { nftables = true; };
-   fish = handleTest ./fish.nix {};
-   flannel = handleTestOn ["x86_64-linux"] ./flannel.nix {};
-+  floorp = handleTest ./firefox.nix { firefoxPackage = pkgs.floorp; };
-   fluentd = handleTest ./fluentd.nix {};
-   fluidd = handleTest ./fluidd.nix {};
-   fontconfig-default-fonts = handleTest ./fontconfig-default-fonts.nix {};
-diff --git a/pkgs/applications/networking/browsers/floorp/default.nix b/pkgs/applications/networking/browsers/floorp/default.nix
-new file mode 100644
-index 000000000000..c144704fa13f
---- /dev/null
-+++ b/pkgs/applications/networking/browsers/floorp/default.nix
-@@ -0,0 +1,49 @@
-+{ stdenv
-+, lib
-+, fetchFromGitHub
-+, buildMozillaMach
-+, nixosTests
-+}:
-+
-+((buildMozillaMach rec {
-+  pname = "floorp";
-+  packageVersion = "11.5.0";
-+  applicationName = "Floorp";
-+  binaryName = "floorp";
-+  version = "155.4.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "Floorp-Projects";
-+    repo = "Floorp";
-+    fetchSubmodules = true;
-+    rev = "v${packageVersion}";
-+    hash = "sha256-adK3LAu3cDh6d+GvtnkWmSnxansnSZoIgtA9TAqIMyA=";
-+  };
-+
-+  extraConfigureFlags = [
-+    "--with-app-name=${pname}"
-+    "--with-app-basename=${applicationName}"
-+    "--with-branding=browser/branding/official"
-+    "--with-distribution-id=app.floorp.Floorp"
-+    "--with-unsigned-addon-scopes=app,system"
-+    "--allow-addon-sideload"
-+  ];
-+
-+  meta = {
-+    description = "A fork of Firefox, focused on keeping the Open, Private and Sustainable Web alive, built in Japan";
-+    homepage = "https://floorp.app/";
-+    maintainers = with lib.maintainers; [ christoph-heiss ];
-+    platforms = lib.platforms.unix;
-+    badPlatforms = lib.platforms.darwin;
-+    broken = stdenv.buildPlatform.is32bit; # since Firefox 60, build on 32-bit platforms fails with "out of memory".
-+                                           # not in `badPlatforms` because cross-compilation on 64-bit machine might work.
-+    maxSilent = 14400; # 4h, double the default of 7200s (c.f. #129212, #129115)
-+    license = lib.licenses.mpl20;
-+  };
-+  tests = [ nixosTests.floorp ];
-+}).override {
-+  privacySupport = true;
-+  enableOfficialBranding = false;
-+}).overrideAttrs (prev: {
-+  MOZ_REQUIRE_SIGNING = "";
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f1215a0ccb31..84fa50e49e6d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -32173,6 +32173,10 @@ with pkgs;
- 
-   flex-ndax = callPackage ../applications/radio/flex-ndax { };
- 
-+  floorp-unwrapped = callPackage ../applications/networking/browsers/floorp { };
-+
-+  floorp = wrapFirefox floorp-unwrapped { };
-+
-   fluxbox = callPackage ../applications/window-managers/fluxbox { };
- 
-   hackedbox = callPackage ../applications/window-managers/hackedbox { };
+Changelog: https://github.com/maxbachmann/RapidFuzz/blob/refs/tags/v3.4.0/CHANGELOG.rst
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+closes https://github.com/NixOS/nixpkgs/pull/261502
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/260247
+base-commit: 879976f6853e154941c0894b9d8ac3fa332fba11
