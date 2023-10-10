@@ -1,78 +1,46 @@
 From: "Emily Trau" <emily@downunderctf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/21] minimal-bootstrap.gzip-static: init at 1.13
-Date: Tue, 10 Oct 2023 11:12:21 +0000
-Message-ID: <260193.patch.406d9f805d12@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/21] minimal-bootstrap.bzip2-static: init at 1.0.8
+Date: Tue, 10 Oct 2023 11:12:22 +0000
+Message-ID: <260193.patch.f7e8182995b4@nixpkgs.nixlore.dev>
 In-Reply-To: <260193@nixpkgs.nixlore.dev>
 References: <260193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260193/commits/406d9f805d12df066e540d3d5d88d479a52b6626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260193/commits/f7e8182995b498a331a3f1e29ab500b5949ba79d
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../linux/minimal-bootstrap/default.nix       |  7 ++
- .../linux/minimal-bootstrap/gzip/static.nix   | 75 +++++++++++++++++++
- 2 files changed, 82 insertions(+)
- create mode 100644 pkgs/os-specific/linux/minimal-bootstrap/gzip/static.nix
+ .../linux/minimal-bootstrap/bzip2/static.nix  | 59 +++++++++++++++++++
+ .../linux/minimal-bootstrap/default.nix       |  7 +++
+ 2 files changed, 66 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/minimal-bootstrap/bzip2/static.nix
 
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
-index 8f57d77d4eb9..fee7a8076cf9 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/default.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
-@@ -239,6 +239,12 @@ lib.makeScope
-       gnused = gnused-mes;
-     };
- 
-+    gzip-static = callPackage ./gzip/static.nix {
-+      gcc = gcc-latest;
-+      gnumake = gnumake-musl;
-+      gnutar = gnutar-latest;
-+    };
-+
-     heirloom = callPackage ./heirloom {
-       bash = bash_2_05;
-       tinycc = tinycc-mes;
-@@ -336,6 +342,7 @@ lib.makeScope
-       echo ${gnutar-musl.tests.get-version}
-       echo ${gnutar-static.tests.get-version}
-       echo ${gzip.tests.get-version}
-+      echo ${gzip-static.tests.get-version}
-       echo ${heirloom.tests.get-version}
-       echo ${mes.compiler.tests.get-version}
-       echo ${musl.tests.hello-world}
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gzip/static.nix b/pkgs/os-specific/linux/minimal-bootstrap/gzip/static.nix
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/bzip2/static.nix b/pkgs/os-specific/linux/minimal-bootstrap/bzip2/static.nix
 new file mode 100644
-index 000000000000..df562f629d5b
+index 000000000000..611d1f6ede3e
 --- /dev/null
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/gzip/static.nix
-@@ -0,0 +1,75 @@
++++ b/pkgs/os-specific/linux/minimal-bootstrap/bzip2/static.nix
+@@ -0,0 +1,59 @@
 +{ lib
-+, buildPlatform
-+, hostPlatform
 +, fetchurl
 +, bash
 +, gcc
 +, musl
 +, binutils
 +, gnumake
-+, gnused
-+, gnugrep
-+, gawk
-+, diffutils
-+, findutils
 +, gnutar
-+, xz
++, gzip
 +}:
 +let
-+  pname = "gzip-static";
-+  version = "1.13";
++  pname = "bzip2-static";
++  version = "1.0.8";
 +
 +  src = fetchurl {
-+    url = "mirror://gnu/gzip/gzip-${version}.tar.xz";
-+    hash = "sha256-dFTraTXbF8ZlVXbC4bD6vv04tNCTbg+H9IzQYs6RoFc=";
++    url = "https://sourceware.org/pub/bzip2/bzip2-${version}.tar.gz";
++    sha256 = "0s92986cv0p692icqlw1j42y9nld8zd83qwhzbqd61p1dqbh6nmb";
 +  };
 +in
 +bash.runCommand "${pname}-${version}" {
@@ -83,44 +51,60 @@ index 000000000000..df562f629d5b
 +    musl
 +    binutils
 +    gnumake
-+    gnused
-+    gnugrep
-+    gawk
-+    diffutils
-+    findutils
 +    gnutar
-+    xz
++    gzip
 +  ];
 +
 +  passthru.tests.get-version = result:
 +    bash.runCommand "${pname}-get-version-${version}" {} ''
-+      ${result}/bin/gzip --version
++      ${result}/bin/bzip2 --help
 +      mkdir $out
 +    '';
 +
 +  meta = with lib; {
-+    description = "GNU zip compression program";
-+    homepage = "https://www.gnu.org/software/gzip";
-+    license = licenses.gpl3Plus;
++    description = "High-quality data compression program";
++    homepage = "https://www.sourceware.org/bzip2";
++    license = licenses.bsdOriginal;
 +    maintainers = teams.minimal-bootstrap.members;
 +    platforms = platforms.unix;
 +  };
 +} ''
 +  # Unpack
 +  tar xf ${src}
-+  cd gzip-${version}
-+
-+  # Configure
-+  bash ./configure \
-+    --prefix=$out \
-+    --build=${buildPlatform.config} \
-+    --host=${hostPlatform.config} \
-+    CC=musl-gcc \
-+    CFLAGS=-static
++  cd bzip2-${version}
 +
 +  # Build
-+  make -j $NIX_BUILD_CORES bin_SCRIPTS=
++  make \
++    -j $NIX_BUILD_CORES \
++    CC=musl-gcc \
++    CFLAGS=-static \
++    bzip2 bzip2recover
 +
 +  # Install
-+  make -j $NIX_BUILD_CORES bin_SCRIPTS= install
++  make install -j $NIX_BUILD_CORES PREFIX=$out
 +''
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
+index fee7a8076cf9..2f03beac41f3 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/default.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
+@@ -55,6 +55,12 @@ lib.makeScope
+       gnutar = gnutar-musl;
+     };
+ 
++    bzip2-static = callPackage ./bzip2/static.nix {
++      gcc = gcc-latest;
++      gnumake = gnumake-musl;
++      gnutar = gnutar-latest;
++    };
++
+     coreutils = callPackage ./coreutils { tinycc = tinycc-mes; };
+     coreutils-musl = callPackage ./coreutils/musl.nix {
+       bash = bash_2_05;
+@@ -314,6 +320,7 @@ lib.makeScope
+       echo ${bison.tests.get-version}
+       echo ${busybox-static.tests.get-version}
+       echo ${bzip2.tests.get-version}
++      echo ${bzip2-static.tests.get-version}
+       echo ${coreutils-musl.tests.get-version}
+       echo ${coreutils-static.tests.get-version}
+       echo ${diffutils.tests.get-version}
