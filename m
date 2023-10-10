@@ -1,42 +1,77 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wordpress6_1, wordpress6_2: drop
-Date: Tue, 10 Oct 2023 16:39:43 +0000
-Message-ID: <260260@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wordpress6_1, wordpress6_2: drop
+Date: Tue, 10 Oct 2023 16:39:44 +0000
+Message-ID: <260260.patch.7db983665469@nixpkgs.nixlore.dev>
+In-Reply-To: <260260@nixpkgs.nixlore.dev>
+References: <260260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260260/commits/7db983665469498c44803020b521cf6b0bc6e506
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-> The only current officially supported version is the [last major release](https://wordpress.org/download/releases/) of WordPress. Previous major releases before this may or may not get security updates as serious exploits are discovered.
-
-https://wordpress.org/documentation/article/supported-versions/
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260260
-base-commit: 97ec5b4c089d3d6636e2292c3ecf3e24913bb0af
+ nixos/tests/wordpress.nix                   | 2 +-
+ pkgs/servers/web-apps/wordpress/default.nix | 8 --------
+ pkgs/top-level/aliases.nix                  | 2 ++
+ pkgs/top-level/all-packages.nix             | 2 +-
+ 4 files changed, 4 insertions(+), 10 deletions(-)
+
+diff --git a/nixos/tests/wordpress.nix b/nixos/tests/wordpress.nix
+index 106bbff46c54..937b505af2ac 100644
+--- a/nixos/tests/wordpress.nix
++++ b/nixos/tests/wordpress.nix
+@@ -67,7 +67,7 @@ rec {
+       networking.hosts."127.0.0.1" = [ "site1.local" "site2.local" ];
+     };
+   }) {} [
+-    "6_1" "6_2" "6_3"
++    "6_3"
+   ];
+ 
+   testScript = ''
+diff --git a/pkgs/servers/web-apps/wordpress/default.nix b/pkgs/servers/web-apps/wordpress/default.nix
+index 9bac7c33f39d..15c57d93b5f2 100644
+--- a/pkgs/servers/web-apps/wordpress/default.nix
++++ b/pkgs/servers/web-apps/wordpress/default.nix
+@@ -4,12 +4,4 @@
+     version = "6.3.1";
+     hash = "sha256-HVV7pANMimJN4P1PsuAyIAZFejvYMQESXmVpoxac8X8=";
+   };
+-  wordpress6_2 = {
+-    version = "6.2.2";
+-    hash = "sha256-0qpvPauGbeP1MLHmz6gItJf80Erts7E7x28TM9AmAPk=";
+-  };
+-  wordpress6_1 = {
+-    version = "6.1.2";
+-    hash = "sha256-ozpuCVeni71CUylmUBk8wVo5ygZAKY7IdZ12DKbpSrw=";
+-  };
+ }
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 4053a661cb11..3341fb8e2946 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -868,6 +868,8 @@ mapAliases ({
+   win-qemu = throw "'win-qemu' has been replaced by 'win-virtio'"; # Added 2023-08-16
+   win-signed-gplpv-drivers = throw "win-signed-gplpv-drivers has been removed from nixpkgs, as it's unmaintained: https://help.univention.com/t/installing-signed-gplpv-drivers/21828"; # Added 2023-08-17
+   wlroots_0_14 = throw "'wlroots_0_14' has been removed in favor of newer versions"; # Added 2023-07-29
++  wordpress6_1 = throw "'wordpress6_1' has been removed in favor of the latest version"; # Added 2023-10-10
++  wordpress6_2 = throw "'wordpress6_2' has been removed in favor of the latest version"; # Added 2023-10-10
+   wormhole-rs = magic-wormhole-rs; # Added 2022-05-30. preserve, reason: Arch package name, main binary name
+   wmii_hg = wmii;
+   wxGTK30 = throw "wxGTK30 has been removed from nixpkgs as it has reached end of life"; # Added 2023-03-22
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 662acc019de4..4e4869b5ee9f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -41669,7 +41669,7 @@ with pkgs;
+   wmutils-opt = callPackage ../tools/X11/wmutils-opt { };
+ 
+   inherit (callPackage ../servers/web-apps/wordpress {})
+-    wordpress wordpress6_1 wordpress6_2 wordpress6_3;
++    wordpress wordpress6_3;
+ 
+   wordpressPackages = ( callPackage ../servers/web-apps/wordpress/packages {
+     plugins = lib.importJSON ../servers/web-apps/wordpress/packages/plugins.json;
