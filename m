@@ -1,25 +1,19 @@
-From: "LennyLizowzskiy" <LennyLizowzskiy@users.noreply.github.com>
+From: "jfvillablanca" <jfvillablanca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: httptoolkit
-Date: Tue, 10 Oct 2023 12:58:17 +0000
-Message-ID: <260213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geopard: init at 1.4.0
+Date: Tue, 10 Oct 2023 12:58:45 +0000
+Message-ID: <260205.c1755379729@nixpkgs.nixlore.dev>
+In-Reply-To: <260205@nixpkgs.nixlore.dev>
+References: <260205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260213
-X-GitHub-Login: LennyLizowzskiy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260205#issuecomment-1755379729
+X-GitHub-Login: jfvillablanca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**HTTP Toolkit is an open-source tool for debugging, testing and building with HTTP(S) on Windows, Linux & Mac.**
+Result of `nixpkgs-review pr 260205` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-[demo video](https://httptoolkit.com/http-mock-demo.mp4)
+  1 package built:
 
-**Metadata**
-
-* homepage URL: https://httptoolkit.com/
-* source URL: https://github.com/httptoolkit/httptoolkit-desktop
-* license: AGPL v3.0
-* platforms: linux, darwin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/260213
+- geopard
