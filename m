@@ -1,56 +1,43 @@
-From: "3JlOy-PYCCKUi" <3JlOy-PYCCKUi@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: syncthing-init.service: error while merging configuration due to api key reset
-Date: Tue, 10 Oct 2023 16:50:05 +0000
-Message-ID: <260262@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [staging-next] go_1_20: 1.20.9 -> 1.20.10
+Date: Tue, 10 Oct 2023 16:56:27 +0000
+Message-ID: <260263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260262
-X-GitHub-Login: 3JlOy-PYCCKUi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260263
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-If you add enough (minimum number I haven't searched for) settings, then the script of applying these settings via api will not be able to execute completely and curl will generate "CSRF Error" error, this happens because syncthing resets api key after applying a certain number of settings
+Fixes CVE-2023-44487
+https://github.com/golang/go/compare/go1.20.9...go1.20.10
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Enable services.syncthing
-2. Add several devices and options
-3. Check logs of syncthing-init.service, there will be errors
+## Description of changes
 
-### Expected behavior
-syncthing-init.service will execute entirely with no errors and will apply the entire configuration without errors
+Opened against staging-next since afaik these don't go directly to master anymore, but IMO this shouldn't take a full staging cycle to become available.
 
-### Screenshots
-![errors in log](https://0x0.st/s/Mz_Wdez1efj5w3vyDkkDJQ/H4Zc.png)
+## Things done
 
-### Additional context
-I made a vm with the minimal configuration at which the error is reproduced
-I used nixpkgs commit fdd898f8f79e8d2f99ed2ab6b3751811ef683242
-Config for vm - https://0x0.st/s/ig6jujMXOGtBTFExhhW6nw/H4HC.nix
-Steps to reproduce
-
-1. Download nixpkgs - `curl -LO https://github.com/NixOS/nixpkgs/archive/fdd898f8f79e8d2f99ed2ab6b3751811ef683242.tar.gz`
-2. Unpack - `tar -xf fdd898f8f79e8d2f99ed2ab6b3751811ef683242.tar.gz`
-3. Download vm config - `curl -LO https://0x0.st/s/ig6jujMXOGtBTFExhhW6nw/H4HC.nix`
-4. Build vm - `nixos-rebuild -I "nixpkgs=nixpkgs-fdd898f8f79e8d2f99ed2ab6b3751811ef683242" -I nixos-config=./H4HC.nix build-vm --no-flake`
-5. Run vm, login as `test` with password `test`
-6. Run `sudo systemctl status syncthing-init.service`
-7. Get "CSRF Error" and parse error from jq
-
-Also during testing I managed to fix this by parsing the api key before each curl call, this helps but looks like a dirty solution
-
-### Notify maintainers
-
-@doronbehar
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-output here
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/260262
+GitHub: https://github.com/NixOS/nixpkgs/pull/260263
+base-commit: 0efc5df6508a8e39c058662a7e1752308f65fe07
