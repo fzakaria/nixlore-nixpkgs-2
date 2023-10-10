@@ -1,19 +1,22 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prefetch-npm-deps: read url bodies within the retry loop
-Date: Tue, 10 Oct 2023 12:27:13 +0000
-Message-ID: <260011.r1667491093@nixpkgs.nixlore.dev>
-In-Reply-To: <260011@nixpkgs.nixlore.dev>
-References: <260011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildGoModule: deprecate vendorSha256 attribute
+Date: Tue, 10 Oct 2023 12:33:37 +0000
+Message-ID: <259999.rc1352374989@nixpkgs.nixlore.dev>
+In-Reply-To: <259999.patch.0d8938a16c43@nixpkgs.nixlore.dev>
+References: <259999@nixpkgs.nixlore.dev> <259999.patch.0d8938a16c43@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260011#pullrequestreview-1667491093
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259999#discussion_r1352374989
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/doc/languages-frameworks/go.section.md b/doc/languages-frameworks/go.section.md
+> @@ -20,7 +20,7 @@ In the following is an example expression using `buildGoModule`, the following a
+>  
+>    To obtain the actual hash, set `vendorHash = lib.fakeSha256;` and run the build ([more details here](#sec-source-hashes)).
 
-Ran `nix-build -A bitwarden.npmDeps --check` 20 times on 48 cores with no failures! Thanks!
-
-Reviewed-by: amarshall <amarshall@users.noreply.github.com>
+```suggestion
+  To obtain the actual hash, set `vendorHash = lib.fakeHash;` and run the build ([more details here](#sec-source-hashes)).
+```
