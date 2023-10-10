@@ -1,46 +1,96 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: =?utf-8?q?Christina_S=C3=B8rensen?= <christina@cafkafk.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] gama: refactor
-Date: Tue, 10 Oct 2023 06:14:03 +0000
-Message-ID: <260146@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] gama: move to `pkgs/by-name`
+Date: Tue, 10 Oct 2023 06:14:04 +0000
+Message-ID: <260146.patch.5531c88d3e71@nixpkgs.nixlore.dev>
+In-Reply-To: <260146@nixpkgs.nixlore.dev>
+References: <260146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260146/commits/5531c88d3e715483027ebe59371eeba582d8e6df
 X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-I've noticed that `gama` has gone without a maintainer since it's inception by
-@lsix. I'd like to add myself as maintainer for `gama`. I've made some changes
-that should make it more maintainable in the future.
-
-- gama: move to `pkgs/by-name`
-- gama: refactor
-- gama: add maintainer cafkafk
-- gama: add passthru.tests.run
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Christina Sørensen <christina@cafkafk.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260146
-base-commit: 969c0b50156b873e8c49681fe32dc74126d2d7af
+ .../science/geometry/gama/default.nix         | 24 -------------------
+ pkgs/by-name/ga/gama/package.nix              | 24 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 --
+ 3 files changed, 24 insertions(+), 26 deletions(-)
+ delete mode 100644 pkgs/applications/science/geometry/gama/default.nix
+ create mode 100644 pkgs/by-name/ga/gama/package.nix
+
+diff --git a/pkgs/applications/science/geometry/gama/default.nix b/pkgs/applications/science/geometry/gama/default.nix
+deleted file mode 100644
+index 790a9b2d216e..000000000000
+--- a/pkgs/applications/science/geometry/gama/default.nix
++++ /dev/null
+@@ -1,24 +0,0 @@
+-{ stdenv, fetchurl, lib, expat, octave, libxml2, texinfo, zip }:
+-stdenv.mkDerivation rec {
+-  pname = "gama";
+-  version = "2.26";
+-
+-  src = fetchurl {
+-    url = "mirror://gnu/${pname}/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-8zKPPpbp66tD2zMmcv2H5xeCSdDhUk0uYPhqwpGqx9Y=";
+-  };
+-
+-  buildInputs = [ expat ];
+-
+-  nativeBuildInputs = [ texinfo zip ];
+-
+-  nativeCheckInputs = [ octave libxml2 ];
+-  doCheck = true;
+-
+-  meta = with lib ; {
+-    description = "Tools for adjustment of geodetic networks";
+-    homepage = "https://www.gnu.org/software/gama/";
+-    license = licenses.gpl3Plus;
+-    platforms = platforms.all;
+-  };
+-}
+diff --git a/pkgs/by-name/ga/gama/package.nix b/pkgs/by-name/ga/gama/package.nix
+new file mode 100644
+index 000000000000..790a9b2d216e
+--- /dev/null
++++ b/pkgs/by-name/ga/gama/package.nix
+@@ -0,0 +1,24 @@
++{ stdenv, fetchurl, lib, expat, octave, libxml2, texinfo, zip }:
++stdenv.mkDerivation rec {
++  pname = "gama";
++  version = "2.26";
++
++  src = fetchurl {
++    url = "mirror://gnu/${pname}/${pname}-${version}.tar.gz";
++    sha256 = "sha256-8zKPPpbp66tD2zMmcv2H5xeCSdDhUk0uYPhqwpGqx9Y=";
++  };
++
++  buildInputs = [ expat ];
++
++  nativeBuildInputs = [ texinfo zip ];
++
++  nativeCheckInputs = [ octave libxml2 ];
++  doCheck = true;
++
++  meta = with lib ; {
++    description = "Tools for adjustment of geodetic networks";
++    homepage = "https://www.gnu.org/software/gama/";
++    license = licenses.gpl3Plus;
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f6ca8b1f03f2..60c780dcefb0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -39063,8 +39063,6 @@ with pkgs;
+ 
+   antiprism = callPackage ../applications/science/geometry/antiprism { };
+ 
+-  gama = callPackage ../applications/science/geometry/gama { };
+-
+   drgeo = callPackage ../applications/science/geometry/drgeo {
+     inherit (gnome2) libglade;
+     guile = guile_1_8;
