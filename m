@@ -1,40 +1,139 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "ProminentRetail" <me@jakepark.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tastytrade: init at 2.5.4
-Date: Tue, 10 Oct 2023 01:32:01 +0000
-Message-ID: <260108@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tastytrade: init at 2.5.4
+Date: Tue, 10 Oct 2023 01:32:02 +0000
+Message-ID: <260108.patch.3565cbab563f@nixpkgs.nixlore.dev>
+In-Reply-To: <260108@nixpkgs.nixlore.dev>
+References: <260108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260108/commits/3565cbab563f0b0b7eb7ad8cacfaea6c91d1327f
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Platform for trading stocks, options, futures and more.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260108
-base-commit: 079bc457643b7b2565d7dbcf9e3e9775433a348e
+ pkgs/by-name/ta/tastytrade/package.nix | 114 +++++++++++++++++++++++++
+ 1 file changed, 114 insertions(+)
+ create mode 100644 pkgs/by-name/ta/tastytrade/package.nix
+
+diff --git a/pkgs/by-name/ta/tastytrade/package.nix b/pkgs/by-name/ta/tastytrade/package.nix
+new file mode 100644
+index 000000000000..33ff8e890819
+--- /dev/null
++++ b/pkgs/by-name/ta/tastytrade/package.nix
+@@ -0,0 +1,114 @@
++{ lib
++, stdenv
++, fetchurl
++, autoPatchelfHook
++, dpkg
++, makeBinaryWrapper
++, alsa-lib
++, atk
++, at-spi2-atk
++, cairo
++, cups
++, dbus
++, expat
++, freetype
++, glib
++, gtk3
++, libdrm
++, libGL
++, libxkbcommon
++, mesa
++, nspr
++, nss
++, pango
++, xdg-utils
++, xorg
++, zlib
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "tastytrade";
++  version = "2.5.4";
++
++  src = fetchurl {
++    url = "https://download.tastytrade.com/desktop-2.x.x/${finalAttrs.version}/tastytrade-${finalAttrs.version}-1_amd64.deb";
++    hash = "sha256-j1qTMeaxHLkpjpYL6zf3Q7aT4aR94LRG7tW3ZUHkCp0=";
++  };
++
++  nativeBuildInputs = [
++    autoPatchelfHook
++    dpkg
++    makeBinaryWrapper
++  ];
++
++  buildInputs = [
++    stdenv.cc.cc.lib
++    alsa-lib
++    atk
++    at-spi2-atk
++    cairo
++    cups
++    dbus
++    expat
++    freetype
++    glib
++    gtk3
++    libdrm
++    libGL
++    libxkbcommon
++    mesa
++    nspr
++    nss
++    pango
++    xdg-utils
++    xorg.libxcb
++    xorg.libX11
++    xorg.libXcomposite
++    xorg.libXdamage
++    xorg.libXext
++    xorg.libXfixes
++    xorg.libXi
++    xorg.libXrandr
++    xorg.libXrender
++    xorg.libXtst
++    xorg.libXxf86vm
++    zlib
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out
++    cp -r opt/tastytrade/* $out
++
++    mkdir $out/share/applications
++    mv $out/lib/tastytrade-tastytrade.desktop $out/share/applications/tastytrade.desktop
++    substituteInPlace $out/share/applications/tastytrade.desktop \
++      --replace /opt/tastytrade/bin/ "" \
++      --replace /opt/tastytrade/lib/tastytrade.png tastytrade \
++      --replace Categories=tastyworks Categories=Finance
++    echo StartupWMClass=tasty.javafx.launcher.LauncherFxApp >> $out/share/applications/tastytrade.desktop
++
++    mkdir $out/share/icons
++    mv $out/lib/tastytrade.png $out/share/icons
++
++    addAutoPatchelfSearchPath $out/lib/runtime/lib
++    addAutoPatchelfSearchPath $out/lib/runtime/lib/server
++
++    wrapProgram $out/bin/tastytrade --prefix LD_LIBRARY_PATH : ${ lib.makeLibraryPath finalAttrs.buildInputs }:$out/lib/runtime/lib:$out/lib/runtime/lib/server
++    mv $out/lib/app/tastytrade.cfg $out/lib/app/.tastytrade-wrapped.cfg
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "Options, futures and stock trading brokerage";
++    homepage = "https://tastytrade.com/trading-platforms/#desktop";
++    changelog = "https://support.tastyworks.com/support/solutions/articles/43000435186-tastytrade-desktop-release-notes";
++    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
++    license = licenses.unfree;
++    maintainers = with maintainers; [ prominentretail ];
++    platforms = [ "x86_64-linux" ];
++    mainProgram = "tastytrade";
++  };
++})
