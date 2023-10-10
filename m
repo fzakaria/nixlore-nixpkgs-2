@@ -1,17 +1,20 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {indent,chayang}: Use depsBuildBuild instead of pkgsBuildBuild
-Date: Tue, 10 Oct 2023 10:21:28 +0000
-Message-ID: <260175.r1667141697@nixpkgs.nixlore.dev>
-In-Reply-To: <260175@nixpkgs.nixlore.dev>
-References: <260175@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/release: don't block on firefox tests
+Date: Tue, 10 Oct 2023 10:21:52 +0000
+Message-ID: <260185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260175#pullrequestreview-1667141697
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260185
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I can't recall when these tests last discovered a real problem. Having to do many manual restarts is annoying, e.g.
+  https://hydra.nixos.org/build/237622614#tabs-buildsteps
 
-Reviewed-by: wineee <wineee@users.noreply.github.com>
+_Usual checklist does not apply here._
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/260185
+base-commit: af99452de57525c133ce15d211d4e6982fbebe9f
