@@ -1,19 +1,23 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcue: apply patch for CVE-2023-43641
-Date: Tue, 10 Oct 2023 12:46:47 +0000
-Message-ID: <260191.r1667584167@nixpkgs.nixlore.dev>
-In-Reply-To: <260191@nixpkgs.nixlore.dev>
-References: <260191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-direnv: 2.3.0 -> 2.4.0
+Date: Tue, 10 Oct 2023 12:53:52 +0000
+Message-ID: <260188.rc1352462798@nixpkgs.nixlore.dev>
+In-Reply-To: <260188.patch.941f6d20fff4@nixpkgs.nixlore.dev>
+References: <260188@nixpkgs.nixlore.dev> <260188.patch.941f6d20fff4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260191#pullrequestreview-1667584167
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260188#discussion_r1352462798
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/misc/nix-direnv/default.nix b/pkgs/tools/misc/nix-direnv/default.nix
+> @@ -5,22 +5,22 @@
+>  , nix
+>  , enableFlakes ? null # deprecated
 
-this is a simple patch that's *very* unlikely to introduce breakages in it's dependents; it has also already been adopted by other distributions such as [arch linux](https://gitlab.archlinux.org/archlinux/packaging/packages/libcue/-/commit/035bddf10ab0936e41daf829dac0ef3bd56bd2ce)
+Yes. Let's drop it:
 
-Reviewed-by: getchoo <getchoo@users.noreply.github.com>
+```suggestion
+```
