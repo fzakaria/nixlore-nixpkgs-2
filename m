@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] catppuccin: init at unstable-2023-10-09
-Date: Tue, 10 Oct 2023 21:15:54 +0000
-Message-ID: <260292.c1756272258@nixpkgs.nixlore.dev>
-In-Reply-To: <260292@nixpkgs.nixlore.dev>
-References: <260292@nixpkgs.nixlore.dev>
+Subject: Re: error: path '/nix/store/52k8rqihijagzc2lkv17f4lw9kmh4ki6-gnugrep-3.11-info' is not valid
+Date: Tue, 10 Oct 2023 21:21:36 +0000
+Message-ID: <260288.c1756280493@nixpkgs.nixlore.dev>
+In-Reply-To: <260288@nixpkgs.nixlore.dev>
+References: <260288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260292#issuecomment-1756272258
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260288#issuecomment-1756280493
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Artturin this is what i got so far. what do you think?
+You daemon also has to use 2.17, did you try rebooting?
