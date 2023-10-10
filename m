@@ -1,17 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xsel: 2020-05-27 -> 1.2.1, add mainProgram, maintainer
-Date: Tue, 10 Oct 2023 19:16:10 +0000
-Message-ID: <260215.r1668706500@nixpkgs.nixlore.dev>
-In-Reply-To: <260215@nixpkgs.nixlore.dev>
-References: <260215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] floorp: init at 11.5.0
+Date: Tue, 10 Oct 2023 19:22:17 +0000
+Message-ID: <260246.c1756087499@nixpkgs.nixlore.dev>
+In-Reply-To: <260246@nixpkgs.nixlore.dev>
+References: <260246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260215#pullrequestreview-1668706500
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260246#issuecomment-1756087499
+X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: emilylange <emilylange@users.noreply.github.com>
+@christoph-heiss - Just asked in the matrix channel and it should use the old hierarchy for now. Sorry for the confusion.
