@@ -1,17 +1,24 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-23.05]_zulip:_5.10.2_?= =?utf-8?q?=E2=86=92_5.10.3?=
-Date: Tue, 10 Oct 2023 18:21:37 +0000
-Message-ID: <258953.c1755990297@nixpkgs.nixlore.dev>
-In-Reply-To: <258953@nixpkgs.nixlore.dev>
-References: <258953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/bit-representation: init
+Date: Tue, 10 Oct 2023 19:03:25 +0000
+Message-ID: <258834.rc1353187087@nixpkgs.nixlore.dev>
+In-Reply-To: <258834.rc1350935896@nixpkgs.nixlore.dev>
+References: <258834@nixpkgs.nixlore.dev> <258834.rc1350935896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258953#issuecomment-1755990297
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258834#discussion_r1353187087
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
+> @@ -1870,4 +1870,52 @@ runTests {
+>      expr = (with types; either int (listOf (either bool str))).description;
+>      expected = "signed integer or list of (boolean or string)";
+>    };
+> +
+> +  # BIT REPRESENTATION
+> +  testIntRepresentationsParseZero = with int-representations; {
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2744
+Done
