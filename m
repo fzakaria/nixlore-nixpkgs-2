@@ -1,19 +1,15 @@
-From: "mgttlinger" <mgttlinger@users.noreply.github.com>
+From: "msfjarvis" <msfjarvis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typos: 1.16.17 -> 1.16.18
-Date: Tue, 10 Oct 2023 06:03:25 +0000
-Message-ID: <260070.r1666286551@nixpkgs.nixlore.dev>
-In-Reply-To: <260070@nixpkgs.nixlore.dev>
-References: <260070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scrcpy: use ffmpeg-full instead of ffmpeg to avoid codec problems
+Date: Tue, 10 Oct 2023 06:10:26 +0000
+Message-ID: <260121.c1754462147@nixpkgs.nixlore.dev>
+In-Reply-To: <260121@nixpkgs.nixlore.dev>
+References: <260121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260070#pullrequestreview-1666286551
-X-GitHub-Login: mgttlinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260121#issuecomment-1754462147
+X-GitHub-Login: msfjarvis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Changes look good to me and the executable works.
-
-Reviewed-by: mgttlinger <mgttlinger@users.noreply.github.com>
+Can you please elaborate on the codec problems you're seeing? I have not seen a bug report for something like this yet.
