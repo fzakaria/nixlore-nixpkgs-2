@@ -1,64 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.texttable: enable tests
-Date: Tue, 10 Oct 2023 12:41:16 +0000
-Message-ID: <260209.patch.9589e4e1c441@nixpkgs.nixlore.dev>
-In-Reply-To: <260209@nixpkgs.nixlore.dev>
-References: <260209@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.xlsxwriter: 3.0.3 -> 3.1.7
+Date: Tue, 10 Oct 2023 12:41:49 +0000
+Message-ID: <260210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260209/commits/9589e4e1c44100b9edc980bd401c5ce564572fca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260210
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/texttable/default.nix      | 23 +++++++++++++++++--
- 1 file changed, 21 insertions(+), 2 deletions(-)
+Diff: https://github.com/jmcnamara/XlsxWriter/compare/RELEASE_3.0.3...RELEASE_3.1.7
 
-diff --git a/pkgs/development/python-modules/texttable/default.nix b/pkgs/development/python-modules/texttable/default.nix
-index fcdecd4344bc..d1134a28601a 100644
---- a/pkgs/development/python-modules/texttable/default.nix
-+++ b/pkgs/development/python-modules/texttable/default.nix
-@@ -1,20 +1,39 @@
- { lib
- , buildPythonPackage
- , fetchPypi
-+, pythonOlder
-+, pytestCheckHook
- }:
- 
- buildPythonPackage rec {
-   pname = "texttable";
-   version = "1.7.0";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
-     hash = "sha256-LSBo+1URWAfTrHekymj6SIA+hOuw7iNA+FgQejZSJjg=";
-   };
- 
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [
-+    "texttable"
-+  ];
-+
-+  pytestFlagsArray = [
-+    "tests.py"
-+  ];
-+
-   meta = with lib; {
--    description = "A module to generate a formatted text table, using ASCII characters";
-+    description = "Module to generate a formatted text table, using ASCII characters";
-     homepage = "https://github.com/foutaise/texttable";
--    license = licenses.lgpl2;
-+    changelog = "https://github.com/foutaise/texttable/blob/v${version}/CHANGELOG.md";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ ];
-   };
- }
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/260210
+base-commit: effe9fcdd4f75d0f39c2dcdff08b8a3f808db0b1
