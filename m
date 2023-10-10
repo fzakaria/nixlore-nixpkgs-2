@@ -1,17 +1,15 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tradingview: init at 2.6.1
-Date: Tue, 10 Oct 2023 06:25:47 +0000
-Message-ID: <260133.r1666369208@nixpkgs.nixlore.dev>
-In-Reply-To: <260133@nixpkgs.nixlore.dev>
-References: <260133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.asyncstdlib: 3.10.8 -> 3.10.9
+Date: Tue, 10 Oct 2023 06:25:59 +0000
+Message-ID: <260077.merged.1696919159@nixpkgs.nixlore.dev>
+In-Reply-To: <260077@nixpkgs.nixlore.dev>
+References: <260077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260133#pullrequestreview-1666369208
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260077
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Could you perhaps add yourself to the maintainers file in a separate PR, as that should be merged a lot faster? e.g. `maintainers: add prominentretail`, and link to the open PRs you have that depend on it in that PRs description.
+Merged into master as 9d5a6795c5cb064bd7a9109f60b6500e1a6e573d.
