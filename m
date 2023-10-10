@@ -1,31 +1,35 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "dongcarl" <dongcarl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] feishin: 0.3.0 -> 0.4.1
-Date: Mon, 09 Oct 2023 23:25:18 +0000
-Message-ID: <257430.c1754054358@nixpkgs.nixlore.dev>
-In-Reply-To: <257430@nixpkgs.nixlore.dev>
-References: <257430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: Allow empty port for listen directive (for unix socket)
+Date: Tue, 10 Oct 2023 00:23:32 +0000
+Message-ID: <257262.rc1351063084@nixpkgs.nixlore.dev>
+In-Reply-To: <257262.rc1349690649@nixpkgs.nixlore.dev>
+References: <257262@nixpkgs.nixlore.dev> <257262.rc1349690649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257430#issuecomment-1754054358
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257262#discussion_r1351063084
+X-GitHub-Login: dongcarl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Don't use merge in PR's here, instead rebase if you have to update the branch.
-> > There should only be one commit in this PR, use `git rebase` to drop the merge and fixup the commits.
-> 
-> Are these official instructions or your personal opinions as I don't see this in the contributing page? I just followed instructions on the contributing.md to the letter.
+> diff --git a/nixos/modules/services/web-servers/nginx/vhost-options.nix b/nixos/modules/services/web-servers/nginx/vhost-options.nix
+> @@ -31,12 +31,12 @@ with lib;
+> [...]
+> +            description = lib.mdDoc "Listen address.";
+>            };
+>            port = mkOption {
+> -            type = port;
+> +            type = types.nullOr port;
+>              description = lib.mdDoc "Port number.";
+> -            default = 80;
+> +            default = null;
 
-Not having merge commits is common PR hygiene, rebasing is cleaner when the commit hashes don't have to be preserved and there's a conflict.
- 
-> It states that squashing commits isn't required if they give context to an additional change.
+I might be mistaken, but if the default is `80`, then wouldn't unix socket users need to explicitly specify this?
+```
+{
+  addr = "unix:/var/run/nginx.sock";
+  port = null;
+}
+```
 
-https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions
-
-This line applies 
-
-> If you have commits pkg-name: oh, forgot to insert whitespace: squash commits in this case. Use git rebase -i.
-
-
-Having more than one trivial update commit to the same package in a PR is logically unnecessary.
+I'm happy to add on to the description if people feel strongly about it, but not sure that we should in case `nginx`'s behavior for the default changes in the future.
