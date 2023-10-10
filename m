@@ -1,17 +1,15 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/30] rocm-related: 5.4.X -> 5.7.0
-Date: Tue, 10 Oct 2023 10:32:56 +0000
-Message-ID: <258328.r1667183117@nixpkgs.nixlore.dev>
-In-Reply-To: <258328@nixpkgs.nixlore.dev>
-References: <258328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetch-npm-deps: Reduce flaky network issues by limiting parallelism
+Date: Tue, 10 Oct 2023 12:28:24 +0000
+Message-ID: <258428.c1755284431@nixpkgs.nixlore.dev>
+In-Reply-To: <258428@nixpkgs.nixlore.dev>
+References: <258428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258328#pullrequestreview-1667183117
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258428#issuecomment-1755284431
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>
+Closing in favor of https://github.com/NixOS/nixpkgs/pull/260011
