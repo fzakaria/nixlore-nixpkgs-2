@@ -1,37 +1,30 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] garage: apply MacOS build patch
-Date: Tue, 10 Oct 2023 16:18:00 +0000
-Message-ID: <260255.patch.445b26199682@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] garage: point garage to garage_0_9
+Date: Tue, 10 Oct 2023 16:18:01 +0000
+Message-ID: <260255.patch.8a03cc715716@nixpkgs.nixlore.dev>
 In-Reply-To: <260255@nixpkgs.nixlore.dev>
 References: <260255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260255/commits/445b2619968273424fafd02380d6ab3cf7dee787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260255/commits/8a03cc71571620726911eafb71a1d597cf30aa1b
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://git.deuxfleurs.fr/Deuxfleurs/garage/issues/653
+The unversioned version should always point to the latest version.
 ---
- pkgs/tools/filesystems/garage/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/tools/filesystems/garage/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/filesystems/garage/default.nix b/pkgs/tools/filesystems/garage/default.nix
-index 18e668b0a48f..7e89d8ea9c26 100644
+index 7e89d8ea9c26..fe72905d0fbe 100644
 --- a/pkgs/tools/filesystems/garage/default.nix
 +++ b/pkgs/tools/filesystems/garage/default.nix
-@@ -93,6 +93,13 @@ rec {
-     version = "0.9.0";
-     sha256 = "sha256-Bw7ohMAfnbkhl43k8KxYu2OJd5689PqDS0vAcgU09W8=";
-     cargoSha256 = "sha256-JqCt/8p24suQMRzEyTE2OkbzZCGUDLuGq32kCq3eZ7o=";
-+  }).overrideAttrs (oldAttrs: {
-+    patches = oldAttrs.patches or [ ] ++ [
-+      (fetchpatch {
-+        url = "https://git.deuxfleurs.fr/Deuxfleurs/garage/commit/c7f5dcd953ff1fdfa002a8bccfb43eafcc6fddd4.patch";
-+        sha256 = "sha256-q7E6gtPjnj5O/K837LMP6LPEFcgdkifxRFrYzBuqkk0=";
-+      })
-+    ];
-   });
+@@ -104,5 +104,5 @@ rec {
  
    garage_0_9 = garage_0_9_0;
+ 
+-  garage = garage_0_8;
++  garage = garage_0_9;
+ }
