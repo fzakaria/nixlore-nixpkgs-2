@@ -1,50 +1,44 @@
-From: "mobsenpai" <mobsenpai@users.noreply.github.com>
+From: "jgoux" <jgoux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Can't run bottom when installing through home-manager
-Date: Tue, 10 Oct 2023 20:24:50 +0000
-Message-ID: <260285@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] infisical: 0.3.7 -> 0.14.2
+Date: Tue, 10 Oct 2023 20:24:56 +0000
+Message-ID: <260286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260285
-X-GitHub-Login: mobsenpai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260286
+X-GitHub-Login: jgoux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Installing bottom using home-manager does not work. I am not able to execute it by typing 'bottom' in terminal.
+## Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. install bottom using home manager
+First PR to nixpkgs, I hope it's not too bad. 😅
 
-### Expected behavior
-It should install bottom.
+changelog: https://infisical.com/docs/changelog/overview
 
-### Screenshots
-If applicable, add screenshots to help explain your problem.
+If merged, I think we can close https://github.com/NixOS/nixpkgs/pull/227582
 
-### Additional context
-Using nix-env -iA installs bottom perfectly but using home manager is not installing bottom for some reason or at least I am not able to run bottom by typing bottom in terminal. It says package not installed.
-My dotfile link in case if it's just a me problem. https://github.com/MobSenpai/dotfiles/blob/main/home/yashraj/shared/shell/cli.nix#L11
+## Things done
 
-### Notify maintainers
-
-### Metadata
- - system: `"x86_64-linux"`
- - host os: `Linux 6.5.5, NixOS, 23.11 (Tapir), 23.11.20230925.6500b45`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.17.0`
- - nixpkgs: `/nix/store/i6hq63805y784dml4j8pgkrz3lryxzld-source`
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.5.5, NixOS, 23.11 (Tapir), 23.11.20230925.6500b45`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.17.0`
- - nixpkgs: `/nix/store/i6hq63805y784dml4j8pgkrz3lryxzld-source`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/260285
+GitHub: https://github.com/NixOS/nixpkgs/pull/260286
+base-commit: da359b9289ce0eadf79faa35b90546a3c3e25329
