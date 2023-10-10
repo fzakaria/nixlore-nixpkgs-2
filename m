@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "dpausp" <dpausp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.attrsets.attrsToList: add function
-Date: Tue, 10 Oct 2023 17:49:18 +0000
-Message-ID: <254452.merged.1696960158@nixpkgs.nixlore.dev>
-In-Reply-To: <254452@nixpkgs.nixlore.dev>
-References: <254452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: add `application/javascript` to `compressMimeTypes`
+Date: Tue, 10 Oct 2023 19:27:13 +0000
+Message-ID: <254386.c1756093444@nixpkgs.nixlore.dev>
+In-Reply-To: <254386@nixpkgs.nixlore.dev>
+References: <254386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254452
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254386#issuecomment-1756093444
+X-GitHub-Login: dpausp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5323fbf70331f8a7c47f1b4f49841cf74507f77f.
+There's another PR #245500 which also adds `application/javascript` and some more.
