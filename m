@@ -1,15 +1,17 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/30] rocm-related: 5.4.X -> 5.7.0
-Date: Mon, 09 Oct 2023 22:09:58 +0000
-Message-ID: <258328.c1753960231@nixpkgs.nixlore.dev>
-In-Reply-To: <258328@nixpkgs.nixlore.dev>
-References: <258328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add network library with IPv4 conversion functions.
+Date: Tue, 10 Oct 2023 01:05:29 +0000
+Message-ID: <258250.c1754150386@nixpkgs.nixlore.dev>
+In-Reply-To: <258250@nixpkgs.nixlore.dev>
+References: <258250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258328#issuecomment-1753960231
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258250#issuecomment-1754150386
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Eval is fixed again. Running `nixpkgs-review` again but should be fine.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/manipulate-ip-addresses-in-nix-lang/33363/5
