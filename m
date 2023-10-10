@@ -1,15 +1,78 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tradingview: init at 2.6.1
-Date: Tue, 10 Oct 2023 11:01:04 +0000
-Message-ID: <260133.c1755057361@nixpkgs.nixlore.dev>
-In-Reply-To: <260133@nixpkgs.nixlore.dev>
-References: <260133@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libcue: apply patch for CVE-2023-43641
+Date: Tue, 10 Oct 2023 11:01:44 +0000
+Message-ID: <260191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260133#issuecomment-1755057361
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260191
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+## Description of changes
+
+https://github.blog/2023-10-09-coordinated-disclosure-1-click-rce-on-gnome-cve-2023-43641/
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  33 packages built:
+
+- audacious
+- audacious-plugins
+- cinnamon.cinnamon-gsettings-overrides
+- cinnamon.nemo-fileroller
+- cinnamon.nemo-with-extensions
+- cmus
+- deepin.deepin-music
+- dropbox-cli
+- dropbox-cli.nautilusExtension
+- eiciel
+- eiciel.nautilusExtension
+- gjay
+- gnome-photos
+- gnome-photos.installedTests
+- gnome.file-roller
+- gnome.gnome-control-center
+- gnome.gnome-control-center.debug
+- gnome.gnome-terminal
+- gnome.nautilus
+- gnome.nautilus-python
+- gnome.nautilus-python.dev
+- gnome.nautilus-python.devdoc
+- gnome.nautilus-python.doc
+- gnome.nautilus.dev
+- gnome.nautilus.devdoc
+- gnomeExtensions.gtk4-desktop-icons-ng-ding
+- libcue
+- nautilus-open-any-terminal
+- nautilus-open-any-terminal.dist
+- pantheon.file-roller-contract
+- phosh
+- phosh-mobile-settings
+- tracker-miners
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/260191
+base-commit: e2071a1ad08edbbf4ba48b4f4bee7e35ac126e29
