@@ -1,15 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plantuml: 1.2023.10 -> 1.2023.11
-Date: Tue, 10 Oct 2023 18:15:30 +0000
-Message-ID: <258915.merged.1696961730@nixpkgs.nixlore.dev>
-In-Reply-To: <258915@nixpkgs.nixlore.dev>
-References: <258915@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_mozillavpn:_2.16.1_=E2=86=92_2.19.0?=
+Date: Tue, 10 Oct 2023 18:21:36 +0000
+Message-ID: <258960.c1755990264@nixpkgs.nixlore.dev>
+In-Reply-To: <258960@nixpkgs.nixlore.dev>
+References: <258960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258915
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258960#issuecomment-1755990264
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c085e659039ef43d0974cea51a236d7b16a19286.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2744
