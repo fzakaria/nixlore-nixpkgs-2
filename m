@@ -1,15 +1,15 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: librewolf: nixpkgs.config.librewolf.enablePlasmaBrowserIntegration does not work
-Date: Wed, 04 Oct 2023 02:40:25 +0000
-Message-ID: <233568.closed.1696387225@nixpkgs.nixlore.dev>
-In-Reply-To: <233568@nixpkgs.nixlore.dev>
-References: <233568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocminfo: 5.4.4 -> 5.5.1
+Date: Tue, 10 Oct 2023 20:20:44 +0000
+Message-ID: <233556.closed.1696969244@nixpkgs.nixlore.dev>
+In-Reply-To: <233556@nixpkgs.nixlore.dev>
+References: <233556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233568
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233556
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
