@@ -1,20 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nitrokey-app2: switch to pypaBuildHook and fix the build
-Date: Tue, 10 Oct 2023 12:17:04 +0000
-Message-ID: <259962.c1755263794@nixpkgs.nixlore.dev>
+Date: Tue, 10 Oct 2023 12:17:53 +0000
+Message-ID: <259962.r1667472679@nixpkgs.nixlore.dev>
 In-Reply-To: <259962@nixpkgs.nixlore.dev>
 References: <259962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259962#issuecomment-1755263794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259962#pullrequestreview-1667472679
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 259962` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+Looks good to me.
 
-- nitrokey-app2
-- nitrokey-app2.dist
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
