@@ -1,107 +1,89 @@
 From: "Emily Trau" <emily@downunderctf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/21] minimal-bootstrap.gawk-static: init at 5.2.2
-Date: Tue, 10 Oct 2023 11:12:14 +0000
-Message-ID: <260193.patch.76d1c9861547@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/21] minimal-bootstrap.glibc: init at 2.38
+Date: Tue, 10 Oct 2023 11:12:15 +0000
+Message-ID: <260193.patch.8caa36c70d03@nixpkgs.nixlore.dev>
 In-Reply-To: <260193@nixpkgs.nixlore.dev>
 References: <260193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260193/commits/76d1c9861547297a5ccece340c4d0882d53cc25a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260193/commits/8caa36c70d039bc4f2e9d6f84f7f7df93cfc6878
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../linux/minimal-bootstrap/default.nix       | 19 +++--
- .../linux/minimal-bootstrap/gawk/static.nix   | 69 +++++++++++++++++++
- 2 files changed, 82 insertions(+), 6 deletions(-)
- create mode 100644 pkgs/os-specific/linux/minimal-bootstrap/gawk/static.nix
+ .../linux/minimal-bootstrap/default.nix       |  9 ++
+ .../linux/minimal-bootstrap/glibc/default.nix | 96 +++++++++++++++++++
+ 2 files changed, 105 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/minimal-bootstrap/glibc/default.nix
 
 diff --git a/pkgs/os-specific/linux/minimal-bootstrap/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
-index eeff5611b355..6391d8b1916e 100644
+index 6391d8b1916e..d7f5fd3704ee 100644
 --- a/pkgs/os-specific/linux/minimal-bootstrap/default.nix
 +++ b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
-@@ -82,18 +82,24 @@ lib.makeScope
-       gnutar = gnutar-musl;
+@@ -133,6 +133,14 @@ lib.makeScope
+       gawk = gawk-mes;
      };
  
-+    gawk = callPackage ./gawk {
-+      bash = bash_2_05;
-+      tinycc = tinycc-musl;
++    glibc = callPackage ./glibc {
++      gcc = gcc-latest;
 +      gnumake = gnumake-musl;
-+      gnutar = gnutar-musl;
-+      bootGawk = gawk-mes;
++      gnutar = gnutar-latest;
++      gnugrep = gnugrep-static;
++      gawk = gawk-static;
 +    };
 +
-     gawk-mes = callPackage ./gawk/mes.nix {
+     gnugrep = callPackage ./gnugrep {
        bash = bash_2_05;
        tinycc = tinycc-mes;
-       gnused = gnused-mes;
-     };
- 
--    gawk = callPackage ./gawk {
--      bash = bash_2_05;
--      tinycc = tinycc-musl;
-+    gawk-static = callPackage ./gawk/static.nix {
-+      gcc = gcc-latest;
-       gnumake = gnumake-musl;
--      gnutar = gnutar-musl;
--      bootGawk = gawk-mes;
-+      gnutar = gnutar-latest;
-     };
- 
-     gcc46 = callPackage ./gcc/4.6.nix {
-@@ -269,8 +275,9 @@ lib.makeScope
-       echo ${coreutils-static.tests.get-version}
-       echo ${diffutils.tests.get-version}
-       echo ${findutils.tests.get-version}
--      echo ${gawk-mes.tests.get-version}
-       echo ${gawk.tests.get-version}
-+      echo ${gawk-mes.tests.get-version}
-+      echo ${gawk-static.tests.get-version}
-       echo ${gcc46.tests.get-version}
+@@ -282,6 +290,7 @@ lib.makeScope
        echo ${gcc46-cxx.tests.hello-world}
        echo ${gcc8.tests.hello-world}
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gawk/static.nix b/pkgs/os-specific/linux/minimal-bootstrap/gawk/static.nix
+       echo ${gcc-latest.tests.hello-world}
++      echo ${glibc.tests.hello-world}
+       echo ${gnugrep.tests.get-version}
+       echo ${gnugrep-static.tests.get-version}
+       echo ${gnum4.tests.get-version}
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/glibc/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/glibc/default.nix
 new file mode 100644
-index 000000000000..dfd8eccb3d7f
+index 000000000000..fae1a5e2c7fc
 --- /dev/null
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/gawk/static.nix
-@@ -0,0 +1,69 @@
++++ b/pkgs/os-specific/linux/minimal-bootstrap/glibc/default.nix
+@@ -0,0 +1,96 @@
 +{ lib
 +, buildPlatform
 +, hostPlatform
 +, fetchurl
 +, bash
 +, gcc
-+, musl
 +, binutils
++, linux-headers
 +, gnumake
 +, gnused
 +, gnugrep
 +, gawk
 +, diffutils
 +, findutils
++, python
++, bison
 +, gnutar
-+, gzip
++, xz
 +}:
 +let
-+  inherit (import ./common.nix { inherit lib; }) meta;
-+  pname = "gawk-static";
-+  version = "5.2.2";
++  pname = "glibc";
++  version = "2.38";
 +
 +  src = fetchurl {
-+    url = "mirror://gnu/gawk/gawk-${version}.tar.gz";
-+    hash = "sha256-lFrvfM/xAfILIqEIArwAXplKsrjqPnJMwaGXxi9B9lA=";
++    url = "mirror://gnu/libc/glibc-${version}.tar.xz";
++    hash = "sha256-+4KZiZiyspllRnvBtp0VLpwwfSzzAcnq+0VVt3DvP9I=";
 +  };
 +in
 +bash.runCommand "${pname}-${version}" {
-+  inherit pname version meta;
++  inherit pname version;
 +
 +  nativeBuildInputs = [
 +    gcc
-+    musl
 +    binutils
 +    gnumake
 +    gnused
@@ -109,32 +91,59 @@ index 000000000000..dfd8eccb3d7f
 +    gawk
 +    diffutils
 +    findutils
++    python
++    bison
 +    gnutar
-+    gzip
++    xz
 +  ];
 +
-+  passthru.tests.get-version = result:
-+    bash.runCommand "${pname}-get-version-${version}" {} ''
-+      ${result}/bin/awk --version
-+      mkdir $out
-+    '';
++  passthru.tests.hello-world = result:
++    bash.runCommand "${pname}-simple-program-${version}" {
++        nativeBuildInputs = [ gcc binutils ];
++      } ''
++        cat <<EOF >> test.c
++        #include <stdio.h>
++        int main() {
++          printf("Hello World!\n");
++          return 0;
++        }
++        EOF
++        gcc \
++          -Wl,--dynamic-linker=${result}/lib/ld-linux.so.2 \
++          -B${result}/lib \
++          -I${result}/include \
++          -o test test.c
++        ./test
++        mkdir $out
++      '';
++
++  meta = with lib; {
++    description = "The GNU C Library";
++    homepage = "https://www.gnu.org/software/libc/";
++    license = licenses.lgpl2Plus;
++    maintainers = teams.minimal-bootstrap.members;
++    platforms = platforms.linux;
++  };
 +} ''
 +  # Unpack
 +  tar xf ${src}
-+  cd gawk-${version}
++  cd glibc-${version}
 +
 +  # Configure
-+  bash ./configure \
++  mkdir build
++  cd build
++  # libstdc++.so is built against musl and fails to link
++  export CXX=false
++  bash ../configure \
 +    --prefix=$out \
 +    --build=${buildPlatform.config} \
 +    --host=${hostPlatform.config} \
-+    CC=musl-gcc \
-+    CFLAGS=-static
++    --with-headers=${linux-headers}/include
 +
 +  # Build
 +  make -j $NIX_BUILD_CORES
 +
 +  # Install
-+  make -j $NIX_BUILD_CORES install
-+  rm $out/bin/gawkbug
++  make -j $NIX_BUILD_CORES INSTALL_UNCOMPRESSED=yes install
++  find $out/{bin,sbin,lib,libexec} -type f -exec strip --strip-unneeded {} + || true
 +''
