@@ -1,15 +1,27 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] incus: init at 0.1
-Date: Wed, 11 Oct 2023 04:50:11 +0000
-Message-ID: <260344.r1669900204@nixpkgs.nixlore.dev>
-In-Reply-To: <260344@nixpkgs.nixlore.dev>
-References: <260344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] firewalk: init at 5.0
+Date: Wed, 11 Oct 2023 04:57:22 +0000
+Message-ID: <260356.rc1354103218@nixpkgs.nixlore.dev>
+In-Reply-To: <260356.patch.bbfc4cac09d7@nixpkgs.nixlore.dev>
+References: <260356@nixpkgs.nixlore.dev> <260356.patch.bbfc4cac09d7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260344#pullrequestreview-1669900204
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260356#discussion_r1354103218
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/networking/firewalk/default.nix b/pkgs/applications/networking/firewalk/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +, libnet
+> +, libpcap
+> +, libdnet
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +    pname = "firewalk";
+> +    version = "master";
+
+What is the motivation to use `master` instead of [tagged releases](https://salsa.debian.org/pkg-security-team/firewalk/-/tags) like [`5.0-5`](https://salsa.debian.org/pkg-security-team/firewalk/-/tags/debian%2F5.0-5)?
