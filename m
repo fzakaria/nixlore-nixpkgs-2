@@ -1,49 +1,41 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/11] python3.pkgs.django-mailman3: apply allauth fixes
-Date: Wed, 11 Oct 2023 20:29:07 +0000
-Message-ID: <260527.patch.92f2d1e99cdd@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] mailmanPackages.hyperkitty: apply allauth fix
+Date: Wed, 11 Oct 2023 20:29:08 +0000
+Message-ID: <260527.patch.91bbbbabe03f@nixpkgs.nixlore.dev>
 In-Reply-To: <260527@nixpkgs.nixlore.dev>
 References: <260527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260527/commits/92f2d1e99cdda163ec2838917ca5e1d5a6271c72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260527/commits/91bbbbabe03f6ec4c1d953e0c13c9eb09925bc37
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: 37ead196e0ba ("python311Packages.django-allauth: 0.54.0 -> 0.55.2")
 ---
- .../python-modules/django-mailman3/default.nix       | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ pkgs/servers/mail/mailman/hyperkitty.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/django-mailman3/default.nix b/pkgs/development/python-modules/django-mailman3/default.nix
-index 6639257740bc..c68c554b9b9e 100644
---- a/pkgs/development/python-modules/django-mailman3/default.nix
-+++ b/pkgs/development/python-modules/django-mailman3/default.nix
+diff --git a/pkgs/servers/mail/mailman/hyperkitty.nix b/pkgs/servers/mail/mailman/hyperkitty.nix
+index 334a24b1ed00..ba2a894e12b8 100644
+--- a/pkgs/servers/mail/mailman/hyperkitty.nix
++++ b/pkgs/servers/mail/mailman/hyperkitty.nix
 @@ -1,6 +1,7 @@
  { lib
- , buildPythonPackage
+ , python3
  , fetchPypi
 +, fetchpatch
+ }:
  
- # propagates
- , django-gravatar2
-@@ -24,6 +25,17 @@ buildPythonPackage rec {
-     hash = "sha256-GpI1W0O9aJpLF/mcS23ktJDZsP69S2zQy7drOiWBnTM=";
-   };
+ with python3.pkgs;
+@@ -17,6 +18,10 @@ buildPythonPackage rec {
  
-+  patches = [
+   patches = [
+     ./0001-Disable-broken-test_help_output-testcase.patch
 +    (fetchpatch {
-+      url = "https://gitlab.com/mailman/django-mailman3/-/commit/840d0d531a0813de9a30e72427e202aea21b40fe.patch";
-+      hash = "sha256-vltvsIP/SWpQZeXDUB+GWlTu+ghFMUqIT8i6CrYcmGo=";
++      url = "https://gitlab.com/mailman/hyperkitty/-/commit/5bb394662882bfc73c3e877458da44343aa06922.patch";
++      hash = "sha256-9vcY6nu3txDftH6aYpdh9qSrLzZceGjVFxuD1Ux18gw=";
 +    })
-+    (fetchpatch {
-+      url = "https://gitlab.com/mailman/django-mailman3/-/commit/25c55e31d28f2fa8eb23f0e83c12f9b0a05bfbf0.patch";
-+      hash = "sha256-ug5tBmnVfJTn5ufDDVg/cEtsZM59jQYJpQZV51T3qIc=";
-+    })
-+  ];
-+
+   ];
+ 
    postPatch = ''
-     substituteInPlace setup.py \
-       --replace 'django>=3.2,<4.2' 'django>=3.2,<4.3'
