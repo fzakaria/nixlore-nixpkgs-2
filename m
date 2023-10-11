@@ -1,82 +1,40 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.pysmartdl: refactor
-Date: Wed, 11 Oct 2023 03:45:15 +0000
-Message-ID: <260345.patch.ba4578ecd4bd@nixpkgs.nixlore.dev>
-In-Reply-To: <260345@nixpkgs.nixlore.dev>
-References: <260345@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/shiori: add web root option
+Date: Wed, 11 Oct 2023 03:45:40 +0000
+Message-ID: <260346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260345/commits/ba4578ecd4bd73ae746b53feff3d03c042ef7c01
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260346
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pysmartdl/default.nix      | 40 ++++++++++++++++---
- 1 file changed, 34 insertions(+), 6 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/pysmartdl/default.nix b/pkgs/development/python-modules/pysmartdl/default.nix
-index f192f1cdd8fa..b5c052bdfaa7 100644
---- a/pkgs/development/python-modules/pysmartdl/default.nix
-+++ b/pkgs/development/python-modules/pysmartdl/default.nix
-@@ -1,25 +1,53 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
-+, setuptools
-+, pytestCheckHook
- }:
- 
- buildPythonPackage rec {
-   pname = "pysmartdl";
-   version = "1.3.4";
--  src = fetchFromGitHub ({
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-     owner = "iTaybb";
--    repo = pname;
--    rev = "b93df794e1e60017c42d9520ac097b6fd38c2e8b";
-+    repo = "pySmartDL";
-+    rev = "refs/tags/v${version}";
-     hash = "sha256-Etyv3xCB1cGozWDsskygwcTHJfC+V5hvqBNQAF8SIMM=";
--  });
-+  };
-+
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  disabledTests = [
-+    # touch the network
-+    "test_basic_auth"
-+    "test_custom_headers"
-+    "test_download"
-+    "test_hash"
-+    "test_mirrors"
-+    "test_pause_unpause"
-+    "test_speed_limiting"
-+    "test_stop"
-+    "test_timeout"
-+    "test_unicode"
-+  ];
- 
--  doCheck = false;
-+  pythonImportsCheck = [
-+    "pySmartDL"
-+  ];
- 
-   meta = with lib; {
-     homepage = "https://github.com/iTaybb/pySmartDL";
-     description = "A Smart Download Manager for Python";
-+    changelog = "https://github.com/iTaybb/pySmartDL/blob/${src.rev}/ChangeLog.txt";
-     license = licenses.unlicense;
--    platforms = platforms.linux;
-     maintainers = with maintainers; [ ];
-   };
- }
+Fixes #260328, allowing users to host the service somewhere other than the root of the host.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/260346
+base-commit: de635523b04b7e3087a85b3de59a71244e52ebb2
