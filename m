@@ -1,40 +1,62 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "Damien Cassou" <damien@cassou.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lint-staged: init at 14.0.1
-Date: Wed, 11 Oct 2023 20:09:09 +0000
-Message-ID: <260524@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lint-staged: init at 14.0.1
+Date: Wed, 11 Oct 2023 20:09:10 +0000
+Message-ID: <260524.patch.ed8451f8e0fc@nixpkgs.nixlore.dev>
+In-Reply-To: <260524@nixpkgs.nixlore.dev>
+References: <260524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260524/commits/ed8451f8e0fcc1a083facf59649d0d265253cb8d
 X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/okonet/lint-staged
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260524
-base-commit: f99ca8cc8a1e4465bf68b1058e193eaf84ec2b48
+ pkgs/by-name/li/lint-staged/package.nix | 37 +++++++++++++++++++++++++
+ 1 file changed, 37 insertions(+)
+ create mode 100644 pkgs/by-name/li/lint-staged/package.nix
+
+diff --git a/pkgs/by-name/li/lint-staged/package.nix b/pkgs/by-name/li/lint-staged/package.nix
+new file mode 100644
+index 000000000000..c93044c71a9f
+--- /dev/null
++++ b/pkgs/by-name/li/lint-staged/package.nix
+@@ -0,0 +1,37 @@
++{ lib, buildNpmPackage, fetchFromGitHub, testers, lint-staged }:
++
++buildNpmPackage rec {
++  pname = "lint-staged";
++  version = "14.0.1";
++
++  src = fetchFromGitHub {
++    owner = "okonet";
++    repo = "lint-staged";
++    rev = "v${version}";
++    hash = "sha256-xuHrxi/1zfeY2dd625iLDNJFoNO28JJrPvmECdqeZXk=";
++  };
++
++  npmDepsHash = "sha256-4lyTBmcX5k//kbFHmzbOQJp+Jd9TPY7bzm51QuiXUzE=";
++
++  dontNpmBuild = true;
++
++  # Fixes `lint-staged --version` output
++  postPatch = ''
++    substituteInPlace package.json --replace \
++      '"version": "0.0.0-development"' \
++      '"version": "${version}"'
++  '';
++
++  passthru.tests.version = testers.testVersion { package = lint-staged; };
++
++  meta = with lib; {
++    description = "Run linters on git staged files";
++    longDescription = ''
++      Run linters against staged git files and don't let 💩 slip into your code base!
++    '';
++    homepage = src.meta.homepage;
++    license = licenses.mit;
++    maintainers = with maintainers; [ DamienCassou ];
++    mainProgram = "lint-staged";
++  };
++}
