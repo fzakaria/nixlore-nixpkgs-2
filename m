@@ -1,15 +1,15 @@
-From: "tmplt" <tmplt@users.noreply.github.com>
+From: "literon36" <literon36@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: smartd module notification emails end up in spam
-Date: Thu, 03 Aug 2023 21:41:29 +0000
-Message-ID: <192147.c1664680959@nixpkgs.nixlore.dev>
-In-Reply-To: <192147@nixpkgs.nixlore.dev>
-References: <192147@nixpkgs.nixlore.dev>
+Subject: Re: Please package Shutter Encoder
+Date: Wed, 11 Oct 2023 21:08:40 +0000
+Message-ID: <192179.c1758544736@nixpkgs.nixlore.dev>
+In-Reply-To: <192179@nixpkgs.nixlore.dev>
+References: <192179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/192147#issuecomment-1664680959
-X-GitHub-Login: tmplt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/192179#issuecomment-1758544736
+X-GitHub-Login: literon36
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I forgot this was upstreamed. Feel free to open a PR.
+Bump! Definitely the best encoder/transcoder/decoder/converter out there! Havent found any good replacement on NixOS until now...
