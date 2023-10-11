@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] catppuccin-btop: init at 1.0.0
-Date: Tue, 10 Oct 2023 22:03:57 +0000
-Message-ID: <259661.closed.1696975437@nixpkgs.nixlore.dev>
-In-Reply-To: <259661@nixpkgs.nixlore.dev>
-References: <259661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.zope-deprecation: 4.4.0 -> 5.0; rename from zope_deprecation
+Date: Wed, 11 Oct 2023 00:01:32 +0000
+Message-ID: <259576.merged.1696982492@nixpkgs.nixlore.dev>
+In-Reply-To: <259576@nixpkgs.nixlore.dev>
+References: <259576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259661
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259576
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 19658025de339a5eefe42b161394330d03ae6a3a.
