@@ -1,17 +1,29 @@
-From: "bayazidbh" <bayazidbh@users.noreply.github.com>
+From: "Fryuni" <Fryuni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: SGDBoop
-Date: Sat, 07 Oct 2023 04:57:52 +0000
-Message-ID: <220937.c1751601159@nixpkgs.nixlore.dev>
-In-Reply-To: <220937@nixpkgs.nixlore.dev>
-References: <220937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nordvpn: init at 3.15.5
+Date: Wed, 11 Oct 2023 16:38:50 +0000
+Message-ID: <220616.rc1355357532@nixpkgs.nixlore.dev>
+In-Reply-To: <220616.patch.daaec93c08fd@nixpkgs.nixlore.dev>
+References: <220616@nixpkgs.nixlore.dev> <220616.patch.daaec93c08fd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220937#issuecomment-1751601159
-X-GitHub-Login: bayazidbh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220616#discussion_r1355357532
+X-GitHub-Login: Fryuni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Was going to request this as well, until I saw there's already two Issues opened.
+> diff --git a/pkgs/applications/networking/nordvpn/default.nix b/pkgs/applications/networking/nordvpn/default.nix
+> @@ -0,0 +1,83 @@
+> [...]
+> +    ln -s ${nordVPNBase}/var $out/
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "CLI client for NordVPN";
+> +    homepage = "https://www.nordvpn.com";
+> +    license = licenses.unfree;
 
-I read through the [install.sh](https://github.com/SteamGridDB/SGDBoop/blob/main/linux-release/install.sh) file, and it seems not too complicated? Unless of course nixpkgs want to make this from source, which is fair.
+The Nord client is [GPLv3](https://github.com/NordSecurity/nordvpn-linux/blob/main/LICENSE.md). Only their platform is paid and closed, the client can be used to connect to another provider or a self-hosted server.
+
+It seems to me like the same situation as Pulumi, where the client is open and the platform which it connects by default isn't. Pulumi is not marked as [unfree](https://github.com/NixOS/nixpkgs/blob/5a237aecb57296f67276ac9ab296a41c23981f56/pkgs/tools/admin/pulumi/default.nix#L115) so I think the Nord should also not be unfree
