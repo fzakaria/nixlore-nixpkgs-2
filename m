@@ -1,28 +1,28 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/13] python311Packages.angr: update disabled
-Date: Wed, 11 Oct 2023 20:38:15 +0000
-Message-ID: <260531.patch.8fb2cff428eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/13] python311Packages.claripy: update disabled
+Date: Wed, 11 Oct 2023 20:38:16 +0000
+Message-ID: <260531.patch.77fb7cb5f848@nixpkgs.nixlore.dev>
 In-Reply-To: <260531@nixpkgs.nixlore.dev>
 References: <260531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260531/commits/8fb2cff428ebe0d6d1cce69c439daf2448b4d364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260531/commits/77fb7cb5f848e42b7eba0897422af98dd0956c32
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/angr/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/claripy/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/angr/default.nix b/pkgs/development/python-modules/angr/default.nix
-index dddb37d5471c..0732f18b1bb5 100644
---- a/pkgs/development/python-modules/angr/default.nix
-+++ b/pkgs/development/python-modules/angr/default.nix
-@@ -33,13 +33,13 @@
+diff --git a/pkgs/development/python-modules/claripy/default.nix b/pkgs/development/python-modules/claripy/default.nix
+index 824957a5a4ce..25ba2b8d198a 100644
+--- a/pkgs/development/python-modules/claripy/default.nix
++++ b/pkgs/development/python-modules/claripy/default.nix
+@@ -14,13 +14,13 @@
  buildPythonPackage rec {
-   pname = "angr";
+   pname = "claripy";
    version = "9.2.72";
 -  format = "pyproject";
 +  pyproject = true;
@@ -31,10 +31,9 @@ index dddb37d5471c..0732f18b1bb5 100644
 +  disabled = pythonOlder "3.11";
  
    src = fetchFromGitHub {
--    owner = pname;
+     owner = "angr";
 -    repo = pname;
-+    owner = "angr";
-+    repo = "angr";
++    repo = "claripy";
      rev = "refs/tags/v${version}";
-     hash = "sha256-k36RT6E9Ye5F3dmTWS17D2/k3maXOlHhW6ygklolWjY=";
+     hash = "sha256-f1CFVGZ68EjM1StcyVFXB7ee85CF5N9xnfePUGTf8lI=";
    };
