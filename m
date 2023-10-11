@@ -1,17 +1,21 @@
-From: "zeuner" <zeuner@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] minetest-mapserver: init at 4.7.0
-Date: Wed, 11 Oct 2023 10:17:17 +0000
-Message-ID: <259915.c1757334342@nixpkgs.nixlore.dev>
-In-Reply-To: <259915@nixpkgs.nixlore.dev>
-References: <259915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] {nickel,nls}: make nls an output of nickel
+Date: Wed, 11 Oct 2023 11:21:30 +0000
+Message-ID: <260023.c1757464348@nixpkgs.nixlore.dev>
+In-Reply-To: <260023@nixpkgs.nixlore.dev>
+References: <260023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259915#issuecomment-1757334342
-X-GitHub-Login: zeuner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260023#issuecomment-1757464348
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could you squash your lastest commit with the commit introducing the software (in order to only have 2 commits)?
+Result of `nixpkgs-review pr 260023` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Of course!
+  3 packages built:
+
+- nickel
+- nickel.nls
+- nls
