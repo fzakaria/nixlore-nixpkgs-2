@@ -1,15 +1,23 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: llvm_15 (and others)
-Date: Wed, 11 Oct 2023 06:12:37 +0000
-Message-ID: <260304.c1756868921@nixpkgs.nixlore.dev>
-In-Reply-To: <260304@nixpkgs.nixlore.dev>
-References: <260304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.aioambient: 2023.08.0 -> 2023.10.1
+Date: Wed, 11 Oct 2023 06:14:15 +0000
+Message-ID: <260374.c1756870390@nixpkgs.nixlore.dev>
+In-Reply-To: <260374@nixpkgs.nixlore.dev>
+References: <260374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260304#issuecomment-1756868921
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260374#issuecomment-1756870390
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please stop using the Debian Nix package which is broken and disables sandbox, if it is implicated in this. We should (imo) really get them to pull it from their repos.
+Result of `nixpkgs-review pr 260374` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- home-assistant-component-tests.ambient_station
+- python310Packages.aioambient
+- python310Packages.aioambient.dist
+- python311Packages.aioambient
+- python311Packages.aioambient.dist
