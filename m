@@ -1,33 +1,35 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] nixos/mailman: ensure uwsgi uses mailman's python
-Date: Wed, 11 Oct 2023 20:29:03 +0000
-Message-ID: <260527.patch.21e3908ea35e@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] mailmanPackages: pin to Python 3.10
+Date: Wed, 11 Oct 2023 20:29:04 +0000
+Message-ID: <260527.patch.516bafd406da@nixpkgs.nixlore.dev>
 In-Reply-To: <260527@nixpkgs.nixlore.dev>
 References: <260527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260527/commits/21e3908ea35e5a98b0951a579f08b979d1909d9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260527/commits/516bafd406daec3fb8a801d0199bbb82cb237fd3
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If they differ, uwsgi will fail to start, because it won't be able to
-find the appropriate libraries.
+We have Mailman's Python package set pinned to Django 3, which doesn't
+support Python 3.11.
 ---
- nixos/modules/services/mail/mailman.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/mail/mailman.nix b/nixos/modules/services/mail/mailman.nix
-index ec2a19f58bb1..17129b3aef47 100644
---- a/nixos/modules/services/mail/mailman.nix
-+++ b/nixos/modules/services/mail/mailman.nix
-@@ -592,7 +592,7 @@ in {
-           # Since the mailman-web settings.py obstinately creates a logs
-           # dir in the cwd, change to the (writable) runtime directory before
-           # starting uwsgi.
--          ExecStart = "${pkgs.coreutils}/bin/env -C $RUNTIME_DIRECTORY ${pkgs.uwsgi.override { plugins = ["python3"]; }}/bin/uwsgi --json ${uwsgiConfigFile}";
-+          ExecStart = "${pkgs.coreutils}/bin/env -C $RUNTIME_DIRECTORY ${pkgs.uwsgi.override { plugins = ["python3"]; python3 = webEnv.python; }}/bin/uwsgi --json ${uwsgiConfigFile}";
-           User = cfg.webUser;
-           Group = "mailman";
-           RuntimeDirectory = "mailman-uwsgi";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index dfe9da5bf9b0..e81687bf73cf 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -26600,7 +26600,9 @@ with pkgs;
+ 
+   mackerel-agent = callPackage ../servers/monitoring/mackerel-agent { };
+ 
+-  mailmanPackages = callPackage ../servers/mail/mailman { };
++  mailmanPackages = callPackage ../servers/mail/mailman {
++    python3 = python310;
++  };
+   inherit (mailmanPackages) mailman mailman-hyperkitty;
+   mailman-web = mailmanPackages.web;
+ 
