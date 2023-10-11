@@ -1,40 +1,50 @@
-From: "DarkOnion0" <DarkOnion0@users.noreply.github.com>
+From: "DarkOnion0" <darkonion0@clapot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] appflowy: 0.3.2 -> 0.3.5
-Date: Wed, 11 Oct 2023 15:39:25 +0000
-Message-ID: <260466@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] appflowy: 0.3.2 -> 0.3.5
+Date: Wed, 11 Oct 2023 15:39:26 +0000
+Message-ID: <260466.patch.8426727ec127@nixpkgs.nixlore.dev>
+In-Reply-To: <260466@nixpkgs.nixlore.dev>
+References: <260466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260466/commits/8426727ec1278e119757a6e56e029d06ea07ab9f
 X-GitHub-Login: DarkOnion0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update appflowy to the [latest](https://github.com/AppFlowy-IO/AppFlowy/releases/tag/0.3.5) version
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260466
-base-commit: 006b28f2a8c66b951af691da5f9bc3f426b60a8f
+ pkgs/applications/office/appflowy/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/office/appflowy/default.nix b/pkgs/applications/office/appflowy/default.nix
+index e99c0fedf961..a3cbcfc340c8 100644
+--- a/pkgs/applications/office/appflowy/default.nix
++++ b/pkgs/applications/office/appflowy/default.nix
+@@ -8,15 +8,16 @@
+ , gtk3
+ , xdg-user-dirs
+ , keybinder3
++, libnotify
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "appflowy";
+-  version = "0.3.2";
++  version = "0.3.5";
+ 
+   src = fetchzip {
+-    url = "https://github.com/AppFlowy-IO/appflowy/releases/download/${version}/AppFlowy_x86_64-unknown-linux-gnu_ubuntu-20.04.tar.gz";
+-    hash = "sha256-UmBXAfRIr9zOScqibKPHeKzr+UTx3gbGEm0tl7qn+oE=";
++    url = "https://github.com/AppFlowy-IO/appflowy/releases/download/${version}/AppFlowy-${version}-linux-x86_64.tar.gz";
++    hash = "sha256-NKoRsT8UQ1IHS95KATHNzbAYWCi6zwwmRZvR+U7MVhk=";
+     stripRoot = false;
+   };
+ 
+@@ -29,6 +30,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     gtk3
+     keybinder3
++    libnotify
+   ];
+ 
+   dontBuild = true;
