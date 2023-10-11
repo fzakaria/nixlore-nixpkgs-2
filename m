@@ -1,57 +1,39 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] supersonic: drop glfw3.buildInputs
-Date: Wed, 11 Oct 2023 16:43:14 +0000
-Message-ID: <260484.patch.b869f7d90956@nixpkgs.nixlore.dev>
-In-Reply-To: <260484@nixpkgs.nixlore.dev>
-References: <260484@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-23.05] vencord: 1.5.3 -> 1.5.6
+Date: Wed, 11 Oct 2023 16:44:01 +0000
+Message-ID: <260485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260484/commits/b869f7d909562d04dd19183321fd84d8c9c17e4b
-X-GitHub-Login: vs49688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260485
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/su/supersonic/package.nix | 19 ++++++++++++++-----
- 1 file changed, 14 insertions(+), 5 deletions(-)
+## Description of changes
+Manual Backport of #260250
 
-diff --git a/pkgs/by-name/su/supersonic/package.nix b/pkgs/by-name/su/supersonic/package.nix
-index 9de886758526..9b0fe4fd0634 100644
---- a/pkgs/by-name/su/supersonic/package.nix
-+++ b/pkgs/by-name/su/supersonic/package.nix
-@@ -7,9 +7,11 @@
- , pkg-config
- , desktopToDarwinBundle
- , xorg
-+, wayland
-+, wayland-protocols
-+, libxkbcommon
- , libglvnd
- , mpv
--, glfw3
- , darwin
- , waylandSupport ? false
- }:
-@@ -45,10 +47,17 @@ buildGoModule rec {
-   ] ++ lib.optionals stdenv.isLinux [
-     xorg.libXxf86vm
-     xorg.libX11
--  ]
--  ++ (builtins.filter (p: !(lib.hasPrefix "apple-framework" p.name))
--    (glfw3.override { inherit waylandSupport; }).buildInputs)
--  ++ lib.optionals stdenv.isDarwin [
-+  ] ++ lib.optionals (stdenv.isLinux && !waylandSupport) [
-+    xorg.libXrandr
-+    xorg.libXinerama
-+    xorg.libXcursor
-+    xorg.libXi
-+    xorg.libXext
-+  ] ++ lib.optionals (stdenv.isLinux && waylandSupport) [
-+    wayland
-+    wayland-protocols
-+    libxkbcommon
-+  ] ++ lib.optionals stdenv.isDarwin [
-     darwin.apple_sdk_11_0.frameworks.Cocoa
-     darwin.apple_sdk_11_0.frameworks.Kernel
-     darwin.apple_sdk_11_0.frameworks.OpenGL
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/260485
+base-commit: c6623c9b8c19caf86c88efae4b654651577bf706
