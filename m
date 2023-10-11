@@ -1,43 +1,129 @@
-From: "aykevl" <aykevl@users.noreply.github.com>
+From: "Ayke van Laethem" <aykevanlaethem@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tinygo: clean up Clang header path patch
-Date: Wed, 11 Oct 2023 14:54:36 +0000
-Message-ID: <260454@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tinygo: clean up Clang header path patch
+Date: Wed, 11 Oct 2023 14:54:37 +0000
+Message-ID: <260454.patch.993efa596bde@nixpkgs.nixlore.dev>
+In-Reply-To: <260454@nixpkgs.nixlore.dev>
+References: <260454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260454/commits/993efa596bdece03c8898ae444bf4ab87b4a42f8
 X-GitHub-Login: aykevl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+See the comment in default.nix for details. But basically, there are
+only two place that needs a modification to set the correct path.
 
-There is a cleaner way to add the needed Clang headers, which I've implemented with this change.
-As a side effect, cross compiling to Darwin becomes possible.
-
-~WIP because this depends on https://github.com/NixOS/nixpkgs/pull/251527. Will need to be rebased once that PR is merged.~
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+As a side effect, this makes cross compiling CGo code to Darwin work.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260454
-base-commit: 2f01d2020296ffa207897c17f7227bc86eb11851
+ .../tinygo/0002-Add-clang-header-path.patch   | 65 +++++++------------
+ pkgs/development/compilers/tinygo/default.nix | 14 +++-
+ 2 files changed, 33 insertions(+), 46 deletions(-)
+
+diff --git a/pkgs/development/compilers/tinygo/0002-Add-clang-header-path.patch b/pkgs/development/compilers/tinygo/0002-Add-clang-header-path.patch
+index 1cf15a219fa2..2c0bfba4f3b5 100644
+--- a/pkgs/development/compilers/tinygo/0002-Add-clang-header-path.patch
++++ b/pkgs/development/compilers/tinygo/0002-Add-clang-header-path.patch
+@@ -1,46 +1,25 @@
+-diff --git a/builder/builtins.go b/builder/builtins.go
+-index a1066b67..f4f8ca79 100644
+---- a/builder/builtins.go
+-+++ b/builder/builtins.go
+-@@ -179,7 +179,7 @@ var avrBuiltins = []string{
+- var CompilerRT = Library{
+- 	name: "compiler-rt",
+- 	cflags: func(target, headerPath string) []string {
+--		return []string{"-Werror", "-Wall", "-std=c11", "-nostdlibinc"}
+-+		return []string{"-Werror", "-Wall", "-std=c11", "-isystem", "@clang_include@"}
+- 	},
+- 	sourceDir: func() string {
+- 		llvmDir := filepath.Join(goenv.Get("TINYGOROOT"), "llvm-project/compiler-rt/lib/builtins")
+-diff --git a/builder/picolibc.go b/builder/picolibc.go
+-index 1b7c748b..8a6b9ddd 100644
+---- a/builder/picolibc.go
+-+++ b/builder/picolibc.go
+-@@ -32,7 +32,7 @@ var Picolibc = Library{
+- 			"-D__OBSOLETE_MATH_FLOAT=1", // use old math code that doesn't expect a FPU
+- 			"-D__OBSOLETE_MATH_DOUBLE=0",
+- 			"-D_WANT_IO_C99_FORMATS",
+--			"-nostdlibinc",
+-+			"-isystem", "@clang_include@",
+- 			"-isystem", newlibDir + "/libc/include",
+- 			"-I" + newlibDir + "/libc/tinystdio",
+- 			"-I" + newlibDir + "/libm/common",
++diff --git a/builder/library.go b/builder/library.go
++index 6517355b..b8de1894 100644
++--- a/builder/library.go
+++++ b/builder/library.go
++@@ -142,7 +142,7 @@ func (l *Library) load(config *compileopts.Config, tmpdir string) (job *compileJ
++ 	// Note: -fdebug-prefix-map is necessary to make the output archive
++ 	// reproducible. Otherwise the temporary directory is stored in the archive
++ 	// itself, which varies each run.
++-	args := append(l.cflags(target, headerPath), "-c", "-Oz", "-gdwarf-4", "-ffunction-sections", "-fdata-sections", "-Wno-macro-redefined", "--target="+target, "-fdebug-prefix-map="+dir+"="+remapDir)
+++	args := append(l.cflags(target, headerPath), "-c", "-Oz", "-gdwarf-4", "-ffunction-sections", "-fdata-sections", "-Wno-macro-redefined", "--target="+target, "-fdebug-prefix-map="+dir+"="+remapDir, "-isystem", "@clang_include@")
++ 	cpu := config.CPU()
++ 	if cpu != "" {
++ 		// X86 has deprecated the -mcpu flag, so we need to use -march instead.
+ diff --git a/compileopts/config.go b/compileopts/config.go
+-index 9a4bc310..424421ae 100644
++index 39fc4f2a..8711b5a8 100644
+ --- a/compileopts/config.go
+ +++ b/compileopts/config.go
+-@@ -276,6 +276,7 @@ func (c *Config) CFlags() []string {
+- 		path, _ := c.LibcPath("picolibc")
+- 		cflags = append(cflags,
+- 			"--sysroot="+path,
+-+			"-isystem", "@clang_include@",
+- 			"-isystem", filepath.Join(path, "include"), // necessary for Xtensa
+- 			"-isystem", filepath.Join(picolibcDir, "include"),
+- 			"-isystem", filepath.Join(picolibcDir, "tinystdio"),
+-@@ -285,7 +286,6 @@ func (c *Config) CFlags() []string {
+- 		path, _ := c.LibcPath("musl")
+- 		arch := MuslArchitecture(c.Triple())
+- 		cflags = append(cflags,
+--			"-nostdlibinc",
+- 			"-isystem", filepath.Join(path, "include"),
+- 			"-isystem", filepath.Join(root, "lib", "musl", "arch", arch),
+- 			"-isystem", filepath.Join(root, "lib", "musl", "include"),
++@@ -264,6 +264,7 @@ func (c *Config) CFlags() []string {
++ 	for _, flag := range c.Target.CFlags {
++ 		cflags = append(cflags, strings.ReplaceAll(flag, "{root}", goenv.Get("TINYGOROOT")))
++ 	}
+++	cflags = append([]string{"-isystem", "@clang_include@"}, cflags...)
++ 	switch c.Target.Libc {
++ 	case "darwin-libSystem":
++ 		root := goenv.Get("TINYGOROOT")
+diff --git a/pkgs/development/compilers/tinygo/default.nix b/pkgs/development/compilers/tinygo/default.nix
+index d032f139e334..5901ab7f9604 100644
+--- a/pkgs/development/compilers/tinygo/default.nix
++++ b/pkgs/development/compilers/tinygo/default.nix
+@@ -54,6 +54,15 @@ buildGoModule rec {
+   patches = [
+     ./0001-Makefile.patch
+ 
++    # clang.cc does not have any paths in the include path.
++    # For TinyGo, we want to have no include paths, _except_ for the built-in
++    # Clang header files (things like stdint.h). That's why we use -nostdlibinc.
++    # So to make Clang work like we want, we will have to manually add this one
++    # include path.
++    # We can't use a regular clang command (something like
++    # llvmPackages.clangUseLLVM) because there are various bugs, see:
++    # https://github.com/NixOS/nixpkgs/issues/259397
++    # https://github.com/NixOS/nixpkgs/issues/259386
+     (substituteAll {
+       src = ./0002-Add-clang-header-path.patch;
+       clang_include = "${clang.cc.lib}/lib/clang/${llvmMajor}/include";
+@@ -108,10 +117,9 @@ buildGoModule rec {
+     substituteInPlace builder/buildid.go \
+       --replace "OUT_PATH" "$out"
+ 
+-    # TODO: Fix mingw and darwin
+-    # Disable windows and darwin cross-compile tests
++    # TODO: Fix mingw
++    # Disable windows cross-compile tests
+     sed -i "/GOOS=windows/d" Makefile
+-    sed -i "/GOOS=darwin/d" Makefile
+   '' + lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) ''
+     substituteInPlace Makefile \
+       --replace "./build/tinygo" "${buildPackages.tinygo}/bin/tinygo"
