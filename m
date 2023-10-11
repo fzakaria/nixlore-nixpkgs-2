@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] regols: init at 0.2.2
-Date: Tue, 10 Oct 2023 09:53:28 +0000
-Message-ID: <230297.merged.1696931608@nixpkgs.nixlore.dev>
-In-Reply-To: <230297@nixpkgs.nixlore.dev>
-References: <230297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-bazel: init at 0.8.0
+Date: Wed, 11 Oct 2023 16:18:14 +0000
+Message-ID: <230459.r1671801217@nixpkgs.nixlore.dev>
+In-Reply-To: <230459@nixpkgs.nixlore.dev>
+References: <230459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230297
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230459#pullrequestreview-1671801217
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c74fd1b820c24ebe1065af1cabbe2b6a4c86641d.
+Approved.
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
