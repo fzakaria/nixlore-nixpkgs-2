@@ -1,73 +1,56 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] python311Packages.corsair-scan: disable tests which require network access
-Date: Wed, 11 Oct 2023 19:02:13 +0000
-Message-ID: <260512.patch.514cba75b2f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] python311Packages.asyncwhois: disable tests which require network access
+Date: Wed, 11 Oct 2023 19:02:14 +0000
+Message-ID: <260512.patch.38d82e90c6b7@nixpkgs.nixlore.dev>
 In-Reply-To: <260512@nixpkgs.nixlore.dev>
 References: <260512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260512/commits/514cba75b2f3bc548327da407c21f6b2df840f7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260512/commits/38d82e90c6b727e1d4a8c25c59d23968a754b0c2
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/corsair-scan/default.nix   | 25 +++++++++++++------
- 1 file changed, 18 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/asyncwhois/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/corsair-scan/default.nix b/pkgs/development/python-modules/corsair-scan/default.nix
-index ecebf7f92c1b..82ef32b2d7b3 100644
---- a/pkgs/development/python-modules/corsair-scan/default.nix
-+++ b/pkgs/development/python-modules/corsair-scan/default.nix
-@@ -14,15 +14,22 @@
- buildPythonPackage rec {
-   pname = "corsair-scan";
-   version = "0.2.0";
-+  format = "setuptools";
-+
-   disabled = pythonOlder "3.8";
+diff --git a/pkgs/development/python-modules/asyncwhois/default.nix b/pkgs/development/python-modules/asyncwhois/default.nix
+index cddb597b43e0..d05ad0d95893 100644
+--- a/pkgs/development/python-modules/asyncwhois/default.nix
++++ b/pkgs/development/python-modules/asyncwhois/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
++, pytest-asyncio
+ , pytest-mock
+ , pytestCheckHook
+ , python-socks
+@@ -18,7 +19,7 @@ buildPythonPackage rec {
  
    src = fetchFromGitHub {
-     owner = "Santandersecurityresearch";
-     repo = "corsair_scan";
--    rev = "v${version}";
--    sha256 = "09jsv5bag7mjy0rxsxjzmg73rjl7qknzr0d7a7himd7v6a4ikpmk";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-s94ZiTL7tBrhUaeB/O3Eh8o8zqtfdt0z8LKep1bZWiY=";
+     owner = "pogzyb";
+-    repo = pname;
++    repo = "asyncwhois";
+     rev = "refs/tags/v${version}";
+     hash = "sha256-OiDi9hD2IDDfQoQoPhLpClBnJyI/wlZfGyzqmVI94yA=";
    };
- 
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace "'pytest-runner'," ""
-+  '';
-+
-   propagatedBuildInputs = [
-     validators
-     requests
-@@ -36,16 +43,20 @@ buildPythonPackage rec {
-     pytestCheckHook
+@@ -30,6 +31,7 @@ buildPythonPackage rec {
    ];
  
--  postPatch = ''
--    substituteInPlace setup.py \
--      --replace "'pytest-runner'," ""
--  '';
-+  pythonImportsCheck = [
-+    "corsair_scan"
-+  ];
+   nativeCheckInputs = [
++    pytest-asyncio
+     pytest-mock
+     pytestCheckHook
+   ];
+@@ -52,6 +54,8 @@ buildPythonPackage rec {
+     "test_whois_query_run"
+     "test_whois_query_create_connection"
+     "test_whois_query_send_and_recv"
++    "test_input_parameters_for_domain_query"
++    "test__get_top_level_domain"
+   ];
  
--  pythonImportsCheck = [ "corsair_scan" ];
-+  disabledTests = [
-+    # Tests want to download Public Suffix List
-+    "test_corsair_scan_401"
-+    "test_corsair_scan_origin"
-+  ];
- 
-   meta = with lib; {
-     description = "Python module to check for Cross-Origin Resource Sharing (CORS) misconfigurations";
-     homepage = "https://github.com/Santandersecurityresearch/corsair_scan";
-+    changelog = "https://github.com/Santandersecurityresearch/corsair_scan/releases/tag/v${version}";
-     license = with licenses; [ mit ];
-     maintainers = with maintainers; [ fab ];
-   };
+   pythonImportsCheck = [
