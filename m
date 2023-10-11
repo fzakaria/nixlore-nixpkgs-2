@@ -1,52 +1,42 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Add `services.shiori.webroot` setting
-Date: Wed, 11 Oct 2023 01:58:06 +0000
-Message-ID: <260328@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yubikey-manager: 5.2.0 -> 5.2.1
+Date: Wed, 11 Oct 2023 02:02:18 +0000
+Message-ID: <260329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260328
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260329
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Diff: https://github.com/Yubico/yubikey-manager/compare/5.2.0...5.2.1
 
-Shiori supports a `--webroot` flag, to be able to host it in a non-root base URL.
+Changelog: https://github.com/Yubico/yubikey-manager/releases/tag/5.2.1
 
-### Steps to reproduce
+## Description of changes
 
-1. Set `services.shiori.enable = true;` and `services.nginx.virtualHosts."${config.networking.fqdn}".locations."/shiori/".proxyPass = "http://127.0.0.1:${toString config.services.shiori.port}";`
-2. Run `sudo nixos-rebuild switch`
-3. Try to access `/shiori/` on the nginx URL
+## Things done
 
-This just shows a "Resource Not Found" message, with a message like this in the service log:
-
-> time="2023-10-11T14:56:00+13:00" level=warning msg="GET /shiori/" proto=HTTP/1.1 remote="127.0.0.1:51984" reqlen=0 size=18 status=404
-
-Setting `proxyPass = "http://127.0.0.1:${toString config.services.shiori.port}/";` (note the trailing slash, as recommended [here](https://serverfault.com/a/870620/11292)) does not work; going to `[…]/shiori/` will just redirect to `[…]/login?dst=%2F`, cutting off the `/shiori` part of the URL.
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.55, NixOS, 23.05 (Stoat), 23.05.4112.5a237aecb572`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.5`
- - channels(root): `"nixos-23.05, nixos-hardware"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Workaround: By duplicating some of [the existing code](https://github.com/NixOS/nixpkgs/blob/5a237aecb57296f67276ac9ab296a41c23981f56/nixos/modules/services/web-apps/shiori.nix) it's possible to force a fix like this:
-
-```nix
-{
-  shiori.serviceConfig.ExecStart = lib.mkForce ''
-    ${config.services.shiori.package}/bin/shiori serve --address '${config.services.shiori.address}' --port '${toString config.services.shiori.port}' --webroot /shiori/
-  '';
-}
-```
-
-@minijackson
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/260328
+GitHub: https://github.com/NixOS/nixpkgs/pull/260329
+base-commit: aae49a5cc79bef00b503792e4e467e01970774aa
