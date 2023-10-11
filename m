@@ -1,104 +1,42 @@
-From: "Alejandro Sanchez Medina" <alejandrosanchzmedina@gmail.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] 23.11 release notes: update New NixOS configuration modules section
-Date: Wed, 11 Oct 2023 15:46:34 +0000
-Message-ID: <260467.patch.3900a743e025@nixpkgs.nixlore.dev>
-In-Reply-To: <260467@nixpkgs.nixlore.dev>
-References: <260467@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] erg: 0.6.21 -> 0.6.22
+Date: Wed, 11 Oct 2023 15:47:50 +0000
+Message-ID: <260468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260467/commits/3900a743e025e16caf64d08a9685043bbacfd33a
-X-GitHub-Login: alejandrosame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260468
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../manual/release-notes/rl-2311.section.md   | 34 ++++++++++++-------
- 1 file changed, 22 insertions(+), 12 deletions(-)
+Diff: https://github.com/erg-lang/erg/compare/v0.6.21...v0.6.22
 
-diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
-index d97e30396850..476715cbd7bc 100644
---- a/nixos/doc/manual/release-notes/rl-2311.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2311.section.md
-@@ -29,16 +29,23 @@
- - All [ROCm](https://rocm.docs.amd.com/en/latest/) packages have been updated to 5.7.0.
-   - [ROCm](https://rocm.docs.amd.com/en/latest/) package attribute sets are versioned: `rocmPackages` -> `rocmPackages_5`.
- 
--## New Modules {#sec-release-23.11-new-modules}
-+## New NixOS Configuration Modules {#sec-release-23.11-new-modules}
- 
--<!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
-+### Hardware {#sec-release-23.11-new-hardware-options}
- 
- [hardware.infiniband.enable](#opt-hardware.infiniband.enable)
- : `hardware/infiniband.nix` adds infiniband subnet manager support using an [opensm](https://github.com/linux-rdma/opensm) systemd-template service, instantiated on card guids. The module also adds kernel modules and cli tooling to help administrators debug and measure performance.
- 
-+[hardware.tuxedo-rs.enable](#opt-hardware.tuxedo-rs.enable)
-+: [tuxedo-rs](https://github.com/AaronErhardt/tuxedo-rs), Rust utilities for interacting with hardware from TUXEDO Computers.
-+
-+### Networking {#sec-release-23.11-new-networking-options}
-+
- [networking.jool.enable](#opt-networking.jool.enable)
- : [Jool](https://nicmx.github.io/Jool/en/index.html), a kernelspace NAT64 and SIIT implementation, providing translation between IPv4 and IPv6.
- 
-+### Programs {#sec-release-23.11-new-program-options}
-+
- [programs.ns-usbloader](#opt-programs.ns-usbloader.enable)
- : [NS-USBLoader](https://github.com/developersu/ns-usbloader/), an all-in-one tool for managing Nintendo Switch homebrew.
- 
-@@ -48,6 +55,8 @@
- [programs.wayfire](#opt-programs.wayfire.enable)
- : [wayfire](https://wayfire.org), A modular and extensible wayland compositor.
- 
-+### Services {#sec-release-23.11-new-service-options}
-+
- [services.acme-dns](#opt-services.acme-dns.enable)
- : [acme-dns](https://github.com/joohoi/acme-dns), a limited DNS server to handle ACME DNS challenges easily and securely.
- 
-@@ -81,15 +90,24 @@
- [services.honk](#opt-services.honk.enable)
- : [Honk](https://humungus.tedunangst.com/r/honk), a complete ActivityPub server with minimal setup and support costs.
- 
-+[services.mautrix-whatsapp.enable](#opt-services.mautrix-whatsapp.enable)
-+: [mautrix-whatsapp](https://docs.mau.fi/bridges/go/whatsapp/index.html), a Matrix-WhatsApp puppeting bridge
-+
- [services.mchprs](#opt-services.mchprs.enable)
- : [MCHPRS](https://github.com/MCHPR/MCHPRS), a multithreaded Minecraft server built for redstone.
- 
-+[services.mobilizon.enable](#opt-services.mautrix-whatsapp.enable)
-+: [Mobilizon](https://joinmobilizon.org/), a Fediverse platform for publishing events.
-+
- [services.netclient](#opt-services.netclient.enable)
- : [netclient](https://github.com/gravitl/netclient), an automated WireGuard® Management Client.
- 
- [services.nncp](#opt-services.nncp.caller.enable)
- : [NNCP](http://www.nncpgo.org/). Added nncp-daemon and nncp-caller services. Configuration is set with [programs.nncp.settings](#opt-programs.nncp.settings).
- 
-+[services.osquery.enable](#opt-services.osquery.enable)
-+: [osquery](https://www.osquery.io/), a SQL powered operating system instrumentation, monitoring, and analytics.
-+
- [services.pgbouncer](#opt-services.pgbouncer.enable)
- : [pgBouncer](https://www.pgbouncer.org), a PostgreSQL connection pooler.
- 
-@@ -111,19 +129,11 @@
- [services.zitadel](#opt-services.zitadel.enable)
- : [ZITADEL](https://zitadel.com), a turnkey identity and access management platform.
- 
-+### Systemd {#sec-release-23.11-new-systemd-options}
-+
- [systemd.sysupdate](opt-systemd.sysupdate)
- : [systemd-sysupdate](https://www.freedesktop.org/software/systemd/man/systemd-sysupdate.html), atomically updates the host OS, container images, portable service images or other sources.
- 
--<!-- Find their modules and add them to the previous list -->
--miscellaneous
--: - [matrix-whatsapp](https://docs.mau.fi/bridges/go/whatsapp/index.html), a Matrix-WhatsApp puppeting bridge
--
--  - [Mobilizon](https://joinmobilizon.org/), a Fediverse platform for publishing events.
--
--  - [osquery](https://www.osquery.io/), a SQL powered operating system instrumentation, monitoring, and analytics.
--
--  - [tuxedo-rs](https://github.com/AaronErhardt/tuxedo-rs), Rust utilities for interacting with hardware from TUXEDO Computers.
--
- ## Backward Incompatibilities {#sec-release-23.11-incompatibilities}
- 
- - `network-online.target` has been fixed to no longer time out for systems with `networking.useDHCP = true` and `networking.useNetworkd = true`.
+Changelog: https://github.com/erg-lang/erg/releases/tag/v0.6.22
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/260468
+base-commit: 446733486f6b6f9e64ab4975760b2f6f4335f2d0
