@@ -1,42 +1,84 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python311Packages.pyoutbreaksnearme: 2023.08.0 -> 2023.10.0
-Date: Wed, 11 Oct 2023 05:54:21 +0000
-Message-ID: <260367@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311Packages.pyoutbreaksnearme: 2023.08.0 -> 2023.10.0
+Date: Wed, 11 Oct 2023 05:54:22 +0000
+Message-ID: <260367.patch.b19195871806@nixpkgs.nixlore.dev>
+In-Reply-To: <260367@nixpkgs.nixlore.dev>
+References: <260367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260367
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260367/commits/b1919587180629929178e4156a0a780da17b034e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bachya/pyoutbreaksnearme/compare/refs/tags/2023.08.0...2023.10.0
+Diff: bachya/pyoutbreaksnearme@refs/tags/2023.08.0...2023.10.0
 
 Changelog: https://github.com/bachya/pyoutbreaksnearme/releases/tag/2023.10.0
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260367
-base-commit: 38b89f26aa960368bd3bcde28d9f5d8a58eca2b9
+ .../pyoutbreaksnearme/default.nix             | 25 ++++++-------------
+ 1 file changed, 7 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyoutbreaksnearme/default.nix b/pkgs/development/python-modules/pyoutbreaksnearme/default.nix
+index b9335d108b2e..c797b9a855ef 100644
+--- a/pkgs/development/python-modules/pyoutbreaksnearme/default.nix
++++ b/pkgs/development/python-modules/pyoutbreaksnearme/default.nix
+@@ -2,51 +2,40 @@
+ , aiohttp
+ , aresponses
+ , buildPythonPackage
++, certifi
+ , fetchFromGitHub
+-, fetchpatch
+ , poetry-core
+ , pytest-asyncio
+ , pytest-aiohttp
+ , pytestCheckHook
+ , pythonOlder
+ , ujson
++, yarl
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pyoutbreaksnearme";
+-  version = "2023.08.0";
++  version = "2023.10.0";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.9";
+ 
+   src = fetchFromGitHub {
+     owner = "bachya";
+-    repo = pname;
++    repo = "pyoutbreaksnearme";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-Qrq8/dPJsJMJNXobc+Ps6Nbg819+GFuYplovGuWK0nQ=";
++    hash = "sha256-G+/ooNhiYOaV0kjfr8Z1d31XxRYFArQnt1oIuMQfXdY=";
+   };
+ 
+-  patches = [
+-    # This patch removes references to setuptools and wheel that are no longer
+-    # necessary and changes poetry to poetry-core, so that we don't need to add
+-    # unnecessary nativeBuildInputs.
+-    #
+-    #   https://github.com/bachya/pyoutbreaksnearme/pull/174
+-    #
+-    (fetchpatch {
+-      name = "clean-up-build-dependencies.patch";
+-      url = "https://github.com/bachya/pyoutbreaksnearme/commit/45fba9f689253a0f79ebde93086ee731a4151553.patch";
+-      hash = "sha256-RLRbHmaR2A8MNc96WHx0L8ccyygoBUaOulAuRJkFuUM=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     poetry-core
+   ];
+ 
+   propagatedBuildInputs = [
+     aiohttp
++    certifi
+     ujson
++    yarl
+   ];
+ 
+   __darwinAllowLocalNetworking = true;
