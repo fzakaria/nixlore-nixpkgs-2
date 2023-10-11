@@ -1,12 +1,12 @@
 From: "DerGuteMoritz" <DerGuteMoritz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] babashka: use upstream version of Clojure tools
-Date: Wed, 11 Oct 2023 15:57:49 +0000
-Message-ID: <257473.rc1355299376@nixpkgs.nixlore.dev>
+Date: Wed, 11 Oct 2023 15:59:46 +0000
+Message-ID: <257473.rc1355302470@nixpkgs.nixlore.dev>
 In-Reply-To: <257473.rc1354912899@nixpkgs.nixlore.dev>
 References: <257473@nixpkgs.nixlore.dev> <257473.rc1354912899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257473#discussion_r1355299376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257473#discussion_r1355302470
 X-GitHub-Login: DerGuteMoritz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    $out/bin/bb clojure --version | grep -wF '${clojureToolsBabashka.version}'
 > +  '';
 
-That makes sense. How about adding it in a way so that it's still overridable if desired?
+Nevermind, I'll just add it to the default `nativeImageBuildArgs` which sufficiently supports that case I'd say.
