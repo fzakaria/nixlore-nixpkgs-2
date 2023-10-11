@@ -1,17 +1,27 @@
-From: "tpwrules" <tpwrules@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] quartus-prime-lite: improvements & fixes
-Date: Wed, 11 Oct 2023 16:11:19 +0000
-Message-ID: <257089.c1758036969@nixpkgs.nixlore.dev>
-In-Reply-To: <257089@nixpkgs.nixlore.dev>
-References: <257089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] babashka: use upstream version of Clojure tools
+Date: Wed, 11 Oct 2023 16:39:07 +0000
+Message-ID: <257473.rc1355357827@nixpkgs.nixlore.dev>
+In-Reply-To: <257473.rc1354912899@nixpkgs.nixlore.dev>
+References: <257473@nixpkgs.nixlore.dev> <257473.rc1354912899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257089#issuecomment-1758036969
-X-GitHub-Login: tpwrules
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257473#discussion_r1355357827
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not familiar with that tool, but the GUI comes up (with seemingly working fonts) both on nixpkgs-unstable and on this PR branch. I suggest making further imrovements in other PRs.
+> diff --git a/pkgs/development/interpreters/babashka/wrapped.nix b/pkgs/development/interpreters/babashka/wrapped.nix
+> @@ -44,5 +43,13 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+> [...]
+>      '';
+>  
+> +  installCheckPhase = ''
+> +    ${babashka-unwrapped.installCheckPhase}
+> +    # Needed for Darwin compat, see https://github.com/borkdude/deps.clj/issues/114
+> +    export CLJ_CONFIG="$TMP/.clojure"
+> +    $out/bin/bb clojure --version | grep -wF '${clojureToolsBabashka.version}'
+> +  '';
 
-All this should need is to add the two packages under `# qsys requirements` in `targetPkgs`.
+A separate commit is fine.
