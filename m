@@ -1,36 +1,38 @@
-From: "Mark Youngman" <mark@youngman.info>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] freetube: 0.19.0 -> 0.19.1
-Date: Wed, 11 Oct 2023 04:46:40 +0000
-Message-ID: <260356.patch.e56344bee6ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] argo: 3.4.10 -> 3.4.11
+Date: Wed, 11 Oct 2023 04:46:41 +0000
+Message-ID: <260356.patch.5c188943fd1b@nixpkgs.nixlore.dev>
 In-Reply-To: <260356@nixpkgs.nixlore.dev>
 References: <260356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260356/commits/e56344bee6ae78c4affcb5d45413d700ade1e7a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260356/commits/5c188943fd1b7907b0cec15f3a52bf0e279af6dd
 X-GitHub-Login: Tochiaha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/freetube/default.nix | 4 ++--
+ pkgs/applications/networking/cluster/argo/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/video/freetube/default.nix b/pkgs/applications/video/freetube/default.nix
-index 33034d9ef97a..75f3cc910953 100644
---- a/pkgs/applications/video/freetube/default.nix
-+++ b/pkgs/applications/video/freetube/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/applications/networking/cluster/argo/default.nix b/pkgs/applications/networking/cluster/argo/default.nix
+index 6ffc939e23f3..77fc279e581d 100644
+--- a/pkgs/applications/networking/cluster/argo/default.nix
++++ b/pkgs/applications/networking/cluster/argo/default.nix
+@@ -35,13 +35,13 @@ let
+ in
+ buildGoModule rec {
+   pname = "argo";
+-  version = "3.4.10";
++  version = "3.4.11";
  
- stdenv.mkDerivation rec {
-   pname = "freetube";
--  version = "0.19.0";
-+  version = "0.19.1";
- 
-   src = fetchurl {
-     url = "https://github.com/FreeTubeApp/FreeTube/releases/download/v${version}-beta/freetube_${version}_amd64.AppImage";
--    sha256 = "0yr5k9s3r4yvcx85bzwn6y4m03964ljnmhz7nf068zj87m9q8rcc";
-+    sha256 = "add96ad3509d4d5c6d8658b005dfd046963cd6bb0a4e1f3e88f726a86c05810f";
+   src = fetchFromGitHub {
+     owner = "argoproj";
+     repo = "argo";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-uhXwCaAVFLlGeqkBbeA5DINo9CjNMzU9rRmOYoYJASI=";
++    hash = "sha256-H14a1JzFvzxoNDv8WGzHgfalLnDZ+nX19BbM5ptrEes=";
    };
  
-   appimageContents = appimageTools.extractType2 {
+   vendorHash = "sha256-0563OHMNkKZcmLY1nHS70pbtrufY1d1WNXrxcCl6MKY=";
