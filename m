@@ -1,40 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fionera" <fionera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] notesnook: 2.6.1 -> 3.0.6
-Date: Wed, 11 Oct 2023 19:57:21 +0000
-Message-ID: <260523.patch.ac62651ff8e9@nixpkgs.nixlore.dev>
-In-Reply-To: <260523@nixpkgs.nixlore.dev>
-References: <260523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockerTools: add extraPackages to streamNixShellImage
+Date: Wed, 11 Oct 2023 19:59:13 +0000
+Message-ID: <260064.rc1355704792@nixpkgs.nixlore.dev>
+In-Reply-To: <260064.rc1352057475@nixpkgs.nixlore.dev>
+References: <260064@nixpkgs.nixlore.dev> <260064.rc1352057475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260523/commits/ac62651ff8e96bdee63f1b457d9f1929c4409c47
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260064#discussion_r1355704792
+X-GitHub-Login: fionera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/notesnook/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
+> @@ -1072,6 +1072,8 @@ rec {
+>        command ? null
+>      , # Same as `command`, but runs the command in a non-interactive shell instead. See `--run` in `man nix-shell`
+>        run ? null
+> +    , # Additional packages to add to the image, these will also be hardcoded into the exposed PATH
+> +      extraPackages ? []
 
-diff --git a/pkgs/applications/misc/notesnook/default.nix b/pkgs/applications/misc/notesnook/default.nix
-index 7742a54c6c0c..9ab8d3276676 100644
---- a/pkgs/applications/misc/notesnook/default.nix
-+++ b/pkgs/applications/misc/notesnook/default.nix
-@@ -2,7 +2,7 @@
- 
- let
-   pname = "notesnook";
--  version = "2.6.1";
-+  version = "3.0.6";
- 
-   inherit (stdenv.hostPlatform) system;
-   throwSystem = throw "Unsupported system: ${system}";
-@@ -16,7 +16,7 @@ let
-   src = fetchurl {
-     url = "https://github.com/streetwriters/notesnook/releases/download/v${version}/notesnook_${suffix}";
-     hash = {
--      x86_64-linux = "sha256-PLHP1Q4+xcHyr0323K4BD+oH57SspsrAcxRe/C6RFDU=";
-+      x86_64-linux = "sha256-606+8euLnZdIPUwi+wilJgvnNQNwBCj6AGZFmp9HOWs=";
-       x86_64-darwin = "sha256-gOUL3qLSM+/pr519Gc0baUtbmhA40lG6XzuCRyGILkc=";
-       aarch64-darwin = "sha256-d1nXdCv1mK4+4Gef1upIkHS3J2d9qzTLXbBWabsJwpw=";
-     }.${system} or throwSystem;
+I provide the derivation that creates the FHSEnv as drv but also in extraPackages. In its shell parameter it has a script that executes everything which is given as parameter as normal command. Thats my workaround for using FHSEnv for arbitrary commands directly.
+
+```
+...
+pkgs.dockerTools.buildNixShellImage {
+  inherit drv;
+  extraPackages = [
+    drv
+  ];
+...
+```
+
+`monogon-nix -- /monogon-infra/k8s/apps/jenkins/build/agentlauncher`
