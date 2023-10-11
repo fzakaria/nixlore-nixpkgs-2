@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.aioqsw: 0.3.4 -> 0.3.5
-Date: Wed, 11 Oct 2023 19:56:14 +0000
-Message-ID: <260521@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.aioqsw: 0.3.4 -> 0.3.5
+Date: Wed, 11 Oct 2023 19:56:15 +0000
+Message-ID: <260521.patch.1c52f7e6f12d@nixpkgs.nixlore.dev>
+In-Reply-To: <260521@nixpkgs.nixlore.dev>
+References: <260521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260521/commits/1c52f7e6f12d719dcb7d1db9f9b5f386617ad882
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,29 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/Noltari/aioqsw/compare/refs/tags/0.3.4...0.3.5
 
 Changelog: https://github.com/Noltari/aioqsw/releases/tag/0.3.5
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260521
-base-commit: e904535e00cf4651f543779ec05a6528c257310e
+ pkgs/development/python-modules/aioqsw/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aioqsw/default.nix b/pkgs/development/python-modules/aioqsw/default.nix
+index d08eeaec6c0e..7e62d1f2089d 100644
+--- a/pkgs/development/python-modules/aioqsw/default.nix
++++ b/pkgs/development/python-modules/aioqsw/default.nix
+@@ -10,7 +10,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "aioqsw";
+-  version = "0.3.4";
++  version = "0.3.5";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.11";
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "Noltari";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-YGVQsw7UhRWXtfn2MQa3GHNlgXR4LJlFnaeLCGjmWfQ=";
++    hash = "sha256-kSwTHwVSMGyXA0SF74f9gyBN82XhdjdN6DWrQV0PiaU=";
+   };
+ 
+   nativeBuildInputs = [
