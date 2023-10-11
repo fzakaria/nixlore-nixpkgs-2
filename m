@@ -1,15 +1,15 @@
-From: "carlthome" <carlthome@users.noreply.github.com>
+From: "j4m3s-s" <j4m3s-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] firewall: add warning when firewall used with docker
-Date: Wed, 04 Oct 2023 16:24:26 +0000
-Message-ID: <187637.c1747247141@nixpkgs.nixlore.dev>
-In-Reply-To: <187637@nixpkgs.nixlore.dev>
-References: <187637@nixpkgs.nixlore.dev>
+Subject: Re: tea: dependencies include unlicensed code
+Date: Wed, 11 Oct 2023 10:05:29 +0000
+Message-ID: <187890.c1757316078@nixpkgs.nixlore.dev>
+In-Reply-To: <187890@nixpkgs.nixlore.dev>
+References: <187890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187637#issuecomment-1747247141
-X-GitHub-Login: carlthome
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187890#issuecomment-1757316078
+X-GitHub-Login: j4m3s-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Think this PR should be reopened and merged. This is a big trust issue that creeped me out when checking `iptables` manually on a NixOS host.
+I think everything has been merged and fix so I'll close the issue. Thanks again for bringing it up!
