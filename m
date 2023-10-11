@@ -1,35 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lilypond-unstable: 2.25.8 -> 2.25.9
-Date: Wed, 11 Oct 2023 00:33:11 +0000
-Message-ID: <260318.patch.2b367ecd33cf@nixpkgs.nixlore.dev>
-In-Reply-To: <260318@nixpkgs.nixlore.dev>
-References: <260318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python310Packages.sphinx-sitemap: init at 2.5.1
+Date: Wed, 11 Oct 2023 00:33:33 +0000
+Message-ID: <260274.rc1353702608@nixpkgs.nixlore.dev>
+In-Reply-To: <260274.patch.67a7b75bbdb5@nixpkgs.nixlore.dev>
+References: <260274@nixpkgs.nixlore.dev> <260274.patch.67a7b75bbdb5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260318/commits/2b367ecd33cf77fa06b1c6cfa00cc675707c229a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260274#discussion_r1353702608
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/lilypond/unstable.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/sphinx-sitemap/default.nix b/pkgs/development/python-modules/sphinx-sitemap/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  ];
+> +
+> +  doCheck = true;
+> +  checkPhase = ''
+> +    pytest --fixtures tests
+> +  '';
+> +
+> +  meta = with lib; {
 
-diff --git a/pkgs/misc/lilypond/unstable.nix b/pkgs/misc/lilypond/unstable.nix
-index a839ef5e8eb1..57cecfc6b898 100644
---- a/pkgs/misc/lilypond/unstable.nix
-+++ b/pkgs/misc/lilypond/unstable.nix
-@@ -1,10 +1,10 @@
- { lib, fetchurl, lilypond }:
- 
- lilypond.overrideAttrs (oldAttrs: rec {
--  version = "2.25.8";
-+  version = "2.25.9";
-   src = fetchurl {
-     url = "https://lilypond.org/download/sources/v${lib.versions.majorMinor version}/lilypond-${version}.tar.gz";
--    hash = "sha256-pycbGmVp3HVKOAGpe4gEmBWjMT2BqrSqKISsAZCEkx0=";
-+    hash = "sha256-ncsmHeCcnAtfrzDOcyHgfmsHGrUJ70zqFQLl+97tgpM=";
-   };
- 
-   passthru.updateScript = {
+```suggestion
+  meta = with lib; {
+    changelog = "https://github.com/jdillard/sphinx-sitemap/releases/tag/v${version}";
+```
