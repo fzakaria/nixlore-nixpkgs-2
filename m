@@ -1,38 +1,62 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] guile-lzlib: init at 0.0.2
-Date: Wed, 11 Oct 2023 14:13:13 +0000
-Message-ID: <260446@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] guile-lzlib: init at 0.0.2
+Date: Wed, 11 Oct 2023 14:13:14 +0000
+Message-ID: <260446.patch.56f014878645@nixpkgs.nixlore.dev>
+In-Reply-To: <260446@nixpkgs.nixlore.dev>
+References: <260446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260446/commits/56f014878645fa0d46d4d7f32f94a3dcf824c36e
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260446
-base-commit: a85dd888412187bd832ab6126fed5061bd5c43df
+ pkgs/by-name/gu/guile-lzlib/package.nix | 37 +++++++++++++++++++++++++
+ 1 file changed, 37 insertions(+)
+ create mode 100644 pkgs/by-name/gu/guile-lzlib/package.nix
+
+diff --git a/pkgs/by-name/gu/guile-lzlib/package.nix b/pkgs/by-name/gu/guile-lzlib/package.nix
+new file mode 100644
+index 000000000000..f60a03b6da90
+--- /dev/null
++++ b/pkgs/by-name/gu/guile-lzlib/package.nix
+@@ -0,0 +1,37 @@
++{ lib
++, stdenv
++, fetchurl
++, autoreconfHook
++, guile
++, pkg-config
++, texinfo
++, lzlib
++}:
++
++stdenv.mkDerivation rec {
++  pname = "guile-lzlib";
++  version = "0.0.2";
++
++  src = fetchurl {
++    url = "https://notabug.org/guile-lzlib/guile-lzlib/archive/${version}.tar.gz";
++    hash = "sha256-hiPbd9RH57n/v8vCiDkOcGprGomxFx2u1gh0z+x+T4c=";
++  };
++
++  strictDeps = true;
++
++  nativeBuildInputs = [ autoreconfHook guile pkg-config texinfo ];
++  propagatedBuildInputs = [ guile lzlib ];
++
++  makeFlags = [ "GUILE_AUTO_COMPILE=0" ];
++
++  # tests fail on darwin
++  doCheck = !stdenv.isDarwin;
++
++  meta = with lib; {
++    description = "A GNU Guile library providing bindings to lzlib";
++    homepage = "https://notabug.org/guile-lzlib/guile-lzlib";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ foo-dogsquared ];
++    platforms = guile.meta.platforms;
++  };
++}
