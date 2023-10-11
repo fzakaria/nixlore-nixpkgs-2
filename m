@@ -1,27 +1,42 @@
-From: "PhilippWoelfel" <PhilippWoelfel@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdfstudio2023: init at 2023.0.3, pdfstudio2022: 2022.2.4 -> 2022.2.5, pdfstudio2021: 2021.2.1 -> 2022.2.2, pdfstudioviewer: 2022.2.4->2023.0
-Date: Wed, 11 Oct 2023 22:18:31 +0000
-Message-ID: <260355.rc1355838143@nixpkgs.nixlore.dev>
-In-Reply-To: <260355.rc1354338254@nixpkgs.nixlore.dev>
-References: <260355@nixpkgs.nixlore.dev> <260355.rc1354338254@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/12] llvmPackages.llvm: propagate deps to nativeCC in cross build
+Date: Wed, 11 Oct 2023 22:18:44 +0000
+Message-ID: <260543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260355#discussion_r1355838143
-X-GitHub-Login: PhilippWoelfel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260543
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/pdfstudio/default.nix b/pkgs/applications/misc/pdfstudio/default.nix
-> @@ -31,27 +31,23 @@ in
-> [...]
->      inherit desktopName pname program year;
-> -    version = "${year}.2.4";
-> +    version = "${year}.0.3";
->      longDescription = ''
->        PDF Studio Viewer is an easy to use, full-featured PDF editing software. This is the free edition. For the standard/pro edition, see the package pdfstudio.
->      '';
->      src = fetchurl {
->        url = "https://download.qoppa.com/pdfstudioviewer/PDFStudioViewer_linux64.deb";
+## Description of changes
 
-The link you gave is the one for the full version, packaged as `pdfstudio2023`, which needs payment and activation. The package `pdfstudioviewer` is intended for the free version. I don't know of any link for the pdfstudioviewer deb file that matches the URL schema of the full versions.
+Cross-compiling LLVM fails on Darwin because it cannot link libc++abi. This is because the native compiler’s dependencies are not propagated as expected. This PR propagates them manually for nativeCC when cross-compiling.
+
+Note that x86_64-darwin to aarch64-darwin cross can be tested on master, but aarch64-darwin to x86_64-darwin cross requires #256590.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/260543
+base-commit: 5e4c2ada4fcd54b99d56d7bd62f384511a7e2593
