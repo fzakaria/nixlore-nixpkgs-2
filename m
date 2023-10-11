@@ -1,41 +1,57 @@
-From: "meain" <meain@users.noreply.github.com>
+From: "Abin Simon" <mail@meain.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wsl: init at 4.5.0
-Date: Wed, 11 Oct 2023 08:07:04 +0000
-Message-ID: <260388@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wsl: init at 4.5.0
+Date: Wed, 11 Oct 2023 08:07:05 +0000
+Message-ID: <260388.patch.a93abc5f418c@nixpkgs.nixlore.dev>
+In-Reply-To: <260388@nixpkgs.nixlore.dev>
+References: <260388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260388/commits/a93abc5f418c489894215b4440b9695471163f3b
 X-GitHub-Login: meain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/bombsimon/wsl
-Golang Whitespace Linter - Forces you to use empty lines!
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260388
-base-commit: cce86e16b04658084421523cd84d0ce9e76b32bb
+ pkgs/by-name/ws/wsl/package.nix | 32 ++++++++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+ create mode 100644 pkgs/by-name/ws/wsl/package.nix
+
+diff --git a/pkgs/by-name/ws/wsl/package.nix b/pkgs/by-name/ws/wsl/package.nix
+new file mode 100644
+index 000000000000..3784cc6649a4
+--- /dev/null
++++ b/pkgs/by-name/ws/wsl/package.nix
+@@ -0,0 +1,32 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++}:
++
++buildGoModule rec {
++  pname = "wsl";
++  version = "4.5.0";
++
++  src = fetchFromGitHub {
++    owner = "bombsimon";
++    repo = "wsl";
++    rev = "v${version}";
++    hash = "sha256-oyTDfYQ+kEfpGUVCB3C1Nkm7f1Udd9+0yw9efy9ijdU=";
++  };
++
++  vendorHash = "sha256-UnfM+KMHw2EPrjnj03RVv3T3wAk/G8f+spg3Vo9tn/4=";
++
++  ldflags = [
++    "-s"
++    "-w"
++  ];
++
++  meta = {
++    description = "Whitespace Linter - Forces you to use empty lines";
++    homepage = "https://github.com/bombsimon/wsl";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ meain ];
++    mainProgram = "wsl";
++  };
++}
