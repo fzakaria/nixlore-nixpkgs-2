@@ -1,21 +1,32 @@
-From: "bbenne10" <bbenne10@users.noreply.github.com>
+From: "Schweber" <Schweber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ronin: 2.0.4 -> 2.0.5
-Date: Wed, 11 Oct 2023 12:23:09 +0000
-Message-ID: <260214.r1671047271@nixpkgs.nixlore.dev>
-In-Reply-To: <260214@nixpkgs.nixlore.dev>
-References: <260214@nixpkgs.nixlore.dev>
+Subject: Kitty-0.30.1/lib/kitty/terminfo: command not found
+Date: Wed, 11 Oct 2023 12:24:53 +0000
+Message-ID: <260427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260214#pullrequestreview-1671047271
-X-GitHub-Login: bbenne10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260427
+X-GitHub-Login: Schweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+### Describe the bug
+Since upgrading from 0.28.1 to 0.30.1 i get this error when invoking sudo. With 0.28.1 and other terminal emulators everthing works as expected.
 
-This LGTM.
+```
+~  sudo -i                                                                                                                                      
+doas (sperber@nixos) password:
+doas: TERMINFO=/nix/store/444jzask4nm2i9vgih417mnfwlzzvd9i-kitty-0.30.1/lib/kitty/terminfo: command not found
+```
 
-I don't really know how Ruby handles the distinction between libraries and applications in nixpkgs at all, so I don't really have an opinion on this as a whole.
+### Notify maintainers
 
-Reviewed-by: bbenne10 <bbenne10@users.noreply.github.com>
+@tex @rvolosatovs @Luflosi @adamcstephens 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+This yields no output. I am on NixOS 23.05.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/260427
