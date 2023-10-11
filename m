@@ -1,15 +1,19 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "pokon548" <pokon548@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-runner: 2.309.0 -> 2.310.0
-Date: Wed, 11 Oct 2023 00:17:20 +0000
-Message-ID: <260049.closed.1696983440@nixpkgs.nixlore.dev>
-In-Reply-To: <260049@nixpkgs.nixlore.dev>
-References: <260049@nixpkgs.nixlore.dev>
+Subject: Re: rustdesk: can not display any CJK characters on GNOME wayland
+Date: Wed, 11 Oct 2023 01:28:10 +0000
+Message-ID: <259890.c1756595573@nixpkgs.nixlore.dev>
+In-Reply-To: <259890@nixpkgs.nixlore.dev>
+References: <259890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260049
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259890#issuecomment-1756595573
+X-GitHub-Login: pokon548
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> I had `noto-fonts-cjk` installed in my system, if I remove it I get the same results as you. (I assume this is not the issue but I will mention it just in case)
+
+After adding `noto-fonts-cjk`, it indeed solve my problem! But that's weird, it should also read CJK fonts from `noto-fonts` package (I only have `noto-fonts` on my system before to provide CJK fonts). 
+
+Maybe we should adding `noto-fonts-cjk` as a dependency for this package?
