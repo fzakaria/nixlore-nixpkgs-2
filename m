@@ -1,31 +1,38 @@
-From: "Rob" <86313040+robert-manchester@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] duckdb: disable non-deterministic test_connection_interrupt
-Date: Wed, 11 Oct 2023 11:56:56 +0000
-Message-ID: <260423.patch.806f4b63c021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] duckdb: 0.9.0 -> 0.9.1
+Date: Wed, 11 Oct 2023 11:58:20 +0000
+Message-ID: <260423.c1757536431@nixpkgs.nixlore.dev>
 In-Reply-To: <260423@nixpkgs.nixlore.dev>
 References: <260423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260423/commits/806f4b63c021d62bb12200f2f2f907072b355cd2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260423#issuecomment-1757536431
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/duckdb/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/duckdb/default.nix b/pkgs/development/python-modules/duckdb/default.nix
-index 37ddad2cd045..5ff995684992 100644
---- a/pkgs/development/python-modules/duckdb/default.nix
-+++ b/pkgs/development/python-modules/duckdb/default.nix
-@@ -56,6 +56,8 @@ buildPythonPackage rec {
-   disabledTests = [
-     # tries to make http request
-     "test_install_non_existent_extension"
-+    # test is racy and interrupt can be delivered before or after target point
-+    "test_connection_interrupt"
-   ];
- 
-   preCheck = ''
+  20 packages built:
+
+- duckdb
+- mycli
+- mycli.dist
+- python310Packages.duckdb
+- python310Packages.duckdb-engine
+- python310Packages.duckdb-engine.dist
+- python310Packages.duckdb.dist
+- python310Packages.ibis-framework
+- python310Packages.ibis-framework.dist
+- python310Packages.sqlglot
+- python310Packages.sqlglot.dist
+- python311Packages.duckdb
+- python311Packages.duckdb-engine
+- python311Packages.duckdb-engine.dist
+- python311Packages.duckdb.dist
+- python311Packages.ibis-framework
+- python311Packages.ibis-framework.dist
+- python311Packages.sqlglot
+- python311Packages.sqlglot.dist
+- sbclPackages.duckdb
