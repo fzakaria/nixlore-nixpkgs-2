@@ -1,92 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.pyiqvia: 2023.08.1 -> 2023.10.0
-Date: Wed, 11 Oct 2023 05:54:49 +0000
-Message-ID: <260368.patch.490f0c73792d@nixpkgs.nixlore.dev>
-In-Reply-To: <260368@nixpkgs.nixlore.dev>
-References: <260368@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.env-canada: 0.5.37 -> 0.6.0
+Date: Wed, 11 Oct 2023 05:55:08 +0000
+Message-ID: <260369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260368/commits/490f0c73792d2d926452e96b5bec9857683df178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260369
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: bachya/pyiqvia@refs/tags/2023.08.1...2023.10.0
+Diff: https://github.com/michaeldavie/env_canada/compare/refs/tags/v0.5.37...v0.6.0
 
-Changelog: https://github.com/bachya/pyiqvia/releases/tag/2023.10.0
+Changelog: https://github.com/michaeldavie/env_canada/blob/v0.6.0/CHANGELOG.md
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../python-modules/pyiqvia/default.nix        | 27 +++++++------------
- 1 file changed, 9 insertions(+), 18 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pyiqvia/default.nix b/pkgs/development/python-modules/pyiqvia/default.nix
-index 392595fbc082..de604737ace6 100644
---- a/pkgs/development/python-modules/pyiqvia/default.nix
-+++ b/pkgs/development/python-modules/pyiqvia/default.nix
-@@ -3,6 +3,7 @@
- , aiohttp
- , aresponses
- , backoff
-+, certifi
- , fetchFromGitHub
- , fetchpatch
- , poetry-core
-@@ -10,36 +11,23 @@
- , pytest-asyncio
- , pytestCheckHook
- , pythonOlder
-+, yarl
- }:
- 
- buildPythonPackage rec {
-   pname = "pyiqvia";
--  version = "2023.08.1";
-+  version = "2023.10.0";
-   format = "pyproject";
- 
--  disabled = pythonOlder "3.8";
-+  disabled = pythonOlder "3.9";
- 
-   src = fetchFromGitHub {
-     owner = "bachya";
--    repo = pname;
-+    repo = "pyiqvia";
-     rev = "refs/tags/${version}";
--    hash = "sha256-vPcb0mwREQri9FuYhWXihWSYnZ2ywBVujPMaNThTbVI=";
-+    hash = "sha256-8eTa2h+1QOL0T13+lg2OzvaQv6CYYKkviQb4J5KPsvM=";
-   };
- 
--  patches = [
--    # This patch removes references to setuptools and wheel that are no longer
--    # necessary and changes poetry to poetry-core, so that we don't need to add
--    # unnecessary nativeBuildInputs.
--    #
--    #   https://github.com/bachya/pyiqvia/pull/245
--    #
--    (fetchpatch {
--      name = "clean-up-build-dependencies.patch";
--      url = "https://github.com/bachya/pyiqvia/commit/760d5bd1f4d60f3a97f6ea9a9a57860f4be3abdd.patch";
--      hash = "sha256-RLRbHmaR2A8MNc96WHx0L8ccyygoBUaOulAuRJkFuUM=";
--    })
--  ];
--
-   nativeBuildInputs = [
-     poetry-core
-   ];
-@@ -47,6 +35,8 @@ buildPythonPackage rec {
-   propagatedBuildInputs = [
-     aiohttp
-     backoff
-+    certifi
-+    yarl
-   ];
- 
-   __darwinAllowLocalNetworking = true;
-@@ -75,6 +65,7 @@ buildPythonPackage rec {
-       https://flustar.com and more).
-     '';
-     homepage = "https://github.com/bachya/pyiqvia";
-+    changelog = "https://github.com/bachya/pyiqvia/releases/tag/${version}";
-     license = with licenses; [ mit ];
-     maintainers = with maintainers; [ fab ];
-   };
+GitHub: https://github.com/NixOS/nixpkgs/pull/260369
+base-commit: 0ccfba07f2a932647d6a7f7cc7ea82ee5313d934
