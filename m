@@ -1,15 +1,20 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cotp: 1.2.5 -> 1.3.0
-Date: Wed, 11 Oct 2023 16:09:16 +0000
-Message-ID: <260434.merged.1697040556@nixpkgs.nixlore.dev>
-In-Reply-To: <260434@nixpkgs.nixlore.dev>
-References: <260434@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] netbird: 0.23.6 -> 0.23.8
+Date: Wed, 11 Oct 2023 16:09:37 +0000
+Message-ID: <260474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260434
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260474
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 24cb6553899bb120218e88f6dca4865d823f9bf3.
+Bot-based backport to `release-23.05`, triggered by a label in #260452.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/260474
+base-commit: c6623c9b8c19caf86c88efae4b654651577bf706
