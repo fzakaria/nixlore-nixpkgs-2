@@ -1,48 +1,50 @@
 From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python310Packages.chex: 0.1.82 -> 0.1.83
-Date: Wed, 11 Oct 2023 05:16:05 +0000
-Message-ID: <260359.patch.d5497ec3b269@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python310Packages.jaxopt: 0.5.5 -> 0.8.1
+Date: Wed, 11 Oct 2023 05:16:06 +0000
+Message-ID: <260359.patch.cb7fb86ce338@nixpkgs.nixlore.dev>
 In-Reply-To: <260359@nixpkgs.nixlore.dev>
 References: <260359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260359/commits/d5497ec3b2698ed54367bd8159bf8712ab1c9d46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260359/commits/cb7fb86ce338c38ed3428034bdfcaebcc939b622
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/chex/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/jaxopt/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/chex/default.nix b/pkgs/development/python-modules/chex/default.nix
-index 7d7912ff0f45..047073587b26 100644
---- a/pkgs/development/python-modules/chex/default.nix
-+++ b/pkgs/development/python-modules/chex/default.nix
-@@ -15,7 +15,7 @@
+diff --git a/pkgs/development/python-modules/jaxopt/default.nix b/pkgs/development/python-modules/jaxopt/default.nix
+index 70d802019e3f..ff4743372a18 100644
+--- a/pkgs/development/python-modules/jaxopt/default.nix
++++ b/pkgs/development/python-modules/jaxopt/default.nix
+@@ -16,16 +16,16 @@
  
  buildPythonPackage rec {
-   pname = "chex";
--  version = "0.1.82";
-+  version = "0.1.83";
+   pname = "jaxopt";
+-  version = "0.5.5";
++  version = "0.8.1";
    format = "setuptools";
  
-   disabled = pythonOlder "3.9";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "deepmind";
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchFromGitHub {
+     owner = "google";
      repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-xBq22AaR2Tp1NSPefEyvCDeUYqRZlAf5LVHWo0luiXk=";
-+    hash = "sha256-iEachJf5NjOnkMWdP0aVQHWNPgUUBkMnzHKq3GP7t4w=";
+     rev = "refs/tags/${pname}-v${version}";
+-    hash = "sha256-WOsr/Dvguu9/qX6+LMlAKM3EANtYPtDu8Uo2157+bs0=";
++    hash = "sha256-5+GfRFzXyc1Ukp86NeK0qstTq9fkx+eDb4iXvxzRoKs=";
    };
  
    propagatedBuildInputs = [
-@@ -49,6 +49,7 @@ buildPythonPackage rec {
+@@ -60,6 +60,7 @@ buildPythonPackage rec {
    meta = with lib; {
-     description = "Chex is a library of utilities for helping to write reliable JAX code.";
-     homepage = "https://github.com/deepmind/chex";
-+    changelog = "https://github.com/google-deepmind/chex/releases/tag/v${version}";
+     homepage = "https://jaxopt.github.io";
+     description = "Hardware accelerated, batchable and differentiable optimizers in JAX";
++    changelog = "https://github.com/google/jaxopt/releases/tag/jaxopt-v${version}";
      license = licenses.asl20;
-     maintainers = with maintainers; [ ndl ];
+     maintainers = with maintainers; [ bcdarwin ];
    };
