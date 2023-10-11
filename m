@@ -1,15 +1,17 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] team-list.nix: add ocaml
-Date: Wed, 11 Oct 2023 15:51:49 +0000
-Message-ID: <260469.c1758003221@nixpkgs.nixlore.dev>
-In-Reply-To: <260469@nixpkgs.nixlore.dev>
-References: <260469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbird: 0.23.6 -> 0.23.8
+Date: Wed, 11 Oct 2023 15:52:11 +0000
+Message-ID: <260452.r1671700596@nixpkgs.nixlore.dev>
+In-Reply-To: <260452@nixpkgs.nixlore.dev>
+References: <260452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260469#issuecomment-1758003221
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260452#pullrequestreview-1671700596
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @NixOS/ocaml
+Approved.
+
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>
