@@ -1,18 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "eitau" <eitau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: add more compressMimeTypes
-Date: Tue, 10 Oct 2023 19:35:33 +0000
-Message-ID: <245500.c1756103796@nixpkgs.nixlore.dev>
-In-Reply-To: <245500@nixpkgs.nixlore.dev>
-References: <245500@nixpkgs.nixlore.dev>
+Subject: Re: [xmrig] `*** buffer overflow detected ***: terminated` on recent NixOS
+Date: Wed, 11 Oct 2023 11:35:20 +0000
+Message-ID: <245534.c1757484842@nixpkgs.nixlore.dev>
+In-Reply-To: <245534@nixpkgs.nixlore.dev>
+References: <245534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245500#issuecomment-1756103796
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245534#issuecomment-1757484842
+X-GitHub-Login: eitau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For compression to work correctly, need to update nginx mime-types (update mailpcap or add media-types package). Or use custom mime-types, example:
-```
-  services.nginx.defaultMimeTypes - "/etc/nginx/custom-myme.types"
-```
+@ratsclub I'm incredibly sorry that I haven't respond earlier here and in #250775. I'm not that active on GitHub and it logged me out. I'll redirect notifications to an unbloated email inbox so this'll never happen again.
