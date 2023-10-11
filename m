@@ -1,41 +1,103 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.pdbfixer: init at 1.9
-Date: Wed, 11 Oct 2023 15:20:51 +0000
-Message-ID: <260460@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.pdbfixer: init at 1.9
+Date: Wed, 11 Oct 2023 15:20:52 +0000
+Message-ID: <260460.patch.de8aa0640b5a@nixpkgs.nixlore.dev>
+In-Reply-To: <260460@nixpkgs.nixlore.dev>
+References: <260460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260460
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260460/commits/de8aa0640b5a90d2726403ce612ac5bc6c3e7992
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-PDBFixer is an easy to use application for fixing problems in Protein Data Bank files in preparation for simulating them.
-https://github.com/openmm/pdbfixer
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260460
-base-commit: 91ac36c5b7a1ca134e066e7aded243951ca355a7
+ .../python-modules/pdbfixer/default.nix       | 64 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 66 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pdbfixer/default.nix
+
+diff --git a/pkgs/development/python-modules/pdbfixer/default.nix b/pkgs/development/python-modules/pdbfixer/default.nix
+new file mode 100644
+index 000000000000..9b0f0bfe86aa
+--- /dev/null
++++ b/pkgs/development/python-modules/pdbfixer/default.nix
+@@ -0,0 +1,64 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, setuptools
++, wheel
++, numpy
++, openmm
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "pdbfixer";
++  version = "1.9";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "openmm";
++    repo = "pdbfixer";
++    rev = version;
++    hash = "sha256-ZXQWdNQyoVgjpZj/Wimcfwcbxk3CIvg3n5S1glNYUP4=";
++  };
++
++  nativeBuildInputs = [
++    setuptools
++    wheel
++  ];
++
++  propagatedBuildInputs = [
++    numpy
++    openmm
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  preCheck = ''
++    export PATH=$out/bin:$PATH
++  '';
++
++  disabledTests = [
++    # require network access
++    "test_build_and_simulate"
++    "test_mutate_1"
++    "test_mutate_2"
++    "test_mutate_3_fails"
++    "test_mutate_4_fails"
++    "test_mutate_5_fails"
++    "test_mutate_multiple_copies_of_chain_A"
++    "test_pdbid"
++    "test_url"
++  ];
++
++  pythonImportsCheck = [ "pdbfixer" ];
++
++  meta = with lib; {
++    description = "PDBFixer fixes problems in PDB files";
++    homepage = "https://github.com/openmm/pdbfixer";
++    changelog = "https://github.com/openmm/pdbfixer/releases/tag/${src.rev}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ natsukium ];
++    mainProgram = "pdbfixer";
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6e845f54927d..e826cd6c78a1 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8753,6 +8753,8 @@ self: super: with self; {
+ 
+   pdb2pqr = callPackage ../development/python-modules/pdb2pqr { };
+ 
++  pdbfixer = callPackage ../development/python-modules/pdbfixer { };
++
+   pdf2docx = callPackage ../development/python-modules/pdf2docx { };
+ 
+   pdf2image = callPackage ../development/python-modules/pdf2image { };
