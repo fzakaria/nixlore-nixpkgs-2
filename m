@@ -1,65 +1,40 @@
-From: "Matthieu Coudron" <886074+teto@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pulumiPackages.pulumi-azure-native: 1.92 -> 2.11
-Date: Wed, 11 Oct 2023 15:04:08 +0000
-Message-ID: <260456.patch.7f8f7145fa3b@nixpkgs.nixlore.dev>
-In-Reply-To: <260456@nixpkgs.nixlore.dev>
-References: <260456@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Mupdf updates
+Date: Wed, 11 Oct 2023 15:07:51 +0000
+Message-ID: <260457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260456/commits/7f8f7145fa3b2fc8e4a1ec7f7489b66d7b173bb2
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260457
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In this specific case, I see multiple required changes:
+## Description of changes
 
-    The ldflags for version are missing a v2: github.com/pulumi/pulumi-azure-native/v2/provider/pkg/version.Version, plus the version value is now without a leading v
-    Schema generation now takes the version as argument (pulumi/pulumi-azure-native@9136030/Makefile#L258)
+Closes https://github.com/NixOS/nixpkgs/pull/258123
 
-The latter is a bit unfortunate, because mkPulumiPackage currently assumes all packages are built in a similar way:
+## Things done
 
-largely done by @trundle.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../pulumi-packages/pulumi-azure-native.nix   | 23 +++++++++++++++----
- 1 file changed, 19 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/tools/admin/pulumi-packages/pulumi-azure-native.nix b/pkgs/tools/admin/pulumi-packages/pulumi-azure-native.nix
-index 5dcd156d555b..74d9bb28a501 100644
---- a/pkgs/tools/admin/pulumi-packages/pulumi-azure-native.nix
-+++ b/pkgs/tools/admin/pulumi-packages/pulumi-azure-native.nix
-@@ -4,15 +4,30 @@
- mkPulumiPackage rec {
-   owner = "pulumi";
-   repo = "pulumi-azure-native";
--  version = "1.92.0";
-+  version = "2.11.0";
-   rev = "v${version}";
--  hash = "sha256-eSHD7ckiHJJoqJFeSlwxl063QRRTtiWdpu1m9OVRhoA=";
--  vendorHash = "sha256-DI92fCe8HPwjERkBVlOebZpvCreq9850OeERDkiayz8=";
-+  hash = "sha256-qz/dCQR4BV+noJj7WPGuzDNMaR7I/D01F7FfvxU8z28=";
-+  vendorHash = "sha256-SICms1JJk8Q10XWC69bw/RXsIPL43l1s+Aqy+cLOwRI=";
-   cmdGen = "pulumi-gen-azure-native";
-   cmdRes = "pulumi-resource-azure-native";
-   extraLdflags = [
--    "-X github.com/pulumi/${repo}/provider/pkg/version.Version=v${version}"
-+    "-X github.com/pulumi/${repo}/v2/provider/pkg/version.Version=${version}"
-   ];
-+  postConfigure = ''
-+    pushd ..
-+
-+    chmod +w . provider/cmd/${cmdRes} sdk/
-+    chmod -R +w reports/ versions/
-+    mkdir bin
-+    ${cmdGen} schema ${version}
-+
-+    cp bin/schema-full.json provider/cmd/${cmdRes}
-+    cp bin/metadata-compact.json provider/cmd/${cmdRes}
-+
-+    popd
-+
-+    VERSION=v${version} go generate cmd/${cmdRes}/main.go
-+  '';
-   fetchSubmodules = true;
-   __darwinAllowLocalNetworking = true;
-   meta = with lib; {
+GitHub: https://github.com/NixOS/nixpkgs/pull/260457
+base-commit: 630f45884e88ee1dba9eb0c4dd31e0cc4bebb175
