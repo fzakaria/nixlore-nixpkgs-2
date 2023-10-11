@@ -1,29 +1,29 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/13] python311Packages.cle: update disabled
-Date: Wed, 11 Oct 2023 20:38:14 +0000
-Message-ID: <260531.patch.5338fc890612@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/13] python311Packages.angr: update disabled
+Date: Wed, 11 Oct 2023 20:38:15 +0000
+Message-ID: <260531.patch.8fb2cff428eb@nixpkgs.nixlore.dev>
 In-Reply-To: <260531@nixpkgs.nixlore.dev>
 References: <260531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260531/commits/5338fc8906120dbadb65571df36a9bfa9114ba3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260531/commits/8fb2cff428ebe0d6d1cce69c439daf2448b4d364
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cle/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/angr/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cle/default.nix b/pkgs/development/python-modules/cle/default.nix
-index 0af013c0ae5c..65327f9c20fa 100644
---- a/pkgs/development/python-modules/cle/default.nix
-+++ b/pkgs/development/python-modules/cle/default.nix
-@@ -30,13 +30,13 @@ in
+diff --git a/pkgs/development/python-modules/angr/default.nix b/pkgs/development/python-modules/angr/default.nix
+index dddb37d5471c..0732f18b1bb5 100644
+--- a/pkgs/development/python-modules/angr/default.nix
++++ b/pkgs/development/python-modules/angr/default.nix
+@@ -33,13 +33,13 @@
  buildPythonPackage rec {
-   pname = "cle";
-   inherit version;
+   pname = "angr";
+   version = "9.2.72";
 -  format = "pyproject";
 +  pyproject = true;
  
@@ -31,9 +31,10 @@ index 0af013c0ae5c..65327f9c20fa 100644
 +  disabled = pythonOlder "3.11";
  
    src = fetchFromGitHub {
-     owner = "angr";
+-    owner = pname;
 -    repo = pname;
-+    repo = "cle";
++    owner = "angr";
++    repo = "angr";
      rev = "refs/tags/v${version}";
-     hash = "sha256-Zmontxj0RdFrVh0v2209TSpyoEe3jJsS/WvR6h1HE10=";
+     hash = "sha256-k36RT6E9Ye5F3dmTWS17D2/k3maXOlHhW6ygklolWjY=";
    };
