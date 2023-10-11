@@ -1,17 +1,17 @@
-From: "holymonson" <holymonson@users.noreply.github.com>
+From: "zeuner" <zeuner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minimal-bootstrap.coreutils-musl: change pname to not break `nix-env`
-Date: Wed, 11 Oct 2023 08:22:42 +0000
-Message-ID: <259934.c1757105706@nixpkgs.nixlore.dev>
-In-Reply-To: <259934@nixpkgs.nixlore.dev>
-References: <259934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] minetest-mapserver: init at 4.7.0
+Date: Wed, 11 Oct 2023 10:17:17 +0000
+Message-ID: <259915.c1757334342@nixpkgs.nixlore.dev>
+In-Reply-To: <259915@nixpkgs.nixlore.dev>
+References: <259915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259934#issuecomment-1757105706
-X-GitHub-Login: holymonson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259915#issuecomment-1757334342
+X-GitHub-Login: zeuner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So prefix with bootstrap-
+> Could you squash your lastest commit with the commit introducing the software (in order to only have 2 commits)?
 
-This will be better, but IMHO the best way is completely hidden from all-packages.nix. I'm not sure if it will interfere your work, merely hoping to prevent normal users messing up with bootstrap.
+Of course!
