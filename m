@@ -1,46 +1,29 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.{torch,torch-bin}: 2.0.1 -> 2.1.1
-Date: Wed, 11 Oct 2023 10:13:54 +0000
-Message-ID: <259068.c1757329234@nixpkgs.nixlore.dev>
-In-Reply-To: <259068@nixpkgs.nixlore.dev>
-References: <259068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/paperless: fix start with latest systemd
+Date: Wed, 11 Oct 2023 10:52:46 +0000
+Message-ID: <259056.rc1354706512@nixpkgs.nixlore.dev>
+In-Reply-To: <259056.rc1354410341@nixpkgs.nixlore.dev>
+References: <259056@nixpkgs.nixlore.dev> <259056.rc1354410341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259068#issuecomment-1757329234
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259056#discussion_r1354706512
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is a very strange bug that occurs in packages that depend on `torch`.
-The packages that rely on `setuptools/test.py` now fail this way:
-```
-Executing pythonImportsCheckPhase
-Check whether the following modules can be imported: clip
-setuptoolsCheckPhase
-Executing setuptoolsCheckPhase
-setup.py:3: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
-  import pkg_resources
-running test
-WARNING: Testing via this command is deprecated and will be removed in a future version. Users looking for a generic test entry point independent of test runner are encouraged to use tox.
-/nix/store/4d9fqsbh5gb8fqhwcqd9cjkd9icrzqds-python3.10-setuptools-68.0.0/lib/python3.10/site-packages/setuptools/command/test.py:194: _DeprecatedInstaller: setuptools.installer and fetch_build_eggs are deprecated.
-!!
+> diff --git a/nixos/tests/paperless.nix b/nixos/tests/paperless.nix
+> @@ -2,65 +2,88 @@ import ./make-test-python.nix ({ lib, ... }: {
+> [...]
+> +            ensurePermissions = { "DATABASE \"paperless\"" = "ALL PRIVILEGES"; };
+> +          }
+> +        ];
+> +      };
+> +      services.paperless.extraConfig = {
+> +        PAPERLESS_DBHOST = "/run/postgresql";
+> +      };
+> +    };
 
-        ********************************************************************************
-        Requirements should be satisfied by a PEP 517 installer.
-        If you are using pip, you can try `pip install --use-pep517`.
-        ********************************************************************************
+Note that nix.dev is an opinionated guide; there is no broader consensus on `rec` that I'm aware of. What I believe everyone can agree with though is that `rec` can be confusing when used in expressions that can be overridden such as mkDerivation but, while an alternative exists, it has performance drawbacks, so even there isn't a clear-cut reason to avoid rec. This isn't the case here however.
 
-!!
-  ir_d = dist.fetch_build_eggs(dist.install_requires)
-/nix/store/pzf6dnxg8gf04xazzjdwarm7s03cbrgz-python3-3.10.12/bin/python3.10: No module named pip
-error: Command '['/nix/store/pzf6dnxg8gf04xazzjdwarm7s03cbrgz-python3-3.10.12/bin/python3.10', '-m', 'pip', '--disable-pip-version-check', 'wheel', '--no-deps', '-w', '/build/tmpytzwa112', '--quiet', 'fsspec']' returned non-zero exit status 1.
-```
-
-I tracked down what made this happen. The sole change of torch version is responsible for that.
-I mean, only changing the `version` and the `hash` of `torch` leads to this errors.
-No other changes were made in the dependencies or anything else...
-
-This is why we have several breakages.
-
-PS: btw, `setuptools/test.py` seems to be deprecated.
+I personally think a rec is easier to read in many cases but I'm not totally against patterns like this; it just stood out as a bit weird to me.
