@@ -1,124 +1,40 @@
-From: "Nianqing Yao" <imbearchild@outlook.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] incus: init at 0.1
-Date: Wed, 11 Oct 2023 03:44:21 +0000
-Message-ID: <260344.patch.a8b796bdf53b@nixpkgs.nixlore.dev>
-In-Reply-To: <260344@nixpkgs.nixlore.dev>
-References: <260344@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python311Packages.pysmartdl: rename from pySmartDL
+Date: Wed, 11 Oct 2023 03:45:13 +0000
+Message-ID: <260345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260344/commits/a8b796bdf53b5194dd3363be19dc05eeaa34697e
-X-GitHub-Login: ImBearChild
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260345
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/in/incus/package.nix | 87 +++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix   |  2 +
- 2 files changed, 89 insertions(+)
- create mode 100644 pkgs/by-name/in/incus/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/in/incus/package.nix b/pkgs/by-name/in/incus/package.nix
-new file mode 100644
-index 000000000000..ab8a1f10f98c
---- /dev/null
-+++ b/pkgs/by-name/in/incus/package.nix
-@@ -0,0 +1,87 @@
-+{
-+  lib,
-+  hwdata,
-+  pkg-config,
-+  lxc,
-+  buildGoModule,
-+  fetchurl,
-+  acl,
-+  libcap,
-+  cowsql,
-+  raft-canonical,
-+  sqlite,
-+  udev,
-+  installShellFiles,
-+  nixosTests,
-+  gitUpdater,
-+  callPackage,
-+}:
-+buildGoModule rec {
-+  pname = "incus";
-+  version = "0.1";
-+
-+  src = fetchurl {
-+    url = "https://github.com/lxc/incus/releases/download/incus-${version}/incus-${version}.tar.gz";
-+    hash = "sha256-dxtvQ442n3Keqqbf2TjxTcyN4J28naI8fIDG0U8CZTs=";
-+  };
-+
-+  vendorHash = null;
-+
-+  postPatch = ''
-+    substituteInPlace internal/usbid/load.go \
-+      --replace "/usr/share/misc/usb.ids" "${hwdata}/share/hwdata/usb.ids"
-+  '';
-+
-+  excludedPackages = ["test" "incus/internal/server/db/generate" "incus-agent" "incus-migrate" "cmd/lxd-to-incus"];
-+
-+  nativeBuildInputs = [installShellFiles pkg-config];
-+  buildInputs = [
-+    lxc
-+    acl
-+    libcap
-+    cowsql.dev
-+    raft-canonical.dev
-+    sqlite
-+    udev.dev
-+  ];
-+
-+  ldflags = ["-s" "-w"];
-+  tags = ["libsqlite3"];
-+
-+  # required for go-dqlite. See: https://github.com/canonical/lxd/pull/8939
-+  preBuild = ''
-+    export CGO_LDFLAGS_ALLOW="(-Wl,-wrap,pthread_create)|(-Wl,-z,now)"
-+  '';
-+
-+  # build static binaries: https://github.com/canonical/lxd/blob/6fd175c45e65cd475d198db69d6528e489733e19/Makefile#L43-L51
-+  postBuild = ''
-+    make incus-agent incus-migrate
-+  '';
-+
-+  preCheck = let
-+    skippedTests = [
-+      "TestValidateConfig"
-+      "TestConvertNetworkConfig"
-+      "TestConvertStorageConfig"
-+      "TestSnapshotCommon"
-+      "TestContainerTestSuite"
-+    ];
-+  # Disable tests requiring local operations
-+  in ''
-+    buildFlagsArray+=("-run" "[^(${builtins.concatStringsSep "|" skippedTests})]")
-+  '';
-+
-+  postInstall = ''
-+    installShellCompletion --bash --name incus ./scripts/bash/incus
-+  '';
-+
-+  meta = with lib; {
-+    description = "A modern, secure and powerful system container and virtual machine manager.";
-+    homepage = "https://linuxcontainers.org/incus/introduction/";
-+    changelog = "https://github.com/lxc/incus/releases/tag/incus-${version}";
-+    license = licenses.asl20;
-+    maintainers = with lib.maintainers; [ imbearchild ];
-+    mainProgram = "incus";
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index be0b5ee1f1c6..f7367f3de2b0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -42121,4 +42121,6 @@ with pkgs;
-   code-maat = callPackage ../development/tools/code-maat {};
- 
-   cowsql = callPackage ../by-name/co/cowsql/package.nix { };
-+
-+  incus = callPackage ../by-name/in/incus/package.nix { };
- }
+part of #245383
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/260345
+base-commit: 36aa2d9072233ff2a27f8643a3b64b42a7a079a3
