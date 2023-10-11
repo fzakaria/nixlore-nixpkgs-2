@@ -1,77 +1,176 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] python311Packages.certauth: disable tests which requires network access
-Date: Wed, 11 Oct 2023 19:02:11 +0000
-Message-ID: <260512.patch.ad2ab5bd6098@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] python311Packages.dns-lexicon: 3.14.0 -> 3.16.0
+Date: Wed, 11 Oct 2023 19:02:12 +0000
+Message-ID: <260512.patch.1e4cde941e11@nixpkgs.nixlore.dev>
 In-Reply-To: <260512@nixpkgs.nixlore.dev>
 References: <260512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260512/commits/ad2ab5bd6098f0b2aaf2b487aa1010d4bd794f88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260512/commits/1e4cde941e11fe6a0447414f692a8815d8d3adbc
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/certauth/default.nix       | 27 ++++++++++++++++---
- 1 file changed, 23 insertions(+), 4 deletions(-)
+Diff: https://github.com/Analogj/lexicon/compare/refs/tags/v3.16.0...v3.16.0
 
-diff --git a/pkgs/development/python-modules/certauth/default.nix b/pkgs/development/python-modules/certauth/default.nix
-index b789fe5d16f8..04a4637bafc9 100644
---- a/pkgs/development/python-modules/certauth/default.nix
-+++ b/pkgs/development/python-modules/certauth/default.nix
-@@ -4,20 +4,29 @@
- , pyopenssl
- , tldextract
- , pytestCheckHook
--, pytest-cov
+Changelog: https://github.com/AnalogJ/lexicon/blob/v3.16.0/CHANGELOG.md
+---
+ .../python-modules/dns-lexicon/default.nix    | 100 ++++++++++++------
+ 1 file changed, 67 insertions(+), 33 deletions(-)
+
+diff --git a/pkgs/development/python-modules/dns-lexicon/default.nix b/pkgs/development/python-modules/dns-lexicon/default.nix
+index bef030ca604d..e8763988fdb9 100644
+--- a/pkgs/development/python-modules/dns-lexicon/default.nix
++++ b/pkgs/development/python-modules/dns-lexicon/default.nix
+@@ -1,62 +1,88 @@
+-{ buildPythonPackage
+-, fetchFromGitHub
+-, poetry-core
++{ lib
+ , beautifulsoup4
++, boto3
++, buildPythonPackage
+ , cryptography
++, dnspython
++, fetchFromGitHub
+ , importlib-metadata
++, localzone
++, oci
++, poetry-core
++, pyotp
++, pytest-vcr
++, pytestCheckHook
 +, pythonOlder
+ , pyyaml
+ , requests
+-, tldextract
+-, pytestCheckHook
+-, pytest-vcr
+-# Optional depedencies
+-, boto3
+-, localzone
+ , softlayer
++, tldextract
+ , zeep
+-, dnspython
+-, oci
+-, lib
  }:
  
  buildPythonPackage rec {
-   pname = "certauth";
-   version = "1.3.0";
-+  format = "setuptools";
+   pname = "dns_lexicon";
+-  version = "3.14.1";
+-  format = "pyproject";
++  version = "3.16.0";
++  pyproject = true;
 +
-+  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
  
    src = fetchFromGitHub {
-     owner = "ikreymer";
-     repo = "certauth";
--    rev = "ad2bae5d40a9e45519fc1f2cd7678174bbc55b3d"; # Repo has no git tags
-+    # Repo has no git tags, https://github.com/ikreymer/certauth/issues/15
-+    rev = "ad2bae5d40a9e45519fc1f2cd7678174bbc55b3d";
-     hash = "sha256-Rso5N0jb9k7bdorjPIUMNiZZPnzwbkxFNiTpsJ9pco0=";
+     owner = "Analogj";
+     repo = "lexicon";
+-    rev = "v${version}";
+-    hash = "sha256-flK2G9mdUWMUACQPo6TqYZ388EacIqkq//tCzUS+Eo8=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-GUYsTZPvsqGemViSqgEvYhyjTEut42akMq2ZK2P1fX0=";
    };
  
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace "--cov certauth " ""
-+  '';
-+
-   propagatedBuildInputs = [
-     pyopenssl
-     tldextract
-@@ -25,10 +34,20 @@ buildPythonPackage rec {
+-  nativeBuildInputs = [ poetry-core ];
+-
+-  nativeCheckInputs = [
+-    pytestCheckHook
+-    pytest-vcr
+-  ] ++ passthru.optional-dependencies.full;
++  nativeBuildInputs = [
++    poetry-core
++  ];
  
-   nativeCheckInputs = [
-     pytestCheckHook
--    pytest-cov
+   propagatedBuildInputs = [
+     beautifulsoup4
+     cryptography
+-    importlib-metadata
++    pyotp
+     pyyaml
+     requests
+     tldextract
++  ] ++ lib.optionals (pythonOlder "3.10") [
++    importlib-metadata
    ];
  
--  pythonImportsCheck = [ "certauth" ];
-+  pythonImportsCheck = [
-+    "certauth"
-+  ];
+   passthru.optional-dependencies = {
+-    route53 = [ boto3 ];
+-    localzone = [ localzone ];
+-    softlayer = [ softlayer ];
+-    ddns = [ dnspython ];
+-    duckdns = [ dnspython ];
+-    oci = [ oci ];
+-    full = [ boto3 localzone softlayer zeep dnspython oci ];
++    route53 = [
++      boto3
++    ];
++    localzone = [
++      localzone
++    ];
++    softlayer = [
++      softlayer
++    ];
++    ddns = [
++      dnspython
++    ];
++    duckdns = [
++      dnspython
++    ];
++    oci = [
++      oci
++    ];
++    full = [
++      boto3
++      dnspython
++      localzone
++      oci
++      softlayer
++      zeep
++    ];
+   };
+ 
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-vcr
++  ] ++ passthru.optional-dependencies.full;
 +
+   pytestFlagsArray = [
+     "tests/"
+   ];
+@@ -64,11 +90,20 @@ buildPythonPackage rec {
+   disabledTestPaths = [
+     # Needs network access
+     "tests/providers/test_auto.py"
+-
+     # Needs network access (and an API token)
+     "tests/providers/test_namecheap.py"
+   ];
+ 
 +  disabledTests = [
 +    # Tests want to download Public Suffix List
-+    "test_file_wildcard"
-+    "test_file_wildcard_subdomains"
-+    "test_in_mem_parent_wildcard_cert"
-+    "test_in_mem_parent_wildcard_cert_at_tld"
-+    "test_in_mem_parent_wildcard_cert_2"
++    "test_client_legacy_init"
++    "test_client_basic_init"
++    "test_client_init"
++    "test_client_parse_env"
++    "test_missing"
++    "action_is_correctly"
 +  ];
- 
-   meta = with lib; {
-     description = "Simple CertificateAuthority and host certificate creation, useful for man-in-the-middle HTTPS proxy";
++
+   pythonImportsCheck = [
+     "lexicon"
+   ];
+@@ -77,8 +112,7 @@ buildPythonPackage rec {
+     description = "Manipulate DNS records on various DNS providers in a standardized way";
+     homepage = "https://github.com/AnalogJ/lexicon";
+     changelog = "https://github.com/AnalogJ/lexicon/blob/v${version}/CHANGELOG.md";
+-    maintainers = with maintainers; [ aviallon ];
+     license = with licenses; [ mit ];
++    maintainers = with maintainers; [ aviallon ];
+   };
+-
+ }
