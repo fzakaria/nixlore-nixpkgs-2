@@ -1,54 +1,59 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] guile: enable crypt on linux
-Date: Wed, 11 Oct 2023 13:59:20 +0000
-Message-ID: <260442@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] guile: enable crypt on linux
+Date: Wed, 11 Oct 2023 13:59:21 +0000
+Message-ID: <260442.patch.8d584acc7ee8@nixpkgs.nixlore.dev>
+In-Reply-To: <260442@nixpkgs.nixlore.dev>
+References: <260442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260442/commits/8d584acc7ee85b0fa0e588d27c757b0e74a40293
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The `crypt` procedure is absent on Linux, but not on Darwin. Adding `libxcrypt` fixes the issue.
-
-Before:
-```scheme
-scheme@(guile-user)> (crypt "alice" "$6$abc")
-;;; <stdin>:1:1: warning: possibly unbound variable `crypt'
-ice-9/boot-9.scm:1685:16: In procedure raise-exception:
-Unbound variable: crypt
-
-Entering a new prompt.  Type `,bt' for a backtrace or `,q' to continue.
-```
-After:
-```scheme
-scheme@(guile-user)> (crypt "alice" "$6$abc")
-$1 = "$6$abc$PSCnDzJvX3TdJuKnLrLVtypBN0E60eEcik2dkLQZWWdcfyjubLYcKSSreSsluNsg1ecLSPpdnCS/jNWMorrf2."
-```
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260442
-base-commit: 6f2581d35cdf00ee35bcfb90017eccb248854549
+ pkgs/development/interpreters/guile/3.0.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/interpreters/guile/3.0.nix b/pkgs/development/interpreters/guile/3.0.nix
+index 0708fb3d2974..7b45ba50dedf 100644
+--- a/pkgs/development/interpreters/guile/3.0.nix
++++ b/pkgs/development/interpreters/guile/3.0.nix
+@@ -10,6 +10,7 @@
+ , libffi
+ , libtool
+ , libunistring
++, libxcrypt
+ , makeWrapper
+ , pkg-config
+ , pkgsBuildBuild
+@@ -48,6 +49,8 @@ builder rec {
+     libtool
+     libunistring
+     readline
++  ] ++ lib.optionals stdenv.isLinux [
++    libxcrypt
+   ];
+   propagatedBuildInputs = [
+     boehmgc
+@@ -59,6 +62,8 @@ builder rec {
+     # flags, see below.
+     libtool
+     libunistring
++  ] ++ lib.optionals stdenv.isLinux [
++    libxcrypt
+   ];
+ 
+   # According to
+@@ -114,8 +119,9 @@ builder rec {
+   + ''
+     sed -i "$out/lib/pkgconfig/guile"-*.pc    \
+         -e "s|-lunistring|-L${libunistring}/lib -lunistring|g ;
+-            s|^Cflags:\(.*\)$|Cflags: -I${libunistring.dev}/include \1|g ;
+             s|-lltdl|-L${libtool.lib}/lib -lltdl|g ;
++            s|-lcrypt|-L${libxcrypt}/lib -lcrypt|g ;
++            s|^Cflags:\(.*\)$|Cflags: -I${libunistring.dev}/include \1|g ;
+             s|includedir=$out|includedir=$dev|g
+             "
+     '';
