@@ -1,67 +1,29 @@
-From: "Adam Stephens" <adam@valkor.net>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] river-bnf: init at unstable-2023-10-10
-Date: Wed, 11 Oct 2023 14:09:04 +0000
-Message-ID: <260445.patch.9537ce326e35@nixpkgs.nixlore.dev>
-In-Reply-To: <260445@nixpkgs.nixlore.dev>
-References: <260445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.pyoutbreaksnearme: 2023.08.0 -> 2023.10.0
+Date: Wed, 11 Oct 2023 14:10:24 +0000
+Message-ID: <260367.rc1355075110@nixpkgs.nixlore.dev>
+In-Reply-To: <260367.patch.a03b1591598d@nixpkgs.nixlore.dev>
+References: <260367@nixpkgs.nixlore.dev> <260367.patch.a03b1591598d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260445/commits/9537ce326e3555ed223a1dfe8f5453777f304b94
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260367#discussion_r1355075110
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ri/river-bnf/package.nix | 42 +++++++++++++++++++++++++++
- 1 file changed, 42 insertions(+)
- create mode 100644 pkgs/by-name/ri/river-bnf/package.nix
+> diff --git a/pkgs/development/python-modules/pyoutbreaksnearme/default.nix b/pkgs/development/python-modules/pyoutbreaksnearme/default.nix
+> @@ -2,51 +2,40 @@
+> [...]
+>  
+>  buildPythonPackage rec {
+>    pname = "pyoutbreaksnearme";
+> -  version = "2023.08.0";
+> +  version = "2023.10.0";
+>    format = "pyproject";
+>  
+>    disabled = pythonOlder "3.9";
 
-diff --git a/pkgs/by-name/ri/river-bnf/package.nix b/pkgs/by-name/ri/river-bnf/package.nix
-new file mode 100644
-index 000000000000..f869a6e2ff0c
---- /dev/null
-+++ b/pkgs/by-name/ri/river-bnf/package.nix
-@@ -0,0 +1,42 @@
-+{ lib
-+, stdenv
-+, fetchFromSourcehut
-+, wayland
-+, wayland-scanner
-+, unstableGitUpdater
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "river-bnf";
-+  version = "unstable-2023-10-10";
-+
-+  src = fetchFromSourcehut {
-+    owner = "~leon_plickat";
-+    repo = pname;
-+    rev = "bb8ded380ed5d539777533065b4fd33646ad5603";
-+    hash = "sha256-rm9Nt3WLgq9QOXzrkYBGp45EALNYFTQGInxfYIN0XcU=";
-+  };
-+
-+  nativeBuildInputs = [
-+    wayland-scanner
-+  ];
-+
-+  buildInputs = [
-+    wayland.dev
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace Makefile --replace '/usr/local' $out
-+  '';
-+
-+  passthru.updateScript = unstableGitUpdater { };
-+
-+  meta = {
-+    description = "Switch back'n'forth between river tags";
-+    homepage = "https://git.sr.ht/~leon_plickat/river-bnf";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ adamcstephens ];
-+    mainProgram = "river-bnf";
-+    platforms = lib.platforms.linux;
-+  };
-+}
+```suggestion
+  disabled = pythonOlder "3.10";
+```
