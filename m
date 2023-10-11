@@ -1,39 +1,53 @@
-From: "jfvillablanca" <jfvillablanca@users.noreply.github.com>
+From: "jfvillablanca" <31008330+jfvillablanca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] redfishtool: init at 1.1.8
-Date: Wed, 11 Oct 2023 14:22:07 +0000
-Message-ID: <260447@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] redfishtool: init at 1.1.8
+Date: Wed, 11 Oct 2023 14:22:08 +0000
+Message-ID: <260447.patch.6eccad0f4eaf@nixpkgs.nixlore.dev>
+In-Reply-To: <260447@nixpkgs.nixlore.dev>
+References: <260447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260447/commits/6eccad0f4eaf76a939b3ce7a4198472bb12bd265
 X-GitHub-Login: jfvillablanca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Resolves #259243
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260447
-base-commit: 57a3c0348676e256e77920b1d58c41a53e99f7b4
+ pkgs/by-name/re/redfishtool/package.nix | 28 +++++++++++++++++++++++++
+ 1 file changed, 28 insertions(+)
+ create mode 100644 pkgs/by-name/re/redfishtool/package.nix
+
+diff --git a/pkgs/by-name/re/redfishtool/package.nix b/pkgs/by-name/re/redfishtool/package.nix
+new file mode 100644
+index 000000000000..d9457c3e1e6d
+--- /dev/null
++++ b/pkgs/by-name/re/redfishtool/package.nix
+@@ -0,0 +1,28 @@
++{ lib
++, fetchPypi
++, python3
++}:
++
++let
++  pname = "redfishtool";
++  version = "1.1.8";
++in
++python3.pkgs.buildPythonApplication {
++  inherit pname version;
++  format = "setuptools";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-X/G6osOHCBidKZG/Y2nmHadifDacJhjBIc7WYrUCPn8=";
++  };
++
++  propagatedBuildInputs = with python3.pkgs; [ requests python-dateutil ];
++
++  meta = with lib; {
++    description = "A Python34 program that implements a command line tool for accessing the Redfish API";
++    homepage = "https://github.com/DMTF/Redfishtool";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ jfvillablanca ];
++    mainProgram = "redfishtool";
++  };
++}
