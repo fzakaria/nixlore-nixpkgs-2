@@ -1,45 +1,40 @@
-From: "figsoda" <figsoda@pm.me>
+From: "DarkOnion0" <DarkOnion0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] leptosfmt: 0.1.16 -> 0.1.17
-Date: Wed, 11 Oct 2023 15:38:36 +0000
-Message-ID: <260465.patch.39ae78abfdd5@nixpkgs.nixlore.dev>
-In-Reply-To: <260465@nixpkgs.nixlore.dev>
-References: <260465@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] appflowy: 0.3.2 -> 0.3.5
+Date: Wed, 11 Oct 2023 15:39:25 +0000
+Message-ID: <260466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260465/commits/39ae78abfdd597b6ddc82a897ac34ada2f1960b2
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260466
+X-GitHub-Login: DarkOnion0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bram209/leptosfmt/compare/0.1.16...0.1.17
+## Description of changes
 
-Changelog: https://github.com/bram209/leptosfmt/blob/0.1.17/CHANGELOG.md
+Update appflowy to the [latest](https://github.com/AppFlowy-IO/AppFlowy/releases/tag/0.3.5) version
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/tools/rust/leptosfmt/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/rust/leptosfmt/default.nix b/pkgs/development/tools/rust/leptosfmt/default.nix
-index 2aaf978d58cb..7756e6f4f91c 100644
---- a/pkgs/development/tools/rust/leptosfmt/default.nix
-+++ b/pkgs/development/tools/rust/leptosfmt/default.nix
-@@ -5,16 +5,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "leptosfmt";
--  version = "0.1.16";
-+  version = "0.1.17";
- 
-   src = fetchFromGitHub {
-     owner = "bram209";
-     repo = "leptosfmt";
-     rev = version;
--    hash = "sha256-VzKwBqVoGa3bF6NK7mGOBEzUk9H+ZVQ/NdE/hhCEhUg=";
-+    hash = "sha256-LZOB0HF6Chs1BxRPqQnMQrjk2CbFR2UoVQl+W32R9yI=";
-   };
- 
--  cargoHash = "sha256-OHAK1UX2mSBASUHT4qhGmWUdCrvP18RmXMCSnGSUBAA=";
-+  cargoHash = "sha256-9io8cSKwBONw8epPw5foa+/ur4VvvjQrOcj5Hse3oJ4=";
- 
-   meta = with lib; {
-     description = "A formatter for the leptos view! macro";
+GitHub: https://github.com/NixOS/nixpkgs/pull/260466
+base-commit: 006b28f2a8c66b951af691da5f9bc3f426b60a8f
