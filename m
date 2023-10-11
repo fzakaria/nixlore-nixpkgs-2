@@ -1,55 +1,39 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.equinox: 0.10.11 -> 0.11.1
-Date: Wed, 11 Oct 2023 20:49:57 +0000
-Message-ID: <260532.patch.ffaeba5deea7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.jaxtyping: 0.2.22 -> 0.2.23
+Date: Wed, 11 Oct 2023 20:49:58 +0000
+Message-ID: <260532.patch.7e65b82b0462@nixpkgs.nixlore.dev>
 In-Reply-To: <260532@nixpkgs.nixlore.dev>
 References: <260532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260532/commits/ffaeba5deea73f51a8e408a0fe70bded02012c13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260532/commits/7e65b82b046210ab38518d069c1423eb6637066b
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/equinox/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/jaxtyping/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/equinox/default.nix b/pkgs/development/python-modules/equinox/default.nix
-index 853e239500e2..d8342f054bc2 100644
---- a/pkgs/development/python-modules/equinox/default.nix
-+++ b/pkgs/development/python-modules/equinox/default.nix
-@@ -7,19 +7,20 @@
- , jaxtyping
- , typing-extensions
- , beartype
-+, optax
- , pytestCheckHook
- }:
+diff --git a/pkgs/development/python-modules/jaxtyping/default.nix b/pkgs/development/python-modules/jaxtyping/default.nix
+index 0d0621c56ec9..364e65012b53 100644
+--- a/pkgs/development/python-modules/jaxtyping/default.nix
++++ b/pkgs/development/python-modules/jaxtyping/default.nix
+@@ -16,14 +16,14 @@
+ let
+   self = buildPythonPackage rec {
+     pname = "jaxtyping";
+-    version = "0.2.22";
++    version = "0.2.23";
+     pyproject = true;
  
- buildPythonPackage rec {
-   pname = "equinox";
--  version = "0.10.11";
--  format = "pyproject";
-+  version = "0.11.1";
-+  pyproject = true;
+     src = fetchFromGitHub {
+       owner = "google";
+       repo = "jaxtyping";
+       rev = "refs/tags/v${version}";
+-      hash = "sha256-OYx7Eq5jxSGERHsk611+n+Nq2B915gpJLPZYdO7Lt+k=";
++      hash = "sha256-22dIuIjFgqRmV9AQok02skVt7fm17/WpzBm3FrJ6/zs=";
+     };
  
-   src = fetchFromGitHub {
-     owner = "patrick-kidger";
--    repo = pname;
-+    repo = "equinox";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-JffuPplIROPog29FBsWH9cQHSkrFKuXjaTjjEwIqW/0=";
-+    hash = "sha256-iYVAbUIZG90kgWger+M+DZmS/kQ3nEPXQFU+90lHgK0=";
-   };
- 
-   nativeBuildInputs = [
-@@ -35,6 +36,7 @@ buildPythonPackage rec {
- 
-   nativeCheckInputs = [
-     beartype
-+    optax
-     pytestCheckHook
-   ];
- 
+     nativeBuildInputs = [
