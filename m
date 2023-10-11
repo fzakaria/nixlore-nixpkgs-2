@@ -1,21 +1,16 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "benneti" <benneti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.aioqsw: 0.3.4 -> 0.3.5
-Date: Wed, 11 Oct 2023 20:14:20 +0000
-Message-ID: <260521.c1758464413@nixpkgs.nixlore.dev>
-In-Reply-To: <260521@nixpkgs.nixlore.dev>
-References: <260521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] projecteur: patch udev rule
+Date: Wed, 11 Oct 2023 20:14:26 +0000
+Message-ID: <260492.c1758464640@nixpkgs.nixlore.dev>
+In-Reply-To: <260492@nixpkgs.nixlore.dev>
+References: <260492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260521#issuecomment-1758464413
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260492#issuecomment-1758464640
+X-GitHub-Login: benneti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 260521` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- home-assistant-component-tests.qnap_qsw
-- python311Packages.aioqsw
-- python311Packages.aioqsw.dist
+I still think the linked issue in my above comment https://github.com/systemd/systemd/issues/4288 suggests that using GROUP is not the way to go, however I am not an expert in udev rules and the documentation is lacking such that it might be good if someone more familiar with udev rules could give an opinion.
+Did you also try removing the MODE it maybe that this confuses the TAG thing.
