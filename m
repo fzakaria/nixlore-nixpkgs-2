@@ -1,10 +1,12 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] oranda: 0.4.1 -> 0.5.0
-Date: Wed, 11 Oct 2023 15:30:59 +0000
-Message-ID: <260462@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] oranda: 0.4.1 -> 0.5.0
+Date: Wed, 11 Oct 2023 15:31:00 +0000
+Message-ID: <260462.patch.ef0aaeba2980@nixpkgs.nixlore.dev>
+In-Reply-To: <260462@nixpkgs.nixlore.dev>
+References: <260462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260462/commits/ef0aaeba29800372d35bdbd07cbc416aa4a9ed60
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,39 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/axodotdev/oranda/compare/v0.4.1...v0.5.0
 
 Changelog: https://github.com/axodotdev/oranda/blob/v0.5.0/CHANGELOG.md
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260462
-base-commit: 08a8f7903da8d35dfdd71ded28bcd9032053eba2
+ pkgs/applications/misc/oranda/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/oranda/default.nix b/pkgs/applications/misc/oranda/default.nix
+index 0e06c8a6fbe4..e8d4500f1cc3 100644
+--- a/pkgs/applications/misc/oranda/default.nix
++++ b/pkgs/applications/misc/oranda/default.nix
+@@ -10,16 +10,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "oranda";
+-  version = "0.4.1";
++  version = "0.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "axodotdev";
+     repo = "oranda";
+     rev = "v${version}";
+-    hash = "sha256-k4xrgRanQmkjmXGvfeaGU61+GP8asYPq4RQrao3rd4Q=";
++    hash = "sha256-CB3ALd8N+bZ6kD34rKTxdIXrSqZtaQTINmI2yf/m38w=";
+   };
+ 
+-  cargoHash = "sha256-CLMhzPM11LnQdCVD66xC4Fk+8LnfRfFzk3FwQeXboes=";
++  cargoHash = "sha256-GLnczSTDMDjvLw+8js6LUVtW8QLlS3G12pSabYkYsHI=";
+ 
+   nativeBuildInputs = [
+     pkg-config
+@@ -30,6 +30,7 @@ rustPlatform.buildRustPackage rec {
+     oniguruma
+   ] ++ lib.optionals stdenv.isDarwin [
+     darwin.apple_sdk.frameworks.CoreServices
++    darwin.apple_sdk.frameworks.SystemConfiguration
+   ];
+ 
+   # requires internet access
