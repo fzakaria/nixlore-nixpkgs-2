@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zeromq: 4.3.4 -> 4.3.5
-Date: Wed, 11 Oct 2023 04:24:46 +0000
-Message-ID: <260351@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zeromq: 4.3.4 -> 4.3.5
+Date: Wed, 11 Oct 2023 04:24:47 +0000
+Message-ID: <260351.patch.15366eb57dfc@nixpkgs.nixlore.dev>
+In-Reply-To: <260351@nixpkgs.nixlore.dev>
+References: <260351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260351/commits/15366eb57dfc1d89fd718c156df7773180af6ac5
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,56 @@ Content-Transfer-Encoding: 8bit
 ONe notable change is th elicense change.
 
 Changes: https://github.com/zeromq/libzmq/releases/tag/v4.3.5
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260351
-base-commit: 2e97a3af0d045d47162eaddf36b99de6c1889766
+ pkgs/development/libraries/zeromq/4.x.nix | 17 +++--------------
+ 1 file changed, 3 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/development/libraries/zeromq/4.x.nix b/pkgs/development/libraries/zeromq/4.x.nix
+index 9fa429f9a4ca..6a0e173db3a9 100644
+--- a/pkgs/development/libraries/zeromq/4.x.nix
++++ b/pkgs/development/libraries/zeromq/4.x.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
+-, fetchpatch
+ , cmake
+ , asciidoc
+ , pkg-config
+@@ -11,25 +10,15 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "zeromq";
+-  version = "4.3.4";
++  version = "4.3.5";
+ 
+   src = fetchFromGitHub {
+     owner = "zeromq";
+     repo = "libzmq";
+     rev = "v${version}";
+-    sha256 = "sha256-epOEyHOswUGVwzz0FLxhow/zISmZHxsIgmpOV8C8bQM=";
++    sha256 = "sha256-q2h5y0Asad+fGB9haO4Vg7a1ffO2JSb7czzlhmT3VmI=";
+   };
+ 
+-  patches = [
+-    # Backport gcc-13 fix:
+-    #   https://github.com/zeromq/libzmq/pull/4480
+-    (fetchpatch {
+-      name = "gcc-13.patch";
+-      url = "https://github.com/zeromq/libzmq/commit/438d5d88392baffa6c2c5e0737d9de19d6686f0d.patch";
+-      hash = "sha256-tSTYSrQzgnfbY/70QhPdOnpEXX05VAYwVYuW8P1LWf0=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [ cmake asciidoc pkg-config ];
+   buildInputs = [ libsodium ];
+ 
+@@ -41,7 +30,7 @@ stdenv.mkDerivation rec {
+     branch = "4";
+     homepage = "http://www.zeromq.org";
+     description = "The Intelligent Transport Layer";
+-    license = licenses.lgpl3Plus;
++    license = licenses.mpl20;
+     platforms = platforms.all;
+     maintainers = with maintainers; [ fpletz ];
+   };
