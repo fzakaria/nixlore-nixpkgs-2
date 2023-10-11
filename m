@@ -1,46 +1,90 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python311Packages.modelcif: init at 0.9; python311Packages.ihm: init at 0.41
-Date: Wed, 11 Oct 2023 14:33:56 +0000
-Message-ID: <260450@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311Packages.ihm: init at 0.41
+Date: Wed, 11 Oct 2023 14:33:57 +0000
+Message-ID: <260450.patch.dbc7104de858@nixpkgs.nixlore.dev>
+In-Reply-To: <260450@nixpkgs.nixlore.dev>
+References: <260450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260450/commits/dbc7104de858c2b4be7d904c37a0c751ea1a798b
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- add python311Packages.modelcif
-Python package for handling ModelCIF mmCIF and BinaryCIF files
-https://github.com/ihmwg/python-modelcif
-
-- add python311Packages.ihm as a dependency
-Python package for handling IHM mmCIF and BinaryCIF files
-https://github.com/ihmwg/python-ihm
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260450
-base-commit: c0aced3ca6d396555412d49c6393d329d2015740
+ .../python-modules/ihm/default.nix            | 51 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ihm/default.nix
+
+diff --git a/pkgs/development/python-modules/ihm/default.nix b/pkgs/development/python-modules/ihm/default.nix
+new file mode 100644
+index 000000000000..b56459317f34
+--- /dev/null
++++ b/pkgs/development/python-modules/ihm/default.nix
+@@ -0,0 +1,51 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, setuptools
++, swig
++, wheel
++, msgpack
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "ihm";
++  version = "0.41";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "ihmwg";
++    repo = "python-ihm";
++    rev = "refs/tags/${version}";
++    hash = "sha256-weeOizVWFcOxD45QsvEaoknTofZjglCvidyvXpyRKwc=";
++  };
++
++  nativeBuildInputs = [
++    setuptools
++    swig
++    wheel
++  ];
++
++  propagatedBuildInputs = [
++    msgpack
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  disabledTests = [
++    # requires network access
++    "test_validator_example"
++  ];
++
++  pythonImportsCheck = [ "ihm" ];
++
++  meta = with lib; {
++    description = "Python package for handling IHM mmCIF and BinaryCIF files";
++    homepage = "https://github.com/ihmwg/python-ihm";
++    changelog = "https://github.com/ihmwg/python-ihm/blob/${src.rev}/ChangeLog.rst";
++    license = licenses.mit;
++    maintainers = with maintainers; [ natsukium ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6e845f54927d..83d622945108 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5210,6 +5210,8 @@ self: super: with self; {
+     inherit (pkgs) igraph;
+   };
+ 
++  ihm = callPackage ../development/python-modules/ihm { };
++
+   iisignature = callPackage ../development/python-modules/iisignature { };
+ 
+   ijson = callPackage ../development/python-modules/ijson { };
