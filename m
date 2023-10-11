@@ -1,15 +1,16 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hipblas: 5.4.3 -> 5.7.0
-Date: Tue, 10 Oct 2023 20:20:41 +0000
-Message-ID: <243383.closed.1696969241@nixpkgs.nixlore.dev>
-In-Reply-To: <243383@nixpkgs.nixlore.dev>
-References: <243383@nixpkgs.nixlore.dev>
+Subject: Re: NodeJS + Linux - IPC via webpack thread-loader is incorrectly received
+Date: Wed, 11 Oct 2023 11:15:25 +0000
+Message-ID: <243374.c1757454391@nixpkgs.nixlore.dev>
+In-Reply-To: <243374@nixpkgs.nixlore.dev>
+References: <243374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243383
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243374#issuecomment-1757454391
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Apparently it's due io_uring support in libuv https://github.com/nodejs/node/issues/49911.
+Just to confirm, can you try setting `UV_USE_IO_URING=0`?
