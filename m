@@ -1,13 +1,13 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] `lib.fileset.intersection`: init
-Date: Wed, 11 Oct 2023 10:54:06 +0000
-Message-ID: <257356.rc1354709841@nixpkgs.nixlore.dev>
+Date: Wed, 11 Oct 2023 11:01:02 +0000
+Message-ID: <257356.rc1354726437@nixpkgs.nixlore.dev>
 In-Reply-To: <257356.rc1354696877@nixpkgs.nixlore.dev>
 References: <257356@nixpkgs.nixlore.dev> <257356.rc1354696877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257356#discussion_r1354709841
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257356#discussion_r1354726437
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +      # Limit the selected files to the ones in ./., so only ./src and ./Makefile
 > +      intersection ./. (unions [ ../LICENSE ./src ./Makefile ])
 
-`buildFiles` is particularly useful if you have multiple derivations that each build some part of that set.
+`fileFilter` doesn't exist yet, but I just opened the PR for it yesterday: https://github.com/NixOS/nixpkgs/pull/260265
+
+I can add this example in the PR once this one is merged
