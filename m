@@ -1,82 +1,57 @@
-From: "Zane van Iperen" <zane@zanevaniperen.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] supersonic: add darwin support
-Date: Wed, 11 Oct 2023 16:43:13 +0000
-Message-ID: <260484.patch.cf2c289cbd55@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] supersonic: drop glfw3.buildInputs
+Date: Wed, 11 Oct 2023 16:43:14 +0000
+Message-ID: <260484.patch.b869f7d90956@nixpkgs.nixlore.dev>
 In-Reply-To: <260484@nixpkgs.nixlore.dev>
 References: <260484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260484/commits/cf2c289cbd5552c964a9817ff670e7d1219dc1ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260484/commits/b869f7d909562d04dd19183321fd84d8c9c17e4b
 X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/su/supersonic/package.nix | 20 ++++++++++++++++++--
- 1 file changed, 18 insertions(+), 2 deletions(-)
+ pkgs/by-name/su/supersonic/package.nix | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/su/supersonic/package.nix b/pkgs/by-name/su/supersonic/package.nix
-index 0c2f34cf5fee..9de886758526 100644
+index 9de886758526..9b0fe4fd0634 100644
 --- a/pkgs/by-name/su/supersonic/package.nix
 +++ b/pkgs/by-name/su/supersonic/package.nix
-@@ -1,16 +1,21 @@
- { lib
-+, stdenv
- , buildGoModule
- , fetchFromGitHub
- , makeDesktopItem
- , copyDesktopItems
+@@ -7,9 +7,11 @@
  , pkg-config
-+, desktopToDarwinBundle
+ , desktopToDarwinBundle
  , xorg
++, wayland
++, wayland-protocols
++, libxkbcommon
  , libglvnd
  , mpv
- , glfw3
-+, darwin
+-, glfw3
+ , darwin
  , waylandSupport ? false
  }:
- 
-+assert waylandSupport -> stdenv.isLinux;
-+
- buildGoModule rec {
-   pname = "supersonic" + lib.optionalString waylandSupport "-wayland";
-   version = "0.5.2";
-@@ -27,6 +32,8 @@ buildGoModule rec {
-   nativeBuildInputs = [
-     copyDesktopItems
-     pkg-config
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    desktopToDarwinBundle
-   ];
- 
-   # go-glfw doesn't support both X11 and Wayland in single build
-@@ -35,9 +42,18 @@ buildGoModule rec {
-   buildInputs = [
-     libglvnd
-     mpv
-+  ] ++ lib.optionals stdenv.isLinux [
+@@ -45,10 +47,17 @@ buildGoModule rec {
+   ] ++ lib.optionals stdenv.isLinux [
      xorg.libXxf86vm
      xorg.libX11
--  ] ++ (glfw3.override { inherit waylandSupport; }).buildInputs;
-+  ]
-+  ++ (builtins.filter (p: !(lib.hasPrefix "apple-framework" p.name))
-+    (glfw3.override { inherit waylandSupport; }).buildInputs)
-+  ++ lib.optionals stdenv.isDarwin [
-+    darwin.apple_sdk_11_0.frameworks.Cocoa
-+    darwin.apple_sdk_11_0.frameworks.Kernel
-+    darwin.apple_sdk_11_0.frameworks.OpenGL
-+    darwin.apple_sdk_11_0.frameworks.UserNotifications
-+  ];
- 
-   postInstall = ''
-     for dimension in 128 256 512;do
-@@ -66,7 +82,7 @@ buildGoModule rec {
-     mainProgram = "supersonic" + lib.optionalString waylandSupport "-wayland";
-     description = "A lightweight cross-platform desktop client for Subsonic music servers";
-     homepage = "https://github.com/dweymouth/supersonic";
--    platforms = platforms.linux;
-+    platforms = platforms.linux ++ platforms.darwin;
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ zane sochotnicky ];
-   };
+-  ]
+-  ++ (builtins.filter (p: !(lib.hasPrefix "apple-framework" p.name))
+-    (glfw3.override { inherit waylandSupport; }).buildInputs)
+-  ++ lib.optionals stdenv.isDarwin [
++  ] ++ lib.optionals (stdenv.isLinux && !waylandSupport) [
++    xorg.libXrandr
++    xorg.libXinerama
++    xorg.libXcursor
++    xorg.libXi
++    xorg.libXext
++  ] ++ lib.optionals (stdenv.isLinux && waylandSupport) [
++    wayland
++    wayland-protocols
++    libxkbcommon
++  ] ++ lib.optionals stdenv.isDarwin [
+     darwin.apple_sdk_11_0.frameworks.Cocoa
+     darwin.apple_sdk_11_0.frameworks.Kernel
+     darwin.apple_sdk_11_0.frameworks.OpenGL
