@@ -1,17 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] n98-magerun2: 7.1.0 -> 7.2.0
-Date: Wed, 11 Oct 2023 19:37:52 +0000
-Message-ID: <260515.r1672400484@nixpkgs.nixlore.dev>
-In-Reply-To: <260515@nixpkgs.nixlore.dev>
-References: <260515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] naabu: 2.1.8 -> 2.1.9
+Date: Wed, 11 Oct 2023 19:39:18 +0000
+Message-ID: <260503.c1758412647@nixpkgs.nixlore.dev>
+In-Reply-To: <260503@nixpkgs.nixlore.dev>
+References: <260503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260515#pullrequestreview-1672400484
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260503#issuecomment-1758412647
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 260503` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+  1 package built:
+
+- naabu
