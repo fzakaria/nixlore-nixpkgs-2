@@ -1,42 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jfvillablanca" <jfvillablanca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cotp: 1.2.5 -> 1.3.0
-Date: Wed, 11 Oct 2023 12:53:43 +0000
-Message-ID: <260434.patch.607f94b3d684@nixpkgs.nixlore.dev>
-In-Reply-To: <260434@nixpkgs.nixlore.dev>
-References: <260434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.typescript-tools-nvim: init at unstable-2023-10-04
+Date: Wed, 11 Oct 2023 12:59:31 +0000
+Message-ID: <260408.c1757645945@nixpkgs.nixlore.dev>
+In-Reply-To: <260408@nixpkgs.nixlore.dev>
+References: <260408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260434/commits/607f94b3d684e5dd1ce144e5a6ef036d6aeae39c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260408#issuecomment-1757645945
+X-GitHub-Login: jfvillablanca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/cotp/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> could you add plenary as a dependency in pkgs/applications/editors/vim/plugins/overrides.nix (follow the examples), maybe lspconfig too. Also would be nice if you could run a nixpkgs-review on the result as these updates tend to break rust-based plugins
 
-diff --git a/pkgs/applications/misc/cotp/default.nix b/pkgs/applications/misc/cotp/default.nix
-index 0e4a664d2349..054823b86f2a 100644
---- a/pkgs/applications/misc/cotp/default.nix
-+++ b/pkgs/applications/misc/cotp/default.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cotp";
--  version = "1.2.5";
-+  version = "1.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "replydev";
-     repo = "cotp";
-     rev = "v${version}";
--    hash = "sha256-c2QjFDJmRLlXU1ZMOjb0BhIRgqubCTRyncc2KUKOhsg=";
-+    hash = "sha256-IGk7akmHGQXLHfCCq6GXOIUnh63/sE2Ds+8H91uMKnw=";
-   };
- 
--  cargoHash = "sha256-NnxgNk/C1DmEmPb2AcocsPsp2ngdyjbMP71M+fNL1qA=";
-+  cargoHash = "sha256-2SD62zlWck+DPFs8bQipd8G09134L6LotrzfAiM1Pc8=";
- 
-   buildInputs = lib.optionals stdenv.isLinux [ libxcb ]
-     ++ lib.optionals stdenv.isDarwin [ AppKit ];
+oh right, thanks!
+does the commit message for updating the `overrides.nix` have a specific format?
