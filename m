@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] {nickel,nls}: make nls an output of nickel
-Date: Wed, 11 Oct 2023 16:56:41 +0000
-Message-ID: <260023.merged.1697043401@nixpkgs.nixlore.dev>
-In-Reply-To: <260023@nixpkgs.nixlore.dev>
-References: <260023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixosTests.forgejo: Cover forgejo-actions-runner registration
+Date: Wed, 11 Oct 2023 17:01:21 +0000
+Message-ID: <259856.c1758117152@nixpkgs.nixlore.dev>
+In-Reply-To: <259856@nixpkgs.nixlore.dev>
+References: <259856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260023
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259856#issuecomment-1758117152
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5dcafc36852cd8d96127f5cbfe42918bf262214e.
+Not yet but perhaps in the future, as I intend to switch from gitlab to forgejo soon.
