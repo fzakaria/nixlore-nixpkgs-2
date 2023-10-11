@@ -1,23 +1,18 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "robertosw" <robertosw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pyiqvia: 2023.08.1 -> 2023.10.0
-Date: Wed, 11 Oct 2023 08:36:42 +0000
-Message-ID: <260368.c1757139788@nixpkgs.nixlore.dev>
-In-Reply-To: <260368@nixpkgs.nixlore.dev>
-References: <260368@nixpkgs.nixlore.dev>
+Subject: Re: TeamViewer package missing systemd service
+Date: Wed, 11 Oct 2023 08:44:22 +0000
+Message-ID: <260390.c1757159835@nixpkgs.nixlore.dev>
+In-Reply-To: <260390@nixpkgs.nixlore.dev>
+References: <260390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260368#issuecomment-1757139788
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260390#issuecomment-1757159835
+X-GitHub-Login: robertosw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 260368` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I noticed that the teamviewerd.service file is manually deleted here: https://github.com/NixOS/nixpkgs/blob/f99e5f03cc0aa231ab5950a15ed02afec45ed51a/pkgs/applications/networking/remote/teamviewer/default.nix#L44C3-L51C137
 
-  5 packages built:
-
-- home-assistant-component-tests.iqvia
-- python310Packages.pyiqvia
-- python310Packages.pyiqvia.dist
-- python311Packages.pyiqvia
-- python311Packages.pyiqvia.dist
+[Later](https://github.com/NixOS/nixpkgs/blob/f99e5f03cc0aa231ab5950a15ed02afec45ed51a/pkgs/applications/networking/remote/teamviewer/default.nix#L81) in the same file, the existing two services are installed. I suppose its necessary to add install instructions for the teamviewerd.service
+I dont know alot about systemd services and how they are installed, otherwise I would have made a pull request
