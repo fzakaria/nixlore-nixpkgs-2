@@ -1,29 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.pyoutbreaksnearme: 2023.08.0 -> 2023.10.0
-Date: Wed, 11 Oct 2023 14:10:24 +0000
-Message-ID: <260367.rc1355075110@nixpkgs.nixlore.dev>
-In-Reply-To: <260367.patch.a03b1591598d@nixpkgs.nixlore.dev>
-References: <260367@nixpkgs.nixlore.dev> <260367.patch.a03b1591598d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pyiqvia: 2023.08.1 -> 2023.10.0
+Date: Wed, 11 Oct 2023 14:11:06 +0000
+Message-ID: <260368.r1671349393@nixpkgs.nixlore.dev>
+In-Reply-To: <260368@nixpkgs.nixlore.dev>
+References: <260368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260367#discussion_r1355075110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260368#pullrequestreview-1671349393
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyoutbreaksnearme/default.nix b/pkgs/development/python-modules/pyoutbreaksnearme/default.nix
-> @@ -2,51 +2,40 @@
-> [...]
->  
->  buildPythonPackage rec {
->    pname = "pyoutbreaksnearme";
-> -  version = "2023.08.0";
-> +  version = "2023.10.0";
->    format = "pyproject";
->  
->    disabled = pythonOlder "3.9";
+Approved.
 
-```suggestion
-  disabled = pythonOlder "3.10";
-```
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
