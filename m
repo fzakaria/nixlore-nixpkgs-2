@@ -1,40 +1,90 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: =?utf-8?q?Christina_S=C3=B8rensen?= <christina@cafkafk.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] csh: init at 20230828
-Date: Wed, 11 Oct 2023 15:53:03 +0000
-Message-ID: <260470@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] csh: init at 20230828
+Date: Wed, 11 Oct 2023 15:53:04 +0000
+Message-ID: <260470.patch.9fbcba221289@nixpkgs.nixlore.dev>
+In-Reply-To: <260470@nixpkgs.nixlore.dev>
+References: <260470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260470/commits/9fbcba221289085b9e188bf62f3cec40aec22b73
 X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Building csh from source (openbsd version), even with the presence of `bmake`
-and `libbsd` is surprisingly hard. This just packages the binaries from debian.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Christina Sørensen <christina@cafkafk.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260470
-base-commit: 5dcafc36852cd8d96127f5cbfe42918bf262214e
+ pkgs/by-name/cs/csh/package.nix | 64 +++++++++++++++++++++++++++++++++
+ 1 file changed, 64 insertions(+)
+ create mode 100644 pkgs/by-name/cs/csh/package.nix
+
+diff --git a/pkgs/by-name/cs/csh/package.nix b/pkgs/by-name/cs/csh/package.nix
+new file mode 100644
+index 000000000000..eeb5fd56bc69
+--- /dev/null
++++ b/pkgs/by-name/cs/csh/package.nix
+@@ -0,0 +1,64 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchurl,
++  autoPatchelfHook,
++  libbsd,
++}: let
++  inherit (stdenvNoCC.hostPlatform) system;
++  selectSystem = attrs: attrs.${system} or (throw "Unsupported system: ${system}");
++in
++  stdenvNoCC.mkDerivation (finalAttrs: {
++    pname = "csh";
++    version = "20230828";
++
++    src = fetchurl {
++      url = selectSystem {
++        "aarch64-linux" = "http://deb.debian.org/debian/pool/main/c/csh/csh_${finalAttrs.version}-1_arm64.deb";
++        "x86_64-linux" = "http://deb.debian.org/debian/pool/main/c/csh/csh_${finalAttrs.version}-1_amd64.deb";
++      };
++      hash = selectSystem {
++        "aarch64-linux" = "sha256-Dax671mBzu+vNOSy6qXkMz3vpBA/fDrgEDZEZ35WkD0=";
++        "x86_64-linux" = "sha256-x5nxdSzjKZoIMyj0ObxKpvmvaqszsMoYRfHShcc3znM=";
++      };
++    };
++
++    unpackPhase = ''
++      runHook preUnpack
++      ar x $src
++      tar xf data.tar.xz
++      rm control.tar.xz data.tar.xz debian-binary
++      runHook postUnpack
++    '';
++
++    nativeBuildInputs = [
++      libbsd
++      autoPatchelfHook
++    ];
++
++    installPhase = ''
++      mkdir -p "$out"/bin/
++      cp bin/bsd-csh $out/bin/csh
++    '';
++
++    meta = with lib; {
++      description = "Shell with C-like syntax";
++      longDescription = ''
++        The C shell was originally written at UCB to overcome limitations in the
++        Bourne shell. Its flexibility and comfort (at that time) quickly made it
++        the shell of choice until more advanced shells like ksh, bash, zsh or tcsh
++        appeared. Most of the latter incorporate features original to csh.
++
++        This package is based on current OpenBSD sources (as mirrored through
++        debian).
++      '';
++      license = licenses.bsd3;
++      maintainers = [maintainers.cafkafk];
++      mainProgram = "csh";
++      platforms = ["aarch64-linux" "x86_64-linux"];
++    };
++
++    passthru = {
++      shellPath = "/bin/csh";
++    };
++  })
