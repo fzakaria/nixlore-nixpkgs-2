@@ -1,19 +1,17 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qt6ct: 0.8 -> 0.9
-Date: Tue, 10 Oct 2023 21:56:47 +0000
-Message-ID: <257488.r1669144987@nixpkgs.nixlore.dev>
+Date: Wed, 11 Oct 2023 06:18:33 +0000
+Message-ID: <257488.c1756876186@nixpkgs.nixlore.dev>
 In-Reply-To: <257488@nixpkgs.nixlore.dev>
 References: <257488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257488#pullrequestreview-1669144987
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257488#issuecomment-1756876186
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Thanks!
-
-Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1151
