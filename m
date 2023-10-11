@@ -1,15 +1,15 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/4]_mozillavpn:_2.16.1_=E2=86=92_2.19.0?=
-Date: Wed, 11 Oct 2023 19:13:39 +0000
-Message-ID: <258960.c1758366924@nixpkgs.nixlore.dev>
-In-Reply-To: <258960@nixpkgs.nixlore.dev>
-References: <258960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-rebuild: run activation inside systemd-run
+Date: Wed, 11 Oct 2023 20:38:39 +0000
+Message-ID: <258571.c1758501491@nixpkgs.nixlore.dev>
+In-Reply-To: <258571@nixpkgs.nixlore.dev>
+References: <258571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258960#issuecomment-1758366924
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258571#issuecomment-1758501491
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm. You completely restarted the GUI process right? (The × button doesn’t stop it, it sticks around in the system tray.)
+If there no other concerns until the end of this week I will merge this PR.
