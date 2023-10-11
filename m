@@ -1,37 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nv-codec-headers-12: 12.0.16.0 -> 12.1.14.0
-Date: Wed, 11 Oct 2023 21:22:02 +0000
-Message-ID: <260538.patch.d4283a97fdd6@nixpkgs.nixlore.dev>
-In-Reply-To: <260538@nixpkgs.nixlore.dev>
-References: <260538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustPlatform.cargoSetupHook: fix platform check
+Date: Wed, 11 Oct 2023 21:36:57 +0000
+Message-ID: <260068.merged.1697060217@nixpkgs.nixlore.dev>
+In-Reply-To: <260068@nixpkgs.nixlore.dev>
+References: <260068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260538/commits/d4283a97fdd63f650bfcd29d6cf932b91204380b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260068
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/nv-codec-headers/12_x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/nv-codec-headers/12_x.nix b/pkgs/development/libraries/nv-codec-headers/12_x.nix
-index 1ad0076eeb20..dcbb34e33cdb 100644
---- a/pkgs/development/libraries/nv-codec-headers/12_x.nix
-+++ b/pkgs/development/libraries/nv-codec-headers/12_x.nix
-@@ -5,12 +5,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "nv-codec-headers";
--  version = "12.0.16.0";
-+  version = "12.1.14.0";
- 
-   src = fetchgit {
-     url = "https://git.videolan.org/git/ffmpeg/nv-codec-headers.git";
-     rev = "n${version}";
--    sha256 = "sha256-8YZU9pb0kzat0JBVEotaZUkNicQvLNIrIyPU9KTTjwg=";
-+    sha256 = "sha256-WJYuFmMGSW+B32LwE7oXv/IeTln6TNEeXSkquHh85Go=";
-   };
- 
-   makeFlags = [
+Merged into staging-next as 7262026f0f4e4a5f3382e91b564fb27c1ec9dd9e.
