@@ -1,42 +1,21 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] mailmanPackages.web: apply allauth fix
-Date: Wed, 11 Oct 2023 20:29:09 +0000
-Message-ID: <260527.patch.09e0a34f92cb@nixpkgs.nixlore.dev>
-In-Reply-To: <260527@nixpkgs.nixlore.dev>
-References: <260527@nixpkgs.nixlore.dev>
+Subject: Re: syncthing-init.service: error while merging configuration due to api key reset
+Date: Wed, 11 Oct 2023 20:33:11 +0000
+Message-ID: <260262.c1758491516@nixpkgs.nixlore.dev>
+In-Reply-To: <260262@nixpkgs.nixlore.dev>
+References: <260262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260527/commits/09e0a34f92cb8145a8e1dd24b367af9ca9d4dbf9
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260262#issuecomment-1758491516
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mail/mailman/web.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+> I also found that to add several different devices you need to have different id's, so I tested with four devices with different id's.
 
-diff --git a/pkgs/servers/mail/mailman/web.nix b/pkgs/servers/mail/mailman/web.nix
-index ed5c267ad0c2..21fa64085d57 100644
---- a/pkgs/servers/mail/mailman/web.nix
-+++ b/pkgs/servers/mail/mailman/web.nix
-@@ -1,4 +1,4 @@
--{ lib, python3, fetchPypi
-+{ lib, python3, fetchPypi, fetchpatch
- , sassc, hyperkitty, postorius
- }:
- 
-@@ -14,6 +14,13 @@ buildPythonPackage rec {
-     sha256 = "sha256-UWdqrcx529r6kwgf0YEHiDrpZlGoUBR6OdYtHMTPMGY=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      url = "https://gitlab.com/mailman/mailman-web/-/commit/448bba249d39c09c0cef5e059415cc07a3ce569c.patch";
-+      hash = "sha256-rs1vaV4YyLyJ0+EGY70CirvjArpGQr29DOTvgj68wgs=";
-+    })
-+  ];
-+
-   postPatch = ''
-     # Django is depended on transitively by hyperkitty and postorius,
-     # and mailman_web has overly restrictive version bounds on it, so
+I also found out that during my testings in https://github.com/NixOS/nixpkgs/pull/260306 .
+
+> With my patch, all 4 devices were added to config.xml correctly and syncthing-init.service ran correctly and without errors
+
+You are invited to submit that patch, with better formatting. I am also looking into finding a way to add dummy, but valid devices ID, for testings.
