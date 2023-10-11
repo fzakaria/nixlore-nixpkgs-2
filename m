@@ -1,24 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "flosse" <flosse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] add trunk-ng, a fork of trunk
-Date: Wed, 11 Oct 2023 17:52:02 +0000
-Message-ID: <258616.rc1355480569@nixpkgs.nixlore.dev>
-In-Reply-To: <258616.patch.32814b01a40c@nixpkgs.nixlore.dev>
-References: <258616@nixpkgs.nixlore.dev> <258616.patch.32814b01a40c@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_mozillavpn:_2.16.1_=E2=86=92_2.19.0?=
+Date: Wed, 11 Oct 2023 19:04:05 +0000
+Message-ID: <258960.c1758340066@nixpkgs.nixlore.dev>
+In-Reply-To: <258960@nixpkgs.nixlore.dev>
+References: <258960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258616#discussion_r1355480569
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258960#issuecomment-1758340066
+X-GitHub-Login: flosse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -14063,6 +14063,10 @@ with pkgs;
->  
->    trunk-io = callPackage ../development/tools/trunk-io { };
->  
-> +  trunk-ng = callPackage ../development/tools/trunk-ng {
-> +    inherit (darwin.apple_sdk.frameworks) CoreServices Security;
-> +  };
+> @flosse Maybe try deleting `~/.cache/Mozilla VPN`?
 
-Try moving it to the new `by-name` hierarchy, see https://github.com/NixOS/nixpkgs/tree/master/pkgs/by-name
+no, unfortunately that changes nothing :disappointed:
