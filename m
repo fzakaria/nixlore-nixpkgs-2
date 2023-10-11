@@ -1,87 +1,61 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/11] python3.pkgs.python3-saml: fix more expired tests
-Date: Wed, 11 Oct 2023 20:28:59 +0000
-Message-ID: <260527.patch.55ebc46e4b96@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/11] python3.pkgs.django-allauth: 0.55.2 -> 0.57.0
+Date: Wed, 11 Oct 2023 20:29:00 +0000
+Message-ID: <260527.patch.d72bc8a58859@nixpkgs.nixlore.dev>
 In-Reply-To: <260527@nixpkgs.nixlore.dev>
 References: <260527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260527/commits/55ebc46e4b962ad2ec56f6be3a306575dddd40a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260527/commits/d72bc8a58859f3261085ae2c1e489e95100b4746
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream has now fixed the tests we were previously disabling
-ourselves, but in the meantime yet another test has started failing.
 ---
- .../python-modules/python3-saml/default.nix   | 15 ++++++++--
- .../python3-saml/skip-broken-tests.patch      | 28 -------------------
- 2 files changed, 12 insertions(+), 31 deletions(-)
- delete mode 100644 pkgs/development/python-modules/python3-saml/skip-broken-tests.patch
+ .../python-modules/django-allauth/default.nix         | 11 +++--------
+ 1 file changed, 3 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python3-saml/default.nix b/pkgs/development/python-modules/python3-saml/default.nix
-index 981f963db389..7a5d8bccaa31 100644
---- a/pkgs/development/python-modules/python3-saml/default.nix
-+++ b/pkgs/development/python-modules/python3-saml/default.nix
-@@ -24,14 +24,23 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/django-allauth/default.nix b/pkgs/development/python-modules/django-allauth/default.nix
+index 738cb1c58d32..49864b0b9bbb 100644
+--- a/pkgs/development/python-modules/django-allauth/default.nix
++++ b/pkgs/development/python-modules/django-allauth/default.nix
+@@ -28,7 +28,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "django-allauth";
+-  version = "0.55.2";
++  version = "0.57.0";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.7";
+@@ -37,7 +37,7 @@ buildPythonPackage rec {
+     owner = "pennersr";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-i0thQymrEDkx2Yt9kM10j4LxL7yChHkG9vsS0508EQA=";
++    hash = "sha256-zhKqvm43rw28UKNFdfJ2C1dIeZfPqmchb1rJykm1lx4=";
    };
  
-   patches = [
-+    # skip tests with expired test data
-+    # upstream issue: https://github.com/SAML-Toolkits/python3-saml/issues/373
-     (fetchpatch {
-       name = "test-expired.patch";
-       url = "https://github.com/SAML-Toolkits/python3-saml/commit/bd65578e5a21494c89320094c61c1c77250bea33.diff";
-       hash = "sha256-9Trew6R5JDjtc0NRGoklqMVDEI4IEqFOdK3ezyBU6gI=";
-     })
--    # skip tests with expired test data
--    # upstream issue: https://github.com/SAML-Toolkits/python3-saml/issues/373
--    ./skip-broken-tests.patch
-+    (fetchpatch {
-+      name = "test-expired.patch";
-+      url = "https://github.com/SAML-Toolkits/python3-saml/commit/ea3a6d4ee6ea0c5cfb0f698d8c0ed25638150f47.patch";
-+      hash = "sha256-Q9+GM+mCEZK0QVp7ulH2hORVig2411OvkC4+o36DeXg=";
-+    })
-+    (fetchpatch {
-+      name = "test-expired.patch";
-+      url = "https://github.com/SAML-Toolkits/python3-saml/commit/feb0d1d954ee4d0ad1ad1d7d536bf9e83fa9431b.patch";
-+      hash = "sha256-NURGI4FUnFlWRZfkioU9IYmZ+Zk9FKfZchjdn7N9abU=";
-+    })
-   ];
+   nativeBuildInputs = [
+@@ -73,11 +73,6 @@ buildPythonPackage rec {
+   ]
+   ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
  
-   propagatedBuildInputs = [
-diff --git a/pkgs/development/python-modules/python3-saml/skip-broken-tests.patch b/pkgs/development/python-modules/python3-saml/skip-broken-tests.patch
-deleted file mode 100644
-index ea845e7da3de..000000000000
---- a/pkgs/development/python-modules/python3-saml/skip-broken-tests.patch
-+++ /dev/null
-@@ -1,28 +0,0 @@
--diff --git a/tests/src/OneLogin/saml2_tests/response_test.py b/tests/src/OneLogin/saml2_tests/response_test.py
--index fbe714f..bbed3c2 100644
----- a/tests/src/OneLogin/saml2_tests/response_test.py
--+++ b/tests/src/OneLogin/saml2_tests/response_test.py
--@@ -562,6 +562,7 @@ class OneLogin_Saml2_Response_Test(unittest.TestCase):
--         response_2 = OneLogin_Saml2_Response(settings, xml_2)
--         self.assertTrue(response_2.check_one_condition())
-- 
--+    @unittest.skip("test data expired")
--     def testCheckOneAuthnStatement(self):
--         """
--         Tests the check_one_authnstatement method of SamlResponse
--@@ -970,6 +971,7 @@ class OneLogin_Saml2_Response_Test(unittest.TestCase):
--         with self.assertRaisesRegex(Exception, 'Could not validate timestamp: expired. Check system clock.'):
--             response_2.is_valid(self.get_request_data(), raise_exceptions=True)
-- 
--+    @unittest.skip("test data expired")
--     def testIsInValidNoStatement(self):
--         """
--         Tests the is_valid method of the OneLogin_Saml2_Response
--@@ -1080,6 +1082,7 @@ class OneLogin_Saml2_Response_Test(unittest.TestCase):
--         with self.assertRaisesRegex(Exception, 'Found an Attribute element with duplicated Name'):
--             response.get_attributes()
-- 
--+    @unittest.skip("test data expired")
--     def testIsInValidDestination(self):
--         """
--         Tests the is_valid method of the OneLogin_Saml2_Response class
+-  disabledTestPaths = [
+-    # tests are out of date
+-    "allauth/socialaccount/providers/cern/tests.py"
+-  ];
+-
+   passthru.tests = {
+     inherit dj-rest-auth;
+   };
+@@ -85,7 +80,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     changelog = "https://github.com/pennersr/django-allauth/blob/${version}/ChangeLog.rst";
+     description = "Integrated set of Django applications addressing authentication, registration, account management as well as 3rd party (social) account authentication";
+-    downloadPage = " https://github.com/pennersr/django-allauth";
++    downloadPage = "https://github.com/pennersr/django-allauth";
+     homepage = "https://www.intenct.nl/projects/django-allauth";
+     license = licenses.mit;
+     maintainers = with maintainers; [ derdennisop ];
