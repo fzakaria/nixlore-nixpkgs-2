@@ -1,33 +1,40 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] duckdb: 0.9.0 -> 0.9.1
-Date: Wed, 11 Oct 2023 14:34:19 +0000
-Message-ID: <260423.c1757828276@nixpkgs.nixlore.dev>
-In-Reply-To: <260423@nixpkgs.nixlore.dev>
-References: <260423@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sing-box: 1.5.2 -> 1.5.3
+Date: Wed, 11 Oct 2023 14:35:16 +0000
+Message-ID: <260451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260423#issuecomment-1757828276
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260451
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Indeed, the extension loading thing perhaps affected me locally when running `nixpkgs-review`
-> 
-> ```
-> error: builder for '/nix/store/lkcxqlnmax4p3rcr8zx59ig11vnfh1rr-python3.11-ibis-framework-6.1.0.drv' failed with exit code 1;
-[...]
-> FAILED ibis/backends/duckdb/tests/test_register.py::test_attach_sqlite - duckdb.duckdb.IOException: IO Error: Failed to download extension "sqlite_s...
+Diff: https://github.com/SagerNet/sing-box/compare/v1.5.2...v1.5.3
 
-does osx run without a network? It's possible that the extension was not available yet, i downloaded the OSX [sqlite_scanner.duckdb_extension.gz](http://extensions.duckdb.org/v0.9.1/osx_arm64/sqlite_scanner.duckdb_extension.gz) and looking at the timestamp of that file set by wget is Wed Oct 11 13:38:13 UTC 2023 so it is possible the extension did not exist when you tried.
+## Description of changes
 
-good to know that the autoload / autoinstall flags will download and install the extension -- i thought it was more limited to just the [non-bundled in-tree ones](https://github.com/duckdb/duckdb/blob/v0.9.1/scripts/generate_extensions_function.py#L298).
+## Things done
 
-```sql
-set autoinstall_known_extensions=true;
-set autoload_known_extensions=true;
-from duckdb_extensions() where extension_name = 'sqlite_scanner';
-attach '/tmp/test.sqlite3' as sl3;
-from duckdb_extensions() where extension_name = 'sqlite_scanner';
-```
-downloads the ext into `~/.duckdb/extensions/v0.9.1/...` and loads it.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/260451
+base-commit: c0aced3ca6d396555412d49c6393d329d2015740
