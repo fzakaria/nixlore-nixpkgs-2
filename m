@@ -1,45 +1,48 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/13] python311Packages.ailment: update disabled
-Date: Wed, 11 Oct 2023 20:38:18 +0000
-Message-ID: <260531.patch.8718efadd1a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/13] python311Packages.archinfo: add backports-strenum
+Date: Wed, 11 Oct 2023 20:38:19 +0000
+Message-ID: <260531.patch.90c3c8ff8b4c@nixpkgs.nixlore.dev>
 In-Reply-To: <260531@nixpkgs.nixlore.dev>
 References: <260531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260531/commits/8718efadd1a62432aac9b0177b63a55e86511c7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260531/commits/90c3c8ff8b4c862c63c764c71c2728718f05db72
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ailment/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/archinfo/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/ailment/default.nix b/pkgs/development/python-modules/ailment/default.nix
-index 1589ee392f6b..b50520110cf1 100644
---- a/pkgs/development/python-modules/ailment/default.nix
-+++ b/pkgs/development/python-modules/ailment/default.nix
-@@ -9,9 +9,9 @@
+diff --git a/pkgs/development/python-modules/archinfo/default.nix b/pkgs/development/python-modules/archinfo/default.nix
+index 8c2746e5cff7..69b854298d9e 100644
+--- a/pkgs/development/python-modules/archinfo/default.nix
++++ b/pkgs/development/python-modules/archinfo/default.nix
+@@ -1,4 +1,5 @@
+ { lib
++, backports-strenum
+ , buildPythonPackage
+ , fetchFromGitHub
+ , pytestCheckHook
+@@ -9,7 +10,7 @@
  buildPythonPackage rec {
-   pname = "ailment";
+   pname = "archinfo";
    version = "9.2.72";
 -  format = "pyproject";
 +  pyproject = true;
  
--  disabled = pythonOlder "3.8";
-+  disabled = pythonOlder "3.11";
+   disabled = pythonOlder "3.8";
  
-   src = fetchFromGitHub {
-     owner = "angr";
-@@ -31,7 +31,9 @@ buildPythonPackage rec {
-   # Tests depend on angr (possibly a circular dependency)
-   doCheck = false;
+@@ -24,6 +25,10 @@ buildPythonPackage rec {
+     setuptools
+   ];
  
--  #pythonImportsCheck = [ "ailment" ];
-+  pythonImportsCheck = [
-+    "ailment"
++  propagatedBuildInputs = lib.optionals (pythonOlder "3.11") [
++    backports-strenum
 +  ];
- 
-   meta = with lib; {
-     description = "The angr Intermediate Language";
++
+   nativeCheckInputs = [
+     pytestCheckHook
+   ];
