@@ -1,19 +1,23 @@
-From: "jfvillablanca" <jfvillablanca@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] firewalk: init at 5.0
-Date: Wed, 11 Oct 2023 06:00:33 +0000
-Message-ID: <260356.c1756857714@nixpkgs.nixlore.dev>
-In-Reply-To: <260356@nixpkgs.nixlore.dev>
-References: <260356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.env-canada: 0.5.37 -> 0.6.0
+Date: Wed, 11 Oct 2023 06:02:08 +0000
+Message-ID: <260369.c1756859108@nixpkgs.nixlore.dev>
+In-Reply-To: <260369@nixpkgs.nixlore.dev>
+References: <260369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260356#issuecomment-1756857714
-X-GitHub-Login: jfvillablanca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260369#issuecomment-1756859108
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> All necessary changes applied.
+Result of `nixpkgs-review pr 260369` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-You also have to squash all of your commits (following contributions guideline) and git push force
+  5 packages built:
 
-You can check out the guideline to learn how to do it
+- home-assistant-component-tests.environment_canada
+- python310Packages.env-canada
+- python310Packages.env-canada.dist
+- python311Packages.env-canada
+- python311Packages.env-canada.dist
