@@ -1,15 +1,19 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "ruuda" <ruuda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] minetest-mapserver: init at 4.7.0
-Date: Wed, 11 Oct 2023 20:16:41 +0000
-Message-ID: <259915.merged.1697055401@nixpkgs.nixlore.dev>
-In-Reply-To: <259915@nixpkgs.nixlore.dev>
-References: <259915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] butane: 0.18.0 -> 0.19.0
+Date: Wed, 11 Oct 2023 20:25:45 +0000
+Message-ID: <260031.r1672521030@nixpkgs.nixlore.dev>
+In-Reply-To: <260031@nixpkgs.nixlore.dev>
+References: <260031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259915
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260031#pullrequestreview-1672521030
+X-GitHub-Login: ruuda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dfe563cbdbc03b44f7bd76f6e36cc88e6722f483.
+Approved.
+
+I built this locally and confirmed that the binary works.
+
+Reviewed-by: ruuda <ruuda@users.noreply.github.com>
