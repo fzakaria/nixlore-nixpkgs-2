@@ -1,67 +1,15 @@
-From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskell.compiler.ghc*Binary: fix globbing
-Date: Wed, 11 Oct 2023 10:51:47 +0000
-Message-ID: <260410.patch.082a03e15266@nixpkgs.nixlore.dev>
-In-Reply-To: <260410@nixpkgs.nixlore.dev>
-References: <260410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metasploit: 6.3.36 -> 6.3.37
+Date: Wed, 11 Oct 2023 10:52:52 +0000
+Message-ID: <260379.merged.1697021572@nixpkgs.nixlore.dev>
+In-Reply-To: <260379@nixpkgs.nixlore.dev>
+References: <260379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260410/commits/082a03e152664089552d3d83b033bd1d5a451d2f
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260379
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/ghc/8.10.2-binary.nix | 1 +
- pkgs/development/compilers/ghc/8.10.7-binary.nix | 1 +
- pkgs/development/compilers/ghc/9.2.4-binary.nix  | 5 ++++-
- 3 files changed, 6 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/compilers/ghc/8.10.2-binary.nix b/pkgs/development/compilers/ghc/8.10.2-binary.nix
-index 41461a26d425..3454d543cdbe 100644
---- a/pkgs/development/compilers/ghc/8.10.2-binary.nix
-+++ b/pkgs/development/compilers/ghc/8.10.2-binary.nix
-@@ -212,6 +212,7 @@ stdenv.mkDerivation rec {
-       (let buildExeGlob = ''ghc-${version}*/"${binDistUsed.exePathForLibraryCheck}"''; in
-         lib.concatStringsSep "\n" [
-           (''
-+            shopt -u nullglob
-             echo "Checking that ghc binary exists in bindist at ${buildExeGlob}"
-             if ! test -e ${buildExeGlob}; then
-               echo >&2 "GHC binary ${binDistUsed.exePathForLibraryCheck} could not be found in the bindist build directory (at ${buildExeGlob}) for arch ${stdenv.hostPlatform.system}, please check that ghcBinDists correctly reflect the bindist dependencies!"; exit 1;
-diff --git a/pkgs/development/compilers/ghc/8.10.7-binary.nix b/pkgs/development/compilers/ghc/8.10.7-binary.nix
-index 22552fa67fb2..9adeb8330625 100644
---- a/pkgs/development/compilers/ghc/8.10.7-binary.nix
-+++ b/pkgs/development/compilers/ghc/8.10.7-binary.nix
-@@ -210,6 +210,7 @@ stdenv.mkDerivation rec {
-       (let buildExeGlob = ''ghc-${version}*/"${binDistUsed.exePathForLibraryCheck}"''; in
-         lib.concatStringsSep "\n" [
-           (''
-+            shopt -u nullglob
-             echo "Checking that ghc binary exists in bindist at ${buildExeGlob}"
-             if ! test -e ${buildExeGlob}; then
-               echo >&2 "GHC binary ${binDistUsed.exePathForLibraryCheck} could not be found in the bindist build directory (at ${buildExeGlob}) for arch ${stdenv.hostPlatform.system}, please check that ghcBinDists correctly reflect the bindist dependencies!"; exit 1;
-diff --git a/pkgs/development/compilers/ghc/9.2.4-binary.nix b/pkgs/development/compilers/ghc/9.2.4-binary.nix
-index 79b006ce5537..dd35ed560e71 100644
---- a/pkgs/development/compilers/ghc/9.2.4-binary.nix
-+++ b/pkgs/development/compilers/ghc/9.2.4-binary.nix
-@@ -196,6 +196,7 @@ stdenv.mkDerivation rec {
-       (let buildExeGlob = ''ghc-${version}*/"${binDistUsed.exePathForLibraryCheck}"''; in
-         lib.concatStringsSep "\n" [
-           (''
-+            shopt -u nullglob
-             echo "Checking that ghc binary exists in bindist at ${buildExeGlob}"
-             if ! test -e ${buildExeGlob}; then
-               echo >&2 "GHC binary ${binDistUsed.exePathForLibraryCheck} could not be found in the bindist build directory (at ${buildExeGlob}) for arch ${stdenv.hostPlatform.system}, please check that ghcBinDists correctly reflect the bindist dependencies!"; exit 1;
-@@ -368,7 +369,9 @@ stdenv.mkDerivation rec {
-   # Recache package db which needs to happen for Hadrian bindists
-   # where we modify the package db before installing
-   + ''
--    "$out/bin/ghc-pkg" --package-db="$out/lib/"ghc-*/package.conf.d recache
-+    shopt -s nullglob
-+    package_db=("$out"/lib/ghc-*/lib/package.conf.d "$out"/lib/ghc-*/package.conf.d)
-+    "$out/bin/ghc-pkg" --package-db="$package_db" recache
-   '';
- 
-   # In nixpkgs, musl based builds currently enable `pie` hardening by default
+Merged into master as 9c3161a1b5b7724abe2c922736a117e262624c2f.
