@@ -1,27 +1,27 @@
-From: "SharzyL" <SharzyL@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] circt: add shared libs
-Date: Wed, 11 Oct 2023 15:46:22 +0000
-Message-ID: <259725.c1757994204@nixpkgs.nixlore.dev>
-In-Reply-To: <259725@nixpkgs.nixlore.dev>
-References: <259725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Wire desktop bump
+Date: Wed, 11 Oct 2023 16:04:12 +0000
+Message-ID: <259996.rc1355308343@nixpkgs.nixlore.dev>
+In-Reply-To: <259996.rc1350487406@nixpkgs.nixlore.dev>
+References: <259996@nixpkgs.nixlore.dev> <259996.rc1350487406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259725#issuecomment-1757994204
-X-GitHub-Login: SharzyL
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259996#discussion_r1355308343
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Or can we move llvm-config to the dev output? I think the same has been done on llvm.
+> diff --git a/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix b/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
+> @@ -25,14 +25,20 @@ let
+> [...]
+> -  version = {
+> -    x86_64-darwin = "3.31.4556";
+> -    x86_64-linux = "3.31.3060";
+> +  version = let
+> +    x86_64-darwin = "3.32.4589";
+> +  in {
+> +    inherit x86_64-darwin;
+> +    aarch64-darwin = x86_64-darwin;
 
-https://github.com/NixOS/nixpkgs/blob/fccf04b6200b711977dbfe9a59e3356bfe768932/pkgs/development/compilers/llvm/15/llvm/default.nix#L379
-
-Oh that's true. Now we can write `postInstall` as
-```sh
-mkdir -p $dev/bin bin-backup
-mv $bin/bin/{fir,hls}tool $bin/bin/circt-* bin-backup
-mv $bin/bin/* $dev/bin
-mv bin-backup/* $bin/bin
-```
-
-But it may make `$dev` much larger, I doubt if circt-dev users need them.
+Can you add a comment above that line mentioning it?
