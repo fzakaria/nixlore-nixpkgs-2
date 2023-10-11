@@ -1,29 +1,27 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] `lib.fileset.intersection`: init
-Date: Wed, 11 Oct 2023 11:01:02 +0000
-Message-ID: <257356.rc1354726437@nixpkgs.nixlore.dev>
-In-Reply-To: <257356.rc1354696877@nixpkgs.nixlore.dev>
-References: <257356@nixpkgs.nixlore.dev> <257356.rc1354696877@nixpkgs.nixlore.dev>
+Date: Wed, 11 Oct 2023 11:03:22 +0000
+Message-ID: <257356.rc1354734283@nixpkgs.nixlore.dev>
+In-Reply-To: <257356.rc1354648955@nixpkgs.nixlore.dev>
+References: <257356@nixpkgs.nixlore.dev> <257356.rc1354648955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257356#discussion_r1354726437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257356#discussion_r1354734283
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/fileset/default.nix b/lib/fileset/default.nix
-> @@ -276,6 +278,45 @@ If a directory does not recursively contain any file, it is omitted from the sto
+> diff --git a/lib/fileset/README.md b/lib/fileset/README.md
+> @@ -143,6 +143,33 @@ Arguments:
 > [...]
-> +    with the first argument being evaluated first if needed.
 > +
-> +    Type:
-> +      intersection :: FileSet -> FileSet -> FileSet
+> +The base path of the result of an `intersection` is the longest base path of the arguments.
+> +E.g. the base path of `intersection ./foo ./foo/bar` is `./foo/bar`.
+> +Meanwhile `intersection ./foo ./bar` returns the empty file set without a base path.
 > +
-> +    Example:
-> +      # Limit the selected files to the ones in ./., so only ./src and ./Makefile
-> +      intersection ./. (unions [ ../LICENSE ./src ./Makefile ])
+> +Arguments:
+> +- Alternative: Use the common prefix of all base paths as the resulting base path
+> +  - (-) This is unnecessarily strict, because the purpose of the base path is to track the directory under which files _could_ be in the file set.
 
-`fileFilter` doesn't exist yet, but I just opened the PR for it yesterday: https://github.com/NixOS/nixpkgs/pull/260265
-
-I can add this example in the PR once this one is merged
+It's not defined like that yet. It's a bit tricky because file sets can be empty but still have a base path, but I think it could be done with some careful wording
