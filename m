@@ -1,87 +1,79 @@
 From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nim_lk: init at 20231031
-Date: Wed, 11 Oct 2023 10:21:03 +0000
-Message-ID: <260405.patch.2f84454b33e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] hottext: reinit at 20231003
+Date: Wed, 11 Oct 2023 10:21:04 +0000
+Message-ID: <260405.patch.3c36d891e12b@nixpkgs.nixlore.dev>
 In-Reply-To: <260405@nixpkgs.nixlore.dev>
 References: <260405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260405/commits/2f84454b33e63ce00907cbdba6e74b1f8ba1ea57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260405/commits/3c36d891e12b6022c471c9e58faf26bd06f39922
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://git.sr.ht/~ehmry/nim_lk
----
- pkgs/by-name/ni/nim_lk/lock.json   |  1 +
- pkgs/by-name/ni/nim_lk/package.nix | 52 ++++++++++++++++++++++++++++++
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/by-name/ni/nim_lk/lock.json
- create mode 100644 pkgs/by-name/ni/nim_lk/package.nix
+This is the first package to use a lockfile from nim_lk.
 
-diff --git a/pkgs/by-name/ni/nim_lk/lock.json b/pkgs/by-name/ni/nim_lk/lock.json
+Hottext was previously removed by commit
+6ccc0db0bae089ce76961983c9f73b01f4e3c2c4.
+---
+ pkgs/by-name/ho/hottext/lock.json   |  1 +
+ pkgs/by-name/ho/hottext/package.nix | 41 +++++++++++++++++++++++++++++
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/by-name/ho/hottext/lock.json
+ create mode 100644 pkgs/by-name/ho/hottext/package.nix
+
+diff --git a/pkgs/by-name/ho/hottext/lock.json b/pkgs/by-name/ho/hottext/lock.json
 new file mode 100644
-index 000000000000..38a4f8c8e3e8
+index 000000000000..5675adc7ff55
 --- /dev/null
-+++ b/pkgs/by-name/ni/nim_lk/lock.json
++++ b/pkgs/by-name/ho/hottext/lock.json
 @@ -0,0 +1 @@
-+{"depends":[{"method":"fetchzip","packages":["npeg"],"path":"/nix/store/ffkxmjmigfs7zhhiiqm0iw2c34smyciy-source","ref":"1.2.1","rev":"26d62fdc40feb84c6533956dc11d5ee9ea9b6c09","sha256":"0xpzifjkfp49w76qmaylan8q181bs45anmp46l4bwr3lkrr7bpwh","srcDir":"src","url":"https://github.com/zevv/npeg/archive/26d62fdc40feb84c6533956dc11d5ee9ea9b6c09.tar.gz"},{"method":"fetchzip","packages":["preserves"],"path":"/nix/store/nrcpzf9hx70kry3gwhrdzcs3qicjncjh-source","ref":"20231021","rev":"edece399be70818208bf2263c30cb2bcf435bbff","sha256":"0xmw35wmw3a4lja9q4qvlvpxv3xk0hnkjg4fwfw6f3inh6zfiqki","srcDir":"src","url":"https://git.syndicate-lang.org/ehmry/preserves-nim/archive/edece399be70818208bf2263c30cb2bcf435bbff.tar.gz"}]}
-diff --git a/pkgs/by-name/ni/nim_lk/package.nix b/pkgs/by-name/ni/nim_lk/package.nix
++{"depends":[{"method":"fetchzip","path":"/nix/store/vx0a8hw7hs5an0dnbrn6l16bd6is7hdr-source","rev":"07f6ba8ab96238e5bd1264cf0cea1d1746abb00c","sha256":"005nrldaasfl09zdsni1vi8s7dk0y85ijv6rm2wpj94435x66s36","url":"https://github.com/treeform/flatty/archive/07f6ba8ab96238e5bd1264cf0cea1d1746abb00c.tar.gz","ref":"0.3.4","packages":["flatty"],"srcDir":"src"},{"method":"fetchzip","path":"/nix/store/lk4hcmvwvliliyyidx7k3fk9yfijddc5-source","rev":"b2e71179174e040884ebf6a16cbac711c84620b9","sha256":"0pi6cq43ysm1wy5vva3i2dqvyh4dqppjjjl04yj9wfq7mngpqaa1","url":"https://github.com/treeform/chroma/archive/b2e71179174e040884ebf6a16cbac711c84620b9.tar.gz","ref":"0.2.7","packages":["chroma"],"srcDir":"src"},{"method":"fetchzip","path":"/nix/store/bah1zq369ikykm6dz3r0hzhcq4s88sxq-source","rev":"a2a5165c36e0098dea526712890fb7e988ba27f2","sha256":"0n42hlvh0d9wkjr01p04jnkyn7y4y62pwjdcqw52absapbpsr1lb","url":"https://github.com/treeform/typography/archive/a2a5165c36e0098dea526712890fb7e988ba27f2.tar.gz","ref":"0.7.14","packages":["typography"],"srcDir":"src"},{"method":"fetchzip","path":"/nix/store/9hfg3703m28w76ics7rn0hw1qymz0jrh-source","rev":"156e424306756a106442aca985eed61a8d12097b","sha256":"0hg9iq509rjsgd33cp3452v7whgbc30b5lnajifkls0z66rc2ndh","url":"https://github.com/guzba/nimsimd/archive/156e424306756a106442aca985eed61a8d12097b.tar.gz","ref":"1.2.6","packages":["nimsimd"],"srcDir":"src"},{"method":"fetchzip","path":"/nix/store/xjk8cg4dmja48rcswy0nphy3xhmf7nsz-source","rev":"f3e73f722fbb0e5d496fbc59ee860a9fd49983de","sha256":"12mqlczckhxcrg6il213fn7mcnqz3khwkh7i4bn57l55nzrhfvrh","url":"https://github.com/treeform/pixie/archive/f3e73f722fbb0e5d496fbc59ee860a9fd49983de.tar.gz","ref":"5.0.6","packages":["pixie"],"srcDir":"src"},{"method":"fetchzip","path":"/nix/store/f9dp6njaay5rf32f6l9gkw0dm25gim47-source","rev":"7282ae1247f2f384ebeaec3826d7fa38fd0e1df1","sha256":"1plw9lfrm42qar01rnjhm0d9mkzsc7c3b8kz43w5pb8j8drx1lyn","url":"https://github.com/treeform/vmath/archive/7282ae1247f2f384ebeaec3826d7fa38fd0e1df1.tar.gz","ref":"2.0.0","packages":["vmath"],"srcDir":"src"},{"method":"fetchzip","path":"/nix/store/16h19n8ndv42v8gn2vfdisdszv2wrln1-source","rev":"fb09637d6ebd6416b322a2b9bb95dd513040dea7","sha256":"1lyfnirwpy12lq9gr0sbnkf7ih7ayfvb1acjxk2z5gzlgxm1azp1","url":"https://github.com/treeform/print/archive/fb09637d6ebd6416b322a2b9bb95dd513040dea7.tar.gz","ref":"1.0.2","packages":["print"],"srcDir":"src"},{"method":"fetchzip","path":"/nix/store/zrm3y895iwn057y5c4374bviih962w0v-source","rev":"d0c9ad33ae72aece49093d7688fc78a7101aa4b0","sha256":"14qgxcnyznjc180kdbilqzzya589rqaznfpp75yp37n47zdknfw0","url":"https://github.com/guzba/crunchy/archive/d0c9ad33ae72aece49093d7688fc78a7101aa4b0.tar.gz","ref":"0.1.9","packages":["crunchy"],"srcDir":"src"},{"method":"fetchzip","path":"/nix/store/da49jl6rhz6jlix6mds0alhlbq1qlkfy-source","rev":"84d4702e838d684b7304882ffe796f57ef422fb6","sha256":"1vilid9xx5mp2yvssa3wf6g9svqdan87090klis891k9w1dd8i51","url":"https://github.com/nim-lang/sdl2/archive/84d4702e838d684b7304882ffe796f57ef422fb6.tar.gz","ref":"v2.0.5","packages":["sdl2"],"srcDir":"src"},{"method":"fetchzip","path":"/nix/store/rpa0bv740i3yagp0ldkb68jp6scw4i5l-source","rev":"d7eaf00c24820ad0317c9926737402e62431e931","sha256":"0wrvdpvbwv4ysjsqc6hhvd97vql4k0m5l0zdrsrjlljd1n5g2haq","url":"https://github.com/treeform/bumpy/archive/d7eaf00c24820ad0317c9926737402e62431e931.tar.gz","ref":"1.1.2","packages":["bumpy"],"srcDir":"src"},{"method":"fetchzip","path":"/nix/store/b98qlpki45417ws4pmjq052q1s7333wc-source","rev":"a3fd6f0458ffdd7cbbd416be99f2ca80a7852d82","sha256":"0zmavr2jnyyqkvvi6hlg2kh6qv6lzakwvsqjy0sjm3qdsna0aldg","url":"https://github.com/guzba/zippy/archive/a3fd6f0458ffdd7cbbd416be99f2ca80a7852d82.tar.gz","ref":"0.10.10","packages":["zippy"],"srcDir":"src"}]}
+diff --git a/pkgs/by-name/ho/hottext/package.nix b/pkgs/by-name/ho/hottext/package.nix
 new file mode 100644
-index 000000000000..833860b357fe
+index 000000000000..e164ff1122f3
 --- /dev/null
-+++ b/pkgs/by-name/ni/nim_lk/package.nix
-@@ -0,0 +1,52 @@
-+{ lib, buildPackages, nim2Packages, fetchFromSourcehut, openssl }:
++++ b/pkgs/by-name/ho/hottext/package.nix
+@@ -0,0 +1,41 @@
++{ lib, nim2Packages, fetchFromSourcehut, gentium, makeDesktopItem, nim_lk, SDL2 }:
 +
 +nim2Packages.buildNimPackage (finalAttrs: {
-+  pname = "nim_lk";
-+  version = "20231031";
++  pname = "hottext";
++  version = "20231003";
++
 +  nimBinOnly = true;
 +
 +  src = fetchFromSourcehut {
 +    owner = "~ehmry";
-+    repo = "nim_lk";
++    repo = "hottext";
 +    rev = finalAttrs.version;
-+    hash = "sha256-dXm3dfXAxgucek19f1KdRShOsJyELPTB32qgGSKId6A=";
++    hash = "sha256-ncH/1PV4vZY7JCUJ87FPz5bdrQsNlYxzGdc5BQNfQeA=";
 +  };
 +
-+  buildInputs = [ openssl ];
++  buildInputs = [ SDL2 ];
 +
-+  nimFlags = finalAttrs.passthru.nimFlagsFromLockFile ./lock.json;
++  nimFlags = nim_lk.passthru.nimFlagsFromLockFile ./lock.json;
++
++  HOTTEXT_FONT_PATH = "${gentium}/share/fonts/truetype/GentiumPlus-Regular.ttf";
++
++  desktopItem = makeDesktopItem {
++    categories = [ "Utility" ];
++    comment = finalAttrs.meta.description;
++    desktopName = finalAttrs.pname;
++    exec = finalAttrs.pname;
++    name = finalAttrs.pname;
++  };
++
++  postInstall = ''
++    cp -r $desktopItem/* $out
++  '';
 +
 +  meta = finalAttrs.src.meta // {
-+    description = "Generate Nix specific lock files for Nim packages";
-+    homepage = "https://git.sr.ht/~ehmry/nim_lk";
-+    mainProgram = "nim_lk";
-+    license = lib.licenses.bsd3;
-+    platforms = lib.platforms.unix;
++    description = "Simple RSVP speed-reading utility";
++    license = lib.licenses.unlicense;
++    homepage = "https://git.sr.ht/~ehmry/hottext";
 +    maintainers = with lib.maintainers; [ ehmry ];
++    mainProgram = "hottext";
 +  };
-+
-+  passthru.nimFlagsFromLockFile = let
-+    fetchDependency = let
-+      methods = {
-+        fetchzip = { url, sha256, ... }:
-+          buildPackages.fetchzip {
-+            name = "source";
-+            inherit url sha256;
-+          };
-+        git = { fetchSubmodules, leaveDotGit, rev, sha256, url, ... }:
-+          buildPackages.fetchgit {
-+            inherit fetchSubmodules leaveDotGit rev sha256 url;
-+          };
-+      };
-+    in attrs@{ method, ... }: methods.${method} attrs // attrs;
-+  in lockFile:
-+  with builtins;
-+  lib.pipe lockFile [
-+    readFile
-+    fromJSON
-+    (getAttr "depends")
-+    (map fetchDependency)
-+    (map ({ outPath, srcDir, ... }: ''--path:"${outPath}/${srcDir}"''))
-+  ];
-+
 +})
