@@ -1,44 +1,42 @@
-From: "vlinkz" <vlinkz@users.noreply.github.com>
+From: "Victor Fuentes" <vmfuentes64@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flatpak: Fix fix-test-paths.patch
-Date: Wed, 11 Oct 2023 13:08:12 +0000
-Message-ID: <260435@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flatpak: Fix fix-test-paths.patch
+Date: Wed, 11 Oct 2023 13:08:13 +0000
+Message-ID: <260435.patch.b4049114ff20@nixpkgs.nixlore.dev>
+In-Reply-To: <260435@nixpkgs.nixlore.dev>
+References: <260435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260435/commits/b4049114ff20a7612f2bab4a9b01e162a8494bb8
 X-GitHub-Login: vlinkz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add substitutions to `fix-test-paths.patch`, fixing execution of `gtk-icon-cache.trigger`. This fixes missing icons after newly installing flatpak applications.
-
-## Things done
-
-Added substitution for `coreutils` in `fix-test-paths.patch`.
-
-Remove check for `gtk-update-icon-cache`, as the path is hardcoded
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260435
-base-commit: f098c1634d7bc427d9fe51e5f536c8aed65c1991
+ pkgs/development/libraries/flatpak/fix-test-paths.patch | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/flatpak/fix-test-paths.patch b/pkgs/development/libraries/flatpak/fix-test-paths.patch
+index 683cdbcaf18c..da1475009009 100644
+--- a/pkgs/development/libraries/flatpak/fix-test-paths.patch
++++ b/pkgs/development/libraries/flatpak/fix-test-paths.patch
+@@ -180,14 +180,16 @@ index d9fc8251..d8ddb96e 100755
+ @@ -1,10 +1,10 @@
+  #!/bin/sh
+  
+- if command -v gtk-update-icon-cache >/dev/null && test -d "$1/exports/share/icons/hicolor"; then
++-if command -v gtk-update-icon-cache >/dev/null && test -d "$1/exports/share/icons/hicolor"; then
+ -    cp /usr/share/icons/hicolor/index.theme "$1/exports/share/icons/hicolor/"
+-+    cp @hicolorIconTheme@/share/icons/hicolor/index.theme "$1/exports/share/icons/hicolor/"
+++if test -d "$1/exports/share/icons/hicolor"; then
+++    @coreutils@/bin/cp -f @hicolorIconTheme@/share/icons/hicolor/index.theme "$1/exports/share/icons/hicolor/"
+      for dir in "$1"/exports/share/icons/*; do
+          if test -f "$dir/index.theme"; then
+ -            if ! gtk-update-icon-cache --quiet "$dir"; then
++-                echo "Failed to run gtk-update-icon-cache for $dir"
+ +            if ! @gtk3@/bin/gtk-update-icon-cache --quiet "$dir"; then
+-                 echo "Failed to run gtk-update-icon-cache for $dir"
+++                @coreutils@/bin/echo "Failed to run gtk-update-icon-cache for $dir"
+                  exit 1
+              fi
+ diff --git a/triggers/mime-database.trigger b/triggers/mime-database.trigger
