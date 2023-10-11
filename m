@@ -1,61 +1,47 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/11] python3.pkgs.django-allauth: 0.55.2 -> 0.57.0
-Date: Wed, 11 Oct 2023 20:29:00 +0000
-Message-ID: <260527.patch.d72bc8a58859@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/11] mailman: remove importlib-resources dependency
+Date: Wed, 11 Oct 2023 20:29:01 +0000
+Message-ID: <260527.patch.a4c356692514@nixpkgs.nixlore.dev>
 In-Reply-To: <260527@nixpkgs.nixlore.dev>
 References: <260527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260527/commits/d72bc8a58859f3261085ae2c1e489e95100b4746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260527/commits/a4c356692514ebbf88c8d44f0dfeb9cfe078ea5e
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/django-allauth/default.nix         | 11 +++--------
- 1 file changed, 3 insertions(+), 8 deletions(-)
+mailman is incompatible with importlib-resources 6.x, and upstream
+have decided to remove the dependency.
 
-diff --git a/pkgs/development/python-modules/django-allauth/default.nix b/pkgs/development/python-modules/django-allauth/default.nix
-index 738cb1c58d32..49864b0b9bbb 100644
---- a/pkgs/development/python-modules/django-allauth/default.nix
-+++ b/pkgs/development/python-modules/django-allauth/default.nix
-@@ -28,7 +28,7 @@
+Fixes: 3c86835248f5 ("python3Packages.importlib-resources: 5.12.0 -> 6.0.1")
+Link: https://gitlab.com/mailman/mailman/-/issues/1093
+---
+ pkgs/servers/mail/mailman/package.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/mail/mailman/package.nix b/pkgs/servers/mail/mailman/package.nix
+index 20c1771d089f..9bb138ab1ee1 100644
+--- a/pkgs/servers/mail/mailman/package.nix
++++ b/pkgs/servers/mail/mailman/package.nix
+@@ -30,7 +30,6 @@ buildPythonPackage rec {
+     flufl_i18n
+     flufl_lock
+     gunicorn
+-    importlib-resources
+     lazr_config
+     passlib
+     requests
+@@ -52,6 +51,11 @@ buildPythonPackage rec {
+       url = "https://gitlab.com/mailman/mailman/-/commit/9613154f3c04fa2383fbf017031ef263c291418d.patch";
+       sha256 = "0vyw87s857vfxbf7kihwb6w094xyxmxbi1bpdqi3ybjamjycp55r";
+     })
++    (fetchpatch {
++      url = "https://gitlab.com/mailman/mailman/-/commit/5e4431af6bb7d672a7ed7e3329f8fac7812d47f8.patch";
++      excludes = [ ".gitlab-ci.yml" ];
++      hash = "sha256-y2AE9hU4Z1BpBlJywxMWiuRvltWkk+R9YgMkpemvlIo=";
++    })
+     ./log-stderr.patch
+   ];
  
- buildPythonPackage rec {
-   pname = "django-allauth";
--  version = "0.55.2";
-+  version = "0.57.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -37,7 +37,7 @@ buildPythonPackage rec {
-     owner = "pennersr";
-     repo = pname;
-     rev = version;
--    hash = "sha256-i0thQymrEDkx2Yt9kM10j4LxL7yChHkG9vsS0508EQA=";
-+    hash = "sha256-zhKqvm43rw28UKNFdfJ2C1dIeZfPqmchb1rJykm1lx4=";
-   };
- 
-   nativeBuildInputs = [
-@@ -73,11 +73,6 @@ buildPythonPackage rec {
-   ]
-   ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
- 
--  disabledTestPaths = [
--    # tests are out of date
--    "allauth/socialaccount/providers/cern/tests.py"
--  ];
--
-   passthru.tests = {
-     inherit dj-rest-auth;
-   };
-@@ -85,7 +80,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     changelog = "https://github.com/pennersr/django-allauth/blob/${version}/ChangeLog.rst";
-     description = "Integrated set of Django applications addressing authentication, registration, account management as well as 3rd party (social) account authentication";
--    downloadPage = " https://github.com/pennersr/django-allauth";
-+    downloadPage = "https://github.com/pennersr/django-allauth";
-     homepage = "https://www.intenct.nl/projects/django-allauth";
-     license = licenses.mit;
-     maintainers = with maintainers; [ derdennisop ];
