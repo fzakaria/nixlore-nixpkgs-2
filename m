@@ -1,17 +1,20 @@
-From: "jfvillablanca" <jfvillablanca@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.typescript-tools-nvim: init at unstable-2023-10-04
-Date: Wed, 11 Oct 2023 13:23:29 +0000
-Message-ID: <260408.c1757693751@nixpkgs.nixlore.dev>
-In-Reply-To: <260408@nixpkgs.nixlore.dev>
-References: <260408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] qt6: 6.5.3 -> 6.6.0
+Date: Wed, 11 Oct 2023 13:24:50 +0000
+Message-ID: <260239.c1757696121@nixpkgs.nixlore.dev>
+In-Reply-To: <260239@nixpkgs.nixlore.dev>
+References: <260239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260408#issuecomment-1757693751
-X-GitHub-Login: jfvillablanca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260239#issuecomment-1757696121
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also would be nice if you could run a nixpkgs-review on the result as these updates tend to break rust-based plugins
+> Result of `nixpkgs-review pr 260239` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> 51 packages marked as broken and skipped:
+> 169 packages failed to build:
+> 42 packages built:
 
-If the update breaks some plugins, i could drop the commit
+Since it builds on ofborg, I'm not that worried, would double check before merging.
