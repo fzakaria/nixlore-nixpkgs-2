@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] `lib.lists.foldl'`: Make stricter, tests and docs
-Date: Wed, 11 Oct 2023 11:43:54 +0000
-Message-ID: <256544.c1757497959@nixpkgs.nixlore.dev>
-In-Reply-To: <256544@nixpkgs.nixlore.dev>
-References: <256544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] incus: init at 0.1
+Date: Wed, 11 Oct 2023 11:59:53 +0000
+Message-ID: <256500.r1671005316@nixpkgs.nixlore.dev>
+In-Reply-To: <256500@nixpkgs.nixlore.dev>
+References: <256500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256544#issuecomment-1757497959
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256500#pullrequestreview-1671005316
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/new-nix-builtins-search/34059/3
+LGTM. Thanks a lot!
+
+Reviewed-by: marsam <marsam@users.noreply.github.com>
