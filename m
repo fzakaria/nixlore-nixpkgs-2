@@ -1,15 +1,19 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "olynch" <olynch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mjpegtools: fix build with clang 16
-Date: Wed, 11 Oct 2023 17:49:30 +0000
-Message-ID: <259869.merged.1697046570@nixpkgs.nixlore.dev>
-In-Reply-To: <259869@nixpkgs.nixlore.dev>
-References: <259869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ardour: 7.5 -> 8.0
+Date: Wed, 11 Oct 2023 17:53:03 +0000
+Message-ID: <259979.c1758192556@nixpkgs.nixlore.dev>
+In-Reply-To: <259979@nixpkgs.nixlore.dev>
+References: <259979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259869
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259979#issuecomment-1758192556
+X-GitHub-Login: olynch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ee7c5f04fbf2a012f479e89dd917be7d0d541de7.
+> Thanks for the PR!
+> 
+> Personallly, I'd feel better if we keep 7.5 around until 8 has proven it's stability.
+
+I feel like it should not be up to the maintainers of nixpkgs to gate *application packages* on versions (as opposed to libraries that might break lots of downstream stuff). If you want to have stable application packages, you can run stable nixos, or add an ardour7 package, or use an overlay, or simply not update.
