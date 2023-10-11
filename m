@@ -1,19 +1,38 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] rocmPackages: rpp, mivisionx, meta package sets
-Date: Wed, 11 Oct 2023 21:18:59 +0000
-Message-ID: <260299.c1758559173@nixpkgs.nixlore.dev>
-In-Reply-To: <260299@nixpkgs.nixlore.dev>
-References: <260299@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Nickel refactor
+Date: Wed, 11 Oct 2023 21:21:37 +0000
+Message-ID: <260537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260299#issuecomment-1758559173
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260537
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also, for another PR, it would be cool to explore using `lld` to link the `rocmPackages` since I suspect that will help speed up the insanely long build times of things like `rocsolver`.
-> 
-> Just an idea, since `flang` does support `lld`, but not related to this and not strictly needed :)
+## Description of changes
 
-Does [rocm-modules/5/llvm/stage-3/clang.nix#L53-L59](https://github.com/NixOS/nixpkgs/blob/6f2581d35cdf00ee35bcfb90017eccb248854549/pkgs/development/rocm-modules/5/llvm/stage-3/clang.nix#L53-L59) not use the lld linker? Or is this about gfortran?
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/260537
+base-commit: 5e4c2ada4fcd54b99d56d7bd62f384511a7e2593
