@@ -1,15 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] munin: 2.0.73 -> 2.0.74
-Date: Wed, 11 Oct 2023 11:19:28 +0000
-Message-ID: <260409.merged.1697023168@nixpkgs.nixlore.dev>
-In-Reply-To: <260409@nixpkgs.nixlore.dev>
-References: <260409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] murex: 5.0.9310 -> 5.1.2210
+Date: Wed, 11 Oct 2023 11:22:36 +0000
+Message-ID: <260412.r1670917939@nixpkgs.nixlore.dev>
+In-Reply-To: <260412@nixpkgs.nixlore.dev>
+References: <260412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260409
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260412#pullrequestreview-1670917939
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cb9e968437faec0c0b72804d32e360042e05442c.
+Approved.
+
+Works well for me
+
+Reviewed-by: kashw2 <kashw2@users.noreply.github.com>
