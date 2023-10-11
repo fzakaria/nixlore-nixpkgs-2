@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netbird-ui: 0.23.6 -> 0.23.8
-Date: Wed, 11 Oct 2023 14:51:30 +0000
-Message-ID: <260453.patch.5172b47f457d@nixpkgs.nixlore.dev>
-In-Reply-To: <260453@nixpkgs.nixlore.dev>
-References: <260453@nixpkgs.nixlore.dev>
+Subject: Re: `prefetch-npm-deps` and `npmBuildPackage` fail to resolve npm dependencies
+Date: Wed, 11 Oct 2023 14:52:48 +0000
+Message-ID: <260331.c1757867502@nixpkgs.nixlore.dev>
+In-Reply-To: <260331@nixpkgs.nixlore.dev>
+References: <260331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260453/commits/5172b47f457dc11ce778281ec6d45ccb4b463f5b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260331#issuecomment-1757867502
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/netbird/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+There is some fault tolerance for transient (vs permanent) errors. #260011 fixes some problems with that, though
 
-diff --git a/pkgs/tools/networking/netbird/default.nix b/pkgs/tools/networking/netbird/default.nix
-index 3b080725e957..29624c0693a6 100644
---- a/pkgs/tools/networking/netbird/default.nix
-+++ b/pkgs/tools/networking/netbird/default.nix
-@@ -30,16 +30,16 @@ let
- in
- buildGoModule rec {
-   pname = "netbird";
--  version = "0.23.6";
-+  version = "0.23.8";
- 
-   src = fetchFromGitHub {
-     owner = "netbirdio";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-foyHV3+8fh7q3jCQqHAznlVLmBTwIiLyxVJraoJ5+P4=";
-+    sha256 = "sha256-fIISVhEtnd7ay3BeTfyRX2Kjs7GSLpgsjWVIa79Thes=";
-   };
- 
--  vendorHash = "sha256-CwozOBAPFSsa1XzDOHBgmFSwGiNekWT8t7KGR2KOOX4=";
-+  vendorHash = "sha256-sb+GSyP1KF1u0aEHp0fqsT5gluk5T08vUB14+MqGE0U=";
- 
-   nativeBuildInputs = [ installShellFiles ] ++ lib.optional ui pkg-config;
- 
+Can you `curl https://registry.npmjs.org/` on your starlink connection? Also maybe try `getent hosts registry.npmjs.org` and see what you get?
