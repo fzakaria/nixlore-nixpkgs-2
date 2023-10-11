@@ -1,19 +1,15 @@
-From: "olynch" <olynch@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ardour: 7.5 -> 8.0
-Date: Wed, 11 Oct 2023 17:53:03 +0000
-Message-ID: <259979.c1758192556@nixpkgs.nixlore.dev>
-In-Reply-To: <259979@nixpkgs.nixlore.dev>
-References: <259979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ssl-proxy: use buildGo119Module
+Date: Wed, 11 Oct 2023 17:59:52 +0000
+Message-ID: <259865.c1758202742@nixpkgs.nixlore.dev>
+In-Reply-To: <259865@nixpkgs.nixlore.dev>
+References: <259865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259979#issuecomment-1758192556
-X-GitHub-Login: olynch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259865#issuecomment-1758202742
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks for the PR!
-> 
-> Personallly, I'd feel better if we keep 7.5 around until 8 has proven it's stability.
-
-I feel like it should not be up to the maintainers of nixpkgs to gate *application packages* on versions (as opposed to libraries that might break lots of downstream stuff). If you want to have stable application packages, you can run stable nixos, or add an ardour7 package, or use an overlay, or simply not update.
+Tested basic functionality.
