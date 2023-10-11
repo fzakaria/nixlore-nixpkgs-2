@@ -1,15 +1,15 @@
-From: "ctron" <ctron@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] add trunk-ng, a fork of trunk
-Date: Wed, 11 Oct 2023 16:18:41 +0000
-Message-ID: <258616.c1758051477@nixpkgs.nixlore.dev>
-In-Reply-To: <258616@nixpkgs.nixlore.dev>
-References: <258616@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_mozillavpn:_2.16.1_=E2=86=92_2.19.0?=
+Date: Wed, 11 Oct 2023 16:34:00 +0000
+Message-ID: <258960.c1758076197@nixpkgs.nixlore.dev>
+In-Reply-To: <258960@nixpkgs.nixlore.dev>
+References: <258960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258616#issuecomment-1758051477
-X-GitHub-Login: ctron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258960#issuecomment-1758076197
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NickCao can you help?
+@flosse Maybe try deleting `~/.cache/Mozilla VPN`?
