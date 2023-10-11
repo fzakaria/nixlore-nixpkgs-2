@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Block on aarch64 darwin
-Date: Tue, 10 Oct 2023 21:08:01 +0000
-Message-ID: <208888.closed.1696972081@nixpkgs.nixlore.dev>
+Date: Wed, 11 Oct 2023 10:23:30 +0000
+Message-ID: <208888.c1757344053@nixpkgs.nixlore.dev>
 In-Reply-To: <208888@nixpkgs.nixlore.dev>
 References: <208888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208888
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208888#issuecomment-1757344053
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Hi @grahamc, this PR looks good to me. I just had a question. Why did you close it?
