@@ -1,75 +1,38 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "JerrySM64" <JerrySM64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python310Packages.jaxopt: 0.5.5 -> 0.8.1
-Date: Wed, 11 Oct 2023 22:09:45 +0000
-Message-ID: <260359.r1672673196@nixpkgs.nixlore.dev>
-In-Reply-To: <260359@nixpkgs.nixlore.dev>
-References: <260359@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxKernel.kernels.linux_lqx: 6.5.6-lqx1 -> 6.5.7-lqx1
+Date: Wed, 11 Oct 2023 22:17:20 +0000
+Message-ID: <260542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260359#pullrequestreview-1672673196
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260542
+X-GitHub-Login: JerrySM64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Description of changes
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+## Things done
 
-Result of `nixpkgs-review pr 260359` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-28 packages marked as broken and skipped:
-
-- python310Packages.dalle-mini
-- python310Packages.dalle-mini.dist
-- python310Packages.distrax
-- python310Packages.distrax.dist
-- python310Packages.elegy
-- python310Packages.elegy.dist
-- python310Packages.flax
-- python310Packages.flax.dist
-- python310Packages.rlax
-- python310Packages.rlax.dist
-- python310Packages.treex
-- python310Packages.treex.dist
-- python310Packages.vqgan-jax
-- python310Packages.vqgan-jax.dist
-- python311Packages.dalle-mini
-- python311Packages.dalle-mini.dist
-- python311Packages.distrax
-- python311Packages.distrax.dist
-- python311Packages.elegy
-- python311Packages.elegy.dist
-- python311Packages.flax
-- python311Packages.flax.dist
-- python311Packages.rlax
-- python311Packages.rlax.dist
-- python311Packages.treex
-- python311Packages.treex.dist
-- python311Packages.vqgan-jax
-- python311Packages.vqgan-jax.dist
-
-20 packages built:
-
-- python310Packages.bambi
-- python310Packages.bambi.dist
-- python310Packages.blackjax
-- python310Packages.blackjax.dist
-- python310Packages.chex
-- python310Packages.chex.dist
-- python310Packages.jaxopt
-- python310Packages.jaxopt.dist
-- python310Packages.optax
-- python310Packages.optax.dist
-- python310Packages.optax.testsout
-- python311Packages.blackjax
-- python311Packages.blackjax.dist
-- python311Packages.chex
-- python311Packages.chex.dist
-- python311Packages.jaxopt
-- python311Packages.jaxopt.dist
-- python311Packages.optax
-- python311Packages.optax.dist
-- python311Packages.optax.testsout
-
-Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/260542
+base-commit: 5e4c2ada4fcd54b99d56d7bd62f384511a7e2593
