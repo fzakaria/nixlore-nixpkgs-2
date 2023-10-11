@@ -1,37 +1,31 @@
 From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] sabctools: 7.0.2 -> 7.1.2
-Date: Wed, 11 Oct 2023 12:52:07 +0000
-Message-ID: <260433.patch.0b1d5a58e734@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/tests/sabnzbd: add check for sabctools mismatch
+Date: Wed, 11 Oct 2023 12:52:08 +0000
+Message-ID: <260433.patch.cb719dfa72f3@nixpkgs.nixlore.dev>
 In-Reply-To: <260433@nixpkgs.nixlore.dev>
 References: <260433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260433/commits/0b1d5a58e7348c05f29397cab05653c8d0294dc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260433/commits/cb719dfa72f36546313e80355cbf0516091abef1
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/sabctools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/tests/sabnzbd.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/python-modules/sabctools/default.nix b/pkgs/development/python-modules/sabctools/default.nix
-index ce536c90c3d6..d20ea7318620 100644
---- a/pkgs/development/python-modules/sabctools/default.nix
-+++ b/pkgs/development/python-modules/sabctools/default.nix
-@@ -6,12 +6,12 @@
- }:
- buildPythonPackage rec {
-   pname = "sabctools";
--  version = "7.0.2"; # needs to match version sabnzbd expects, e.g. https://github.com/sabnzbd/sabnzbd/blob/4.0.x/requirements.txt#L3
-+  version = "7.1.2"; # needs to match version sabnzbd expects, e.g. https://github.com/sabnzbd/sabnzbd/blob/4.0.x/requirements.txt#L3
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-AB5/McuOIDkhu7rtb3nFaqOTx3zwm92+3NEnH5HjzBo=";
-+    hash = "sha256-wDgFXuxclmqMlRXyr9qpruJJcOXfOiOWTZXX53uYEB8=";
-   };
- 
-   pythonImportsCheck = ["sabctools"];
+diff --git a/nixos/tests/sabnzbd.nix b/nixos/tests/sabnzbd.nix
+index 075bd0b1fe09..64cb655b4315 100644
+--- a/nixos/tests/sabnzbd.nix
++++ b/nixos/tests/sabnzbd.nix
+@@ -18,5 +18,8 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
+     machine.wait_until_succeeds(
+         "curl --fail -L http://localhost:8080/"
+     )
++    _, out = machine.execute("grep SABCTools /var/lib/sabnzbd/logs/sabnzbd.log")
++    machine.log(out)
++    machine.fail("grep 'SABCTools disabled: no correct version found!' /var/lib/sabnzbd/logs/sabnzbd.log")
+   '';
+ })
