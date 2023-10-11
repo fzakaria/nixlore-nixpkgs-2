@@ -1,28 +1,28 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/13] python311Packages.pyvex: update disabled
-Date: Wed, 11 Oct 2023 20:38:17 +0000
-Message-ID: <260531.patch.c92ab33f2314@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/13] python311Packages.ailment: update disabled
+Date: Wed, 11 Oct 2023 20:38:18 +0000
+Message-ID: <260531.patch.8718efadd1a6@nixpkgs.nixlore.dev>
 In-Reply-To: <260531@nixpkgs.nixlore.dev>
 References: <260531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260531/commits/c92ab33f231406c39f076a70c8aa4ab375b9e717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260531/commits/8718efadd1a62432aac9b0177b63a55e86511c7c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyvex/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/ailment/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyvex/default.nix b/pkgs/development/python-modules/pyvex/default.nix
-index 39bb88d76c8c..c6c4b7e87687 100644
---- a/pkgs/development/python-modules/pyvex/default.nix
-+++ b/pkgs/development/python-modules/pyvex/default.nix
-@@ -14,9 +14,9 @@
+diff --git a/pkgs/development/python-modules/ailment/default.nix b/pkgs/development/python-modules/ailment/default.nix
+index 1589ee392f6b..b50520110cf1 100644
+--- a/pkgs/development/python-modules/ailment/default.nix
++++ b/pkgs/development/python-modules/ailment/default.nix
+@@ -9,9 +9,9 @@
  buildPythonPackage rec {
-   pname = "pyvex";
+   pname = "ailment";
    version = "9.2.72";
 -  format = "pyproject";
 +  pyproject = true;
@@ -30,5 +30,16 @@ index 39bb88d76c8c..c6c4b7e87687 100644
 -  disabled = pythonOlder "3.8";
 +  disabled = pythonOlder "3.11";
  
-   src = fetchPypi {
-     inherit pname version;
+   src = fetchFromGitHub {
+     owner = "angr";
+@@ -31,7 +31,9 @@ buildPythonPackage rec {
+   # Tests depend on angr (possibly a circular dependency)
+   doCheck = false;
+ 
+-  #pythonImportsCheck = [ "ailment" ];
++  pythonImportsCheck = [
++    "ailment"
++  ];
+ 
+   meta = with lib; {
+     description = "The angr Intermediate Language";
