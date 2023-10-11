@@ -1,22 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.zope-contenttype: 4.6 -> 5.1; rename from zope_contenttype
-Date: Wed, 11 Oct 2023 02:34:24 +0000
-Message-ID: <260333.c1756653692@nixpkgs.nixlore.dev>
-In-Reply-To: <260333@nixpkgs.nixlore.dev>
-References: <260333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] rocmPackages: rpp, mivisionx, meta package sets
+Date: Wed, 11 Oct 2023 02:35:30 +0000
+Message-ID: <260299.c1756655337@nixpkgs.nixlore.dev>
+In-Reply-To: <260299@nixpkgs.nixlore.dev>
+References: <260299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260333#issuecomment-1756653692
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260299#issuecomment-1756655337
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 260333` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- python310Packages.zope-contenttype
-- python310Packages.zope-contenttype.dist
-- python311Packages.zope-contenttype
-- python311Packages.zope-contenttype.dist
+Honestly, that's a good point. I'll change it when I'm done with mivisionx, or maybe just go ahead and add that to this PR.
