@@ -1,19 +1,19 @@
-From: "mfrw" <mfrw@users.noreply.github.com>
+From: "fusion809" <fusion809@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] go_1_20: 1.20.9 -> 1.20.10
-Date: Wed, 11 Oct 2023 03:39:25 +0000
-Message-ID: <260263.r1669782985@nixpkgs.nixlore.dev>
-In-Reply-To: <260263@nixpkgs.nixlore.dev>
-References: <260263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] marvin: 23.4.0 -> 23.12.0
+Date: Wed, 11 Oct 2023 03:44:04 +0000
+Message-ID: <260341.r1669785589@nixpkgs.nixlore.dev>
+In-Reply-To: <260341@nixpkgs.nixlore.dev>
+References: <260341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260263#pullrequestreview-1669782985
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260341#pullrequestreview-1669785589
+X-GitHub-Login: fusion809
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
+Looks good to me.
 
-Reviewed-by: mfrw <mfrw@users.noreply.github.com>
+Reviewed-by: fusion809 <fusion809@users.noreply.github.com>
