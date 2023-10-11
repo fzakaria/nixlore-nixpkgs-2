@@ -1,15 +1,17 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rio: update version and hashes
-Date: Wed, 11 Oct 2023 12:25:04 +0000
-Message-ID: <260413.c1757576022@nixpkgs.nixlore.dev>
-In-Reply-To: <260413@nixpkgs.nixlore.dev>
-References: <260413@nixpkgs.nixlore.dev>
+Subject: Re: Kitty-0.30.1/lib/kitty/terminfo: command not found
+Date: Wed, 11 Oct 2023 12:28:23 +0000
+Message-ID: <260427.c1757581023@nixpkgs.nixlore.dev>
+In-Reply-To: <260427@nixpkgs.nixlore.dev>
+References: <260427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260413#issuecomment-1757576022
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260427#issuecomment-1757581023
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Base this on top of staging
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/kitty-0-30-1-lib-kitty-terminfo-command-not-found/34071/1
