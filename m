@@ -1,60 +1,30 @@
-From: "jfvillablanca" <31008330+jfvillablanca@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rtcqs: init at 0.6.2
-Date: Wed, 11 Oct 2023 05:57:24 +0000
-Message-ID: <260371.patch.75bc05018a71@nixpkgs.nixlore.dev>
-In-Reply-To: <260371@nixpkgs.nixlore.dev>
-References: <260371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] firewalk: init at 5.0
+Date: Wed, 11 Oct 2023 05:59:03 +0000
+Message-ID: <260356.rc1354137890@nixpkgs.nixlore.dev>
+In-Reply-To: <260356.patch.bbfc4cac09d7@nixpkgs.nixlore.dev>
+References: <260356@nixpkgs.nixlore.dev> <260356.patch.bbfc4cac09d7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260371/commits/75bc05018a71185f5419834888b81c7026ff60e0
-X-GitHub-Login: jfvillablanca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260356#discussion_r1354137890
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rt/rtcqs/package.nix | 35 +++++++++++++++++++++++++++++++
- 1 file changed, 35 insertions(+)
- create mode 100644 pkgs/by-name/rt/rtcqs/package.nix
+> diff --git a/pkgs/applications/networking/firewalk/default.nix b/pkgs/applications/networking/firewalk/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +    pname = "firewalk";
+> +    version = "5.0-5";
+> +
+> +    src = fetchurl {
+> +        url = "https://salsa.debian.org/pkg-security-team/firewalk/-/archive/debian/5.0-5/firewalk-debian-5.0-5.tar.gz";
 
-diff --git a/pkgs/by-name/rt/rtcqs/package.nix b/pkgs/by-name/rt/rtcqs/package.nix
-new file mode 100644
-index 000000000000..ec280120659a
---- /dev/null
-+++ b/pkgs/by-name/rt/rtcqs/package.nix
-@@ -0,0 +1,35 @@
-+{
-+  lib,
-+  fetchPypi,
-+  python3,
-+}:
-+
-+let
-+  pname = "rtcqs";
-+  version = "0.6.2";
-+in
-+python3.pkgs.buildPythonApplication {
-+  inherit pname version;
-+  pyproject = true;
-+
-+  disabled = python3.pythonOlder "3.6";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-DfeV9kGhdMf6hZ1iNJ0L3HUn7m8c1gRK5cjtJNUAvJI=";
-+  };
-+
-+  build-system = with python3.pkgs; [ setuptools ];
-+  dependencies = with python3.pkgs; [
-+    tkinter
-+    pysimplegui
-+  ];
-+
-+  meta = with lib; {
-+    description = "Utility to analyze and detect Linux audio bottlenecks on your system";
-+    homepage = "https://codeberg.org/rtcqs/rtcqs";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ jfvillablanca ];
-+    mainProgram = "rtcqs";
-+  };
-+}
+```suggestion
+        url = "http://web.archive.org/web/20060925223218/http://www.packetfactory.net/firewalk/dist/firewalk-5.0.tgz";
+```
+We can also get the source from https://web.archive.org.
