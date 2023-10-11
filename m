@@ -1,38 +1,80 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] python311Packages.tldextract: 3.6.0 -> 5.0.0
-Date: Wed, 11 Oct 2023 19:02:09 +0000
-Message-ID: <260512@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] python311Packages.tldextract: 3.6.0 -> 5.0.0
+Date: Wed, 11 Oct 2023 19:02:10 +0000
+Message-ID: <260512.patch.fe9c8fed9ea1@nixpkgs.nixlore.dev>
+In-Reply-To: <260512@nixpkgs.nixlore.dev>
+References: <260512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260512/commits/fe9c8fed9ea1bc594b566bdeebd440807792926b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/john-kurkowski/tldextract/releases/tag/5.0.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260512
-base-commit: 2cb9af4323c64c93e8df3cae5988a53b8687ef3f
+ .../python-modules/tldextract/default.nix     | 26 +++++++++----------
+ 1 file changed, 13 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/development/python-modules/tldextract/default.nix b/pkgs/development/python-modules/tldextract/default.nix
+index 04a6762c8c90..c8052da27894 100644
+--- a/pkgs/development/python-modules/tldextract/default.nix
++++ b/pkgs/development/python-modules/tldextract/default.nix
+@@ -1,6 +1,6 @@
+ { lib
+ , buildPythonPackage
+-, fetchPypi
++, fetchFromGitHub
+ , filelock
+ , idna
+ , pytest-mock
+@@ -14,17 +14,21 @@
+ }:
+ 
+ buildPythonPackage rec {
+-  pname   = "tldextract";
+-  version = "3.6.0";
+-  format = "pyproject";
++  pname = "tldextract";
++  version = "5.0.0";
++  pyproject = true;
+ 
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-pdi2WDeR2sominWS6892QVL6SWF5g8SZFu6d6Zs2YiI=";
++  src = fetchFromGitHub {
++    owner = "john-kurkowski";
++    repo = "tldextract";
++    rev = "refs/tags/${version}";
++    hash = "sha256-oZ7L7DGe9HmBo5a489LXjajiSecJNLGHzCF/7DV9au4=";
+   };
+ 
++  SETUPTOOLS_SCM_PRETEND_VERSION = version;
++
+   nativeBuildInputs = [
+     setuptools
+     setuptools-scm
+@@ -43,11 +47,6 @@ buildPythonPackage rec {
+     responses
+   ];
+ 
+-  postPatch = ''
+-    substituteInPlace pytest.ini \
+-      --replace " --pylint" ""
+-  '';
+-
+   pythonImportsCheck = [
+     "tldextract"
+   ];
+@@ -59,6 +58,7 @@ buildPythonPackage rec {
+       from the registered domain and subdomains of a URL.
+     '';
+     homepage = "https://github.com/john-kurkowski/tldextract";
++    changelog = "https://github.com/john-kurkowski/tldextract/blob/${version}/CHANGELOG.md";
+     license = with licenses; [ bsd3 ];
+     maintainers = with maintainers; [ fab ];
+   };
