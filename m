@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mupdf_1_17: move to mupdf/1.17
-Date: Wed, 11 Oct 2023 23:01:58 +0000
-Message-ID: <260522.merged.1697065318@nixpkgs.nixlore.dev>
-In-Reply-To: <260522@nixpkgs.nixlore.dev>
-References: <260522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs_18: 18.18.0 -> 18.18.1
+Date: Wed, 11 Oct 2023 23:07:11 +0000
+Message-ID: <260417.merged.1697065631@nixpkgs.nixlore.dev>
+In-Reply-To: <260417@nixpkgs.nixlore.dev>
+References: <260417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260522
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260417
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c98692db99026fd809831d83ec43e34a83b8620a.
+Merged into staging-next as b51626e173687365d695e1d2c6769a66753bc00e.
