@@ -1,15 +1,17 @@
-From: "benneti" <benneti@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] projecteur: patch udev rule
-Date: Wed, 11 Oct 2023 20:56:04 +0000
-Message-ID: <260492.c1758525759@nixpkgs.nixlore.dev>
-In-Reply-To: <260492@nixpkgs.nixlore.dev>
-References: <260492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.pgvector: 0.5.0 -> 0.5.1
+Date: Wed, 11 Oct 2023 20:59:48 +0000
+Message-ID: <260420.r1672585534@nixpkgs.nixlore.dev>
+In-Reply-To: <260420@nixpkgs.nixlore.dev>
+References: <260420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260492#issuecomment-1758525759
-X-GitHub-Login: benneti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260420#pullrequestreview-1672585534
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sorry I assumed you were already doing this, maybe a PR for the nixos manual would be great then.
+Approved.
+
+Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>
