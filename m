@@ -1,15 +1,27 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/4]_mozillavpn:_2.16.1_=E2=86=92_2.19.0?=
-Date: Wed, 11 Oct 2023 16:34:00 +0000
-Message-ID: <258960.c1758076197@nixpkgs.nixlore.dev>
-In-Reply-To: <258960@nixpkgs.nixlore.dev>
-References: <258960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] add trunk-ng, a fork of trunk
+Date: Wed, 11 Oct 2023 17:50:44 +0000
+Message-ID: <258616.rc1355477548@nixpkgs.nixlore.dev>
+In-Reply-To: <258616.patch.3a1d1dac62b4@nixpkgs.nixlore.dev>
+References: <258616@nixpkgs.nixlore.dev> <258616.patch.3a1d1dac62b4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258960#issuecomment-1758076197
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258616#discussion_r1355477548
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@flosse Maybe try deleting `~/.cache/Mozilla VPN`?
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -3701,6 +3701,12 @@
+> [...]
+>      name = "Craig Swank";
+>    };
+> +  ctron = {
+> +    email = "ctron@dentrassi.de";
+> +    github = "ctron";
+> +    githubId = 202474;
+> +    name = "Jens Reimann";
+> +  };
+
+Please split the maintainer addition to its own commit.
