@@ -1,27 +1,15 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Wire desktop bump
-Date: Wed, 11 Oct 2023 15:24:00 +0000
-Message-ID: <259996.rc1355217138@nixpkgs.nixlore.dev>
-In-Reply-To: <259996.rc1350487406@nixpkgs.nixlore.dev>
-References: <259996@nixpkgs.nixlore.dev> <259996.rc1350487406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] circt: add shared libs
+Date: Wed, 11 Oct 2023 15:30:53 +0000
+Message-ID: <259725.c1757964756@nixpkgs.nixlore.dev>
+In-Reply-To: <259725@nixpkgs.nixlore.dev>
+References: <259725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259996#discussion_r1355217138
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259725#issuecomment-1757964756
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix b/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
-> @@ -25,14 +25,20 @@ let
-> [...]
-> -  version = {
-> -    x86_64-darwin = "3.31.4556";
-> -    x86_64-linux = "3.31.3060";
-> +  version = let
-> +    x86_64-darwin = "3.32.4589";
-> +  in {
-> +    inherit x86_64-darwin;
-> +    aarch64-darwin = x86_64-darwin;
-
-They only have a single bundle for macOS. It's customary on macOS to do "universal" binaries that include all the architectures currently supported officially by Apple.
+Or can we move llvm-config to the dev output? I think the same has been done on llvm.
