@@ -1,12 +1,12 @@
 From: "Alexander Flurie" <alex.flurie@agilityrobotics.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] terraform-providers.artifactory: init at 9.5.0
-Date: Wed, 11 Oct 2023 20:35:37 +0000
-Message-ID: <260528.patch.5915aca75da3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] terraform-providers.project: init at 1.3.1
+Date: Wed, 11 Oct 2023 20:35:38 +0000
+Message-ID: <260528.patch.21fe4110f128@nixpkgs.nixlore.dev>
 In-Reply-To: <260528@nixpkgs.nixlore.dev>
 References: <260528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260528/commits/5915aca75da3c8353c1098bd9e785361058cfcac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260528/commits/21fe4110f1287988db41b781ef215c8fdda75c32
 X-GitHub-Login: flurie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,22 +17,22 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 9 insertions(+)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 0031fb03971c..b414253b26c5 100644
+index b414253b26c5..d5e8e3b2523a 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -81,6 +81,15 @@
+@@ -952,6 +952,15 @@
      "spdx": "MPL-2.0",
-     "vendorHash": "sha256-q9PO9tMbaXTs3nBLElwU05GcDZMZqNmLVVGDmiSRSfo="
+     "vendorHash": null
    },
-+  "artifactory": {
-+    "hash": "sha256-NIykaB1KStKEk/B1EChI4oUhS9roEpl9g/YVRCX3GJg=",
-+    "homepage": "https://registry.terraform.io/providers/jfrog/artifactory",
++  "project": {
++    "hash": "sha256-MrzuyL0aVOzMuIeJLzH/oElbY6nG0xPG5H0vovBsVgA=",
++    "homepage": "https://registry.terraform.io/providers/jfrog/project",
 +    "owner": "jfrog",
-+    "repo": "terraform-provider-artifactory",
-+    "rev": "v9.5.0",
++    "repo": "terraform-provider-project",
++    "rev": "v1.3.1",
 +    "spdx": "Apache-2.0",
-+    "vendorHash": "sha256-52cO9473VWzIqD0rVl9hm7NNfLb6Lund3Dyt4N0IMck="
++    "vendorHash": "sha256-AdkyM9Uvv9BLfxex9a+KFom0cV9GrQSVaZ3qw/UehLQ="
 +  },
-   "auth0": {
-     "hash": "sha256-QljqPcupvU7AgVSuarpd0FwLuAPJI9umgsgMXc2/v6w=",
-     "homepage": "https://registry.terraform.io/providers/auth0/auth0",
+   "rabbitmq": {
+     "hash": "sha256-ArteHTNNUxgiBJamnR1bJFDrvNnqjbJ6D3mj1XlpVUA=",
+     "homepage": "https://registry.terraform.io/providers/cyrilgdn/rabbitmq",
