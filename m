@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] neil: 0.2.61 -> 0.2.62
-Date: Wed, 11 Oct 2023 12:07:56 +0000
-Message-ID: <260424.patch.6818444092d1@nixpkgs.nixlore.dev>
-In-Reply-To: <260424@nixpkgs.nixlore.dev>
-References: <260424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xenon: init at 0.9.1
+Date: Wed, 11 Oct 2023 12:14:27 +0000
+Message-ID: <260340.rc1354871514@nixpkgs.nixlore.dev>
+In-Reply-To: <260340.patch.12a3171606b2@nixpkgs.nixlore.dev>
+References: <260340@nixpkgs.nixlore.dev> <260340.patch.12a3171606b2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260424/commits/6818444092d1f356f490abd6fcf677974032b649
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260340#discussion_r1354871514
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/neil/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/xe/xenon/package.nix b/pkgs/by-name/xe/xenon/package.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +python3.pkgs.buildPythonApplication {
+> +
+> +  inherit pname version;
+> +  format = "setuptools";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "sha256-1nRREcPiWLdJpP1CSxuJnZnqGDzqIyNl7i+I/n2AwDs=";
 
-diff --git a/pkgs/development/tools/neil/default.nix b/pkgs/development/tools/neil/default.nix
-index 60efba29b3c2..bfa390248f32 100644
---- a/pkgs/development/tools/neil/default.nix
-+++ b/pkgs/development/tools/neil/default.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "neil";
--  version = "0.2.61";
-+  version = "0.2.62";
- 
-   src = fetchFromGitHub {
-     owner = "babashka";
-     repo = "neil";
-     rev = "v${version}";
--    sha256 = "sha256-MoQf7dxdmUlIZZMjuKBJOCu61L8qiAlmVssf6pUhqA8=";
-+    sha256 = "sha256-zSZ62RMHZLuhIPdde0cfWae+uFpWVjMfHuLAJdRedJA=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+```suggestion
+    hash = "sha256-1nRREcPiWLdJpP1CSxuJnZnqGDzqIyNl7i+I/n2AwDs=";
+```
