@@ -1,32 +1,23 @@
-From: "jacekpoz" <jacekpoz@cock.li>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signal-desktop-beta: remove tray icon fix
-Date: Wed, 11 Oct 2023 09:41:03 +0000
-Message-ID: <260401.patch.936492b6e9e6@nixpkgs.nixlore.dev>
-In-Reply-To: <260401@nixpkgs.nixlore.dev>
-References: <260401@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: llvm_15 (and others)
+Date: Wed, 11 Oct 2023 09:45:12 +0000
+Message-ID: <260304.c1757282403@nixpkgs.nixlore.dev>
+In-Reply-To: <260304@nixpkgs.nixlore.dev>
+References: <260304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260401/commits/936492b6e9e6b9b9dbbfd08977347e8b9dd41c1a
-X-GitHub-Login: imnotpoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260304#issuecomment-1757282403
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it's unnecessary, the beta has an option in the preferences for it
----
- .../networking/instant-messengers/signal-desktop/generic.nix    | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+With the information provided, it is very hard to determine what is the root cause, and as a LLVM maintainer, I am not thrilled on adding a hack to support what is usually considered as a anomalous configuration on Linux, a Nix without sandbox.
 
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix
-index 72a5c55e9cb6..38719920d8a2 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix
-@@ -159,7 +159,7 @@ stdenv.mkDerivation rec {
-     # Fix the desktop link and fix showing application icon in tray
-     substituteInPlace $out/share/applications/${pname}.desktop \
-       --replace "/opt/${dir}/${pname}" $out/bin/${pname} \
--      --replace "bin/signal-desktop" "bin/signal-desktop --use-tray-icon"
-+      ${if pname == "signal-desktop" then "--replace \"bin/signal-desktop\" \"bin/signal-desktop --use-tray-icon\"" else ""}
- 
-     autoPatchelf --no-recurse -- "$out/lib/${dir}/"
-     patchelf --add-needed ${libpulseaudio}/lib/libpulse.so "$out/lib/${dir}/resources/app.asar.unpacked/node_modules/@signalapp/ringrtc/build/linux/libringrtc-x64.node"
+Nix without sandbox on Darwin works well to the best of my knowledge for LLVM15.
+
+At this point, LLVM maintenance is already an high churn even given the current team size, I am afraid I cannot afford to spend cycles on such configuration that I personally feel unsupported.
+
+An option to disable tests can already be obtained locally by overriding the package doCheck phase. I am not sure how you suggest we detect the presence of sandbox or not in nixpkgs, I am not aware of such a flag and even if such existed, it would create a precedent (?) for Linux we never used.
+
+Otherwise, I would recommend to spend time understanding why the software is misbehaving without the sandbox, which is frankly frightening.
