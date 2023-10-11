@@ -1,27 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/paperless: fix start with latest systemd
-Date: Wed, 11 Oct 2023 08:34:40 +0000
-Message-ID: <259056.rc1354410341@nixpkgs.nixlore.dev>
-In-Reply-To: <259056.patch.65209cbc21ee@nixpkgs.nixlore.dev>
-References: <259056@nixpkgs.nixlore.dev> <259056.patch.65209cbc21ee@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [staging-next] go_1_21: 1.21.1 -> 1.21.3
+Date: Wed, 11 Oct 2023 08:41:05 +0000
+Message-ID: <259329.merged.1697013665@nixpkgs.nixlore.dev>
+In-Reply-To: <259329@nixpkgs.nixlore.dev>
+References: <259329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259056#discussion_r1354410341
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259329
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/paperless.nix b/nixos/tests/paperless.nix
-> @@ -2,65 +2,88 @@ import ./make-test-python.nix ({ lib, ... }: {
-> [...]
-> +            ensurePermissions = { "DATABASE \"paperless\"" = "ALL PRIVILEGES"; };
-> +          }
-> +        ];
-> +      };
-> +      services.paperless.extraConfig = {
-> +        PAPERLESS_DBHOST = "/run/postgresql";
-> +      };
-> +    };
-
-Nit: This pattern is a bit odd, why not just a rec attrset?
+Merged into staging-next as a76cede5ecb2b227a4d1104398c6d5744cf2cc88.
