@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "chkno" <chkno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [WIP] Cura 5.0
-Date: Mon, 02 Oct 2023 15:02:12 +0000
-Message-ID: <175191.c1743186671@nixpkgs.nixlore.dev>
-In-Reply-To: <175191@nixpkgs.nixlore.dev>
-References: <175191@nixpkgs.nixlore.dev>
+Subject: Re: pico-sdk is missing tinyusb submodule
+Date: Wed, 11 Oct 2023 21:58:45 +0000
+Message-ID: <175297.c1758606637@nixpkgs.nixlore.dev>
+In-Reply-To: <175297@nixpkgs.nixlore.dev>
+References: <175297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175191#issuecomment-1743186671
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175297#issuecomment-1758606637
+X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+It would be nice to have the proper, full pico-sdk available, even if it is excluded from hydra builds over size concerns.  Currently, anyone that wants to actually build software with pico-sdk has to `overrideAttrs` it and change the `src` to add `fetchSubmodules = true;`.  We could rename the current thing `pico-sdk-minimal`.
 
-https://discourse.nixos.org/t/packaging-curaengine-5-4-0/33719/2
+Here's [a concrete example of how to build a Pico W image with nix/nixpkgs today](https://git.scottworley.com/tattlekey/blob/v0.1.0:/client/default.nix).  I wasn't able to get [muscaln's suggestion above](https://github.com/NixOS/nixpkgs/issues/175297#issuecomment-1179696285) of using `pkgsCross.arm-embedded.buildPackages.gcc` to work.  I resorted to [using `runInLinuxImage` to build with Debian's `gcc-arm-none-eabi`](https://scottworley.com/blog/2023-10-11-Linux-distros-packaging-each-other.html)
