@@ -1,19 +1,17 @@
-From: "nechtarg" <nechtarg@users.noreply.github.com>
+From: "tr3foil" <tr3foil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] migra: init at 3.0.1647431138
-Date: Wed, 11 Oct 2023 16:28:51 +0000
-Message-ID: <253004.r1671835008@nixpkgs.nixlore.dev>
-In-Reply-To: <253004@nixpkgs.nixlore.dev>
-References: <253004@nixpkgs.nixlore.dev>
+Subject: Re: Support for building sd-image with a FS other than Ext4
+Date: Wed, 11 Oct 2023 19:41:42 +0000
+Message-ID: <252868.c1758416312@nixpkgs.nixlore.dev>
+In-Reply-To: <252868@nixpkgs.nixlore.dev>
+References: <252868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253004#pullrequestreview-1671835008
-X-GitHub-Login: nechtarg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252868#issuecomment-1758416312
+X-GitHub-Login: tr3foil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+That seems reasonable. I'll close this issue then.
 
-I'm obviously not as handy as @pbsds when it comes to reviewing nix (especially nixpkgs) related stuff, but after taking a look at the history and change files I think this looks really good! LGTM
-
-Reviewed-by: nechtarg <nechtarg@users.noreply.github.com>
+If I find a suitable project, or publish my own, I'll link it here.
