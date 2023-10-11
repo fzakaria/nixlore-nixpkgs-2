@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "edef1c" <edef1c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mongocxx: 3.8.0 -> 3.8.1
-Date: Wed, 11 Oct 2023 08:54:24 +0000
-Message-ID: <260396.patch.3a751ede8011@nixpkgs.nixlore.dev>
-In-Reply-To: <260396@nixpkgs.nixlore.dev>
-References: <260396@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/modules/security/wrappers: drop dead code
+Date: Wed, 11 Oct 2023 08:55:54 +0000
+Message-ID: <260397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260396/commits/3a751ede80117a9a6a440743d91d72bbac2edd87
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260397
+X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/mongocxx/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/libraries/mongocxx/default.nix b/pkgs/development/libraries/mongocxx/default.nix
-index ef6134c3e497..b5963e123844 100644
---- a/pkgs/development/libraries/mongocxx/default.nix
-+++ b/pkgs/development/libraries/mongocxx/default.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mongocxx";
--  version = "3.8.0";
-+  version = "3.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "mongodb";
-     repo = "mongo-cxx-driver";
-     rev = "refs/tags/r${finalAttrs.version}";
--    hash = "sha256-7pMVBWMIGV6k04/0rKULwNcl0NMO4hqMnOzWv+0/DrA=";
-+    hash = "sha256-fBZg69jsvXzhllpcPBGXkjYyvUQImnGNkb2Ek5Oi0p4=";
-   };
- 
-   postPatch = ''
+This removes some dead code that wasn't being called.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+@ofborg test wrappers
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/260397
+base-commit: 38b89f26aa960368bd3bcde28d9f5d8a58eca2b9
