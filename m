@@ -1,29 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immersed-vr: init at 9.6
-Date: Wed, 11 Oct 2023 06:45:36 +0000
-Message-ID: <260362.rc1354252501@nixpkgs.nixlore.dev>
-In-Reply-To: <260362.r1670130928@nixpkgs.nixlore.dev>
-References: <260362@nixpkgs.nixlore.dev> <260362.r1670130928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xsel: 2020-05-27 -> 1.2.1, add mainProgram, maintainer
+Date: Wed, 11 Oct 2023 06:46:39 +0000
+Message-ID: <260215.merged.1697006799@nixpkgs.nixlore.dev>
+In-Reply-To: <260215@nixpkgs.nixlore.dev>
+References: <260215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260362#discussion_r1354252501
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260215
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/immersed-vr/default.nix b/pkgs/applications/misc/immersed-vr/default.nix
-> @@ -0,0 +1,23 @@
-> +{pkgs ? import <nixpkgs> {}, fetchurl, lib }:
-> +pkgs.appimageTools.wrapType2 {
-
-```suggestion
-{ lib
-, appimageTools
-, fetchurl
-}:
-
-appimageTools.wrapType2 {
-```
-In nixpkgs, we do not do such imports.
-Please use packages directly.
+Merged into master as 345054426681b49497dd5fcac6731b9224a11ff7.
