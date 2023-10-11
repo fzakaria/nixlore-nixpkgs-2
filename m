@@ -1,33 +1,27 @@
-From: "datafoo" <34766150+datafoo@users.noreply.github.com>
+From: "haruki7049" <haruki7049@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.elixir-lsp.vscode-elixir-ls: 0.16.0 -> 0.17.0
-Date: Wed, 11 Oct 2023 07:25:09 +0000
-Message-ID: <260386.patch.1c07b3820682@nixpkgs.nixlore.dev>
-In-Reply-To: <260386@nixpkgs.nixlore.dev>
-References: <260386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immersed-vr: init at 9.6
+Date: Wed, 11 Oct 2023 07:26:25 +0000
+Message-ID: <260362.rc1354308009@nixpkgs.nixlore.dev>
+In-Reply-To: <260362.rc1354241839@nixpkgs.nixlore.dev>
+References: <260362@nixpkgs.nixlore.dev> <260362.rc1354241839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260386/commits/1c07b3820682cb94fa05f68acdcd4bfa7e0f27d4
-X-GitHub-Login: datafoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260362#discussion_r1354308009
+X-GitHub-Login: haruki7049
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/misc/immersed-vr/default.nix b/pkgs/applications/misc/immersed-vr/default.nix
+> @@ -0,0 +1,23 @@
+> +{pkgs ? import <nixpkgs> {}, fetchurl, lib }:
+> +pkgs.appimageTools.wrapType2 {
+> +  pname = "immersed-vr";
+> +  version = "9.6";
+> +
+> +  src = fetchurl {
+> +    url = "https://static.immersed.com/dl/Immersed-x86_64.AppImage";
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 22f047a1bc72..b0b7d1d22d60 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -1229,8 +1229,8 @@ let
-         mktplcRef = {
-           name = "elixir-ls";
-           publisher = "JakeBecker";
--          version = "0.16.0";
--          sha256 = "sha256-PZUyOZ/U6OkGid+PYY2G/pAe5R5eumUibKNel9HBI+s=";
-+          version = "0.17.0";
-+          sha256 = "sha256-jb9WHX5jCdi4vzIRvh7i6ncicuISsEBBmlIHvqquqcA=";
-         };
-         meta = {
-           changelog = "https://marketplace.visualstudio.com/items/JakeBecker.elixir-ls/changelog";
+Hey, I have found the appimage in web archive org, but there is no url used version. How do I manage version?
+the url: http://web.archive.org/web/20230529010940/https://static.immersed.com/dl/Immersed-x86_64.AppImage
+Maybe, can I use this date for version?
