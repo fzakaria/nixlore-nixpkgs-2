@@ -1,17 +1,43 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "aykevl" <aykevl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `prefetch-npm-deps` and `npmBuildPackage` fail to resolve npm dependencies
-Date: Wed, 11 Oct 2023 14:52:48 +0000
-Message-ID: <260331.c1757867502@nixpkgs.nixlore.dev>
-In-Reply-To: <260331@nixpkgs.nixlore.dev>
-References: <260331@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tinygo: clean up Clang header path patch
+Date: Wed, 11 Oct 2023 14:54:36 +0000
+Message-ID: <260454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260331#issuecomment-1757867502
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260454
+X-GitHub-Login: aykevl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is some fault tolerance for transient (vs permanent) errors. #260011 fixes some problems with that, though
+## Description of changes
 
-Can you `curl https://registry.npmjs.org/` on your starlink connection? Also maybe try `getent hosts registry.npmjs.org` and see what you get?
+There is a cleaner way to add the needed Clang headers, which I've implemented with this change.
+As a side effect, cross compiling to Darwin becomes possible.
+
+~WIP because this depends on https://github.com/NixOS/nixpkgs/pull/251527. Will need to be rebased once that PR is merged.~
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/260454
+base-commit: 2f01d2020296ffa207897c17f7227bc86eb11851
