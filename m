@@ -1,40 +1,25 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.icmplib: 3.0.3 -> 3.0.4
-Date: Wed, 11 Oct 2023 06:02:41 +0000
-Message-ID: <260372.patch.73301239b421@nixpkgs.nixlore.dev>
-In-Reply-To: <260372@nixpkgs.nixlore.dev>
-References: <260372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] rocmPackages: rpp, mivisionx, meta package sets
+Date: Wed, 11 Oct 2023 06:04:02 +0000
+Message-ID: <260299.c1756860775@nixpkgs.nixlore.dev>
+In-Reply-To: <260299@nixpkgs.nixlore.dev>
+References: <260299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260372/commits/73301239b421f74c8af4f8c762e2cf10d254959e
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260299#issuecomment-1756860775
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ValentinBELYN/icmplib/compare/v3.0.3...v3.0.4
----
- pkgs/development/python-modules/icmplib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 260299` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/icmplib/default.nix b/pkgs/development/python-modules/icmplib/default.nix
-index 07449e0cce30..5e963bd82e55 100644
---- a/pkgs/development/python-modules/icmplib/default.nix
-+++ b/pkgs/development/python-modules/icmplib/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "icmplib";
--  version = "3.0.3";
-+  version = "3.0.4";
-   disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "ValentinBELYN";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-EQyu7lV8F/U8cZklYYIMk9ut1FTcoBvGc8Ggx6JerDk=";
-+    hash = "sha256-PnBcGiUvftz/KYg9Qd2GaIcF3OW4lYH301uI5/M5CBI=";
-   };
- 
-   propagatedBuildInputs = [
+  7 packages built:
+
+- rapidjson-git
+- rocmPackages.mivisionx (rocmPackages.mivisionx-hip ,rocmPackages_5.mivisionx ,rocmPackages_5.mivisionx-hip)
+- rocmPackages.mivisionx-cpu (rocmPackages_5.mivisionx-cpu)
+- rocmPackages.mivisionx-opencl (rocmPackages_5.mivisionx-opencl)
+- rocmPackages.rpp (rocmPackages.rpp-hip ,rocmPackages_5.rpp ,rocmPackages_5.rpp-hip)
+- rocmPackages.rpp-cpu (rocmPackages_5.rpp-cpu)
+- rocmPackages.rpp-opencl (rocmPackages_5.rpp-opencl)
