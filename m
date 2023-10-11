@@ -1,20 +1,15 @@
-From: "nicks" <nicks@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tilt: missing embedded assets
-Date: Wed, 11 Oct 2023 22:57:28 +0000
-Message-ID: <260411.c1758658368@nixpkgs.nixlore.dev>
-In-Reply-To: <260411@nixpkgs.nixlore.dev>
-References: <260411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mupdf_1_17: move to mupdf/1.17
+Date: Wed, 11 Oct 2023 23:01:58 +0000
+Message-ID: <260522.merged.1697065318@nixpkgs.nixlore.dev>
+In-Reply-To: <260522@nixpkgs.nixlore.dev>
+References: <260522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260411#issuecomment-1758658368
-X-GitHub-Login: nicks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260522
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the breakage.
-
-Ya, it needs to build the js assets. There's a good example in the homebrew formula:
-https://github.com/Homebrew/homebrew-core/blob/faea31354e37ab5d21a9ce4ebea6bee209f3d9c3/Formula/t/tilt.rb
-
-This will make everything more hermetic and faster overall so it's a good change anyway.
+Merged into master as c98692db99026fd809831d83ec43e34a83b8620a.
