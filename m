@@ -1,38 +1,56 @@
-From: "haruki7049" <haruki7049@users.noreply.github.com>
+From: "haruki7049" <tontonkirikiri@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] immersed-vr: init at 9.6
-Date: Wed, 11 Oct 2023 05:46:04 +0000
-Message-ID: <260362@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] immersed-vr: init at 9.6
+Date: Wed, 11 Oct 2023 05:46:05 +0000
+Message-ID: <260362.patch.d258a1c1f7c4@nixpkgs.nixlore.dev>
+In-Reply-To: <260362@nixpkgs.nixlore.dev>
+References: <260362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260362/commits/d258a1c1f7c4ba7cab56c28bad96c10f58dd2e5d
 X-GitHub-Login: haruki7049
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260362
-base-commit: 498923c3f354cc4edfe3758eedf279e7dfc5378b
+ pkgs/by-name/im/immersed-vr/package.nix | 31 +++++++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
+ create mode 100644 pkgs/by-name/im/immersed-vr/package.nix
+
+diff --git a/pkgs/by-name/im/immersed-vr/package.nix b/pkgs/by-name/im/immersed-vr/package.nix
+new file mode 100644
+index 000000000000..0cf8ef3e17ab
+--- /dev/null
++++ b/pkgs/by-name/im/immersed-vr/package.nix
+@@ -0,0 +1,31 @@
++{ lib
++, appimageTools
++, fetchurl
++}:
++appimageTools.wrapType2 rec {
++  pname = "immersed-vr";
++  version = "9.6";
++  name = "${pname}-${version}";
++
++  src = fetchurl {
++    url = "http://web.archive.org/web/20231011083250/https://static.immersed.com/dl/Immersed-x86_64.AppImage";
++    hash = "sha256-iA0SQlPktETFXEqCbSoWV9NaWVahkPa6qO4Cfju0aBQ=";
++  };
++
++  extraInstallCommands = ''
++    mv $out/bin/{${name},${pname}}
++  '';
++
++  extraPkgs = pkgs: with pkgs; [
++    libthai
++  ];
++
++  meta = with lib; {
++    description = "A VR coworking platform";
++    homepage = "https://immersed.com";
++    license = licenses.unfree;
++    maintainers = with maintainers; [ haruki7049 ];
++    platforms = [ "x86_64-linux" ];
++    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
++  };
++}
