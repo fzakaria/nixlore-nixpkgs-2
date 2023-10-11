@@ -1,36 +1,66 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hbjydev" <hbjydev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] monetdb: 11.47.5 -> 11.47.11
-Date: Wed, 11 Oct 2023 08:51:09 +0000
-Message-ID: <260394.patch.7f560763b071@nixpkgs.nixlore.dev>
-In-Reply-To: <260394@nixpkgs.nixlore.dev>
-References: <260394@nixpkgs.nixlore.dev>
+Subject: SABnzbd in Unstable has wrong version of SABCtools
+Date: Wed, 11 Oct 2023 08:53:37 +0000
+Message-ID: <260395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260394/commits/7f560763b071f7add467b18825191f67cb29186d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260395
+X-GitHub-Login: hbjydev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/monetdb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/servers/sql/monetdb/default.nix b/pkgs/servers/sql/monetdb/default.nix
-index 09c9bfaa3c44..668f5190be40 100644
---- a/pkgs/servers/sql/monetdb/default.nix
-+++ b/pkgs/servers/sql/monetdb/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "monetdb";
--  version = "11.47.5";
-+  version = "11.47.11";
- 
-   src = fetchurl {
-     url = "https://dev.monetdb.org/downloads/sources/archive/MonetDB-${finalAttrs.version}.tar.bz2";
--    hash = "sha256-GuGGs3hAheNYsaiUG7femLhi38c4gB528bruRotOdNE=";
-+    hash = "sha256-ZYogc8KjFYbmS7OlL2ufGxdnMAYOYeUFk8AVe7rDer0=";
-   };
- 
-   nativeBuildInputs = [ bison cmake python3 ];
+When booting up SABnzbd having done an update recently (5min ago at time of writing), I'm getting the following errors:
+
+![image](https://github.com/NixOS/nixpkgs/assets/22327045/a722e076-ea70-4639-9871-ee15afc2cf87)
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. In your `configuration.nix` on NixOS using current unstable, include the following:
+```nix
+let
+  mkMediaService = (attrs:
+    {
+      enable = true;
+      group = "media";
+    } // attrs
+  );
+in
+{
+  # ...
+
+  services.sabnzbd = mkMediaService {};
+
+  # ...
+}
+```
+3. Run `nixos-rebuild switch --flake .#<profile>`.
+
+### Expected behavior
+I expected it to pick up SABCtools 7.1.2, but it got 7.0.2 instead.
+
+### Screenshots
+See above
+
+### Additional context
+N/a
+
+### Notify maintainers
+
+@fridh @jojosch @adamcstephens
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.5.4, NixOS, 23.11 (Tapir), 23.11.20231008.2646b29`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.17.0`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/260395
