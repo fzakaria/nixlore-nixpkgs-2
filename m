@@ -1,26 +1,26 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/12] llvmPackages_12.llvm: propagate deps to nativeCC in cross build
-Date: Wed, 11 Oct 2023 22:18:52 +0000
-Message-ID: <260543.patch.ae85d0f06930@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/12] llvmPackages_13.llvm: propagate deps to nativeCC in cross build
+Date: Wed, 11 Oct 2023 22:18:53 +0000
+Message-ID: <260543.patch.6f1ffba8099a@nixpkgs.nixlore.dev>
 In-Reply-To: <260543@nixpkgs.nixlore.dev>
 References: <260543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260543/commits/ae85d0f0693086ceb0b78ab28904c1d3b704766c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260543/commits/6f1ffba8099a7bfd37883eeb99779d61b2497fec
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../compilers/llvm/12/llvm/default.nix        | 20 +++++++++++++++++++
+ .../compilers/llvm/13/llvm/default.nix        | 20 +++++++++++++++++++
  1 file changed, 20 insertions(+)
 
-diff --git a/pkgs/development/compilers/llvm/12/llvm/default.nix b/pkgs/development/compilers/llvm/12/llvm/default.nix
-index 97d8f27672e3..58eb32fe3dcd 100644
---- a/pkgs/development/compilers/llvm/12/llvm/default.nix
-+++ b/pkgs/development/compilers/llvm/12/llvm/default.nix
-@@ -276,6 +276,26 @@ in stdenv.mkDerivation (rec {
+diff --git a/pkgs/development/compilers/llvm/13/llvm/default.nix b/pkgs/development/compilers/llvm/13/llvm/default.nix
+index 2a7c1c1867cb..3062b572fd5b 100644
+--- a/pkgs/development/compilers/llvm/13/llvm/default.nix
++++ b/pkgs/development/compilers/llvm/13/llvm/default.nix
+@@ -238,6 +238,26 @@ in stdenv.mkDerivation (rec {
      )
    ];
  
