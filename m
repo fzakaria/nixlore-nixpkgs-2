@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sourcery: init at 1.15.0
-Date: Wed, 11 Oct 2023 12:53:52 +0000
-Message-ID: <244908.c1757629925@nixpkgs.nixlore.dev>
-In-Reply-To: <244908@nixpkgs.nixlore.dev>
-References: <244908@nixpkgs.nixlore.dev>
+Subject: Re: consider: mpv should use ffmpeg-full to include things like v4l2 support, etc
+Date: Wed, 11 Oct 2023 18:38:47 +0000
+Message-ID: <244565.c1758283404@nixpkgs.nixlore.dev>
+In-Reply-To: <244565@nixpkgs.nixlore.dev>
+References: <244565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244908#issuecomment-1757629925
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244565#issuecomment-1758283404
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1153
+As far as I can tell, yes. Thanks for the heads-up.
