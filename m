@@ -1,34 +1,39 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.aliyun-python-sdk-sts: 3.1.1 -> 3.1.2
-Date: Wed, 11 Oct 2023 19:39:32 +0000
-Message-ID: <260502.c1758412923@nixpkgs.nixlore.dev>
-In-Reply-To: <260502@nixpkgs.nixlore.dev>
-References: <260502@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] photoprism: 230719-73fa7bbe8 -> 231011-63f708417
+Date: Wed, 11 Oct 2023 19:41:12 +0000
+Message-ID: <260517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260502#issuecomment-1758412923
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260517
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 260502` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
+- https://github.com/photoprism/photoprism/releases/tag/230923-e59851350
+- https://github.com/photoprism/photoprism/releases/tag/231011-63f708417
 
-  16 packages built:
+## Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- python310Packages.aiooss2
-- python310Packages.aiooss2.dist
-- python310Packages.aliyun-python-sdk-sts
-- python310Packages.aliyun-python-sdk-sts.dist
-- python310Packages.oss2
-- python310Packages.oss2.dist
-- python310Packages.ossfs
-- python310Packages.ossfs.dist
-- python311Packages.aiooss2
-- python311Packages.aiooss2.dist
-- python311Packages.aliyun-python-sdk-sts
-- python311Packages.aliyun-python-sdk-sts.dist
-- python311Packages.oss2
-- python311Packages.oss2.dist
-- python311Packages.ossfs
-- python311Packages.ossfs.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/260517
+base-commit: e904535e00cf4651f543779ec05a6528c257310e
