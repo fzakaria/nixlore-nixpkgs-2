@@ -1,38 +1,43 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Nyarlathotep" <anhedonia@skiff.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] obsidian: update desktop icon
-Date: Wed, 11 Oct 2023 23:33:36 +0000
-Message-ID: <260553@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] obsidian: update desktop icon
+Date: Wed, 11 Oct 2023 23:33:37 +0000
+Message-ID: <260553.patch.726105095b66@nixpkgs.nixlore.dev>
+In-Reply-To: <260553@nixpkgs.nixlore.dev>
+References: <260553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260553/commits/726105095b66e7d3147611bf276ba1fd57536f0b
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Update `Desktop Entry` to the latest obsidian app logo
 https://obsidian.md/blog/new-obsidian-icon/
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260553
-base-commit: e9ae89d8a751ff30e57a8aa05024887d4d97a2d9
+ pkgs/applications/misc/obsidian/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/obsidian/default.nix b/pkgs/applications/misc/obsidian/default.nix
+index 78967c55a5d7..8fe9749f250b 100644
+--- a/pkgs/applications/misc/obsidian/default.nix
++++ b/pkgs/applications/misc/obsidian/default.nix
+@@ -29,8 +29,8 @@ let
+   };
+ 
+   icon = fetchurl {
+-    url = "https://obsidian.md/images/obsidian-logo-gradient.svg";
+-    hash = "sha256-EZsBuWyZ9zYJh0LDKfRAMTtnY70q6iLK/ggXlplDEoA=";
++    url = "https://forum.obsidian.md/uploads/default/original/3X/9/f/9f1b5b46aed533f5386cf276ab2cdce48cbd2e25.png";
++    hash = "sha256-GujZZXexbv7aYCzZ7uRvX1uhOQ7vU9+SaGc4ht0qzhI=";
+   };
+ 
+   desktopItem = makeDesktopItem {
+@@ -59,7 +59,7 @@ let
+         -t $out/share/applications/
+       for size in 16 24 32 48 64 128 256 512; do
+         mkdir -p $out/share/icons/hicolor/"$size"x"$size"/apps
+-        convert -background none -resize "$size"x"$size" ${icon} $out/share/icons/hicolor/"$size"x"$size"/apps/obsidian.png
++        convert -resize "$size"x"$size" ${icon} $out/share/icons/hicolor/"$size"x"$size"/apps/obsidian.png
+       done
+       runHook postInstall
+     '';
