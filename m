@@ -1,43 +1,36 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Mark Youngman" <mark@youngman.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python311Packages.asyncstdlib: 3.10.8 -> 3.10.9
-Date: Wed, 11 Oct 2023 04:46:39 +0000
-Message-ID: <260356.patch.622dd64411df@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] freetube: 0.19.0 -> 0.19.1
+Date: Wed, 11 Oct 2023 04:46:40 +0000
+Message-ID: <260356.patch.e56344bee6ae@nixpkgs.nixlore.dev>
 In-Reply-To: <260356@nixpkgs.nixlore.dev>
 References: <260356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260356/commits/622dd64411df9d210cdf649a1e12e8790b21a5e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260356/commits/e56344bee6ae78c4affcb5d45413d700ade1e7a2
 X-GitHub-Login: Tochiaha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/maxfischer2781/asyncstdlib/compare/refs/tags/v3.10.8...v3.10.9
-
-Changelog: https://github.com/maxfischer2781/asyncstdlib/releases/tag/v3.10.9
 ---
- pkgs/development/python-modules/asyncstdlib/default.nix | 4 ++--
+ pkgs/applications/video/freetube/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/asyncstdlib/default.nix b/pkgs/development/python-modules/asyncstdlib/default.nix
-index 8cd6af449f97..2f61273c161e 100644
---- a/pkgs/development/python-modules/asyncstdlib/default.nix
-+++ b/pkgs/development/python-modules/asyncstdlib/default.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/applications/video/freetube/default.nix b/pkgs/applications/video/freetube/default.nix
+index 33034d9ef97a..75f3cc910953 100644
+--- a/pkgs/applications/video/freetube/default.nix
++++ b/pkgs/applications/video/freetube/default.nix
+@@ -2,11 +2,11 @@
  
- buildPythonPackage rec {
-   pname = "asyncstdlib";
--  version = "3.10.8";
-+  version = "3.10.9";
-   format = "pyproject";
+ stdenv.mkDerivation rec {
+   pname = "freetube";
+-  version = "0.19.0";
++  version = "0.19.1";
  
-   disabled = pythonOlder "3.7";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "maxfischer2781";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-7HQFyIR+NWRzbFkzkZiuEQotZfCXpCzrWfWIFg1lWv4=";
-+    hash = "sha256-Wvp2orIGxy10jJOyskY3QMCciH33pPgX4Yd0nHjRjsM=";
+   src = fetchurl {
+     url = "https://github.com/FreeTubeApp/FreeTube/releases/download/v${version}-beta/freetube_${version}_amd64.AppImage";
+-    sha256 = "0yr5k9s3r4yvcx85bzwn6y4m03964ljnmhz7nf068zj87m9q8rcc";
++    sha256 = "add96ad3509d4d5c6d8658b005dfd046963cd6bb0a4e1f3e88f726a86c05810f";
    };
  
-   nativeBuildInputs = [
+   appimageContents = appimageTools.extractType2 {
