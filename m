@@ -1,17 +1,27 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] rocmPackages: rpp, mivisionx, meta package sets
-Date: Wed, 11 Oct 2023 12:47:38 +0000
-Message-ID: <260299.c1757611206@nixpkgs.nixlore.dev>
-In-Reply-To: <260299@nixpkgs.nixlore.dev>
-References: <260299@nixpkgs.nixlore.dev>
+Subject: Re: Kitty-0.30.1/lib/kitty/terminfo: command not found
+Date: Wed, 11 Oct 2023 12:49:58 +0000
+Message-ID: <260427.c1757615588@nixpkgs.nixlore.dev>
+In-Reply-To: <260427@nixpkgs.nixlore.dev>
+References: <260427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260299#issuecomment-1757611206
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260427#issuecomment-1757615588
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I should note that the ``_fallback.dat`` md5sums were NOT equal from output to output.
-This is why we have to do two full builds. Honestly, we should just up the build output limit, even if we can't up the final output limit, so we can just process a big build into smaller derivations.
-``nixpkgs-review`` incoming at some point.
+Are you aliasing sudo to doas? does doesn't even appear to support `-i` so I'm confused by the output. Can you try with just regular sudo or doas?
+
+```
+─❯ doas sh
+sh-5.2# echo $TERM
+xterm-kitty
+sh-5.2# exit
+
+─❯ sudo -i
+[sudo] password for adam: 
+[root@blank:~]# echo $TERM
+xterm-kitty
+```
