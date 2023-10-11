@@ -1,84 +1,27 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "Schweber" <Schweber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] projecteur: reformat
-Date: Wed, 11 Oct 2023 17:52:16 +0000
-Message-ID: <260492.patch.6d4cc75ca634@nixpkgs.nixlore.dev>
-In-Reply-To: <260492@nixpkgs.nixlore.dev>
-References: <260492@nixpkgs.nixlore.dev>
+Subject: Re: Kitty-0.30.1/lib/kitty/terminfo: command not found
+Date: Wed, 11 Oct 2023 17:56:05 +0000
+Message-ID: <260427.c1758197272@nixpkgs.nixlore.dev>
+In-Reply-To: <260427@nixpkgs.nixlore.dev>
+References: <260427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260492/commits/6d4cc75ca634a5280ecb3cf470173927ee78b412
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260427#issuecomment-1758197272
+X-GitHub-Login: Schweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/projecteur/default.nix | 36 +++++++++++++------
- 1 file changed, 26 insertions(+), 10 deletions(-)
+Alright, thank you for looking into it! 
 
-diff --git a/pkgs/os-specific/linux/projecteur/default.nix b/pkgs/os-specific/linux/projecteur/default.nix
-index b81dcee1a5a9..5e8530ff4a18 100644
---- a/pkgs/os-specific/linux/projecteur/default.nix
-+++ b/pkgs/os-specific/linux/projecteur/default.nix
-@@ -1,6 +1,13 @@
--{ lib, mkDerivation, fetchFromGitHub,
--  cmake, pkg-config,
--  qtbase, qtgraphicaleffects, wrapQtAppsHook }:
-+{ lib
-+, mkDerivation
-+, fetchFromGitHub
-+, cmake
-+, pkg-config
-+, qtbase
-+, qtgraphicaleffects
-+, wrapQtAppsHook
-+}:
-+
- mkDerivation rec {
-   pname = "projecteur";
-   version = "0.9.2";
-@@ -10,7 +17,7 @@ mkDerivation rec {
-     repo = "Projecteur";
-     rev = "v${version}";
-     fetchSubmodules = false;
--    sha256 = "sha256-kg6oYtJ4H5A6RNATBg+XvMfCb9FlhEBFjfxamGosMQg=";
-+    hash = "sha256-kg6oYtJ4H5A6RNATBg+XvMfCb9FlhEBFjfxamGosMQg=";
-   };
- 
-   patches = [
-@@ -23,8 +30,16 @@ mkDerivation rec {
-     sed '1i#include <array>' -i src/device.h # gcc12
-   '';
- 
--  buildInputs = [ qtbase qtgraphicaleffects ];
--  nativeBuildInputs = [ wrapQtAppsHook cmake pkg-config ];
-+  buildInputs = [
-+    qtbase
-+    qtgraphicaleffects
-+  ];
-+
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+    wrapQtAppsHook
-+  ];
- 
-   cmakeFlags = [
-     "-DCMAKE_INSTALL_PREFIX:PATH=${placeholder "out"}"
-@@ -32,11 +47,12 @@ mkDerivation rec {
-     "-DCMAKE_INSTALL_UDEVRULESDIR=${placeholder "out"}/lib/udev/rules.d"
-   ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Linux/X11 application for the Logitech Spotlight device (and similar devices).";
-     homepage = "https://github.com/jahnf/Projecteur";
--    license = licenses.mit;
--    platforms = platforms.linux;
--    maintainers = with maintainers; [ benneti ];
-+    license = lib.licenses.mit;
-+    mainProgram = "projecteur";
-+    maintainers = with lib.maintainers; [ benneti ];
-+    platforms = lib.platforms.linux;
-   };
- }
+I just found the reason for this, with version 0.30.1 kitty introduced 
+
+```Shell integration: Automatically alias sudo to make the kitty terminfo files available in the sudo environment. Can be turned off via [shell_integration](https://sw.kovidgoyal.net/kitty/conf/#opt-kitty.shell_integration)```
+
+That's why my wrapper for sudo/doas didn't work anymore.
+
+> If kitty keyboard shortcuts aren't working after moving from xorg to wayland, I'd suspect the wayland compositor is intercepting them. I use kitty on both without issue.
+
+I just found the error, it was my mistake. I had `kitty -1 --class kitty_hx sh -c hx` as a shortcut in X11 and transposed it to `kitty -1 --class kitty_hx -c sh hx` in wayland and didn't realize why it showed strange behaviour when using this shortcut. I now got rid of the `-c` altogether. 
+
+As both things overlapped, i was confused and wasn't sure where the problems stemmed from.
