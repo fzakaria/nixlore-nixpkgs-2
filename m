@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nsxiv: 31 -> 32
-Date: Wed, 11 Oct 2023 20:25:31 +0000
-Message-ID: <260526.patch.3d7e83ab6ac2@nixpkgs.nixlore.dev>
-In-Reply-To: <260526@nixpkgs.nixlore.dev>
-References: <260526@nixpkgs.nixlore.dev>
+Subject: Re: `prefetch-npm-deps` and `npmBuildPackage` fail to resolve npm dependencies
+Date: Wed, 11 Oct 2023 20:26:45 +0000
+Message-ID: <260331.c1758483160@nixpkgs.nixlore.dev>
+In-Reply-To: <260331@nixpkgs.nixlore.dev>
+References: <260331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260526/commits/3d7e83ab6ac2988e7a494759bb757064795a7e2b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260331#issuecomment-1758483160
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/nsxiv/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+You're getting the error messages from the older ureq fetcher. I looked at your flake and I noticed it is using an old version of nixpkgs, because it seems this line was typo'd as `github:NixOS/nixpkgs/23.05` instead of `github:NixOS/nixpkgs/nixos-23.05`:
 
-diff --git a/pkgs/applications/graphics/nsxiv/default.nix b/pkgs/applications/graphics/nsxiv/default.nix
-index 9f9673faa2a3..414ddf88c0bb 100644
---- a/pkgs/applications/graphics/nsxiv/default.nix
-+++ b/pkgs/applications/graphics/nsxiv/default.nix
-@@ -12,14 +12,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "nsxiv";
--  version = "31";
-+  version = "32";
- 
-   src = fetchFromGitea {
-     domain = "codeberg.org";
-     owner = "nsxiv";
-     repo = "nsxiv";
-     rev = "v${version}";
--    hash = "sha256-X1ZMr5OADs9GIe/kp/kEqKMMHZMymd58m9+f0SPzn7s=";
-+    hash = "sha256-UWaet7hVtgfuWTiNY4VcsMWTfS6L9r5w1fb/0dWz8SI=";
-   };
- 
-   buildInputs = [
+https://github.com/dukeofcool199/astrojs-nix/blob/a56caea3113b0910301b85528982a8e041f2b516/flake.nix#L3
+
+Can you fix that, `nix flake update`, and try again?
