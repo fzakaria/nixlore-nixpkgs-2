@@ -1,50 +1,38 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Block on aarch64 darwin
-Date: Wed, 11 Oct 2023 12:35:30 +0000
-Message-ID: <260429@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] unstable: include nix explicitly
+Date: Wed, 11 Oct 2023 12:35:31 +0000
+Message-ID: <260429.patch.6a5c6a9e079e@nixpkgs.nixlore.dev>
+In-Reply-To: <260429@nixpkgs.nixlore.dev>
+References: <260429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260429/commits/6a5c6a9e079e7a913dee97bd5020109fad1114f7
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Rebase of #208888, as I can't push to their branch.
-
-`aarch64-darwin` is eating the intel macs, so this change should be obvious IMO, but I'll also quote the original PR a bit
-
-> Add aarch64-darwin to the "unstable" job, making it a blocker for the nixpkgs-* channels.
-
-> The infra's macOS build capacity is primarily aarch64 anyway, and the x86 support is mostly emulated.
-
-More details are in the #208888 description.
-
-Note that [release.nix: add aarch64-darwin to the supportedSystems list](https://github.com/NixOS/nixpkgs/pull/208888/commits/7813c49614b964b9495712dbb046167aa3cd6f2f) has effectively already been applied, and is therefore not needed anymore as part of the rebase.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260429
-base-commit: f6caf65a4a8031f9e1073949734d91b3293034b0
+ pkgs/top-level/release.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
+index 6f9db1f5769b..5a32f6ee3ae7 100644
+--- a/pkgs/top-level/release.nix
++++ b/pkgs/top-level/release.nix
+@@ -120,6 +120,7 @@ let
+               jobs.cargo.x86_64-linux
+               jobs.go.x86_64-linux
+               jobs.linux.x86_64-linux
++              jobs.nix.x86_64-linux
+               jobs.pandoc.x86_64-linux
+               jobs.python3.x86_64-linux
+               # Needed by contributors to test PRs (by inclusion of the PR template)
+@@ -158,6 +159,7 @@ let
+               jobs.go.x86_64-darwin
+               jobs.python3.x86_64-darwin
+               jobs.nixpkgs-review.x86_64-darwin
++              jobs.nix.x86_64-darwin
+               jobs.nix-info.x86_64-darwin
+               jobs.nix-info-tested.x86_64-darwin
+               jobs.git.x86_64-darwin
