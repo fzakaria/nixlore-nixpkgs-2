@@ -1,83 +1,42 @@
-From: "Marc Jakobi" <marc.jakobi@tiko.energy>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ttags: init at 0.3.0
-Date: Thu, 12 Oct 2023 16:17:59 +0000
-Message-ID: <260722.patch.372b3c4d8be2@nixpkgs.nixlore.dev>
-In-Reply-To: <260722@nixpkgs.nixlore.dev>
-References: <260722@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] foot: 1.15.3 -> 1.16.1
+Date: Thu, 12 Oct 2023 16:22:57 +0000
+Message-ID: <260723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260722/commits/372b3c4d8be2ecfa5da7cfcd2cf5fbba59afdf20
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260723
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/ttags/default.nix | 44 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/tools/misc/ttags/default.nix
+## Description of changes
 
-diff --git a/pkgs/development/tools/misc/ttags/default.nix b/pkgs/development/tools/misc/ttags/default.nix
-new file mode 100644
-index 000000000000..f07f2d3ef5e8
---- /dev/null
-+++ b/pkgs/development/tools/misc/ttags/default.nix
-@@ -0,0 +1,44 @@
-+{ lib, fetchFromGitHub, rustPlatform, testers, ttags }:
-+let version = "0.3.0";
-+in rustPlatform.buildRustPackage {
-+  pname = "ttags";
-+  inherit version;
-+
-+  src = fetchFromGitHub {
-+    owner = "npezza93";
-+    repo = "ttags";
-+    rev = "${version}";
-+    hash = "sha256-yqrCcA/+FyGPpX3hhULiwhMfrDWjq+rzT04M+o9ry5s=";
-+  };
-+
-+  cargoHash = "sha256-jW3xIlo2cN5aoEUp3FxN4pwGFvlg50i5RMNgQopGb88=";
-+
-+  passthru.tests.version = testers.testVersion {
-+    package = ttags;
-+    command = "ttags --version";
-+    version = version;
-+  };
-+
-+  meta = with lib; {
-+    description = "Generate tags using tree-sitter";
-+    longDescription = ''
-+      ttags generates tags (similar to ctags) for various
-+      languages, using tree-sitter.
-+
-+      Can be run as a language server that updates the tags
-+      for a file when it is saved.
-+
-+      Supported languages:
-+      - Haskell
-+      - JavaScript
-+      - Nix
-+      - Ruby
-+      - Rust
-+      - Swift
-+    '';
-+    homepage = "https://github.com/npezza93/ttags";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ mrcjkb ];
-+    platforms = platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 961b1467bc96..79f0a0119129 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20306,6 +20306,8 @@ with pkgs;
- 
-   trellis = callPackage ../development/embedded/fpga/trellis { };
- 
-+  ttags = callPackage ../development/tools/misc/ttags { };
-+
-   ttyd = callPackage ../servers/ttyd { };
- 
-   turbogit = callPackage ../development/tools/turbogit {
+https://codeberg.org/dnkl/foot/releases/tag/1.16.1
+
+While here I also added myself to maintainers, happy to co-maintain it, if that's okay.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/260723
+base-commit: bedb124937eda7cc3fd66ceebd14464f42111c46
