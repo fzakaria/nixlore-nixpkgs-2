@@ -1,12 +1,12 @@
 From: "ravenjoad" <ravenjoad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] octavePackages.stk: 2.8.0 -> 2.8.1
-Date: Thu, 12 Oct 2023 20:51:25 +0000
-Message-ID: <260579.r1675176008@nixpkgs.nixlore.dev>
-In-Reply-To: <260579@nixpkgs.nixlore.dev>
-References: <260579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octavePackages.statistics: 1.5.4 -> 1.6.0
+Date: Thu, 12 Oct 2023 20:51:35 +0000
+Message-ID: <260578.r1675176247@nixpkgs.nixlore.dev>
+In-Reply-To: <260578@nixpkgs.nixlore.dev>
+References: <260578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260579#pullrequestreview-1675176008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260578#pullrequestreview-1675176247
 X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
