@@ -1,15 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/matrix-synapse: add override for PostgreSQL database assertion
-Date: Tue, 10 Oct 2023 09:41:07 +0000
-Message-ID: <236062.closed.1696930867@nixpkgs.nixlore.dev>
-In-Reply-To: <236062@nixpkgs.nixlore.dev>
-References: <236062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages: remove the confusing `extend` attribute
+Date: Thu, 12 Oct 2023 03:32:05 +0000
+Message-ID: <236203.c1758857967@nixpkgs.nixlore.dev>
+In-Reply-To: <236203@nixpkgs.nixlore.dev>
+References: <236203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236062
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236203#issuecomment-1758857967
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Successfully created backport PR for `release-23.05`:
+- #260584
