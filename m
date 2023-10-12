@@ -1,12 +1,12 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doc/module-system: Introduce concepts
-Date: Thu, 12 Oct 2023 13:34:19 +0000
-Message-ID: <240531.rc1356836869@nixpkgs.nixlore.dev>
-In-Reply-To: <240531.rc1246721649@nixpkgs.nixlore.dev>
-References: <240531@nixpkgs.nixlore.dev> <240531.rc1246721649@nixpkgs.nixlore.dev>
+Date: Thu, 12 Oct 2023 13:40:33 +0000
+Message-ID: <240531.rc1356845185@nixpkgs.nixlore.dev>
+In-Reply-To: <240531.rc1246726054@nixpkgs.nixlore.dev>
+References: <240531@nixpkgs.nixlore.dev> <240531.rc1246726054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240531#discussion_r1356836869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240531#discussion_r1356845185
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,18 @@ Content-Transfer-Encoding: 8bit
 > @@ -1,14 +1,207 @@
 > [...]
 > +
-> +### Module Evaluation {#module-system-concept-evaluation}
+> +### Module {#module-system-concept-module}
 > +
 > +
 > +
-> +Module evaluation is the process of turning a set of modules into option values.
+> +A module is a function that produces part of the configuration.
 > +
-> +The module system can be seen as an embedded domain specific language (eDSL) for configuration. The defining feature of an eDSL is that they are evaluated by a host language, which in this case is the Nix expression language. So _module evaluation_ is implemented using Nix evaluation, by means of the [`evalModules`] function.
+> +A module can be written using multiple, similar [syntaxes](#module-syntax), which are converted internally to the most general syntax, which is a function that returns an attribute set with specific attribute names.
 
-Not sure if the introduction benefits from defining eDSL. That seems too detailed to me.
+I would consider the _representation_ of a module to be the most general form, as in "all modules are representable as functions that return `{ config, options, meta }` etc".
 
-I agree that the short definition of evaluation is suitable for a glossary, but that's not actionable now (and doesn't imply that it should be moved away from here either).
+Here's an alternative way of saying this:
+
+```suggestion
+The most general representation of a module is a function that returns an attribute set containing specific attributes such as `options` and `config`, but as a user of the module system, you may write modules using more convenient [syntaxes](#module-syntax).
+```
