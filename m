@@ -1,45 +1,37 @@
-From: "CathalMullan" <CathalMullan@users.noreply.github.com>
+From: "Cathal Mullan" <contact@cathal.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rustc: Enable profiling support for Darwin builds
-Date: Thu, 12 Oct 2023 16:34:06 +0000
-Message-ID: <260725@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rustc: Enable profiling support for Darwin builds
+Date: Thu, 12 Oct 2023 16:34:07 +0000
+Message-ID: <260725.patch.8ca6628afbe9@nixpkgs.nixlore.dev>
+In-Reply-To: <260725@nixpkgs.nixlore.dev>
+References: <260725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260725/commits/8ca6628afbe9b3aaa2c7fcb4b1820fedef2d1ad3
 X-GitHub-Login: CathalMullan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Matches upstream behavior of CI builds:
 
-- [x86_64-darwin](https://github.com/rust-lang/rust/blob/master/src/ci/github-actions/jobs.yml#L275)
-- [aarch64-darwin](https://github.com/rust-lang/rust/blob/master/src/ci/github-actions/jobs.yml#L289)
+- [x86_64-darwin](https://github.com/rust-lang/rust/blob/19149d1ea92f79874420f9268d891b11a79e1eec/src/ci/github-actions/ci.yml#L483)
+- [aarch64-darwin](https://github.com/rust-lang/rust/blob/19149d1ea92f79874420f9268d891b11a79e1eec/src/ci/github-actions/ci.yml#L527)
 
 This will allow building `cargo-llvm-cov` on Darwin.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260725
-base-commit: 66aaee2b835a5095dcb4ecabd7df4b0833ef3fdd
+ pkgs/development/compilers/rust/rustc.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
+index 8cbe04532fb9..26d6e4fc0093 100644
+--- a/pkgs/development/compilers/rust/rustc.nix
++++ b/pkgs/development/compilers/rust/rustc.nix
+@@ -155,7 +155,7 @@ in stdenv.mkDerivation (finalAttrs: {
+     # Since fastCross only builds std, it doesn't make sense (and
+     # doesn't work) to build a linker.
+     "--disable-llvm-bitcode-linker"
+-  ] ++ optionals (stdenv.isLinux && !stdenv.targetPlatform.isRedox && !(stdenv.targetPlatform.useLLVM or false)) [
++  ] ++ optionals ((stdenv.isLinux || stdenv.isDarwin) && !stdenv.targetPlatform.isRedox && !(stdenv.targetPlatform.useLLVM or false)) [
+     "--enable-profiler" # build libprofiler_builtins
+   ] ++ optionals stdenv.buildPlatform.isMusl [
+     "${setBuild}.musl-root=${pkgsBuildBuild.targetPackages.stdenv.cc.libc}"
