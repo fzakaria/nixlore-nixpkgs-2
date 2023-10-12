@@ -1,15 +1,31 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] viceroy: 0.8.1 -> 0.9.1
-Date: Thu, 12 Oct 2023 23:42:41 +0000
-Message-ID: <260216.merged.1697154161@nixpkgs.nixlore.dev>
-In-Reply-To: <260216@nixpkgs.nixlore.dev>
-References: <260216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] manix: 0.6.3 -> 0.7.1
+Date: Thu, 12 Oct 2023 23:48:35 +0000
+Message-ID: <260061.c1760545179@nixpkgs.nixlore.dev>
+In-Reply-To: <260061@nixpkgs.nixlore.dev>
+References: <260061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260216
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260061#issuecomment-1760545179
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 871fb0bdbd99009d855c466e445872344f1980b8.
+> Thank you. I'll close this issue and restart
+
+@lecoqjacob no need to close this PR.
+
+You can reset your last 2 commits with
+
+```console
+git reset --soft HEAD~2
+```
+
+and then stage and commit the chunks individually, followed by
+
+```console
+git push --force-with-lease
+```
+
+ :smile:
