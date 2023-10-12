@@ -1,27 +1,42 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] guile-lzlib: init at 0.0.2
-Date: Thu, 12 Oct 2023 02:52:34 +0000
-Message-ID: <260446.rc1355988669@nixpkgs.nixlore.dev>
-In-Reply-To: <260446.patch.56f014878645@nixpkgs.nixlore.dev>
-References: <260446@nixpkgs.nixlore.dev> <260446.patch.56f014878645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] rocmPackages: rpp, mivisionx, meta package sets
+Date: Thu, 12 Oct 2023 02:53:04 +0000
+Message-ID: <260299.c1758831591@nixpkgs.nixlore.dev>
+In-Reply-To: <260299@nixpkgs.nixlore.dev>
+References: <260299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260446#discussion_r1355988669
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260299#issuecomment-1758831591
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gu/guile-lzlib/package.nix b/pkgs/by-name/gu/guile-lzlib/package.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +  # tests fail on darwin
-> +  doCheck = !stdenv.isDarwin;
-> +
-> +  meta = with lib; {
-> +    description = "A GNU Guile library providing bindings to lzlib";
-> +    homepage = "https://notabug.org/guile-lzlib/guile-lzlib";
-> +    license = licenses.gpl3Plus;
-> +    maintainers = with maintainers; [ foo-dogsquared ];
+Result of `nixpkgs-review pr 260299` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-??
+  24 packages built:
+
+- magma-hip
+- python310Packages.torchWithRocm
+- python310Packages.torchWithRocm.dev
+- python310Packages.torchWithRocm.dist
+- python310Packages.torchWithRocm.lib
+- python311Packages.torchWithRocm
+- python311Packages.torchWithRocm.dev
+- python311Packages.torchWithRocm.dist
+- python311Packages.torchWithRocm.lib
+- rapidjson-unstable
+- rocmPackages.hipblas
+- rocmPackages.hipsolver
+- rocmPackages.migraphx
+- rocmPackages.miopen (rocmPackages.miopen-hip)
+- rocmPackages.miopen-opencl
+- rocmPackages.mivisionx (rocmPackages.mivisionx-hip)
+- rocmPackages.mivisionx-cpu
+- rocmPackages.mivisionx-opencl
+- rocmPackages.rocalution
+- rocmPackages.rocblas
+- rocmPackages.rocsolver
+- rocmPackages.rpp (rocmPackages.rpp-hip)
+- rocmPackages.rpp-cpu
+- rocmPackages.rpp-opencl
