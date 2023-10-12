@@ -1,13 +1,13 @@
-From: "dblsaiko" <dblsaiko@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] trinitycore_{335,434,rolling}: init
-Date: Thu, 12 Oct 2023 00:33:31 +0000
-Message-ID: <247779.rc1355914335@nixpkgs.nixlore.dev>
-In-Reply-To: <247779@nixpkgs.nixlore.dev>
-References: <247779@nixpkgs.nixlore.dev>
+Date: Thu, 12 Oct 2023 01:52:36 +0000
+Message-ID: <247779.rc1355953574@nixpkgs.nixlore.dev>
+In-Reply-To: <247779.rc1355914335@nixpkgs.nixlore.dev>
+References: <247779@nixpkgs.nixlore.dev> <247779.rc1355914335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247779#discussion_r1355914335
-X-GitHub-Login: dblsaiko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247779#discussion_r1355953574
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +{ lib, fetchurl, p7zip }:
 
-Might I suggest bsdtar from libarchive instead? bsdtar unpacks quite a lot of file types, including as far as I can tell every format that p7zip supports: https://github.com/libarchive/libarchive#supported-formats
+Yeah, I am planning to remove all that stuff.
