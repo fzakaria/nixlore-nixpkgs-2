@@ -1,52 +1,42 @@
-From: "Muhammad Falak R Wani" <falakreyaz@gmail.com>
+From: "Astro" <astro@spaceboyz.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] firecracker: 1.4.0 -> 1.4.1
-Date: Thu, 12 Oct 2023 17:55:57 +0000
-Message-ID: <260735.patch.5e7b466dd58a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] firecracker: 1.4.1 -> 1.5.0
+Date: Thu, 12 Oct 2023 17:55:58 +0000
+Message-ID: <260735.patch.f49e6247030f@nixpkgs.nixlore.dev>
 In-Reply-To: <260735@nixpkgs.nixlore.dev>
 References: <260735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260735/commits/5e7b466dd58a69d297b03392b52a3ba9c8a1ba01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260735/commits/f49e6247030f827471cee0d94495a9b2136833ce
 X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/firecracker-microvm/firecracker/compare/v1.4.0...v1.4.1
-Changelog: https://github.com/firecracker-microvm/firecracker/releases/tag/v1.4.1
-Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
 ---
- pkgs/applications/virtualization/firecracker/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/applications/virtualization/firecracker/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/virtualization/firecracker/default.nix b/pkgs/applications/virtualization/firecracker/default.nix
-index b366a28e59a3..521936fac3c4 100644
+index 521936fac3c4..ee95b55a0b90 100644
 --- a/pkgs/applications/virtualization/firecracker/default.nix
 +++ b/pkgs/applications/virtualization/firecracker/default.nix
 @@ -1,7 +1,7 @@
  { fetchurl, lib, stdenv }:
  
  let
--  version = "1.4.0";
-+  version = "1.4.1";
+-  version = "1.4.1";
++  version = "1.5.0";
    # nixpkgs-update: no auto update
  
    suffix = {
-@@ -23,7 +23,7 @@ stdenv.mkDerivation {
+@@ -23,8 +23,8 @@ stdenv.mkDerivation {
  
    sourceRoot = ".";
    src = dlbin {
--    x86_64-linux = "sha256-WSa8fd0OSPo1HFkH6i8cGMNH1df88xI6PCx39ONb73c=";
-+    x86_64-linux = "sha256-iSz0XlaJqsGICtoG23Y2jDkKU/GM6vPR3kcwsAcJ3X8=";
-     aarch64-linux = "sha256-eOsO/nbwKT50tC5g6INPELh2yVb5C3EGqNLQLT7IGBs=";
+-    x86_64-linux = "sha256-iSz0XlaJqsGICtoG23Y2jDkKU/GM6vPR3kcwsAcJ3X8=";
+-    aarch64-linux = "sha256-eOsO/nbwKT50tC5g6INPELh2yVb5C3EGqNLQLT7IGBs=";
++    x86_64-linux = "sha256-TzNPWcLDKOv12eJ9PHckdJ7tfdlozPoXj2fbdOzHfAk=";
++    aarch64-linux = "sha256-cHNMfcoHCBw+BnWx9USny8jyvH97gXCCJW1aKvPXgCs=";
    };
  
-@@ -50,6 +50,8 @@ stdenv.mkDerivation {
-   meta = with lib; {
-     description = "Secure, fast, minimal micro-container virtualization";
-     homepage = "http://firecracker-microvm.io";
-+    changelog = "https://github.com/firecracker-microvm/firecracker/releases/tag/v${version}";
-+    mainProgram = "firecracker";
-     license = licenses.asl20;
-     platforms = [ "x86_64-linux" "aarch64-linux" ];
-     maintainers = with maintainers; [ thoughtpolice endocrimes ];
+   dontConfigure = true;
