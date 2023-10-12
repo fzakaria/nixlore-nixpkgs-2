@@ -1,102 +1,47 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.aiowithings: init at 0.3.0
-Date: Thu, 12 Oct 2023 08:53:41 +0000
-Message-ID: <260635.patch.f3fdf2f8531a@nixpkgs.nixlore.dev>
-In-Reply-To: <260635@nixpkgs.nixlore.dev>
-References: <260635@nixpkgs.nixlore.dev>
+Subject: no linuxKernel.packages.linux_latest
+Date: Thu, 12 Oct 2023 08:57:19 +0000
+Message-ID: <260636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260635/commits/f3fdf2f8531a0dcf90d63bdddf405f80fbdc98ba
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260636
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Module to interact with Withings
+### Describe the bug
+while we have `linuxKernel.packages.linux_{latest_libre,xanmod_latest}` and the actual latest in `linux_6_5`
+and `linuxPackages_latest`
+we don't have `linuxKernel.packages.linux_latest`
 
-https://github.com/joostlek/python-withings
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. in `nix repl '<nixpkgs>'`,
+2. `linuxKernel.packages.`, press \<tab> and see no `linuxKernel.packages.linux_latest`
+
+### Expected behavior
+`linuxKernel.packages.linux_latest` to exist
+or if `linuxKernel.packages` is equivalent to `linuxPackages_*` is equivalent and unmaintained, `linuxKernel.packages` to be deprecated?
+
+### Notify maintainers
+
+no listed maintainers for `linuxKernel.packages.linux_6_5` so pinging the maintainers of `linux_latest`
+@TredwellGit @Ma27 @NeQuissimus @alyssais @thoughtpolice
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+> nix-info -m
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.4.12, NixOS, 23.11 (Tapir), 23.11.git.d2b5f3e28e2a`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.17.0`
+ - channels(root): `"musnix, nixos, nixos-hardware"`
+ - channels(evils): `"home-manager, nixos-unstable, nixpkgs"`
+ - nixpkgs: `/home/evils/.nix-defexpr/channels/nixpkgs`
+```
+
 ---
- .../python-modules/aiowithings/default.nix    | 60 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 62 insertions(+)
- create mode 100644 pkgs/development/python-modules/aiowithings/default.nix
-
-diff --git a/pkgs/development/python-modules/aiowithings/default.nix b/pkgs/development/python-modules/aiowithings/default.nix
-new file mode 100644
-index 000000000000..a55a0b7248d2
---- /dev/null
-+++ b/pkgs/development/python-modules/aiowithings/default.nix
-@@ -0,0 +1,60 @@
-+{ lib
-+, aiohttp
-+, aresponses
-+, buildPythonPackage
-+, fetchFromGitHub
-+, poetry-core
-+, pytest-asyncio
-+, pytestCheckHook
-+, pythonOlder
-+, syrupy
-+, yarl
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "aiowithings";
-+  version = "0.3.0";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.11";
-+
-+  src = fetchFromGitHub {
-+    owner = "joostlek";
-+    repo = "python-withings";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-oIFgPO5gmg09QOs94TUTfMAslMI2kpvenyOxQ4SvC/4=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace "--cov" ""
-+  '';
-+
-+  nativeBuildInputs = [
-+    poetry-core
-+  ];
-+
-+  propagatedBuildInputs = [
-+    aiohttp
-+    yarl
-+  ];
-+
-+  nativeCheckInputs = [
-+    aresponses
-+    pytest-asyncio
-+    pytestCheckHook
-+    syrupy
-+  ];
-+
-+  pythonImportsCheck = [
-+    "aiowithings"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Module to interact with Withings";
-+    homepage = "https://github.com/joostlek/python-withings";
-+    changelog = "https://github.com/joostlek/python-withings/releases/tag/v${version}";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 789abd0da23b..52f1f39a6764 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -420,6 +420,8 @@ self: super: with self; {
- 
-   aiowinreg = callPackage ../development/python-modules/aiowinreg { };
- 
-+  aiowithings = callPackage ../development/python-modules/aiowithings { };
-+
-   aioxmpp = callPackage ../development/python-modules/aioxmpp { };
- 
-   aioymaps = callPackage ../development/python-modules/aioymaps { };
+GitHub: https://github.com/NixOS/nixpkgs/issues/260636
