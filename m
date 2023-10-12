@@ -1,42 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "benneti" <benneti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pluto: 5.18.4 -> 5.18.5
-Date: Thu, 12 Oct 2023 17:30:41 +0000
-Message-ID: <260733.patch.69e016c52379@nixpkgs.nixlore.dev>
-In-Reply-To: <260733@nixpkgs.nixlore.dev>
-References: <260733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/modules/projecteur: init
+Date: Thu, 12 Oct 2023 17:33:35 +0000
+Message-ID: <260702.rc1357166786@nixpkgs.nixlore.dev>
+In-Reply-To: <260702.patch.30046d3bc1e5@nixpkgs.nixlore.dev>
+References: <260702@nixpkgs.nixlore.dev> <260702.patch.30046d3bc1e5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260733/commits/69e016c52379e266c2ff8ad269d609edcaca0907
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260702#discussion_r1357166786
+X-GitHub-Login: benneti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/pluto/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/programs/projecteur.nix b/nixos/modules/programs/projecteur.nix
+> @@ -0,0 +1,22 @@
+> +{ config, lib, pkgs, ... }:
+> +
+> +let
+> +  cfg = config.programs.projecteur;
+> +in
+> +{
+> +  options.programs.projecteur = {
 
-diff --git a/pkgs/applications/networking/cluster/pluto/default.nix b/pkgs/applications/networking/cluster/pluto/default.nix
-index de8eaa0e0185..3cb89329990f 100644
---- a/pkgs/applications/networking/cluster/pluto/default.nix
-+++ b/pkgs/applications/networking/cluster/pluto/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "pluto";
--  version = "5.18.4";
-+  version = "5.18.5";
- 
-   src = fetchFromGitHub {
-     owner = "FairwindsOps";
-     repo = "pluto";
-     rev = "v${version}";
--    hash = "sha256-/8ZJXy5FErLnnXpED0UL+xqOo4QZtmR1hpcSpVsE8mw=";
-+    hash = "sha256-zdfzGmEL1ZsU3g3jmkgOfxcIGyffkC9UeiU18jPOr7Y=";
-   };
- 
--  vendorHash = "sha256-ysMRE/OwMf4rBnlkpkW9K8ZHEEbHpQ02RXNwLLSr0nY=";
-+  vendorHash = "sha256-8ZOYp/vM16PugmE+3QK7ZRDwIwRCMEwD0NRyiOBlh14=";
- 
-   ldflags = [
-     "-w" "-s"
+I am unsure whether hardware or programs is more appropriate, for example the uhk configuration utility is also under [hardware.keyboard.uhk.enable](https://search.nixos.org/options?channel=23.05&from=0&size=50&sort=relevance&type=packages&query=uhk) .
