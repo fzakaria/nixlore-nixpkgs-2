@@ -1,17 +1,15 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/x11: refactor XKB options into a single attrset
-Date: Thu, 12 Oct 2023 21:16:09 +0000
-Message-ID: <259891.c1760376632@nixpkgs.nixlore.dev>
-In-Reply-To: <259891@nixpkgs.nixlore.dev>
-References: <259891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: use libgcc from pkgsHostHost
+Date: Thu, 12 Oct 2023 21:19:38 +0000
+Message-ID: <259964.c1760380366@nixpkgs.nixlore.dev>
+In-Reply-To: <259964@nixpkgs.nixlore.dev>
+References: <259964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259891#issuecomment-1760376632
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259964#issuecomment-1760380366
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks like nixosTests.xfce no longer evals after this PR with `` error: The option `nodes.machine.services.xserver.xkb' is used but not defined. ``.
-
-I don't know what to do with this failure. Where is the test code? Presumably it's not in nixpkgs, or it would've failed when building and testing the PR.
+This whole situation makes me sad... https://github.com/NixOS/nixpkgs/pull/132343 really needs to be finished.
