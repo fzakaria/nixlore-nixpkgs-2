@@ -1,17 +1,20 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ctem" <ctem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] furnace: Change updateScript
-Date: Thu, 12 Oct 2023 14:10:56 +0000
-Message-ID: <260017.r1674286135@nixpkgs.nixlore.dev>
-In-Reply-To: <260017@nixpkgs.nixlore.dev>
-References: <260017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ardour: 7.5 -> 8.0
+Date: Thu, 12 Oct 2023 14:52:20 +0000
+Message-ID: <259979.c1759770333@nixpkgs.nixlore.dev>
+In-Reply-To: <259979@nixpkgs.nixlore.dev>
+References: <259979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260017#pullrequestreview-1674286135
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259979#issuecomment-1759770333
+X-GitHub-Login: ctem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> > Thanks for the PR!
+> > Personallly, I'd feel better if we keep 7.5 around until 8 has proven it's stability.
+> 
+> I feel like it should not be up to the maintainers of nixpkgs to gate _application packages_ on versions (as opposed to libraries that might break lots of downstream stuff). If you want to have stable application packages, you can run stable nixos, or add an ardour7 package, or use an overlay, or simply not update.
 
-Reviewed-by: wegank <wegank@users.noreply.github.com>
+I agree, but I interpreted "keep 7.5 around" as meaning replace the temporary `ardour_6` package with a temporary `ardour_7` package as the latest fail-safe. This was certainly a good idea last time—7.0 had [issues](https://ardour.org/news/7.1.html)—so I'd be happy to amend the PR if there are no objections.
