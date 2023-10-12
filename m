@@ -1,63 +1,55 @@
 From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] python310Packages.camelot: opencv3 -> opencv4
-Date: Thu, 12 Oct 2023 16:42:36 +0000
-Message-ID: <260727.patch.79273222521b@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] python310Packages.imantics: opencv3 -> opencv4; enable tests
+Date: Thu, 12 Oct 2023 16:42:37 +0000
+Message-ID: <260727.patch.f3f659868253@nixpkgs.nixlore.dev>
 In-Reply-To: <260727@nixpkgs.nixlore.dev>
 References: <260727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260727/commits/79273222521bcba8621a5a023589cfb34c95c805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260727/commits/f3f6598682539ab70db602067ab06f412d94f27d
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/camelot/default.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/imantics/default.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/camelot/default.nix b/pkgs/development/python-modules/camelot/default.nix
-index 2e2f9ef87578..392bdf9a7ec8 100644
---- a/pkgs/development/python-modules/camelot/default.nix
-+++ b/pkgs/development/python-modules/camelot/default.nix
-@@ -10,15 +10,16 @@
- , pandas
- , tabulate
- , click
--, pdfminer
-+, pdfminer-six
- , pypdf
+diff --git a/pkgs/development/python-modules/imantics/default.nix b/pkgs/development/python-modules/imantics/default.nix
+index 3b02ac440349..2e10ca6cb330 100644
+--- a/pkgs/development/python-modules/imantics/default.nix
++++ b/pkgs/development/python-modules/imantics/default.nix
+@@ -2,10 +2,10 @@
+ , fetchFromGitHub
+ , lib
+ , numpy
 -, opencv3
+-, sphinx-rtd-theme
 +, opencv4
-+, setuptools
+ , lxml
+ , xmljson
++, pytestCheckHook
  }:
  
  buildPythonPackage rec {
-   pname = "camelot-py";
-   version = "0.11.0";
--  format = "setuptools";
-+  pyproject = true;
+@@ -21,8 +21,7 @@ buildPythonPackage rec {
  
-   disabled = pythonOlder "3.7";
- 
-@@ -27,16 +28,18 @@ buildPythonPackage rec {
-     hash = "sha256-l6fZBtaF5AWaSlSaY646UfCrcqPIJlV/hEPGWhGB3+Y=";
-   };
- 
-+  nativeBuildInputs = [ setuptools ];
-+
    propagatedBuildInputs = [
-     charset-normalizer
-     chardet
-     pandas
-     tabulate
-     click
--    pdfminer
-+    pdfminer-six
-     openpyxl
-     pypdf
+     numpy
 -    opencv3
+-    sphinx-rtd-theme
 +    opencv4
+     lxml
+     xmljson
    ];
+@@ -32,8 +31,7 @@ buildPythonPackage rec {
+       --replace "'opencv-python>=3'," ""
+   '';
  
-   doCheck = false;
+-  # failing on NixOS
+-  doCheck = false;
++  nativeCheckInputs = [ pytestCheckHook ];
+ 
+   pythonImportsCheck = [ "imantics" ];
+ 
