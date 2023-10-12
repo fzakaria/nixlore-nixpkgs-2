@@ -1,85 +1,22 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pugixml: 1.13 -> 1.14
-Date: Thu, 12 Oct 2023 18:52:55 +0000
-Message-ID: <259438.c1760202152@nixpkgs.nixlore.dev>
-In-Reply-To: <259438@nixpkgs.nixlore.dev>
-References: <259438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.{torch,torch-bin}: 2.0.1 -> 2.1.1
+Date: Thu, 12 Oct 2023 19:07:05 +0000
+Message-ID: <259068.rc1357277736@nixpkgs.nixlore.dev>
+In-Reply-To: <259068.patch.8cb8035e87d7@nixpkgs.nixlore.dev>
+References: <259068@nixpkgs.nixlore.dev> <259068.patch.8cb8035e87d7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259438#issuecomment-1760202152
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259068#discussion_r1357277736
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 259438` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/torch/default.nix b/pkgs/development/python-modules/torch/default.nix
+> @@ -307,6 +308,7 @@ in buildPythonPackage rec {
+>        cuda_nvrtc.lib
+>        cuda_nvtx.dev
+>        cuda_nvtx.lib # -llibNVToolsExt
+> +      cudatoolkit
 
-  1 package marked as broken and skipped:
-
-- frigate
-
-  7 packages failed to build:
-
-- blender
-- dolphin-emu
-- openvino
-- openvino.python
-- osl
-- python310Packages.openvino
-- python311Packages.openvino
-
-  53 packages built:
-
-- PlistCpp
-- adriconf
-- blender-hip
-- cegui
-- cemu
-- cutterPlugins.rz-ghidra
-- darktable
-- filezilla
-- gerbera
-- gnomeExtensions.x11-gestures
-- gnss-sdr
-- hikounomizu
-- kiwix
-- kiwix-tools
-- kodi-wayland
-- kodiPackages.pvr-iptvsimple
-- libgourou
-- libkiwix
-- libxisf
-- mame
-- mame-tools (mame-tools.tools ,mame.tools)
-- mkvtoolnix
-- mkvtoolnix-cli
-- mpvScripts.convert
-- mspds
-- mudlet
-- ogre (ogre_14)
-- ogre_13
-- opendungeons
-- organicmaps
-- pantheon.elementary-greeter
-- pantheon.switchboard-plug-mouse-touchpad
-- pantheon.switchboard-with-plugs
-- pantheon.touchegg
-- pantheon.wingpanel-applications-menu
-- pantheon.wingpanel-with-indicators
-- photoprism
-- photoqt
-- poedit
-- pugixml
-- rizinPlugins.rz-ghidra
-- rpcs3
-- stuntrally
-- touchegg
-- vkdt
-- vkdt-wayland
-- waylandpp
-- waylandpp.bin
-- waylandpp.dev
-- waylandpp.devman
-- waylandpp.doc
-- waylandpp.lib
-- xib2nib
+The premise of the redist packages (`cuda_*`) is that we can avoid dependence on `cudatoolkit` which is heavyweight and targeted for eventual deprecation. Let's add only the redist packages that are necessary to build here.
