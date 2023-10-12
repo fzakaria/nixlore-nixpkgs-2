@@ -1,13 +1,13 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Wmaker update
-Date: Thu, 12 Oct 2023 00:46:29 +0000
-Message-ID: <254316.rc1355919397@nixpkgs.nixlore.dev>
-In-Reply-To: <254316.patch.9c255760abdb@nixpkgs.nixlore.dev>
-References: <254316@nixpkgs.nixlore.dev> <254316.patch.9c255760abdb@nixpkgs.nixlore.dev>
+Date: Thu, 12 Oct 2023 01:16:14 +0000
+Message-ID: <254316.rc1355934074@nixpkgs.nixlore.dev>
+In-Reply-To: <254316.rc1355919397@nixpkgs.nixlore.dev>
+References: <254316@nixpkgs.nixlore.dev> <254316.rc1355919397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254316#discussion_r1355919397
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254316#discussion_r1355934074
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,6 +21,6 @@ Content-Transfer-Encoding: 8bit
 > -  dockapps = callPackage ../applications/window-managers/windowmaker/dockapps { };
 > +  dockapps = callPackage ../by-name/wi/windowmaker/dockapps { };
 
-Oh, this is something I didn't expect :sweat_smile: 
-
-I guess it's not a problem, it will fall under a future refactoring of package sets
+Windowmaker dockapps live in a limbo.
+In theory they can run in any window manager that provides dockapp support.
+However, there are only Windowmaker and Afterstep that provides this.
