@@ -1,19 +1,15 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rss-bridge: 2022-06-14 -> 2023-09-24
-Date: Thu, 12 Oct 2023 18:38:36 +0000
-Message-ID: <257641.r1674902015@nixpkgs.nixlore.dev>
-In-Reply-To: <257641@nixpkgs.nixlore.dev>
-References: <257641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jetbrains: avoid LD_LIBRARY_PATH leaks
+Date: Thu, 12 Oct 2023 18:59:47 +0000
+Message-ID: <257890.c1760211039@nixpkgs.nixlore.dev>
+In-Reply-To: <257890@nixpkgs.nixlore.dev>
+References: <257890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257641#pullrequestreview-1674902015
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257890#issuecomment-1760211039
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: quantenzitrone <quantenzitrone@users.noreply.github.com>
+I confirm the commands you provided first failed in CLion and now they work with the one from your PR :+1:  Good job :slightly_smiling_face:
