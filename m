@@ -1,30 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "cornedor" <cornedor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.libcst: ad changelog to meta
-Date: Thu, 12 Oct 2023 12:27:32 +0000
-Message-ID: <260678.patch.d0ed5d42c4d8@nixpkgs.nixlore.dev>
-In-Reply-To: <260678@nixpkgs.nixlore.dev>
-References: <260678@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] bun: 1.0.4 -> 1.0.6
+Date: Thu, 12 Oct 2023 12:27:56 +0000
+Message-ID: <260679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260678/commits/d0ed5d42c4d8a5a13d703afe4d1d137053d59323
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260679
+X-GitHub-Login: cornedor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/libcst/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/libcst/default.nix b/pkgs/development/python-modules/libcst/default.nix
-index 6ceb6eded586..abad21fe6760 100644
---- a/pkgs/development/python-modules/libcst/default.nix
-+++ b/pkgs/development/python-modules/libcst/default.nix
-@@ -92,6 +92,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Concrete Syntax Tree (CST) parser and serializer library for Python";
-     homepage = "https://github.com/Instagram/libcst";
-+    changelog = "https://github.com/Instagram/LibCST/blob/v${version}/CHANGELOG.md";
-     license = with licenses; [ mit asl20 psfl ];
-     maintainers = with maintainers; [ ];
-   };
+Update bun using update script from 1.0.5 to 1.0.6
+
+This includes the changes from https://github.com/NixOS/nixpkgs/pull/260651
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/260679
+base-commit: ea05d48289b457fbd75e3b9ac43dda5212f3a7c1
