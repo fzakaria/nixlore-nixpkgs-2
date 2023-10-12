@@ -1,40 +1,77 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.azure-mgmt-cosmosdb: 9.2.0 -> 9.3.0
-Date: Thu, 12 Oct 2023 09:56:12 +0000
-Message-ID: <260646@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.azure-mgmt-cosmosdb: 9.2.0 -> 9.3.0
+Date: Thu, 12 Oct 2023 09:56:13 +0000
+Message-ID: <260646.patch.76731f6f1ebb@nixpkgs.nixlore.dev>
+In-Reply-To: <260646@nixpkgs.nixlore.dev>
+References: <260646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260646/commits/76731f6f1ebbbe169671a2c3392f51be95d8bdc2
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/Azure/azure-sdk-for-python/blob/azure-mgmt-cosmosdb_9.3.0/sdk/cosmos/azure-mgmt-cosmosdb/CHANGELOG.md
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260646
-base-commit: ba0e049eb2ddf9fa3c6ae6f246c7332096dbc724
+ .../azure-mgmt-cosmosdb/default.nix           | 26 ++++++++++---------
+ 1 file changed, 14 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/python-modules/azure-mgmt-cosmosdb/default.nix b/pkgs/development/python-modules/azure-mgmt-cosmosdb/default.nix
+index 9bf335e85580..9d2857c1c740 100644
+--- a/pkgs/development/python-modules/azure-mgmt-cosmosdb/default.nix
++++ b/pkgs/development/python-modules/azure-mgmt-cosmosdb/default.nix
+@@ -1,39 +1,41 @@
+ { lib
+-, buildPythonPackage
+-, fetchPypi
+-, msrest
+-, msrestazure
+ , azure-common
+ , azure-mgmt-core
++, buildPythonPackage
++, fetchPypi
++, isodate
+ , pythonOlder
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "azure-mgmt-cosmosdb";
+-  version = "9.2.0";
++  version = "9.3.0";
+   format = "setuptools";
+ 
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.9";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    extension = "zip";
+-    hash = "sha256-PAaBkR77Ho2YI5I+lmazR/8vxEZWpbvM427yRu1ET0k=";
++    hash = "sha256-02DisUN2/auBDhPgE9aUvEvYwoQUQC4NYGD/PQZOl/Y=";
+   };
+ 
+   propagatedBuildInputs = [
+-    msrest
+-    msrestazure
++    isodate
+     azure-common
+     azure-mgmt-core
+   ];
+ 
+-  # has no tests
++  # Module has no tests
+   doCheck = false;
+ 
++  pythonImportsCheck = [
++    "azure.mgmt.cosmosdb"
++  ];
++
+   meta = with lib; {
+-    description = "This is the Microsoft Azure Cosmos DB Management Client Library";
++    description = "Module to work with the Microsoft Azure Cosmos DB Management";
+     homepage = "https://github.com/Azure/azure-sdk-for-python";
++    changelog = "https://github.com/Azure/azure-sdk-for-python/blob/azure-mgmt-cosmosdb_${version}/sdk/cosmos/azure-mgmt-cosmosdb/CHANGELOG.md";
+     license = licenses.mit;
+     maintainers = with maintainers; [ maxwilson ];
+   };
