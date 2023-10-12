@@ -1,15 +1,17 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tailscale-nginx-auth: init at 1.48.2
-Date: Thu, 12 Oct 2023 14:05:09 +0000
-Message-ID: <255023.c1759677606@nixpkgs.nixlore.dev>
-In-Reply-To: <255023@nixpkgs.nixlore.dev>
-References: <255023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openutau: clarify license situation with worldline again
+Date: Thu, 12 Oct 2023 19:03:57 +0000
+Message-ID: <254823.c1760216221@nixpkgs.nixlore.dev>
+In-Reply-To: <254823@nixpkgs.nixlore.dev>
+References: <254823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255023#issuecomment-1759677606
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254823#issuecomment-1760216221
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@danderson I think this would be good for another review if you find the time :)
+MIT licensed binaries are not uncommon, and it just means that the terms of the MIT license apply to the binaries.  It doesn't say anything about the source code, which you might not even be allowed to look at.
+
+Is the situation here that some source code is non-free, but there are binaries built from that source code that are MIT licensed?  If so, if we're using the pre-built binaries, we don't need to specify unfree (but we should set `sourceProvenance`), but if we're building from source, the MIT license won't apply to our binaries.
