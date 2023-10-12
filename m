@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "anton-dessiatov" <anton-dessiatov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-vkcapture: 1.4.3 -> 1.4.4
-Date: Thu, 12 Oct 2023 15:45:55 +0000
-Message-ID: <260547.merged.1697125555@nixpkgs.nixlore.dev>
-In-Reply-To: <260547@nixpkgs.nixlore.dev>
-References: <260547@nixpkgs.nixlore.dev>
+Subject: Re: tilt: missing embedded assets
+Date: Thu, 12 Oct 2023 15:46:33 +0000
+Message-ID: <260411.c1759884801@nixpkgs.nixlore.dev>
+In-Reply-To: <260411@nixpkgs.nixlore.dev>
+References: <260411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260547
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260411#issuecomment-1759884801
+X-GitHub-Login: anton-dessiatov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 87ce5c9f0bc2fa8efe8d070a4e52b67e937dbf00.
+@jgillich, thanks for reporting this! I haven't checked the package integrity for quite a while so all updates were mostly auto-bumps.
+
+I believe I have fixed the issue at #260712. Could you please take a look and see if the problem is gone for you?
