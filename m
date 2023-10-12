@@ -1,25 +1,21 @@
-From: "jhollowe" <jhollowe@users.noreply.github.com>
+From: "hughobrien" <hughobrien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: tar1090
-Date: Thu, 12 Oct 2023 04:52:53 +0000
-Message-ID: <260601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openai-whisper-cpp: 1.4.0 -> 1.4.2
+Date: Thu, 12 Oct 2023 05:01:57 +0000
+Message-ID: <260597.r1673029388@nixpkgs.nixlore.dev>
+In-Reply-To: <260597@nixpkgs.nixlore.dev>
+References: <260597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260601
-X-GitHub-Login: jhollowe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260597#pullrequestreview-1673029388
+X-GitHub-Login: hughobrien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Changes requested.
 
-Provides an improved webinterface for use with ADS-B decoders readsb / dump1090-fa
+I think we should wait until an official release has been made. https://github.com/ggerganov/whisper.cpp/releases
 
-**Metadata**
+Then again, it is tagged as a release, perhaps the author just didn't provide binaries?
 
-* homepage URL: https://github.com/wiedehopf/tar1090
-* source URL: https://github.com/wiedehopf/tar1090
-* license: gpl2
-* platforms: unknown, should work on all POSIX
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/260601
+Regardless, I've confirmed this works.
