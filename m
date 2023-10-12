@@ -1,15 +1,15 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipinfo: 3.0.1 -> 3.1.2
-Date: Thu, 12 Oct 2023 06:49:06 +0000
-Message-ID: <260514.closed.1697093346@nixpkgs.nixlore.dev>
-In-Reply-To: <260514@nixpkgs.nixlore.dev>
-References: <260514@nixpkgs.nixlore.dev>
+Subject: Re: Package request: TurboWarp Desktop
+Date: Thu, 12 Oct 2023 07:04:43 +0000
+Message-ID: <260277.c1759047286@nixpkgs.nixlore.dev>
+In-Reply-To: <260277@nixpkgs.nixlore.dev>
+References: <260277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260514
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260277#issuecomment-1759047286
+X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I think this package request should wait until they have updated their release tag > 1.9.3 because it would contain a fix for a known vulnerability (;
