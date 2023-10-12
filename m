@@ -1,42 +1,171 @@
-From: "anton-dessiatov" <anton-dessiatov@users.noreply.github.com>
+From: "Anton Desyatov" <anton.dessiatov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tilt: fix missing assets
-Date: Thu, 12 Oct 2023 15:42:44 +0000
-Message-ID: <260712@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tilt: fix missing assets
+Date: Thu, 12 Oct 2023 15:42:45 +0000
+Message-ID: <260712.patch.e2e3f9d95165@nixpkgs.nixlore.dev>
+In-Reply-To: <260712@nixpkgs.nixlore.dev>
+References: <260712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260712/commits/e2e3f9d95165677c549b51eb74420de450647c16
 X-GitHub-Login: anton-dessiatov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes #260411
-
-## Things done
-
-Tilt build system requires assets to be built and put into a source tree prior to building a final executable. This PR achieves it. Had to duplicate bits of original `Makefile` in the assets `buildPhase` script (mostly to use the `--offline` flag for `yarn`).
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260712
-base-commit: 1368a780485360b92160521f05f2c43cefa82fb5
+ .../networking/cluster/tilt/assets.nix        | 53 +++++++++++++++++++
+ .../networking/cluster/tilt/binary.nix        | 31 +++++++++++
+ .../networking/cluster/tilt/default.nix       | 44 ++++++---------
+ 3 files changed, 100 insertions(+), 28 deletions(-)
+ create mode 100644 pkgs/applications/networking/cluster/tilt/assets.nix
+ create mode 100644 pkgs/applications/networking/cluster/tilt/binary.nix
+
+diff --git a/pkgs/applications/networking/cluster/tilt/assets.nix b/pkgs/applications/networking/cluster/tilt/assets.nix
+new file mode 100644
+index 000000000000..85645c2849d6
+--- /dev/null
++++ b/pkgs/applications/networking/cluster/tilt/assets.nix
+@@ -0,0 +1,53 @@
++{ lib
++, stdenvNoCC
++, version, src
++, fetchYarnDeps
++, fixup_yarn_lock, yarn, nodejs
++}:
++
++stdenvNoCC.mkDerivation rec {
++  pname = "tilt-assets";
++
++  inherit src version;
++
++  nativeBuildInputs = [ fixup_yarn_lock yarn nodejs ];
++
++  yarnOfflineCache = fetchYarnDeps {
++    yarnLock = "${src}/web/yarn.lock";
++    hash = "sha256-UTxglGn3eIgahZg4kxolg2f2MTReCL4r/GyWNg4105E=";
++  };
++
++  configurePhase = ''
++    export HOME=$(mktemp -d)/yarn_home
++  '';
++
++  buildPhase = ''
++    runHook preBuild
++
++    yarn config --offline set yarn-offline-mirror $yarnOfflineCache
++
++    cd web
++    fixup_yarn_lock yarn.lock
++    yarn install --offline --frozen-lockfile --ignore-engines
++    patchShebangs node_modules
++    export PATH=$PWD/node_modules/.bin:$PATH
++    ./node_modules/.bin/react-scripts build
++
++    mkdir -p $out
++    cd ..
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    cp -r web/build/* $out
++  '';
++
++  meta = with lib; {
++    description = "Assets needed for Tilt";
++    homepage = "https://tilt.dev/";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ anton-dessiatov ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/applications/networking/cluster/tilt/binary.nix b/pkgs/applications/networking/cluster/tilt/binary.nix
+new file mode 100644
+index 000000000000..d326f0f92e80
+--- /dev/null
++++ b/pkgs/applications/networking/cluster/tilt/binary.nix
+@@ -0,0 +1,31 @@
++{ lib
++, buildGoModule
++, src, version
++, tilt-assets
++}:
++
++buildGoModule rec {
++  pname = "tilt";
++  /* Do not use "dev" as a version. If you do, Tilt will consider itself
++    running in development environment and try to serve assets from the
++    source tree, which is not there once build completes.  */
++  inherit src version;
++
++  vendorHash = null;
++
++  subPackages = [ "cmd/tilt" ];
++
++  ldflags = [ "-X main.version=${version}" ];
++
++  preBuild = ''
++    mkdir -p pkg/assets/build
++    cp -r ${tilt-assets}/* pkg/assets/build/
++  '';
++
++  meta = {
++    description = "Local development tool to manage your developer instance when your team deploys to Kubernetes in production";
++    homepage = "https://tilt.dev/";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ anton-dessiatov ];
++  };
++}
+diff --git a/pkgs/applications/networking/cluster/tilt/default.nix b/pkgs/applications/networking/cluster/tilt/default.nix
+index dd95c6d939ed..646f0c9a0a3d 100644
+--- a/pkgs/applications/networking/cluster/tilt/default.nix
++++ b/pkgs/applications/networking/cluster/tilt/default.nix
+@@ -1,32 +1,20 @@
+-{ lib
+-, buildGoModule
+-, fetchFromGitHub
++{ fetchFromGitHub
++, callPackage
+ }:
++let args = rec {
++      /* Do not use "dev" as a version. If you do, Tilt will consider itself
++        running in development environment and try to serve assets from the
++        source tree, which is not there once build completes.  */
++      version = "0.33.6";
+ 
+-buildGoModule rec {
+-  pname = "tilt";
+-  /* Do not use "dev" as a version. If you do, Tilt will consider itself
+-    running in development environment and try to serve assets from the
+-    source tree, which is not there once build completes.  */
+-  version = "0.33.6";
++      src = fetchFromGitHub {
++        owner = "tilt-dev";
++        repo = "tilt";
++        rev = "v${version}";
++        hash = "sha256-WtE8ExUKFRtdYeg0+My/DB+L/qT+J1EaKHKChNjC5oI=";
++      };
++    };
+ 
+-  src = fetchFromGitHub {
+-    owner = "tilt-dev";
+-    repo = "tilt";
+-    rev = "v${version}";
+-    hash = "sha256-WtE8ExUKFRtdYeg0+My/DB+L/qT+J1EaKHKChNjC5oI=";
+-  };
++  tilt-assets = callPackage ./assets.nix args;
++in callPackage ./binary.nix (args // { inherit tilt-assets; })
+ 
+-  vendorHash = null;
+-
+-  subPackages = [ "cmd/tilt" ];
+-
+-  ldflags = [ "-X main.version=${version}" ];
+-
+-  meta = {
+-    description = "Local development tool to manage your developer instance when your team deploys to Kubernetes in production";
+-    homepage = "https://tilt.dev/";
+-    license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [ anton-dessiatov ];
+-  };
+-}
