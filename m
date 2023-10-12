@@ -1,34 +1,42 @@
-From: "jgillich" <jgillich@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tilt: fix missing assets
-Date: Thu, 12 Oct 2023 16:40:24 +0000
-Message-ID: <260712.c1759978731@nixpkgs.nixlore.dev>
-In-Reply-To: <260712@nixpkgs.nixlore.dev>
-References: <260712@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/11] python310Packages.opencv3: remove
+Date: Thu, 12 Oct 2023 16:42:31 +0000
+Message-ID: <260727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260712#issuecomment-1759978731
-X-GitHub-Login: jgillich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260727
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for this! I've tried to test it with nixpkgs-review, but it fails with a merge conflict in an unrelated file. Not sure if I did something wrong or it needs a rebase 
+## Description of changes
 
-```
-$ nixpkgs-review pr 260712
-$ git -c fetch.prune=false fetch --no-tags --force https://github.com/NixOS/nixpkgs master:refs/nixpkgs-review/0 pull/260712/head:refs/nixpkgs-review/1
-From github.com:NixOS/nixpkgs
-   bedb124937e..66aba40782f  master     -> refs/nixpkgs-review/0
-$ git worktree add /home/vscode/.cache/nixpkgs-review/pr-260712-2/nixpkgs 66aba40782f1c071bebd25a9308bbfa81fa1cba2
-Preparing worktree (detached HEAD 66aba40782f)
-Updating files: 100% (37552/37552), done.
-HEAD is now at 66aba40782f Merge pull request #257145 from bachp/cryptomator-1.10.1
-$ nix-env --extra-experimental-features no-url-literals --option system x86_64-linux -f /home/vscode/.cache/nixpkgs-review/pr-260712-2/nixpkgs -qaP --xml --out-path --show-trace --no-allow-import-from-derivation
-$ git merge --no-commit --no-ff e2e3f9d95165677c549b51eb74420de450647c16
-Auto-merging pkgs/development/python-modules/hahomematic/default.nix
-CONFLICT (content): Merge conflict in pkgs/development/python-modules/hahomematic/default.nix
-Auto-merging pkgs/development/tools/electron/binary/default.nix
-Auto-merging pkgs/top-level/all-packages.nix
-Automatic merge failed; fix conflicts and then commit the result.
-https://github.com/NixOS/nixpkgs/pull/260712 failed to build
-```
+Update all Python packages (and one non-Python package) to use `opencv4` except in the case of `moviepy`, where I removed the optional opencv3 dependence (disabled by default).
+
+See also #256550 where the same was done for non-Python packages (between these two PRs, this leaves only `haskellPackages.{opencv,opencv-extra}`, which are unbuildable as they depend on broken `haskellPackages.repa`, and `opencv3` itself).
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/260727
+base-commit: 29697af6ae90012be803bd0a6b8b655c97a46fe4
