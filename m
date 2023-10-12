@@ -1,40 +1,92 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iptables: 1.8.9 -> 1.8.10
-Date: Thu, 12 Oct 2023 10:36:33 +0000
-Message-ID: <260659@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iptables: 1.8.9 -> 1.8.10
+Date: Thu, 12 Oct 2023 10:36:34 +0000
+Message-ID: <260659.patch.54fa4b20984a@nixpkgs.nixlore.dev>
+In-Reply-To: <260659@nixpkgs.nixlore.dev>
+References: <260659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260659/commits/54fa4b20984a8218b8d72a2e0703d7c67fe94fd3
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 While at it enabled parallel build.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260659
-base-commit: 5829a85d6f37721a125d7746e28c6dd16c7b6c85
+ pkgs/os-specific/linux/iptables/default.nix | 32 ++++++++-------------
+ 1 file changed, 12 insertions(+), 20 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/iptables/default.nix b/pkgs/os-specific/linux/iptables/default.nix
+index 9d2848556eaf..b82484514e5f 100644
+--- a/pkgs/os-specific/linux/iptables/default.nix
++++ b/pkgs/os-specific/linux/iptables/default.nix
+@@ -2,31 +2,18 @@
+ , autoreconfHook, pkg-config, pruneLibtoolFiles, flex, bison
+ , libmnl, libnetfilter_conntrack, libnfnetlink, libnftnl, libpcap
+ , nftablesCompat ? true
+-, fetchpatch
++, gitUpdater
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.8.9";
++  version = "1.8.10";
+   pname = "iptables";
+ 
+   src = fetchurl {
+     url = "https://www.netfilter.org/projects/${pname}/files/${pname}-${version}.tar.xz";
+-    sha256 = "72Y5pDvoMlpPjqaBI/+sI2y2lujHhQG2ToEGr7AIyH8=";
++    sha256 = "XMJVwYk1bjF9BwdVzpNx62Oht4PDRJj7jDAmTzzFnJw=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "format-security.patch";
+-      url = "https://git.netfilter.org/iptables/patch/?id=ed4082a7405a5838c205a34c1559e289949200cc";
+-      sha256 = "OdytFmHk+3Awu+sDQpGTl5/qip4doRblmW2vQzfNZiU=";
+-    })
+-    (fetchurl {
+-      name = "static.patch";
+-      url = "https://lore.kernel.org/netfilter-devel/20230402232939.1060151-1-hi@alyssa.is/raw";
+-      sha256 = "PkH+1HbJjBb3//ffBe0XUQok1lBwgj/STL8Ppu/28f4=";
+-    })
+-  ];
+-
+   outputs = [ "out" "dev" "man" ];
+ 
+   nativeBuildInputs = [
+@@ -35,10 +22,6 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [ libmnl libnetfilter_conntrack libnfnetlink libnftnl libpcap ];
+ 
+-  preConfigure = ''
+-    export NIX_LDFLAGS="$NIX_LDFLAGS -lmnl -lnftnl"
+-  '';
+-
+   configureFlags = [
+     "--enable-bpf-compiler"
+     "--enable-devel"
+@@ -47,6 +30,8 @@ stdenv.mkDerivation rec {
+     "--enable-shared"
+   ] ++ lib.optional (!nftablesCompat) "--disable-nftables";
+ 
++  enableParallelBuilding = true;
++
+   postInstall = lib.optionalString nftablesCompat ''
+     rm $out/sbin/{iptables,iptables-restore,iptables-save,ip6tables,ip6tables-restore,ip6tables-save}
+     ln -sv xtables-nft-multi $out/bin/iptables
+@@ -57,6 +42,13 @@ stdenv.mkDerivation rec {
+     ln -sv xtables-nft-multi $out/bin/ip6tables-save
+   '';
+ 
++  passthru = {
++    updateScript = gitUpdater {
++      url = "https://git.netfilter.org/iptables";
++      rev-prefix = "v";
++    };
++  };
++
+   meta = with lib; {
+     description = "A program to configure the Linux IP packet filtering ruleset";
+     homepage = "https://www.netfilter.org/projects/iptables/index.html";
