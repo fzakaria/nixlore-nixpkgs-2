@@ -1,76 +1,42 @@
-From: "Norbert Melzer" <timmelzer@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nix-gc: add `perUser` option
-Date: Thu, 12 Oct 2023 08:01:43 +0000
-Message-ID: <260620.patch.10ec045f1dc8@nixpkgs.nixlore.dev>
-In-Reply-To: <260620@nixpkgs.nixlore.dev>
-References: <260620@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.elastic-apm: 6.18.0 -> 6.19.0
+Date: Thu, 12 Oct 2023 08:06:03 +0000
+Message-ID: <260621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260620/commits/10ec045f1dc82c72630c85906e1ae1d54340a7e0
-X-GitHub-Login: NobbZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260621
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since nix 2.14 the handling of `nix-collect-garbage` changed as a result of
-the XDG-handling.
+Diff: https://github.com/elastic/apm-agent-python/compare/refs/tags/v6.18.0...v6.19.0
 
-This added option is to mitigate for this change.
+Changelog: https://github.com/elastic/apm-agent-python/releases/tag/v6.19.0
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/modules/services/misc/nix-gc.nix | 29 ++++++++++++++++++++++++++
- 1 file changed, 29 insertions(+)
-
-diff --git a/nixos/modules/services/misc/nix-gc.nix b/nixos/modules/services/misc/nix-gc.nix
-index 97596d28cd89..a47d609d72ef 100644
---- a/nixos/modules/services/misc/nix-gc.nix
-+++ b/nixos/modules/services/misc/nix-gc.nix
-@@ -71,6 +71,17 @@ in
-         '';
-       };
- 
-+      perUser = mkOption {
-+        default = false;
-+        type = types.bool;
-+        description = lib.mdDoc ''
-+          Run the garbage collector for each user.
-+          This is only useful when using `--delete-old` or `--delete-older-than`.
-+
-+          This option can not be used with empty `options`.
-+        '';
-+      };
-+
-     };
- 
-   };
-@@ -84,6 +95,11 @@ in
-         assertion = cfg.automatic -> config.nix.enable;
-         message = ''nix.gc.automatic requires nix.enable'';
-       }
-+
-+      {
-+        assertion = cfg.perUser -> cfg.options != "";
-+        message = ''nix.gc.perUser can not be used with empty nix.gc.options'';
-+      }
-     ];
- 
-     systemd.services.nix-gc = lib.mkIf config.nix.enable {
-@@ -99,6 +115,19 @@ in
-       };
-     };
- 
-+    systemd.user.services.nix-gc = lib.mkIf (config.nix.enable && cfg.perUser) {
-+      description = "Nix Garbage Collector";
-+      script = "exec ${config.nix.package.out}/bin/nix-collect-garbage ${cfg.options}";
-+      startAt = optional cfg.automatic cfg.dates;
-+    };
-+
-+    systemd.user.timers.nix-gc = lib.mkIf (cfg.automatic && cfg.perUser) {
-+      timerConfig = {
-+        RandomizedDelaySec = cfg.randomizedDelaySec;
-+        Persistent = cfg.persistent;
-+      };
-+    };
-+
-   };
- 
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/260621
+base-commit: 5c98324d0c1ff5fb0ed19c2afef0ca7a0a356610
