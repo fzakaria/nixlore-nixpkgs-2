@@ -1,27 +1,27 @@
 From: "onemoresuza" <onemoresuza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xssstate: refactor drv and add `meta.mainProgram`
-Date: Thu, 12 Oct 2023 16:41:41 +0000
-Message-ID: <259473.rc1357094340@nixpkgs.nixlore.dev>
-In-Reply-To: <259473.rc1357044498@nixpkgs.nixlore.dev>
-References: <259473@nixpkgs.nixlore.dev> <259473.rc1357044498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtickit: refactor derivation
+Date: Thu, 12 Oct 2023 16:47:39 +0000
+Message-ID: <259479.rc1357105141@nixpkgs.nixlore.dev>
+In-Reply-To: <259479.rc1357041505@nixpkgs.nixlore.dev>
+References: <259479@nixpkgs.nixlore.dev> <259479.rc1357041505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259473#discussion_r1357094340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259479#discussion_r1357105141
 X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/X11/xssstate/default.nix b/pkgs/tools/X11/xssstate/default.nix
-> @@ -4,29 +4,33 @@
+> diff --git a/pkgs/development/libraries/libtickit/default.nix b/pkgs/development/libraries/libtickit/default.nix
+> @@ -1,54 +1,67 @@
 > [...]
-> +    libX11
-> +    libXScrnSaver
-> +  ];
+> +    rev = "v${finalAttrs.version}";
+>      hash = "sha256-QCrym8g5J1qwsFpU/PB8zZIWdM3YzOySknISSbQE4Sc=";
+>    };
 >  
-> -  buildInputs = [ libX11 libXScrnSaver ];
-> -
-> -  meta = with lib; {
-> +  meta = {
+> +  enableParallelBuilding = true;
+> +
+> +  #
+> +  # Both the build and the check phase need a libtool path
 
-Went back to the `with lib;` statement.
+Removed the comment
