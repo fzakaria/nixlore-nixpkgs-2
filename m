@@ -1,15 +1,15 @@
-From: "999eagle" <999eagle@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/prosody: add config check option
-Date: Thu, 12 Oct 2023 12:38:52 +0000
-Message-ID: <260551.r1674064313@nixpkgs.nixlore.dev>
-In-Reply-To: <260551@nixpkgs.nixlore.dev>
-References: <260551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxKernel.kernels.linux_lqx: 6.5.6-lqx1 -> 6.5.7-lqx1
+Date: Thu, 12 Oct 2023 13:16:40 +0000
+Message-ID: <260542.merged.1697116600@nixpkgs.nixlore.dev>
+In-Reply-To: <260542@nixpkgs.nixlore.dev>
+References: <260542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260551#pullrequestreview-1674064313
-X-GitHub-Login: 999eagle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260542
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as 03370e43bfd687b88c204d680a9d8acf056f90a0.
