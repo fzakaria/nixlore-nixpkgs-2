@@ -1,20 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] linux_xanmod, linux_xanmod_latest: cleanup extra config
-Date: Thu, 12 Oct 2023 06:35:24 +0000
-Message-ID: <255683.c1758997386@nixpkgs.nixlore.dev>
+Date: Thu, 12 Oct 2023 07:42:52 +0000
+Message-ID: <255683.c1759099899@nixpkgs.nixlore.dev>
 In-Reply-To: <255683@nixpkgs.nixlore.dev>
 References: <255683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255683#issuecomment-1758997386
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255683#issuecomment-1759099899
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> * `KFENCE` enable in xanmod
+Yes, sorry the reply slipped under my radar. Most of these look like generic options that, if at all, should be enabled in our common kernels, not specifically for xanmod.
 
-I think KFENCE is safe to enable for all kernels >= 5.12. From https://www.kernel.org/doc/html/latest/dev-tools/kfence.html:
-
-> Kernel Electric-Fence (KFENCE) is a low-overhead sampling-based memory safety error detector. KFENCE detects heap out-of-bounds access, use-after-free, and invalid-free errors.
-> KFENCE is designed to be enabled in production kernels, and has near zero performance overhead.
+@zzzsyyy actually opened an issue on that above. How about we merge this (mostly cleanup actually) and track work on the generic options in https://github.com/NixOS/nixpkgs/issues/257638?
