@@ -1,52 +1,56 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] whois: fix build with Clang
-Date: Thu, 12 Oct 2023 23:42:33 +0000
-Message-ID: <260791.patch.f9114acb1794@nixpkgs.nixlore.dev>
-In-Reply-To: <260791@nixpkgs.nixlore.dev>
-References: <260791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssh: enable more hardening options
+Date: Thu, 12 Oct 2023 23:43:13 +0000
+Message-ID: <260751.rc1357562655@nixpkgs.nixlore.dev>
+In-Reply-To: <260751.rc1357312429@nixpkgs.nixlore.dev>
+References: <260751@nixpkgs.nixlore.dev> <260751.rc1357312429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260791/commits/f9114acb1794b0f163d391771501d89289283886
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260751#discussion_r1357562655
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/whois/clang.patch | 11 +++++++++++
- pkgs/tools/networking/whois/default.nix |  4 ++++
- 2 files changed, 15 insertions(+)
- create mode 100644 pkgs/tools/networking/whois/clang.patch
+> diff --git a/pkgs/tools/networking/openssh/common.nix b/pkgs/tools/networking/openssh/common.nix
+> @@ -95,7 +95,7 @@ stdenv.mkDerivation {
+>  
+>    enableParallelBuilding = true;
+>  
+> -  hardeningEnable = [ "pie" ];
+> +  hardeningEnable = [ "fortify" "stackprotector" "pie" "relro" "bindnow" ];
 
-diff --git a/pkgs/tools/networking/whois/clang.patch b/pkgs/tools/networking/whois/clang.patch
-new file mode 100644
-index 000000000000..3091b9a3eee3
---- /dev/null
-+++ b/pkgs/tools/networking/whois/clang.patch
-@@ -0,0 +1,11 @@
-+--- a/utils.h
-++++ b/utils.h
-+@@ -15,7 +15,7 @@
-+ #endif
-+ 
-+ /* Portability macros */
-+-#ifdef __GNUC__
-++#if defined __GNUC__ && ! defined __clang__
-+ # define NORETURN __attribute__((noreturn))
-+ # define MALLOC_FREE __attribute__((malloc(free)))
-+ # define NONNULL __attribute__((returns_nonnull))
-diff --git a/pkgs/tools/networking/whois/default.nix b/pkgs/tools/networking/whois/default.nix
-index f9d2e90b58e4..465ab7650137 100644
---- a/pkgs/tools/networking/whois/default.nix
-+++ b/pkgs/tools/networking/whois/default.nix
-@@ -11,6 +11,10 @@ stdenv.mkDerivation rec {
-     hash = "sha256-4mFn5cY7ipAU4vOiHC2s69fxYJwShQEQ1eA8t5JvOP0=";
-   };
+```sh
+$ nix shell "nixpkgs#stdenv.cc.bintools" "nixpkgs#stdenv.cc" "nixpkgs#debian-devscripts" --command hardening-check ./result/bin/ssh
+./result/bin/ssh:
+ Position Independent Executable: yes
+ Stack protected: yes
+ Fortify Source functions: yes (some protected functions found)
+ Read-only relocations: yes
+ Immediate binding: yes
+ Stack clash protection: unknown, no -fstack-clash-protection instructions found
+ Control flow integrity: no, not found!
+ ```
+
+after applying this PR
+
+ ```sh
+ $ nix shell "nixpkgs#stdenv.cc.bintools" "nixpkgs#stdenv.cc" "nixpkgs#debian-devscripts" --command hardening-check ./result/bin/ssh
+./result/bin/ssh:
+ Position Independent Executable: yes
+ Stack protected: yes
+ Fortify Source functions: yes (some protected functions found)
+ Read-only relocations: yes
+ Immediate binding: yes
+ Stack clash protection: unknown, no -fstack-clash-protection instructions found
+ Control flow integrity: no, not found!
+ ```
+
+ stack clash protection should be a false positive https://manpages.debian.org/testing/devscripts/hardening-check.1.en.html
  
-+  patches = [
-+    ./clang.patch
-+  ];
-+
-   nativeBuildInputs = [ perl gettext pkg-config ];
-   buildInputs = [ libidn2 libiconv ];
- 
+> When an executable was built without any character arrays being allocated on the
+> stack, this check will lead to false alarms (since there is no use of
+> __stack_chk_fail), even though it was compiled with the correct options.
+
+
+Perhaps your confusion comes from the fact that it's not in the manual that `hardeningEnable` is additive.
