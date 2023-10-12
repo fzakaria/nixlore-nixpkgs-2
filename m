@@ -1,13 +1,13 @@
-From: "DerGuteMoritz" <DerGuteMoritz@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] babashka: use upstream version of Clojure tools
-Date: Thu, 12 Oct 2023 09:44:19 +0000
-Message-ID: <257473.rc1356569700@nixpkgs.nixlore.dev>
+Date: Thu, 12 Oct 2023 10:01:22 +0000
+Message-ID: <257473.rc1356589423@nixpkgs.nixlore.dev>
 In-Reply-To: <257473.rc1356555668@nixpkgs.nixlore.dev>
 References: <257473@nixpkgs.nixlore.dev> <257473.rc1356555668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257473#discussion_r1356569700
-X-GitHub-Login: DerGuteMoritz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257473#discussion_r1356589423
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,17 @@ Content-Transfer-Encoding: 8bit
 >      "-H:Name=${executable}"
 > +    "-march=compatiblity"
 
-Ah damn, I copied & pasted it from https://github.com/NixOS/nixpkgs/pull/257473#discussion_r1355216818 and didn't notice the typo! How did you? The tests didn't fail after all :thinking: Anyway, fixed now. Also rebased the branch once more for good measure.
+Ah I see, I think you didn't realize that we run the builds in our CI.
+
+If you look into the checks, you will eventually see (after `ofborg-eval` check finishes) something like:
+```
+babashka, babashka.passthru.tests on x86_64-linux
+```
+You can click in `Details` to see the build, and if you click you also go to the OfBorg Viewer interface to see more details. Example of the build with the typo:
+https://logs.ofborg.org/?key=nixos/nixpkgs.257473&attempt_id=f7c7e3ce-6661-4411-ac5b-d37870f402e1
+
+We run checks for 4 platforms: `aarch64-linux`, `x86_64-linux`, `aarch64-darwin` and `x86_64-linux`. So even if you don't have a macOS, you can see the build failures directly in the CI (it will take a while though, because the macOS CI is way slower than Linux CI).
+
+In case it doesn't trigger the build step automatically (we extract which package to build from the commit messages, this is one of the reasons that commit messages are important BTW), you can trigger it manually by running `@ofborg build <package>`.
+
+See more documentation about OfBorg here: https://github.com/NixOS/ofborg
