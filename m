@@ -1,17 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] {caffe,mxnet,sdrangel,video2midi,waifu2x-converter-cpp}: opencv3 -> opencv4
-Date: Wed, 11 Oct 2023 19:09:13 +0000
-Message-ID: <256550.r1672323751@nixpkgs.nixlore.dev>
-In-Reply-To: <256550@nixpkgs.nixlore.dev>
-References: <256550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Revert the sudo-rs change: #256294, #253876
+Date: Thu, 12 Oct 2023 00:28:39 +0000
+Message-ID: <256472.c1758733437@nixpkgs.nixlore.dev>
+In-Reply-To: <256472@nixpkgs.nixlore.dev>
+References: <256472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256550#pullrequestreview-1672323751
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256472#issuecomment-1758733437
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+Closed as superseded by many other things.
