@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "onemoresuza" <onemoresuza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darktable: fix build on darwin
-Date: Thu, 12 Oct 2023 16:54:52 +0000
-Message-ID: <259466.merged.1697129692@nixpkgs.nixlore.dev>
-In-Reply-To: <259466@nixpkgs.nixlore.dev>
-References: <259466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtickit: refactor derivation
+Date: Thu, 12 Oct 2023 16:57:02 +0000
+Message-ID: <259479.rc1357123088@nixpkgs.nixlore.dev>
+In-Reply-To: <259479.rc1357039768@nixpkgs.nixlore.dev>
+References: <259479@nixpkgs.nixlore.dev> <259479.rc1357039768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259466
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259479#discussion_r1357123088
+X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 33d223f587af3504cbeb5f53e6bfc3b627c1853e.
+> diff --git a/pkgs/development/libraries/libtickit/001-skip-test-18term-builder-on-macos.patch b/pkgs/development/libraries/libtickit/001-skip-test-18term-builder-on-macos.patch
+> @@ -1,27 +1,15 @@
+> -From 6179359c0b9247ae981b8b2a2897eabc921147fd Mon Sep 17 00:00:00 2001
+
+Turn it into a patch again. Now is just a file rename.
