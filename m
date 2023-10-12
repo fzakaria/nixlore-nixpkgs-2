@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim: add withConfig function in passthru
-Date: Thu, 28 Sep 2023 22:40:47 +0000
-Message-ID: <223172.closed.1695940847@nixpkgs.nixlore.dev>
-In-Reply-To: <223172@nixpkgs.nixlore.dev>
-References: <223172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rss-bridge: add config option
+Date: Thu, 12 Oct 2023 15:28:13 +0000
+Message-ID: <223148.c1759849970@nixpkgs.nixlore.dev>
+In-Reply-To: <223148@nixpkgs.nixlore.dev>
+References: <223148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223172
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223148#issuecomment-1759849970
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Having the config file in `/etc` would be nice, but i don't see it as necessary, I'd rather have this merged soon, since the current way of whitelisting doesn't work anymore.
