@@ -1,42 +1,45 @@
-From: "ayum" <ayum@users.noreply.github.com>
+From: "Aleksey Mikhaylov" <ayum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cmake: 3.26.4 -> 3.27.7
-Date: Thu, 12 Oct 2023 10:23:38 +0000
-Message-ID: <260656@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cmake: 3.26.4 -> 3.27.7
+Date: Thu, 12 Oct 2023 10:23:39 +0000
+Message-ID: <260656.patch.375f699f491d@nixpkgs.nixlore.dev>
+In-Reply-To: <260656@nixpkgs.nixlore.dev>
+References: <260656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260656/commits/375f699f491dd424a56a780a153c63cbf37613db
 X-GitHub-Login: ayum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This PR updates cmake from 3.26.4 to 3.27.7 (latest stable version).
-
-Release notes: https://cmake.org/cmake/help/latest/release/3.27.html
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260656
-base-commit: 493c4e6a0cfb9b05cdc870cbd94b10a0528aff4a
+ pkgs/development/tools/build-managers/cmake/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/build-managers/cmake/default.nix b/pkgs/development/tools/build-managers/cmake/default.nix
+index 00715130a000..e186d21d1a41 100644
+--- a/pkgs/development/tools/build-managers/cmake/default.nix
++++ b/pkgs/development/tools/build-managers/cmake/default.nix
+@@ -40,11 +40,11 @@ stdenv.mkDerivation (finalAttrs: {
+     + lib.optionalString isBootstrap "-boot"
+     + lib.optionalString cursesUI "-cursesUI"
+     + lib.optionalString qt5UI "-qt5UI";
+-  version = "3.26.4";
++  version = "3.27.7";
+ 
+   src = fetchurl {
+     url = "https://cmake.org/files/v${lib.versions.majorMinor finalAttrs.version}/cmake-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-MTtogMKRvU/jHAqlHW5iZZKCpSHmlfMNXMDSWrvVwgg=";
++    hash = "sha256-CPcaEGA2vwUfaSdg75VYwFd8Qqw56Wugl+dmK9QVjY4=";
+   };
+ 
+   patches = [
+@@ -108,7 +108,7 @@ stdenv.mkDerivation (finalAttrs: {
+     "CXXFLAGS=-Wno-elaborated-enum-base"
+     "--docdir=share/doc/${finalAttrs.pname}-${finalAttrs.version}"
+   ] ++ (if useSharedLibraries
+-        then [ "--no-system-jsoncpp" "--system-libs" ]
++        then [ "--no-system-cppdap" "--no-system-jsoncpp" "--system-libs" ]
+         else [ "--no-system-libs" ]) # FIXME: cleanup
+   ++ lib.optional qt5UI "--qt-gui"
+   ++ lib.optionals buildDocs [
