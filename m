@@ -1,15 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxKernel.kernels.linux_lqx: 6.5.6-lqx1 -> 6.5.7-lqx1
-Date: Thu, 12 Oct 2023 13:16:40 +0000
-Message-ID: <260542.merged.1697116600@nixpkgs.nixlore.dev>
-In-Reply-To: <260542@nixpkgs.nixlore.dev>
-References: <260542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geopard: init at 1.4.0
+Date: Thu, 12 Oct 2023 13:22:25 +0000
+Message-ID: <260205.c1759605213@nixpkgs.nixlore.dev>
+In-Reply-To: <260205@nixpkgs.nixlore.dev>
+References: <260205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260542
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260205#issuecomment-1759605213
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 03370e43bfd687b88c204d680a9d8acf056f90a0.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2755
