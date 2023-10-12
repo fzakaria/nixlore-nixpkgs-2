@@ -1,44 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "CathalMullan" <CathalMullan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pinniped: 0.26.0 -> 0.27.0
-Date: Thu, 12 Oct 2023 16:29:44 +0000
-Message-ID: <260724.patch.017f3cf5b549@nixpkgs.nixlore.dev>
-In-Reply-To: <260724@nixpkgs.nixlore.dev>
-References: <260724@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rustc: Enable profiling support for Darwin builds
+Date: Thu, 12 Oct 2023 16:34:06 +0000
+Message-ID: <260725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260724/commits/017f3cf5b549c13054c65d9f95fafe38db91b893
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260725
+X-GitHub-Login: CathalMullan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/pinniped/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/networking/cluster/pinniped/default.nix b/pkgs/applications/networking/cluster/pinniped/default.nix
-index 823fdfb434d7..bf028f30f749 100644
---- a/pkgs/applications/networking/cluster/pinniped/default.nix
-+++ b/pkgs/applications/networking/cluster/pinniped/default.nix
-@@ -2,18 +2,18 @@
- 
- buildGoModule rec{
-   pname = "pinniped";
--  version = "0.26.0";
-+  version = "0.27.0";
- 
-   src = fetchFromGitHub {
-     owner = "vmware-tanzu";
-     repo = "pinniped";
-     rev = "v${version}";
--    sha256 = "sha256-z+JwtrP3WGMK11RRYrDig5SrX6YCj7U3AwuLg/J8dgs=";
-+    sha256 = "sha256-Nhm2dLEFI+fAJ2lLE9z+3Qug3bbsoiRjex89Pa9oAVQ=";
-   };
- 
-   subPackages = "cmd/pinniped";
- 
--  vendorHash = "sha256-QywpqgQj76x0zmn4eC74fy7UECK4K81WO+nxOYKZqq0=";
-+  vendorHash = "sha256-4y513BkV3EYgqlim2eXw02m36wtUVQeegmQiMZ3HyWg=";
- 
-   ldflags = [ "-s" "-w" ];
- 
+Matches upstream behavior of CI builds:
+
+- [x86_64-darwin](https://github.com/rust-lang/rust/blob/master/src/ci/github-actions/jobs.yml#L275)
+- [aarch64-darwin](https://github.com/rust-lang/rust/blob/master/src/ci/github-actions/jobs.yml#L289)
+
+This will allow building `cargo-llvm-cov` on Darwin.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/260725
+base-commit: 66aaee2b835a5095dcb4ecabd7df4b0833ef3fdd
