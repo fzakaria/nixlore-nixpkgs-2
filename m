@@ -1,29 +1,25 @@
-From: "Ben Darwin" <bcdarwin@gmail.com>
+From: "KFearsoff" <KFearsoff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] python311Packages.stytra: mark broken
-Date: Thu, 12 Oct 2023 16:42:42 +0000
-Message-ID: <260727.patch.daa5214d97a0@nixpkgs.nixlore.dev>
-In-Reply-To: <260727@nixpkgs.nixlore.dev>
-References: <260727@nixpkgs.nixlore.dev>
+Subject: vimPlugins.cellular-automaton-nvim
+Date: Thu, 12 Oct 2023 16:47:16 +0000
+Message-ID: <260728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260727/commits/daa5214d97a0f25a980cfac634511ebc67712830
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260728
+X-GitHub-Login: KFearsoff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/stytra/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+**Project description**
 
-diff --git a/pkgs/development/python-modules/stytra/default.nix b/pkgs/development/python-modules/stytra/default.nix
-index ab9acd7d6a90..01907cb15b03 100644
---- a/pkgs/development/python-modules/stytra/default.nix
-+++ b/pkgs/development/python-modules/stytra/default.nix
-@@ -84,5 +84,6 @@ buildPythonPackage rec {
-     homepage = "https://github.com/portugueslab/stytra";
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ tbenst ];
-+    broken = true;  # incompatible with pyqtgraph>0.13.0: https://github.com/portugueslab/stytra/issues/87
-   };
- }
+A useless plugin that might help you cope with stubbornly broken tests or overall lack of sense in life. It lets you execute aesthetically pleasing, cellular automaton animations based on the content of neovim buffer. 
+
+**Metadata**
+
+* homepage URL: https://github.com/Eandrju/cellular-automaton.nvim
+* source URL: https://github.com/Eandrju/cellular-automaton.nvim
+* license: mit 
+* platforms: unix, linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/260728
