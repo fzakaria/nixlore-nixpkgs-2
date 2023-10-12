@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/manual: no DocBook for mkPackageOption
-Date: Thu, 12 Oct 2023 01:27:59 +0000
-Message-ID: <259927.c1758773575@nixpkgs.nixlore.dev>
-In-Reply-To: <259927@nixpkgs.nixlore.dev>
-References: <259927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/x11: refactor XKB options into a single attrset
+Date: Thu, 12 Oct 2023 05:43:28 +0000
+Message-ID: <259891.merged.1697089408@nixpkgs.nixlore.dev>
+In-Reply-To: <259891@nixpkgs.nixlore.dev>
+References: <259891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259927#issuecomment-1758773575
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259891
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't fully get it tbh, but I trust you that it's fine, this doesn't seem worth discussing any longer than we already did
+Merged into master as 520e363e8256056ac7966d08b6a36009718761c4.
