@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Dolphin file manager doesn't create PDF and DJVU thumbnails
-Date: Mon, 25 Sep 2023 13:52:35 +0000
-Message-ID: <153983.closed.1695649955@nixpkgs.nixlore.dev>
-In-Reply-To: <153983@nixpkgs.nixlore.dev>
-References: <153983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [DRAFT] nocodb: init at 0.84.1
+Date: Thu, 12 Oct 2023 04:57:27 +0000
+Message-ID: <153749.c1758912261@nixpkgs.nixlore.dev>
+In-Reply-To: <153749@nixpkgs.nixlore.dev>
+References: <153749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153983
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153749#issuecomment-1758912261
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Does anyone still care about this? The PR has conflicts and must be rebased.
