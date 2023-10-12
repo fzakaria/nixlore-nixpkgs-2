@@ -1,31 +1,21 @@
-From: "teor2345" <teor2345@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zcash: 5.4.2 -> 5.7.0
-Date: Tue, 10 Oct 2023 02:55:06 +0000
-Message-ID: <229810.rc1351276139@nixpkgs.nixlore.dev>
-In-Reply-To: <229810.patch.f0a54a1cf790@nixpkgs.nixlore.dev>
-References: <229810@nixpkgs.nixlore.dev> <229810.patch.f0a54a1cf790@nixpkgs.nixlore.dev>
+Subject: Re: request: xdg-desktop-portal-gtk variant that doesn't pull in GSD/networkmanager/etc
+Date: Thu, 12 Oct 2023 14:33:41 +0000
+Message-ID: <229702.c1759735066@nixpkgs.nixlore.dev>
+In-Reply-To: <229702@nixpkgs.nixlore.dev>
+References: <229702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229810#discussion_r1351276139
-X-GitHub-Login: teor2345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229702#issuecomment-1759735066
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/blockchains/zcash/default.nix b/pkgs/applications/blockchains/zcash/default.nix
-> @@ -1,38 +1,102 @@
-> [...]
-> +  version = "5.6.1";
->  
->    src = fetchFromGitHub {
->      owner = "zcash";
->      repo  = "zcash";
->      rev = "v${version}";
-> -    hash = "sha256-XGq/cYUo43FcpmRDO2YiNLCuEQLsTFLBFC4M1wM29l8=";
-> +    hash = "sha256-wx4uT3/ASnZTdDIsD1oKXNsZAcnBl7MvaRsdc784gbY=";
+@jtojnar Would it be feasible to extract just the settings schemas from g-s-d, and then use those for `xdg-desktop-portal-gtk` to avoid pulling in all of the other `g-s-d` dependencies?
 
-5.7.0 source:
+I keep carrying a hack and I'm trying to get my nixpkgs fork under control ... but I can't bare to see NM and WebkitGTK being unnecessarily built for my systems.
 
-```suggestion
-    hash = "sha256-iQH3a2D7/ut2kC2NfXRj7VG60PqQduvBOAMl+thotM8=";
-```
+I'm asking in the GTK matrix room too, for some advice.
+
+Given that there's an xdg-desktop-portal-gnome, I don't see why the gtk one should pull in so much of gnome stuff.
