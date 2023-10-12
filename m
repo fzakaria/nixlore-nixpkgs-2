@@ -1,20 +1,15 @@
-From: "StillerHarpo" <StillerHarpo@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monetdb: 11.47.5 -> 11.47.11
-Date: Thu, 12 Oct 2023 19:22:36 +0000
-Message-ID: <260394.r1674997942@nixpkgs.nixlore.dev>
-In-Reply-To: <260394@nixpkgs.nixlore.dev>
-References: <260394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop-beta: fix desktop file
+Date: Thu, 12 Oct 2023 19:24:27 +0000
+Message-ID: <260401.merged.1697138667@nixpkgs.nixlore.dev>
+In-Reply-To: <260401@nixpkgs.nixlore.dev>
+References: <260401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260394#pullrequestreview-1674997942
-X-GitHub-Login: StillerHarpo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260401
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-+ Running the binaries works
-+ hash is corresponding to the one in SHA256 (which is signed by their key)
-
-Reviewed-by: StillerHarpo <StillerHarpo@users.noreply.github.com>
+Merged into master as 22522136f0da5964773c45722a181dce75581510.
