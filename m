@@ -1,18 +1,18 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.azure-storage-queue: 12.7.2 -> 12.7.3
-Date: Thu, 12 Oct 2023 10:16:20 +0000
-Message-ID: <260645.c1759328552@nixpkgs.nixlore.dev>
-In-Reply-To: <260645@nixpkgs.nixlore.dev>
-References: <260645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.azure-servicebus: 7.11.2 -> 7.11.3
+Date: Thu, 12 Oct 2023 10:16:40 +0000
+Message-ID: <260644.c1759328980@nixpkgs.nixlore.dev>
+In-Reply-To: <260644@nixpkgs.nixlore.dev>
+References: <260644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260645#issuecomment-1759328552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260644#issuecomment-1759328980
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 260645` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 260644` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   10 packages failed to build:
 
@@ -32,8 +32,8 @@ Result of `nixpkgs-review pr 260645` run on x86_64-linux [1](https://github.com/
 - baserow
 - baserow.dist
 - paperless-ngx
-- python310Packages.azure-storage-queue
-- python310Packages.azure-storage-queue.dist
+- python310Packages.azure-servicebus
+- python310Packages.azure-servicebus.dist
 - python310Packages.celery
 - python310Packages.celery-redbeat
 - python310Packages.celery-redbeat.dist
@@ -60,8 +60,8 @@ Result of `nixpkgs-review pr 260645` run on x86_64-linux [1](https://github.com/
 - python310Packages.flower.dist
 - python310Packages.kombu
 - python310Packages.kombu.dist
-- python311Packages.azure-storage-queue
-- python311Packages.azure-storage-queue.dist
+- python311Packages.azure-servicebus
+- python311Packages.azure-servicebus.dist
 - python311Packages.celery
 - python311Packages.celery-redbeat
 - python311Packages.celery-redbeat.dist
