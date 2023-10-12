@@ -1,47 +1,22 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: no linuxKernel.packages.linux_latest
-Date: Thu, 12 Oct 2023 08:57:19 +0000
-Message-ID: <260636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pymyq: 3.1.11 -> 3.1.13
+Date: Thu, 12 Oct 2023 08:57:40 +0000
+Message-ID: <260628.c1759209512@nixpkgs.nixlore.dev>
+In-Reply-To: <260628@nixpkgs.nixlore.dev>
+References: <260628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260636
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260628#issuecomment-1759209512
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-while we have `linuxKernel.packages.linux_{latest_libre,xanmod_latest}` and the actual latest in `linux_6_5`
-and `linuxPackages_latest`
-we don't have `linuxKernel.packages.linux_latest`
+Result of `nixpkgs-review pr 260628` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. in `nix repl '<nixpkgs>'`,
-2. `linuxKernel.packages.`, press \<tab> and see no `linuxKernel.packages.linux_latest`
+  4 packages built:
 
-### Expected behavior
-`linuxKernel.packages.linux_latest` to exist
-or if `linuxKernel.packages` is equivalent to `linuxPackages_*` is equivalent and unmaintained, `linuxKernel.packages` to be deprecated?
-
-### Notify maintainers
-
-no listed maintainers for `linuxKernel.packages.linux_6_5` so pinging the maintainers of `linux_latest`
-@TredwellGit @Ma27 @NeQuissimus @alyssais @thoughtpolice
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-> nix-info -m
- - system: `"x86_64-linux"`
- - host os: `Linux 6.4.12, NixOS, 23.11 (Tapir), 23.11.git.d2b5f3e28e2a`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.17.0`
- - channels(root): `"musnix, nixos, nixos-hardware"`
- - channels(evils): `"home-manager, nixos-unstable, nixpkgs"`
- - nixpkgs: `/home/evils/.nix-defexpr/channels/nixpkgs`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/260636
+- python310Packages.pymyq
+- python310Packages.pymyq.dist
+- python311Packages.pymyq
+- python311Packages.pymyq.dist
