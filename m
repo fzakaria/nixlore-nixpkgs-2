@@ -1,40 +1,52 @@
-From: "astro" <astro@users.noreply.github.com>
+From: "Muhammad Falak R Wani" <falakreyaz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] firecracker: 1.4.0 -> 1.5.0
-Date: Thu, 12 Oct 2023 17:55:56 +0000
-Message-ID: <260735@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] firecracker: 1.4.0 -> 1.4.1
+Date: Thu, 12 Oct 2023 17:55:57 +0000
+Message-ID: <260735.patch.5e7b466dd58a@nixpkgs.nixlore.dev>
+In-Reply-To: <260735@nixpkgs.nixlore.dev>
+References: <260735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260735/commits/5e7b466dd58a69d297b03392b52a3ba9c8a1ba01
 X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Obsoletes #255469
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Diff: https://github.com/firecracker-microvm/firecracker/compare/v1.4.0...v1.4.1
+Changelog: https://github.com/firecracker-microvm/firecracker/releases/tag/v1.4.1
+Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260735
-base-commit: c3a3b38cb95c15585ce1f2521cbc3b5a60d6e42e
+ pkgs/applications/virtualization/firecracker/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/firecracker/default.nix b/pkgs/applications/virtualization/firecracker/default.nix
+index b366a28e59a3..521936fac3c4 100644
+--- a/pkgs/applications/virtualization/firecracker/default.nix
++++ b/pkgs/applications/virtualization/firecracker/default.nix
+@@ -1,7 +1,7 @@
+ { fetchurl, lib, stdenv }:
+ 
+ let
+-  version = "1.4.0";
++  version = "1.4.1";
+   # nixpkgs-update: no auto update
+ 
+   suffix = {
+@@ -23,7 +23,7 @@ stdenv.mkDerivation {
+ 
+   sourceRoot = ".";
+   src = dlbin {
+-    x86_64-linux = "sha256-WSa8fd0OSPo1HFkH6i8cGMNH1df88xI6PCx39ONb73c=";
++    x86_64-linux = "sha256-iSz0XlaJqsGICtoG23Y2jDkKU/GM6vPR3kcwsAcJ3X8=";
+     aarch64-linux = "sha256-eOsO/nbwKT50tC5g6INPELh2yVb5C3EGqNLQLT7IGBs=";
+   };
+ 
+@@ -50,6 +50,8 @@ stdenv.mkDerivation {
+   meta = with lib; {
+     description = "Secure, fast, minimal micro-container virtualization";
+     homepage = "http://firecracker-microvm.io";
++    changelog = "https://github.com/firecracker-microvm/firecracker/releases/tag/v${version}";
++    mainProgram = "firecracker";
+     license = licenses.asl20;
+     platforms = [ "x86_64-linux" "aarch64-linux" ];
+     maintainers = with maintainers; [ thoughtpolice endocrimes ];
