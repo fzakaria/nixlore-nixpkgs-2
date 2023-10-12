@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] naabu: 2.1.8 -> 2.1.9
-Date: Thu, 12 Oct 2023 09:01:11 +0000
-Message-ID: <260443.closed.1697101271@nixpkgs.nixlore.dev>
-In-Reply-To: <260443@nixpkgs.nixlore.dev>
-References: <260443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.{jaxtyping,equinox}: update
+Date: Thu, 12 Oct 2023 09:34:45 +0000
+Message-ID: <260532.rc1356558548@nixpkgs.nixlore.dev>
+In-Reply-To: <260532.rc1355921922@nixpkgs.nixlore.dev>
+References: <260532@nixpkgs.nixlore.dev> <260532.rc1355921922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260443
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260532#discussion_r1356558548
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/python-modules/equinox/default.nix b/pkgs/development/python-modules/equinox/default.nix
+> @@ -35,9 +36,17 @@ buildPythonPackage rec {
+> [...]
+>    ];
+>  
+> +  # Those tests are failing upstream too.
+> +  # Relevant issue: https://github.com/patrick-kidger/equinox/issues/551
+> +  pytestFlagsArray = [
+> +    "--deselect=tests/test_nn.py::test_layer_norm"
+> +    "--deselect=tests/test_while_loop.py::test_nested_loops"
+> +  ];
+
+You are right. Done !
