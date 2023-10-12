@@ -1,17 +1,18 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdfstudio2023: init at 2023.0.3, pdfstudio2022: 2022.2.4 -> 2022.2.5, pdfstudio2021: 2021.2.1 -> 2022.2.2, pdfstudioviewer: 2022.2.4->2023.0
-Date: Thu, 12 Oct 2023 19:55:21 +0000
-Message-ID: <260355.r1675071124@nixpkgs.nixlore.dev>
-In-Reply-To: <260355@nixpkgs.nixlore.dev>
-References: <260355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] caddy: 2.7.4 -> 2.7.5
+Date: Thu, 12 Oct 2023 19:55:34 +0000
+Message-ID: <260548.c1760281061@nixpkgs.nixlore.dev>
+In-Reply-To: <260548@nixpkgs.nixlore.dev>
+References: <260548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260355#pullrequestreview-1675071124
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260548#issuecomment-1760281061
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I could ask to undo the re-tag in caddyserver/dist.
+Not sure how to proceed.
 
-Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
+But I am against the revert of the whole bump 👀
