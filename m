@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "dadada" <dadada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] team-list.nix: add ocaml
-Date: Thu, 12 Oct 2023 17:57:35 +0000
-Message-ID: <260469.merged.1697133455@nixpkgs.nixlore.dev>
-In-Reply-To: <260469@nixpkgs.nixlore.dev>
-References: <260469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nmrpflash: 0.9.20 -> 0.9.21
+Date: Thu, 12 Oct 2023 17:57:38 +0000
+Message-ID: <260483.r1674819981@nixpkgs.nixlore.dev>
+In-Reply-To: <260483@nixpkgs.nixlore.dev>
+References: <260483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260469
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260483#pullrequestreview-1674819981
+X-GitHub-Login: dadada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f480265dbfe477863239fccda885c3598d62873.
+Approved.
+
+Reviewed-by: dadada <dadada@users.noreply.github.com>
