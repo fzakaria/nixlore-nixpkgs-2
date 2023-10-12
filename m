@@ -1,15 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wallust: refactor derivation
-Date: Thu, 12 Oct 2023 11:06:09 +0000
-Message-ID: <259483.merged.1697108769@nixpkgs.nixlore.dev>
-In-Reply-To: <259483@nixpkgs.nixlore.dev>
-References: <259483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtickit: refactor derivation
+Date: Thu, 12 Oct 2023 11:12:02 +0000
+Message-ID: <259479.c1759406912@nixpkgs.nixlore.dev>
+In-Reply-To: <259479@nixpkgs.nixlore.dev>
+References: <259479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259483
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259479#issuecomment-1759406912
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5abee3248637ce5b2b72a263465d93023864694b.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2752
