@@ -1,39 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "the-furry-hubofeverything" <the-furry-hubofeverything@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php81Packages.php-cs-fixer: 3.28.0 -> 3.34.1
-Date: Thu, 12 Oct 2023 11:59:58 +0000
-Message-ID: <260671.patch.9b3bc22b2fa4@nixpkgs.nixlore.dev>
-In-Reply-To: <260671@nixpkgs.nixlore.dev>
-References: <260671@nixpkgs.nixlore.dev>
+Subject: Documentation: Nixpkgs execution bit sensitivity
+Date: Thu, 12 Oct 2023 12:14:17 +0000
+Message-ID: <260672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260671/commits/9b3bc22b2fa4a0daa83080e90886849cfb224140
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260672
+X-GitHub-Login: the-furry-hubofeverything
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/php-cs-fixer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Problem
 
-diff --git a/pkgs/development/php-packages/php-cs-fixer/default.nix b/pkgs/development/php-packages/php-cs-fixer/default.nix
-index 937b1f100128..2665a321fdb5 100644
---- a/pkgs/development/php-packages/php-cs-fixer/default.nix
-+++ b/pkgs/development/php-packages/php-cs-fixer/default.nix
-@@ -2,14 +2,14 @@
- 
- let
-   pname = "php-cs-fixer";
--  version = "3.28.0";
-+  version = "3.34.1";
- in
- mkDerivation {
-   inherit pname version;
- 
-   src = fetchurl {
-     url = "https://github.com/FriendsOfPHP/PHP-CS-Fixer/releases/download/v${version}/php-cs-fixer.phar";
--    sha256 = "sha256-5dhS4QroRY9tGGSsXQfzWw5ObWO5fIoc+nkOUpAjUlQ=";
-+    sha256 = "sha256-wVqGINDvVr11QDamo1SHmkwKuDqu8GRDFBNsk3C7mt8=";
-   };
- 
-   dontUnpack = true;
+I wasn't able to to use cache.nixos.org for my local test builds. It was initially thought that enough inputs were changed that local mass rebuilds were required, but I was only working on an application package.
+
+After around 7 hours of debugging with @dcarosone, @lilyinstarlight and @K900, we've determined that the culprit was `ntfs-3g` (and `ntfs`, but that links to `ntfs-3g`), where it was setting execution bits in the permissions despite `noexec`. Clearly this isn't a well known problem.
+
+I wasn't aware of this limitation for nixpkgs when I cloned it onto my data drive. Now i'm using `ntfs3`, which doesn't have the same problem.
+
+## Proposal
+
+Document that Nixpkgs is sensitive to file permission changes, and to avoid using filesystem drivers like `ntfs` and `ntfs-3g`.
+
+## Checklist
+
+- [x] checked [latest Nixpkgs manual] \([source][nixpkgs-source]) and [latest NixOS manual] \([source][nixos-source])
+- [x] checked [open documentation issues] for possible duplicates
+- [x] checked [open documentation pull requests] for possible solutions
+
+[latest Nixpkgs manual]: https://nixos.org/manual/nixpkgs/unstable/
+[latest NixOS manual]: https://nixos.org/manual/nixos/unstable/
+[nixpkgs-source]: https://github.com/NixOS/nixpkgs/tree/master/doc
+[nixos-source]: https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual
+[open documentation issues]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22
+[open documentation pull requests]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+documentation%22%2C%226.topic%3A+documentation%22
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/260672
