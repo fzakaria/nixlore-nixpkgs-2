@@ -1,15 +1,27 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caddy: 2.7.4 -> 2.7.5
-Date: Thu, 12 Oct 2023 19:59:29 +0000
-Message-ID: <260548.c1760285973@nixpkgs.nixlore.dev>
-In-Reply-To: <260548@nixpkgs.nixlore.dev>
-References: <260548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.pyoutbreaksnearme: 2023.08.0 -> 2023.10.0
+Date: Thu, 12 Oct 2023 20:01:01 +0000
+Message-ID: <260367.rc1357347371@nixpkgs.nixlore.dev>
+In-Reply-To: <260367.rc1355075110@nixpkgs.nixlore.dev>
+References: <260367@nixpkgs.nixlore.dev> <260367.rc1355075110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260548#issuecomment-1760285973
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260367#discussion_r1357347371
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have no real preference, except "whatever gets the channels moving fastest". If we know the new tag is OK (i.e. not compromised), maybe we should just update the hash.
+> diff --git a/pkgs/development/python-modules/pyoutbreaksnearme/default.nix b/pkgs/development/python-modules/pyoutbreaksnearme/default.nix
+> @@ -2,51 +2,40 @@
+> [...]
+>  
+>  buildPythonPackage rec {
+>    pname = "pyoutbreaksnearme";
+> -  version = "2023.08.0";
+> +  version = "2023.10.0";
+>    format = "pyproject";
+>  
+>    disabled = pythonOlder "3.9";
+
+Thanks.
