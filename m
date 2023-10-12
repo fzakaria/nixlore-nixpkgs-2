@@ -1,22 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.dllogger: init at 1.0.0
-Date: Thu, 12 Oct 2023 07:00:09 +0000
-Message-ID: <260613.c1759037838@nixpkgs.nixlore.dev>
-In-Reply-To: <260613@nixpkgs.nixlore.dev>
-References: <260613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.bip-utils: 2.7.0 -> 2.7.1; rename from bip_utils
+Date: Thu, 12 Oct 2023 07:05:29 +0000
+Message-ID: <260567.merged.1697094329@nixpkgs.nixlore.dev>
+In-Reply-To: <260567@nixpkgs.nixlore.dev>
+References: <260567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260613#issuecomment-1759037838
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260567
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 260613` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- python310Packages.dllogger
-- python310Packages.dllogger.dist
-- python311Packages.dllogger
-- python311Packages.dllogger.dist
+Merged into master as 5cdcee42d2681e1294dbfaa6994f39e4d59b1295.
