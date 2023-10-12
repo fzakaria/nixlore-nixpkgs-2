@@ -1,28 +1,20 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_dorion_1.2.1_=E2=86=92_2.1.0?=
-Date: Thu, 12 Oct 2023 18:05:18 +0000
-Message-ID: <260737@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] fs-uae-launcher: fix F12 menu in a running emulator session
+Date: Thu, 12 Oct 2023 18:05:33 +0000
+Message-ID: <260738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260737
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260738
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: dorion
-- Latest released version: 2.1.0
+Bot-based backport to `release-23.05`, triggered by a label in #260720.
 
-- Current version on the unstable channel: 1.2.1
-- Current version on the stable/release channel: N/A
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-
------
-
-Note for maintainers: Please tag this issue in your PR.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/260737
+GitHub: https://github.com/NixOS/nixpkgs/pull/260738
+base-commit: dcbec9405330a0a1bcd28f4594a5d7f3b36fed00
