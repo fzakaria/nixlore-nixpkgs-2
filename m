@@ -1,15 +1,34 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maven: 3.9.4 -> 3.9.5
-Date: Thu, 12 Oct 2023 16:04:58 +0000
-Message-ID: <260347.merged.1697126698@nixpkgs.nixlore.dev>
-In-Reply-To: <260347@nixpkgs.nixlore.dev>
-References: <260347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] manix: 0.6.3 -> 0.7.1
+Date: Thu, 12 Oct 2023 16:37:39 +0000
+Message-ID: <260061.c1759974598@nixpkgs.nixlore.dev>
+In-Reply-To: <260061@nixpkgs.nixlore.dev>
+References: <260061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260347
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260061#issuecomment-1759974598
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a8e2dd9d99803aaedc2270a94396cd850a8964e7.
+> I read through the doc and followed the instructions. Would you care to elaborate on what I missed? I assume something big by the hostility
+
+https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions
+
+- Create a commit for each logical unit.
+- Format the commit messages in the following way:
+
+> (pkg-name | nixos/<module>): (from -> to | init at version | refactor | etc)
+> (Motivation for change. Link to release notes. Additional information.)
+
+More detailed:
+
+- A commit for adding yourself as a new maintainer, formatted as
+```
+maintainers: add lecoqjacob
+```
+- A commit for the change on the package expression itself, formatted as:
+```
+manix: 0.6.3 -> 0.7.1
+```
