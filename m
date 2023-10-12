@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [23.05] rocketchat-desktop: 3.9.7 -> 3.9.9
-Date: Thu, 12 Oct 2023 21:48:44 +0000
-Message-ID: <260041.merged.1697147324@nixpkgs.nixlore.dev>
-In-Reply-To: <260041@nixpkgs.nixlore.dev>
-References: <260041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubo: 0.22.0 -> 0.23.0
+Date: Thu, 12 Oct 2023 21:51:44 +0000
+Message-ID: <259745.c1760412417@nixpkgs.nixlore.dev>
+In-Reply-To: <259745@nixpkgs.nixlore.dev>
+References: <259745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260041
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259745#issuecomment-1760412417
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 51f5ec0f05d802f00adde8580f590cb3e02a8f6c.
+Thank you for diligently maintaining packages. UwU
