@@ -1,15 +1,17 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neocmakelsp: 0.6.5 -> 0.6.8
-Date: Thu, 12 Oct 2023 13:28:27 +0000
-Message-ID: <260448.merged.1697117307@nixpkgs.nixlore.dev>
-In-Reply-To: <260448@nixpkgs.nixlore.dev>
-References: <260448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.pyoutbreaksnearme: 2023.08.0 -> 2023.10.0
+Date: Thu, 12 Oct 2023 13:29:07 +0000
+Message-ID: <260367.r1674185540@nixpkgs.nixlore.dev>
+In-Reply-To: <260367@nixpkgs.nixlore.dev>
+References: <260367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260448
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260367#pullrequestreview-1674185540
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c7007e2d4ea35d37f8940221c9e671c7b9b95ff9.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
