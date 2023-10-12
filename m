@@ -1,40 +1,93 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "Anders Kaseorg" <andersk@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openafs: Patch for Linux kernels 6.5 and 6.6
-Date: Thu, 12 Oct 2023 19:39:12 +0000
-Message-ID: <260755@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openafs: Patch for Linux kernels 6.5 and 6.6
+Date: Thu, 12 Oct 2023 19:39:13 +0000
+Message-ID: <260755.patch.3aec2103ad3c@nixpkgs.nixlore.dev>
+In-Reply-To: <260755@nixpkgs.nixlore.dev>
+References: <260755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260755/commits/3aec2103ad3c0e3cc8735ebc9342428c597ac982
 X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Apply upstream patches from the [`openafs-stable-1_8_x` branch](https://git.openafs.org/?p=openafs.git;a=shortlog;h=refs/heads/openafs-stable-1_8_x) to fix compilation with Linux kernel 6.5 and 6.6.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Anders Kaseorg <andersk@mit.edu>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260755
-base-commit: 22522136f0da5964773c45722a181dce75581510
+ pkgs/servers/openafs/1.8/module.nix | 63 +++++++++++++++++++++++++++++
+ 1 file changed, 63 insertions(+)
+
+diff --git a/pkgs/servers/openafs/1.8/module.nix b/pkgs/servers/openafs/1.8/module.nix
+index 3af259d0e726..04db11a9a5ae 100644
+--- a/pkgs/servers/openafs/1.8/module.nix
++++ b/pkgs/servers/openafs/1.8/module.nix
+@@ -32,6 +32,69 @@ stdenv.mkDerivation {
+   version = "${version}-${kernel.modDirVersion}";
+   inherit src;
+ 
++  patches = [
++    # cf: Fix cast-function-type err w/disable-checking
++    (fetchpatch {
++      url = "https://git.openafs.org?p=openafs.git;a=patch;h=6867a3e8429f37fb748575df52256227ae9e5b53";
++      hash = "sha256-FDvOFDzl2eFN7ZKUqQBQSWGo0ntayc8NCYh/haVi8Ng=";
++    })
++    # LINUX: Make 'fs flush*' invalidate dentry
++    (fetchpatch {
++      url = "https://git.openafs.org?p=openafs.git;a=patch;h=898098e01e19970f80f60a0551252b2027246038";
++      hash = "sha256-ehwRrzpqB8iJKuZ/18oJsrHVlKQs6EzCNaPtSG1m0sw=";
++    })
++    # Linux 6.5: Replace generic_file_splice_read
++    (fetchpatch {
++      url = "https://git.openafs.org?p=openafs.git;a=patch;h=fef245769366efe8694ddadd1e1f2ed5ef8608f4";
++      hash = "sha256-TD1xYvlc9aJyravNZLPhceeOwBawvn0Ndxd50rszTJU=";
++    })
++    # LINUX: Make sysctl definitions more concise
++    (fetchpatch {
++      url = "https://git.openafs.org?p=openafs.git;a=patch;h=d15c7ab50c92671052cbe9a93b0440c81156d8aa";
++      hash = "sha256-6K593AJvgC34RfnIqW8+0A/v9cF6tsbVMeKpCv+QrK4=";
++    })
++    # Linux 6.5: Use register_sysctl()
++    (fetchpatch {
++      url = "https://git.openafs.org?p=openafs.git;a=patch;h=63801cfd1fc06ec3259fcfd67229f3a3c70447ed";
++      hash = "sha256-eoQxaZ28OanSoaHRJcfvXQORbe21YLhwPLoJUILjMkU=";
++    })
++    # hcrypto: rename abort to _afscrypto_abort
++    (fetchpatch {
++      url = "https://git.openafs.org?p=openafs.git;a=patch;h=538f450033a67e251b473ff92238b3124b85fc72";
++      hash = "sha256-ztfJQKvGHGdWQe/0+BGkgRFxOi3n4YY+EFxgbD3DO1E=";
++    })
++    # cf: Avoid nested C functions built by autoconf
++    (fetchpatch {
++      url = "https://git.openafs.org?p=openafs.git;a=patch;h=d50ced2a17e05884ea18bb3dfcde6378b2531dc7";
++      hash = "sha256-dK2/9bGhlXCPCB9t9T/K2dKdRBShVKXtYXWPttsOhAM=";
++    })
++    # cf: Use static allocated structs for cf tests
++    (fetchpatch {
++      url = "https://git.openafs.org?p=openafs.git;a=patch;h=00f13c45d637249a0d698458e08c1b8e2da8e219";
++      hash = "sha256-YNszJIxBDIsl3RgBcHEpNtYIrNLC0tnSbIOQvX0oZ+s=";
++    })
++    # LINUX: Pass an array of structs to register_sysctl
++    (fetchpatch {
++      url = "https://git.openafs.org?p=openafs.git;a=patch;h=5b647bf17a878271e1ce9882e41663770ee73528";
++      hash = "sha256-9o4cr/KORtanTfuKMAMAOvePB+vK579rR85rY+m8VNM=";
++    })
++    # linux: Replace fop iterate with fop iterate_shared
++    (fetchpatch {
++      url = "https://git.openafs.org?p=openafs.git;a=patch;h=6de0a646036283266e1d4aeb583e426005ca5ad4";
++      hash = "sha256-cL3ByjUS3QU8fSbuN7ZEEKyjb+6TbbZL10UKbSgNl6c=";
++    })
++    # Linux 6.6: convert to ctime accessor functions
++    (fetchpatch {
++      url = "https://git.openafs.org?p=openafs.git;a=patch;h=6413fdbc913834f2884989e5811841f4ccea2b5f";
++      hash = "sha256-vdK25vfS5Yr0xQufzUk431FXHwMIWlP2UpLjqnobJWI=";
++    })
++    # Linux 6.6: Pass request_mask to generic_fillattr
++    (fetchpatch {
++      url = "https://git.openafs.org?p=openafs.git;a=patch;h=4f1d8104d17d2b4e95c7abaf5498db6b80aefa8f";
++      hash = "sha256-XJpqbDB/LOuqZj3gPHlcLeGzAQCGvPH8ArgWf+sbBJU=";
++    })
++  ];
++
+   nativeBuildInputs = [ autoconf automake flex libtool_2 perl which bison ]
+     ++ kernel.moduleBuildDependencies;
+ 
