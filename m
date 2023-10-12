@@ -1,65 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] optifine: 1.19.2_HD_U_H9 -> 1.20.1_HD_U_I5
-Date: Thu, 12 Oct 2023 06:52:31 +0000
-Message-ID: <260612.patch.98f3dbb7d77e@nixpkgs.nixlore.dev>
-In-Reply-To: <260612@nixpkgs.nixlore.dev>
-References: <260612@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python311Packages.dllogger: init at 1.0.0
+Date: Thu, 12 Oct 2023 06:54:33 +0000
+Message-ID: <260613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260612/commits/98f3dbb7d77eb3d88a3a2c55962503c55ed8159e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260613
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../games/minecraft/optifine/versions.json    | 24 ++++++++++++++-----
- 1 file changed, 18 insertions(+), 6 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/games/minecraft/optifine/versions.json b/pkgs/tools/games/minecraft/optifine/versions.json
-index cbbf231d3d69..07e8a2ded117 100644
---- a/pkgs/tools/games/minecraft/optifine/versions.json
-+++ b/pkgs/tools/games/minecraft/optifine/versions.json
-@@ -1,7 +1,19 @@
- {
-+    "optifine_1_20_1": {
-+        "version": "1.20.1_HD_U_I5",
-+        "sha256": "0mykd1lg37p59c168gi6qpykphqmbzdx3bs4sk9d8kg21aw7ijrp"
-+    },
-+    "optifine_1_19_4": {
-+        "version": "1.19.4_HD_U_I4",
-+        "sha256": "0smgr2mxk8p7v7xzklj34kzqs36bl1kbb94lq41i1ks1wg50n09c"
-+    },
-+    "optifine_1_19_3": {
-+        "version": "1.19.3_HD_U_I3",
-+        "sha256": "15xgw12sacq6bqssm1szmmg5gac24rsah2plwky67hi67bj894iv"
-+    },
-     "optifine_1_19_2": {
--        "version": "1.19.2_HD_U_H9",
--        "sha256": "1xyg98i7zar5x3xbgpn2nm48mc3r9q6yqisxnqk3g254ghjcy4xx"
-+        "version": "1.19.2_HD_U_I2",
-+        "sha256": "0klhhzmr4l5alkyq8q1ishzach2jip5y6d6d4jk9whcbhia33sxg"
-     },
-     "optifine_1_19_1": {
-         "version": "1.19.1_HD_U_H9",
-@@ -12,8 +24,8 @@
-         "sha256": "19zjvwg0sr6279plj5qxj7hdlw9w8q3qd78dg6911m356z6g87ah"
-     },
-     "optifine_1_18_2": {
--        "version": "1.18.2_HD_U_H7",
--        "sha256": "169ajvw3zrb0xrz2h1z3x6vdr4122s8m3rxb461s8y2fk6i4y9kr"
-+        "version": "1.18.2_HD_U_H9",
-+        "sha256": "0lf16i7hjyral3704kzyhbhrc01crbpzaicsl4cyj6qx15z0lwxx"
-     },
-     "optifine_1_18_1": {
-         "version": "1.18.1_HD_U_H6",
-@@ -136,7 +148,7 @@
-         "sha256": "18lzyh639mi7r2hzwnmxv0a6v1ay7dk9bzasvwff82dxq0y9zi7m"
-     },
-     "optifine-latest": {
--        "version": "1.19.2_HD_U_H9",
--        "sha256": "1xyg98i7zar5x3xbgpn2nm48mc3r9q6yqisxnqk3g254ghjcy4xx"
-+        "version": "1.20.1_HD_U_I5",
-+        "sha256": "0mykd1lg37p59c168gi6qpykphqmbzdx3bs4sk9d8kg21aw7ijrp"
-     }
- }
+This project emerged from the need for a unified logging schema for Deep Learning Example modules. It provides a simple, extensible, and intuitive logging capabilities with API trimmed to an absolute minimum.
+https://github.com/NVIDIA/dllogger
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/260613
+base-commit: 24b175a8c8ab0a589eb54de7c3807096aae81893
