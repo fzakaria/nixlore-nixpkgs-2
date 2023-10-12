@@ -1,79 +1,156 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "Marc Jakobi" <marc.jakobi@tiko.energy>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] luaPackages: add some lua packages
-Date: Thu, 12 Oct 2023 20:20:52 +0000
-Message-ID: <260759@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] luaPackages.toml-edit: init at 0.1.4
+Date: Thu, 12 Oct 2023 20:20:53 +0000
+Message-ID: <260759.patch.ec41f69f340d@nixpkgs.nixlore.dev>
+In-Reply-To: <260759@nixpkgs.nixlore.dev>
+References: <260759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260759/commits/ec41f69f340dae7ab8843392dc6ee3ca8f99c6b9
 X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-@teto these are dependencies of rocks.nvim:
-
-- luaPackages.toml (depends on sol2)
-- luaPackages.toml-edit (depends on luaPackages.luarocks-build-rust-mlua)
-- nui-nvim
-
-toml-edit requires cargo to build, and toml tries to pull dependencies using git submodules, ~which is why I didn't put them in the generated-packages.nix~.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
- Output of `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`
-```console
-21 packages added:
-lua51Packages.luarocks-build-rust-mlua (init at 0.1.2-1) lua51Packages.nui-nvim (init at 0.2.0-1) lua51Packages.toml (init at 0.3.0-0) lua51Pa
-ckages.toml-edit (init at 0.1.4-1) lua52Packages.luarocks-build-rust-mlua (init at 0.1.2-1) lua52Packages.nui-nvim (init at 0.2.0-1) lua52Pack
-ages.toml (init at 0.3.0-0) lua52Packages.toml-edit (init at 0.1.4-1) lua53Packages.luarocks-build-rust-mlua (init at 0.1.2-1) lua53Packages.n
-ui-nvim (init at 0.2.0-1) lua53Packages.toml (init at 0.3.0-0) lua53Packages.toml-edit (init at 0.1.4-1) lua54Packages.luarocks-build-rust-mlu
-a (init at 0.1.2-1) lua54Packages.nui-nvim (init at 0.2.0-1) lua54Packages.toml (init at 0.3.0-0) lua54Packages.toml-edit (init at 0.1.4-1) lu
-ajitPackages.luarocks-build-rust-mlua (init at 0.1.2-1) luajitPackages.nui-nvim (init at 0.2.0-1) luajitPackages.toml (init at 0.3.0-0) luajit
-Packages.toml-edit (init at 0.1.4-1) sol2 (init at 3.3.1)
-
-$ nix --experimental-features nix-command build --no-link --keep-going --option build-use-sandbox relaxed -f /home/mrcjk/.cache/nixpkgs-review
-/rev-c701eeb3170af4d5ee64e9abdf8b5df9aa571d00/build.nix
-error: builder for '/nix/store/39wlbyjcshl5fg2advj8xyw2y68yyjbi-review-shell.drv' failed with exit code 1;
-       last 8 log lines:
-       > unpacking sources
-       > patching sources
-       > Executing cargoSetupPostPatchHook
-       > Validating consistency between /build/Cargo.lock and /Cargo.lock
-       > /nix/store/q56n7lhjw724i7b33qaqra61p7m7c0cd-diffutils-3.10/bin/diff: /build/Cargo.lock: No such file or directory
-       > /nix/store/q56n7lhjw724i7b33qaqra61p7m7c0cd-diffutils-3.10/bin/diff: /Cargo.lock: No such file or directory
-       > ERROR: Missing Cargo.lock from src. Expected to find it at: /build/Cargo.lock
-       > Hint: You can use the cargoPatches attribute to add a Cargo.lock manually to the build.
-       For full logs, run 'nix log /nix/store/39wlbyjcshl5fg2advj8xyw2y68yyjbi-review-shell.drv'.
-21 packages built:
-lua51Packages.luarocks-build-rust-mlua lua51Packages.nui-nvim lua51Packages.toml lua51Packages.toml-edit lua52Packages.luarocks-build-rust-mlu
-a lua52Packages.nui-nvim lua52Packages.toml lua52Packages.toml-edit lua53Packages.luarocks-build-rust-mlua lua53Packages.nui-nvim lu<details>a53Package
-s.toml lua53Packages.toml-edit lua54Packages.luarocks-build-rust-mlua lua54Packages.nui-nvim lua54Packages.toml lua54Packages.toml-edit luajit
-Packages.luarocks-build-rust-mlua luajitPackages.nui-nvim luajitPackages.toml luajitPackages.toml-edit sol2
-```
-I'm not sure what to do with the error message in `nixpkgs-review`.
-All packages I added build successfully on my machine.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260759
-base-commit: 27479dd6d71b2c35ccacf0d74a7358cda1dee058
+ maintainers/scripts/luarocks-packages.csv     |  1 +
+ .../lua-modules/generated-packages.nix        | 31 ++++++++++-
+ .../lua-modules/toml-edit/default.nix         | 54 +++++++++++++++++++
+ pkgs/top-level/lua-packages.nix               |  2 +
+ 4 files changed, 87 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/lua-modules/toml-edit/default.nix
+
+diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
+index 3ce3f3d73433..6f39985a1f08 100644
+--- a/maintainers/scripts/luarocks-packages.csv
++++ b/maintainers/scripts/luarocks-packages.csv
+@@ -72,6 +72,7 @@ lualogging,,,,,,
+ luaossl,,,,,5.1,
+ luaposix,,,,34.1.1-1,,vyp lblasc
+ luarepl,,,,,,
++luarocks-build-rust-mlua,,,,,,mrcjkb
+ luasec,,,,,,flosse
+ luasocket,,,,,,
+ luasql-sqlite3,,,,,,vyp
+diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
+index 383ab0f665bc..d26f633e9e26 100644
+--- a/pkgs/development/lua-modules/generated-packages.nix
++++ b/pkgs/development/lua-modules/generated-packages.nix
+@@ -2066,6 +2066,35 @@ buildLuarocksPackage {
+   };
+ }) {};
+ 
++luarocks-build-rust-mlua = callPackage({ fetchgit, buildLuarocksPackage }:
++buildLuarocksPackage {
++  pname = "luarocks-build-rust-mlua";
++  version = "0.1.2-1";
++  knownRockspec = (fetchurl {
++    url    = "mirror://luarocks/luarocks-build-rust-mlua-0.1.2-1.rockspec";
++    sha256 = "1sx908fm2ihpxz2mm54xzkfmdzlqdvrqjkh1zz7rcjgmqba4mh1j";
++  }).outPath;
++  src = fetchgit ( removeAttrs (builtins.fromJSON ''{
++  "url": "https://github.com/khvzak/luarocks-build-rust-mlua",
++  "rev": "c8080aa0832563b7f8b2cb85a195c1598ce312e0",
++  "date": "2023-06-29T16:47:41+01:00",
++  "path": "/nix/store/n7id28r1m11xd550hayv99xhz96vpdjq-luarocks-build-rust-mlua",
++  "sha256": "1zh1p5k7xpczi5db3k0fw0ljw9w0xxk1qjjcfg5rcznqjf48i3x7",
++  "fetchLFS": false,
++  "fetchSubmodules": true,
++  "deepClone": false,
++  "leaveDotGit": false
++}
++ '') ["date" "path"]) ;
++
++
++  meta = {
++    homepage = "https://github.com/khvzak/luarocks-build-rust-mlua";
++    description = "A LuaRocks build backend for Lua modules written in Rust using mlua";
++    license.fullName = "MIT";
++  };
++}) {};
++
+ luasec = callPackage({ fetchgit, luaOlder, luasocket, buildLuarocksPackage, lua }:
+ buildLuarocksPackage {
+   pname = "luasec";
+@@ -3039,7 +3068,7 @@ buildLuarocksPackage {
+   };
+ }) {};
+ 
+-vstruct = callPackage({ fetchgit, lua, buildLuarocksPackage, luaOlder }:
++vstruct = callPackage({ fetchgit, lua, buildLuarocksPackage, luaOlder, luarocks-build-rust-mlua}:
+ buildLuarocksPackage {
+   pname = "vstruct";
+   version = "2.1.1-1";
+diff --git a/pkgs/development/lua-modules/toml-edit/default.nix b/pkgs/development/lua-modules/toml-edit/default.nix
+new file mode 100644
+index 000000000000..65890ae0abcd
+--- /dev/null
++++ b/pkgs/development/lua-modules/toml-edit/default.nix
+@@ -0,0 +1,54 @@
++{ lib
++, buildLuarocksPackage
++, cargo
++, fetchurl
++, fetchgit
++, lua
++, luaOlder
++, luarocks-build-rust-mlua
++, rustPlatform }:
++# NOTE: This is based on `luarocks-nix --nix toml-edit`,
++# but requires some manual modifications, because this package uses cargo to build
++buildLuarocksPackage rec {
++  pname = "toml-edit";
++  version = "0.1.4-1";
++  knownRockspec = (fetchurl {
++    url    = "mirror://luarocks/toml-edit-0.1.4-1.rockspec";
++    sha256 = "05bcc1xafcspdf1rcka9bhg7b6z617b4jrcahs1r7grcp78w89vf";
++  }).outPath;
++  src = fetchgit ( removeAttrs (builtins.fromJSON ''{
++  "url": "https://github.com/vhyrro/toml-edit.lua",
++  "rev": "f6efdab4ca6fab276f172060971781dc42a94f2d",
++  "date": "2023-10-02T16:54:10+02:00",
++  "path": "/nix/store/p1368agmqg4jwb1qvf2iff3fdrq9vkdj-toml-edit.lua",
++  "sha256": "1aa8znjnmm84392gnl7w0hm069xfv7niym3i8my7kyk0vdgxja06",
++  "fetchLFS": false,
++  "fetchSubmodules": true,
++  "deepClone": false,
++  "leaveDotGit": false
++}
++ '') ["date" "path"]) ;
++
++  disabled = (luaOlder "5.1");
++
++
++  cargoDeps = rustPlatform.fetchCargoTarball {
++    inherit src;
++    hash = "sha256-pLAisfnSDoAToQO/kdKTdic6vEug7/WFNtgOfj0bRAE=";
++  };
++
++  propagatedBuildInputs = [
++    cargo
++    rustPlatform.cargoSetupHook
++    lua
++    luarocks-build-rust-mlua
++  ];
++
++  meta = {
++    homepage = "https://github.com/vhyrro/toml-edit.lua";
++    description = "TOML Parser + Formatting and Comment-Preserving Editor";
++    maintainers = with lib.maintainers; [ mrcjkb ];
++    license.fullName = "MIT";
++  };
++}
++
+diff --git a/pkgs/top-level/lua-packages.nix b/pkgs/top-level/lua-packages.nix
+index 014cf6d394f9..1c316c2c1eb0 100644
+--- a/pkgs/top-level/lua-packages.nix
++++ b/pkgs/top-level/lua-packages.nix
+@@ -138,6 +138,8 @@ rec {
+     inherit (pkgs.darwin.apple_sdk.frameworks) AppKit;
+   };
+ 
++  toml-edit = callPackage ../development/lua-modules/toml-edit { };
++
+   vicious = callPackage ({ fetchFromGitHub }: stdenv.mkDerivation rec {
+     pname = "vicious";
+     version = "2.6.0";
