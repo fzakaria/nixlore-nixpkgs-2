@@ -1,34 +1,42 @@
-From: "jacekpoz" <jacekpoz@cock.li>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signal-desktop-beta: remove tray icon fix
-Date: Thu, 12 Oct 2023 19:25:44 +0000
-Message-ID: <260749.patch.42c38b902733@nixpkgs.nixlore.dev>
-In-Reply-To: <260749@nixpkgs.nixlore.dev>
-References: <260749@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cowsql: unstable-2023-09-21 -> 0.15.2
+Date: Thu, 12 Oct 2023 19:29:21 +0000
+Message-ID: <260750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260749/commits/42c38b90273343fe1af7191f0661c5977b89bd57
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260750
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it's unnecessary, the beta has an option in the preferences for it
+## Description of changes
 
-(cherry picked from commit 936492b6e9e6b9b9dbbfd08977347e8b9dd41c1a)
+https://github.com/cowsql/cowsql/releases/tag/v0.15.2
+
+Only docs changes from the previous unstable commit, but there's a released version now so let's use it.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../networking/instant-messengers/signal-desktop/generic.nix    | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix
-index 72a5c55e9cb6..38719920d8a2 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix
-@@ -159,7 +159,7 @@ stdenv.mkDerivation rec {
-     # Fix the desktop link and fix showing application icon in tray
-     substituteInPlace $out/share/applications/${pname}.desktop \
-       --replace "/opt/${dir}/${pname}" $out/bin/${pname} \
--      --replace "bin/signal-desktop" "bin/signal-desktop --use-tray-icon"
-+      ${if pname == "signal-desktop" then "--replace \"bin/signal-desktop\" \"bin/signal-desktop --use-tray-icon\"" else ""}
- 
-     autoPatchelf --no-recurse -- "$out/lib/${dir}/"
-     patchelf --add-needed ${libpulseaudio}/lib/libpulse.so "$out/lib/${dir}/resources/app.asar.unpacked/node_modules/@signalapp/ringrtc/build/linux/libringrtc-x64.node"
+GitHub: https://github.com/NixOS/nixpkgs/pull/260750
+base-commit: 22522136f0da5964773c45722a181dce75581510
