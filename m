@@ -1,13 +1,13 @@
-From: "benneti" <benneti@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/modules/projecteur: init
-Date: Thu, 12 Oct 2023 17:47:37 +0000
-Message-ID: <260702.rc1357186887@nixpkgs.nixlore.dev>
+Date: Thu, 12 Oct 2023 17:51:45 +0000
+Message-ID: <260702.rc1357191254@nixpkgs.nixlore.dev>
 In-Reply-To: <260702.rc1357180643@nixpkgs.nixlore.dev>
 References: <260702@nixpkgs.nixlore.dev> <260702.rc1357180643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260702#discussion_r1357186887
-X-GitHub-Login: benneti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260702#discussion_r1357191254
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      systemPackages = [ cfg.package ];
 > +      services.udev.packages = [ cfg.package ];
 
-no the option environment.services does not exist, the code should be
-```
-    environment.systemPackages = [ cfg.package ];
-    services.udev.packages = [ cfg.package ];
-```
+Oh ! nice catch, just fixed it. Thanks.
