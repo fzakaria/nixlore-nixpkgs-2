@@ -1,58 +1,40 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "chayleaf" <chayleaf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] python310Packages.opencv3: remove
-Date: Thu, 12 Oct 2023 21:35:46 +0000
-Message-ID: <260727.c1760395586@nixpkgs.nixlore.dev>
-In-Reply-To: <260727@nixpkgs.nixlore.dev>
-References: <260727@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] keepassxc: add firefox native messaging host file
+Date: Thu, 12 Oct 2023 21:36:29 +0000
+Message-ID: <260773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260727#issuecomment-1760395586
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260773
+X-GitHub-Login: chayleaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 260727` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  1 package marked as broken and skipped:
+When using a Firefox fork, upstream package relies on you entering the profile path manually, ~~stores it in `XDG_CACHE_HOME`~~ not anymore, and writes the native messaging host file to the profile folder. This is problematic for various reasons, and much easier to configure with Nix managing it.
 
-- frigate
+## Things done
 
-  2 packages failed to build:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- python311Packages.camelot
-- python311Packages.camelot.dist
-
-  31 packages built:
-
-- easyocr (python310Packages.easyocr)
-- easyocr.dist (python310Packages.easyocr.dist)
-- home-assistant-component-tests.dremel_3d_printer
-- python310Packages.bpycv
-- python310Packages.bpycv.dist
-- python310Packages.camelot
-- python310Packages.camelot.dist
-- python310Packages.dremel3dpy
-- python310Packages.dremel3dpy.dist
-- python310Packages.imagecorruptions
-- python310Packages.imagecorruptions.dist
-- python310Packages.imantics
-- python310Packages.imantics.dist
-- python310Packages.imutils
-- python310Packages.imutils.dist
-- python310Packages.stytra
-- python310Packages.stytra.dist
-- python310Packages.vidstab
-- python310Packages.vidstab.dist
-- python311Packages.dremel3dpy
-- python311Packages.dremel3dpy.dist
-- python311Packages.easyocr
-- python311Packages.easyocr.dist
-- python311Packages.imagecorruptions
-- python311Packages.imagecorruptions.dist
-- python311Packages.imantics
-- python311Packages.imantics.dist
-- python311Packages.imutils
-- python311Packages.imutils.dist
-- python311Packages.vidstab
-- python311Packages.vidstab.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/260773
+base-commit: df25201c2459de916f370100e613efafd9084551
