@@ -1,27 +1,15 @@
-From: "onemoresuza" <onemoresuza@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtickit: refactor derivation
-Date: Thu, 12 Oct 2023 17:01:18 +0000
-Message-ID: <259479.rc1357129363@nixpkgs.nixlore.dev>
-In-Reply-To: <259479.rc1357040692@nixpkgs.nixlore.dev>
-References: <259479@nixpkgs.nixlore.dev> <259479.rc1357040692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-lambda: 0.18.1 -> 0.21.1
+Date: Thu, 12 Oct 2023 22:07:22 +0000
+Message-ID: <259528.merged.1697148442@nixpkgs.nixlore.dev>
+In-Reply-To: <259528@nixpkgs.nixlore.dev>
+References: <259528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259479#discussion_r1357129363
-X-GitHub-Login: onemoresuza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259528
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libtickit/default.nix b/pkgs/development/libraries/libtickit/default.nix
-> @@ -1,54 +1,67 @@
-> [...]
->    pname = "libtickit";
->    version = "0.4.3";
->  
->    src = fetchFromGitHub {
->      owner = "leonerd";
->      repo = "libtickit";
-> -    rev = "v${version}";
-> +    rev = "v${finalAttrs.version}";
-
-I went with `let in` statement for the `version` variable. However, could you elaborate on this point: How come it will not work because this is a fixed output derivation?
+Merged into master as e68a1f09e09eb049af799dd87b4dc7a120dc88c9.
