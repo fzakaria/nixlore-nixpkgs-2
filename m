@@ -1,62 +1,39 @@
-From: "aleksana" <me@aleksana.moe>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-musicfox: 4.1.4 -> 4.2.1
-Date: Thu, 12 Oct 2023 10:15:51 +0000
-Message-ID: <260653.patch.93263711f747@nixpkgs.nixlore.dev>
-In-Reply-To: <260653@nixpkgs.nixlore.dev>
-References: <260653@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python311Packages.aws-xray-sdk: 2.11.0 -> 2.12.0
+Date: Thu, 12 Oct 2023 10:16:12 +0000
+Message-ID: <260654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260653/commits/93263711f7476cd5af4ae28d316213eef0791f50
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260654
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/go-musicfox/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+## Description of changes
+- enable tests
 
-diff --git a/pkgs/applications/audio/go-musicfox/default.nix b/pkgs/applications/audio/go-musicfox/default.nix
-index 185139da2a86..e4a10d82c139 100644
---- a/pkgs/applications/audio/go-musicfox/default.nix
-+++ b/pkgs/applications/audio/go-musicfox/default.nix
-@@ -1,5 +1,5 @@
- { lib
--, buildGoModule
-+, buildGo121Module
- , fetchFromGitHub
- , pkg-config
- , alsa-lib
-@@ -7,27 +7,27 @@
- , nix-update-script
- }:
- 
--buildGoModule rec {
-+buildGo121Module rec {
-   pname = "go-musicfox";
--  version = "4.1.4";
-+  version = "4.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "go-musicfox";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-z4zyLHflmaX5k69KvPTISRIEHVjDmEGZenNXfYd3UUk=";
-+    hash = "sha256-yl7PirSt4zEy8ZoDGq3dn5TjJtbJeAgXgbynw/D0d38=";
-   };
- 
-   deleteVendor = true;
- 
--  vendorHash = "sha256-S1OIrcn55wm/b7B3lz55guuS+mrv5MswNMO2UyfgjRc=";
-+  vendorHash = "sha256-ILO4v4ii1l9JokXG7R3vuN7i5hDi/hLHTFiClA2vdf0=";
- 
-   subPackages = [ "cmd/musicfox.go" ];
- 
-   ldflags = [
-     "-s"
-     "-w"
--    "-X github.com/go-musicfox/go-musicfox/pkg/constants.AppVersion=${version}"
-+    "-X github.com/go-musicfox/go-musicfox/internal/types.AppVersion=${version}"
-   ];
- 
-   nativeBuildInputs = [
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/260654
+base-commit: 4ad9a14088c4578408b27f8cafeeba2b93ece14e
