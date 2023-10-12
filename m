@@ -1,27 +1,40 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/modules/projecteur: init
-Date: Thu, 12 Oct 2023 17:51:45 +0000
-Message-ID: <260702.rc1357191254@nixpkgs.nixlore.dev>
-In-Reply-To: <260702.rc1357180643@nixpkgs.nixlore.dev>
-References: <260702@nixpkgs.nixlore.dev> <260702.rc1357180643@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] firecracker: 1.4.0 -> 1.5.0
+Date: Thu, 12 Oct 2023 17:55:56 +0000
+Message-ID: <260735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260702#discussion_r1357191254
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260735
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/projecteur.nix b/nixos/modules/programs/projecteur.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +    enable = lib.mkEnableOption (lib.mdDoc "projecteur");
-> +    package = lib.mkPackageOptionMD pkgs "projecteur" { };
-> +  };
-> +
-> +  config = lib.mkIf cfg.enable {
-> +    environment = {
-> +      systemPackages = [ cfg.package ];
-> +      services.udev.packages = [ cfg.package ];
+## Description of changes
 
-Oh ! nice catch, just fixed it. Thanks.
+Obsoletes #255469
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/260735
+base-commit: c3a3b38cb95c15585ce1f2521cbc3b5a60d6e42e
