@@ -1,74 +1,40 @@
-From: "Madoura" <madouura@gmail.com>
+From: "cornedor" <cornedor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.desktop-entry-lib: init at 3.1
-Date: Thu, 12 Oct 2023 10:07:42 +0000
-Message-ID: <260650.patch.2e22b70d8dfe@nixpkgs.nixlore.dev>
-In-Reply-To: <260650@nixpkgs.nixlore.dev>
-References: <260650@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bun: 1.0.4 -> 1.0.5
+Date: Thu, 12 Oct 2023 10:09:25 +0000
+Message-ID: <260651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260650/commits/2e22b70d8dfe5571fdbeac217d51122230c2587a
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260651
+X-GitHub-Login: cornedor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../desktop-entry-lib/default.nix             | 35 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/python-modules/desktop-entry-lib/default.nix
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/desktop-entry-lib/default.nix b/pkgs/development/python-modules/desktop-entry-lib/default.nix
-new file mode 100644
-index 000000000000..5a6d3c00e7f0
---- /dev/null
-+++ b/pkgs/development/python-modules/desktop-entry-lib/default.nix
-@@ -0,0 +1,35 @@
-+{ lib
-+, buildPythonPackage
-+, pythonOlder
-+, pytestCheckHook
-+, fetchFromGitea
-+, setuptools
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "desktop-entry-lib";
-+  version = "3.1";
-+  pyproject = true;
-+  disabled = pythonOlder "3.9";
-+
-+  # We could use fetchPypi, but then the tests won't run
-+  src = fetchFromGitea {
-+    domain = "codeberg.org";
-+    owner = "JakobDev";
-+    repo = pname;
-+    rev = version;
-+    hash = "sha256-+c+FuLv88wc4yVw3iyFFtfbocnWzTCIe2DS0SWoj+VI=";
-+  };
-+
-+  nativeBuildInputs = [ setuptools ];
-+  nativeCheckInputs = [ pytestCheckHook ];
-+  pythonImportsCheck = [ "desktop_entry_lib" ];
-+
-+  meta = with lib; {
-+    description = "Allows reading and writing .desktop files according to the Desktop Entry Specification";
-+    homepage = "https://codeberg.org/JakobDev/desktop-entry-lib";
-+    changelog = "https://codeberg.org/JakobDev/desktop-entry-lib/releases/tag/${version}";
-+    license = licenses.bsd2;
-+    maintainers = with maintainers; [ Madouura ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 831ae4d39def..fd3f6303c242 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2717,6 +2717,8 @@ self: super: with self; {
- 
-   derpconf = callPackage ../development/python-modules/derpconf { };
- 
-+  desktop-entry-lib = callPackage ../development/python-modules/desktop-entry-lib { };
-+
-   desktop-notifier = callPackage ../development/python-modules/desktop-notifier { };
- 
-   detect-secrets = callPackage ../development/python-modules/detect-secrets { };
+Update bun using update script from 1.0.4 to 1.0.5
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/260651
+base-commit: ba0e049eb2ddf9fa3c6ae6f246c7332096dbc724
