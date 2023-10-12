@@ -1,44 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ecc: 1.0.11 -> 1.0.12
-Date: Thu, 12 Oct 2023 19:02:30 +0000
-Message-ID: <260748.patch.0008adc19d0d@nixpkgs.nixlore.dev>
-In-Reply-To: <260748@nixpkgs.nixlore.dev>
-References: <260748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parallel: add gawk to wrapper path
+Date: Thu, 12 Oct 2023 19:02:55 +0000
+Message-ID: <260726.r1674949768@nixpkgs.nixlore.dev>
+In-Reply-To: <260726@nixpkgs.nixlore.dev>
+References: <260726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260748/commits/0008adc19d0d86660e0ffa8b52d1428740fda478
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260726#pullrequestreview-1674949768
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ec/ecc/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ec/ecc/package.nix b/pkgs/by-name/ec/ecc/package.nix
-index 733e7a1f3cc4..b79fa4bd18c8 100644
---- a/pkgs/by-name/ec/ecc/package.nix
-+++ b/pkgs/by-name/ec/ecc/package.nix
-@@ -53,18 +53,18 @@ let
- in
- rustPlatform.buildRustPackage rec {
-   pname = "ecc";
--  version = "1.0.11";
-+  version = "1.0.12";
- 
-   src = fetchFromGitHub {
-     owner = "eunomia-bpf";
-     repo = "eunomia-bpf";
-     rev = "v${version}";
--    hash = "sha256-UiwS+osyC3gtbQH0bWNsx1p3xYr993/FAZ5d5NKnaBM=";
-+    hash = "sha256-EK/SZ9LNAk88JpHJEoxw12NHje6QdCqO/vT2TfkWlb0=";
-   };
- 
-   sourceRoot = "${src.name}/compiler/cmd";
- 
--  cargoHash = "sha256-j2HPSmU/JARfw2mE1IiXFT/dcdxxnp+agC2DN0Kc5nw=";
-+  cargoHash = "sha256-ymBEzFsMTxKSdJRYoDY3AC0QpgtcMlU0fQV03emCxQc=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
