@@ -1,43 +1,57 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lxc-container: add squashfs image support and release output
-Date: Thu, 12 Oct 2023 04:30:08 +0000
-Message-ID: <260595@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] make-squashfs: add support for pseudoFiles, custom name, and disabling strip
+Date: Thu, 12 Oct 2023 04:30:09 +0000
+Message-ID: <260595.patch.a91bd0b468ae@nixpkgs.nixlore.dev>
+In-Reply-To: <260595@nixpkgs.nixlore.dev>
+References: <260595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260595
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260595/commits/a91bd0b468ae5bb51802ddb767ebcaf9954b605b
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Note that this adds another image format on top of the existing ones. The path to the image is quite different though, so I was worried about breaking existing workflows. Though I recommend everyone use the squashfs moving forward.
-
-- make-squashfs: add support for pseudoFiles, custom name, and disable directory stripping
-- lxc-container: add squashfs image support and release output
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260595
-base-commit: e8f331680d945501d22029174b2779e4b7dfe4c9
+ nixos/lib/make-squashfs.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/lib/make-squashfs.nix b/nixos/lib/make-squashfs.nix
+index b7c7078b73b1..4b6b56739948 100644
+--- a/nixos/lib/make-squashfs.nix
++++ b/nixos/lib/make-squashfs.nix
+@@ -1,15 +1,22 @@
+ { lib, stdenv, squashfsTools, closureInfo
+ 
++,  fileName ? "squashfs"
+ , # The root directory of the squashfs filesystem is filled with the
+   # closures of the Nix store paths listed here.
+   storeContents ? []
++  # Pseudo files to be added to squashfs image
++, pseudoFiles ? []
++, noStrip ? false
+ , # Compression parameters.
+   # For zstd compression you can use "zstd -Xcompression-level 6".
+   comp ? "xz -Xdict-size 100%"
+ }:
+ 
++let
++  pseudoFilesArgs = lib.concatMapStrings (f: ''-p "${f}" '') pseudoFiles;
++in
+ stdenv.mkDerivation {
+-  name = "squashfs.img";
++  name = "${fileName}.img";
+   __structuredAttrs = true;
+ 
+   nativeBuildInputs = [ squashfsTools ];
+@@ -31,8 +38,8 @@ stdenv.mkDerivation {
+     '' + ''
+ 
+       # Generate the squashfs image.
+-      mksquashfs nix-path-registration $(cat $closureInfo/store-paths) $out \
+-        -no-hardlinks -keep-as-directory -all-root -b 1048576 -comp ${comp} \
++      mksquashfs nix-path-registration $(cat $closureInfo/store-paths) $out ${pseudoFilesArgs} \
++        -no-hardlinks ${lib.optionalString noStrip "-no-strip"} -keep-as-directory -all-root -b 1048576 -comp ${comp} \
+         -processors $NIX_BUILD_CORES
+     '';
+ }
