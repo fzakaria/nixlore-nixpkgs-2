@@ -1,42 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "marrobHD" <marrobHD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dapr-cli: 1.11.0 -> 1.12.0
-Date: Thu, 12 Oct 2023 12:57:56 +0000
-Message-ID: <260685.patch.5aeefc703281@nixpkgs.nixlore.dev>
-In-Reply-To: <260685@nixpkgs.nixlore.dev>
-References: <260685@nixpkgs.nixlore.dev>
+Subject: Re: lxc-container: Why is "LoadCredential=" overwritten
+Date: Thu, 12 Oct 2023 13:16:49 +0000
+Message-ID: <260670.c1759596569@nixpkgs.nixlore.dev>
+In-Reply-To: <260670@nixpkgs.nixlore.dev>
+References: <260670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260685/commits/5aeefc703281ca1310545996fabc068750d2f100
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260670#issuecomment-1759596569
+X-GitHub-Login: marrobHD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/dapr/cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Are you saying you have success using systemd credentials in an LXC container? Is it a nested or privileged container?
+> Did you have to implement the following?
 
-diff --git a/pkgs/development/tools/dapr/cli/default.nix b/pkgs/development/tools/dapr/cli/default.nix
-index 4a39395f8bf5..e1290fd90757 100644
---- a/pkgs/development/tools/dapr/cli/default.nix
-+++ b/pkgs/development/tools/dapr/cli/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "dapr-cli";
--  version = "1.11.0";
-+  version = "1.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "dapr";
-     repo = "cli";
-     rev = "v${version}";
--    sha256 = "sha256-Fhuksf0EMzu3JBLO4eZyc8GctNyfNE1v/8a3TOFKKQg=";
-+    sha256 = "sha256-G2n6VGP3ncuZ9siXojr4gx0VacIkKSt4OSQo3ZOecr0=";
-   };
- 
--  vendorHash = "sha256-DpHb+TCBW0fkwRZRqeGABo5psLJNBOW1nSSRWWVn+Mg=";
-+  vendorHash = "sha256-/sdW1cDFpOMkXN4RXJQB1PpDbyNmTEOo9OrK5A7cRGQ=";
- 
-   proxyVendor = true;
- 
+It is an unprivileged container with fuse and nesting enabled. 
+No extra config was required. I was able to get step-ca (which uses LoadCredential) running in an lxc.
+Sadly I cannot overwrite "LoadCredential=" anymore...
+```
+[root@nix-exp1:~]# mount | grep run
+tmpfs on /run type tmpfs (rw,nosuid,nodev,size=32945600k,mode=755,uid=100000,gid=100000,inode64)
+ramfs on /run/keys type ramfs (rw,nosuid,nodev,relatime,mode=750)
+tmpfs on /run/wrappers type tmpfs (rw,nodev,relatime,size=65891196k,mode=755,uid=100000,gid=100000,inode64)
+none on /run/secrets-for-users.d type ramfs (rw,nosuid,nodev,relatime,mode=751)
+none on /run/secrets.d type ramfs (rw,nosuid,nodev,relatime,mode=751)
+tmpfs on /run/user/0 type tmpfs (rw,nosuid,nodev,relatime,size=13178236k,nr_inodes=3294559,mode=700,uid=100000,gid=100000,inode64)
+```
