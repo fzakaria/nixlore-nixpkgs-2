@@ -1,40 +1,39 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_mutter,_gnome-shell:_44.4_=E2=86=92_44.5?=
-Date: Thu, 12 Oct 2023 13:40:03 +0000
-Message-ID: <260692@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/2]_gnome.mutter:_44.4_=E2=86=92_44.5?=
+Date: Thu, 12 Oct 2023 13:40:04 +0000
+Message-ID: <260692.patch.04b05a7c97bf@nixpkgs.nixlore.dev>
+In-Reply-To: <260692@nixpkgs.nixlore.dev>
+References: <260692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260692/commits/04b05a7c97bf496c813850615d23cbcd05f5a6d2
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Backport in #260695
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://gitlab.gnome.org/GNOME/mutter/-/compare/44.4...44.5
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260692
-base-commit: 90afd6cc673a3f11316dabafbd11cd6f111a5204
+ pkgs/desktops/gnome/core/mutter/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/gnome/core/mutter/default.nix b/pkgs/desktops/gnome/core/mutter/default.nix
+index 0497078a126c..d9aa514bb0e6 100644
+--- a/pkgs/desktops/gnome/core/mutter/default.nix
++++ b/pkgs/desktops/gnome/core/mutter/default.nix
+@@ -66,13 +66,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "mutter";
+-  version = "44.4";
++  version = "44.5";
+ 
+   outputs = [ "out" "dev" "man" "devdoc" ];
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/mutter/${lib.versions.major finalAttrs.version}/mutter-${finalAttrs.version}.tar.xz";
+-    sha256 = "M3IKWGywqacyr1oH7RPj89MqGml4EjURQKVLygBrlAw=";
++    sha256 = "8kfg7WXrYvKwd1RtUoPtbUf0Ar2mpDFkE1AdjK7Slnk=";
+   };
+ 
+   mesonFlags = [
