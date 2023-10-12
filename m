@@ -1,12 +1,12 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/modules/projecteur: init
-Date: Thu, 12 Oct 2023 17:45:40 +0000
-Message-ID: <260702.rc1357184667@nixpkgs.nixlore.dev>
-In-Reply-To: <260702.rc1357180643@nixpkgs.nixlore.dev>
-References: <260702@nixpkgs.nixlore.dev> <260702.rc1357180643@nixpkgs.nixlore.dev>
+Date: Thu, 12 Oct 2023 17:46:38 +0000
+Message-ID: <260702.rc1357185883@nixpkgs.nixlore.dev>
+In-Reply-To: <260702.rc1357166786@nixpkgs.nixlore.dev>
+References: <260702@nixpkgs.nixlore.dev> <260702.rc1357166786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260702#discussion_r1357184667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260702#discussion_r1357185883
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,14 +14,12 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/programs/projecteur.nix b/nixos/modules/programs/projecteur.nix
 > @@ -0,0 +1,22 @@
-> [...]
-> +    enable = lib.mkEnableOption (lib.mdDoc "projecteur");
-> +    package = lib.mkPackageOptionMD pkgs "projecteur" { };
-> +  };
+> +{ config, lib, pkgs, ... }:
 > +
-> +  config = lib.mkIf cfg.enable {
-> +    environment = {
-> +      systemPackages = [ cfg.package ];
-> +      services.udev.packages = [ cfg.package ];
+> +let
+> +  cfg = config.programs.projecteur;
+> +in
+> +{
+> +  options.programs.projecteur = {
 
-I don't understand. Are you asking to change the indentation?
+Good remark... I have no clue on that.
