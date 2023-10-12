@@ -1,17 +1,15 @@
-From: "dadada" <dadada@users.noreply.github.com>
+From: "angaz" <angaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nmrpflash: 0.9.20 -> 0.9.21
-Date: Thu, 12 Oct 2023 17:57:38 +0000
-Message-ID: <260483.r1674819981@nixpkgs.nixlore.dev>
-In-Reply-To: <260483@nixpkgs.nixlore.dev>
-References: <260483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] golangci-lint: use go 1.21 for build
+Date: Thu, 12 Oct 2023 18:02:33 +0000
+Message-ID: <260057.c1760111655@nixpkgs.nixlore.dev>
+In-Reply-To: <260057@nixpkgs.nixlore.dev>
+References: <260057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260483#pullrequestreview-1674819981
-X-GitHub-Login: dadada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260057#issuecomment-1760111655
+X-GitHub-Login: angaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: dadada <dadada@users.noreply.github.com>
+I have a feeling the same has to be done with `gopls`. It doesn't recognize `max` as a function.
