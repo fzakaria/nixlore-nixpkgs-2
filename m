@@ -1,15 +1,15 @@
-From: "KFearsoff" <KFearsoff@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Coredns add plugins
-Date: Sat, 23 Sep 2023 12:50:45 +0000
-Message-ID: <205649.closed.1695473445@nixpkgs.nixlore.dev>
-In-Reply-To: <205649@nixpkgs.nixlore.dev>
-References: <205649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mathjax-node-cli: init at 1.0.1
+Date: Thu, 12 Oct 2023 05:00:03 +0000
+Message-ID: <205864.c1758914165@nixpkgs.nixlore.dev>
+In-Reply-To: <205864@nixpkgs.nixlore.dev>
+References: <205864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205649
-X-GitHub-Login: KFearsoff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205864#issuecomment-1758914165
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Is this PR still relevant? Could you please rebase it and fix the conflicts?
