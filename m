@@ -1,19 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lxc-container: enable udev-trigger for nested containers
-Date: Thu, 12 Oct 2023 19:16:11 +0000
-Message-ID: <260589.r1674986814@nixpkgs.nixlore.dev>
-In-Reply-To: <260589@nixpkgs.nixlore.dev>
-References: <260589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] onnxruntime: add CUDA support
+Date: Thu, 12 Oct 2023 19:18:32 +0000
+Message-ID: <260745.rc1357295158@nixpkgs.nixlore.dev>
+In-Reply-To: <260745.patch.5902d04c3890@nixpkgs.nixlore.dev>
+References: <260745@nixpkgs.nixlore.dev> <260745.patch.5902d04c3890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260589#pullrequestreview-1674986814
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260745#discussion_r1357295158
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/onnxruntime/default.nix b/pkgs/development/libraries/onnxruntime/default.nix
+> @@ -106,15 +115,25 @@ stdenv.mkDerivation rec {
+> [...]
+>      python3Packages.pybind11
+>      python3Packages.packaging
+>    ] ++ lib.optionals stdenv.isDarwin [
+>      Foundation
+>      iconv
+> -  ];
+> +  ] ++ lib.optionals cudaSupport (with cudaPackages; [
+> +    cudatoolkit
 
-Thanks so much for all the work you put into this. Greatly appreciated!
-
-Reviewed-by: aanderse <aanderse@users.noreply.github.com>
+`cudatoolkit` is slated for eventual deprecation. Instead we recommend using the "redist" packages: `cudaPackages.cuda_*`. For an example, see [the bitsandbytes derivation](https://github.com/NixOS/nixpkgs/blob/d48c7318283b64de6a41b2c68e28fc292a755ca0/pkgs/development/python-modules/bitsandbytes/default.nix).
