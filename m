@@ -1,17 +1,26 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_44_=E2=86=92_45?=
-Date: Wed, 11 Oct 2023 18:06:26 +0000
-Message-ID: <247766.c1758211870@nixpkgs.nixlore.dev>
-In-Reply-To: <247766@nixpkgs.nixlore.dev>
-References: <247766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] trinitycore_{335,434,rolling}: init
+Date: Thu, 12 Oct 2023 00:33:31 +0000
+Message-ID: <247779.rc1355914335@nixpkgs.nixlore.dev>
+In-Reply-To: <247779@nixpkgs.nixlore.dev>
+References: <247779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247766#issuecomment-1758211870
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247779#discussion_r1355914335
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for all the work @bobby285271! I'm currently running this on my daily driver to see if anything will come up, rebased on more recent master. I'm going to push that rebase here to resolve the few conflicts that came up since - after staging-next is merged so that this branch has reasonably fewer CVEs.
+> diff --git a/pkgs/build-support/fetch7z/default.nix b/pkgs/build-support/fetch7z/default.nix
+> @@ -0,0 +1,86 @@
+> +# This function downloads and unpacks an archive file, such as a zip
+> +# or tar file. This is primarily useful for dynamically generated
+> +# archives, such as GitHub's /archive URLs, where the unpacked content
+> +# of the zip file doesn't change, but the zip file itself may
+> +# (e.g. due to minor changes in the compression algorithm, or changes
+> +# in timestamps).
+> +
+> +{ lib, fetchurl, p7zip }:
 
-Was about 4 hours of building across two 16c machines, so not the worst experience yet.
+Might I suggest bsdtar from libarchive instead? bsdtar unpacks quite a lot of file types, including as far as I can tell every format that p7zip supports: https://github.com/libarchive/libarchive#supported-formats
