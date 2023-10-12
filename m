@@ -1,15 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eza: 0.14.1 -> 0.14.2
-Date: Thu, 12 Oct 2023 14:32:55 +0000
-Message-ID: <260629.merged.1697121175@nixpkgs.nixlore.dev>
-In-Reply-To: <260629@nixpkgs.nixlore.dev>
-References: <260629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php81Packages.phpmd: 2.13.0 -> 2.14.1
+Date: Thu, 12 Oct 2023 14:34:04 +0000
+Message-ID: <260681.r1674341142@nixpkgs.nixlore.dev>
+In-Reply-To: <260681@nixpkgs.nixlore.dev>
+References: <260681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260629
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260681#pullrequestreview-1674341142
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f3593eaad41d107365b95d418e7a20ac3fe85d07.
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>
