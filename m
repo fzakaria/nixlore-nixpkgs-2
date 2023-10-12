@@ -1,15 +1,15 @@
-From: "Et7f3" <Et7f3@users.noreply.github.com>
+From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Runtime error: wireshark (x86_64-darwin only)
-Date: Tue, 10 Oct 2023 00:14:28 +0000
-Message-ID: <217303.c1754100311@nixpkgs.nixlore.dev>
-In-Reply-To: <217303@nixpkgs.nixlore.dev>
-References: <217303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add pkgsCross.emscripten, replacing hand-crafted emscriptenPackages
+Date: Thu, 12 Oct 2023 17:50:27 +0000
+Message-ID: <217428.c1760091326@nixpkgs.nixlore.dev>
+In-Reply-To: <217428@nixpkgs.nixlore.dev>
+References: <217428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217303#issuecomment-1754100311
-X-GitHub-Login: Et7f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217428#issuecomment-1760091326
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-seem related to https://github.com/NixOS/nixpkgs/issues/185615 (same bug but with another version so it might be not fixed in the other issue.)
+As a quick note I've discovered working through https://github.com/NixOS/nixpkgs/pull/260267/ -- emscripten will now need access to emscripten's node_modules folder as well, so it can run `acorn-optimizer.js` during some of its passes.
