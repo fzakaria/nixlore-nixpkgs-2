@@ -1,15 +1,15 @@
-From: "scvalex" <scvalex@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] livebook: 0.10.0 -> 0.11.1
-Date: Thu, 12 Oct 2023 11:24:03 +0000
-Message-ID: <260482.c1759421960@nixpkgs.nixlore.dev>
-In-Reply-To: <260482@nixpkgs.nixlore.dev>
-References: <260482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libva: 2.19.0 -> 2.20.0
+Date: Thu, 12 Oct 2023 11:38:25 +0000
+Message-ID: <260307.c1759441668@nixpkgs.nixlore.dev>
+In-Reply-To: <260307@nixpkgs.nixlore.dev>
+References: <260307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260482#issuecomment-1759421960
-X-GitHub-Login: scvalex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260307#issuecomment-1759441668
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+Closes #260310
