@@ -1,39 +1,24 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libnotify: 0.8.2 -> 0.8.3
-Date: Thu, 12 Oct 2023 10:17:42 +0000
-Message-ID: <260655.patch.14ec733669a9@nixpkgs.nixlore.dev>
-In-Reply-To: <260655@nixpkgs.nixlore.dev>
-References: <260655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.azure-mgmt-cosmosdb: 9.2.0 -> 9.3.0
+Date: Thu, 12 Oct 2023 10:21:44 +0000
+Message-ID: <260646.c1759335925@nixpkgs.nixlore.dev>
+In-Reply-To: <260646@nixpkgs.nixlore.dev>
+References: <260646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260655/commits/14ec733669a90769128e5f8b7113f0e58a02de64
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260646#issuecomment-1759335925
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://gitlab.gnome.org/GNOME/libnotify/-/blob/master/NEWS
----
- pkgs/development/libraries/libnotify/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 260646` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/libnotify/default.nix b/pkgs/development/libraries/libnotify/default.nix
-index e94ce7e12b1e..871dde9388c8 100644
---- a/pkgs/development/libraries/libnotify/default.nix
-+++ b/pkgs/development/libraries/libnotify/default.nix
-@@ -15,13 +15,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libnotify";
--  version = "0.8.2";
-+  version = "0.8.3";
- 
-   outputs = [ "out" "man" "dev" ];
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "xfTtPR+G5bEYx2QVqsuGGHPtPm8MazGBuCjPWE/FxhY=";
-+    hash = "sha256-7o8++UYVatNAb99F/u29zZMtvSEatPFvdeuk82+y9sA=";
-   };
- 
-   mesonFlags = [
+  6 packages built:
+
+- azure-cli
+- azure-cli.dist
+- python310Packages.azure-mgmt-cosmosdb
+- python310Packages.azure-mgmt-cosmosdb.dist
+- python311Packages.azure-mgmt-cosmosdb
+- python311Packages.azure-mgmt-cosmosdb.dist
