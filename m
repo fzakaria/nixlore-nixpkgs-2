@@ -1,15 +1,25 @@
-From: "returntoreality" <returntoreality@users.noreply.github.com>
+From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Draft: test build on aarch64-darwin - DO NOT MERGE
-Date: Thu, 12 Oct 2023 08:46:26 +0000
-Message-ID: <260455.closed.1697100386@nixpkgs.nixlore.dev>
-In-Reply-To: <260455@nixpkgs.nixlore.dev>
-References: <260455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obsidian: update desktop icon
+Date: Thu, 12 Oct 2023 08:51:34 +0000
+Message-ID: <260553.rc1356501304@nixpkgs.nixlore.dev>
+In-Reply-To: <260553.rc1355925371@nixpkgs.nixlore.dev>
+References: <260553@nixpkgs.nixlore.dev> <260553.rc1355925371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260455
-X-GitHub-Login: returntoreality
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260553#discussion_r1356501304
+X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/applications/misc/obsidian/default.nix b/pkgs/applications/misc/obsidian/default.nix
+> @@ -29,8 +29,8 @@ let
+>    };
+>  
+>    icon = fetchurl {
+> -    url = "https://obsidian.md/images/obsidian-logo-gradient.svg";
+> -    hash = "sha256-EZsBuWyZ9zYJh0LDKfRAMTtnY70q6iLK/ggXlplDEoA=";
+> +    url = "https://forum.obsidian.md/uploads/default/original/3X/9/f/9f1b5b46aed533f5386cf276ab2cdce48cbd2e25.png";
+> +    hash = "sha256-GujZZXexbv7aYCzZ7uRvX1uhOQ7vU9+SaGc4ht0qzhI=";
+
+I think it would be better to use imagemagick to add the background instead, so we keep a good and solid reference to their logo.
