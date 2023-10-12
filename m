@@ -1,86 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python311Packages.tldextract: 3.6.0 -> 5.0.0
-Date: Thu, 12 Oct 2023 08:53:48 +0000
-Message-ID: <260512.c1759203544@nixpkgs.nixlore.dev>
-In-Reply-To: <260512@nixpkgs.nixlore.dev>
-References: <260512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neocmakelsp: 0.6.5 -> 0.6.8
+Date: Thu, 12 Oct 2023 08:59:12 +0000
+Message-ID: <260448.r1673656147@nixpkgs.nixlore.dev>
+In-Reply-To: <260448@nixpkgs.nixlore.dev>
+References: <260448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260512#issuecomment-1759203544
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260448#pullrequestreview-1673656147
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 260512` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  44 packages failed to build:
+Minor update
 
-- corsair (python310Packages.corsair-scan)
-- corsair.dist (python310Packages.corsair-scan.dist)
-- lexicon (python310Packages.dns-lexicon)
-- lexicon.dist (python310Packages.dns-lexicon.dist)
-- python310Packages.asyncwhois
-- python310Packages.asyncwhois.dist
-- python310Packages.certauth
-- python310Packages.certauth.dist
-- python310Packages.scrapy
-- python310Packages.scrapy-deltafetch
-- python310Packages.scrapy-deltafetch.dist
-- python310Packages.scrapy-fake-useragent
-- python310Packages.scrapy-fake-useragent.dist
-- python310Packages.scrapy-splash
-- python310Packages.scrapy-splash.dist
-- python310Packages.scrapy.dist
-- python310Packages.surt
-- python310Packages.surt.dist
-- python310Packages.warcio
-- python310Packages.warcio.dist
-- python310Packages.wsgiprox
-- python310Packages.wsgiprox.dist
-- python311Packages.asyncwhois
-- python311Packages.asyncwhois.dist
-- python311Packages.certauth
-- python311Packages.certauth.dist
-- python311Packages.corsair-scan
-- python311Packages.corsair-scan.dist
-- python311Packages.dns-lexicon
-- python311Packages.dns-lexicon.dist
-- python311Packages.scrapy
-- python311Packages.scrapy-deltafetch
-- python311Packages.scrapy-deltafetch.dist
-- python311Packages.scrapy-fake-useragent
-- python311Packages.scrapy-fake-useragent.dist
-- python311Packages.scrapy-splash
-- python311Packages.scrapy-splash.dist
-- python311Packages.scrapy.dist
-- python311Packages.surt
-- python311Packages.surt.dist
-- python311Packages.warcio
-- python311Packages.warcio.dist
-- python311Packages.wsgiprox
-- python311Packages.wsgiprox.dist
-
-  21 packages built:
-
-- cloudhunter
-- ghauri
-- ghauri.dist
-- ioccheck
-- ioccheck.dist
-- python310Packages.shodan
-- python310Packages.shodan.dist
-- python310Packages.tldextract
-- python310Packages.tldextract.dist
-- python311Packages.shodan
-- python311Packages.shodan.dist
-- python311Packages.tldextract
-- python311Packages.tldextract.dist
-- qutebrowser
-- qutebrowser.dist
-- sewer
-- sewer.dist
-- theharvester
-- theharvester.dist
-- wtfis
-- wtfis.dist
+Reviewed-by: wineee <wineee@users.noreply.github.com>
