@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SharzyL" <SharzyL@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] python311Packages.angr: 9.2.71 -> 9.2.72
-Date: Thu, 12 Oct 2023 13:30:43 +0000
-Message-ID: <260531.c1759618579@nixpkgs.nixlore.dev>
-In-Reply-To: <260531@nixpkgs.nixlore.dev>
-References: <260531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nexttrace: 1.2.1.1 -> 1.2.2.2
+Date: Thu, 12 Oct 2023 13:33:30 +0000
+Message-ID: <260471.c1759623895@nixpkgs.nixlore.dev>
+In-Reply-To: <260471@nixpkgs.nixlore.dev>
+References: <260471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260531#issuecomment-1759618579
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260471#issuecomment-1759623895
+X-GitHub-Login: SharzyL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Need fixing
-
-```bash
-> ModuleNotFoundError: No module named 'backports'
-```
+Nexttrace changed its GitHub organization and repo name. So I made corresponding changes in https://github.com/NixOS/nixpkgs/pull/260691 to replace this PR.
