@@ -1,15 +1,15 @@
-From: "Alizter" <Alizter@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dune_3: 3.11.0 -> 3.11.1
-Date: Thu, 12 Oct 2023 12:01:20 +0000
-Message-ID: <259975.c1759470787@nixpkgs.nixlore.dev>
-In-Reply-To: <259975@nixpkgs.nixlore.dev>
-References: <259975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mdcat: 2.0.3 -> 2.0.4
+Date: Thu, 12 Oct 2023 12:04:45 +0000
+Message-ID: <259788.merged.1697112285@nixpkgs.nixlore.dev>
+In-Reply-To: <259788@nixpkgs.nixlore.dev>
+References: <259788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259975#issuecomment-1759470787
-X-GitHub-Login: Alizter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259788
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping
+Merged into master as 2d0f4622a01fd0bb33021edb4dd5d443ffce1525.
