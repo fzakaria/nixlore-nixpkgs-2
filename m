@@ -1,17 +1,19 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Postman cannot be downloaded from nixpkgs.
-Date: Thu, 12 Oct 2023 18:36:51 +0000
-Message-ID: <259147.c1760177023@nixpkgs.nixlore.dev>
-In-Reply-To: <259147@nixpkgs.nixlore.dev>
-References: <259147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] merkaartor: build with cmake
+Date: Thu, 12 Oct 2023 18:39:01 +0000
+Message-ID: <259434.c1760181932@nixpkgs.nixlore.dev>
+In-Reply-To: <259434@nixpkgs.nixlore.dev>
+References: <259434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259147#issuecomment-1760177023
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259434#issuecomment-1760181932
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could the version simply be displayed as `latest` on search.nixos.org?
+Result of `nixpkgs-review pr 259434` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-The build will break when the file is changed so someone will have to keep updating the hash. Internet archive has to be used for many of these proprietary programs which don't have stable urls.
+  1 package built:
+
+- merkaartor
