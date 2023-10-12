@@ -1,27 +1,15 @@
-From: "mfrw" <mfrw@users.noreply.github.com>
+From: "coreyoconnor" <coreyoconnor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vinegar: init at 1.5.4
-Date: Wed, 11 Oct 2023 10:52:21 +0000
-Message-ID: <251795.rc1354705472@nixpkgs.nixlore.dev>
-In-Reply-To: <251795.rc1348787203@nixpkgs.nixlore.dev>
-References: <251795@nixpkgs.nixlore.dev> <251795.rc1348787203@nixpkgs.nixlore.dev>
+Subject: Re: Steam fails to start, wrong permissions on bootstrap.tar.xz
+Date: Thu, 12 Oct 2023 04:38:10 +0000
+Message-ID: <251811.c1758898623@nixpkgs.nixlore.dev>
+In-Reply-To: <251811@nixpkgs.nixlore.dev>
+References: <251811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251795#discussion_r1354705472
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251811#issuecomment-1758898623
+X-GitHub-Login: coreyoconnor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/vinegar/default.nix b/pkgs/games/vinegar/default.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +  buildInputs = [ makeWrapper ];
-> +  meta = with lib; {
-> +    description = "An open-source, minimal, configurable, fast bootstrapper for running Roblox on Linux";
-> +    homepage = "https://github.com/vinegarhq/vinegar";
-> +    changelog = "https://github.com/vinegarhq/vinegar/releases/tag/v${version}";
-> +    mainProgram = "vinegar";
-> +    license = licenses.gpl3Only;
-> +    maintainers = with maintainers; [ ];
-
-I am not qualified to maintain this :(
+I'm struggling to find why my steam install insists to use `~/.steam`. Everything that would determine this is at the defaults. *shrug* I'm guessing that fix is needed. I'll post a PR with the change proposed above.
