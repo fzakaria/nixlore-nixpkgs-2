@@ -1,19 +1,20 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "qbit" <qbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-vkcapture: 1.4.3 -> 1.4.4
-Date: Thu, 12 Oct 2023 01:24:44 +0000
-Message-ID: <260547.r1672831189@nixpkgs.nixlore.dev>
-In-Reply-To: <260547@nixpkgs.nixlore.dev>
-References: <260547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sops: 3.8.0 -> 3.8.1
+Date: Thu, 12 Oct 2023 01:25:08 +0000
+Message-ID: <260554.c1758771738@nixpkgs.nixlore.dev>
+In-Reply-To: <260554@nixpkgs.nixlore.dev>
+References: <260554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260547#pullrequestreview-1672831189
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260554#issuecomment-1758771738
+X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 260554` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Just a bug fix
+  2 packages built:
 
-Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>
+- kubernetes-helmPlugins.helm-secrets
+- sops
