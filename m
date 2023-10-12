@@ -1,40 +1,45 @@
-From: "paveloom" <paveloom@users.noreply.github.com>
+From: "Pavel Sobolev" <paveloom@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] picard: 2.9.2 -> 2.10
-Date: Thu, 12 Oct 2023 07:59:20 +0000
-Message-ID: <260619@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] picard: 2.9.2 -> 2.10
+Date: Thu, 12 Oct 2023 07:59:21 +0000
+Message-ID: <260619.patch.12014e64abdf@nixpkgs.nixlore.dev>
+In-Reply-To: <260619@nixpkgs.nixlore.dev>
+References: <260619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260619/commits/12014e64abdfcd8fa662de77edd8aa839fd005e6
 X-GitHub-Login: paveloom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/metabrainz/picard/releases/tag/release-2.10
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260619
-base-commit: 5c98324d0c1ff5fb0ed19c2afef0ca7a0a356610
+ pkgs/applications/audio/picard/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/audio/picard/default.nix b/pkgs/applications/audio/picard/default.nix
+index 1f811c2767fc..4ae4ff6b6794 100644
+--- a/pkgs/applications/audio/picard/default.nix
++++ b/pkgs/applications/audio/picard/default.nix
+@@ -16,19 +16,18 @@ let
+     if enablePlayback then
+       pythonPackages.pyqt5_with_qtmultimedia
+     else
+-      pythonPackages.pyqt5
+-  ;
++      pythonPackages.pyqt5;
+ in
+ pythonPackages.buildPythonApplication rec {
+   pname = "picard";
+-  version = "2.9.2";
++  version = "2.10";
+   format = "setuptools";
+ 
+   src = fetchFromGitHub {
+     owner = "metabrainz";
+     repo = "picard";
+     rev = "refs/tags/release-${version}";
+-    hash = "sha256-Sk4QlwJqqgCWAgguhIVscJfpf/5imoHYN9yVWv5qYG8=";
++    hash = "sha256-wgIJ813mOSpFzFJESDwNvRSZcX42MTtOyFgSeeRR28g=";
+   };
+ 
+   nativeBuildInputs = [
