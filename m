@@ -1,15 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Nsxiv
-Date: Thu, 12 Oct 2023 04:30:41 +0000
-Message-ID: <260546.merged.1697085041@nixpkgs.nixlore.dev>
-In-Reply-To: <260546@nixpkgs.nixlore.dev>
-References: <260546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.aioqsw: 0.3.4 -> 0.3.5
+Date: Thu, 12 Oct 2023 04:32:39 +0000
+Message-ID: <260521.r1673008042@nixpkgs.nixlore.dev>
+In-Reply-To: <260521@nixpkgs.nixlore.dev>
+References: <260521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260546
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260521#pullrequestreview-1673008042
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as acc76ae3ec69b73111b7bad1b7cd5d88289163f7.
+Approved.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>
