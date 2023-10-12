@@ -1,27 +1,15 @@
-From: "qbit" <qbit@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obsidian: update desktop icon
-Date: Thu, 12 Oct 2023 01:17:03 +0000
-Message-ID: <260553.rc1355934391@nixpkgs.nixlore.dev>
-In-Reply-To: <260553.rc1355925371@nixpkgs.nixlore.dev>
-References: <260553@nixpkgs.nixlore.dev> <260553.rc1355925371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Nickel refactor
+Date: Thu, 12 Oct 2023 01:20:32 +0000
+Message-ID: <260537.merged.1697073632@nixpkgs.nixlore.dev>
+In-Reply-To: <260537@nixpkgs.nixlore.dev>
+References: <260537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260553#discussion_r1355934391
-X-GitHub-Login: qbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260537
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/obsidian/default.nix b/pkgs/applications/misc/obsidian/default.nix
-> @@ -29,8 +29,8 @@ let
->    };
->  
->    icon = fetchurl {
-> -    url = "https://obsidian.md/images/obsidian-logo-gradient.svg";
-> -    hash = "sha256-EZsBuWyZ9zYJh0LDKfRAMTtnY70q6iLK/ggXlplDEoA=";
-> +    url = "https://forum.obsidian.md/uploads/default/original/3X/9/f/9f1b5b46aed533f5386cf276ab2cdce48cbd2e25.png";
-> +    hash = "sha256-GujZZXexbv7aYCzZ7uRvX1uhOQ7vU9+SaGc4ht0qzhI=";
-
-It's the new logo, but it's lacking the dark background. I debated finding a version that had the BG.. but I couldn't find one that seemed "official" - at least not as official as the svg I used.
-
-I am not really opposed to using the one with the BG if it looks good for the various resolutions.
+Merged into master as 249fef3d848e45037eaf9fb2f3e8a8ef8652bfde.
