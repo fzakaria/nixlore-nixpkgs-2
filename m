@@ -1,80 +1,41 @@
-From: "xnumad" <xnumad@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: systembus-notify: "sd_bus_default_user: Permission denied"
-Date: Thu, 12 Oct 2023 13:58:50 +0000
-Message-ID: <260694@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [23.05] gnome.gnome-shell: Backport fixes to shortcut handling
+Date: Thu, 12 Oct 2023 13:59:06 +0000
+Message-ID: <260695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260694
-X-GitHub-Login: xnumad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260695
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-systembus-notify (v1.1) isn't able to send notifications when enabled via `services.systembus-notify.enable = true;`
+## Description of changes
+Fixes CVE-2023-43090
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Add `services.systembus-notify.enable = true;` to system `configuration.nix`
-2. `sudo nixos-rebuild switch`
-3. Run `dbus-send --system / net.nuetzlich.SystemNotifications.Notify 'string:summary text only'`
-4. bug: You don't receive a notification in your desktop environment.
+Reviewed https://gitlab.gnome.org/GNOME/gnome-shell/-/commits/gnome-44/js/ui/screenshot.js
 
-### Expected behavior
-Get a notification in your desktop environment.
+## Things done
 
-### Additional context
-
-```console
-[user@system:~]$ systemctl --user status systembus-notify
-× systembus-notify.service - system bus notification daemon
-     Loaded: loaded (/etc/systemd/user/systembus-notify.service; enabled; preset: enabled)
-    Drop-In: /nix/store/96xnc61lbw6xl8hws1hd3paf4xqkaspr-user-units/systembus-notify.service.d
-             └─overrides.conf
-     Active: failed (Result: exit-code) since Thu 2023-10-12 15:33:42 CEST; 19min ago
-   Duration: 4ms
-   Main PID: 69872 (code=exited, status=4)
-        CPU: 35ms
-
-Oct 12 15:33:42 nixos systemd[1829]: systembus-notify.service: Scheduled restart job, restart counter is at 5.
-Oct 12 15:33:42 nixos systemd[1829]: systembus-notify.service: Start request repeated too quickly.
-Oct 12 15:33:42 nixos systemd[1829]: systembus-notify.service: Failed with result 'exit-code'.
-Oct 12 15:33:42 nixos systemd[1829]: Failed to start system bus notification daemon.
-```
-
-journalctl:
-```
-Oct 12 14:00:00 nixos systembus-notify[23911]: connecting to d-bus user   bus: fatal: sd_bus_default_user: Permission denied
-```
-Originating from code line: https://github.com/rfjakob/systembus-notify/blob/v1.1/main.c#L81
-
-### Workaround
-
-It works however if you
-1. run `nix-shell -p systembus-notify` (or add the package to `environment.systemPackages` for a permanent install)
-2. Run `systembus-notify` in a terminal _and keep it open_
-3. do step 3 from reproduction steps (_in another terminal_)
-4. Get notification ![plasma-notification](https://github.com/NixOS/nixpkgs/assets/34810600/7ca062bf-5064-4065-950e-955b9c364360)
-
-
-### Notify maintainers
-
-@peterhoeg 
-
-### Metadata
-(nixpkgs-unstable)
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.55, NixOS, 23.11 (Tapir), 23.11pre532072.81e8f48ebdec`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.17.0`
- - channels(root): `"nixos"`
- - channels(xnumad): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/260694
+GitHub: https://github.com/NixOS/nixpkgs/pull/260695
+base-commit: 73c3fd6a86516a8bd3fcf741654ec9fb0a6a245c
