@@ -1,21 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pyenphase: 1.11.4 -> 1.12.0
-Date: Thu, 12 Oct 2023 09:01:33 +0000
-Message-ID: <260623.c1759215485@nixpkgs.nixlore.dev>
-In-Reply-To: <260623@nixpkgs.nixlore.dev>
-References: <260623@nixpkgs.nixlore.dev>
+Subject: Re: no linuxKernel.packages.linux_latest
+Date: Thu, 12 Oct 2023 09:01:51 +0000
+Message-ID: <260636.c1759215989@nixpkgs.nixlore.dev>
+In-Reply-To: <260636@nixpkgs.nixlore.dev>
+References: <260636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260623#issuecomment-1759215485
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260636#issuecomment-1759215989
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 260623` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- home-assistant-component-tests.enphase_envoy
-- python311Packages.pyenphase
-- python311Packages.pyenphase.dist
+Couple things:
+* Syntax is wrong, it should be `nix repl -f '<nixpkgs>'`
+* You'll want to make sure you've updated your channels, and if you have no user channel named `nixpkgs`, you'll want to update the root `nixos` channel.
