@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_zabbix_6.0.14_=E2=86=92_6.4.6?=
-Date: Thu, 12 Oct 2023 19:31:58 +0000
-Message-ID: <256991.closed.1697139118@nixpkgs.nixlore.dev>
-In-Reply-To: <256991@nixpkgs.nixlore.dev>
-References: <256991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Implement check to disallow `pkgs/by-name` package definitions in `all-packages.nix` with an empty argument
+Date: Thu, 12 Oct 2023 20:33:05 +0000
+Message-ID: <256792.merged.1697142785@nixpkgs.nixlore.dev>
+In-Reply-To: <256792@nixpkgs.nixlore.dev>
+References: <256792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256991
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256792
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as e0e16540a0c0447dd5c53d07ee5810dd7418c290.
