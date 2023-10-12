@@ -1,15 +1,30 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glibc: use libgcc from pkgsHostHost
-Date: Thu, 12 Oct 2023 21:19:38 +0000
-Message-ID: <259964.c1760380366@nixpkgs.nixlore.dev>
-In-Reply-To: <259964@nixpkgs.nixlore.dev>
-References: <259964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubo: 0.22.0 -> 0.23.0
+Date: Thu, 12 Oct 2023 21:38:18 +0000
+Message-ID: <259745.c1760397794@nixpkgs.nixlore.dev>
+In-Reply-To: <259745@nixpkgs.nixlore.dev>
+References: <259745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259964#issuecomment-1760380366
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259745#issuecomment-1760397794
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This whole situation makes me sad... https://github.com/NixOS/nixpkgs/pull/132343 really needs to be finished.
+Result of `nixpkgs-review pr 259745` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  7 packages built:
+
+- kubo
+- kubo.systemd_unit
+- kubo.systemd_unit_hardened
+- python310Packages.ipwhl
+- python310Packages.ipwhl.dist
+- python311Packages.ipwhl
+- python311Packages.ipwhl.dist
