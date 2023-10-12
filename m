@@ -1,26 +1,20 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] onnxruntime: add CUDA support
-Date: Thu, 12 Oct 2023 19:22:43 +0000
-Message-ID: <260745.rc1357300046@nixpkgs.nixlore.dev>
-In-Reply-To: <260745.patch.5902d04c3890@nixpkgs.nixlore.dev>
-References: <260745@nixpkgs.nixlore.dev> <260745.patch.5902d04c3890@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] signal-desktop-beta: fix desktop file
+Date: Thu, 12 Oct 2023 19:25:43 +0000
+Message-ID: <260749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260745#discussion_r1357300046
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260749
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/onnxruntime/default.nix b/pkgs/development/libraries/onnxruntime/default.nix
-> @@ -19,6 +19,8 @@
->  , gtest
->  , protobuf3_21
->  , pythonSupport ? true
-> +, cudaSupport ? true
+Bot-based backport to `release-23.05`, triggered by a label in #260401.
 
-```suggestion
-, cudaSupport
-```
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-and then use this pattern: https://github.com/NixOS/nixpkgs/blob/d48c7318283b64de6a41b2c68e28fc292a755ca0/pkgs/top-level/python-packages.nix#L5532
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/260749
+base-commit: 12a5efdc63a829aa215e16c2d80e1856e91ad4f5
