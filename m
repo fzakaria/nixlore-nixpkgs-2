@@ -1,38 +1,61 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "Tobias Mayer" <tobim@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fluent-bit: re-enable on darwin
-Date: Thu, 12 Oct 2023 11:53:48 +0000
-Message-ID: <260669@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fluent-bit: re-enable on darwin
+Date: Thu, 12 Oct 2023 11:53:49 +0000
+Message-ID: <260669.patch.3b1c0d6ecc92@nixpkgs.nixlore.dev>
+In-Reply-To: <260669@nixpkgs.nixlore.dev>
+References: <260669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260669/commits/3b1c0d6ecc928d4f9fe0dbd3bfeb86de7c79aa36
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260669
-base-commit: f0dec0b9d3de4327175242df8d43660a637da2fc
+ pkgs/tools/misc/fluent-bit/default.nix | 26 +++++++++++++++-----------
+ 1 file changed, 15 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/tools/misc/fluent-bit/default.nix b/pkgs/tools/misc/fluent-bit/default.nix
+index f109056cc265..a674bee64560 100644
+--- a/pkgs/tools/misc/fluent-bit/default.nix
++++ b/pkgs/tools/misc/fluent-bit/default.nix
+@@ -26,16 +26,20 @@ stdenv.mkDerivation (finalAttrs: {
+   buildInputs = [ openssl libyaml postgresql ]
+     ++ lib.optionals stdenv.isLinux [ systemd ];
+ 
+-  cmakeFlags = [ "-DFLB_METRICS=ON" "-DFLB_HTTP_SERVER=ON" "-DFLB_OUT_PGSQL=ON"  ];
+-
+-  # _FORTIFY_SOURCE requires compiling with optimization (-O)
+-  env.NIX_CFLAGS_COMPILE = toString (lib.optionals stdenv.cc.isGNU [ "-O" ]
+-    # Workaround build failure on -fno-common toolchains:
+-    #   ld: /monkey/mk_tls.h:81: multiple definition of `mk_tls_server_timeout';
+-    #     flb_config.c.o:include/monkey/mk_tls.h:81: first defined here
+-    # TODO: drop when upstream gets a fix for it:
+-    #   https://github.com/fluent/fluent-bit/issues/5537
+-    ++ lib.optionals stdenv.isDarwin [ "-fcommon" ]);
++  cmakeFlags = [
++    "-DFLB_RELEASE=ON"
++    "-DFLB_METRICS=ON"
++    "-DFLB_HTTP_SERVER=ON"
++    "-DFLB_OUT_PGSQL=ON"
++  ];
++
++  env.NIX_CFLAGS_COMPILE = toString (
++    # Used by the embedded luajit, but is not predefined on older mac SDKs.
++    lib.optionals stdenv.isDarwin [ "-DTARGET_OS_IPHONE=0" ]
++    # Assumes GNU version of strerror_r, and the posix version has an
++    # incompatible return type.
++    ++ lib.optionals (!stdenv.hostPlatform.isGnu) [ "-Wno-int-conversion" ]
++  );
+ 
+   outputs = [ "out" "dev" ];
+ 
+@@ -50,6 +54,6 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://fluentbit.io";
+     license = lib.licenses.asl20;
+     maintainers = [ lib.maintainers.samrose lib.maintainers.fpletz ];
+-    platforms = lib.platforms.linux;
++    platforms = lib.platforms.unix;
+   };
+ })
