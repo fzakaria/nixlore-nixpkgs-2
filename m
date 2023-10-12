@@ -1,13 +1,13 @@
-From: "jshcmpbll" <jshcmpbll@users.noreply.github.com>
+From: "mjm" <mjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] beeper: 3.71.16 -> 3.80.17
-Date: Thu, 12 Oct 2023 03:17:55 +0000
-Message-ID: <259636.rc1356010149@nixpkgs.nixlore.dev>
-In-Reply-To: <259636.patch.92409f5c22f9@nixpkgs.nixlore.dev>
-References: <259636@nixpkgs.nixlore.dev> <259636.patch.92409f5c22f9@nixpkgs.nixlore.dev>
+Date: Thu, 12 Oct 2023 03:19:29 +0000
+Message-ID: <259636.rc1356011717@nixpkgs.nixlore.dev>
+In-Reply-To: <259636.rc1356010149@nixpkgs.nixlore.dev>
+References: <259636@nixpkgs.nixlore.dev> <259636.rc1356010149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259636#discussion_r1356010149
-X-GitHub-Login: jshcmpbll
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259636#discussion_r1356011717
+X-GitHub-Login: mjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    hash = "sha256-Ho5zFmhNzkOmzo/btV+qZfP2GGx5XvV/1JncEKlH4vc=";
 > +    url = "https://download.todesktop.com/2003241lzgn20jd/beeper-3.80.17-build-231010czwkkgnej.AppImage";
 
-So strange they changed this but oh well. I also tried using the direct URL mentioned [here](https://github.com/NixOS/nixpkgs/pull/241992#issuecomment-1730304937) but that doesn't seem to be working either..
+Yes, I was trying to use that as well but it wouldn't work so I gave up on that.
