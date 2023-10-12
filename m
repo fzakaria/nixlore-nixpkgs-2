@@ -1,46 +1,22 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3.pkgs.meson-python: run hook in postConfigure
-Date: Thu, 12 Oct 2023 09:02:12 +0000
-Message-ID: <260637.patch.787af710c678@nixpkgs.nixlore.dev>
-In-Reply-To: <260637@nixpkgs.nixlore.dev>
-References: <260637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.elastic-apm: 6.18.0 -> 6.19.0
+Date: Thu, 12 Oct 2023 09:02:56 +0000
+Message-ID: <260621.c1759217718@nixpkgs.nixlore.dev>
+In-Reply-To: <260621@nixpkgs.nixlore.dev>
+References: <260621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260637/commits/787af710c678b479ec88971089722b27f9e81d13
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260621#issuecomment-1759217718
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's not uncommon for packages to modify mesonFlags/mesonFlagsArray in
-e.g. preConfigure.  Since the hook was previously run immediately,
-these changes wouldn't have been picked up.  To fix this, run the hook
-after the configure phase, where we know the list of meson flags will
-have been finalized.
+Result of `nixpkgs-review pr 260621` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Fixes: 70d182be3fd4 ("python3.pkgs.meson-python: populate python build flags with $mesonFlags")
----
- .../meson-python/add-build-flags.sh              | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+  4 packages built:
 
-diff --git a/pkgs/development/python-modules/meson-python/add-build-flags.sh b/pkgs/development/python-modules/meson-python/add-build-flags.sh
-index d2535d1fd59a..d9327960eb1d 100644
---- a/pkgs/development/python-modules/meson-python/add-build-flags.sh
-+++ b/pkgs/development/python-modules/meson-python/add-build-flags.sh
-@@ -1,6 +1,10 @@
--# Add all of mesonFlags to -Csetup-args for pypa builds
--for f in $mesonFlags; do
--  pypaBuildFlags+=" -Csetup-args=$f"
--  # This requires pip>23.0.1, see: https://meson-python.readthedocs.io/en/latest/how-to-guides/config-settings.html
--  pipBuildFlags+=" --config-settings=setup-args=$f"
--done
-+mesonPythonBuildFlagsHook() {
-+  # Add all of mesonFlags to -Csetup-args for pypa builds
-+  for f in $mesonFlags; do
-+    pypaBuildFlags+=" -Csetup-args=$f"
-+    # This requires pip>23.0.1, see: https://meson-python.readthedocs.io/en/latest/how-to-guides/config-settings.html
-+    pipBuildFlags+=" --config-settings=setup-args=$f"
-+  done
-+}
-+
-+postConfigureHooks+=(mesonPythonBuildFlagsHook)
+- python310Packages.elastic-apm
+- python310Packages.elastic-apm.dist
+- python311Packages.elastic-apm
+- python311Packages.elastic-apm.dist
