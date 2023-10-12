@@ -1,42 +1,40 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] python310Packages.opencv3: remove
-Date: Thu, 12 Oct 2023 16:42:31 +0000
-Message-ID: <260727@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] python310Packages.stytra: opencv3 -> opencv4
+Date: Thu, 12 Oct 2023 16:42:32 +0000
+Message-ID: <260727.patch.351fcfc8f58d@nixpkgs.nixlore.dev>
+In-Reply-To: <260727@nixpkgs.nixlore.dev>
+References: <260727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260727/commits/351fcfc8f58db9097a807a8b6c9c29f0e514d703
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update all Python packages (and one non-Python package) to use `opencv4` except in the case of `moviepy`, where I removed the optional opencv3 dependence (disabled by default).
-
-See also #256550 where the same was done for non-Python packages (between these two PRs, this leaves only `haskellPackages.{opencv,opencv-extra}`, which are unbuildable as they depend on broken `haskellPackages.repa`, and `opencv3` itself).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260727
-base-commit: 29697af6ae90012be803bd0a6b8b655c97a46fe4
+ pkgs/development/python-modules/stytra/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/stytra/default.nix b/pkgs/development/python-modules/stytra/default.nix
+index 5bc0a4af75e6..ab9acd7d6a90 100644
+--- a/pkgs/development/python-modules/stytra/default.nix
++++ b/pkgs/development/python-modules/stytra/default.nix
+@@ -15,7 +15,7 @@
+ , nose
+ , numba
+ , numpy
+-, opencv3
++, opencv4
+ , pandas
+ , pims
+ , pyqt5
+@@ -48,7 +48,7 @@ buildPythonPackage rec {
+   '';
+ 
+   propagatedBuildInputs = [
+-    opencv3
++    opencv4
+     pyqt5
+     pyqtgraph
+     numpy
