@@ -1,17 +1,24 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv: improve build phases output
-Date: Thu, 12 Oct 2023 08:01:51 +0000
-Message-ID: <257229.c1759127299@nixpkgs.nixlore.dev>
-In-Reply-To: <257229@nixpkgs.nixlore.dev>
-References: <257229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] babashka: use upstream version of Clojure tools
+Date: Thu, 12 Oct 2023 09:32:19 +0000
+Message-ID: <257473.rc1356555668@nixpkgs.nixlore.dev>
+In-Reply-To: <257473.patch.7db47744f53d@nixpkgs.nixlore.dev>
+References: <257473@nixpkgs.nixlore.dev> <257473.patch.7db47744f53d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257229#issuecomment-1759127299
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257473#discussion_r1356555668
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/build-support/build-graalvm-native-image/default.nix b/pkgs/build-support/build-graalvm-native-image/default.nix
+> @@ -13,6 +13,7 @@
+>  , nativeImageBuildArgs ? [
+>      (lib.optionalString stdenv.isDarwin "-H:-CheckToolchain")
+>      "-H:Name=${executable}"
+> +    "-march=compatiblity"
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2751
+```suggestion
+    "-march=compatibility"
+```
