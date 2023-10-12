@@ -1,45 +1,24 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Nihlus" <Nihlus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-option coredump with std::bad_alloc
-Date: Sun, 01 Oct 2023 15:31:52 +0000
-Message-ID: <100081.c1742116408@nixpkgs.nixlore.dev>
-In-Reply-To: <100081@nixpkgs.nixlore.dev>
-References: <100081@nixpkgs.nixlore.dev>
+Subject: Re: pkgs.fetchgit not deterministic when fetching submodules
+Date: Thu, 12 Oct 2023 14:08:32 +0000
+Message-ID: <100498.c1759683232@nixpkgs.nixlore.dev>
+In-Reply-To: <100498@nixpkgs.nixlore.dev>
+References: <100498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100081#issuecomment-1742116408
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100498#issuecomment-1759683232
+X-GitHub-Login: Nihlus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still coredump but may not be the same cause:
+@kjeremy Hey, sorry about the long wait - things have been busy here and I kept forgetting to check.
 
-```
-=> nixos-option 
-terminate called after throwing an instance of 'nix::ThrownError'
-  what():  error:
-       … while evaluating the attribute 'options'
+Essentially, I call it right after the clone from a specific tag and branch, and then I pack the results into a deterministic tarball. It boils down to this (assuming UPSTREAM_BUNDLE is a git bundle made from a detached head checkout with submodules updated and initialized):
 
-         at /nix/store/i6hq63805y784dml4j8pgkrz3lryxzld-source/nixos/default.nix:15:17:
-
-           14| {
-           15|   inherit (eval) pkgs config options;
-             |                 ^
-           16|
-
-       … while evaluating the attribute 'options'
-
-         at /nix/store/i6hq63805y784dml4j8pgkrz3lryxzld-source/lib/modules.nix:319:9:
-
-          318|         _type = "configuration";
-          319|         options = checked options;
-             |         ^
-          320|         config = checked (removeAttrs config [ "_module" ]);
-
-       (stack trace truncated; use '--show-trace' to show the full trace)
-
-       error: file 'nixos-config' was not found in the Nix search path (add it using $NIX_PATH or -I)
-
-       at «none»:0: (source not available)
-Aborted (core dumped)
+```make
+$(UPSTREAM_TARBALL): $(UPSTREAM_BUNDLE)
+    git clone ${UPSTREAM_BUNDLE} -b ${PACKAGE_VERSION} --single-branch ${TMP_CLONE}
+    make-deterministic.sh ${TMP_CLONE}
+    tar -C ${TMP_CLONE}/../ --sort=name --mtime=@${SOURCE_DATE_EPOCH} --owner=0 --group=0 --numeric-owner --pax-option=exthdr.name=%d/PaxHeader/%f,delete=atime,delete=ctime -cf - ${BUILD_NAME} | gzip -n > ${UPSTREAM_TARBALL}
 ```
