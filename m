@@ -1,10 +1,12 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.edk2-pytool-library: 0.19.0 -> 0.19.1
-Date: Thu, 12 Oct 2023 15:56:22 +0000
-Message-ID: <260717@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.edk2-pytool-library: 0.19.0 -> 0.19.1
+Date: Thu, 12 Oct 2023 15:56:23 +0000
+Message-ID: <260717.patch.9545ab963250@nixpkgs.nixlore.dev>
+In-Reply-To: <260717@nixpkgs.nixlore.dev>
+References: <260717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260717/commits/9545ab9632505a0c61e8ff5eae70ff9bb054e41f
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,29 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/tianocore/edk2-pytool-library/compare/v0.19.0...v0.19.1
 
 Changelog: https://github.com/tianocore/edk2-pytool-library/releases/tag/v0.19.1
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260717
-base-commit: fdd10eafcda61edd76e375a91b79fb0775f76ce3
+ .../python-modules/edk2-pytool-library/default.nix            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/edk2-pytool-library/default.nix b/pkgs/development/python-modules/edk2-pytool-library/default.nix
+index f279bb2dc605..21210376eca1 100644
+--- a/pkgs/development/python-modules/edk2-pytool-library/default.nix
++++ b/pkgs/development/python-modules/edk2-pytool-library/default.nix
+@@ -15,7 +15,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "edk2-pytool-library";
+-  version = "0.19.0";
++  version = "0.19.1";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.10";
+@@ -24,7 +24,7 @@ buildPythonPackage rec {
+     owner = "tianocore";
+     repo = "edk2-pytool-library";
+     rev = "v${version}";
+-    hash = "sha256-aXwQWnhbt4D5OYYMlGLl+il/RJp6mGJLFXw8pj7TYyk=";
++    hash = "sha256-xSW9ZeE2+vo2m2KaCW8lyotkHy7WVvNX16TDQEeQbQ4=";
+   };
+ 
+   nativeBuildInputs = [
