@@ -1,27 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "francislavoie" <francislavoie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.pyoutbreaksnearme: 2023.08.0 -> 2023.10.0
-Date: Thu, 12 Oct 2023 20:01:01 +0000
-Message-ID: <260367.rc1357347371@nixpkgs.nixlore.dev>
-In-Reply-To: <260367.rc1355075110@nixpkgs.nixlore.dev>
-References: <260367@nixpkgs.nixlore.dev> <260367.rc1355075110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] caddy: 2.7.4 -> 2.7.5
+Date: Thu, 12 Oct 2023 20:10:41 +0000
+Message-ID: <260548.c1760300801@nixpkgs.nixlore.dev>
+In-Reply-To: <260548@nixpkgs.nixlore.dev>
+References: <260548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260367#discussion_r1357347371
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260548#issuecomment-1760300801
+X-GitHub-Login: francislavoie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyoutbreaksnearme/default.nix b/pkgs/development/python-modules/pyoutbreaksnearme/default.nix
-> @@ -2,51 +2,40 @@
-> [...]
->  
->  buildPythonPackage rec {
->    pname = "pyoutbreaksnearme";
-> -  version = "2023.08.0";
-> +  version = "2023.10.0";
->    format = "pyproject";
->  
->    disabled = pythonOlder "3.9";
-
-Thanks.
+The new tag is ok and not compromised. It was just a misunderstanding/miscommunication. Won't happen again.
