@@ -1,22 +1,20 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ardour: 7.5 -> 8.0
-Date: Thu, 12 Oct 2023 22:04:59 +0000
-Message-ID: <259979.rc1357489741@nixpkgs.nixlore.dev>
-In-Reply-To: <259979.patch.c2ed6c18430e@nixpkgs.nixlore.dev>
-References: <259979@nixpkgs.nixlore.dev> <259979.patch.c2ed6c18430e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/x11: refactor XKB options into a single attrset
+Date: Thu, 12 Oct 2023 22:07:06 +0000
+Message-ID: <259891.c1760439945@nixpkgs.nixlore.dev>
+In-Reply-To: <259891@nixpkgs.nixlore.dev>
+References: <259891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259979#discussion_r1357489741
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259891#issuecomment-1760439945
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -30621,7 +30621,6 @@ with pkgs;
->      texlive = texlive.combined.scheme-medium;
->    };
->  
-> -  ardour_6 = callPackage ../applications/audio/ardour/6.nix { };
+after adding `services.xserver.xkb.layout = "fr";` to `nixos/tests/xfce.nix`
 
-The deletion notice must be added to `aliases.nix`.
+```
+nix-repl> nixosTests.xfce.nodes.machine.services.xserver.xkb
+{ dir = "/nix/store/096yg7fc67py86w0bm6g7a32npgyh5ic-xkeyboard-config-2.39/etc/X11/xkb"; layout = "fr"; model = "pc104"; options = "terminate:ctrl_alt_bksp"; variant = ""; }
+```
