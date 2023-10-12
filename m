@@ -1,17 +1,17 @@
-From: "anton-dessiatov" <anton-dessiatov@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tilt: missing embedded assets
-Date: Thu, 12 Oct 2023 15:46:33 +0000
-Message-ID: <260411.c1759884801@nixpkgs.nixlore.dev>
-In-Reply-To: <260411@nixpkgs.nixlore.dev>
-References: <260411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-move-transition: 2.9.4 -> 2.9.5
+Date: Thu, 12 Oct 2023 15:46:35 +0000
+Message-ID: <260545.r1674526022@nixpkgs.nixlore.dev>
+In-Reply-To: <260545@nixpkgs.nixlore.dev>
+References: <260545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260411#issuecomment-1759884801
-X-GitHub-Login: anton-dessiatov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260545#pullrequestreview-1674526022
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jgillich, thanks for reporting this! I haven't checked the package integrity for quite a while so all updates were mostly auto-bumps.
+Approved.
 
-I believe I have fixed the issue at #260712. Could you please take a look and see if the problem is gone for you?
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
