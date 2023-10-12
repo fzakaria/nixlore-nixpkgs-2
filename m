@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] odpic: 5.0.0 -> 5.0.1
-Date: Thu, 12 Oct 2023 15:41:18 +0000
-Message-ID: <260586.merged.1697125278@nixpkgs.nixlore.dev>
-In-Reply-To: <260586@nixpkgs.nixlore.dev>
-References: <260586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octoprint: 1.9.2 -> 1.9.3
+Date: Thu, 12 Oct 2023 15:42:05 +0000
+Message-ID: <260583.r1674517912@nixpkgs.nixlore.dev>
+In-Reply-To: <260583@nixpkgs.nixlore.dev>
+References: <260583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260583#pullrequestreview-1674517912
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6eff45da8b7482aa5e9e5c7f15811554a90d665c.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
