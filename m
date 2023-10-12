@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qovery-cli: 0.72.0 -> 0.73.0
-Date: Thu, 12 Oct 2023 15:50:37 +0000
-Message-ID: <260508.merged.1697125837@nixpkgs.nixlore.dev>
-In-Reply-To: <260508@nixpkgs.nixlore.dev>
-References: <260508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python310Packages.sphinx-sitemap: init at 2.5.1
+Date: Thu, 12 Oct 2023 15:52:27 +0000
+Message-ID: <260274.c1759894881@nixpkgs.nixlore.dev>
+In-Reply-To: <260274@nixpkgs.nixlore.dev>
+References: <260274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260508
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260274#issuecomment-1759894881
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1368a780485360b92160521f05f2c43cefa82fb5.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/2023-10-12-documentation-team-meeting-notes-86/34118/1
