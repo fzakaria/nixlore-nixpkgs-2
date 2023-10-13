@@ -1,24 +1,18 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/prosody: rewrite module
-Date: Fri, 13 Oct 2023 03:22:25 +0000
-Message-ID: <260006.c1760703561@nixpkgs.nixlore.dev>
+Date: Fri, 13 Oct 2023 04:12:17 +0000
+Message-ID: <260006.c1760745495@nixpkgs.nixlore.dev>
 In-Reply-To: <260006@nixpkgs.nixlore.dev>
 References: <260006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260006#issuecomment-1760703561
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260006#issuecomment-1760745495
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i got motivated and ended up writing the rest of the code required!
-i am running this code as of a few minor changes ago on my server and it looks to be fine
-
-so what work remains?
-- code review
-- testing of a `prosody` deploy by someone other than myself
-- testing of the affected `jitsi` module
-- release notes, perhaps?
-
-who can contribute to the above list?
+Is there an easy way to test out NixOS modules without building the entire branch? I know they don’t overlay.
+-- 
+toastal ไข่ดาว | https://toast.al
+PGP: 7944 74b7 d236 dab9 c9ef  e7f9 5cce 6f14 66d4 7c9e
