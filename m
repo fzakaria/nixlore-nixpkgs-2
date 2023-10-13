@@ -1,37 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "OTABI Tomoya" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.a2wsgi: 1.7.0 -> 1.8.0
-Date: Fri, 13 Oct 2023 05:31:35 +0000
-Message-ID: <260822.patch.cb5dda2c7097@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.a2wsgi: remove unused input
+Date: Fri, 13 Oct 2023 05:31:36 +0000
+Message-ID: <260822.patch.8170725e4052@nixpkgs.nixlore.dev>
 In-Reply-To: <260822@nixpkgs.nixlore.dev>
 References: <260822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260822/commits/cb5dda2c7097c484da5d1eaabc1b10f81bb8ec18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260822/commits/8170725e405201d82b4ab5dced7556f8dfcf0820
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/a2wsgi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/a2wsgi/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/a2wsgi/default.nix b/pkgs/development/python-modules/a2wsgi/default.nix
-index 9a81321898cc..52189515b389 100644
+index 52189515b389..7cb150264cf7 100644
 --- a/pkgs/development/python-modules/a2wsgi/default.nix
 +++ b/pkgs/development/python-modules/a2wsgi/default.nix
-@@ -11,12 +11,12 @@
- 
- buildPythonPackage rec {
-   pname = "a2wsgi";
--  version = "1.7.0";
-+  version = "1.8.0";
-   format = "pyproject";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-qQb2LAJQ6wIBEguTQX3QsSsQW12zWvQxv+hu8NxburI=";
-+    hash = "sha256-sgQ2uS8z25/xQ2vmS4boLhhwluu10aUt4nlKcNuYFRA=";
-   };
+@@ -4,7 +4,6 @@
+ , asgiref
+ , httpx
+ , pdm-backend
+-, pdm-pep517
+ , pytest-asyncio
+ , pytestCheckHook
+ }:
+@@ -21,7 +20,6 @@ buildPythonPackage rec {
  
    nativeBuildInputs = [
+     pdm-backend
+-    pdm-pep517
+   ];
+ 
+   nativeCheckInputs = [
