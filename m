@@ -1,19 +1,15 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] expect: fix build with clang 16
-Date: Fri, 13 Oct 2023 18:32:25 +0000
-Message-ID: <259862.r1677126686@nixpkgs.nixlore.dev>
-In-Reply-To: <259862@nixpkgs.nixlore.dev>
-References: <259862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webcord: 4.4.2 -> 4.4.3
+Date: Fri, 13 Oct 2023 18:33:12 +0000
+Message-ID: <259899.c1762007761@nixpkgs.nixlore.dev>
+In-Reply-To: <259899@nixpkgs.nixlore.dev>
+References: <259899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259862#pullrequestreview-1677126686
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259899#issuecomment-1762007761
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM on the Darwin side.
-
-Reviewed-by: toonn <toonn@users.noreply.github.com>
+I say we prepend the flag always
