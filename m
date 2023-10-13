@@ -1,41 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] soundfont-arachno: init at 1.0
-Date: Fri, 13 Oct 2023 15:00:14 +0000
-Message-ID: <258963.r1676690120@nixpkgs.nixlore.dev>
-In-Reply-To: <258963@nixpkgs.nixlore.dev>
-References: <258963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.none-ls-nvim: init at 2023-10-01
+Date: Fri, 13 Oct 2023 15:51:57 +0000
+Message-ID: <258774.c1761739453@nixpkgs.nixlore.dev>
+In-Reply-To: <258774@nixpkgs.nixlore.dev>
+References: <258774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258963#pullrequestreview-1676690120
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258774#issuecomment-1761739453
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@teto `none-ls` _is_ the `null-ls` replacement, as in community maintained fork of the latter. Arguably we could alias `null-ls-nvim = none-ls-nvim`. It's the exact same API, only the name of the repo changed.
 
-- [X] package path fits guidelines
-- [X] package name fits guidelines
-- [X] package version fits guidelines
-- [X] package build on x86_64-linux
-- [X] executables tested on x86_64-linux
-- [X] `meta.description` is set and fits guidelines
-- [X] `meta.license` fits upstream license
-- [X] `meta.platforms` is set
-- [X] `meta.maintainers` is set
-- [X] build time only dependencies are declared in `nativeBuildInputs`
-- [X] source is fetched using the appropriate function
-- [X] the list of `phases` is not overridden
-- [X] when a phase (like `installPhase`) is overridden it starts with `runHook preInstall` and ends with `runHook postInstall`.
-- [X] patches have a comment describing either the upstream URL or a reason why the patch wasn't upstreamed
-- [X] patches that are remotely available are fetched rather than vendored
-
-Result of `nixpkgs-review pr 258963` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- soundfont-arachno
-
-Built and tested with fluidsynth and https://en.wikipedia.org/wiki/File:MIDI_sample.mid, seems to work fine.
-
-Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
+The other plug-ins are just that, other plug-ins.
