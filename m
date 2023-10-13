@@ -1,44 +1,31 @@
 From: "Nicolas Pouillard" <nicolas.pouillard@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] haskell.packages.ghc96.servant: 0.20 -> 0.20.1
-Date: Fri, 13 Oct 2023 20:42:44 +0000
-Message-ID: <260939.patch.c49f4c784c21@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] haskell.packages.ghc96.fourmolu: 0.13.1.0 -> 0.14.0.0
+Date: Fri, 13 Oct 2023 20:42:45 +0000
+Message-ID: <260939.patch.45dfae0893d5@nixpkgs.nixlore.dev>
 In-Reply-To: <260939@nixpkgs.nixlore.dev>
 References: <260939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260939/commits/c49f4c784c21883f1b4370bf4c3dc7bf9a71651d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260939/commits/45dfae0893d5d5bd0c74fb5cf6d9617829dd7597
 X-GitHub-Login: np
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/haskell-modules/configuration-ghc-9.6.x.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
-index f6265fefb5db..27b955e6efe8 100644
+index 27b955e6efe8..a23364a73149 100644
 --- a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
 +++ b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
-@@ -171,18 +171,18 @@ self: super: {
+@@ -166,7 +166,7 @@ self: super: {
+       hls-floskell-plugin = null;
+     };
+ 
+-  fourmolu = super.fourmolu_0_13_1_0;
++  fourmolu = super.fourmolu_0_14_0_0;
+   ormolu = self.generateOptparseApplicativeCompletions [ "ormolu" ] (enableSeparateBinOutput super.ormolu_0_7_2_0);
    stylish-haskell = super.stylish-haskell_0_14_5_0;
  
-   # Newer version of servant required for GHC 9.6
--  servant = self.servant_0_20;
-+  servant = self.servant_0_20_1;
-   servant-server = self.servant-server_0_20;
-   servant-client = self.servant-client_0_20;
-   servant-client-core = self.servant-client-core_0_20;
--  # Select versions compatible with servant_0_20
-+  # Select versions compatible with servant_0_20_1
-   servant-docs = self.servant-docs_0_13;
-   servant-swagger = self.servant-swagger_1_2;
-   # Jailbreaks for servant <0.20
-   servant-lucid = doJailbreak super.servant-lucid;
- 
-   # Jailbreak strict upper bounds: http-api-data <0.6
--  servant_0_20 = doJailbreak super.servant_0_20;
-+  servant_0_20_1 = doJailbreak super.servant_0_20_1;
-   servant-server_0_20 = doJailbreak super.servant-server_0_20;
-   servant-client_0_20 = doJailbreak super.servant-client_0_20;
-   servant-client-core_0_20 = doJailbreak super.servant-client-core_0_20;
