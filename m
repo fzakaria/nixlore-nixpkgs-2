@@ -1,15 +1,15 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openutau: pull in bump for avalonia to fix crashes
-Date: Thu, 12 Oct 2023 20:12:20 +0000
-Message-ID: <254538.merged.1697141540@nixpkgs.nixlore.dev>
-In-Reply-To: <254538@nixpkgs.nixlore.dev>
-References: <254538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obinskit: fix hash and add necessary referer header
+Date: Fri, 13 Oct 2023 01:47:48 +0000
+Message-ID: <254242.merged.1697161668@nixpkgs.nixlore.dev>
+In-Reply-To: <254242@nixpkgs.nixlore.dev>
+References: <254242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254538
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254242
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d197beee9452df0913bf3dbd19c813d6e180a97d.
+Merged into master as ef4394f03718a8422856d9dbcdb53ab8550d4c45.
