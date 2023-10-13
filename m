@@ -1,18 +1,15 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [tor-browser] Proxy server refusing connections
-Date: Fri, 13 Oct 2023 09:54:47 +0000
-Message-ID: <219750.c1761242441@nixpkgs.nixlore.dev>
-In-Reply-To: <219750@nixpkgs.nixlore.dev>
-References: <219750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains-clion/rider-eap: init at 2023.1-EAP7
+Date: Fri, 13 Oct 2023 22:09:54 +0000
+Message-ID: <219902.c1762304074@nixpkgs.nixlore.dev>
+In-Reply-To: <219902@nixpkgs.nixlore.dev>
+References: <219902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219750#issuecomment-1761242441
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219902#issuecomment-1762304074
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR for Tor Browser 13 removes the current workaround again, because it seems the issue was fixed upstream:
-https://github.com/NixOS/nixpkgs/pull/256934
-
-I would be grateful if some of you could give this a try and report if it's still working (or working again).
+Merge conflict, please rebase.
