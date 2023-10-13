@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] add trunk-ng, a fork of trunk
-Date: Fri, 13 Oct 2023 00:05:04 +0000
-Message-ID: <258616.merged.1697155504@nixpkgs.nixlore.dev>
-In-Reply-To: <258616@nixpkgs.nixlore.dev>
-References: <258616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tunnelx: 2023-07-nix -> 2023-09-29
+Date: Fri, 13 Oct 2023 00:51:40 +0000
+Message-ID: <258626.merged.1697158300@nixpkgs.nixlore.dev>
+In-Reply-To: <258626@nixpkgs.nixlore.dev>
+References: <258626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258616
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258626
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d1a8d937445a970c1342a2bd360a86f235379e2e.
+Merged into master as 68ff37b4bc98a5799aeffcebc7a0d5b46af1464b.
