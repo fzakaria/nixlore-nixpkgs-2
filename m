@@ -1,65 +1,39 @@
-From: "Joe DeVivo" <joe@devivo.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jetbrains.rust-rover: 2023.2 EAP -> 2023.3 EAP
-Date: Fri, 13 Oct 2023 13:24:53 +0000
-Message-ID: <260889.patch.c3844cc520ec@nixpkgs.nixlore.dev>
-In-Reply-To: <260889@nixpkgs.nixlore.dev>
-References: <260889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] luaPackages: add some lua packages
+Date: Fri, 13 Oct 2023 13:28:27 +0000
+Message-ID: <260759.c1761521568@nixpkgs.nixlore.dev>
+In-Reply-To: <260759@nixpkgs.nixlore.dev>
+References: <260759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260889/commits/c3844cc520ecbd05243bf6d0e42afbcece36ac22
-X-GitHub-Login: joedevivo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260759#issuecomment-1761521568
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/jetbrains/versions.json           | 22 +++++++++----------
- 1 file changed, 11 insertions(+), 11 deletions(-)
+Result of `nixpkgs-review pr 260759` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/editors/jetbrains/versions.json b/pkgs/applications/editors/jetbrains/versions.json
-index 1a1f17c54e97..aee7d8105793 100644
---- a/pkgs/applications/editors/jetbrains/versions.json
-+++ b/pkgs/applications/editors/jetbrains/versions.json
-@@ -108,10 +108,10 @@
-     "rust-rover": {
-       "update-channel": "RustRover EAP",
-       "url-template": "https://download.jetbrains.com/rustrover/RustRover-{version}.tar.gz",
--      "version": "2023.2 EAP",
--      "sha256": "1f67e1a82f5cbb7c84382c7f251ae06b1e2699fa7d2fa4129e23ec2e43251687",
--      "url": "https://download.jetbrains.com/rustrover/RustRover-232.9921.62.tar.gz",
--      "build_number": "232.9921.62"
-+      "version": "2023.3 EAP",
-+      "sha256": "3dd8e99b066164efc11e86e3289e444c5238dfce8e9142fe2d3a8c340eeeb175",
-+      "url": "https://download.jetbrains.com/rustrover/RustRover-233.8264.22.tar.gz",
-+      "build_number": "233.8264.22"
-     },
-     "webstorm": {
-       "update-channel": "WebStorm RELEASE",
-@@ -231,10 +231,10 @@
-     "rust-rover": {
-       "update-channel": "RustRover EAP",
-       "url-template": "https://download.jetbrains.com/rustrover/RustRover-{version}.dmg",
--      "version": "2023.2 EAP",
--      "sha256": "dfde444bff011783cb4a5aa2aafae8ea989874c19535b01da8214df5eb3174fb",
--      "url": "https://download.jetbrains.com/rustrover/RustRover-232.9921.62.dmg",
--      "build_number": "232.9921.62"
-+      "version": "2023.3 EAP",
-+      "sha256": "889ed748efbd44b76da03186efac063baf36c2208d919550dd97cf2dae8f40e3",
-+      "url": "https://download.jetbrains.com/rustrover/RustRover-233.8264.22.dmg",
-+      "build_number": "233.8264.22"
-     },
-     "webstorm": {
-       "update-channel": "WebStorm RELEASE",
-@@ -355,9 +355,9 @@
-       "update-channel": "RustRover EAP",
-       "url-template": "https://download.jetbrains.com/rustrover/RustRover-{version}-aarch64.dmg",
-       "version": "2023.2 EAP",
--      "sha256": "35d44a4f72c027283843aaa6409de701d14274cdc5a614c3fdc53121383f9389",
--      "url": "https://download.jetbrains.com/rustrover/RustRover-232.9921.62-aarch64.dmg",
--      "build_number": "232.9921.62"
-+      "sha256": "9c4f26089697f6cb394e971dac8ef4fe974b5ecffd63311fcf0be66d4b4aec59",
-+      "url": "https://download.jetbrains.com/rustrover/RustRover-233.8264.22-aarch64.dmg",
-+      "build_number": "233.8264.22-aarch64"
-     },
-     "webstorm": {
-       "update-channel": "WebStorm RELEASE",
+  21 packages built:
+
+- lua51Packages.luarocks-build-rust-mlua
+- lua51Packages.nui-nvim
+- lua51Packages.toml
+- lua51Packages.toml-edit
+- lua52Packages.luarocks-build-rust-mlua
+- lua52Packages.nui-nvim
+- lua52Packages.toml
+- lua52Packages.toml-edit
+- lua53Packages.luarocks-build-rust-mlua
+- lua53Packages.nui-nvim
+- lua53Packages.toml
+- lua53Packages.toml-edit
+- lua54Packages.luarocks-build-rust-mlua
+- lua54Packages.nui-nvim
+- lua54Packages.toml
+- lua54Packages.toml-edit
+- luajitPackages.luarocks-build-rust-mlua
+- luajitPackages.nui-nvim
+- luajitPackages.toml
+- luajitPackages.toml-edit
+- sol2
