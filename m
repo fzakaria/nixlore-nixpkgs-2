@@ -1,17 +1,24 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pythonefl: 1.26.0 -> 1.26.1
-Date: Fri, 13 Oct 2023 01:46:35 +0000
-Message-ID: <259870.c1760642644@nixpkgs.nixlore.dev>
-In-Reply-To: <259870@nixpkgs.nixlore.dev>
-References: <259870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/prosody: rewrite module
+Date: Fri, 13 Oct 2023 03:22:25 +0000
+Message-ID: <260006.c1760703561@nixpkgs.nixlore.dev>
+In-Reply-To: <260006@nixpkgs.nixlore.dev>
+References: <260006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259870#issuecomment-1760642644
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260006#issuecomment-1760703561
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+i got motivated and ended up writing the rest of the code required!
+i am running this code as of a few minor changes ago on my server and it looks to be fine
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2757
+so what work remains?
+- code review
+- testing of a `prosody` deploy by someone other than myself
+- testing of the affected `jitsi` module
+- release notes, perhaps?
+
+who can contribute to the above list?
