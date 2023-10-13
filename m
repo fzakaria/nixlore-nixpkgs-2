@@ -1,25 +1,18 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wordpress6_1, wordpress6_2: drop
-Date: Fri, 13 Oct 2023 09:56:52 +0000
-Message-ID: <260260.c1761245216@nixpkgs.nixlore.dev>
-In-Reply-To: <260260@nixpkgs.nixlore.dev>
-References: <260260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl: 8.3.0 -> 8.4.0
+Date: Fri, 13 Oct 2023 09:57:42 +0000
+Message-ID: <260378.c1761246397@nixpkgs.nixlore.dev>
+In-Reply-To: <260378@nixpkgs.nixlore.dev>
+References: <260378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260260#issuecomment-1761245216
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260378#issuecomment-1761246397
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.05`, because it was unable to cherry-pick the commit(s).
+This is quite a problem on darwin.  If noone resolves the cascade of breakages by the time Hydra has (darwin?) resources to work on this, I'll revert and take just the patch for now, like on 23.05.  (EDIT: maaaybe a darwin-only revert.)
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-23.05
-git worktree add -d .worktree/backport-260260-to-release-23.05 origin/release-23.05
-cd .worktree/backport-260260-to-release-23.05
-git checkout -b backport-260260-to-release-23.05
-ancref=$(git merge-base 97ec5b4c089d3d6636e2292c3ecf3e24913bb0af 7db983665469498c44803020b521cf6b0bc6e506)
-git cherry-pick -x $ancref..7db983665469498c44803020b521cf6b0bc6e506
-```
+Some discussion was at https://github.com/NixOS/nixpkgs/pull/257792#issuecomment-1761102956
+/cc @NixOS/darwin-maintainers
