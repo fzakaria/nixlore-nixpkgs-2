@@ -1,51 +1,73 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: =?utf-8?q?Felix_Schr=C3=B6ter?= <dev@felschr.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tor-browser: use system install & simplify wrapper
-Date: Fri, 13 Oct 2023 11:37:31 +0000
-Message-ID: <260871@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tor-browser: use copyDesktopItems
+Date: Fri, 13 Oct 2023 11:37:32 +0000
+Message-ID: <260871.patch.5bb8d4a70e86@nixpkgs.nixlore.dev>
+In-Reply-To: <260871@nixpkgs.nixlore.dev>
+References: <260871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260871/commits/5bb8d4a70e8672b9e21b99c1ed7d334be0b4ac70
 X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-The `tor-browser` package uses a complex wrapper around the binary that provides some isolation.
-I want to start a discussion whether this really adds any benefit.
-
-Some downsides of the wrapper:
-- it creates and uses a default profile; other profiles cannot be used (see #243605)
-- it adds quite a bit of complexity
-- the wrapper differs a lot from the simple one in `mullvad-browser`
-
-My suggestion would be to use a system installation (by creating a `system-install` besides the binary) with a simple `makeWrapper` for the `tor-browser` package, which also aligns it even more with the `mullvad-browser` package. If a user really requires more isolation than the default Tor Browser installation, they should probably create their own wrapper. That's just my opinion, though. I'm open to other suggestions.
-
-The Tor Browser directory changes to `~/.tor project/firefox`, which is a breaking change (although most Tor Browser users probably don't mind losing their state).
-
-Fixes #91925, fixes #272670
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260871
-base-commit: 2873a73123077953f3e6f34964466018876d87c4
+ .../browsers/tor-browser/default.nix           | 18 +++++++-----------
+ 1 file changed, 7 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/tor-browser/default.nix b/pkgs/applications/networking/browsers/tor-browser/default.nix
+index 76cdf1c1df5a..bb2c82145e0d 100644
+--- a/pkgs/applications/networking/browsers/tor-browser/default.nix
++++ b/pkgs/applications/networking/browsers/tor-browser/default.nix
+@@ -1,6 +1,7 @@
+ { lib, stdenv
+ , fetchurl
+ , makeDesktopItem
++, copyDesktopItems
+ , writeText
+ , autoPatchelfHook
+ , callPackage
+@@ -149,7 +150,7 @@ stdenv.mkDerivation rec {
+ 
+   src = sources.${stdenv.hostPlatform.system} or (throw "unsupported system: ${stdenv.hostPlatform.system}");
+ 
+-  nativeBuildInputs = [ autoPatchelfHook ];
++  nativeBuildInputs = [ autoPatchelfHook copyDesktopItems ];
+   buildInputs = [
+     gtk3
+     alsa-lib
+@@ -160,15 +161,15 @@ stdenv.mkDerivation rec {
+   preferLocalBuild = true;
+   allowSubstitutes = false;
+ 
+-  desktopItem = makeDesktopItem {
++  desktopItems = [(makeDesktopItem {
+     name = "torbrowser";
+-    exec = "tor-browser";
+-    icon = "torbrowser";
++    exec = "tor-browser %U";
++    icon = "tor-browser";
+     desktopName = "Tor Browser";
+     genericName = "Web Browser";
+     comment = meta.description;
+     categories = [ "Network" "WebBrowser" "Security" ];
+-  };
++  })];
+ 
+   buildPhase = ''
+     runHook preBuild
+@@ -435,12 +436,7 @@ stdenv.mkDerivation rec {
+     mkdir -p $out/share/doc
+     ln -s $TBB_IN_STORE/TorBrowser/Docs $out/share/doc/tor-browser
+ 
+-    # Install .desktop item
+-    mkdir -p $out/share/applications
+-    cp $desktopItem/share/applications"/"* $out/share/applications
+-    sed -i $out/share/applications/torbrowser.desktop \
+-        -e "s,Exec=.*,Exec=$out/bin/tor-browser," \
+-        -e "s,Icon=.*,Icon=tor-browser,"
++    # Install icons
+     for i in 16 32 48 64 128; do
+       mkdir -p $out/share/icons/hicolor/''${i}x''${i}/apps/
+       ln -s $out/share/tor-browser/browser/chrome/icons/default/default$i.png $out/share/icons/hicolor/''${i}x''${i}/apps/tor-browser.png
