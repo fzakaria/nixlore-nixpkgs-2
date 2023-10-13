@@ -1,20 +1,15 @@
-From: "jfvillablanca" <jfvillablanca@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redfishtool: init at 1.1.8
-Date: Fri, 13 Oct 2023 14:55:44 +0000
-Message-ID: <260447.c1761657575@nixpkgs.nixlore.dev>
-In-Reply-To: <260447@nixpkgs.nixlore.dev>
-References: <260447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.packages.ghc96.tls: fix missing LLVM tools on aarch64
+Date: Fri, 13 Oct 2023 15:35:58 +0000
+Message-ID: <260079.c1761717274@nixpkgs.nixlore.dev>
+In-Reply-To: <260079@nixpkgs.nixlore.dev>
+References: <260079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260447#issuecomment-1761657575
-X-GitHub-Login: jfvillablanca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260079#issuecomment-1761717274
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 260447` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- redfishtool
-- redfishtool.dist
+@ofborg build haskell.packages.ghc962.tls
