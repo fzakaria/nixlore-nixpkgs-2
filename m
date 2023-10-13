@@ -1,17 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] foot: 1.15.3 -> 1.16.1
-Date: Fri, 13 Oct 2023 09:54:09 +0000
-Message-ID: <260723.r1676145574@nixpkgs.nixlore.dev>
-In-Reply-To: <260723@nixpkgs.nixlore.dev>
-References: <260723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311: fix cross to/from musl
+Date: Fri, 13 Oct 2023 09:54:14 +0000
+Message-ID: <260641.c1761241728@nixpkgs.nixlore.dev>
+In-Reply-To: <260641@nixpkgs.nixlore.dev>
+References: <260641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260723#pullrequestreview-1676145574
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260641#issuecomment-1761241728
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: alyssais <alyssais@users.noreply.github.com>
+_Uh, not sure how to best dismiss that misleading review of mine._
