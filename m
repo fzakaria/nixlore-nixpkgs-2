@@ -1,51 +1,49 @@
-From: "Morgan Helton" <mhelton@gmail.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chiaki4deck: 1.3.4 -> 1.4.0
-Date: Fri, 13 Oct 2023 22:48:29 +0000
-Message-ID: <260959.patch.3092fe0eed9d@nixpkgs.nixlore.dev>
-In-Reply-To: <260959@nixpkgs.nixlore.dev>
-References: <260959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-23.05] chromium,ungoogled-chromium,chromedriver: 117.0.5938.149 -> 118.0.5993.70
+Date: Fri, 13 Oct 2023 22:52:13 +0000
+Message-ID: <260911.r1677498159@nixpkgs.nixlore.dev>
+In-Reply-To: <260911@nixpkgs.nixlore.dev>
+References: <260911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260959/commits/3092fe0eed9d3405ac9f01fc6e46ea3fbe6c9fd1
-X-GitHub-Login: devusb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260911#pullrequestreview-1677498159
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/chiaki4deck/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/games/chiaki4deck/default.nix b/pkgs/games/chiaki4deck/default.nix
-index 249255950223..850e67eefcef 100644
---- a/pkgs/games/chiaki4deck/default.nix
-+++ b/pkgs/games/chiaki4deck/default.nix
-@@ -15,17 +15,18 @@
- , udev
- , hidapi
- , fftw
-+, speexdsp
- }:
- 
- mkDerivation rec {
-   pname = "chiaki4deck";
--  version = "1.3.4";
-+  version = "1.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "streetpea";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-ayU2mYDpgGMgDK5AI5gwgu6h+YLKPG7P32ECWdL5wA4=";
-+    hash = "sha256-udSGtpBUbxEZU9l+jLmUWJbkaCxKGoPuKAaYVmEEezk=";
-     fetchSubmodules = true;
-   };
- 
-@@ -50,6 +51,7 @@ mkDerivation rec {
-     fftw
-     libevdev
-     udev
-+    speexdsp
-   ];
- 
-   meta = with lib; {
+Result of `nixpkgs-review pr 260911` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  20 packages built:
+
+- chromedriver
+- chromium
+- chromium.sandbox
+- fast-cli
+- google-chrome
+- netflix
+- playwright-test
+- puppeteer-cli
+- python310Packages.pytest-playwright
+- python310Packages.pytest-playwright.dist
+- python311Packages.pytest-playwright
+- python311Packages.pytest-playwright.dist
+- reveal-md
+- selendroid
+- selenium-server-standalone
+- sharedown
+- ungoogled-chromium
+- ungoogled-chromium.sandbox
+- vhs
+- wayback
+
+---
+```
+❯ nix-build -A ungoogled -A stable nixos/tests/chromium.nix 
+/nix/store/q759jdrpbh53ah5da9pb21m964ha69ii-vm-test-run-chromium-ungoogled
+/nix/store/l9bxyvsjhyfk6f8wp1jbsla57cxlx3n6-vm-test-run-chromium-stable
+```
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
