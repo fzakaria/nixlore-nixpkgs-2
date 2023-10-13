@@ -1,40 +1,43 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pythonnet: pin dotnet-sdk to 6
-Date: Fri, 13 Oct 2023 21:24:43 +0000
-Message-ID: <260946.patch.0610f734d6fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] dotnetCorePackages: refactor aliases to microsoft naming scheme
+Date: Fri, 13 Oct 2023 21:24:44 +0000
+Message-ID: <260946.patch.2f2431864e59@nixpkgs.nixlore.dev>
 In-Reply-To: <260946@nixpkgs.nixlore.dev>
 References: <260946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260946/commits/0610f734d6fedb062b21a26751b87a942390b024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260946/commits/2f2431864e598decc027b33b82af5d60bff7ddb7
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pythonnet/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pythonnet/default.nix b/pkgs/development/python-modules/pythonnet/default.nix
-index 3ec700149bed..cc137025c5c5 100644
---- a/pkgs/development/python-modules/pythonnet/default.nix
-+++ b/pkgs/development/python-modules/pythonnet/default.nix
-@@ -4,7 +4,7 @@
- , pytestCheckHook
- , pycparser
- , psutil
--, dotnet-sdk
-+, dotnet-sdk_6
- , buildDotnetModule
- , clr-loader
- , setuptools
-@@ -38,7 +38,7 @@ buildPythonPackage {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ad3a3d781f2f..37a253638224 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -917,9 +917,17 @@ with pkgs;
+   dotnet-aspnetcore_7 = dotnetCorePackages.aspnetcore_7_0;
+   dotnet-aspnetcore_8 = dotnetCorePackages.aspnetcore_8_0;
  
-   nativeBuildInputs = [
-     setuptools
--    dotnet-sdk
-+    dotnet-sdk_6
-   ];
+-  dotnet-sdk = dotnetCorePackages.sdk_6_0;
+-  dotnet-runtime = dotnetCorePackages.runtime_6_0;
+-  dotnet-aspnetcore = dotnetCorePackages.aspnetcore_6_0;
++  dotnet-sdk-lts = dotnetCorePackages.sdk_6_0;
++  dotnet-runtime-lts = dotnetCorePackages.runtime_6_0;
++  dotnet-aspnetcore-lts = dotnetCorePackages.aspnetcore_6_0;
++
++  dotnet-sdk = dotnetCorePackages.sdk_7_0;
++  dotnet-runtime = dotnetCorePackages.runtime_7_0;
++  dotnet-aspnetcore = dotnetCorePackages.aspnetcore_7_0;
++
++  dotnet-sdk-preview = dotnetCorePackages.sdk_8_0;
++  dotnet-runtime-preview = dotnetCorePackages.runtime_8_0;
++  dotnet-aspnetcore-preview = dotnetCorePackages.aspnetcore_8_0;
  
-   propagatedBuildInputs = [
+   buildDotnetModule = callPackage ../build-support/dotnet/build-dotnet-module { };
+   nuget-to-nix = callPackage ../build-support/dotnet/nuget-to-nix { };
