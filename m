@@ -1,17 +1,15 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] check: fix compilation on cross-compiled musl
-Date: Fri, 13 Oct 2023 18:48:54 +0000
-Message-ID: <260675.c1762033325@nixpkgs.nixlore.dev>
+Date: Fri, 13 Oct 2023 18:49:53 +0000
+Message-ID: <260675.c1762034354@nixpkgs.nixlore.dev>
 In-Reply-To: <260675@nixpkgs.nixlore.dev>
 References: <260675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260675#issuecomment-1762033325
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260675#issuecomment-1762034354
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `hardeningDisable = [ "fortify" ];` would probably also be fine
-
-Yup, that seems less hacky as well. I'm still not sure why specifically the static stdenv is detected as non-compliant with the c99 standard.
+It's because of how the fortify hardening is implemented in the fortify-headers for musl.
