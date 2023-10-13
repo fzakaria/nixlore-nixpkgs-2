@@ -1,15 +1,15 @@
-From: "tr3foil" <tr3foil@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Support for building sd-image with a FS other than Ext4
-Date: Wed, 11 Oct 2023 19:41:42 +0000
-Message-ID: <252868.closed.1697053302@nixpkgs.nixlore.dev>
-In-Reply-To: <252868@nixpkgs.nixlore.dev>
-References: <252868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pybind11: work around clang check
+Date: Fri, 13 Oct 2023 13:26:14 +0000
+Message-ID: <253031.c1761518338@nixpkgs.nixlore.dev>
+In-Reply-To: <253031@nixpkgs.nixlore.dev>
+References: <253031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252868
-X-GitHub-Login: tr3foil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253031#issuecomment-1761518338
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+@fridh, @hexa, @jonringer, @tjni, pinging because you're listed as part of the Python team in [team-list.nix](https://github.com/NixOS/nixpkgs/blob/c252527954911c466a66f01412fd459561b080f0/maintainers/team-list.nix). I've raised this PR in #python two times but seemingly gotten no response. The changes touch `mk-python-derivation.nix` so we're looking for acceptance from a Python maintainer.
