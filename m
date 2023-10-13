@@ -1,27 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] guile-lzlib: init at 0.0.2
-Date: Fri, 13 Oct 2023 02:09:04 +0000
-Message-ID: <260446.rc1357673380@nixpkgs.nixlore.dev>
-In-Reply-To: <260446.rc1355988669@nixpkgs.nixlore.dev>
-References: <260446@nixpkgs.nixlore.dev> <260446.rc1355988669@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Ollama (local LLM runner)
+Date: Fri, 13 Oct 2023 02:18:28 +0000
+Message-ID: <260491.c1760664644@nixpkgs.nixlore.dev>
+In-Reply-To: <260491@nixpkgs.nixlore.dev>
+References: <260491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260446#discussion_r1357673380
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260491#issuecomment-1760664644
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gu/guile-lzlib/package.nix b/pkgs/by-name/gu/guile-lzlib/package.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +  # tests fail on darwin
-> +  doCheck = !stdenv.isDarwin;
-> +
-> +  meta = with lib; {
-> +    description = "A GNU Guile library providing bindings to lzlib";
-> +    homepage = "https://notabug.org/guile-lzlib/guile-lzlib";
-> +    license = licenses.gpl3Plus;
-> +    maintainers = with maintainers; [ foo-dogsquared ];
-
-Understood.
+Ollama is already added to [nixpkgs](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/tools/misc/ollama/default.nix#L30).
