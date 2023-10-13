@@ -1,19 +1,19 @@
-From: "hqurve" <hqurve@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openbangla-keyboard: 2.0.0 -> unstable-2023-07-21; add fcitx5 support
-Date: Fri, 13 Oct 2023 13:18:12 +0000
-Message-ID: <258314.r1676488430@nixpkgs.nixlore.dev>
-In-Reply-To: <258314@nixpkgs.nixlore.dev>
-References: <258314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/30] rocm-related: 5.4.X -> 5.7.0
+Date: Fri, 13 Oct 2023 14:41:30 +0000
+Message-ID: <258328.c1761636189@nixpkgs.nixlore.dev>
+In-Reply-To: <258328@nixpkgs.nixlore.dev>
+References: <258328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258314#pullrequestreview-1676488430
-X-GitHub-Login: hqurve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258328#issuecomment-1761636189
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@Madouura We need to remove the warning from the aliases, unfortunately, they're causing all invocations of `nix search` to issue warnings.
 
-I tested the ibus engine and it works
+I apologize for misguiding you, I should've known this would happen.
 
-Reviewed-by: hqurve <hqurve@users.noreply.github.com>
+Let's just leave them as normal aliases, and convert to a throw after the release.
