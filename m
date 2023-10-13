@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] picom-allusive: 0.3.1 -> 0.3.2
-Date: Fri, 13 Oct 2023 14:52:48 +0000
-Message-ID: <260901.patch.9c0df7025531@nixpkgs.nixlore.dev>
-In-Reply-To: <260901@nixpkgs.nixlore.dev>
-References: <260901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] check: fix compilation on cross-compiled musl
+Date: Fri, 13 Oct 2023 14:58:09 +0000
+Message-ID: <260675.c1761661988@nixpkgs.nixlore.dev>
+In-Reply-To: <260675@nixpkgs.nixlore.dev>
+References: <260675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260901/commits/9c0df70255319d49fa5360d5362f5058645ee4d8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260675#issuecomment-1761661988
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/window-managers/picom/picom-allusive.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/window-managers/picom/picom-allusive.nix b/pkgs/applications/window-managers/picom/picom-allusive.nix
-index 820609884d75..a30efaab570f 100644
---- a/pkgs/applications/window-managers/picom/picom-allusive.nix
-+++ b/pkgs/applications/window-managers/picom/picom-allusive.nix
-@@ -2,13 +2,13 @@
- 
- picom.overrideAttrs (oldAttrs: rec {
-   pname = "picom-allusive";
--  version = "0.3.1";
-+  version = "0.3.2";
- 
-   src = fetchFromGitHub {
-     owner = "allusive-dev";
-     repo = "picom-allusive";
-     rev = version;
--    hash = "sha256-lk4Ll0mi9h3BAqwgOzFQw4WYKnSW9XTl3PjoK2E4WKg=";
-+    hash = "sha256-1zWntz2QKp/O9ZuOUZy9NkCNXFsBqRRvcd0SAr+7G/o=";
-   };
- 
-   postInstall = ''
+`hardeningDisable = [ "fortify" ];` would probably also be fine
