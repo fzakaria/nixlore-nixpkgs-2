@@ -1,15 +1,27 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.{jax,jaxlib,jaxlib-bin}: 0.4.17 -> 0.4.18
-Date: Fri, 13 Oct 2023 06:33:31 +0000
-Message-ID: <259744.c1760978415@nixpkgs.nixlore.dev>
-In-Reply-To: <259744@nixpkgs.nixlore.dev>
-References: <259744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uplosi: init at 0.1.1
+Date: Fri, 13 Oct 2023 06:35:22 +0000
+Message-ID: <259947.rc1357824015@nixpkgs.nixlore.dev>
+In-Reply-To: <259947.rc1357548640@nixpkgs.nixlore.dev>
+References: <259947@nixpkgs.nixlore.dev> <259947.rc1357548640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259744#issuecomment-1760978415
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259947#discussion_r1357824015
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking at the diff, it appears that only jaxlib-bin could potentially have switched to using CUDA 12 related stuff. `cudaPackages` has not been changed anywhere... Which jaxlib version are you using?
+> diff --git a/pkgs/by-name/up/uplosi/package.nix b/pkgs/by-name/up/uplosi/package.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +, buildGo121Module
+> +}:
+> +let
+> +  version = "0.1.1";
+> +  pname = "uplosi";
+> +in
+> +buildGo121Module {
+> +  inherit pname version;
+
+Done. Why are we using `rec` if we don't have to? https://nix.dev/recipes/best-practices#recursive-attribute-set-rec
