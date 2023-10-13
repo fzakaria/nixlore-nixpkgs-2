@@ -1,80 +1,60 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] python311Packages.devpi-common: 3.7.2 -> 4.0.0
-Date: Fri, 13 Oct 2023 13:47:18 +0000
-Message-ID: <260895.patch.71fd1bd739cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] devpi-server: refactor
+Date: Fri, 13 Oct 2023 13:47:19 +0000
+Message-ID: <260895.patch.356189a690c6@nixpkgs.nixlore.dev>
 In-Reply-To: <260895@nixpkgs.nixlore.dev>
 References: <260895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260895/commits/71fd1bd739cf34cd2318560177f95aa734d8f5b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260895/commits/356189a690c65e7455a71bf8917964c72f0420f8
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/devpi/devpi/blob/common-4.0.0/common/CHANGELOG
+- add meta.changelog
+- use a new parameter for pyproject
+- add pythonImportsCheck
 ---
- .../python-modules/devpi-common/default.nix   | 22 ++++++-------------
- 1 file changed, 7 insertions(+), 15 deletions(-)
+ pkgs/development/tools/devpi-server/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/devpi-common/default.nix b/pkgs/development/python-modules/devpi-common/default.nix
-index 49f4c004f19f..9204401b3a79 100644
---- a/pkgs/development/python-modules/devpi-common/default.nix
-+++ b/pkgs/development/python-modules/devpi-common/default.nix
-@@ -1,37 +1,35 @@
- { lib, buildPythonPackage, fetchPypi
-+, pythonOlder
- , setuptools
-+, setuptools-changelog-shortener
- , requests
--, py
- , pytestCheckHook
- , lazy
- }:
+diff --git a/pkgs/development/tools/devpi-server/default.nix b/pkgs/development/tools/devpi-server/default.nix
+index f3de63782314..54e571adc098 100644
+--- a/pkgs/development/tools/devpi-server/default.nix
++++ b/pkgs/development/tools/devpi-server/default.nix
+@@ -25,7 +25,7 @@
+ buildPythonApplication rec {
+   pname = "devpi-server";
+   version = "6.7.0";
+-  format = "setuptools";
++  pyproject = true;
  
- buildPythonPackage rec {
-   pname = "devpi-common";
--  version = "3.7.2";
-+  version = "4.0.0";
-   pyproject = true;
+   disabled = isPy27;
  
-+  disabled = pythonOlder "3.7";
+@@ -43,6 +43,10 @@ buildPythonApplication rec {
+       --replace "--flake8" ""
+   '';
+ 
++  nativeBuildInputs = [
++    setuptools
++  ];
 +
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-kHiYknmteenBgce63EpzhGBEUYcQHrDLreZ1k01eRkQ=";
-+    hash = "sha256-N4f43B1Dg1mCnDF3Sj2341vVXNdjlDzF1vn7ORoLWJ8=";
-   };
- 
--  postPatch = ''
--    substituteInPlace tox.ini \
--      --replace "--flake8" ""
--  '';
-   nativeBuildInputs = [
-     setuptools
-+    setuptools-changelog-shortener
-   ];
- 
    propagatedBuildInputs = [
-     requests
--    py
-     lazy
-   ];
+     aiohttp
+     appdirs
+@@ -91,9 +95,14 @@ buildPythonApplication rec {
  
-   nativeCheckInputs = [
--    py
-     pytestCheckHook
-   ];
+   __darwinAllowLocalNetworking = true;
  
-@@ -45,11 +43,5 @@ buildPythonPackage rec {
-     changelog = "https://github.com/devpi/devpi/blob/common-${version}/common/CHANGELOG";
++  pythonImportsCheck = [
++    "devpi_server"
++  ];
++
+   meta = with lib;{
+     homepage = "http://doc.devpi.net";
+     description = "Github-style pypi index server and packaging meta tool";
++    changelog = "https://github.com/devpi/devpi/blob/${src.rev}/server/CHANGELOG";
      license = licenses.mit;
-     maintainers = with maintainers; [ lewo makefu ];
--    # It fails to build because it depends on packaging <22 while we
--    # use packaging >22.
--    # See the following issues for details:
--    # - https://github.com/NixOS/nixpkgs/issues/231346
--    # - https://github.com/devpi/devpi/issues/939
--    broken = true;
+     maintainers = with maintainers; [ makefu ];
    };
- }
