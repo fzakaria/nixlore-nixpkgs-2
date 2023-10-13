@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Tochiaha" <Tochiaha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] matrix-synapse-unwrapped: 1.93.0 -> 1.94.0
-Date: Fri, 13 Oct 2023 02:54:46 +0000
-Message-ID: <260704.c1760686303@nixpkgs.nixlore.dev>
-In-Reply-To: <260704@nixpkgs.nixlore.dev>
-References: <260704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firewalk: init at 5.0
+Date: Fri, 13 Oct 2023 02:55:07 +0000
+Message-ID: <260590.rc1357698323@nixpkgs.nixlore.dev>
+In-Reply-To: <260590.rc1356736565@nixpkgs.nixlore.dev>
+References: <260590@nixpkgs.nixlore.dev> <260590.rc1356736565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260704#issuecomment-1760686303
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260590#discussion_r1357698323
+X-GitHub-Login: Tochiaha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build matrix-synapse
+> diff --git a/pkgs/applications/networking/firewalk/default.nix b/pkgs/applications/networking/firewalk/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +        hash = "sha256-luFTi4DnXbiNDI2uPgbtF4Y9m/SdxQBs+Dfdmck7mFU=";
+> +    };
+> +
+> +    buildInputs = [ libnet libpcap libdnet ];
+> +
+> +    meta = with lib; {
+> +        description = "Gateway ACL scanner";
+> +        homepage = "http://www.packetfactory.net/firewalk";
+
+changes accepted and made.
