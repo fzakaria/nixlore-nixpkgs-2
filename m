@@ -1,33 +1,28 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.stanio: 0.3.0 -> 0.4.0
-Date: Fri, 13 Oct 2023 22:42:11 +0000
-Message-ID: <260925.c1762328211@nixpkgs.nixlore.dev>
-In-Reply-To: <260925@nixpkgs.nixlore.dev>
-References: <260925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openpgl: Fix aarch64 compilation build failure
+Date: Fri, 13 Oct 2023 22:44:06 +0000
+Message-ID: <260926.rc1358922065@nixpkgs.nixlore.dev>
+In-Reply-To: <260926.patch.24a2adf6dcbe@nixpkgs.nixlore.dev>
+References: <260926@nixpkgs.nixlore.dev> <260926.patch.24a2adf6dcbe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260925#issuecomment-1762328211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260926#discussion_r1358922065
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 260925` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/op/openpgl/package.nix b/pkgs/by-name/op/openpgl/package.nix
+> @@ -31,6 +31,10 @@ stdenv.mkDerivation (finalAttrs: {
+>      "-DTBB_ROOT=${tbb.out}"
+>    ];
+>  
+> +  preBuild = lib.optionals stdenv.isAarch64 ''
+> +    NIX_CFLAGS_COMPILE="-flax-vector-conversions $NIX_CFLAGS_COMPILE"
+> +  '';
 
-  4 packages failed to build:
+Does the following work?
 
-- python310Packages.prophet
-- python310Packages.prophet.dist
-- python311Packages.prophet
-- python311Packages.prophet.dist
-
-  8 packages built:
-
-- python310Packages.cmdstanpy
-- python310Packages.cmdstanpy.dist
-- python310Packages.stanio
-- python310Packages.stanio.dist
-- python311Packages.cmdstanpy
-- python311Packages.cmdstanpy.dist
-- python311Packages.stanio
-- python311Packages.stanio.dist
+```suggestion
+  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.isAarch64 "-flax-vector-conversions";
+```
