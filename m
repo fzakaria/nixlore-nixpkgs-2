@@ -1,22 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.{torch,torch-bin}: 2.0.1 -> 2.1.1
-Date: Fri, 13 Oct 2023 06:30:41 +0000
-Message-ID: <259068.rc1357820515@nixpkgs.nixlore.dev>
-In-Reply-To: <259068.rc1357277736@nixpkgs.nixlore.dev>
-References: <259068@nixpkgs.nixlore.dev> <259068.rc1357277736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mkDerivation, bintools-wrapper: move `defaultHardeningFlags` determination to `bintools-wrapper`
+Date: Fri, 13 Oct 2023 08:12:21 +0000
+Message-ID: <259070.c1761094182@nixpkgs.nixlore.dev>
+In-Reply-To: <259070@nixpkgs.nixlore.dev>
+References: <259070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259068#discussion_r1357820515
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259070#issuecomment-1761094182
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/torch/default.nix b/pkgs/development/python-modules/torch/default.nix
-> @@ -307,6 +308,7 @@ in buildPythonPackage rec {
->        cuda_nvrtc.lib
->        cuda_nvtx.dev
->        cuda_nvtx.lib # -llibNVToolsExt
-> +      cudatoolkit
-
-Hmm @SomeoneSerge has previously accomplished some wizardry-level feats getting CMake to play nicely with redist packages. Perhaps he might have some thoughts here?
+https://github.com/NixOS/nixpkgs/pull/92412#discussion_r451063243 - so let's test blas / lapack cross-compile
