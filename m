@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mullvad-browser: 12.5.6 -> 13.0
-Date: Fri, 13 Oct 2023 18:10:30 +0000
-Message-ID: <256935.c1761967236@nixpkgs.nixlore.dev>
-In-Reply-To: <256935@nixpkgs.nixlore.dev>
-References: <256935@nixpkgs.nixlore.dev>
+Subject: Re: A strategy for evolving the `pkgs/by-name` CI checks
+Date: Fri, 13 Oct 2023 21:00:20 +0000
+Message-ID: <256788.c1762216902@nixpkgs.nixlore.dev>
+In-Reply-To: <256788@nixpkgs.nixlore.dev>
+References: <256788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256935#issuecomment-1761967236
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256788#issuecomment-1762216902
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Okay change of plans again, the above is way too messy and doesn't catch everything. Instead I'm thinking now of going for this:
+- Pass both the base branch version and the merged PR version of Nixpkgs to `nixpkgs-check-by-name`
+- The tool fails only if the PR violates any checks that passed on the base branch.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1156
+This way, there will be a gradual migration for every new check, because all new (and updated) PRs won't be able to make it worse.
