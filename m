@@ -1,15 +1,15 @@
-From: "the-furry-hubofeverything" <the-furry-hubofeverything@users.noreply.github.com>
+From: "maxhille" <maxhille@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] blender: implement multiple versions, move to fetchFromGitea
-Date: Fri, 13 Oct 2023 05:25:47 +0000
-Message-ID: <257780.c1760877120@nixpkgs.nixlore.dev>
-In-Reply-To: <257780@nixpkgs.nixlore.dev>
-References: <257780@nixpkgs.nixlore.dev>
+Subject: Re: CVE-2023-5217 (libvpx heap buffer overflow) tracking
+Date: Fri, 13 Oct 2023 06:54:05 +0000
+Message-ID: <258048.c1760999703@nixpkgs.nixlore.dev>
+In-Reply-To: <258048@nixpkgs.nixlore.dev>
+References: <258048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257780#issuecomment-1760877120
-X-GitHub-Login: the-furry-hubofeverything
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258048#issuecomment-1760999703
+X-GitHub-Login: maxhille
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cillianderoiste @veprbl ready for review I think
+@xyzeva `aether` is now removed from `master` by https://github.com/NixOS/nixpkgs/pull/258556
