@@ -1,40 +1,35 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jetbrains.rust-rover: fix version on aarch64-darwin
-Date: Fri, 13 Oct 2023 22:32:05 +0000
-Message-ID: <260956@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jetbrains.rust-rover: fix version on aarch64-darwin
+Date: Fri, 13 Oct 2023 22:32:06 +0000
+Message-ID: <260956.patch.3e5d4f30c5a9@nixpkgs.nixlore.dev>
+In-Reply-To: <260956@nixpkgs.nixlore.dev>
+References: <260956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260956/commits/3e5d4f30c5a9f50eb9a7284f72f9c6f306220122
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Ran the update script and discovered that it is in fact 2023.3 EAP...
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260956
-base-commit: 64449b8cdc6f7263ab768ca21b1d9ca6ef0595bb
+ pkgs/applications/editors/jetbrains/versions.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/jetbrains/versions.json b/pkgs/applications/editors/jetbrains/versions.json
+index aee7d8105793..7e19b333ea46 100644
+--- a/pkgs/applications/editors/jetbrains/versions.json
++++ b/pkgs/applications/editors/jetbrains/versions.json
+@@ -354,10 +354,10 @@
+     "rust-rover": {
+       "update-channel": "RustRover EAP",
+       "url-template": "https://download.jetbrains.com/rustrover/RustRover-{version}-aarch64.dmg",
+-      "version": "2023.2 EAP",
++      "version": "2023.3 EAP",
+       "sha256": "9c4f26089697f6cb394e971dac8ef4fe974b5ecffd63311fcf0be66d4b4aec59",
+       "url": "https://download.jetbrains.com/rustrover/RustRover-233.8264.22-aarch64.dmg",
+-      "build_number": "233.8264.22-aarch64"
++      "build_number": "233.8264.22"
+     },
+     "webstorm": {
+       "update-channel": "WebStorm RELEASE",
