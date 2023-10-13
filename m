@@ -1,30 +1,22 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/prosody: add config check option
-Date: Fri, 13 Oct 2023 11:46:16 +0000
-Message-ID: <260551.rc1358153662@nixpkgs.nixlore.dev>
-In-Reply-To: <260551.rc1358135155@nixpkgs.nixlore.dev>
-References: <260551@nixpkgs.nixlore.dev> <260551.rc1358135155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] castopod: 1.6.4 -> 1.6.5, some fixes
+Date: Fri, 13 Oct 2023 12:09:20 +0000
+Message-ID: <260518.rc1358176657@nixpkgs.nixlore.dev>
+In-Reply-To: <260518.patch.d81df63030fc@nixpkgs.nixlore.dev>
+References: <260518@nixpkgs.nixlore.dev> <260518.patch.d81df63030fc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260551#discussion_r1358153662
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260518#discussion_r1358176657
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/prosody.nix b/nixos/modules/services/networking/prosody.nix
-> @@ -755,106 +840,17 @@ in
-> [...]
-> -          enabled = ${boolToString v.enabled};
-> -          ${ optionalString (v.ssl != null) (createSSLOptsStr v.ssl) }
-> -          ${ v.extraConfig }
-> -        '') cfg.virtualHosts) }
-> -    '';
-> +    environment.etc."prosody/prosody.cfg.lua".source = if cfg.checkConfig then
-> +      pkgs.runCommandLocal "prosody.cfg.lua-checked" {
-> +        nativeBuildInputs = [ cfg.package ];
+> diff --git a/nixos/modules/services/audio/castopod.nix b/nixos/modules/services/audio/castopod.nix
+> @@ -251,6 +249,7 @@ in
+>          extraConfig = ''
+>            try_files $uri $uri/ /index.php?$args;
+>            index index.php index.html;
+> +          client_max_body_size 512M;
 
-- https://github.com/NixOS/nixpkgs/blob/bd1cde45c77891214131cbbea5b1203e485a9d51/nixos/modules/config/nix.nix#L108
-- https://github.com/NixOS/nixpkgs/blob/bd1cde45c77891214131cbbea5b1203e485a9d51/nixos/modules/services/databases/postgresql.nix#L492
-
-here are two examples that come to mind
+Please make this configurable
