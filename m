@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nghttp2: 1.54.0 -> 1.57.0
-Date: Wed, 11 Oct 2023 18:16:15 +0000
-Message-ID: <219712.c1758236272@nixpkgs.nixlore.dev>
+Date: Fri, 13 Oct 2023 08:17:55 +0000
+Message-ID: <219712.merged.1697185075@nixpkgs.nixlore.dev>
 In-Reply-To: <219712@nixpkgs.nixlore.dev>
 References: <219712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219712#issuecomment-1758236272
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219712
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm confused over the status of this. Feels like we should get this sorted out before 23.11.
+Merged into staging-next as 667dcd799d670e99ba4dd0e264885a01db9a758f.
