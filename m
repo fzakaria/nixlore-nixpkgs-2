@@ -1,17 +1,17 @@
-From: "StefanSchroeder" <StefanSchroeder@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] ttfsample: init at 0.3.0
-Date: Thu, 12 Oct 2023 21:04:42 +0000
-Message-ID: <234661.c1760364161@nixpkgs.nixlore.dev>
-In-Reply-To: <234661@nixpkgs.nixlore.dev>
-References: <234661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] codeium: init at 1.2.26
+Date: Fri, 13 Oct 2023 22:40:01 +0000
+Message-ID: <234808.c1762326986@nixpkgs.nixlore.dev>
+In-Reply-To: <234808@nixpkgs.nixlore.dev>
+References: <234808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234661#issuecomment-1760364161
-X-GitHub-Login: StefanSchroeder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234808#issuecomment-1762326986
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I performed the rebase now as suggested to split the commit for the maintainer-list.
+Merge conflict, please rebase...
 
-@proofconstruction
+@teto would you like to pick it up?
