@@ -1,24 +1,19 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.hglib: remove
-Date: Fri, 13 Oct 2023 09:32:11 +0000
-Message-ID: <260849.c1761211945@nixpkgs.nixlore.dev>
-In-Reply-To: <260849@nixpkgs.nixlore.dev>
-References: <260849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311: fix cross to/from musl
+Date: Fri, 13 Oct 2023 09:33:37 +0000
+Message-ID: <260641.r1676112178@nixpkgs.nixlore.dev>
+In-Reply-To: <260641@nixpkgs.nixlore.dev>
+References: <260641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260849#issuecomment-1761211945
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260641#pullrequestreview-1676112178
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 260849` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  6 packages built:
+The patch itself is difficult to review, but as long as it's a backport of changes that have been made upstream…
 
-- powerline (python310Packages.powerline)
-- powerline.dist (python310Packages.powerline.dist)
-- python311Packages.powerline
-- python311Packages.powerline.dist
-- sourcehut.hgsrht
-- sourcehut.hgsrht.dist
+Reviewed-by: alyssais <alyssais@users.noreply.github.com>
