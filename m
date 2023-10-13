@@ -1,15 +1,28 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picom-allusive: 0.3.1 -> 0.3.2
-Date: Fri, 13 Oct 2023 11:08:11 +0000
-Message-ID: <260825.c1761334006@nixpkgs.nixlore.dev>
-In-Reply-To: <260825@nixpkgs.nixlore.dev>
-References: <260825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.dvc: fix hash
+Date: Fri, 13 Oct 2023 11:10:46 +0000
+Message-ID: <260866.c1761337204@nixpkgs.nixlore.dev>
+In-Reply-To: <260866@nixpkgs.nixlore.dev>
+References: <260866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260825#issuecomment-1761334006
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260866#issuecomment-1761337204
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it's just super slow likely
+Result of `nixpkgs-review pr 260866` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  10 packages built:
+
+- dvc (python310Packages.dvc)
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- dvc.dist (python310Packages.dvc.dist)
+- python310Packages.dvclive
+- python310Packages.dvclive.dist
+- python311Packages.dvc
+- python311Packages.dvc.dist
+- python311Packages.dvclive
+- python311Packages.dvclive.dist
