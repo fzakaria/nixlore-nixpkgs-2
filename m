@@ -1,24 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] soundfont-arachno: init at 1.0
-Date: Fri, 13 Oct 2023 13:02:15 +0000
-Message-ID: <258963.r1676355097@nixpkgs.nixlore.dev>
-In-Reply-To: <258963@nixpkgs.nixlore.dev>
-References: <258963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unison-fsmonitor: init at 0.3.3
+Date: Fri, 13 Oct 2023 13:27:29 +0000
+Message-ID: <258773.c1761520123@nixpkgs.nixlore.dev>
+In-Reply-To: <258773@nixpkgs.nixlore.dev>
+References: <258773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258963#pullrequestreview-1676355097
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258773#issuecomment-1761520123
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Just a few nits.
-
-Also, please rebase your commits so that the commit log looks somewhat like this:
-
-```
-maintainers: add mrtnvgr
-soundfont-arachno: init at 1.0
-```
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2760
