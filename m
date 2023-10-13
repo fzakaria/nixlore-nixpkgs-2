@@ -1,31 +1,44 @@
 From: "Nicolas Pouillard" <nicolas.pouillard@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] haskell.packages.ghc96.warp_3_3_29: update exception from warp_3_3_28
-Date: Fri, 13 Oct 2023 20:42:43 +0000
-Message-ID: <260939.patch.91c6034e2bb7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] haskell.packages.ghc96.servant: 0.20 -> 0.20.1
+Date: Fri, 13 Oct 2023 20:42:44 +0000
+Message-ID: <260939.patch.c49f4c784c21@nixpkgs.nixlore.dev>
 In-Reply-To: <260939@nixpkgs.nixlore.dev>
 References: <260939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260939/commits/91c6034e2bb744c3da9f0628c843cc11385bf7fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260939/commits/c49f4c784c21883f1b4370bf4c3dc7bf9a71651d
 X-GitHub-Login: np
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../development/haskell-modules/configuration-ghc-9.6.x.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
-index a44b3e79a23d..f6265fefb5db 100644
+index f6265fefb5db..27b955e6efe8 100644
 --- a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
 +++ b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
-@@ -262,7 +262,7 @@ self: super: {
-   }) super.ConfigFile;
+@@ -171,18 +171,18 @@ self: super: {
+   stylish-haskell = super.stylish-haskell_0_14_5_0;
  
-   # The curl executable is required for withApplication tests.
--  warp_3_3_28 = addTestToolDepend pkgs.curl super.warp_3_3_28;
-+  warp_3_3_29 = addTestToolDepend pkgs.curl super.warp_3_3_29;
+   # Newer version of servant required for GHC 9.6
+-  servant = self.servant_0_20;
++  servant = self.servant_0_20_1;
+   servant-server = self.servant-server_0_20;
+   servant-client = self.servant-client_0_20;
+   servant-client-core = self.servant-client-core_0_20;
+-  # Select versions compatible with servant_0_20
++  # Select versions compatible with servant_0_20_1
+   servant-docs = self.servant-docs_0_13;
+   servant-swagger = self.servant-swagger_1_2;
+   # Jailbreaks for servant <0.20
+   servant-lucid = doJailbreak super.servant-lucid;
  
-   # The NCG backend for aarch64 generates invalid jumps in some situations,
-   # the workaround on 9.6 is to revert to the LLVM backend (which is used
+   # Jailbreak strict upper bounds: http-api-data <0.6
+-  servant_0_20 = doJailbreak super.servant_0_20;
++  servant_0_20_1 = doJailbreak super.servant_0_20_1;
+   servant-server_0_20 = doJailbreak super.servant-server_0_20;
+   servant-client_0_20 = doJailbreak super.servant-client_0_20;
+   servant-client-core_0_20 = doJailbreak super.servant-client-core_0_20;
