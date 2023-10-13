@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.packages.ghc96.tls: fix missing LLVM tools on aarch64
-Date: Fri, 13 Oct 2023 15:35:58 +0000
-Message-ID: <260079.c1761717274@nixpkgs.nixlore.dev>
-In-Reply-To: <260079@nixpkgs.nixlore.dev>
-References: <260079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.xfce: Extend the test
+Date: Fri, 13 Oct 2023 15:36:45 +0000
+Message-ID: <260479.merged.1697211405@nixpkgs.nixlore.dev>
+In-Reply-To: <260479@nixpkgs.nixlore.dev>
+References: <260479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260079#issuecomment-1761717274
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260479
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build haskell.packages.ghc962.tls
+Merged into master as 3eb6ccb947210f1bcd55efe1f5e68df75b8f53f7.
