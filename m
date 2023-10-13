@@ -1,15 +1,17 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coolercontrol: init at 1.1.1
-Date: Fri, 13 Oct 2023 12:23:49 +0000
-Message-ID: <248972.c1761429824@nixpkgs.nixlore.dev>
-In-Reply-To: <248972@nixpkgs.nixlore.dev>
-References: <248972@nixpkgs.nixlore.dev>
+Subject: Re: substitute* should fail when `--replace` fails
+Date: Fri, 13 Oct 2023 15:52:27 +0000
+Message-ID: <248565.c1761740152@nixpkgs.nixlore.dev>
+In-Reply-To: <248565@nixpkgs.nixlore.dev>
+References: <248565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248972#issuecomment-1761429824
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248565#issuecomment-1761740152
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you update this to [0.17.1](https://gitlab.com/coolercontrol/coolercontrol/-/tags/0.17.1)?
+> I think `--fail` and `--quiet` would be good flags.
+
+In the PR above, i opted to deprecate `--replace` in favor of `--replace-fail` `--replace-warn` and `--replace-quiet`, since a `--fail`  and `--quiet` would not affect `--subst-var` and `--subst-var-by`.
