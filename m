@@ -1,26 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tkdiff: init at 5.6
-Date: Fri, 13 Oct 2023 03:42:21 +0000
-Message-ID: <259340.rc1357723642@nixpkgs.nixlore.dev>
-In-Reply-To: <259340.rc1357525224@nixpkgs.nixlore.dev>
-References: <259340@nixpkgs.nixlore.dev> <259340.rc1357525224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.{torch,torch-bin}: 2.0.1 -> 2.1.1
+Date: Fri, 13 Oct 2023 06:29:17 +0000
+Message-ID: <259068.rc1357819492@nixpkgs.nixlore.dev>
+In-Reply-To: <259068.rc1357279490@nixpkgs.nixlore.dev>
+References: <259068@nixpkgs.nixlore.dev> <259068.rc1357279490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259340#discussion_r1357723642
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259068#discussion_r1357819492
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tk/tkdiff/package.nix b/pkgs/by-name/tk/tkdiff/package.nix
-> @@ -0,0 +1,40 @@
-> +{ diffutils, fetchurl, lib, makeBinaryWrapper, stdenv, tk, unzip }:
-> +
-> +stdenv.mkDerivation {
-> +  pname = "tkdiff";
-> +  version = "5.6-r189";
-> +
-> +  src = fetchurl {
-> +    # 5.6 + fix to make "tkdiff /dev/null file" work again.
+> diff --git a/pkgs/development/python-modules/torchvision/default.nix b/pkgs/development/python-modules/torchvision/default.nix
+> @@ -49,14 +49,30 @@ buildPythonPackage {
+> [...]
+>  
+> -  propagatedBuildInputs = [ numpy pillow torch scipy ];
+> +  propagatedBuildInputs = [
+> +    numpy
+> +    pillow
+> +    torch
+> +    scipy
+> +  ];
 
-thanks! I changed version -> `5.6-patch-189`, do you have a better suggestion? changed to download stable release and apply the patch.
+yeah i say let's prefer to keep the git blame clean
