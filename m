@@ -1,57 +1,41 @@
-From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/53] uplosi: init at 0.1.1
-Date: Fri, 13 Oct 2023 15:15:45 +0000
-Message-ID: <260905.patch.09c787743e6d@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/53] python311Packages.pylgnetcast: 0.3.7 -> 0.3.8
+Date: Fri, 13 Oct 2023 15:15:46 +0000
+Message-ID: <260905.patch.f4fe1c2dbca6@nixpkgs.nixlore.dev>
 In-Reply-To: <260905@nixpkgs.nixlore.dev>
 References: <260905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260905/commits/09c787743e6da689494091e071d1fc719d15f2a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260905/commits/f4fe1c2dbca6ee1f74782694868668ecf18d8500
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
+Diff: https://github.com/Drafteed/python-lgnetcast/compare/v0.3.7...v0.3.8
 ---
- pkgs/by-name/up/uplosi/package.nix | 31 ++++++++++++++++++++++++++++++
- 1 file changed, 31 insertions(+)
- create mode 100644 pkgs/by-name/up/uplosi/package.nix
+ pkgs/development/python-modules/pylgnetcast/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/up/uplosi/package.nix b/pkgs/by-name/up/uplosi/package.nix
-new file mode 100644
-index 000000000000..e67383571f57
---- /dev/null
-+++ b/pkgs/by-name/up/uplosi/package.nix
-@@ -0,0 +1,31 @@
-+{ lib
-+, fetchFromGitHub
-+, buildGo121Module
-+}:
-+buildGo121Module rec {
-+  pname = "uplosi";
-+  version = "0.1.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "edgelesssys";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-YhB0kx/rbHMHSPC2zWcBY7bD677btSCyPEgWY7yuxC4=";
-+  };
-+
-+  vendorHash = "sha256-3WLDmw2rhmjrKJ8QXtARS9p8qFx17iwUnljwoUep2uc=";
-+
-+  CGO_ENABLED = "0";
-+  ldflags = [ "-s" "-w" "-buildid=" "-X main.version=${version}" ];
-+  flags = [ "-trimpath" ];
-+
-+  meta = with lib; {
-+    description = "Upload OS images to cloud provider";
-+    homepage = "https://github.com/edgelesssys/uplosi";
-+    changelog = "https://github.com/edgelesssys/uplosi/releases/tag/v${version}";
-+    license = licenses.asl20;
-+    mainProgram = "uplosi";
-+    maintainers = with maintainers; [ katexochen malt3 ];
-+    platforms = platforms.unix;
-+  };
-+}
+diff --git a/pkgs/development/python-modules/pylgnetcast/default.nix b/pkgs/development/python-modules/pylgnetcast/default.nix
+index 51e3dfdab28f..ef4ebf75549d 100644
+--- a/pkgs/development/python-modules/pylgnetcast/default.nix
++++ b/pkgs/development/python-modules/pylgnetcast/default.nix
+@@ -7,7 +7,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "pylgnetcast";
+-  version = "0.3.7";
++  version = "0.3.8";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.6";
+@@ -16,7 +16,7 @@ buildPythonPackage rec {
+     owner = "Drafteed";
+     repo = "python-lgnetcast";
+     rev = "v${version}";
+-    sha256 = "0pmz52k2sfxj5x2wcwdjks2lqh1gb5zfrjgc6xij8jal4l9xd2dz";
++    sha256 = "sha256-UxZ4XM7n0Ryd4D967fXPTA4sqTrZwS8Tj/Q8kNGdk8Q=";
+   };
+ 
+   propagatedBuildInputs = [
