@@ -1,48 +1,302 @@
-From: "lunik1" <lunik1@users.noreply.github.com>
+From: "lunik1" <ch.gpg@themaw.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/inadyn: init
-Date: Fri, 13 Oct 2023 23:03:21 +0000
-Message-ID: <260962@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/inadyn: init
+Date: Fri, 13 Oct 2023 23:03:22 +0000
+Message-ID: <260962.patch.121490461b1c@nixpkgs.nixlore.dev>
+In-Reply-To: <260962@nixpkgs.nixlore.dev>
+References: <260962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260962/commits/121490461b1c4228bdb2e315e77c1e14a57dc653
 X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds a NixOS module for `inadyn`.
-
-`inadyn` does not use a standard configuration file format, so some custom logic is needed to render nix options into a configuration file. Every current option should be correctly handled.
-
-Rather than running as a daemon, `inadyn` is used in one-shot mode at user-defined intervals, as it will be idle most of the time. The default interval is set to every minute, which is the case when using daemon-mode. I have also tried to harden the service as much as I can.
-
-I have tested this successfully with my personal simple `inadyn` configuration, but would appreciate it if other users can confirm this module works for them.
-
-Closes #242330, and if merged before 23.11 stable NixOS users shouldn't be without a dyanamic dns client :partying_face:
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260962
-base-commit: dbe5775901382086375f0a94cb43fdf4a36ed48c
+ .../manual/release-notes/rl-2405.section.md   |   2 +
+ nixos/modules/module-list.nix                 |   1 +
+ nixos/modules/services/networking/inadyn.nix  | 250 ++++++++++++++++++
+ 3 files changed, 253 insertions(+)
+ create mode 100644 nixos/modules/services/networking/inadyn.nix
+
+diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+index 06d6ebbd2b0a..610a42f273f4 100644
+--- a/nixos/doc/manual/release-notes/rl-2405.section.md
++++ b/nixos/doc/manual/release-notes/rl-2405.section.md
+@@ -122,6 +122,8 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
+ 
+ - [microsocks](https://github.com/rofl0r/microsocks), a tiny, portable SOCKS5 server with very moderate resource usage. Available as [services.microsocks]($opt-services-microsocks.enable).
+ 
++- [inadyn](https://github.com/troglobit/inadyn), a Dynamic DNS client with built-in support for multiple providers. Available as [services.inadyn](#opt-services.inadyn.enable).
++
+ - [Clevis](https://github.com/latchset/clevis), a pluggable framework for automated decryption, used to unlock encrypted devices in initrd. Available as [boot.initrd.clevis.enable](#opt-boot.initrd.clevis.enable).
+ 
+ - [fritz-exporter](https://github.com/pdreker/fritz_exporter), a Prometheus exporter for extracting metrics from [FRITZ!](https://avm.de/produkte/) devices. Available as [services.prometheus.exporters.fritz](#opt-services.prometheus.exporters.fritz.enable).
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 0a15360f6ea5..b89cb5a44742 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -998,6 +998,7 @@
+   ./services/networking/icecream/daemon.nix
+   ./services/networking/icecream/scheduler.nix
+   ./services/networking/imaginary.nix
++  ./services/networking/inadyn.nix
+   ./services/networking/inspircd.nix
+   ./services/networking/iodine.nix
+   ./services/networking/iperf3.nix
+diff --git a/nixos/modules/services/networking/inadyn.nix b/nixos/modules/services/networking/inadyn.nix
+new file mode 100644
+index 000000000000..5af1ec9c91ef
+--- /dev/null
++++ b/nixos/modules/services/networking/inadyn.nix
+@@ -0,0 +1,250 @@
++{ config, lib, pkgs, ... }:
++
++with lib;
++
++let
++  cfg = config.services.inadyn;
++
++  # check if a value of an attrset is not null or an empty collection
++  nonEmptyValue = _: v: v != null && v != [ ] && v != { };
++
++  renderOption = k: v:
++    if builtins.elem k [ "provider" "custom" ] then
++      lib.concatStringsSep "\n"
++        (mapAttrsToList
++          (name: config: ''
++            ${k} ${name} {
++                ${lib.concatStringsSep "\n    " (mapAttrsToList renderOption (filterAttrs nonEmptyValue config))}
++            }'')
++          v)
++    else if k == "include" then
++      "${k}(\"${v}\")"
++    else if k == "hostname" && builtins.isList v then
++      "${k} = { ${builtins.concatStringsSep ", " (map (s: "\"${s}\"") v)} }"
++    else if builtins.isBool v then
++      "${k} = ${boolToString v}"
++    else if builtins.isString v then
++      "${k} = \"${v}\""
++    else
++      "${k} = ${toString v}";
++
++  configFile' = pkgs.writeText "inadyn.conf"
++    ''
++      # This file was generated by nix
++      # do not edit
++
++      ${(lib.concatStringsSep "\n" (mapAttrsToList renderOption (filterAttrs nonEmptyValue cfg.settings)))}
++    '';
++
++  configFile = if (cfg.configFile != null) then cfg.configFile else configFile';
++in
++{
++  options.services.inadyn = with types;
++    let
++      providerOptions =
++        {
++          include = mkOption {
++            default = null;
++            description = mdDoc "File to include additional settings for this provider from.";
++            type = nullOr path;
++          };
++          ssl = mkOption {
++            default = true;
++            description = mdDoc "Whether to use HTTPS for this DDNS provider.";
++            type = bool;
++          };
++          username = mkOption {
++            default = null;
++            description = mdDoc "Username for this DDNS provider.";
++            type = nullOr str;
++          };
++          password = mkOption {
++            default = null;
++            description = mdDoc ''
++              Password for this DDNS provider.
++
++              WARNING: This will be world-readable in the nix store.
++              To store credentials securely, use the `include` or `configFile` options.
++            '';
++            type = nullOr str;
++          };
++          hostname = mkOption {
++            default = "*";
++            example = "your.cool-domain.com";
++            description = mdDoc "Hostname alias(es).";
++            type = either str (listOf str);
++          };
++        };
++    in
++    {
++      enable = mkEnableOption (mdDoc ''
++        synchronise your machine's IP address with a dynamic DNS provider using inadyn
++      '');
++      user = mkOption {
++        default = "inadyn";
++        type = types.str;
++        description = lib.mdDoc ''
++          User account under which inadyn runs.
++
++          ::: {.note}
++          If left as the default value this user will automatically be created
++          on system activation, otherwise you are responsible for
++          ensuring the user exists before the inadyn service starts.
++          :::
++        '';
++      };
++      group = mkOption {
++        default = "inadyn";
++        type = types.str;
++        description = lib.mdDoc ''
++          Group account under which inadyn runs.
++
++          ::: {.note}
++          If left as the default value this user will automatically be created
++          on system activation, otherwise you are responsible for
++          ensuring the user exists before the inadyn service starts.
++          :::
++        '';
++      };
++      interval = mkOption {
++        default = "*-*-* *:*:00";
++        description = mdDoc ''
++          How often to check the current IP.
++          Uses the format described in {manpage}`systemd.time(7)`";
++        '';
++        type = str;
++      };
++      logLevel = lib.mkOption {
++        type = lib.types.enum [ "none" "err" "warning" "info" "notice" "debug" ];
++        default = "notice";
++        description = lib.mdDoc "Set inadyn's log level.";
++      };
++      settings = mkOption {
++        default = { };
++        description = "See `inadyn.conf (5)`";
++        type = submodule {
++          freeformType = attrs;
++          options = {
++            allow-ipv6 = mkOption {
++              default = config.networking.enableIPv6;
++              defaultText = "`config.networking.enableIPv6`";
++              description = mdDoc "Whether to get IPv6 addresses from interfaces.";
++              type = bool;
++            };
++            forced-update = mkOption {
++              default = 2592000;
++              description = mdDoc "Duration (in seconds) after which an update is forced.";
++              type = ints.positive;
++            };
++            provider = mkOption {
++              default = { };
++              description = mdDoc ''
++                Settings for DDNS providers built-in to inadyn.
++
++                For a list of built-in providers, see `inadyn.conf (5)`.
++              '';
++              type = attrsOf (submodule {
++                freeformType = attrs;
++                options = providerOptions;
++              });
++            };
++            custom = mkOption {
++              default = { };
++              description = mdDoc ''
++                Settings for custom DNS providers.
++              '';
++              type = attrsOf (submodule {
++                freeformType = attrs;
++                options = providerOptions // {
++                  ddns-server = mkOption {
++                    description = mdDoc "DDNS server name.";
++                    type = str;
++                  };
++                  ddns-path = mkOption {
++                    description = mdDoc ''
++                      DDNS server path.
++
++                      See `inadnyn.conf (5)` for a list for format specifiers that can be used.
++                    '';
++                    example = "/update?user=%u&password=%p&domain=%h&myip=%i";
++                    type = str;
++                  };
++                };
++              });
++            };
++          };
++        };
++      };
++      configFile = mkOption {
++        default = null;
++        description = mdDoc ''
++          Configuration file for inadyn.
++
++          Setting this will override all other configuration options.
++
++          Passed to the inadyn service using LoadCredential.
++        '';
++        type = nullOr path;
++      };
++    };
++
++  config = lib.mkIf cfg.enable {
++    systemd = {
++      services.inadyn = {
++        description = "Update nameservers using inadyn";
++        documentation = [
++          "man:inadyn"
++          "man:inadyn.conf"
++          "file:${pkgs.inadyn}/share/doc/inadyn/README.md"
++        ];
++        requires = [ "network-online.target" ];
++        wantedBy = [ "multi-user.target" ];
++        startAt = cfg.interval;
++        serviceConfig = {
++          Type = "oneshot";
++          ExecStart = ''${lib.getExe pkgs.inadyn} -f ${configFile} --cache-dir ''${CACHE_DIRECTORY}/inadyn -1 --foreground -l ${cfg.logLevel}'';
++          LoadCredential = "config:${configFile}";
++          CacheDirectory = "inadyn";
++
++          User = cfg.user;
++          Group = cfg.group;
++          UMask = "0177";
++          LockPersonality = true;
++          MemoryDenyWriteExecute = true;
++          RestrictAddressFamilies = "AF_INET AF_INET6 AF_NETLINK";
++          NoNewPrivileges = true;
++          PrivateDevices = true;
++          PrivateTmp = true;
++          PrivateUsers = true;
++          ProtectSystem = "strict";
++          ProtectProc = "invisible";
++          ProtectHome = true;
++          ProtectClock = true;
++          ProtectControlGroups = true;
++          ProtectHostname = true;
++          ProtectKernelLogs = true;
++          ProtectKernelModules = true;
++          ProtectKernelTunables = true;
++          RestrictNamespaces = true;
++          RestrictRealtime = true;
++          RestrictSUIDSGID = true;
++          SystemCallArchitectures = "native";
++          SystemCallErrorNumber = "EPERM";
++          SystemCallFilter = "@system-service";
++          CapabilityBoundingSet = "";
++        };
++      };
++
++      timers.inadyn.timerConfig.Persistent = true;
++    };
++
++    users.users.inadyn = mkIf (cfg.user == "inadyn") {
++      group = cfg.group;
++      isSystemUser = true;
++    };
++
++    users.groups = mkIf (cfg.group == "inadyn") {
++      inadyn = { };
++    };
++  };
++}
