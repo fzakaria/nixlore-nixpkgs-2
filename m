@@ -1,39 +1,57 @@
-From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] linux/hardened/patches/6.5: 6.5.6-hardened1 -> 6.5.7-hardened1
-Date: Fri, 13 Oct 2023 00:40:10 +0000
-Message-ID: <260797.patch.aa33d84ccded@nixpkgs.nixlore.dev>
-In-Reply-To: <260797@nixpkgs.nixlore.dev>
-References: <260797@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_mutter,_gnome-shell:_44.4_=E2=86=92_44.5?=
+Date: Fri, 13 Oct 2023 00:49:33 +0000
+Message-ID: <260692.c1760600208@nixpkgs.nixlore.dev>
+In-Reply-To: <260692@nixpkgs.nixlore.dev>
+References: <260692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260797/commits/aa33d84ccded9d132a50542df67dbb91db54895c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260692#issuecomment-1760600208
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/hardened/patches.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Result of `nixpkgs-review pr 260692` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-index 2cb388108cca..4539d639b499 100644
---- a/pkgs/os-specific/linux/kernel/hardened/patches.json
-+++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
-@@ -62,11 +62,11 @@
-     "6.5": {
-         "patch": {
-             "extra": "-hardened1",
--            "name": "linux-hardened-6.5.6-hardened1.patch",
--            "sha256": "12xvphbs2i9a262117lfxs9gz0ckfspdv74y5jjkjbmw5gx26fgg",
--            "url": "https://github.com/anthraxx/linux-hardened/releases/download/6.5.6-hardened1/linux-hardened-6.5.6-hardened1.patch"
-+            "name": "linux-hardened-6.5.7-hardened1.patch",
-+            "sha256": "0l0psja9zaw8b1bqw19nf1pjf4syxzh0gqjrfppyv40wbf5lsgjn",
-+            "url": "https://github.com/anthraxx/linux-hardened/releases/download/6.5.7-hardened1/linux-hardened-6.5.7-hardened1.patch"
-         },
--        "sha256": "1xnjjm50ks18ifrp36md2p2xca4lw160y57j9p152w2l2i16vqvq",
--        "version": "6.5.6"
-+        "sha256": "135v3y2vgc83dca4xi7q52wqi4dkfal74k1y73jwzj85h12fl28d",
-+        "version": "6.5.7"
-     }
- }
+  1 package marked as broken and skipped:
+
+- gnomeExtensions.easyScreenCast
+
+  35 packages built:
+
+- adapta-gtk-theme
+- arc-theme
+- ayu-theme-gtk
+- cinnamon.cinnamon-gsettings-overrides
+- equilux-theme
+- gnome-browser-connector
+- gnome.gnome-control-center
+- gnome.gnome-control-center.debug
+- gnome.gnome-session
+- gnome.gnome-session.debug
+- gnome.gnome-session.sessions
+- gnome.gnome-shell
+- gnome.gnome-shell.debug
+- gnome.gnome-shell.devdoc
+- gnome.gnome-terminal
+- gnome.gnome-tweaks
+- gnome.gpaste
+- gnome.mutter
+- gnome.mutter.debug
+- gnome.mutter.dev
+- gnome.mutter.devdoc
+- gnome.mutter.man
+- gnome.nixos-gsettings-overrides
+- gnomeExtensions.gsconnect
+- gnomeExtensions.gsconnect.installedTests
+- gnomeExtensions.system-monitor
+- lounge-gtk-theme
+- materia-theme
+- mojave-gtk-theme
+- pantheon.elementary-session-settings
+- phoc
+- phosh
+- phosh-mobile-settings
+- vimix-gtk-themes
+- whitesur-gtk-theme
