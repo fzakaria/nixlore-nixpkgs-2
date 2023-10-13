@@ -1,17 +1,19 @@
-From: "massix" <massix@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] onedriver: init at 0.13.0-2
-Date: Fri, 13 Oct 2023 08:36:45 +0000
-Message-ID: <259753.rc1357957168@nixpkgs.nixlore.dev>
-In-Reply-To: <259753.rc1357086819@nixpkgs.nixlore.dev>
-References: <259753@nixpkgs.nixlore.dev> <259753.rc1357086819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nextcloud: 27.1.0 -> 27.1.2, update nginx, drop nextcloud25
+Date: Fri, 13 Oct 2023 08:39:07 +0000
+Message-ID: <259967.r1676007246@nixpkgs.nixlore.dev>
+In-Reply-To: <259967@nixpkgs.nixlore.dev>
+References: <259967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259753#discussion_r1357957168
-X-GitHub-Login: massix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259967#pullrequestreview-1676007246
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/onedriver/default.nix b/pkgs/applications/networking/onedriver/default.nix
+Approved.
 
-Well, `onedriver` is not a sync client per-se, it's more of a wrapper of the Graph REST APIs proposed by Microsoft in order to emulate the behavior of the real OneDrive client on Windows (the most notable difference between `onedriver` and `onedrive` is the On-Demand Files).
+Works as expected, plz merge
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
