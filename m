@@ -1,41 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/53] postgresql11JitPackages.tds_fdw: unstable-2023-07-20 -> unstable-2023-09-28
-Date: Fri, 13 Oct 2023 15:16:04 +0000
-Message-ID: <260905.patch.14b3ce796293@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/53] postgresqlPackages.timescaledb: 2.12.0 -> 2.12.1
+Date: Fri, 13 Oct 2023 15:16:05 +0000
+Message-ID: <260905.patch.056762bb143e@nixpkgs.nixlore.dev>
 In-Reply-To: <260905@nixpkgs.nixlore.dev>
 References: <260905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260905/commits/14b3ce796293b9276d5228180b5dc26d5214d91e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260905/commits/056762bb143ee5629cfc397d38611a488af79884
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/timescale/timescaledb/compare/2.12.0...2.12.1
+
+Changelog: https://github.com/timescale/timescaledb/blob/2.12.1/CHANGELOG.md
 ---
- pkgs/servers/sql/postgresql/ext/tds_fdw.nix | 6 +++---
+ pkgs/servers/sql/postgresql/ext/timescaledb.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/sql/postgresql/ext/tds_fdw.nix b/pkgs/servers/sql/postgresql/ext/tds_fdw.nix
-index e84f8792e10e..7eec155435a2 100644
---- a/pkgs/servers/sql/postgresql/ext/tds_fdw.nix
-+++ b/pkgs/servers/sql/postgresql/ext/tds_fdw.nix
-@@ -3,15 +3,15 @@
+diff --git a/pkgs/servers/sql/postgresql/ext/timescaledb.nix b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
+index 863e22f18b50..efe3c431dca0 100644
+--- a/pkgs/servers/sql/postgresql/ext/timescaledb.nix
++++ b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
+@@ -2,7 +2,7 @@
+ 
  stdenv.mkDerivation rec {
-   pname = "tds_fdw";
-   # Move to stable version when it's released.
--  version = "unstable-2023-07-20";
-+  version = "unstable-2023-09-28";
+   pname = "timescaledb${lib.optionalString (!enableUnfree) "-apache"}";
+-  version = "2.12.0";
++  version = "2.12.1";
  
-   buildInputs = [ postgresql freetds ];
- 
-   src = fetchFromGitHub {
-     owner  = "tds-fdw";
-     repo   = "tds_fdw";
--    rev    = "2323efe2007d012b043fe91ea97a736b85eddce3";
--    hash   = "sha256-QdIQVQvOIY8dPi5KcbPQ/9crtD59hXstKOkHRfM1kNI=";
-+    rev    = "22ee5d3f46909b35efb2600b44ec19a35179630e";
-+    hash   = "sha256-MmaLN1OWUJMWJhPUXBevSyBmMgZqeEFPGuxuLPSp4Pk=";
+   nativeBuildInputs = [ cmake ];
+   buildInputs = [ postgresql openssl libkrb5 ];
+@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
+     owner = "timescale";
+     repo = "timescaledb";
+     rev = version;
+-    sha256 = "sha256-e4Sq5VzX5YPiFzG4T8OcCqzgxaWsyVeB21GAKl0aPDk=";
++    hash = "sha256-vl9DTbmRMs+2kpcCm7hY9Xd356bo2TlMzH4zWc6r8mQ=";
    };
  
-   installPhase = ''
+   cmakeFlags = [ "-DSEND_TELEMETRY_DEFAULT=OFF" "-DREGRESS_CHECKS=OFF" "-DTAP_CHECKS=OFF" ]
+@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "Scales PostgreSQL for time-series data via automatic partitioning across time and space";
+     homepage = "https://www.timescale.com/";
+-    changelog = "https://github.com/timescale/timescaledb/raw/${version}/CHANGELOG.md";
++    changelog = "https://github.com/timescale/timescaledb/blob/${version}/CHANGELOG.md";
+     maintainers = with maintainers; [ marsam ];
+     platforms = postgresql.meta.platforms;
+     license = with licenses; if enableUnfree then tsl else asl20;
