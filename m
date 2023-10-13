@@ -1,47 +1,52 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] twitch-tui: fix darwin build
-Date: Fri, 13 Oct 2023 20:05:14 +0000
-Message-ID: <260934@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] twitch-tui: fix darwin build
+Date: Fri, 13 Oct 2023 20:05:15 +0000
+Message-ID: <260934.patch.59cf1417db58@nixpkgs.nixlore.dev>
+In-Reply-To: <260934@nixpkgs.nixlore.dev>
+References: <260934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260934
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260934/commits/59cf1417db58c44e3fb93626b0fffc886b9e08cc
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fix CoreServices clang dependency error on darwin compilation.
-```
->   = note: ld: framework not found CoreServices
-       >           clang-11: error: linker command failed with exit code 1 (use -v to see invocation)
-       >
-       >
-       > error: could not compile `twitch-tui` (bin "twt") due to previous error
-       For full logs, run 'nix log /nix/store/cxy05ixbfqgmdl70arhw88qgpmy3ib8d-twitch-tui-2.5.1.drv'.
-```
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260934
-base-commit: 6c5f6bc0044ff0b1db48ecbf31d9c170f1e998aa
+ .../networking/instant-messengers/twitch-tui/default.nix        | 2 ++
+ pkgs/top-level/all-packages.nix                                 | 2 +-
+ 2 files changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/twitch-tui/default.nix b/pkgs/applications/networking/instant-messengers/twitch-tui/default.nix
+index d4877da69420..6ca9bdc0e764 100644
+--- a/pkgs/applications/networking/instant-messengers/twitch-tui/default.nix
++++ b/pkgs/applications/networking/instant-messengers/twitch-tui/default.nix
+@@ -4,6 +4,7 @@
+ , rustPlatform
+ , pkg-config
+ , openssl
++, CoreServices
+ , Security
+ }:
+ 
+@@ -27,6 +28,7 @@ rustPlatform.buildRustPackage rec {
+   buildInputs = [
+     openssl
+   ] ++ lib.optionals stdenv.isDarwin [
++    CoreServices
+     Security
+   ];
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 56cdbd926052..ea8ae63b8e12 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6977,7 +6977,7 @@ with pkgs;
+   keymapper = callPackage ../tools/inputmethods/keymapper { };
+ 
+   twitch-tui = callPackage ../applications/networking/instant-messengers/twitch-tui {
+-    inherit (darwin.apple_sdk.frameworks) Security;
++    inherit (darwin.apple_sdk_11_0.frameworks) Security CoreServices;
+   };
+ 
+   gebaar-libinput = callPackage ../tools/inputmethods/gebaar-libinput { stdenv = gcc10StdenvCompat; };
