@@ -1,27 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv: substituteStream: deprecate `--replace` in favor of `--replace-{fail,warn,quiet}`
-Date: Fri, 13 Oct 2023 18:47:58 +0000
-Message-ID: <260776.rc1358697138@nixpkgs.nixlore.dev>
-In-Reply-To: <260776.patch.4c1b74bac771@nixpkgs.nixlore.dev>
-References: <260776@nixpkgs.nixlore.dev> <260776.patch.4c1b74bac771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] check: fix compilation on cross-compiled musl
+Date: Fri, 13 Oct 2023 18:48:54 +0000
+Message-ID: <260675.c1762033325@nixpkgs.nixlore.dev>
+In-Reply-To: <260675@nixpkgs.nixlore.dev>
+References: <260675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260776#discussion_r1358697138
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260675#issuecomment-1762033325
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-> @@ -834,9 +834,24 @@ substituteStream() {
-> [...]
->              --replace)
-> +                if [ -z "$has_warned_replace_deprecation" ]; then
-> +                    echo "substituteStream(): WARNING: '--replace' is deprecated, use --replace-{fail,warn,quiet}. (in $description)" >&2
-> +                    has_warned_replace_deprecation=1
-> +                fi
-> +                ;&
-> +            --replace-warn)
-> +                is_required=
+> `hardeningDisable = [ "fortify" ];` would probably also be fine
 
-Is this an "unset"?
+Yup, that seems less hacky as well. I'm still not sure why specifically the static stdenv is detected as non-compliant with the c99 standard.
