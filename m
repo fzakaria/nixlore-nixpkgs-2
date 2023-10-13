@@ -1,40 +1,67 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.repr:_0.6.0_=E2=86=92_0.7.0?=
-Date: Fri, 13 Oct 2023 06:31:42 +0000
-Message-ID: <260826@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.repr:_0.6.0_=E2=86=92_0.7.0?=
+Date: Fri, 13 Oct 2023 06:31:43 +0000
+Message-ID: <260826.patch.9176d22aae91@nixpkgs.nixlore.dev>
+In-Reply-To: <260826@nixpkgs.nixlore.dev>
+References: <260826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260826/commits/9176d22aae9104532bdf729615090a2841e40cd7
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/mirage/repr/blob/0.7.0/CHANGES.md
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260826
-base-commit: 1d6eb597f322f82c84a8ccd8598a60a7322b4f1f
+ pkgs/development/ocaml-modules/repr/default.nix | 6 ++----
+ pkgs/development/ocaml-modules/repr/ppx.nix     | 5 ++---
+ 2 files changed, 4 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/repr/default.nix b/pkgs/development/ocaml-modules/repr/default.nix
+index 47c19154689e..d3d23a5d9fc6 100644
+--- a/pkgs/development/ocaml-modules/repr/default.nix
++++ b/pkgs/development/ocaml-modules/repr/default.nix
+@@ -2,18 +2,16 @@
+ 
+ buildDunePackage rec {
+   pname = "repr";
+-  version = "0.6.0";
++  version = "0.7.0";
+ 
+   src = fetchFromGitHub {
+     owner = "mirage";
+     repo = "repr";
+     rev = version;
+-    hash = "sha256-jF8KmaG07CT26O/1ANc6s1yHFJqhXDtd0jgTA04tIgw=";
++    hash = "sha256-SM55m5NIaQ2UKAtznNFSt3LN4QA7As0DyTxVeQjOTjI=";
+   };
+ 
+   minimalOCamlVersion = "4.08";
+-  duneVersion = "3";
+-  strictDeps = true;
+ 
+   propagatedBuildInputs = [
+     base64
+diff --git a/pkgs/development/ocaml-modules/repr/ppx.nix b/pkgs/development/ocaml-modules/repr/ppx.nix
+index b1091114ce27..cd3bf78eadda 100644
+--- a/pkgs/development/ocaml-modules/repr/ppx.nix
++++ b/pkgs/development/ocaml-modules/repr/ppx.nix
+@@ -3,8 +3,7 @@
+ buildDunePackage {
+   pname = "ppx_repr";
+ 
+-  inherit (repr) src version strictDeps;
+-  duneVersion = "3";
++  inherit (repr) src version;
+ 
+   propagatedBuildInputs = [
+     ppx_deriving
+@@ -12,7 +11,7 @@ buildDunePackage {
+     repr
+   ];
+ 
+-  doCheck = false; # tests fail with ppxlib >= 0.23.0
++  doCheck = true;
+   checkInputs = [
+     alcotest
+     hex
