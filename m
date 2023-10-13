@@ -1,19 +1,15 @@
-From: "jasonprado" <jasonprado@users.noreply.github.com>
+From: "tymscar" <tymscar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: raindrop
-Date: Fri, 13 Oct 2023 18:01:27 +0000
-Message-ID: <249780.c1761956913@nixpkgs.nixlore.dev>
-In-Reply-To: <249780@nixpkgs.nixlore.dev>
-References: <249780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.*: also fetch source for aarch64-linux
+Date: Fri, 13 Oct 2023 21:21:35 +0000
+Message-ID: <249659.c1762241953@nixpkgs.nixlore.dev>
+In-Reply-To: <249659@nixpkgs.nixlore.dev>
+References: <249659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249780#issuecomment-1761956913
-X-GitHub-Login: jasonprado
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249659#issuecomment-1762241953
+X-GitHub-Login: tymscar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The Login button does not quite work though, dunno if it's a known issue
-
-That seems to be a problem on other distros as well: https://www.reddit.com/r/Fedora/comments/z64mx1/snap_login_problem_with_raindrop_application/
-
-I'm new to NixOS but I'd like to get this package running, so I'm going to take a stab at integrating and maintaining it.
+I will review this in more detail tomorrow, but it should fix https://youtrack.jetbrains.com/issue/RUST-12127/Rust-rover-remote-server-needs-a-licence-but-I-cant-get-one
