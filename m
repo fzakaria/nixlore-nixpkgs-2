@@ -1,49 +1,38 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "zzzsyyy" <zzzsyyy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pyuv: fix build
-Date: Fri, 13 Oct 2023 05:08:11 +0000
-Message-ID: <260798.c1760833055@nixpkgs.nixlore.dev>
-In-Reply-To: <260798@nixpkgs.nixlore.dev>
-References: <260798@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2023-10-10
+Date: Fri, 13 Oct 2023 05:16:43 +0000
+Message-ID: <260821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260798#issuecomment-1760833055
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260821
+X-GitHub-Login: zzzsyyy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 260798` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  2 packages failed to build:
+## Things done
 
-- python311Packages.powerline
-- python311Packages.powerline.dist
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  6 packages built:
-
-- powerline (python310Packages.powerline)
-- powerline.dist (python310Packages.powerline.dist)
-- python310Packages.pyuv
-- python310Packages.pyuv.dist
-- python311Packages.pyuv
-- python311Packages.pyuv.dist
-
-Error log
-```
-python-hglib> FAILED (errors=1)
-error: builder for '/nix/store/9f1ksnmzvyrw5zvb0bdffy95pk8zirm6-python3.11-python-hglib-2.6.1.drv' failed with exit code 1;
-       last 10 log lines:
-       >     try_run(context, names)
-       >   File "/nix/store/1nliqvw5px2i17gqx339driryhgnl4km-python3.11-nose-1.3.7/lib/python3.11/site-packages/nose/util.py", line 453, in try_run
-       >     inspect.getargspec(func)
-       >     ^^^^^^^^^^^^^^^^^^
-       > AttributeError: module 'inspect' has no attribute 'getargspec'
-       >
-       > ----------------------------------------------------------------------
-       > Ran 0 tests in 0.033s
-       >
-       > FAILED (errors=1)
-       For full logs, run 'nix log /nix/store/9f1ksnmzvyrw5zvb0bdffy95pk8zirm6-python3.11-python-hglib-2.6.1.drv'.
-error: 1 dependencies of derivation '/nix/store/50h0ilac1igwavhm3y7pq1c67bpyry27-python3.11-powerline-2.8.3.drv' failed to build
-```
-There are no failures related to this patch.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/260821
+base-commit: 6f9a9affa557f965af7455ee3f0da149c693ffb0
