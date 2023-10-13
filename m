@@ -1,22 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.stanio: 0.3.0 -> 0.4.0
-Date: Fri, 13 Oct 2023 21:07:05 +0000
-Message-ID: <260925.c1762222648@nixpkgs.nixlore.dev>
-In-Reply-To: <260925@nixpkgs.nixlore.dev>
-References: <260925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] GHC-9.6 fgl and warp
+Date: Fri, 13 Oct 2023 21:09:04 +0000
+Message-ID: <260939.c1762227823@nixpkgs.nixlore.dev>
+In-Reply-To: <260939@nixpkgs.nixlore.dev>
+References: <260939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260925#issuecomment-1762222648
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260939#issuecomment-1762227823
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 260925` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+@np Could you rebase this on the `haskell-updates` branch?  We generally ask that all Haskell-related changes go to the `haskell-updates` branch.
 
-  4 packages built:
-
-- python310Packages.stanio
-- python310Packages.stanio.dist
-- python311Packages.stanio
-- python311Packages.stanio.dist
+Other than that, this LGTM.
