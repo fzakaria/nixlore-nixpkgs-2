@@ -1,47 +1,17 @@
-From: "noisersup" <patryk@kwiatek.xyz>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ferretdb: 1.11.0 -> 1.12.1
-Date: Fri, 13 Oct 2023 10:44:00 +0000
-Message-ID: <260862.patch.a5a68ca31991@nixpkgs.nixlore.dev>
-In-Reply-To: <260862@nixpkgs.nixlore.dev>
-References: <260862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.anywidget: 0.6.5 -> 0.7.0
+Date: Fri, 13 Oct 2023 10:48:46 +0000
+Message-ID: <260846.r1676227428@nixpkgs.nixlore.dev>
+In-Reply-To: <260846@nixpkgs.nixlore.dev>
+References: <260846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260862/commits/a5a68ca31991c45a023a2beb12ca551c78172c8e
-X-GitHub-Login: noisersup
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260846#pullrequestreview-1676227428
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nosql/ferretdb/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/servers/nosql/ferretdb/default.nix b/pkgs/servers/nosql/ferretdb/default.nix
-index 0fba93fb5b56..3efe8f06bfe0 100644
---- a/pkgs/servers/nosql/ferretdb/default.nix
-+++ b/pkgs/servers/nosql/ferretdb/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGo121Module rec {
-   pname = "ferretdb";
--  version = "1.11.0";
-+  version = "1.12.1";
- 
-   src = fetchFromGitHub {
-     owner = "FerretDB";
-     repo = "FerretDB";
-     rev = "v${version}";
--    hash = "sha256-jasAfbE3CRlBJeyMnqKJBbmA+W/QnytGIUdyXR55EaU=";
-+    hash = "sha256-3fLTiI13Mm+G6EEEOzCuJ9KVebCq5O54hyH6JiCRRL8=";
-   };
- 
-   postPatch = ''
-@@ -19,7 +19,7 @@ buildGo121Module rec {
-     echo nixpkgs     > build/version/package.txt
-   '';
- 
--  vendorHash = "sha256-5TjKGGEX66qNr2/25zRd7UESi03g7FI1AfEsW2mBcDE=";
-+  vendorHash = "sha256-l45KFDpqprBWnsVRhOJkCWolZapArRvjUb52R5hc5zs=";
- 
-   CGO_ENABLED = 0;
- 
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>
