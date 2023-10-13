@@ -1,122 +1,83 @@
-From: "LDprg" <lukas_4dr@gmx.at>
+From: "LDprg" <71488985+LDprg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] preload: init at 0.6.4
-Date: Fri, 13 Oct 2023 15:05:59 +0000
-Message-ID: <260902.patch.a08e49d5d252@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/preload: init
+Date: Fri, 13 Oct 2023 15:06:00 +0000
+Message-ID: <260902.patch.a0f5d5e500b4@nixpkgs.nixlore.dev>
 In-Reply-To: <260902@nixpkgs.nixlore.dev>
 References: <260902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260902/commits/a08e49d5d252284c1feb9dfe27865e33cbb946cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260902/commits/a0f5d5e500b4c7ddf619333a0341a049e1e345ee
 X-GitHub-Login: LDprg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- ...-prevent-building-to-var-directories.patch | 54 +++++++++++++++++++
- pkgs/by-name/pr/preload/package.nix           | 34 ++++++++++++
- 2 files changed, 88 insertions(+)
- create mode 100644 pkgs/by-name/pr/preload/0001-prevent-building-to-var-directories.patch
- create mode 100644 pkgs/by-name/pr/preload/package.nix
+ .../manual/release-notes/rl-2311.section.md   |  2 ++
+ nixos/modules/module-list.nix                 |  1 +
+ nixos/modules/services/misc/preload.nix       | 31 +++++++++++++++++++
+ 3 files changed, 34 insertions(+)
+ create mode 100644 nixos/modules/services/misc/preload.nix
 
-diff --git a/pkgs/by-name/pr/preload/0001-prevent-building-to-var-directories.patch b/pkgs/by-name/pr/preload/0001-prevent-building-to-var-directories.patch
-new file mode 100644
-index 000000000000..7538a387c944
---- /dev/null
-+++ b/pkgs/by-name/pr/preload/0001-prevent-building-to-var-directories.patch
-@@ -0,0 +1,54 @@
-+diff --git a/Makefile.in b/Makefile.in
-+index e4072e4..4a6b069 100644
-+--- a/Makefile.in
-++++ b/Makefile.in
-+@@ -327,23 +327,9 @@ installcheck-initdSCRIPTS: $(initd_SCRIPTS)
-+ 	    else echo "$$f does not support $$opt" 1>&2; bad=1; fi; \
-+ 	  done; \
-+ 	done; rm -f c$${pid}_.???; exit $$bad
-+-install-logDATA: $(log_DATA)
-+-	@$(NORMAL_INSTALL)
-+-	test -z "$(logdir)" || $(MKDIR_P) "$(DESTDIR)$(logdir)"
-+-	@list='$(log_DATA)'; for p in $$list; do \
-+-	  if test -f "$$p"; then d=; else d="$(srcdir)/"; fi; \
-+-	  f=$(am__strip_dir) \
-+-	  echo " $(logDATA_INSTALL) '$$d$$p' '$(DESTDIR)$(logdir)/$$f'"; \
-+-	  $(logDATA_INSTALL) "$$d$$p" "$(DESTDIR)$(logdir)/$$f"; \
-+-	done
-++install-logDATA: 
-+ 
-+ uninstall-logDATA:
-+-	@$(NORMAL_UNINSTALL)
-+-	@list='$(log_DATA)'; for p in $$list; do \
-+-	  f=$(am__strip_dir) \
-+-	  echo " rm -f '$(DESTDIR)$(logdir)/$$f'"; \
-+-	  rm -f "$(DESTDIR)$(logdir)/$$f"; \
-+-	done
-+ install-logrotateDATA: $(logrotate_DATA)
-+ 	@$(NORMAL_INSTALL)
-+ 	test -z "$(logrotatedir)" || $(MKDIR_P) "$(DESTDIR)$(logrotatedir)"
-+@@ -361,23 +347,9 @@ uninstall-logrotateDATA:
-+ 	  echo " rm -f '$(DESTDIR)$(logrotatedir)/$$f'"; \
-+ 	  rm -f "$(DESTDIR)$(logrotatedir)/$$f"; \
-+ 	done
-+-install-pkglocalstateDATA: $(pkglocalstate_DATA)
-+-	@$(NORMAL_INSTALL)
-+-	test -z "$(pkglocalstatedir)" || $(MKDIR_P) "$(DESTDIR)$(pkglocalstatedir)"
-+-	@list='$(pkglocalstate_DATA)'; for p in $$list; do \
-+-	  if test -f "$$p"; then d=; else d="$(srcdir)/"; fi; \
-+-	  f=$(am__strip_dir) \
-+-	  echo " $(pkglocalstateDATA_INSTALL) '$$d$$p' '$(DESTDIR)$(pkglocalstatedir)/$$f'"; \
-+-	  $(pkglocalstateDATA_INSTALL) "$$d$$p" "$(DESTDIR)$(pkglocalstatedir)/$$f"; \
-+-	done
-++install-pkglocalstateDATA: 
-+ 
-+ uninstall-pkglocalstateDATA:
-+-	@$(NORMAL_UNINSTALL)
-+-	@list='$(pkglocalstate_DATA)'; for p in $$list; do \
-+-	  f=$(am__strip_dir) \
-+-	  echo " rm -f '$(DESTDIR)$(pkglocalstatedir)/$$f'"; \
-+-	  rm -f "$(DESTDIR)$(pkglocalstatedir)/$$f"; \
-+-	done
-+ install-sysconfigDATA: $(sysconfig_DATA)
-+ 	@$(NORMAL_INSTALL)
-+ 	test -z "$(sysconfigdir)" || $(MKDIR_P) "$(DESTDIR)$(sysconfigdir)"
-\ No newline at end of file
-diff --git a/pkgs/by-name/pr/preload/package.nix b/pkgs/by-name/pr/preload/package.nix
-new file mode 100644
-index 000000000000..2240fa5a2cdb
---- /dev/null
-+++ b/pkgs/by-name/pr/preload/package.nix
-@@ -0,0 +1,34 @@
-+{ lib, stdenv, fetchzip, autoconf, automake, pkg-config, glib }:
+diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+index 74d29ab1cf9c..e31d1203a442 100644
+--- a/nixos/doc/manual/release-notes/rl-2311.section.md
++++ b/nixos/doc/manual/release-notes/rl-2311.section.md
+@@ -131,6 +131,8 @@
+ 
+ - [c2FmZQ](https://github.com/c2FmZQ/c2FmZQ/), an application that can securely encrypt, store, and share files, including but not limited to pictures and videos. Available as [services.c2fmzq-server](#opt-services.c2fmzq-server.enable).
+ 
++- [preload](http://sourceforge.net/projects/preload), a service that makes applications run faster by prefetching binaries and shared objects.  Available as [services.preload](#opt-services.preload.enable).
 +
-+stdenv.mkDerivation rec {
-+  pname = "preload";
-+  version = "0.6.4";
+ ## Backward Incompatibilities {#sec-release-23.11-incompatibilities}
+ 
+ - `network-online.target` has been fixed to no longer time out for systems with `networking.useDHCP = true` and `networking.useNetworkd = true`.
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index bfac651f5a81..aabb99d5ea6e 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -719,6 +719,7 @@
+   ./services/misc/podgrab.nix
+   ./services/misc/polaris.nix
+   ./services/misc/portunus.nix
++  ./services/misc/preload.nix
+   ./services/misc/prowlarr.nix
+   ./services/misc/pufferpanel.nix
+   ./services/misc/pykms.nix
+diff --git a/nixos/modules/services/misc/preload.nix b/nixos/modules/services/misc/preload.nix
+new file mode 100644
+index 000000000000..19b2531087dd
+--- /dev/null
++++ b/nixos/modules/services/misc/preload.nix
+@@ -0,0 +1,31 @@
++{ config, lib, pkgs, ... }:
 +
-+  src = fetchzip {
-+    url = "mirror://sourceforge/preload/preload-${version}.tar.gz";
-+    hash = "sha256-vAIaSwvbUFyTl6DflFhuSaMuX9jPVBah+Nl6c/fUbAM=";
++with lib;
++
++let
++  cfg = config.services.preload;
++in {
++  meta = { maintainers = pkgs.preload.meta.maintainers; };
++
++  options.services.preload = {
++    enable = mkEnableOption "preload";
++    package = mkPackageOption pkgs "preload" { };
 +  };
 +
-+  patches = [
-+    # Prevents creation of /var directories on build
-+    ./0001-prevent-building-to-var-directories.patch
-+  ];
++  config = mkIf cfg.enable {
++    systemd.services.preload = {
++      description = "Loads data into ram during idle time of CPU.";
++      wantedBy = [ "multi-user.target" ];
 +
-+  nativeBuildInputs = [ autoconf automake pkg-config ];
-+  buildInputs = [ glib ];
-+
-+  configureFlags = [ "--localstatedir=/var" ];
-+
-+  postInstall = ''
-+    make sysconfigdir=$out/etc/conf.d install
-+  '';
-+
-+  meta = with lib; {
-+    description = "Makes applications run faster by prefetching binaries and shared objects";
-+    homepage = "https://sourceforge.net/projects/preload";
-+    license = licenses.gpl2Only;
-+    platforms = lib.platforms.linux;
-+    mainProgram = "preload";
-+    maintainers = with maintainers; [ ldprg ];
++      serviceConfig = {
++        EnvironmentFile = "${cfg.package}/etc/conf.d/preload";
++        ExecStart = "${getExe cfg.package} --foreground $PRELOAD_OPTS";
++        Type = "simple";
++        # Only preload data during CPU idle time
++        IOSchedulingClass = 3;
++        DynamicUser = true;
++        StateDirectory = "preload";
++      };
++    };
 +  };
 +}
