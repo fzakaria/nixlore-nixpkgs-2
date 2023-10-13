@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.dvc: fix hash
-Date: Fri, 13 Oct 2023 15:27:19 +0000
-Message-ID: <260866.merged.1697210839@nixpkgs.nixlore.dev>
-In-Reply-To: <260866@nixpkgs.nixlore.dev>
-References: <260866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Ppsspp
+Date: Fri, 13 Oct 2023 15:31:01 +0000
+Message-ID: <260815.merged.1697211061@nixpkgs.nixlore.dev>
+In-Reply-To: <260815@nixpkgs.nixlore.dev>
+References: <260815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260866
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260815
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b2dacdd60840ff5a178ce8e5dd553d5587cb7bdf.
+Merged into master as 8a83d296d759470dc4eca93ddb4e4a6151125dc8.
