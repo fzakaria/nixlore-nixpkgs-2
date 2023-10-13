@@ -1,17 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/prosody: rewrite module
-Date: Fri, 13 Oct 2023 10:26:35 +0000
-Message-ID: <260006.c1761283413@nixpkgs.nixlore.dev>
+Date: Fri, 13 Oct 2023 10:26:56 +0000
+Message-ID: <260006.c1761283824@nixpkgs.nixlore.dev>
 In-Reply-To: <260006@nixpkgs.nixlore.dev>
 References: <260006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260006#issuecomment-1761283413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260006#issuecomment-1761283824
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is there an easy way to test out NixOS modules without building the entire branch? I know they don’t overlay.
-
-please see https://github.com/NixOS/nixpkgs/blob/master/nixos/README.md
+FYI #260551
