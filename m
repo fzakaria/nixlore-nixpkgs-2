@@ -1,27 +1,15 @@
-From: "999eagle" <999eagle@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/prosody: add config check option
-Date: Fri, 13 Oct 2023 10:21:23 +0000
-Message-ID: <260551.rc1358076561@nixpkgs.nixlore.dev>
-In-Reply-To: <260551.rc1356752306@nixpkgs.nixlore.dev>
-References: <260551@nixpkgs.nixlore.dev> <260551.rc1356752306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/prosody: modernize config suggestions from prosodyctl check
+Date: Fri, 13 Oct 2023 10:23:00 +0000
+Message-ID: <260507.c1761278959@nixpkgs.nixlore.dev>
+In-Reply-To: <260507@nixpkgs.nixlore.dev>
+References: <260507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260551#discussion_r1358076561
-X-GitHub-Login: 999eagle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260507#issuecomment-1761278959
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/prosody.nix b/nixos/modules/services/networking/prosody.nix
-> @@ -755,105 +840,11 @@ in
-> [...]
-> -          ${ optionalString (v.ssl != null) (createSSLOptsStr v.ssl) }
-> -          ${ v.extraConfig }
-> -        '') cfg.virtualHosts) }
-> +    environment.etc."prosody/prosody.cfg.lua".text = pkgs.runCommandLocal "prosody.cfg.lua" {
-> +      nativeBuildInputs = [ cfg.package ];
-> +    } ''
-> +      ln -s ${configFile} $out
-> +      prosodyctl check config $out
-
-You could try to move to some other workflow like [git-branchless](https://github.com/arxanas/git-branchless)?
+Closing in favor of #256738
