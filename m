@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "BlankParticle" <BlankParticle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.azure-storage-queue: 12.7.2 -> 12.7.3
-Date: Fri, 13 Oct 2023 15:42:46 +0000
-Message-ID: <260645.merged.1697211766@nixpkgs.nixlore.dev>
-In-Reply-To: <260645@nixpkgs.nixlore.dev>
-References: <260645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keepassxc: add firefox native messaging host file
+Date: Fri, 13 Oct 2023 15:43:32 +0000
+Message-ID: <260773.r1676771878@nixpkgs.nixlore.dev>
+In-Reply-To: <260773@nixpkgs.nixlore.dev>
+References: <260773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260645
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260773#pullrequestreview-1676771878
+X-GitHub-Login: BlankParticle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5e91510236baf75ce126a79f8157bcdde635697a.
+Approved.
+
+Looks good to me
+
+Reviewed-by: BlankParticle <BlankParticle@users.noreply.github.com>
