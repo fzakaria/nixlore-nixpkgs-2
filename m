@@ -1,47 +1,120 @@
-From: "the-furry-hubofeverything" <the-furry-hubofeverything@users.noreply.github.com>
+From: "the-furry-hubofeverything" <53921912+the-furry-hubofeverything@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/flamenco, flamenco: init at 3.5
-Date: Fri, 13 Oct 2023 03:41:55 +0000
-Message-ID: <260812@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] flamenco: init at 3.5
+Date: Fri, 13 Oct 2023 03:41:56 +0000
+Message-ID: <260812.patch.df449172e128@nixpkgs.nixlore.dev>
+In-Reply-To: <260812@nixpkgs.nixlore.dev>
+References: <260812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260812/commits/df449172e12888ec0af5ad1554e31da99d001bf9
 X-GitHub-Login: the-furry-hubofeverything
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Flamenco is a render farm management software for Blender, used in production at Blender studio.
-
-The applications are meant to be run as portable applications, but I wanted to setup systemd services and users, and so I made a module with it.
-
-Note for testers: By default, executable will use the directory that its running in as work directory.
-
-homepage: https://flamenco.blender.org/
-development docs: https://flamenco.blender.org/development/getting-started/
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260812
-base-commit: e456543c9feae10cf7c71a76d419b26fed82d26d
+ pkgs/by-name/fl/flamenco/package.nix | 95 ++++++++++++++++++++++++++++
+ 1 file changed, 95 insertions(+)
+ create mode 100644 pkgs/by-name/fl/flamenco/package.nix
+
+diff --git a/pkgs/by-name/fl/flamenco/package.nix b/pkgs/by-name/fl/flamenco/package.nix
+new file mode 100644
+index 000000000000..fd08a00e5235
+--- /dev/null
++++ b/pkgs/by-name/fl/flamenco/package.nix
+@@ -0,0 +1,95 @@
++{ lib
++, buildGoModule
++, fetchFromGitea
++, fetchYarnDeps
++, fixup-yarn-lock
++, makeWrapper
++, blender
++, ffmpeg
++, go
++, oapi-codegen
++, mockgen
++, nodejs
++, yarn
++, prefetch-yarn-deps
++}:
++let
++ version = "3.5";
++in buildGoModule rec {
++  pname = "flamenco";
++  inherit version;
++
++  src = fetchFromGitea {
++    domain = "projects.blender.org";
++    owner = "studio";
++    repo = "flamenco";
++    rev = "v${version}";
++    hash = "sha256-iAMQv4GzxS5PPQPrLCjBj7qd2HpAg91/BtMRoGTuJ5U=";
++  };
++
++  webappOfflineCache = fetchYarnDeps {
++    yarnLock = "${src}/web/app/yarn.lock";
++    hash = "sha256-QcfyiL2/ALkxZpJyiwyD7xNlkOCPu4THCyywwZ40H8s=";
++  };
++
++  vendorHash = "sha256-DJooc+rGQ61lxjqP5+5eyQe7x69R3ADOwHDMu6NbICQ=";
++
++  nativeBuildInputs = [
++    makeWrapper
++    go
++    oapi-codegen
++    mockgen
++    nodejs
++    yarn
++    prefetch-yarn-deps
++    fixup-yarn-lock
++  ];
++
++  buildInputs = [
++    blender
++    ffmpeg
++  ];
++
++  postConfigure = ''
++    export HOME=$(mktemp -d)
++    yarn config --offline set yarn-offline-mirror ${webappOfflineCache}
++    fixup-yarn-lock web/app/yarn.lock
++    cd web/app && yarn --offline --frozen-lockfile --ignore-platform --ignore-scripts --no-progress --non-interactive install && cd ../..
++    patchShebangs web
++  '';
++
++  buildPhase = ''
++    runHook preBuild
++
++    make -s webapp-static
++    make -s flamenco-manager-without-webapp GOOS=linux GOARCH=amd64
++    make -s flamenco-worker GOOS=linux GOARCH=amd64
++
++    runHook postBuild
++  '';
++
++  postInstall = ''
++    mkdir -p "$out/bin"
++    cp flamenco-manager flamenco-worker $out/bin
++  '';
++
++  postFixup = ''
++    for f in $out/bin/*
++    do
++      wrapProgram $f \
++        --set PATH ${lib.makeBinPath [
++      blender
++      ffmpeg
++    ]}
++    done
++  '';
++
++  meta = {
++    description = "Production render farm manager for Blender";
++    homepage = "https://flamenco.blender.org/";
++    license = lib.licenses.gpl3Only;
++    # TODO Wanted: maintainer for darwin
++    platforms = ["x86_64-linux"];
++    maintainers = with lib.maintainers; [hubble];
++  };
++}
