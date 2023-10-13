@@ -1,29 +1,33 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOs: environment variables can't be reordered
-Date: Fri, 13 Oct 2023 09:01:45 +0000
-Message-ID: <258127.c1761168754@nixpkgs.nixlore.dev>
-In-Reply-To: <258127@nixpkgs.nixlore.dev>
-References: <258127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/avahi-daemon: resolve mdns over only over ipv4
+Date: Fri, 13 Oct 2023 09:39:22 +0000
+Message-ID: <258424.rc1358034098@nixpkgs.nixlore.dev>
+In-Reply-To: <258424.rc1355773972@nixpkgs.nixlore.dev>
+References: <258424@nixpkgs.nixlore.dev> <258424.rc1355773972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258127#issuecomment-1761168754
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258424#discussion_r1358034098
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not that I mind having such a feature - [home manager already has this in the form of DAGs](https://nix-community.github.io/home-manager/#sec-option-types) for some settings like ssh match blocks and such. It can definitely solve some problems. But the two problems you are listing sounds like they could be solved in simpler ways.
+> diff --git a/nixos/modules/services/networking/avahi-daemon.nix b/nixos/modules/services/networking/avahi-daemon.nix
+> @@ -265,7 +265,7 @@ in
+>  
+>      system.nssModules = optional cfg.nssmdns pkgs.nssmdns;
+>      system.nssDatabases.hosts = optionals cfg.nssmdns (mkMerge [
+> -      (mkBefore [ "mdns_minimal [NOTFOUND=return]" ]) # before resolve
+> +      (mkBefore [ "mdns4_minimal [NOTFOUND=return]" ]) # before resolve
 
-1. If I understand this error correctly, it's caused by bash having side effects when setting some kinds of environment variables. In this case, `LC_*` causes the side effect to error because bash doesn't know where to find locales? I think these "side-effects-in-shell" type variables are edge cases, which should probably be dealt with by manually putting the offending variables at the top of the file in the module (or in some earlier stage of initialization), rather than creating a framework for ordering environment variables. For any other program, these will already be set when it launches.
+Linux by default tries to resolve domains via IPv6 first which causes a big problem here because all the avahi services I use (pulseaudio/pipewire zeroconf, WLED) only announces themself on IPv4. So the first resolution of something in the network takes ~30 seconds mostly because the timeout of IPv6 which makes avahi painfully slow to use and sometimes even unusable. After this change discovering things like WLED devices is near instant especially on software that run avahi in their library code like LedFX. Before this change discovering our WLED devices always took multiple tries and 5 to 10 minutes, now they are found within a few seconds.
 
-2. Would you mind using nix for the `XDG_CONFIG_HOME` reference?
+Pipewire for example by default only publishes on IPv4 or IPv6 because otherwise the service would be duplicated (https://gitlab.freedesktop.org/prahal/pipewire/-/commit/ab5fe8957be052087178d5b96c1f31323f9360fb) 
 
-```nix
-environment.sessionVariables = rec {
-  XDG_CONFIG_HOME       = "\$HOME/.custom_config_path";
-  WGETRC                = "${XDG_CONFIG_HOME}/wget";
-  
-  # could also be this if defined in two different locations
-  WGETRC                = "${config.environment.sessionVariables.XDG_CONFIG_HOME}/wget";
-};
-```
+> if not opt-in.
+
+This wouldn't be following upstreams recommendation which in my experience is correct.
+
+> This should definitely be configurable
+
+~~How about we make this depended on the IPv6 setting already there and disable that by default?~~ Went with adding new settings instead.
