@@ -1,42 +1,45 @@
 From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/15] quartus-prime-lite: use runtimeShell in wrappers
-Date: Fri, 13 Oct 2023 15:22:35 +0000
-Message-ID: <260906.patch.cc7bdbc32e23@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/15] quartus-prime-lite: workaround buildFHSEnv regression on release-23.05
+Date: Fri, 13 Oct 2023 15:22:36 +0000
+Message-ID: <260906.patch.88079ce1b646@nixpkgs.nixlore.dev>
 In-Reply-To: <260906@nixpkgs.nixlore.dev>
 References: <260906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260906/commits/cc7bdbc32e23a432f75a516e51fbbe2cf3557025
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260906/commits/88079ce1b646f899c511dc48b13d5926a6628e61
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-stdenv.shell is a shell for building, runtimeShell is for running, so
-the latter should be used in wrappers. (The distinction only matters
-when cross-compiling.)
+...by disabling security features. nixpkgs master branch has fixed
+this with commit c945723356c17f0570217dedefac645721d6fb70
+("buildFHSEnv: disable security features by default") instead.
 
-(cherry picked from commit 1da59d21ca4526d7449ed73ef652cfed0a4cf8ed)
+Without this change the quartus GUI is all blank / white since switching
+from the old FHS chroot implementation to the new bubblewrap one.
 ---
- pkgs/applications/editors/quartus-prime/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/editors/quartus-prime/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
 diff --git a/pkgs/applications/editors/quartus-prime/default.nix b/pkgs/applications/editors/quartus-prime/default.nix
-index c55603b3c214..d68925e752f4 100644
+index d68925e752f4..71333bb80150 100644
 --- a/pkgs/applications/editors/quartus-prime/default.nix
 +++ b/pkgs/applications/editors/quartus-prime/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, buildFHSEnv, callPackage, makeDesktopItem, writeScript
-+{ lib, buildFHSEnv, callPackage, makeDesktopItem, writeScript, runtimeShell
- , runCommand, quartus-prime-lite
- , supportedDevices ? [ "Arria II" "Cyclone V" "Cyclone IV" "Cyclone 10 LP" "MAX II/V" "MAX 10 FPGA" ]
- , unwrapped ? callPackage ./quartus.nix { inherit supportedDevices; }
-@@ -77,7 +77,7 @@ in buildFHSEnv rec {
-         wrapped="$out/$relname"
-         progs_wrapped+=("$wrapped")
-         mkdir -p "$(dirname "$wrapped")"
--        echo "#!${stdenv.shell}" >> "$wrapped"
-+        echo "#!${runtimeShell}" >> "$wrapped"
-         case "$relname" in
-             modelsim_ase/*)
-                 echo "export NIXPKGS_IS_MODELSIM_WRAPPER=1" >> "$wrapped"
+@@ -17,6 +17,16 @@ let
+ in buildFHSEnv rec {
+   name = "quartus-prime-lite"; # wrapped
+ 
++  # Only needed on release-23.05 branch; master has commit
++  # c945723356c17f0570217dedefac645721d6fb70
++  # ("buildFHSEnv: disable security features by default") instead.
++  unshareUser = false;
++  unshareIpc = false;
++  unsharePid = false;
++  unshareNet = false;
++  unshareUts = false;
++  unshareCgroup = false;
++
+   targetPkgs = pkgs: with pkgs; [
+     (runCommand "ld-lsb-compat" {} ''
+       mkdir -p "$out/lib"
