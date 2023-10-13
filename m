@@ -1,40 +1,60 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] redpanda: unbreak client and mark server as broken
-Date: Fri, 13 Oct 2023 11:43:03 +0000
-Message-ID: <260872@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] redpanda-client: rename redpanda to redpanda-client
+Date: Fri, 13 Oct 2023 11:43:04 +0000
+Message-ID: <260872.patch.1f731e1625b1@nixpkgs.nixlore.dev>
+In-Reply-To: <260872@nixpkgs.nixlore.dev>
+References: <260872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260872
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260872/commits/1f731e1625b1c43d4fd77c6d2ab67e105db2da15
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-in a previous PR the redpanda client was erroneously marked as broken. This unbreaks the client and correctly marks the server as broken.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260872
-base-commit: 97bb0c2bc700b162bfd19be154739165b42baa88
+ pkgs/servers/redpanda/default.nix | 1 -
+ pkgs/top-level/aliases.nix        | 1 +
+ pkgs/top-level/all-packages.nix   | 4 ++--
+ 3 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/redpanda/default.nix b/pkgs/servers/redpanda/default.nix
+index a66b2bb114e4..7aa78bb2c489 100644
+--- a/pkgs/servers/redpanda/default.nix
++++ b/pkgs/servers/redpanda/default.nix
+@@ -43,7 +43,6 @@ buildGoModule rec {
+   };
+ 
+   meta = with lib; {
+-    broken = true;
+     description = "Redpanda client";
+     homepage = "https://redpanda.com/";
+     license = licenses.bsl11;
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 91e1927e77f8..f9d618d6b18a 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -728,6 +728,7 @@ mapAliases ({
+   rarian = throw "rarian has been removed as unused"; # Added 2023-07-05
+   rccl = throw "'rccl' has been replaced with 'rocmPackages.rccl'"; # Added 2023-10-08
+   rdc = throw "'rdc' has been replaced with 'rocmPackages.rdc'"; # Added 2023-10-08
++  redpanda = redpanda-client; # Added 2023-10-14
+   retroshare06 = retroshare;
+   rigsofrods = rigsofrods-bin; # Added 2023-03-22
+   ring-daemon = jami-daemon; # Added 2021-10-26
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a0f111bcf7e3..c1418b60001b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12615,9 +12615,9 @@ with pkgs;
+ 
+   redmine = callPackage ../applications/version-management/redmine { };
+ 
+-  redpanda = callPackage ../servers/redpanda { };
++  redpanda-client = callPackage ../servers/redpanda { };
+ 
+-  redpanda-server = redpanda.server;
++  redpanda-server = redpanda-client.server;
+ 
+   redsocks = callPackage ../tools/networking/redsocks { };
+ 
