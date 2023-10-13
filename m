@@ -1,15 +1,23 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "999eagle" <999eagle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311: fix cross to/from musl
-Date: Fri, 13 Oct 2023 14:46:22 +0000
-Message-ID: <260641.c1761643084@nixpkgs.nixlore.dev>
-In-Reply-To: <260641@nixpkgs.nixlore.dev>
-References: <260641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] viber: 16.1.0.37 -> 21.0.0.1
+Date: Fri, 13 Oct 2023 14:47:02 +0000
+Message-ID: <260580.rc1358365053@nixpkgs.nixlore.dev>
+In-Reply-To: <260580.patch.5fcb710206d0@nixpkgs.nixlore.dev>
+References: <260580@nixpkgs.nixlore.dev> <260580.patch.5fcb710206d0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260641#issuecomment-1761643084
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260580#discussion_r1358365053
+X-GitHub-Login: 999eagle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built python311 and python312 on aarch64-darwin
+> diff --git a/pkgs/by-name/ts/tslib/package.nix b/pkgs/by-name/ts/tslib/package.nix
+> @@ -0,0 +1,27 @@
+> +{ lib, fetchzip, stdenv, pkg-config, ... }:
+> +
+> +stdenv.mkDerivation {
+
+```suggestion
+stdenv.mkDerivation rec {
+```
