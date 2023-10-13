@@ -1,44 +1,41 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wireplumber: 0.4.14 -> 0.4.15
-Date: Fri, 13 Oct 2023 07:26:38 +0000
-Message-ID: <260839@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wireplumber: 0.4.14 -> 0.4.15
+Date: Fri, 13 Oct 2023 07:26:39 +0000
+Message-ID: <260839.patch.e15c2d78d944@nixpkgs.nixlore.dev>
+In-Reply-To: <260839@nixpkgs.nixlore.dev>
+References: <260839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260839/commits/e15c2d78d9447d68a7e8356eb5fe587edcf2287a
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://gitlab.freedesktop.org/pipewire/wireplumber/-/compare/0.4.14...0.4.15
-
-## Description of changes
-
-https://gitlab.freedesktop.org/pipewire/wireplumber/-/releases/0.4.15
-
-This is a big one, testing appreciated.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260839
-base-commit: e08b88feed981d17f4729a68d1bb717fc8622e18
+ pkgs/development/libraries/pipewire/wireplumber.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/pipewire/wireplumber.nix b/pkgs/development/libraries/pipewire/wireplumber.nix
+index 2fbbb2a1c01c..89cb4cf38f7e 100644
+--- a/pkgs/development/libraries/pipewire/wireplumber.nix
++++ b/pkgs/development/libraries/pipewire/wireplumber.nix
+@@ -24,7 +24,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "wireplumber";
+-  version = "0.4.14";
++  version = "0.4.15";
+ 
+   outputs = [ "out" "dev" ] ++ lib.optional enableDocs "doc";
+ 
+@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
+     owner = "pipewire";
+     repo = "wireplumber";
+     rev = version;
+-    sha256 = "sha256-PKS+WErdZuSU4jrFHQcRbnZIHlnlv06R6ZxIAIBptko=";
++    hash = "sha256-VwzpPAVfoaV47O7OjXtPQj5s8zfH5rkB22Pdlg7u5Fg=";
+   };
+ 
+   nativeBuildInputs = [
