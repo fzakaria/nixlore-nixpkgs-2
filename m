@@ -1,16 +1,40 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wlr-randr: 0.3.0 -> 0.3.1
+Subject: [PATCH 1/1] wlr-randr: 0.3.0 -> 0.3.1
 Date: Fri, 13 Oct 2023 18:18:02 +0000
-Message-ID: <260854.c1761975234@nixpkgs.nixlore.dev>
-In-Reply-To: <260854@nixpkgs.nixlore.dev>
-References: <260854@nixpkgs.nixlore.dev>
+Message-ID: <260921.patch.045dd035b51a@nixpkgs.nixlore.dev>
+In-Reply-To: <260921@nixpkgs.nixlore.dev>
+References: <260921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260854#issuecomment-1761975234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260921/commits/045dd035b51aed1c50657fb6bf40019d3925acc6
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #260921
+Changes: https://git.sr.ht/~emersion/wlr-randr/refs/v0.3.1
+(cherry picked from commit 172170ed98ad4ef92a34ea4af836e16feacb6e55)
+---
+ pkgs/tools/wayland/wlr-randr/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/wayland/wlr-randr/default.nix b/pkgs/tools/wayland/wlr-randr/default.nix
+index b6f69992fec0..d9f7bc246cd0 100644
+--- a/pkgs/tools/wayland/wlr-randr/default.nix
++++ b/pkgs/tools/wayland/wlr-randr/default.nix
+@@ -10,13 +10,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "wlr-randr";
+-  version = "0.3.0";
++  version = "0.3.1";
+ 
+   src = fetchFromSourcehut {
+     owner = "~emersion";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-iJSHCQbom+V0TrtEYrjMrMkdc6PoZrjhtcgebZYjQjI=";
++    hash = "sha256-u5fsM+DCefPTXEg+ByTs0wyOlEfCj5OUeJydX6RRvo4=";
+   };
+ 
+   strictDeps = true;
