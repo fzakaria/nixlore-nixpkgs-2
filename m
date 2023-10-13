@@ -1,19 +1,27 @@
-From: "arti5an" <arti5an@users.noreply.github.com>
+From: "999eagle" <999eagle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mount-zip: 1.0.10 -> 1.0.11
-Date: Fri, 13 Oct 2023 14:24:17 +0000
-Message-ID: <260775.r1676620926@nixpkgs.nixlore.dev>
-In-Reply-To: <260775@nixpkgs.nixlore.dev>
-References: <260775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/plausible: add invite only registrations
+Date: Fri, 13 Oct 2023 14:24:57 +0000
+Message-ID: <260877.rc1358339733@nixpkgs.nixlore.dev>
+In-Reply-To: <260877.patch.09794b1ee4fc@nixpkgs.nixlore.dev>
+References: <260877@nixpkgs.nixlore.dev> <260877.patch.09794b1ee4fc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260775#pullrequestreview-1676620926
-X-GitHub-Login: arti5an
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260877#discussion_r1358339733
+X-GitHub-Login: 999eagle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/web-apps/plausible.nix b/nixos/modules/services/web-apps/plausible.nix
+> @@ -78,9 +78,9 @@ in {
+>      server = {
+>        disableRegistration = mkOption {
+>          default = true;
+> -        type = types.bool;
+> +        type = with types; either bool string;
 
-Tested okay
+You can avoid having to add an explicit assertion below by using an enum here.
 
-Reviewed-by: arti5an <arti5an@users.noreply.github.com>
+```suggestion
+        type = types.enum [true false "invite_only"];
+```
