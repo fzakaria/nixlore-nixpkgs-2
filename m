@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.sentry-sdk: 1.31.0 -> 1.32.0
-Date: Fri, 13 Oct 2023 07:03:57 +0000
-Message-ID: <260511.c1761010638@nixpkgs.nixlore.dev>
+Date: Fri, 13 Oct 2023 07:11:37 +0000
+Message-ID: <260511.c1761019486@nixpkgs.nixlore.dev>
 In-Reply-To: <260511@nixpkgs.nixlore.dev>
 References: <260511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260511#issuecomment-1761010638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260511#issuecomment-1761019486
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,32 +22,12 @@ Result of `nixpkgs-review pr 260511` run on x86_64-linux [1](https://github.com/
 - python311Packages.dalle-mini
 - python311Packages.dalle-mini.dist
 
-  22 packages failed to build:
+  2 packages failed to build:
 
 - octoprint
 - octoprint.dist
-- python311Packages.fastai
-- python311Packages.fastai.dist
-- python311Packages.k-diffusion
-- python311Packages.k-diffusion.dist
-- python311Packages.skrl
-- python311Packages.skrl.dist
-- python311Packages.spacy
-- python311Packages.spacy-loggers
-- python311Packages.spacy-loggers.dist
-- python311Packages.spacy-lookups-data
-- python311Packages.spacy-lookups-data.dist
-- python311Packages.spacy-transformers
-- python311Packages.spacy-transformers.dist
-- python311Packages.spacy.dist
-- python311Packages.textacy
-- python311Packages.textacy.dist
-- python311Packages.textnets
-- python311Packages.textnets.dist
-- python311Packages.wandb
-- python311Packages.wandb.dist
 
-  76 packages built:
+  96 packages built:
 
 - alerta-server
 - alerta-server.dist
@@ -114,12 +94,32 @@ Result of `nixpkgs-review pr 260511` run on x86_64-linux [1](https://github.com/
 - python310Packages.wandb.dist
 - python311Packages.django-rq
 - python311Packages.django-rq.dist
+- python311Packages.fastai
+- python311Packages.fastai.dist
+- python311Packages.k-diffusion
+- python311Packages.k-diffusion.dist
 - python311Packages.notus-scanner
 - python311Packages.notus-scanner.dist
 - python311Packages.sentry-sdk
 - python311Packages.sentry-sdk.dist
+- python311Packages.skrl
+- python311Packages.skrl.dist
+- python311Packages.spacy
+- python311Packages.spacy-loggers
+- python311Packages.spacy-loggers.dist
+- python311Packages.spacy-lookups-data
+- python311Packages.spacy-lookups-data.dist
+- python311Packages.spacy-transformers
+- python311Packages.spacy-transformers.dist
+- python311Packages.spacy.dist
+- python311Packages.textacy
+- python311Packages.textacy.dist
+- python311Packages.textnets
+- python311Packages.textnets.dist
 - python311Packages.wagtail-localize
 - python311Packages.wagtail-localize.dist
+- python311Packages.wandb
+- python311Packages.wandb.dist
 - skytemple
 - skytemple.dist
 - tribler
