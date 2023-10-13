@@ -1,37 +1,22 @@
-From: "Mark Youngman" <mark@youngman.info>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] freetube: 0.19.0 -> 0.19.1
-Date: Fri, 13 Oct 2023 14:43:46 +0000
-Message-ID: <260900.patch.c489b502f29f@nixpkgs.nixlore.dev>
-In-Reply-To: <260900@nixpkgs.nixlore.dev>
-References: <260900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.hcloud: 1.29.1 -> 1.30.0
+Date: Fri, 13 Oct 2023 14:44:58 +0000
+Message-ID: <260899.c1761641127@nixpkgs.nixlore.dev>
+In-Reply-To: <260899@nixpkgs.nixlore.dev>
+References: <260899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260900/commits/c489b502f29fe9e01d2bf17b4b7d6db5178f77af
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260899#issuecomment-1761641127
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f159e271ead1e2269027edfc8b448cd9a38922b2)
----
- pkgs/applications/video/freetube/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 260899` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/video/freetube/default.nix b/pkgs/applications/video/freetube/default.nix
-index 33034d9ef97a..75f3cc910953 100644
---- a/pkgs/applications/video/freetube/default.nix
-+++ b/pkgs/applications/video/freetube/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "freetube";
--  version = "0.19.0";
-+  version = "0.19.1";
- 
-   src = fetchurl {
-     url = "https://github.com/FreeTubeApp/FreeTube/releases/download/v${version}-beta/freetube_${version}_amd64.AppImage";
--    sha256 = "0yr5k9s3r4yvcx85bzwn6y4m03964ljnmhz7nf068zj87m9q8rcc";
-+    sha256 = "add96ad3509d4d5c6d8658b005dfd046963cd6bb0a4e1f3e88f726a86c05810f";
-   };
- 
-   appimageContents = appimageTools.extractType2 {
+  4 packages built:
+
+- python310Packages.hcloud
+- python310Packages.hcloud.dist
+- python311Packages.hcloud
+- python311Packages.hcloud.dist
