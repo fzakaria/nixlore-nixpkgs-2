@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add aarch64 linux Intellij IDEA
-Date: Fri, 13 Oct 2023 21:59:30 +0000
-Message-ID: <250167.closed.1697234370@nixpkgs.nixlore.dev>
-In-Reply-To: <250167@nixpkgs.nixlore.dev>
-References: <250167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] JetBrains JECF aarch64 linux
+Date: Fri, 13 Oct 2023 22:04:38 +0000
+Message-ID: <250152.c1762300402@nixpkgs.nixlore.dev>
+In-Reply-To: <250152@nixpkgs.nixlore.dev>
+References: <250152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250152#issuecomment-1762300402
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed by #260943.
