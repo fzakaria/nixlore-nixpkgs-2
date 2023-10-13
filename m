@@ -1,15 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "massix" <massix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/prosody: rewrite module
-Date: Fri, 13 Oct 2023 10:38:37 +0000
-Message-ID: <260006.c1761298326@nixpkgs.nixlore.dev>
-In-Reply-To: <260006@nixpkgs.nixlore.dev>
-References: <260006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] onedriver: init at 0.13.0-2
+Date: Fri, 13 Oct 2023 11:14:18 +0000
+Message-ID: <259753.rc1358124406@nixpkgs.nixlore.dev>
+In-Reply-To: <259753.rc1357111038@nixpkgs.nixlore.dev>
+References: <259753@nixpkgs.nixlore.dev> <259753.rc1357111038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260006#issuecomment-1761298326
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259753#discussion_r1358124406
+X-GitHub-Login: massix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also pinging @astro @oxapentane
+> diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+> @@ -91,6 +91,8 @@
+>  
+>  - [ZITADEL](https://zitadel.com), a turnkey identity and access management platform. Available as [services.zitadel](#opt-services.zitadel.enable).
+>  
+> +- [OneDriver](https://github.com/jstaf/onedriver), a network filesystem that gives your computer direct access to your files on Microsoft OneDrive.
+> +
+
+Ok, if you don't mind I'll just stick with a simple derivation then for now :smile:
