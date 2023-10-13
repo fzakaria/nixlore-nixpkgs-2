@@ -1,40 +1,30 @@
-From: "ShaddyDC" <ShaddyDC@users.noreply.github.com>
+From: "ShaddyDC" <shaddythefirst@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] comma: add `meta.mainProgram`
-Date: Fri, 13 Oct 2023 12:41:10 +0000
-Message-ID: <260881@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] comma: add `meta.mainProgram`
+Date: Fri, 13 Oct 2023 12:41:11 +0000
+Message-ID: <260881.patch.7b5591098033@nixpkgs.nixlore.dev>
+In-Reply-To: <260881@nixpkgs.nixlore.dev>
+References: <260881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260881/commits/7b55910980330b99249fe7c27830b4c952e431e3
 X-GitHub-Login: ShaddyDC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-add meta.mainProgram to comma
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260881
-base-commit: a1bd79b94c80b812806f34da4edd233454e7375a
+ pkgs/tools/package-management/comma/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/tools/package-management/comma/default.nix b/pkgs/tools/package-management/comma/default.nix
+index b8701d2ba9b6..b73e64924a6d 100644
+--- a/pkgs/tools/package-management/comma/default.nix
++++ b/pkgs/tools/package-management/comma/default.nix
+@@ -37,6 +37,7 @@ rustPlatform.buildRustPackage rec {
+     homepage = "https://github.com/nix-community/comma";
+     description = "Runs programs without installing them";
+     license = licenses.mit;
++    mainProgram = "comma";
+     maintainers = with maintainers; [ Enzime artturin marsam ];
+   };
+ }
