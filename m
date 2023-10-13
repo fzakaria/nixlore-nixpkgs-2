@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.libnacl: 1.7.2 -> 2.1.0
-Date: Fri, 13 Oct 2023 09:38:26 +0000
-Message-ID: <257866.merged.1697189906@nixpkgs.nixlore.dev>
-In-Reply-To: <257866@nixpkgs.nixlore.dev>
-References: <257866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2023-09-28
+Date: Fri, 13 Oct 2023 09:47:57 +0000
+Message-ID: <257792.c1761233539@nixpkgs.nixlore.dev>
+In-Reply-To: <257792@nixpkgs.nixlore.dev>
+References: <257792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257866
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257792#issuecomment-1761233539
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a97d85ff06c5d91b594cace882fdf1b241086345.
+Uh, while at least `stdenv` got fixed by that, `python3` won't even evaluate on darwin now due to that fix...
