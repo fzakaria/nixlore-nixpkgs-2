@@ -1,42 +1,82 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lomiri.qqc2-suru-style: init at 0.20230206
-Date: Fri, 13 Oct 2023 13:37:12 +0000
-Message-ID: <260892@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lomiri.qqc2-suru-style: init at 0.20230206
+Date: Fri, 13 Oct 2023 13:37:13 +0000
+Message-ID: <260892.patch.63eb622f72f6@nixpkgs.nixlore.dev>
+In-Reply-To: <260892@nixpkgs.nixlore.dev>
+References: <260892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260892/commits/63eb622f72f6c274be35a69099340c59b7e44baf
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Working towards #99090.
-
-[qqc2-suru-style](https://gitlab.com/ubports/development/core/qqc2-suru-style), a QML style for Qt QuickControls2 using Suru icons. Will be used by some Lomiri applications, for example the gallery app.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260892
-base-commit: 3a16c6447466f4034c2d75fe7014477142c9513e
+ pkgs/desktops/lomiri/default.nix              |  1 +
+ .../lomiri/qml/qqc2-suru-style/default.nix    | 44 +++++++++++++++++++
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/desktops/lomiri/qml/qqc2-suru-style/default.nix
+
+diff --git a/pkgs/desktops/lomiri/default.nix b/pkgs/desktops/lomiri/default.nix
+index 7c65c7bddc89..116d3ea67c61 100644
+--- a/pkgs/desktops/lomiri/default.nix
++++ b/pkgs/desktops/lomiri/default.nix
+@@ -25,6 +25,7 @@ let
+     lomiri-action-api = callPackage ./qml/lomiri-action-api { };
+     lomiri-settings-components = callPackage ./qml/lomiri-settings-components { };
+     lomiri-ui-toolkit = callPackage ./qml/lomiri-ui-toolkit { };
++    qqc2-suru-style = callPackage ./qml/qqc2-suru-style { };
+ 
+     #### Services
+     biometryd = callPackage ./services/biometryd { };
+diff --git a/pkgs/desktops/lomiri/qml/qqc2-suru-style/default.nix b/pkgs/desktops/lomiri/qml/qqc2-suru-style/default.nix
+new file mode 100644
+index 000000000000..d9367cfdd2b3
+--- /dev/null
++++ b/pkgs/desktops/lomiri/qml/qqc2-suru-style/default.nix
+@@ -0,0 +1,44 @@
++{ stdenv
++, lib
++, fetchFromGitLab
++, gitUpdater
++, qmake
++, qtdeclarative
++, qtquickcontrols2
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "qqc2-suru-style";
++  version = "0.20230206";
++
++  src = fetchFromGitLab {
++    owner = "ubports";
++    repo = "development/core/qqc2-suru-style";
++    rev = finalAttrs.version;
++    hash = "sha256-ZLPuXnhlR1IDhGnprcdWHLnOeS6ZzVkFhQML0iKMjO8=";
++  };
++
++  # QMake can't find Qt modules from buildInputs
++  strictDeps = false;
++
++  nativeBuildInputs = [
++    qmake
++  ];
++
++  buildInputs = [
++    qtdeclarative
++    qtquickcontrols2
++  ];
++
++  dontWrapQtApps = true;
++
++  passthru.updateScript = gitUpdater { };
++
++  meta = with lib; {
++    description = "Suru Style for QtQuick Controls 2";
++    homepage = "https://gitlab.com/ubports/development/core/qqc2-suru-style";
++    license = with licenses; [ gpl2Plus lgpl3Only cc-by-sa-30 ];
++    maintainers = teams.lomiri.members;
++    platforms = platforms.unix;
++  };
++})
