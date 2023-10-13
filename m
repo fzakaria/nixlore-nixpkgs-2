@@ -1,36 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/53] ocamlPackages.mirage-crypto: 0.11.1 -> 0.11.2
-Date: Fri, 13 Oct 2023 15:15:50 +0000
-Message-ID: <260905.patch.369a7558e7ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/53] kustomize-sops: 4.2.1 -> 4.2.3
+Date: Fri, 13 Oct 2023 15:15:51 +0000
+Message-ID: <260905.patch.b09b8d5e70ee@nixpkgs.nixlore.dev>
 In-Reply-To: <260905@nixpkgs.nixlore.dev>
 References: <260905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260905/commits/369a7558e7cae2ffac9414b8d88ab8a710a127c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260905/commits/b09b8d5e70eea0e3e9b4e2c64f10ede978f82612
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/mirage-crypto/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/kustomize/kustomize-sops.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/mirage-crypto/default.nix b/pkgs/development/ocaml-modules/mirage-crypto/default.nix
-index 69d8cc440b6b..3c8b00285e97 100644
---- a/pkgs/development/ocaml-modules/mirage-crypto/default.nix
-+++ b/pkgs/development/ocaml-modules/mirage-crypto/default.nix
-@@ -8,11 +8,11 @@ buildDunePackage rec {
-   duneVersion = "3";
+diff --git a/pkgs/development/tools/kustomize/kustomize-sops.nix b/pkgs/development/tools/kustomize/kustomize-sops.nix
+index ee6c8d0b5c4b..055077dd20f3 100644
+--- a/pkgs/development/tools/kustomize/kustomize-sops.nix
++++ b/pkgs/development/tools/kustomize/kustomize-sops.nix
+@@ -2,16 +2,16 @@
  
-   pname = "mirage-crypto";
--  version = "0.11.1";
-+  version = "0.11.2";
+ buildGoModule rec {
+   pname = "kustomize-sops";
+-  version = "4.2.1";
++  version = "4.2.3";
  
-   src = fetchurl {
-     url = "https://github.com/mirage/mirage-crypto/releases/download/v${version}/mirage-crypto-${version}.tbz";
--    sha256 = "sha256-DNoUeyCpK/cMXJ639VxnXQOrx2u9Sx8N2c9/w4AW0pw=";
-+    sha256 = "sha256-1rl8t/DcNEpgJRPMAxN8Hn8K4QXQchYUYmz08jHt92Q=";
+   src = fetchFromGitHub {
+     owner = "viaduct-ai";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-Jm4mA91fyXQ8eScvRGDAmCBFVqT2GP57XIBZQo/bApg=";
++    hash = "sha256-dtfs2hUC1Y0N5R/qYrW/bQ+w1X95rgNjo3e9FBKnkvg=";
    };
  
-   doCheck = true;
+-  vendorHash = "sha256-tNYPgXFDJuNRlrVE0ywg77goNzfoWHFVzOG9mHqK3q8=";
++  vendorHash = "sha256-iBzW/IdG8NTlw22If6PwGsoikB2l3hIvTf7lLQa4s4c=";
+ 
+   installPhase = ''
+     mkdir -p $out/lib/viaduct.ai/v1/ksops-exec/
