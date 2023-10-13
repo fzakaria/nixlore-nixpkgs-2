@@ -1,15 +1,16 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "tropf" <tropf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.aiowithings: init at 0.3.0
-Date: Fri, 13 Oct 2023 06:46:31 +0000
-Message-ID: <260635.merged.1697179591@nixpkgs.nixlore.dev>
-In-Reply-To: <260635@nixpkgs.nixlore.dev>
-References: <260635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xvfb-run: only set fontconfig if not specified
+Date: Fri, 13 Oct 2023 06:46:49 +0000
+Message-ID: <260680.c1760991488@nixpkgs.nixlore.dev>
+In-Reply-To: <260680@nixpkgs.nixlore.dev>
+References: <260680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260635
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260680#issuecomment-1760991488
+X-GitHub-Login: tropf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce1579953403d37316896c310ab92683390d1b73.
+Done. Little hacky through making `tropf:master` == `NixOs:staging` + this PR.
+Thanks for the pointer, missed that through all the git tutorial in CONTRIBUTING.md.
