@@ -1,18 +1,29 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tor-browser: 12.5.6 -> 13.0
-Date: Fri, 13 Oct 2023 09:13:11 +0000
-Message-ID: <256934.c1761185174@nixpkgs.nixlore.dev>
-In-Reply-To: <256934@nixpkgs.nixlore.dev>
-References: <256934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prosody: remove deprecated libevent
+Date: Fri, 13 Oct 2023 10:23:25 +0000
+Message-ID: <256738.rc1358078533@nixpkgs.nixlore.dev>
+In-Reply-To: <256738.patch.ccb0f8712921@nixpkgs.nixlore.dev>
+References: <256738@nixpkgs.nixlore.dev> <256738.patch.ccb0f8712921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256934#issuecomment-1761185174
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256738#discussion_r1358078533
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've just replicated an update from 12.5.6 with existing state to 13.0 again and now it gets set correctly to `file:///run/user/1000/Tor-1/socks.socket` after the update.
-Seems to have been some issue on my side, or perhaps I was just blind 😅.
+> diff --git a/nixos/modules/services/networking/prosody.nix b/nixos/modules/services/networking/prosody.nix
+> @@ -779,8 +779,10 @@ in
+> [...]
+>        admins = ${toLua cfg.admins}
+>  
+> -      -- we already build with libevent, so we can just enable it for a more performant server
+> -      use_libevent = true
+> +      ${ optionalString cfg.package.withLibevent ''
+> +        -- libevent was opted into (default is "epoll")
+> +        network_backend = "event"
+> +      '' }
 
-This also still works when deleting `~/.local/share/tor-browser` before starting Tor Browser 13.
+```suggestion
+```
+we might as well remove this
