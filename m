@@ -1,42 +1,147 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] dbus-cpp: init at 5.0.3
-Date: Fri, 13 Oct 2023 20:51:25 +0000
-Message-ID: <260941@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] dbus-cpp: init at 5.0.3
+Date: Fri, 13 Oct 2023 20:51:26 +0000
+Message-ID: <260941.patch.fd04990a6f67@nixpkgs.nixlore.dev>
+In-Reply-To: <260941@nixpkgs.nixlore.dev>
+References: <260941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260941/commits/fd04990a6f6725141c2f3d7cf6dd59785fc96477
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Working towards #99090.
-
-[dbus-cpp](https://gitlab.com/ubports/development/core/lib-cpp/dbus-cpp), a C++11 dbus-binding. Repo says it's header only, *squints at monitor* but it builds a library to link against. Oh well. Needed by Lomiri's location service, biometry daemon, mediascanner2 service & trust store.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260941
-base-commit: 6da75c7667cb48c4156bfed26c8e8a68d032a52c
+ pkgs/by-name/db/dbus-cpp/package.nix | 122 +++++++++++++++++++++++++++
+ 1 file changed, 122 insertions(+)
+ create mode 100644 pkgs/by-name/db/dbus-cpp/package.nix
+
+diff --git a/pkgs/by-name/db/dbus-cpp/package.nix b/pkgs/by-name/db/dbus-cpp/package.nix
+new file mode 100644
+index 000000000000..1aa09505c8df
+--- /dev/null
++++ b/pkgs/by-name/db/dbus-cpp/package.nix
+@@ -0,0 +1,122 @@
++{ stdenv
++, lib
++, fetchFromGitLab
++, fetchpatch
++, gitUpdater
++, testers
++, boost
++, cmake
++, dbus
++, doxygen
++, graphviz
++, gtest
++, libxml2
++, lomiri
++, pkg-config
++, process-cpp
++, properties-cpp
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "dbus-cpp";
++  version = "5.0.3";
++
++  src = fetchFromGitLab {
++    owner = "ubports";
++    repo = "development/core/lib-cpp/dbus-cpp";
++    rev = finalAttrs.version;
++    hash = "sha256-t8SzPRUuKeEchT8vAsITf8MwbgHA+mR5C9CnkdVyX7s=";
++  };
++
++  outputs = [
++    "out"
++    "dev"
++    "doc"
++    "examples"
++  ];
++
++  patches = [
++    # Handle already-stolen dbus call better
++    # Remove when version > 5.0.3
++    (fetchpatch {
++      name = "0001-dbus-cpp-src-Dont-steal-a-pending-dbus-call-more-then-once.patch";
++      url = "https://gitlab.com/ubports/development/core/lib-cpp/dbus-cpp/-/commit/9f3d1ff2b1c6c732285949c3dbb35e40cf55ea92.patch";
++      hash = "sha256-xzOCIJVsK2J+X9RsV930R9uw6h4UxqwSaNOgv8v4qQU=";
++    })
++
++    # Fix GCC13 compilation
++    # Remove when version > 5.0.3
++    (fetchpatch {
++      name = "0002-dbus-cpp-Add-missing-headers-for-GCC13.patch";
++      url = "https://gitlab.com/ubports/development/core/lib-cpp/dbus-cpp/-/commit/c761b1eec084962dbe64d35d7f7b86dcbe57a3f7.patch";
++      hash = "sha256-/tKe3iHWxP9jWtpdgwwRynj8565u9LxCt4WXJDXzgX4=";
++    })
++  ];
++
++  postPatch = ''
++    substituteInPlace doc/CMakeLists.txt \
++      --replace 'DESTINATION share/''${CMAKE_PROJECT_NAME}/doc' 'DESTINATION ''${CMAKE_INSTALL_DOCDIR}'
++
++    # Warning on aarch64-linux breaks build due to -Werror
++    substituteInPlace CMakeLists.txt \
++      --replace '-Werror' ""
++  '' + lib.optionalString (!finalAttrs.doCheck) ''
++    sed -i -e '/add_subdirectory(tests)/d' CMakeLists.txt
++  '';
++
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    cmake
++    doxygen
++    graphviz
++    pkg-config
++  ];
++
++  buildInputs = [
++    boost
++    lomiri.cmake-extras
++    dbus
++    libxml2
++    process-cpp
++    properties-cpp
++  ];
++
++  nativeCheckInputs = [
++    dbus
++  ];
++
++  checkInputs = [
++    gtest
++  ];
++
++  cmakeFlags = [
++    "-DDBUS_CPP_ENABLE_DOC_GENERATION=ON"
++  ];
++
++  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
++
++  # DBus mess, hoping this fixes occational flakiness
++  enableParallelChecking = false;
++
++  preFixup = ''
++    moveToOutput libexec/examples $examples
++  '';
++
++  passthru = {
++    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++    updateScript = gitUpdater { };
++  };
++
++  meta = with lib; {
++    description = "A dbus-binding leveraging C++-11";
++    homepage = "https://gitlab.com/ubports/development/core/lib-cpp/dbus-cpp";
++    license = licenses.lgpl3Only;
++    maintainers = with maintainers; [ OPNA2608 ];
++    mainProgram = "dbus-cppc";
++    platforms = platforms.linux;
++    pkgConfigModules = [
++      "dbus-cpp"
++    ];
++  };
++})
