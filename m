@@ -1,27 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/types: init taggedSubmodule
-Date: Fri, 13 Oct 2023 10:28:05 +0000
-Message-ID: <254790.rc1358083070@nixpkgs.nixlore.dev>
-In-Reply-To: <254790.rc1358073458@nixpkgs.nixlore.dev>
-References: <254790@nixpkgs.nixlore.dev> <254790.rc1358073458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tailscale-nginx-auth: init at 1.48.2
+Date: Fri, 13 Oct 2023 18:16:47 +0000
+Message-ID: <255023.c1761973924@nixpkgs.nixlore.dev>
+In-Reply-To: <255023@nixpkgs.nixlore.dev>
+References: <255023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254790#discussion_r1358083070
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255023#issuecomment-1761973924
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/types.nix b/lib/types.nix
-> @@ -710,6 +710,23 @@ rec {
-> [...]
-> +      }: mkOptionType rec {
-> +      name = "taggedSubmodules";
-> +      description = "one of ${concatStringsSep "," (attrNames types)}";
-> +      check = x: if x ? type then types.${x.type}.check x else throw "No type option set in:\n${lib.generators.toPretty {} x}";
-> +      merge = loc: foldl'
-> +        (res: def: types.${def.value.type}.merge loc [
-> +          (lib.recursiveUpdate { value._module.args = specialArgs; } def)
-> +        ])
-
-This could probably be solved by doing an evalModules just to figure out the type and then evaluate the submodule again. (See https://github.com/NixOS/nixpkgs/pull/254790/files#r1323465281)
+No worry, no hurry! It's all volunteer work :)
