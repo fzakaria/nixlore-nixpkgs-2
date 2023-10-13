@@ -1,45 +1,40 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/53] terraform-ls: 0.32.1 -> 0.32.2
-Date: Fri, 13 Oct 2023 15:16:00 +0000
-Message-ID: <260905.patch.dfbbb1bf5daf@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/53] postgresql11JitPackages.pg_cron: 1.6.0 -> 1.6.1
+Date: Fri, 13 Oct 2023 15:16:01 +0000
+Message-ID: <260905.patch.25718f78fde8@nixpkgs.nixlore.dev>
 In-Reply-To: <260905@nixpkgs.nixlore.dev>
 References: <260905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260905/commits/dfbbb1bf5dafea9e9650bd4c465728fc0dbf2a46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260905/commits/25718f78fde8aeceece2d35beb39a4704e8f4816
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/hashicorp/terraform-ls/compare/v0.32.1...v0.32.2
-
-Changelog: https://github.com/hashicorp/terraform-ls/blob/v0.32.2/CHANGELOG.md
 ---
- pkgs/development/tools/misc/terraform-ls/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/servers/sql/postgresql/ext/pg_cron.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/terraform-ls/default.nix b/pkgs/development/tools/misc/terraform-ls/default.nix
-index 1d165172015e..ca1f6337dbdb 100644
---- a/pkgs/development/tools/misc/terraform-ls/default.nix
-+++ b/pkgs/development/tools/misc/terraform-ls/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/servers/sql/postgresql/ext/pg_cron.nix b/pkgs/servers/sql/postgresql/ext/pg_cron.nix
+index e3951eedde2a..1eefb5099aa9 100644
+--- a/pkgs/servers/sql/postgresql/ext/pg_cron.nix
++++ b/pkgs/servers/sql/postgresql/ext/pg_cron.nix
+@@ -2,7 +2,7 @@
  
- buildGoModule rec {
-   pname = "terraform-ls";
--  version = "0.32.1";
-+  version = "0.32.2";
+ stdenv.mkDerivation rec {
+   pname = "pg_cron";
+-  version = "1.6.0";
++  version = "1.6.1";
  
-   src = fetchFromGitHub {
-     owner = "hashicorp";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-8ffrS5iWFP35KAI80bsvpibuTLAa6vykeocyTm09cGM=";
-+    hash = "sha256-jMUPRgo/XS5nAq9fmonkFBgwY75AaLaZ+fw/qhgXpqE=";
+   buildInputs = [ postgresql ];
+ 
+@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
+     owner  = "citusdata";
+     repo   = pname;
+     rev    = "v${version}";
+-    hash   = "sha256-s1wjBx84Z12fRlaT1y3CPEFHK8tzMKp7wF+t7suRNL4=";
++    hash   = "sha256-GvxlaSfsqOiF1mrGo9jVv/K3xVInutkRN3AJHXKUBHQ=";
    };
  
--  vendorHash = "sha256-umDiI84xGmJc0tl7X/6g0dLJzdudOR48wpr67ZEKz0s=";
-+  vendorHash = "sha256-pUPZvx6og4aZCAvgLK1AdeRHSfnX89h+/6F/4mmUTFI=";
- 
-   ldflags = [ "-s" "-w" ];
- 
+   installPhase = ''
