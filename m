@@ -1,47 +1,73 @@
-From: "neilmayhew" <neilmayhew@users.noreply.github.com>
+From: "Neil Mayhew" <nix@neil.mayhew.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libossp-uuid: Fix build error on pkgsCross.mingw32
-Date: Fri, 13 Oct 2023 02:43:16 +0000
-Message-ID: <260806@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libossp-uuid: Fix build error on pkgsCross.mingw32
+Date: Fri, 13 Oct 2023 02:43:17 +0000
+Message-ID: <260806.patch.302eeaa92109@nixpkgs.nixlore.dev>
+In-Reply-To: <260806@nixpkgs.nixlore.dev>
+References: <260806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260806/commits/302eeaa92109148d78bd06ffa346227b2ad9bc4b
 X-GitHub-Login: neilmayhew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
- A `pkgsCross.mingw32` build fails with
-```
-libtool: install: ./shtool install -c -m 755 -s .libs/uuid /nix/store/r8clhx2d35c4iy3y299ifx1i8lpaphcx-libossp-uuid-x86_64-w64-mingw32-1.6.2/bin/uuid
-cp: cannot stat '.libs/uuid': No such file or directory
-```
-The problem is that the built executable file has a .exe suffix which needs to be accounted for. This PR adds a patch that fixes this in a cross-platform way.
-
-The patch has been submitted upstream via [ossp - Ticket #207](http://cvs.ossp.org/tktview?tn=207) but the patch file isn't downloadable from the ticket.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260806
-base-commit: 7ab327f73069d3c8d5537fbe5ec2039129dddffb
+ .../libraries/libossp-uuid/default.nix        |  2 +-
+ .../libossp-uuid/mingw-install-error.patch    | 34 +++++++++++++++++++
+ 2 files changed, 35 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/libraries/libossp-uuid/mingw-install-error.patch
+
+diff --git a/pkgs/development/libraries/libossp-uuid/default.nix b/pkgs/development/libraries/libossp-uuid/default.nix
+index a283df1bbaea..6b63970d8230 100644
+--- a/pkgs/development/libraries/libossp-uuid/default.nix
++++ b/pkgs/development/libraries/libossp-uuid/default.nix
+@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
+     "ac_cv_va_copy=yes"
+   ] ++ lib.optional stdenv.isFreeBSD "--with-pic";
+ 
+-  patches = [ ./shtool.patch ];
++  patches = [ ./shtool.patch ./mingw-install-error.patch ];
+ 
+   meta = with lib; {
+     homepage = "http://www.ossp.org/pkg/lib/uuid/";
+diff --git a/pkgs/development/libraries/libossp-uuid/mingw-install-error.patch b/pkgs/development/libraries/libossp-uuid/mingw-install-error.patch
+new file mode 100644
+index 000000000000..88a7564a8ba2
+--- /dev/null
++++ b/pkgs/development/libraries/libossp-uuid/mingw-install-error.patch
+@@ -0,0 +1,34 @@
++From b1274301c8276954d1960c8db880fc9c3e659216 Mon Sep 17 00:00:00 2001
++From: Neil Mayhew <neil@mayhew.name>
++Date: Thu, 12 Oct 2023 12:48:35 -0600
++Subject: [PATCH] Fix install error on MinGW
++Content-Type: text/plain; charset=utf-8
++
++---
++ Makefile.in | 3 ++-
++ 1 file changed, 2 insertions(+), 1 deletion(-)
++
++diff --git a/Makefile.in b/Makefile.in
++index d28f4be..fa361d5 100644
++--- a/Makefile.in
+++++ b/Makefile.in
++@@ -56,6 +56,7 @@ CP          = cp
++ RMDIR       = rmdir
++ SHTOOL      = $(S)/shtool
++ LIBTOOL     = $(C)/libtool
+++EXEEXT      = @EXEEXT@
++ TRUE        = true
++ POD2MAN     = pod2man
++ PERL        = @PERL@
++@@ -253,7 +254,7 @@ install:
++ 	-@if [ ".$(WITH_CXX)" = .yes ]; then \
++ 	    $(LIBTOOL) --mode=install $(SHTOOL) install -c -m 644 $(CXX_NAME) $(DESTDIR)$(libdir)/; \
++ 	fi
++-	@$(LIBTOOL) --mode=install $(SHTOOL) install -c -s -m 755 uuid $(DESTDIR)$(bindir)/
+++	@$(LIBTOOL) --mode=install $(SHTOOL) install -c -s -m 755 $(PRG_NAME)$(EXEEXT) $(DESTDIR)$(bindir)/
++ 	$(SHTOOL) install -c -m 644 $(S)/uuid.1 $(DESTDIR)$(mandir)/man1/
++ 	-@if [ ".$(WITH_PERL)" = .yes ]; then \
++ 	    (cd $(S)/perl && $(MAKE) $(MFLAGS) install DESTDIR=$(DESTDIR)); \
++-- 
++2.42.0
++
