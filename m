@@ -1,157 +1,153 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 49/53] nextcloud*Packages: update
-Date: Fri, 13 Oct 2023 15:16:24 +0000
-Message-ID: <260905.patch.2e5e77ce2a46@nixpkgs.nixlore.dev>
+Subject: [PATCH 50/53] nixos/nextcloud: drop enableBrokenCiphersForSSE
+Date: Fri, 13 Oct 2023 15:16:25 +0000
+Message-ID: <260905.patch.9dbf7e9c90ed@nixpkgs.nixlore.dev>
 In-Reply-To: <260905@nixpkgs.nixlore.dev>
 References: <260905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260905/commits/2e5e77ce2a46175731c3223ca9d7641f303c2820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260905/commits/9dbf7e9c90edd954b7e0c4ab0d8088a53c30d4fd
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+🎉
 ---
- pkgs/servers/nextcloud/packages/26.json | 30 ++++++++++++-------------
- pkgs/servers/nextcloud/packages/27.json | 30 ++++++++++++-------------
- 2 files changed, 30 insertions(+), 30 deletions(-)
+ .../manual/release-notes/rl-2211.section.md   |  2 +-
+ nixos/modules/services/web-apps/nextcloud.md  |  8 +--
+ nixos/modules/services/web-apps/nextcloud.nix | 68 ++-----------------
+ 3 files changed, 8 insertions(+), 70 deletions(-)
 
-diff --git a/pkgs/servers/nextcloud/packages/26.json b/pkgs/servers/nextcloud/packages/26.json
-index dbdd35e814fc..949191e55b4b 100644
---- a/pkgs/servers/nextcloud/packages/26.json
-+++ b/pkgs/servers/nextcloud/packages/26.json
-@@ -10,9 +10,9 @@
-     ]
-   },
-   "calendar": {
--    "sha256": "14jf0vrjkscz6j2xsf2xn18v3vwqkd8qi47iyyz2wlzdgi25zl6v",
--    "url": "https://github.com/nextcloud-releases/calendar/releases/download/v4.5.1/calendar-v4.5.1.tar.gz",
--    "version": "4.5.1",
-+    "sha256": "1827l5hxsvfnyc2m78rs95cnb2fwi14nl7ricpl25ndh1j0a7ccz",
-+    "url": "https://github.com/nextcloud-releases/calendar/releases/download/v4.5.2/calendar-v4.5.2.tar.gz",
-+    "version": "4.5.2",
-     "description": "The Calendar app is a user interface for Nextcloud's CalDAV server. Easily sync events from various devices with your Nextcloud and edit them online.\n\n* 🚀 **Integration with other Nextcloud apps!** Currently Contacts - more to come.\n* 🌐 **WebCal Support!** Want to see your favorite team’s matchdays in your calendar? No problem!\n* 🙋 **Attendees!** Invite people to your events\n* ⌚️ **Free/Busy!** See when your attendees are available to meet\n* ⏰ **Reminders!** Get alarms for events inside your browser and via email\n* 🔍 Search! Find your events at ease\n* ☑️ Tasks! See tasks with a due date directly in the calendar\n* 🙈 **We’re not reinventing the wheel!** Based on the great [c-dav library](https://github.com/nextcloud/cdav-library), [ical.js](https://github.com/mozilla-comm/ical.js) and [fullcalendar](https://github.com/fullcalendar/fullcalendar) libraries.",
-     "homepage": "https://github.com/nextcloud/calendar/",
-     "licenses": [
-@@ -110,9 +110,9 @@
-     ]
-   },
-   "mail": {
--    "sha256": "1n5z683ws6206vcy0qza342ihwv4wl5kvr1nscji84hvl18ccdfr",
--    "url": "https://github.com/nextcloud-releases/mail/releases/download/v3.4.0/mail-v3.4.0.tar.gz",
--    "version": "3.4.0",
-+    "sha256": "0p9iv172ivypyr6ccsmkfnb7b77nyghqbva24g8ymphw95pirwag",
-+    "url": "https://github.com/nextcloud-releases/mail/releases/download/v3.4.1/mail-v3.4.1.tar.gz",
-+    "version": "3.4.1",
-     "description": "**💌 A mail app for Nextcloud**\n\n- **🚀 Integration with other Nextcloud apps!** Currently Contacts, Calendar & Files – more to come.\n- **📥 Multiple mail accounts!** Personal and company account? No problem, and a nice unified inbox. Connect any IMAP account.\n- **🔒 Send & receive encrypted mails!** Using the great [Mailvelope](https://mailvelope.com) browser extension.\n- **🙈 We’re not reinventing the wheel!** Based on the great [Horde](https://horde.org) libraries.\n- **📬 Want to host your own mail server?** We do not have to reimplement this as you could set up [Mail-in-a-Box](https://mailinabox.email)!\n\n## Ethical AI Rating\n\n### Priority Inbox\n\nPositive:\n* The software for training and inferencing of this model is open source.\n* The model is created and trained on-premises based on the user's own data.\n* The training data is accessible to the user, making it possible to check or correct for bias or optimise the performance and CO2 usage.\n\n### Thread Summaries (opt-in)\n\n**Rating:** 🟢/🟡/🟠/🔴\n\nThe rating depends on the installed text processing backend. See [the rating overview](https://docs.nextcloud.com/server/latest/admin_manual/ai/index.html) for details.\n\nLearn more about the Nextcloud Ethical AI Rating [in our blog](https://nextcloud.com/blog/nextcloud-ethical-ai-rating/).",
-     "homepage": "https://github.com/nextcloud/mail#readme",
-     "licenses": [
-@@ -120,9 +120,9 @@
-     ]
-   },
-   "maps": {
--    "sha256": "1rcmqnm5364h5gaq1yy6b6d7k17napgn0yc9ymrnn75bps9s71v9",
--    "url": "https://github.com/nextcloud/maps/releases/download/v1.1.1/maps-1.1.1.tar.gz",
--    "version": "1.1.1",
-+    "sha256": "19zx3fhv8dil7vm84lhnhlxzd2zyab7h8j20hiwsd4rrj0gzhjdf",
-+    "url": "https://github.com/nextcloud/maps/releases/download/v1.2.0-1-nightly/maps-1.2.0-1-nightly.tar.gz",
-+    "version": "1.2.0",
-     "description": "**The whole world fits inside your cloud!**\n\n- **🗺 Beautiful map:** Using [OpenStreetMap](https://www.openstreetmap.org) and [Leaflet](https://leafletjs.com), you can choose between standard map, satellite, topographical, dark mode or even watercolor! 🎨\n- **⭐ Favorites:** Save your favorite places, privately! Sync with [GNOME Maps](https://github.com/nextcloud/maps/issues/30) and mobile apps is planned.\n- **🧭 Routing:** Possible using either [OSRM](http://project-osrm.org), [GraphHopper](https://www.graphhopper.com) or [Mapbox](https://www.mapbox.com).\n- **🖼 Photos on the map:** No more boring slideshows, just show directly where you were!\n- **🙋 Contacts on the map:** See where your friends live and plan your next visit.\n- **📱 Devices:** Lost your phone? Check the map!\n- **〰 Tracks:** Load GPS tracks or past trips. Recording with [PhoneTrack](https://f-droid.org/en/packages/net.eneiluj.nextcloud.phonetrack/) or [OwnTracks](https://owntracks.org) is planned.",
-     "homepage": "https://github.com/nextcloud/maps",
-     "licenses": [
-@@ -130,9 +130,9 @@
-     ]
-   },
-   "memories": {
--    "sha256": "1w17cy5ciybq2yf42rmiim77mkfdrjg49l2l3b2v2dxpfv36is1s",
--    "url": "https://github.com/pulsejet/memories/releases/download/v5.4.1/memories.tar.gz",
--    "version": "5.4.1",
-+    "sha256": "10qd41lkvmgv5bw15gfzivjwf9asn22gv43f1k9l9158rrpzsgph",
-+    "url": "https://github.com/pulsejet/memories/releases/download/v5.5.1/memories.tar.gz",
-+    "version": "5.5.1",
-     "description": "# Memories: Photo Management for Nextcloud\n\nMemories is a *batteries-included* photo management solution for Nextcloud with advanced features including:\n\n- **📸 Timeline**: Sort photos and videos by date taken, parsed from Exif data.\n- **⏪ Rewind**: Jump to any time in the past instantly and relive your memories.\n- **🤖 AI Tagging**: Group photos by people and objects, powered by [recognize](https://github.com/nextcloud/recognize) and [facerecognition](https://github.com/matiasdelellis/facerecognition).\n- **🖼️ Albums**: Create albums to group photos and videos together. Then share these albums with others.\n- **🫱🏻‍🫲🏻 External Sharing**: Share photos and videos with people outside of your Nextcloud instance.\n- **📱 Mobile Support**: Work from any device, of any shape and size through the web app.\n- **✏️ Edit Metadata**: Edit dates and other metadata on photos quickly and in bulk.\n- **📦 Archive**: Store photos you don't want to see in your timeline in a separate folder.\n- **📹 Video Transcoding**: Transcode videos and use HLS for maximal performance.\n- **🗺️ Map**: View your photos on a map, tagged with accurate reverse geocoding.\n- **📦 Migration**: Migrate easily from Nextcloud Photos and Google Takeout.\n- **⚡️ Performance**: Do all this very fast.\n\n## 🚀 Installation\n\n1. Install the app from the Nextcloud app store (try a demo [here](https://demo.memories.gallery/apps/memories/)).\n1. Perform the recommended [configuration steps](https://memories.gallery/config/).\n1. Run `php occ memories:index` to generate metadata indices for existing photos.\n1. Open the 📷 Memories app in Nextcloud and set the directory containing your photos.",
-     "homepage": "https://memories.gallery",
-     "licenses": [
-@@ -140,9 +140,9 @@
-     ]
-   },
-   "news": {
--    "sha256": "1j9dhqz5anwsmw3f8hbhvqc2h1fp15zmxzdbpnz1p3vwqf8f5cjs",
--    "url": "https://github.com/nextcloud/news/releases/download/23.0.0/news.tar.gz",
--    "version": "23.0.0",
-+    "sha256": "1bkh73h0ibxyjpy3cmvhnlr7isvgqkcxdw2dw15mxksj2cln9wki",
-+    "url": "https://github.com/nextcloud/news/releases/download/24.0.0/news.tar.gz",
-+    "version": "24.0.0",
-     "description": "📰 A RSS/Atom Feed reader App for Nextcloud\n\n- 📲 Synchronize your feeds with multiple mobile or desktop [clients](https://nextcloud.github.io/news/clients/)\n- 🔄 Automatic updates of your news feeds\n- 🆓 Free and open source under AGPLv3, no ads or premium functions\n\n**System Cron is currently required for this app to work**\n\nRequirements can be found [here](https://nextcloud.github.io/news/install/#dependencies)\n\nThe Changelog is available [here](https://github.com/nextcloud/news/blob/master/CHANGELOG.md)\n\nCreate a [bug report](https://github.com/nextcloud/news/issues/new/choose)\n\nCreate a [feature request](https://github.com/nextcloud/news/discussions/new)\n\nReport a [feed issue](https://github.com/nextcloud/news/discussions/new)",
-     "homepage": "https://github.com/nextcloud/news",
-     "licenses": [
-diff --git a/pkgs/servers/nextcloud/packages/27.json b/pkgs/servers/nextcloud/packages/27.json
-index a8bb03bc6962..07071fc4fef0 100644
---- a/pkgs/servers/nextcloud/packages/27.json
-+++ b/pkgs/servers/nextcloud/packages/27.json
-@@ -10,9 +10,9 @@
-     ]
-   },
-   "calendar": {
--    "sha256": "14jf0vrjkscz6j2xsf2xn18v3vwqkd8qi47iyyz2wlzdgi25zl6v",
--    "url": "https://github.com/nextcloud-releases/calendar/releases/download/v4.5.1/calendar-v4.5.1.tar.gz",
--    "version": "4.5.1",
-+    "sha256": "1827l5hxsvfnyc2m78rs95cnb2fwi14nl7ricpl25ndh1j0a7ccz",
-+    "url": "https://github.com/nextcloud-releases/calendar/releases/download/v4.5.2/calendar-v4.5.2.tar.gz",
-+    "version": "4.5.2",
-     "description": "The Calendar app is a user interface for Nextcloud's CalDAV server. Easily sync events from various devices with your Nextcloud and edit them online.\n\n* 🚀 **Integration with other Nextcloud apps!** Currently Contacts - more to come.\n* 🌐 **WebCal Support!** Want to see your favorite team’s matchdays in your calendar? No problem!\n* 🙋 **Attendees!** Invite people to your events\n* ⌚️ **Free/Busy!** See when your attendees are available to meet\n* ⏰ **Reminders!** Get alarms for events inside your browser and via email\n* 🔍 Search! Find your events at ease\n* ☑️ Tasks! See tasks with a due date directly in the calendar\n* 🙈 **We’re not reinventing the wheel!** Based on the great [c-dav library](https://github.com/nextcloud/cdav-library), [ical.js](https://github.com/mozilla-comm/ical.js) and [fullcalendar](https://github.com/fullcalendar/fullcalendar) libraries.",
-     "homepage": "https://github.com/nextcloud/calendar/",
-     "licenses": [
-@@ -110,9 +110,9 @@
-     ]
-   },
-   "mail": {
--    "sha256": "1n5z683ws6206vcy0qza342ihwv4wl5kvr1nscji84hvl18ccdfr",
--    "url": "https://github.com/nextcloud-releases/mail/releases/download/v3.4.0/mail-v3.4.0.tar.gz",
--    "version": "3.4.0",
-+    "sha256": "0p9iv172ivypyr6ccsmkfnb7b77nyghqbva24g8ymphw95pirwag",
-+    "url": "https://github.com/nextcloud-releases/mail/releases/download/v3.4.1/mail-v3.4.1.tar.gz",
-+    "version": "3.4.1",
-     "description": "**💌 A mail app for Nextcloud**\n\n- **🚀 Integration with other Nextcloud apps!** Currently Contacts, Calendar & Files – more to come.\n- **📥 Multiple mail accounts!** Personal and company account? No problem, and a nice unified inbox. Connect any IMAP account.\n- **🔒 Send & receive encrypted mails!** Using the great [Mailvelope](https://mailvelope.com) browser extension.\n- **🙈 We’re not reinventing the wheel!** Based on the great [Horde](https://horde.org) libraries.\n- **📬 Want to host your own mail server?** We do not have to reimplement this as you could set up [Mail-in-a-Box](https://mailinabox.email)!\n\n## Ethical AI Rating\n\n### Priority Inbox\n\nPositive:\n* The software for training and inferencing of this model is open source.\n* The model is created and trained on-premises based on the user's own data.\n* The training data is accessible to the user, making it possible to check or correct for bias or optimise the performance and CO2 usage.\n\n### Thread Summaries (opt-in)\n\n**Rating:** 🟢/🟡/🟠/🔴\n\nThe rating depends on the installed text processing backend. See [the rating overview](https://docs.nextcloud.com/server/latest/admin_manual/ai/index.html) for details.\n\nLearn more about the Nextcloud Ethical AI Rating [in our blog](https://nextcloud.com/blog/nextcloud-ethical-ai-rating/).",
-     "homepage": "https://github.com/nextcloud/mail#readme",
-     "licenses": [
-@@ -120,9 +120,9 @@
-     ]
-   },
-   "maps": {
--    "sha256": "1rcmqnm5364h5gaq1yy6b6d7k17napgn0yc9ymrnn75bps9s71v9",
--    "url": "https://github.com/nextcloud/maps/releases/download/v1.1.1/maps-1.1.1.tar.gz",
--    "version": "1.1.1",
-+    "sha256": "19zx3fhv8dil7vm84lhnhlxzd2zyab7h8j20hiwsd4rrj0gzhjdf",
-+    "url": "https://github.com/nextcloud/maps/releases/download/v1.2.0-1-nightly/maps-1.2.0-1-nightly.tar.gz",
-+    "version": "1.2.0",
-     "description": "**The whole world fits inside your cloud!**\n\n- **🗺 Beautiful map:** Using [OpenStreetMap](https://www.openstreetmap.org) and [Leaflet](https://leafletjs.com), you can choose between standard map, satellite, topographical, dark mode or even watercolor! 🎨\n- **⭐ Favorites:** Save your favorite places, privately! Sync with [GNOME Maps](https://github.com/nextcloud/maps/issues/30) and mobile apps is planned.\n- **🧭 Routing:** Possible using either [OSRM](http://project-osrm.org), [GraphHopper](https://www.graphhopper.com) or [Mapbox](https://www.mapbox.com).\n- **🖼 Photos on the map:** No more boring slideshows, just show directly where you were!\n- **🙋 Contacts on the map:** See where your friends live and plan your next visit.\n- **📱 Devices:** Lost your phone? Check the map!\n- **〰 Tracks:** Load GPS tracks or past trips. Recording with [PhoneTrack](https://f-droid.org/en/packages/net.eneiluj.nextcloud.phonetrack/) or [OwnTracks](https://owntracks.org) is planned.",
-     "homepage": "https://github.com/nextcloud/maps",
-     "licenses": [
-@@ -130,9 +130,9 @@
-     ]
-   },
-   "memories": {
--    "sha256": "1w17cy5ciybq2yf42rmiim77mkfdrjg49l2l3b2v2dxpfv36is1s",
--    "url": "https://github.com/pulsejet/memories/releases/download/v5.4.1/memories.tar.gz",
--    "version": "5.4.1",
-+    "sha256": "10qd41lkvmgv5bw15gfzivjwf9asn22gv43f1k9l9158rrpzsgph",
-+    "url": "https://github.com/pulsejet/memories/releases/download/v5.5.1/memories.tar.gz",
-+    "version": "5.5.1",
-     "description": "# Memories: Photo Management for Nextcloud\n\nMemories is a *batteries-included* photo management solution for Nextcloud with advanced features including:\n\n- **📸 Timeline**: Sort photos and videos by date taken, parsed from Exif data.\n- **⏪ Rewind**: Jump to any time in the past instantly and relive your memories.\n- **🤖 AI Tagging**: Group photos by people and objects, powered by [recognize](https://github.com/nextcloud/recognize) and [facerecognition](https://github.com/matiasdelellis/facerecognition).\n- **🖼️ Albums**: Create albums to group photos and videos together. Then share these albums with others.\n- **🫱🏻‍🫲🏻 External Sharing**: Share photos and videos with people outside of your Nextcloud instance.\n- **📱 Mobile Support**: Work from any device, of any shape and size through the web app.\n- **✏️ Edit Metadata**: Edit dates and other metadata on photos quickly and in bulk.\n- **📦 Archive**: Store photos you don't want to see in your timeline in a separate folder.\n- **📹 Video Transcoding**: Transcode videos and use HLS for maximal performance.\n- **🗺️ Map**: View your photos on a map, tagged with accurate reverse geocoding.\n- **📦 Migration**: Migrate easily from Nextcloud Photos and Google Takeout.\n- **⚡️ Performance**: Do all this very fast.\n\n## 🚀 Installation\n\n1. Install the app from the Nextcloud app store (try a demo [here](https://demo.memories.gallery/apps/memories/)).\n1. Perform the recommended [configuration steps](https://memories.gallery/config/).\n1. Run `php occ memories:index` to generate metadata indices for existing photos.\n1. Open the 📷 Memories app in Nextcloud and set the directory containing your photos.",
-     "homepage": "https://memories.gallery",
-     "licenses": [
-@@ -140,9 +140,9 @@
-     ]
-   },
-   "news": {
--    "sha256": "1j9dhqz5anwsmw3f8hbhvqc2h1fp15zmxzdbpnz1p3vwqf8f5cjs",
--    "url": "https://github.com/nextcloud/news/releases/download/23.0.0/news.tar.gz",
--    "version": "23.0.0",
-+    "sha256": "1bkh73h0ibxyjpy3cmvhnlr7isvgqkcxdw2dw15mxksj2cln9wki",
-+    "url": "https://github.com/nextcloud/news/releases/download/24.0.0/news.tar.gz",
-+    "version": "24.0.0",
-     "description": "📰 A RSS/Atom Feed reader App for Nextcloud\n\n- 📲 Synchronize your feeds with multiple mobile or desktop [clients](https://nextcloud.github.io/news/clients/)\n- 🔄 Automatic updates of your news feeds\n- 🆓 Free and open source under AGPLv3, no ads or premium functions\n\n**System Cron is currently required for this app to work**\n\nRequirements can be found [here](https://nextcloud.github.io/news/install/#dependencies)\n\nThe Changelog is available [here](https://github.com/nextcloud/news/blob/master/CHANGELOG.md)\n\nCreate a [bug report](https://github.com/nextcloud/news/issues/new/choose)\n\nCreate a [feature request](https://github.com/nextcloud/news/discussions/new)\n\nReport a [feed issue](https://github.com/nextcloud/news/discussions/new)",
-     "homepage": "https://github.com/nextcloud/news",
-     "licenses": [
+diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
+index 97a305573501..37079c20967b 100644
+--- a/nixos/doc/manual/release-notes/rl-2211.section.md
++++ b/nixos/doc/manual/release-notes/rl-2211.section.md
+@@ -130,7 +130,7 @@ In addition to numerous new and upgraded packages, this release includes the fol
+   don't lose access to their files.
+ 
+   In any other case, it's safe to use OpenSSL 3 for PHP's OpenSSL extension. This can be done by setting
+-  [](#opt-services.nextcloud.enableBrokenCiphersForSSE) to `false`.
++  `services.nextcloud.enableBrokenCiphersForSSE` to `false`.
+ 
+ - The `coq` package and versioned variants starting at `coq_8_14` no
+   longer include CoqIDE, which is now available through
+diff --git a/nixos/modules/services/web-apps/nextcloud.md b/nixos/modules/services/web-apps/nextcloud.md
+index cbd7b5b3d066..a25bed30e47f 100644
+--- a/nixos/modules/services/web-apps/nextcloud.md
++++ b/nixos/modules/services/web-apps/nextcloud.md
+@@ -119,13 +119,7 @@ Auto updates for Nextcloud apps can be enabled using
+   - **Server-side encryption.**
+     Nextcloud supports [server-side encryption (SSE)](https://docs.nextcloud.com/server/latest/admin_manual/configuration_files/encryption_configuration.html).
+     This is not an end-to-end encryption, but can be used to encrypt files that will be persisted
+-    to external storage such as S3. Please note that this won't work anymore when using OpenSSL 3
+-    for PHP's openssl extension and **Nextcloud 25 or older** because this is implemented using the
+-    legacy cipher RC4. For Nextcloud26 this isn't relevant anymore, because Nextcloud has an RC4 implementation
+-    written in native PHP and thus doesn't need `ext-openssl` for that anymore.
+-    If [](#opt-system.stateVersion) is *above* `22.05`,
+-    this is disabled by default. To turn it on again and for further information please refer to
+-    [](#opt-services.nextcloud.enableBrokenCiphersForSSE).
++    to external storage such as S3.
+ 
+ ## Using an alternative webserver as reverse-proxy (e.g. `httpd`) {#module-services-nextcloud-httpd}
+ 
+diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+index 5f09179faed8..241b2b9b8216 100644
+--- a/nixos/modules/services/web-apps/nextcloud.nix
++++ b/nixos/modules/services/web-apps/nextcloud.nix
+@@ -27,13 +27,7 @@ let
+ 
+   phpPackage = cfg.phpPackage.buildEnv {
+     extensions = { enabled, all }:
+-      (with all;
+-        # disable default openssl extension
+-        (lib.filter (e: e.pname != "php-openssl") enabled)
+-        # use OpenSSL 1.1 for RC4 Nextcloud encryption if user
+-        # has acknowledged the brokenness of the ciphers (RC4).
+-        # TODO: remove when https://github.com/nextcloud/server/issues/32003 is fixed.
+-        ++ (if cfg.enableBrokenCiphersForSSE then [ cfg.phpPackage.extensions.openssl-legacy ] else [ cfg.phpPackage.extensions.openssl ])
++      (with all; enabled
+         ++ optional cfg.enableImagemagick imagick
+         # Optionally enabled depending on caching settings
+         ++ optional cfg.caching.apcu apcu
+@@ -87,6 +81,10 @@ in {
+       Further details about this can be found in the `Nextcloud`-section of the NixOS-manual
+       (which can be opened e.g. by running `nixos-help`).
+     '')
++    (mkRemovedOptionModule [ "services" "nextcloud" "enableBrokenCiphersForSSE" ] ''
++      This option has no effect since there's no supported Nextcloud version packaged here
++      using OpenSSL for RC4 SSE.
++    '')
+     (mkRemovedOptionModule [ "services" "nextcloud" "disableImagemagick" ] ''
+       Use services.nextcloud.enableImagemagick instead.
+     '')
+@@ -95,39 +93,6 @@ in {
+   options.services.nextcloud = {
+     enable = mkEnableOption (lib.mdDoc "nextcloud");
+ 
+-    enableBrokenCiphersForSSE = mkOption {
+-      type = types.bool;
+-      default = versionOlder stateVersion "22.11";
+-      defaultText = literalExpression "versionOlder system.stateVersion \"22.11\"";
+-      description = lib.mdDoc ''
+-        This option enables using the OpenSSL PHP extension linked against OpenSSL 1.1
+-        rather than latest OpenSSL (≥ 3), this is not recommended unless you need
+-        it for server-side encryption (SSE). SSE uses the legacy RC4 cipher which is
+-        considered broken for several years now. See also [RFC7465](https://datatracker.ietf.org/doc/html/rfc7465).
+-
+-        This cipher has been disabled in OpenSSL ≥ 3 and requires
+-        a specific legacy profile to re-enable it.
+-
+-        If you deploy Nextcloud using OpenSSL ≥ 3 for PHP and have
+-        server-side encryption configured, you will not be able to access
+-        your files anymore. Enabling this option can restore access to your files.
+-        Upon testing we didn't encounter any data corruption when turning
+-        this on and off again, but this cannot be guaranteed for
+-        each Nextcloud installation.
+-
+-        It is `true` by default for systems with a [](#opt-system.stateVersion) below
+-        `22.11` to make sure that existing installations won't break on update. On newer
+-        NixOS systems you have to explicitly enable it on your own.
+-
+-        Please note that this only provides additional value when using
+-        external storage such as S3 since it's not an end-to-end encryption.
+-        If this is not the case,
+-        it is advised to [disable server-side encryption](https://docs.nextcloud.com/server/latest/admin_manual/configuration_files/encryption_configuration.html#disabling-encryption) and set this to `false`.
+-
+-        In the future, Nextcloud may move to AES-256-GCM, by then,
+-        this option will be removed.
+-      '';
+-    };
+     hostName = mkOption {
+       type = types.str;
+       description = lib.mdDoc "FQDN for the nextcloud instance.";
+@@ -740,28 +705,7 @@ in {
+         '')
+         ++ (optional (versionOlder cfg.package.version "25") (upgradeWarning 24 "22.11"))
+         ++ (optional (versionOlder cfg.package.version "26") (upgradeWarning 25 "23.05"))
+-        ++ (optional (versionOlder cfg.package.version "27") (upgradeWarning 26 "23.11"))
+-        ++ (optional cfg.enableBrokenCiphersForSSE ''
+-          You're using PHP's openssl extension built against OpenSSL 1.1 for Nextcloud.
+-          This is only necessary if you're using Nextcloud's server-side encryption.
+-          Please keep in mind that it's using the broken RC4 cipher.
+-
+-          If you don't use that feature, you can switch to OpenSSL 3 and get
+-          rid of this warning by declaring
+-
+-            services.nextcloud.enableBrokenCiphersForSSE = false;
+-
+-          If you need to use server-side encryption you can ignore this warning.
+-          Otherwise you'd have to disable server-side encryption first in order
+-          to be able to safely disable this option and get rid of this warning.
+-          See <https://docs.nextcloud.com/server/latest/admin_manual/configuration_files/encryption_configuration.html#disabling-encryption> on how to achieve this.
+-
+-          For more context, here is the implementing pull request: https://github.com/NixOS/nixpkgs/pull/198470
+-        '')
+-        ++ (optional (cfg.enableBrokenCiphersForSSE && versionAtLeast cfg.package.version "26") ''
+-          Nextcloud26 supports RC4 without requiring legacy OpenSSL, so
+-          `services.nextcloud.enableBrokenCiphersForSSE` can be set to `false`.
+-        '');
++        ++ (optional (versionOlder cfg.package.version "27") (upgradeWarning 26 "23.11"));
+ 
+       services.nextcloud.package = with pkgs;
+         mkDefault (
