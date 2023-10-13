@@ -1,41 +1,41 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/53] kubernetes-helm: 3.13.0 -> 3.13.1
-Date: Fri, 13 Oct 2023 15:16:03 +0000
-Message-ID: <260905.patch.12cb8cf92c1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/53] postgresql11JitPackages.tds_fdw: unstable-2023-07-20 -> unstable-2023-09-28
+Date: Fri, 13 Oct 2023 15:16:04 +0000
+Message-ID: <260905.patch.14b3ce796293@nixpkgs.nixlore.dev>
 In-Reply-To: <260905@nixpkgs.nixlore.dev>
 References: <260905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260905/commits/12cb8cf92c1d86d4b45c53d3cf18fd4abe7979e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260905/commits/14b3ce796293b9276d5228180b5dc26d5214d91e
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/helm/default.nix | 6 +++---
+ pkgs/servers/sql/postgresql/ext/tds_fdw.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/helm/default.nix b/pkgs/applications/networking/cluster/helm/default.nix
-index 6a8c2d0166e8..9c070a71272b 100644
---- a/pkgs/applications/networking/cluster/helm/default.nix
-+++ b/pkgs/applications/networking/cluster/helm/default.nix
-@@ -2,15 +2,15 @@
+diff --git a/pkgs/servers/sql/postgresql/ext/tds_fdw.nix b/pkgs/servers/sql/postgresql/ext/tds_fdw.nix
+index e84f8792e10e..7eec155435a2 100644
+--- a/pkgs/servers/sql/postgresql/ext/tds_fdw.nix
++++ b/pkgs/servers/sql/postgresql/ext/tds_fdw.nix
+@@ -3,15 +3,15 @@
+ stdenv.mkDerivation rec {
+   pname = "tds_fdw";
+   # Move to stable version when it's released.
+-  version = "unstable-2023-07-20";
++  version = "unstable-2023-09-28";
  
- buildGoModule rec {
-   pname = "kubernetes-helm";
--  version = "3.13.0";
-+  version = "3.13.1";
+   buildInputs = [ postgresql freetds ];
  
    src = fetchFromGitHub {
-     owner = "helm";
-     repo = "helm";
-     rev = "v${version}";
--    sha256 = "sha256-/czguDCjnQPO4bcWa9Idl9U3yzFDxL7D4P/Ia7ZzMXE=";
-+    sha256 = "sha256-HzamUAqO21RuWLLEfGfrpnlSJslyh4zAppCich5ZzD4=";
+     owner  = "tds-fdw";
+     repo   = "tds_fdw";
+-    rev    = "2323efe2007d012b043fe91ea97a736b85eddce3";
+-    hash   = "sha256-QdIQVQvOIY8dPi5KcbPQ/9crtD59hXstKOkHRfM1kNI=";
++    rev    = "22ee5d3f46909b35efb2600b44ec19a35179630e";
++    hash   = "sha256-MmaLN1OWUJMWJhPUXBevSyBmMgZqeEFPGuxuLPSp4Pk=";
    };
--  vendorHash = "sha256-ba5ZUpV8QHn8T1mXxY5WB0pA1OGUzmNixtwwTQFrqb4=";
-+  vendorHash = "sha256-U4adeMBruUje97rr1hHfiCxMWSXlqv+aAlsHZZ4n5zs=";
  
-   subPackages = [ "cmd/helm" ];
-   ldflags = [
+   installPhase = ''
