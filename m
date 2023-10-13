@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "999eagle" <999eagle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/prosody: add config check option
-Date: Fri, 13 Oct 2023 10:16:50 +0000
-Message-ID: <260551.rc1358072084@nixpkgs.nixlore.dev>
+Date: Fri, 13 Oct 2023 10:21:23 +0000
+Message-ID: <260551.rc1358076561@nixpkgs.nixlore.dev>
 In-Reply-To: <260551.rc1356752306@nixpkgs.nixlore.dev>
 References: <260551@nixpkgs.nixlore.dev> <260551.rc1356752306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260551#discussion_r1358072084
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260551#discussion_r1358076561
+X-GitHub-Login: 999eagle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      ln -s ${configFile} $out
 > +      prosodyctl check config $out
 
-You don't know any tool by chance where I can pick commits from feature branches into a combined branch? I continued testing this on my combined branch and forgot to move some final fixes over. 🙄
+You could try to move to some other workflow like [git-branchless](https://github.com/arxanas/git-branchless)?
