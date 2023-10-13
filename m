@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.meson-python: run hook in postConfigure
-Date: Fri, 13 Oct 2023 13:54:51 +0000
-Message-ID: <260637.c1761563286@nixpkgs.nixlore.dev>
-In-Reply-To: <260637@nixpkgs.nixlore.dev>
-References: <260637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grpc-client-cli: 1.18.0 -> 1.19.0
+Date: Fri, 13 Oct 2023 13:57:11 +0000
+Message-ID: <260757.merged.1697205431@nixpkgs.nixlore.dev>
+In-Reply-To: <260757@nixpkgs.nixlore.dev>
+References: <260757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260637#issuecomment-1761563286
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260757
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this should be pretty safe — only a handful of packages actually use this hook, and I've built them all successfully.
+Merged into master as 5bdf6eccd7509040429383523a0cc9abdaf49508.
