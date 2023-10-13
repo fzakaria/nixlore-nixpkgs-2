@@ -1,42 +1,57 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gickup: init at 0.10.21
-Date: Fri, 13 Oct 2023 12:59:16 +0000
-Message-ID: <260884@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gickup: init at 0.10.21
+Date: Fri, 13 Oct 2023 12:59:17 +0000
+Message-ID: <260884.patch.1a9560260ec9@nixpkgs.nixlore.dev>
+In-Reply-To: <260884@nixpkgs.nixlore.dev>
+References: <260884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260884
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260884/commits/1a9560260ec973db2d5c7bd209e9ce5749bd1f18
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-gickup is a tool for mirroring git repositories across providers.
-
-closes #249406
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260884
-base-commit: 0f7196a028c22c38e7c016eca5ee42ed3078580f
+ pkgs/by-name/gi/gickup/package.nix | 32 ++++++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+ create mode 100644 pkgs/by-name/gi/gickup/package.nix
+
+diff --git a/pkgs/by-name/gi/gickup/package.nix b/pkgs/by-name/gi/gickup/package.nix
+new file mode 100644
+index 000000000000..19ec2d3c912d
+--- /dev/null
++++ b/pkgs/by-name/gi/gickup/package.nix
+@@ -0,0 +1,32 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, nix-update-script
++}:
++
++buildGoModule rec {
++  pname = "gickup";
++  version = "0.10.21";
++
++  src = fetchFromGitHub {
++    owner = "cooperspencer";
++    repo = "gickup";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-o8uLdkk0aZWIj+mKsp/XGKcwpV0rGFcZnmV4MuHKlUg=";
++  };
++
++  vendorHash = "sha256-NAYkQsCt32mtHFXZC0g3OrlrOceUaeGH4bKWF7B08po=";
++
++  ldflags = ["-X main.version=${version}"];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Tool to backup repositories";
++    homepage = "https://github.com/cooperspencer/gickup";
++    changelog = "https://github.com/cooperspencer/gickup/releases/tag/v${version}";
++    maintainers = with lib.maintainers; [ adamcstephens ];
++    mainProgram = "gickup";
++    license = lib.licenses.asl20;
++  };
++}
