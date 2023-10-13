@@ -1,27 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "joedevivo" <joedevivo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Ppsspp
-Date: Fri, 13 Oct 2023 13:35:50 +0000
-Message-ID: <260815.rc1358277536@nixpkgs.nixlore.dev>
-In-Reply-To: <260815.rc1357990616@nixpkgs.nixlore.dev>
-References: <260815@nixpkgs.nixlore.dev> <260815.rc1357990616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.rust-rover: 2023.2 EAP -> 2023.3 EAP
+Date: Fri, 13 Oct 2023 13:35:58 +0000
+Message-ID: <260719.c1761532966@nixpkgs.nixlore.dev>
+In-Reply-To: <260719@nixpkgs.nixlore.dev>
+References: <260719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260815#discussion_r1358277536
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260719#issuecomment-1761532966
+X-GitHub-Login: joedevivo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -2736,9 +2736,10 @@ with pkgs;
-> [...]
->    pcsxr = callPackage ../applications/emulators/pcsxr { };
->  
-> -  ppsspp = callPackage ../applications/emulators/ppsspp { };
-> -
-> -  ppsspp-sdl = ppsspp;
-> +  ppsspp-sdl = ppsspp.override {
-> +    enableQt = false;
-> +    enableVulkan = true;
-
-No. I am merely being explicit.
+Closed in favor of #260889
