@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "pwaller" <pwaller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] llvmPackages: remove the confusing `extend` attribute
-Date: Thu, 12 Oct 2023 04:50:01 +0000
-Message-ID: <236203.c1758907181@nixpkgs.nixlore.dev>
+Date: Fri, 13 Oct 2023 12:20:25 +0000
+Message-ID: <236203.c1761425271@nixpkgs.nixlore.dev>
 In-Reply-To: <236203@nixpkgs.nixlore.dev>
 References: <236203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236203#issuecomment-1758907181
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236203#issuecomment-1761425271
+X-GitHub-Login: pwaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding a release note https://github.com/NixOS/nixpkgs/pull/260600
+Just wanted to share a :heart: for fixing this, thank you.
