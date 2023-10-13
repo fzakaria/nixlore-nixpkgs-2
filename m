@@ -1,19 +1,23 @@
-From: "tobiasBora" <tobiasBora@users.noreply.github.com>
+From: "lunik1" <lunik1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Kdenlive/mlt: enable glaxnimate to add vectorial animations
-Date: Mon, 02 Oct 2023 18:13:48 +0000
-Message-ID: <209941.c1743509846@nixpkgs.nixlore.dev>
-In-Reply-To: <209941@nixpkgs.nixlore.dev>
-References: <209941@nixpkgs.nixlore.dev>
+Subject: Re: Racket FFI can't find external libraries
+Date: Fri, 13 Oct 2023 09:17:20 +0000
+Message-ID: <209660.c1761191971@nixpkgs.nixlore.dev>
+In-Reply-To: <209660@nixpkgs.nixlore.dev>
+References: <209660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209941#issuecomment-1743509846
-X-GitHub-Login: tobiasBora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209660#issuecomment-1761191971
+X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If the required work is just installing the so, even if it is done via a cp command and linking against that, then that is preferred.
+I was having issues with racket language server on macOS crashing because it was unable to find X11 libraries. Replacing `--enable-xonx` with `--enable-prefix` fixed it.
 
-@SuperSandro2000 I understand that Nix tries to limit third party sources, but the software needs the source since glaxnimate provides no library, so I don't think a .so file is even produced (but I did it a while ago so I might remember poorly). I have no idea how to change the whole compilation process in order to avoid this dependency on the source (and I don't have time to spend one week on this), so if you know how to do it feel free to… until then people won't be able to use glaxnimate in KDEnlive.
-
-Overall, I think maintaining a clean repo is nice, but IMHO it should not come at the price of not implementing a functionality because a perfect clean solution is not possible to implement.
+Here's the error message:
+```
+Process racket-langserver stderr finished
+ffi-lib: could not load foreign library
+  path: libX11.6.dylib
+  system error: dlopen(libX11.6.dylib, 0x0006): tried: '/nix/store/wh9b3qchfz22ar7gjraza7fkj6nqxnw0-cairo-1.16.0/lib/libX11.6.dylib' (no such file), [snip]
+```
