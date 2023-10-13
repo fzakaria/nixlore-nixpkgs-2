@@ -1,17 +1,27 @@
-From: "cornedor" <cornedor@users.noreply.github.com>
+From: "jfvillablanca" <jfvillablanca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.nfnl: init at 2023-09-08
-Date: Fri, 13 Oct 2023 14:15:32 +0000
-Message-ID: <260058.r1676603178@nixpkgs.nixlore.dev>
-In-Reply-To: <260058@nixpkgs.nixlore.dev>
-References: <260058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redfishtool: init at 1.1.8
+Date: Fri, 13 Oct 2023 14:23:55 +0000
+Message-ID: <260447.rc1358338489@nixpkgs.nixlore.dev>
+In-Reply-To: <260447.rc1358294534@nixpkgs.nixlore.dev>
+References: <260447@nixpkgs.nixlore.dev> <260447.rc1358294534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260058#pullrequestreview-1676603178
-X-GitHub-Login: cornedor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260447#discussion_r1358338489
+X-GitHub-Login: jfvillablanca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/re/redfishtool/package.nix b/pkgs/by-name/re/redfishtool/package.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "sha256-X/G6osOHCBidKZG/Y2nmHadifDacJhjBIc7WYrUCPn8=";
+> +  };
+> +
+> +  propagatedBuildInputs = with python3.pkgs; [ requests python-dateutil ];
+> +
+> +  doCheck = false;
 
-Reviewed-by: cornedor <cornedor@users.noreply.github.com>
+this was a mistake, i mistook this for another package where tests where flaky. will rectify
