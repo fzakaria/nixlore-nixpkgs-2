@@ -1,43 +1,40 @@
-From: "gradientvera" <gradientvera@users.noreply.github.com>
+From: "Vera Aguilera Puerto" <gradientvera@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] space-station-14-launcher: 0.22.1 -> 0.24.0
-Date: Fri, 13 Oct 2023 11:13:43 +0000
-Message-ID: <260868@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] space-station-14-launcher: 0.22.1 -> 0.24.0
+Date: Fri, 13 Oct 2023 11:13:44 +0000
+Message-ID: <260868.patch.dd8a65bb797c@nixpkgs.nixlore.dev>
+In-Reply-To: <260868@nixpkgs.nixlore.dev>
+References: <260868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260868/commits/dd8a65bb797c23e339720408ac7c5069f2cd5e8e
 X-GitHub-Login: gradientvera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updated to latest version.
-Relevant changelogs:
-- https://github.com/space-wizards/SS14.Launcher/releases/tag/v0.23.0
-- https://github.com/space-wizards/SS14.Launcher/releases/tag/v0.24.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260868
-base-commit: 39dee48a5c56aaf3b11c6a050d3347555960e1c1
+ .../space-station-14-launcher/space-station-14-launcher.nix   | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/space-station-14-launcher/space-station-14-launcher.nix b/pkgs/games/space-station-14-launcher/space-station-14-launcher.nix
+index 9d598798defe..8d1078a8a01f 100644
+--- a/pkgs/games/space-station-14-launcher/space-station-14-launcher.nix
++++ b/pkgs/games/space-station-14-launcher/space-station-14-launcher.nix
+@@ -31,7 +31,7 @@
+ , gdk-pixbuf
+ }:
+ let
+-  version = "0.22.1";
++  version = "0.24.0";
+   pname = "space-station-14-launcher";
+ in
+ buildDotnetModule rec {
+@@ -44,7 +44,7 @@ buildDotnetModule rec {
+     owner = "space-wizards";
+     repo = "SS14.Launcher";
+     rev = "v${version}";
+-    hash = "sha256-I+Kj8amgFxT6yEXI5s1y0n1rgfzIrLtMOkYjguu6wpo=";
++    hash = "sha256-n0OiNxw9QDibX5HBSzq6jdOxyUd0bPkjKd+mtb/S/BY=";
+     fetchSubmodules = true;
+   };
+ 
