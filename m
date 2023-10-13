@@ -1,27 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/prosody: rewrite module
-Date: Fri, 13 Oct 2023 11:58:43 +0000
-Message-ID: <260006.rc1358165625@nixpkgs.nixlore.dev>
-In-Reply-To: <260006.rc1358089340@nixpkgs.nixlore.dev>
-References: <260006@nixpkgs.nixlore.dev> <260006.rc1358089340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uplosi: init at 0.1.1
+Date: Fri, 13 Oct 2023 13:11:43 +0000
+Message-ID: <259947.rc1358248167@nixpkgs.nixlore.dev>
+In-Reply-To: <259947.rc1357548640@nixpkgs.nixlore.dev>
+References: <259947@nixpkgs.nixlore.dev> <259947.rc1357548640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260006#discussion_r1358165625
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259947#discussion_r1358248167
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/prosody.nix b/nixos/modules/services/networking/prosody.nix
-> @@ -1,885 +1,659 @@
+> diff --git a/pkgs/by-name/up/uplosi/package.nix b/pkgs/by-name/up/uplosi/package.nix
+> @@ -0,0 +1,34 @@
 > [...]
-> +        # nice to have
-> +        "mam"
-> +        "ping"
-> +        "register"
-> +        "smacks"
-> +        "time"
-> +        "uptime"
-> +        "version"
+> +, buildGo121Module
+> +}:
+> +let
+> +  version = "0.1.1";
+> +  pname = "uplosi";
+> +in
+> +buildGo121Module {
+> +  inherit pname version;
 
-if i had to guess i would say at one point there were based on something like [this](https://github.com/bjc/prosody/blob/master/prosody.cfg.lua.dist)...? but all i did was preserve the existing behaviour of the module...
+I'd argue that `overrideAttrs` is unlikely to work in both cases. However, if one day `buildGoModule (finalAttrs: { })` is implemented, it'll be simpler to rewrite from `buildGoModule rec { }`.
