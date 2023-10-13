@@ -1,46 +1,25 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dotnetCorePackages: refactor aliases to microsoft naming scheme
-Date: Fri, 13 Oct 2023 23:27:37 +0000
-Message-ID: <260946.c1762373754@nixpkgs.nixlore.dev>
-In-Reply-To: <260946@nixpkgs.nixlore.dev>
-References: <260946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mission-center: 0.3.2 -> 0.3.3
+Date: Fri, 13 Oct 2023 23:28:34 +0000
+Message-ID: <260876.rc1358956217@nixpkgs.nixlore.dev>
+In-Reply-To: <260876.patch.2f0fa5cee211@nixpkgs.nixlore.dev>
+References: <260876@nixpkgs.nixlore.dev> <260876.patch.2f0fa5cee211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260946#issuecomment-1762373754
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260876#discussion_r1358956217
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 260946` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/misc/mission-center/default.nix b/pkgs/applications/misc/mission-center/default.nix
+> @@ -102,14 +102,24 @@ stdenv.mkDerivation rec {
+>    ];
+>  
+>    postPatch = ''
+> -    echo -e "[wrap-file]\ndirectory = nvtop-src\n[provide]\ndependency_names = nvtop" > ./subprojects/nvtop.wrap
+> -    cp -r --no-preserve=mode,ownership "${nvtop}" ./subprojects/nvtop-src
+> -    cd ./subprojects/nvtop-src
+> +    SRC_GATHERER=/build/source/src/sys_info_v2/gatherer
 
-  28 packages built:
-
-- dotnet-aspnetcore
-- dotnet-aspnetcore-lts
-- dotnet-aspnetcore-preview
-- dotnet-runtime
-- dotnet-runtime-lts
-- dotnet-runtime-preview
-- dotnet-sdk
-- dotnet-sdk-lts
-- dotnet-sdk-preview
-- fable
-- famistudio
-- godot3-mono
-- godot3-mono-debug-server
-- godot3-mono-export-templates
-- godot3-mono-headless
-- godot3-mono-headless.dev
-- godot3-mono-headless.man
-- godot3-mono-server
-- godot3-mono.dev
-- godot3-mono.man
-- lidarr
-- nuget-to-nix
-- pbm
-- pre-commit
-- pre-commit.dist
-- prowlarr
-- radarr
-- readarr
+Does `$NIX_BUILD_TOP` work here?
