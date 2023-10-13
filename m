@@ -1,38 +1,41 @@
-From: "XYenon" <XYenon@users.noreply.github.com>
+From: "XYenon" <i@xyenon.bid>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nali: add version to ldflags
-Date: Fri, 13 Oct 2023 03:25:00 +0000
-Message-ID: <260809@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nali: add version to ldflags
+Date: Fri, 13 Oct 2023 03:25:01 +0000
+Message-ID: <260809.patch.b3bb130f7cab@nixpkgs.nixlore.dev>
+In-Reply-To: <260809@nixpkgs.nixlore.dev>
+References: <260809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260809/commits/b3bb130f7cab0e0f47d1eba5bd3a3aed5577d73f
 X-GitHub-Login: XYenon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260809
-base-commit: 467ed599a3e2d98c7bd05764d195f6d296499412
+ pkgs/applications/networking/nali/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/nali/default.nix b/pkgs/applications/networking/nali/default.nix
+index 8b5009c5f6d5..8fc822416bf2 100644
+--- a/pkgs/applications/networking/nali/default.nix
++++ b/pkgs/applications/networking/nali/default.nix
+@@ -8,7 +8,7 @@ buildGoModule rec {
+     owner = "zu1k";
+     repo = "nali";
+     rev = "v${version}";
+-    sha256 = "sha256-JIP0QX1okCfDj2Y6wZ5TaV3QH0WP3oU3JjaKK6vMfWY=";
++    hash = "sha256-JIP0QX1okCfDj2Y6wZ5TaV3QH0WP3oU3JjaKK6vMfWY=";
+   };
+ 
+   vendorHash = "sha256-wIp/ShUddz+RIcsEuKWUfxsV/wNB2X1jZtIltBZ0ROM=";
+@@ -16,6 +16,9 @@ buildGoModule rec {
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
++  CGO_ENABLED = 0;
++  ldflags = [ "-s" "-w" "-X github.com/zu1k/nali/internal/constant.Version=${version}" ];
++
+   postInstall = ''
+     installShellCompletion --cmd nali \
+       --bash <($out/bin/nali completion bash) \
