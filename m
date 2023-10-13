@@ -1,39 +1,23 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "MatthewCash" <MatthewCash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ppsspp: 1.16.5 -> 1.16.6
-Date: Fri, 13 Oct 2023 03:53:28 +0000
-Message-ID: <260815.patch.6de17bcf85a0@nixpkgs.nixlore.dev>
-In-Reply-To: <260815@nixpkgs.nixlore.dev>
-References: <260815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/user-groups: fix environment.profiles using parameter expansion
+Date: Fri, 13 Oct 2023 03:54:06 +0000
+Message-ID: <260764.c1760723168@nixpkgs.nixlore.dev>
+In-Reply-To: <260764@nixpkgs.nixlore.dev>
+References: <260764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260815/commits/6de17bcf85a0e14a8cdf3deeac6633a6028be9fa
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260764#issuecomment-1760723168
+X-GitHub-Login: MatthewCash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pp/ppsspp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/pp/ppsspp/package.nix b/pkgs/by-name/pp/ppsspp/package.nix
-index db76473250c6..4b84faee15ab 100644
---- a/pkgs/by-name/pp/ppsspp/package.nix
-+++ b/pkgs/by-name/pp/ppsspp/package.nix
-@@ -34,14 +34,14 @@ stdenv.mkDerivation (finalAttrs: {
-           + lib.optionalString enableQt "-qt"
-           + lib.optionalString (!enableQt) "-sdl"
-           + lib.optionalString forceWayland "-wayland";
--  version = "1.16.5";
-+  version = "1.16.6";
- 
-   src = fetchFromGitHub {
-     owner = "hrydgard";
-     repo = "ppsspp";
-     rev = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    sha256 = "sha256-R4XJ/Rn1e7tWjYMztE/YQFlTEVGmt2izaLvLdycVCXQ=";
-+    hash = "sha256-FCdYvYKcV+0TpQUSWiooNlTXKYtqbfnAWwjk7M8iF1Q=";
-   };
- 
-   postPatch = ''
+> After applying
+>
+> `nixosTests.pam-oath-login` Has
+>
+> ```
+> vm-test-run-pam-oath-login> machine # [   18.082909] login[1132]: pam_env(login:session): Expandable variables must be wrapped in {} <$XDG_STATE_HOME/nix/profile/lib/gtk-2.0:$XDG_STATE_HOME/nix/profile/lib/gtk-3.0:$XDG_STATE_HOME/nix/profile/lib/gtk-4.0:@{HOME}/.local/state/nix/profile/lib/gtk-2.0:@{HOME}/.local/state/nix/profile/lib/gtk-3.0:@{HOME}/.local/state/nix/profile/lib/gtk-4.0:/etc/profiles/per-user/@{PAM_USER}/lib/gtk-2.0:/etc/profiles/per-user/@{PAM_USER}/lib/gtk-3.0:/etc/profiles/per-user/@{PAM_USER}/lib/gtk-4.0:/nix/var/nix/profiles/default/lib/gtk-2.0:/nix/var/nix/profiles/default/lib/gtk-3.0:/nix/var/nix/profiles/default/lib/gtk-4.0:/run/current-system/sw/lib/gtk-2.0:/run/current-system/sw/lib/gtk-3.0:/run/current-system/sw/lib/gtk-4.0> - ignoring
+> ...
+> ```
+Like I mentioned earlier, we could wrap it in {}, but I still don't think it would work in PAM. If satisfying that test condition is important then I will change it.
