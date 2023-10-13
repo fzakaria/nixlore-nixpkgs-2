@@ -1,55 +1,32 @@
-From: "figsoda" <figsoda@pm.me>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/53] cargo-shuttle: 0.29.0 -> 0.29.1
-Date: Fri, 13 Oct 2023 15:16:07 +0000
-Message-ID: <260905.patch.fc138aa16d53@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/53] wordpress6_3: 6.3.1 -> 6.3.2
+Date: Fri, 13 Oct 2023 15:16:08 +0000
+Message-ID: <260905.patch.fe2cfa436b7f@nixpkgs.nixlore.dev>
 In-Reply-To: <260905@nixpkgs.nixlore.dev>
 References: <260905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260905/commits/fc138aa16d53d5c39c04827235c335e0136c46bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260905/commits/fe2cfa436b7f70593956c3d2c76987c647654dc7
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/shuttle-hq/shuttle/compare/v0.29.0...v0.29.1
-
-Changelog: https://github.com/shuttle-hq/shuttle/releases/tag/v0.29.1
 ---
- pkgs/development/tools/rust/cargo-shuttle/Cargo.lock  | 2 +-
- pkgs/development/tools/rust/cargo-shuttle/default.nix | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ pkgs/servers/web-apps/wordpress/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/rust/cargo-shuttle/Cargo.lock b/pkgs/development/tools/rust/cargo-shuttle/Cargo.lock
-index 18b83f210a96..3373eb3e9dc6 100644
---- a/pkgs/development/tools/rust/cargo-shuttle/Cargo.lock
-+++ b/pkgs/development/tools/rust/cargo-shuttle/Cargo.lock
-@@ -1117,7 +1117,7 @@ dependencies = [
- 
- [[package]]
- name = "cargo-shuttle"
--version = "0.29.0"
-+version = "0.29.1"
- dependencies = [
-  "anyhow",
-  "assert_cmd",
-diff --git a/pkgs/development/tools/rust/cargo-shuttle/default.nix b/pkgs/development/tools/rust/cargo-shuttle/default.nix
-index 814e96c2aa1f..6ba94b645df9 100644
---- a/pkgs/development/tools/rust/cargo-shuttle/default.nix
-+++ b/pkgs/development/tools/rust/cargo-shuttle/default.nix
-@@ -10,13 +10,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-shuttle";
--  version = "0.29.0";
-+  version = "0.29.1";
- 
-   src = fetchFromGitHub {
-     owner = "shuttle-hq";
-     repo = "shuttle";
-     rev = "v${version}";
--    hash = "sha256-BanM3ChZqP1qE6D1EWEdhyKlhGCKVRRKTcyzjvyhriw=";
-+    hash = "sha256-sNrYrV+oGvGCwVzuEoTNr1SawQUULfAsPAqjE35vjl8=";
+diff --git a/pkgs/servers/web-apps/wordpress/default.nix b/pkgs/servers/web-apps/wordpress/default.nix
+index 15c57d93b5f2..48c59db1cc30 100644
+--- a/pkgs/servers/web-apps/wordpress/default.nix
++++ b/pkgs/servers/web-apps/wordpress/default.nix
+@@ -1,7 +1,7 @@
+ { callPackage }: builtins.mapAttrs (_: callPackage ./generic.nix) rec {
+   wordpress = wordpress6_3;
+   wordpress6_3 = {
+-    version = "6.3.1";
+-    hash = "sha256-HVV7pANMimJN4P1PsuAyIAZFejvYMQESXmVpoxac8X8=";
++    version = "6.3.2";
++    hash = "sha256-Jo2/Vlm4Ml24ucPI6ZHs2mkbpY2rZB1dofmGXNPweA8=";
    };
- 
-   cargoLock = {
+ }
