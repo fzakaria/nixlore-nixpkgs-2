@@ -1,42 +1,43 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Update the download and homepage links for wirelesstools
-Date: Fri, 13 Oct 2023 21:31:34 +0000
-Message-ID: <260948@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Update the download and homepage links for wirelesstools
+Date: Fri, 13 Oct 2023 21:31:35 +0000
+Message-ID: <260948.patch.851ffb1187a7@nixpkgs.nixlore.dev>
+In-Reply-To: <260948@nixpkgs.nixlore.dev>
+References: <260948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260948/commits/851ffb1187a7d3dc86f4ead4b4f2868d6a43df5e
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-While this package is no longer maintained, it's still referenced online and used by some configurations. Let's make sure that we're able to access the code and website.
-
-
-## Things done
-
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+While this package is no longer maintained, it's still referenced online
+and used by some configurations. Let's make sure that we're able to
+access the code and website.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260948
-base-commit: 7c0d2f5f24680ae5c1c60e38a4161795c05e11c2
+ pkgs/os-specific/linux/wireless-tools/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/wireless-tools/default.nix b/pkgs/os-specific/linux/wireless-tools/default.nix
+index fbe5d95e2a65..e95506461a4b 100644
+--- a/pkgs/os-specific/linux/wireless-tools/default.nix
++++ b/pkgs/os-specific/linux/wireless-tools/default.nix
+@@ -5,7 +5,7 @@ stdenv.mkDerivation rec {
+   version = "30.pre9";
+ 
+   src = fetchurl {
+-    url = "http://www.hpl.hp.com/personal/Jean_Tourrilhes/Linux/wireless_tools.${version}.tar.gz";
++    url = "https://hewlettpackard.github.io/wireless-tools/wireless_tools.${version}.tar.gz";
+     sha256 = "0qscyd44jmhs4k32ggp107hlym1pcyjzihiai48xs7xzib4wbndb";
+   };
+ 
+@@ -18,6 +18,8 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   meta = {
++    description = "Wireless tools for Linux";
++    homepage = "https://hewlettpackard.github.io/wireless-tools/Tools.html";
+     platforms = lib.platforms.linux;
+     license = lib.licenses.gpl2;
+   };
