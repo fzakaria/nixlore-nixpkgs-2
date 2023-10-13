@@ -1,23 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "sagikazarmark" <sagikazarmark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.reolink-aio: 0.7.10 -> 0.7.11
-Date: Fri, 13 Oct 2023 09:20:45 +0000
-Message-ID: <260836.c1761196803@nixpkgs.nixlore.dev>
-In-Reply-To: <260836@nixpkgs.nixlore.dev>
-References: <260836@nixpkgs.nixlore.dev>
+Subject: dagger: Package may violate trademark policy
+Date: Fri, 13 Oct 2023 09:22:48 +0000
+Message-ID: <260848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260836#issuecomment-1761196803
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260848
+X-GitHub-Login: sagikazarmark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 260836` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I just had a conversation with @shykes who mentioned we (nixpkgs) might be violating Dagger's trademark policy by providing a package called `dagger` that's not their official build.
 
-  5 packages built:
+You can find the trademark guidelines [here](https://dagger.io/trademark) (under **I am a package manager. Am I allowed to create a package named Dagger?**)
 
-- home-assistant-component-tests.reolink
-- python310Packages.reolink-aio
-- python310Packages.reolink-aio.dist
-- python311Packages.reolink-aio
-- python311Packages.reolink-aio.dist
+The alternative would be switching to their prebuilt binaries (published on [GitHub](https://github.com/dagger/dagger/releases).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/260848
