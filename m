@@ -1,17 +1,26 @@
 From: "purcell" <purcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] harlequin: init at v1.0.1
-Date: Fri, 13 Oct 2023 14:01:28 +0000
-Message-ID: <256516.c1761574194@nixpkgs.nixlore.dev>
-In-Reply-To: <256516@nixpkgs.nixlore.dev>
-References: <256516@nixpkgs.nixlore.dev>
+Date: Fri, 13 Oct 2023 14:02:17 +0000
+Message-ID: <256516.rc1358311826@nixpkgs.nixlore.dev>
+In-Reply-To: <256516.rc1358179588@nixpkgs.nixlore.dev>
+References: <256516@nixpkgs.nixlore.dev> <256516.rc1358179588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256516#issuecomment-1761574194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256516#discussion_r1358311826
 X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> do new packages go in `pkgs/by-name/ha/harlequin` or is that a failed initiative?
+> diff --git a/pkgs/applications/misc/harlequin/update.sh b/pkgs/applications/misc/harlequin/update.sh
+> @@ -0,0 +1,16 @@
+> +#!/usr/bin/env nix-shell
+> +#!nix-shell -i bash -p common-updater-scripts curl jq coreutils
+> +
+> +set -euo pipefail
+> +
+> +owner=tconbeer
+> +repo=harlequin
+> +latestVersion=$(curl "https://api.github.com/repos/$owner/$repo/releases/latest" | jq -r '.tag_name' | sed 's/^v//')
 
-Unsure, but happy to move if that's the case.
+Hehe, I'll stick with the `jq` invocation, since that formulation is common in other `update.sh` scripts.
