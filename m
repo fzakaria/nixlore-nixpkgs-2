@@ -1,26 +1,21 @@
-From: "purcell" <purcell@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] harlequin: init at v1.0.1
-Date: Fri, 13 Oct 2023 14:02:17 +0000
-Message-ID: <256516.rc1358311826@nixpkgs.nixlore.dev>
-In-Reply-To: <256516.rc1358179588@nixpkgs.nixlore.dev>
-References: <256516@nixpkgs.nixlore.dev> <256516.rc1358179588@nixpkgs.nixlore.dev>
+Date: Fri, 13 Oct 2023 14:11:16 +0000
+Message-ID: <256516.c1761590290@nixpkgs.nixlore.dev>
+In-Reply-To: <256516@nixpkgs.nixlore.dev>
+References: <256516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256516#discussion_r1358311826
-X-GitHub-Login: purcell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256516#issuecomment-1761590290
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/harlequin/update.sh b/pkgs/applications/misc/harlequin/update.sh
-> @@ -0,0 +1,16 @@
-> +#!/usr/bin/env nix-shell
-> +#!nix-shell -i bash -p common-updater-scripts curl jq coreutils
-> +
-> +set -euo pipefail
-> +
-> +owner=tconbeer
-> +repo=harlequin
-> +latestVersion=$(curl "https://api.github.com/repos/$owner/$repo/releases/latest" | jq -r '.tag_name' | sed 's/^v//')
+> > do new packages go in `pkgs/by-name/ha/harlequin` or is that a failed initiative?
+> 
+> Unsure, but happy to move if that's the case.
 
-Hehe, I'll stick with the `jq` invocation, since that formulation is common in other `update.sh` scripts.
+i'm new at this so have been going over the [docs](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package) and in the example uses [pkgs/by-name](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/README.md) but looking over recent PRs it doesn't seem like that policy is tightly enforced.
+
+change seems fine to me either way.
