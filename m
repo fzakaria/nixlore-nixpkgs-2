@@ -1,15 +1,20 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] redpanda: unbreak client and mark server as broken
-Date: Fri, 13 Oct 2023 15:19:47 +0000
-Message-ID: <260872.c1761693882@nixpkgs.nixlore.dev>
-In-Reply-To: <260872@nixpkgs.nixlore.dev>
-References: <260872@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/15] [Backport release-23.05] quartus-prime-lite: improvements & fixes
+Date: Fri, 13 Oct 2023 15:22:21 +0000
+Message-ID: <260906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260872#issuecomment-1761693882
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260906
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, unfree license so OfBorg won't build it anyway... Still, commit title should be changed & contents split into two per-package commits IMO.
+Bot-based backport to `release-23.05`, triggered by a label in #257089.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/260906
+base-commit: f4cf0233c58eeb549531a1d096711909f3b0a546
