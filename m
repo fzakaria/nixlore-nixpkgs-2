@@ -1,42 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] checkov: 2.5.7 -> 2.5.8
-Date: Fri, 13 Oct 2023 10:27:37 +0000
-Message-ID: <260860.patch.98d0a35bc496@nixpkgs.nixlore.dev>
-In-Reply-To: <260860@nixpkgs.nixlore.dev>
-References: <260860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lxc-container: enable udev-trigger for nested containers
+Date: Fri, 13 Oct 2023 10:31:39 +0000
+Message-ID: <260589.merged.1697193099@nixpkgs.nixlore.dev>
+In-Reply-To: <260589@nixpkgs.nixlore.dev>
+References: <260589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260860/commits/98d0a35bc496a687bfc8eed390263cda8af60469
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260589
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bridgecrewio/checkov/compare/refs/tags/2.5.7...2.5.8
-
-Changelog: https://github.com/bridgecrewio/checkov/releases/tag/2.5.8
----
- pkgs/development/tools/analysis/checkov/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/analysis/checkov/default.nix b/pkgs/development/tools/analysis/checkov/default.nix
-index 5aae66adac99..11508c594798 100644
---- a/pkgs/development/tools/analysis/checkov/default.nix
-+++ b/pkgs/development/tools/analysis/checkov/default.nix
-@@ -22,14 +22,14 @@ with py.pkgs;
- 
- buildPythonApplication rec {
-   pname = "checkov";
--  version = "2.5.7";
-+  version = "2.5.8";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "bridgecrewio";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-w9clUN/g7pKxqQNw6RwG66UOoUCaNm2tCC6+/ofs8HM=";
-+    hash = "sha256-cnlX40JwkSlqq+T328nQtI9v4RyW8EZ/nzXK9drdkSc=";
-   };
- 
-   patches = [
+Merged into master as 784bf5dd5e78d565f8cdccfb4950a32ef13c8e7d.
