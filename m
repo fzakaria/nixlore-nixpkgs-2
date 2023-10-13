@@ -1,42 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Isa" <hi@f2k1.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 46/53] grpc-client-cli: 1.18.0 -> 1.19.0
-Date: Fri, 13 Oct 2023 15:16:21 +0000
-Message-ID: <260905.patch.8d78cc7a5c31@nixpkgs.nixlore.dev>
+Subject: [PATCH 47/53] nextcloud27: 27.1.1 -> 27.1.2
+Date: Fri, 13 Oct 2023 15:16:22 +0000
+Message-ID: <260905.patch.33bc75fb65a1@nixpkgs.nixlore.dev>
 In-Reply-To: <260905@nixpkgs.nixlore.dev>
 References: <260905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260905/commits/8d78cc7a5c3163a4b4ca0e5613b13377ae9052db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260905/commits/33bc75fb65a153d6b6ebf59332a39c84e7449c94
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/grpc-client-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/servers/nextcloud/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/grpc-client-cli/default.nix b/pkgs/development/tools/misc/grpc-client-cli/default.nix
-index 85f0f08aebcc..9a8384c01f1c 100644
---- a/pkgs/development/tools/misc/grpc-client-cli/default.nix
-+++ b/pkgs/development/tools/misc/grpc-client-cli/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "grpc-client-cli";
--  version = "1.18.0";
-+  version = "1.19.0";
- 
-   src = fetchFromGitHub {
-     owner = "vadimi";
-     repo = "grpc-client-cli";
-     rev = "v${version}";
--    sha256 = "sha256-gpTJObgLbH+4fBnBrI6YA3Y4ENuGHV6xP7oHbSFQyEw=";
-+    sha256 = "sha256-cSQDQlc8LgKc9wfJIzXcuaC2GJf46wSwYnmIwMo5ra0=";
+diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
+index ec45f7565667..33668b4ad937 100644
+--- a/pkgs/servers/nextcloud/default.nix
++++ b/pkgs/servers/nextcloud/default.nix
+@@ -72,8 +72,8 @@ in {
    };
  
--  vendorHash = "sha256-FuUxCm/p8ke55kMjsmHwZTJMWO4cQZZ/B1RDpdxUr8U=";
-+  vendorHash = "sha256-laAqRfu1PIheoGksiM3aZHUdmLpDGsTGBmoenh7Yh9w=";
+   nextcloud27 = generic {
+-    version = "27.1.1";
+-    hash = "sha256-OpFQBWaHRnVnb6O1v64lh6g5zeQd+sUxgEOxYsExH6s=";
++    version = "27.1.2";
++    hash = "sha256-B0KyR6ruC3BE2wBi8KkUqnczjHp9j+faCRcUfXZolyE=";
+     packages = nextcloud27Packages;
+   };
  
-   meta = with lib; {
-     description = "generic gRPC command line client";
