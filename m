@@ -1,52 +1,56 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] devpi-server: 6.7.0 -> 6.9.2
-Date: Fri, 13 Oct 2023 13:47:20 +0000
-Message-ID: <260895.patch.607a747bef8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] devpi-client: refactor
+Date: Fri, 13 Oct 2023 13:47:21 +0000
+Message-ID: <260895.patch.ebe58214bcde@nixpkgs.nixlore.dev>
 In-Reply-To: <260895@nixpkgs.nixlore.dev>
 References: <260895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260895/commits/607a747bef8bce128155aa2e368ef6621aa1938c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260895/commits/ebe58214bcdea242994b23cf4e0e408c585c5adc
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/devpi/devpi/compare/server-6.7.0...server-6.9.2
-
-Changelog: https://github.com/devpi/devpi/blob/server-6.9.2/server/CHANGELOG
+- use a new parameter for pyproject
+- add pythonImportsCheck
 ---
- pkgs/development/tools/devpi-server/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/development/tools/devpi-client/default.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/devpi-server/default.nix b/pkgs/development/tools/devpi-server/default.nix
-index 54e571adc098..7fe505584d2c 100644
---- a/pkgs/development/tools/devpi-server/default.nix
-+++ b/pkgs/development/tools/devpi-server/default.nix
-@@ -1,4 +1,5 @@
--{ lib, fetchFromGitHub, buildPythonApplication, isPy27
-+{ lib, fetchFromGitHub, buildPythonApplication
-+, pythonOlder
- , aiohttp
- , appdirs
- , beautifulsoup4
-@@ -24,16 +25,16 @@
+diff --git a/pkgs/development/tools/devpi-client/default.nix b/pkgs/development/tools/devpi-client/default.nix
+index 8f103fd62861..96d7ec5e50b4 100644
+--- a/pkgs/development/tools/devpi-client/default.nix
++++ b/pkgs/development/tools/devpi-client/default.nix
+@@ -9,8 +9,7 @@
+ python3.pkgs.buildPythonApplication rec {
+   pname = "devpi-client";
+   version = "6.0.3";
+-
+-  format = "setuptools";
++  pyproject = true;
  
- buildPythonApplication rec {
-   pname = "devpi-server";
--  version = "6.7.0";
-+  version = "6.9.2";
-   pyproject = true;
+   src = fetchPypi {
+     inherit pname version;
+@@ -22,6 +21,10 @@ python3.pkgs.buildPythonApplication rec {
+       --replace "--flake8" ""
+   '';
  
--  disabled = isPy27;
-+  disabled = pythonOlder "3.7";
++  nativeBuildInputs = [
++    python3.pkgs.setuptools
++  ];
++
+   buildInputs = [
+     glibcLocales
+   ];
+@@ -67,6 +70,10 @@ python3.pkgs.buildPythonApplication rec {
  
-   src = fetchFromGitHub {
-     owner = "devpi";
-     repo = "devpi";
-     rev = "server-${version}";
--    hash = "sha256-tevQ/Ocusz2PythGnedP6r4xARgetVosAc8uTD49H3M=";
-+    hash = "sha256-HnxWLxOK+6B8O/7lpNjuSUQ0Z7NOmV2n01WFyjow6oU=";
-   };
+   __darwinAllowLocalNetworking = true;
  
-   sourceRoot = "${src.name}/server";
++  pythonImportsCheck = [
++    "devpi"
++  ];
++
+   meta = with lib; {
+     description = "Client for devpi, a pypi index server and packaging meta tool";
+     homepage = "http://doc.devpi.net";
