@@ -1,39 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.clarifai-grpc: 9.8.4 -> 9.9.0
-Date: Fri, 13 Oct 2023 17:56:21 +0000
-Message-ID: <260920.patch.53fbeb355b09@nixpkgs.nixlore.dev>
-In-Reply-To: <260920@nixpkgs.nixlore.dev>
-References: <260920@nixpkgs.nixlore.dev>
+Subject: Re: Raspberry Pi 5 support
+Date: Fri, 13 Oct 2023 18:01:33 +0000
+Message-ID: <260754.c1761957084@nixpkgs.nixlore.dev>
+In-Reply-To: <260754@nixpkgs.nixlore.dev>
+References: <260754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260920/commits/53fbeb355b09f7e0510b9c967ec281d07f09d335
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260754#issuecomment-1761957084
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/clarifai-grpc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+"NixOS" proper won't see ***support** for the Raspberry Pi 5*.
 
-diff --git a/pkgs/development/python-modules/clarifai-grpc/default.nix b/pkgs/development/python-modules/clarifai-grpc/default.nix
-index b3fb2109a9f7..6caadcff5af8 100644
---- a/pkgs/development/python-modules/clarifai-grpc/default.nix
-+++ b/pkgs/development/python-modules/clarifai-grpc/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "clarifai-grpc";
--  version = "9.8.4";
-+  version = "9.9.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-j+dtcNInkTcgcLt6IOjqVeI/qSczRNs9PhS9iPoUF+c=";
-+    hash = "sha256-YZYawFGpGPK0T4MlWHwONqcx1fwcoZiNalhU2ydM+mo=";
-   };
- 
-   propagatedBuildInputs = [
+Just like all other ARM platforms, NixOS ***support*** depends on the platform's support in upstream mainline projects.
+
+We will not repeat the mistake we did with the Raspberry Pi 4 and adding bespoke support for a proprietary ecosystem. It is too much work to support for the resources available to NixOS.
+
+Note that this reply applies to any `$BOARD`, and not limited to ARM things.
+
+So the roadmap to "NixOS booting trivially on Raspberry Pi 5" is:
+
+ - upstream support in U-Boot
+ - upstream support in Linux
+
+Then we can add its U-Boot build to the token pre-baked firmware partition (assuming we still ship it by then) and it should work [just as well as mainline supports it].
+
+* * *
+
+An additional side-note: With the super-powers conferred to the end-users of NixOS, nothing stops someone from providing useful configurations, overlays, etc to make it work in the meantime as a workaround. Though as implied, it would be user-supported.
