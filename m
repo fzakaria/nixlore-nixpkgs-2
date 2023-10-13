@@ -1,23 +1,15 @@
-From: "nevivurn" <nevivurn@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnucash: build and include documentation
-Date: Fri, 13 Oct 2023 15:43:34 +0000
-Message-ID: <260887.rc1358432672@nixpkgs.nixlore.dev>
-In-Reply-To: <260887.rc1358419092@nixpkgs.nixlore.dev>
-References: <260887@nixpkgs.nixlore.dev> <260887.rc1358419092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipewire: 0.3.81 -> 0.3.82
+Date: Fri, 13 Oct 2023 15:43:51 +0000
+Message-ID: <260874.merged.1697211831@nixpkgs.nixlore.dev>
+In-Reply-To: <260874@nixpkgs.nixlore.dev>
+References: <260874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260887#discussion_r1358432672
-X-GitHub-Login: nevivurn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260874
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/gnucash/default.nix b/pkgs/applications/office/gnucash/default.nix
-> @@ -25,14 +26,14 @@
->  , wrapGAppsHook
->  }:
->  
-> -stdenv.mkDerivation rec {
-> +stdenv.mkDerivation (oldAttrs: {
-
-Oh, whoops
+Merged into staging as 68ba5fd2ed8be749cf1865ed9a71667dfda944a7.
