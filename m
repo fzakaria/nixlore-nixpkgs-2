@@ -1,54 +1,46 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] curl: build with system frameworks
-Date: Fri, 13 Oct 2023 23:27:13 +0000
-Message-ID: <260963.patch.84cf8e007fce@nixpkgs.nixlore.dev>
-In-Reply-To: <260963@nixpkgs.nixlore.dev>
-References: <260963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dotnetCorePackages: refactor aliases to microsoft naming scheme
+Date: Fri, 13 Oct 2023 23:27:37 +0000
+Message-ID: <260946.c1762373754@nixpkgs.nixlore.dev>
+In-Reply-To: <260946@nixpkgs.nixlore.dev>
+References: <260946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260963/commits/84cf8e007fce3fa2bcb2935c7de29e1df1c8846e
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260946#issuecomment-1762373754
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unblocks staging-next and restores NAT64 support on Darwin.
+Result of `nixpkgs-review pr 260946` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Closes #260599
----
- pkgs/tools/networking/curl/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+  28 packages built:
 
-diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
-index c99f09e7f93a..ad7cac085b4b 100644
---- a/pkgs/tools/networking/curl/default.nix
-+++ b/pkgs/tools/networking/curl/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, pkg-config, perl, nixosTests
-+{ lib, stdenv, fetchurl, darwin, pkg-config, perl, nixosTests
- , brotliSupport ? false, brotli
- , c-aresSupport ? false, c-aresMinimal
- , gnutlsSupport ? false, gnutls
-@@ -57,10 +57,6 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-FsYqnErw9wPSi9pte783ukcFWtNBTXDexj4uYzbyqC0=";
-   };
- 
--  patches = [
--    ./7.79.1-darwin-no-systemconfiguration.patch
--  ];
--
-   outputs = [ "bin" "dev" "out" "man" "devdoc" ];
-   separateDebugInfo = stdenv.isLinux;
- 
-@@ -68,6 +64,11 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   strictDeps = true;
- 
-+  buildInputs = lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [
-+    CoreFoundation
-+    CoreServices
-+    SystemConfiguration
-+  ]);
-   nativeBuildInputs = [ pkg-config perl ];
- 
-   # Zlib and OpenSSL must be propagated because `libcurl.la' contains
+- dotnet-aspnetcore
+- dotnet-aspnetcore-lts
+- dotnet-aspnetcore-preview
+- dotnet-runtime
+- dotnet-runtime-lts
+- dotnet-runtime-preview
+- dotnet-sdk
+- dotnet-sdk-lts
+- dotnet-sdk-preview
+- fable
+- famistudio
+- godot3-mono
+- godot3-mono-debug-server
+- godot3-mono-export-templates
+- godot3-mono-headless
+- godot3-mono-headless.dev
+- godot3-mono-headless.man
+- godot3-mono-server
+- godot3-mono.dev
+- godot3-mono.man
+- lidarr
+- nuget-to-nix
+- pbm
+- pre-commit
+- pre-commit.dist
+- prowlarr
+- radarr
+- readarr
