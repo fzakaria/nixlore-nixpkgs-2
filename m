@@ -1,46 +1,39 @@
-From: "Daniel Nagy" <danielnagy@posteo.de>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/53] pikchr: unstable-2022-12-07 -> unstable-2023-08-30
-Date: Fri, 13 Oct 2023 15:16:11 +0000
-Message-ID: <260905.patch.73701004978f@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/53] python310Packages.monai: 1.2.0 -> 1.3.0
+Date: Fri, 13 Oct 2023 15:16:12 +0000
+Message-ID: <260905.patch.ceca24b4f9bd@nixpkgs.nixlore.dev>
 In-Reply-To: <260905@nixpkgs.nixlore.dev>
 References: <260905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260905/commits/73701004978fbab5effeb4aef8d91ded019dca98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260905/commits/ceca24b4f9bd4d752cf35351e86e872bdebe4c88
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/graphics/pikchr/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/monai/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/graphics/pikchr/default.nix b/pkgs/tools/graphics/pikchr/default.nix
-index 5e390ce12cd3..3216790590e1 100644
---- a/pkgs/tools/graphics/pikchr/default.nix
-+++ b/pkgs/tools/graphics/pikchr/default.nix
-@@ -9,12 +9,12 @@
- stdenv.mkDerivation {
-   pname = "pikchr";
-   # To update, use the last check-in in https://pikchr.org/home/timeline?r=trunk
--  version = "unstable-2022-12-07";
-+  version = "unstable-2023-08-30";
+diff --git a/pkgs/development/python-modules/monai/default.nix b/pkgs/development/python-modules/monai/default.nix
+index 9e896e81e6f5..1ae71a54e843 100644
+--- a/pkgs/development/python-modules/monai/default.nix
++++ b/pkgs/development/python-modules/monai/default.nix
+@@ -12,14 +12,14 @@
  
-   src = fetchfossil {
-     url = "https://pikchr.org/home";
--    rev = "21ca6b843d65c404";
--    sha256 = "sha256-fp06GqpLa/szRCS54KJ+SkT602oWvK3KyDFFjTmpNfI=";
-+    rev = "d6f80b1ab30654d5";
-+    sha256 = "sha256-GEH1qFiMYmNFJnZzLG5rxpl+F7OSRMoVcdo94+mvrlY=";
+ buildPythonPackage rec {
+   pname = "monai";
+-  version = "1.2.0";
++  version = "1.3.0";
+   disabled = pythonOlder "3.8";
+ 
+   src = fetchFromGitHub {
+     owner = "Project-MONAI";
+     repo = "MONAI";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-nMxROOBkLPmw1GRKiZq6WGJq93LOpSg/7zIVOg+WzC8=";
++    hash = "sha256-wjpHgDNNxPC4b0Yy6zponGZPHV9qGSnbLfccMeick3I=";
    };
  
-   # can't open generated html files
-@@ -44,7 +44,6 @@ stdenv.mkDerivation {
-   dontWrapTclBinaries = true;
- 
-   doCheck = true;
--  checkTarget = "test";
- 
-   meta = with lib; {
-     description = "A PIC-like markup language for diagrams in technical documentation";
+   # Ninja is not detected by setuptools for some reason even though it's present:
