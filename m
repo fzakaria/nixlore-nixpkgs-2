@@ -1,15 +1,17 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lxc-container: enable udev-trigger for nested containers
-Date: Fri, 13 Oct 2023 10:31:39 +0000
-Message-ID: <260589.merged.1697193099@nixpkgs.nixlore.dev>
-In-Reply-To: <260589@nixpkgs.nixlore.dev>
-References: <260589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dell-command-configure: init at 4.8.0-494
+Date: Fri, 13 Oct 2023 10:32:30 +0000
+Message-ID: <260715.r1676204344@nixpkgs.nixlore.dev>
+In-Reply-To: <260715@nixpkgs.nixlore.dev>
+References: <260715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260589
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260715#pullrequestreview-1676204344
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 784bf5dd5e78d565f8cdccfb4950a32ef13c8e7d.
+Approved.
+
+Reviewed-by: mrcjkb <mrcjkb@users.noreply.github.com>
