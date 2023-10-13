@@ -1,43 +1,85 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lomiri.lomiri-sounds: init at 22.02
-Date: Fri, 13 Oct 2023 21:29:54 +0000
-Message-ID: <260947@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lomiri.lomiri-sounds: init at 22.02
+Date: Fri, 13 Oct 2023 21:29:55 +0000
+Message-ID: <260947.patch.684ba4391929@nixpkgs.nixlore.dev>
+In-Reply-To: <260947@nixpkgs.nixlore.dev>
+References: <260947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260947/commits/684ba4391929a0433f23fda6610305466a0cd67e
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Working towards #99090.
-
-[lomiri-sounds](https://gitlab.com/ubports/development/core/lomiri-sounds) are sounds belonging to Lomiri… Duh.
-Pure data, save for a pkg-config file. Some indicators & the Lomiri clock app directly depend on them.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260947
-base-commit: 6a4c6cb513d00a3d99936ec8df75e17cc80a620c
+ .../lomiri/data/lomiri-sounds/default.nix     | 47 +++++++++++++++++++
+ pkgs/desktops/lomiri/default.nix              |  1 +
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/desktops/lomiri/data/lomiri-sounds/default.nix
+
+diff --git a/pkgs/desktops/lomiri/data/lomiri-sounds/default.nix b/pkgs/desktops/lomiri/data/lomiri-sounds/default.nix
+new file mode 100644
+index 000000000000..1b54723b2925
+--- /dev/null
++++ b/pkgs/desktops/lomiri/data/lomiri-sounds/default.nix
+@@ -0,0 +1,47 @@
++{ stdenvNoCC
++, lib
++, fetchFromGitLab
++, gitUpdater
++, testers
++, cmake
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "lomiri-sounds";
++  version = "22.02";
++
++  src = fetchFromGitLab {
++    owner = "ubports";
++    repo = "development/core/lomiri-sounds";
++    rev = finalAttrs.version;
++    hash = "sha256-t9JYxrJ5ICslxidHmbD1wa6n7XZMf2a+PgMLcwgsDvU=";
++  };
++
++  postPatch = ''
++    # Doesn't need a compiler, only installs data
++    substituteInPlace CMakeLists.txt \
++      --replace 'project (lomiri-sounds)' 'project (lomiri-sounds LANGUAGES NONE)'
++  '';
++
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    cmake
++  ];
++
++  passthru = {
++    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++    updateScript = gitUpdater { };
++  };
++
++  meta = with lib; {
++    description = "Notification and ringtone sound effects for Lomiri";
++    homepage = "https://gitlab.com/ubports/development/core/lomiri-sounds";
++    license = with licenses; [ cc-by-30 cc0 cc-by-sa-30 cc-by-40 ];
++    maintainers = teams.lomiri.members;
++    platforms = platforms.all;
++    pkgConfigModules = [
++      "lomiri-sounds"
++    ];
++  };
++})
+diff --git a/pkgs/desktops/lomiri/default.nix b/pkgs/desktops/lomiri/default.nix
+index 7c65c7bddc89..71e6c0590db5 100644
+--- a/pkgs/desktops/lomiri/default.nix
++++ b/pkgs/desktops/lomiri/default.nix
+@@ -9,6 +9,7 @@ let
+   in {
+     #### Data
+     lomiri-schemas = callPackage ./data/lomiri-schemas { };
++    lomiri-sounds = callPackage ./data/lomiri-sounds { };
+     suru-icon-theme = callPackage ./data/suru-icon-theme { };
+ 
+     #### Development tools / libraries
