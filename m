@@ -1,17 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mkDerivation, bintools-wrapper: move `defaultHardeningFlags` determination to `bintools-wrapper`
-Date: Fri, 13 Oct 2023 01:02:32 +0000
-Message-ID: <259070.c1760611205@nixpkgs.nixlore.dev>
-In-Reply-To: <259070@nixpkgs.nixlore.dev>
-References: <259070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.rcssmin: 1.1.1 -> 1.1.2
+Date: Fri, 13 Oct 2023 02:03:25 +0000
+Message-ID: <259106.merged.1697162605@nixpkgs.nixlore.dev>
+In-Reply-To: <259106@nixpkgs.nixlore.dev>
+References: <259106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259070#issuecomment-1760611205
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259106
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks to me like what they really wanted to do was filter out `fortify` and `format` from the fortran wrapper instead of just removing them from the defaults. And that's fine by me because it would be simpler for us to implement.
-
-From all I can find, `fortify` and `format` aren't really applicable to fortran anyway.
+Merged into master as a2d4a739879262c2c0f19c63ddfabeec53d7cc3c.
