@@ -1,20 +1,31 @@
-From: "sagikazarmark" <sagikazarmark@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: dagger: Package may violate trademark policy
-Date: Fri, 13 Oct 2023 09:22:48 +0000
-Message-ID: <260848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.spdx-tools: 0.8.1 -> 0.8.2
+Date: Fri, 13 Oct 2023 09:23:14 +0000
+Message-ID: <260835.c1761200053@nixpkgs.nixlore.dev>
+In-Reply-To: <260835@nixpkgs.nixlore.dev>
+References: <260835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260848
-X-GitHub-Login: sagikazarmark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260835#issuecomment-1761200053
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just had a conversation with @shykes who mentioned we (nixpkgs) might be violating Dagger's trademark policy by providing a package called `dagger` that's not their official build.
+Result of `nixpkgs-review pr 260835` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-You can find the trademark guidelines [here](https://dagger.io/trademark) (under **I am a package manager. Am I allowed to create a package named Dagger?**)
+  4 packages failed to build:
 
-The alternative would be switching to their prebuilt binaries (published on [GitHub](https://github.com/dagger/dagger/releases).
+- python310Packages.scancode-toolkit
+- python310Packages.scancode-toolkit.dist
+- python311Packages.scancode-toolkit
+- python311Packages.scancode-toolkit.dist
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/260848
+  6 packages built:
+
+- checkov
+- checkov.dist
+- python310Packages.spdx-tools
+- python310Packages.spdx-tools.dist
+- python311Packages.spdx-tools
+- python311Packages.spdx-tools.dist
