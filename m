@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sov: 0.73 -> 0.92b; add meta.mainProgram and other cleanup
-Date: Fri, 13 Oct 2023 16:27:31 +0000
-Message-ID: <260803.merged.1697214451@nixpkgs.nixlore.dev>
-In-Reply-To: <260803@nixpkgs.nixlore.dev>
-References: <260803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mount-zip: 1.0.10 -> 1.0.11
+Date: Fri, 13 Oct 2023 16:27:55 +0000
+Message-ID: <260775.merged.1697214475@nixpkgs.nixlore.dev>
+In-Reply-To: <260775@nixpkgs.nixlore.dev>
+References: <260775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260775
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ba5c16e8242801ddd5a48b3beea42b9ba30464f3.
+Merged into master as fda29611621fda1befc1f5c0c501fa7fe0598c2e.
