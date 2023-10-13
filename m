@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ryujinx: 1.1.1012 -> 1.1.1044
-Date: Fri, 13 Oct 2023 02:07:01 +0000
-Message-ID: <259219.merged.1697162821@nixpkgs.nixlore.dev>
-In-Reply-To: <259219@nixpkgs.nixlore.dev>
-References: <259219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefly-desktop: 2.1.5 -> 2.1.8
+Date: Fri, 13 Oct 2023 02:07:52 +0000
+Message-ID: <259263.merged.1697162872@nixpkgs.nixlore.dev>
+In-Reply-To: <259263@nixpkgs.nixlore.dev>
+References: <259263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259219
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259263
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7a1305817998ddf551625c7268424fde4e78e2e2.
+Merged into master as 1d8d44529e25f9924102e21f0f61f9385ab21213.
