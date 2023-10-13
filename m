@@ -1,15 +1,24 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xvfb-run: only set fontconfig if not specified
-Date: Fri, 13 Oct 2023 09:30:13 +0000
-Message-ID: <260841.c1761209263@nixpkgs.nixlore.dev>
-In-Reply-To: <260841@nixpkgs.nixlore.dev>
-References: <260841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.hglib: remove
+Date: Fri, 13 Oct 2023 09:32:11 +0000
+Message-ID: <260849.c1761211945@nixpkgs.nixlore.dev>
+In-Reply-To: <260849@nixpkgs.nixlore.dev>
+References: <260849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260841#issuecomment-1761209263
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260849#issuecomment-1761211945
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(It looks to me that the current failure is a global staging issue so we need to wait until it is resolved on staging before drawing conclusions about the PR)
+Result of `nixpkgs-review pr 260849` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built:
+
+- powerline (python310Packages.powerline)
+- powerline.dist (python310Packages.powerline.dist)
+- python311Packages.powerline
+- python311Packages.powerline.dist
+- sourcehut.hgsrht
+- sourcehut.hgsrht.dist
