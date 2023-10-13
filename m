@@ -1,114 +1,49 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.textual: 0.37.1 -> 0.40.0
-Date: Fri, 13 Oct 2023 05:07:37 +0000
-Message-ID: <260820.patch.0e858c04f98e@nixpkgs.nixlore.dev>
-In-Reply-To: <260820@nixpkgs.nixlore.dev>
-References: <260820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pyuv: fix build
+Date: Fri, 13 Oct 2023 05:08:11 +0000
+Message-ID: <260798.c1760833055@nixpkgs.nixlore.dev>
+In-Reply-To: <260798@nixpkgs.nixlore.dev>
+References: <260798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260820/commits/0e858c04f98e6ea376cb880d2e2cbcd2c1e20330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260798#issuecomment-1760833055
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Textualize/textual/compare/refs/tags/v0.37.1...v0.40.0
+Result of `nixpkgs-review pr 260798` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/Textualize/textual/releases/tag/v0.40.0
----
- .../python-modules/textual/default.nix        | 35 +++++++++----------
- 1 file changed, 17 insertions(+), 18 deletions(-)
+  2 packages failed to build:
 
-diff --git a/pkgs/development/python-modules/textual/default.nix b/pkgs/development/python-modules/textual/default.nix
-index e4be329b0a9b..6b7598a386be 100644
---- a/pkgs/development/python-modules/textual/default.nix
-+++ b/pkgs/development/python-modules/textual/default.nix
-@@ -1,15 +1,9 @@
- { lib
--, aiohttp
- , buildPythonPackage
--, click
- , fetchFromGitHub
- , importlib-metadata
- , jinja2
--, linkify-it-py
- , markdown-it-py
--, mdit-py-plugins
--, mkdocs-exclude
--, msgpack
- , poetry-core
- , pytest-aiohttp
- , pytestCheckHook
-@@ -17,13 +11,14 @@
- , rich
- , syrupy
- , time-machine
-+, tree-sitter
- , typing-extensions
- }:
- 
- buildPythonPackage rec {
-   pname = "textual";
--  version = "0.37.1";
--  format = "pyproject";
-+  version = "0.40.0";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-@@ -31,7 +26,7 @@ buildPythonPackage rec {
-     owner = "Textualize";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-4ehq36j2n2wRMgos5x4LQ0QeELpWAOgpgTxEWjqFLJs=";
-+    hash = "sha256-+3bxc0ryHtbEJkB+EqjJhW+yWJWxMkxlSav4v6D3/gw=";
-   };
- 
-   nativeBuildInputs = [
-@@ -39,18 +34,19 @@ buildPythonPackage rec {
-   ];
- 
-   propagatedBuildInputs = [
--    aiohttp
--    click
-     importlib-metadata
--    linkify-it-py
-     markdown-it-py
--    mdit-py-plugins
--    mkdocs-exclude
--    msgpack
-     rich
--  ] ++ lib.optionals (pythonOlder "3.11") [
-     typing-extensions
--  ];
-+  ] ++ markdown-it-py.optional-dependencies.plugins
-+    ++ markdown-it-py.optional-dependencies.linkify;
-+
-+  passthru.optional-dependencies = {
-+    syntax = [
-+      tree-sitter
-+      # tree-sitter-languages
-+    ];
-+  };
- 
-   nativeCheckInputs = [
-     jinja2
-@@ -58,7 +54,7 @@ buildPythonPackage rec {
-     pytestCheckHook
-     syrupy
-     time-machine
--  ];
-+  ] ++ passthru.optional-dependencies.syntax;
- 
-   disabledTestPaths = [
-     # snapshot tests require syrupy<4
-@@ -69,6 +65,9 @@ buildPythonPackage rec {
-     # Assertion issues
-     "test_textual_env_var"
-     "test_softbreak_split_links_rendered_correctly"
-+
-+    # requires tree-sitter-languages which is not packaged in nixpkgs
-+    "test_register_language"
-   ];
- 
-   pythonImportsCheck = [
+- python311Packages.powerline
+- python311Packages.powerline.dist
+
+  6 packages built:
+
+- powerline (python310Packages.powerline)
+- powerline.dist (python310Packages.powerline.dist)
+- python310Packages.pyuv
+- python310Packages.pyuv.dist
+- python311Packages.pyuv
+- python311Packages.pyuv.dist
+
+Error log
+```
+python-hglib> FAILED (errors=1)
+error: builder for '/nix/store/9f1ksnmzvyrw5zvb0bdffy95pk8zirm6-python3.11-python-hglib-2.6.1.drv' failed with exit code 1;
+       last 10 log lines:
+       >     try_run(context, names)
+       >   File "/nix/store/1nliqvw5px2i17gqx339driryhgnl4km-python3.11-nose-1.3.7/lib/python3.11/site-packages/nose/util.py", line 453, in try_run
+       >     inspect.getargspec(func)
+       >     ^^^^^^^^^^^^^^^^^^
+       > AttributeError: module 'inspect' has no attribute 'getargspec'
+       >
+       > ----------------------------------------------------------------------
+       > Ran 0 tests in 0.033s
+       >
+       > FAILED (errors=1)
+       For full logs, run 'nix log /nix/store/9f1ksnmzvyrw5zvb0bdffy95pk8zirm6-python3.11-python-hglib-2.6.1.drv'.
+error: 1 dependencies of derivation '/nix/store/50h0ilac1igwavhm3y7pq1c67bpyry27-python3.11-powerline-2.8.3.drv' failed to build
+```
+There are no failures related to this patch.
