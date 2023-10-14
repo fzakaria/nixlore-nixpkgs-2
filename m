@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixpkgs-check-by-name fails for `poetry2nix.mkPoetryApplication` packages created in `pkgs/by-name/`
-Date: Sat, 14 Oct 2023 13:40:19 +0000
-Message-ID: <261052.closed.1697290819@nixpkgs.nixlore.dev>
-In-Reply-To: <261052@nixpkgs.nixlore.dev>
-References: <261052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llpp: fix build
+Date: Sat, 14 Oct 2023 13:44:19 +0000
+Message-ID: <260982.c1762920500@nixpkgs.nixlore.dev>
+In-Reply-To: <260982@nixpkgs.nixlore.dev>
+References: <260982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261052
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260982#issuecomment-1762920500
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Can you also remove `fix-build-bash.patch` from the dir since that now seems unused as of #219867 but didn't get removed in that PR? (cc @wegank to confirm it can just be removed now)
