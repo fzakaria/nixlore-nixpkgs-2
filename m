@@ -1,39 +1,36 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/70] terraform-providers.cloudflare: 4.13.0 -> 4.16.0
-Date: Sat, 14 Oct 2023 05:59:18 +0000
-Message-ID: <260998.patch.5115f005ac3c@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/70] terraform-providers.cloudscale: 4.2.0 -> 4.2.1
+Date: Sat, 14 Oct 2023 05:59:19 +0000
+Message-ID: <260998.patch.954300e4fa79@nixpkgs.nixlore.dev>
 In-Reply-To: <260998@nixpkgs.nixlore.dev>
 References: <260998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260998/commits/5115f005ac3cd1e1f6cd5212dcbd52940b0173b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260998/commits/954300e4fa79ac71dd90008506acf048d8406f6e
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json     | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index aa875d580207..857f8caa2b91 100644
+index 857f8caa2b91..6b9b3b6559d1 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -227,13 +227,13 @@
-     "vendorHash": "sha256-dR/7rtDNj9bIRh6JMwXhWvLiAhXfrGnqS9QvfDH9eGw="
+@@ -254,11 +254,11 @@
+     "vendorHash": "sha256-h4CO3sC41RPSmkTlWUCiRvQ1NRZkT2v1uHFOemvBN8s="
    },
-   "cloudflare": {
--    "hash": "sha256-l1cTzPiOOLyvbvbt7dWR9lRgqVFiO5gRq4XNnLqvac0=",
-+    "hash": "sha256-U5NRO5QdSPxIj1lmkWhvHJii9IltWYLQyIH6i3FzSN0=",
-     "homepage": "https://registry.terraform.io/providers/cloudflare/cloudflare",
-     "owner": "cloudflare",
-     "repo": "terraform-provider-cloudflare",
--    "rev": "v4.13.0",
-+    "rev": "v4.16.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-uZ0zc+/RmEiqxBSZLgLPmwN29BEJitPN13HE88zPxcI="
-+    "vendorHash": "sha256-+T9kifslEWZMw6VMCEdyq+wLYBWO0Z23qYuHoezdtTc="
+   "cloudscale": {
+-    "hash": "sha256-fthgKxMYubc0y+6C6ON/zw+bZ9pd73N0Q0qDR715KCo=",
++    "hash": "sha256-OK5djIzIqS4qrVtgMMCiVqslO/rftTc/ft/rNQCxpOM=",
+     "homepage": "https://registry.terraform.io/providers/cloudscale-ch/cloudscale",
+     "owner": "cloudscale-ch",
+     "repo": "terraform-provider-cloudscale",
+-    "rev": "v4.2.0",
++    "rev": "v4.2.1",
+     "spdx": "MIT",
+     "vendorHash": null
    },
-   "cloudfoundry": {
-     "hash": "sha256-yEqsdgTSlwppt6ILRZQ6Epyh5WVN6Il3xsBOa/NfIdo=",
