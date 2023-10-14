@@ -1,27 +1,40 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "foo-dogsquared" <foo-dogsquared@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vesktop: init at 0.3.3
-Date: Sat, 14 Oct 2023 10:22:51 +0000
-Message-ID: <261006.rc1359302435@nixpkgs.nixlore.dev>
-In-Reply-To: <261006.rc1359294054@nixpkgs.nixlore.dev>
-References: <261006@nixpkgs.nixlore.dev> <261006.rc1359294054@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xh: 0.18.0 -> 0.19.1
+Date: Sat, 14 Oct 2023 10:25:18 +0000
+Message-ID: <261030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261006#discussion_r1359302435
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261030
+X-GitHub-Login: foo-dogsquared
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ve/vesktop/package.nix b/pkgs/by-name/ve/vesktop/package.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +
-> +  npmDepsHash = "sha256-X4/7N+l92CfTfD3XXifRd5G0oxGWvIUl8CG+foAyShc=";
-> +  npmFlags = [ "--legacy-peer-deps" ];
-> +  makeCacheWritable = true;
-> +  env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
-> +
-> +  # this is consistent with other nixpkgs electron packages and upstream, as far as I am aware
-> +  # yes, upstream really packages it as "vesktop" but uses "vencorddesktop" file names
+## Description of changes
 
-The project used to be called Vencord Desktop before it got renamed to Vesktop. I am sure sooner or later, the package on the AUR will be renamed/merged into `vesktop`
+- https://github.com/ducaale/xh/blob/v0.19.1/CHANGELOG.md#0191---2023-10-09
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/261030
+base-commit: d6645716606ee63eb585f106339c8452a4c4813e
