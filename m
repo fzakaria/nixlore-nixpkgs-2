@@ -1,40 +1,33 @@
 From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] grafanaPlugins.grafana-clickhouse-datasource: 3.1.0 -> 3.3.0
-Date: Sat, 14 Oct 2023 02:23:32 +0000
-Message-ID: <260979.patch.f0b753203fcf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] grafanaPlugins.grafana-clock-panel: 2.1.2 -> 2.1.3
+Date: Sat, 14 Oct 2023 02:23:33 +0000
+Message-ID: <260979.patch.f380b578a386@nixpkgs.nixlore.dev>
 In-Reply-To: <260979@nixpkgs.nixlore.dev>
 References: <260979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260979/commits/f0b753203fcf9cc963dbf4d6b0958307f6de15c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260979/commits/f380b578a386e6466d75a4a55f7f0391f2715524
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../plugins/grafana-clickhouse-datasource/default.nix  | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ .../grafana/plugins/grafana-clock-panel/default.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/grafana/plugins/grafana-clickhouse-datasource/default.nix b/pkgs/servers/monitoring/grafana/plugins/grafana-clickhouse-datasource/default.nix
-index 4d4f0516e304..355153937b43 100644
---- a/pkgs/servers/monitoring/grafana/plugins/grafana-clickhouse-datasource/default.nix
-+++ b/pkgs/servers/monitoring/grafana/plugins/grafana-clickhouse-datasource/default.nix
-@@ -2,12 +2,12 @@
+diff --git a/pkgs/servers/monitoring/grafana/plugins/grafana-clock-panel/default.nix b/pkgs/servers/monitoring/grafana/plugins/grafana-clock-panel/default.nix
+index 76493726c3a6..61704eaaef34 100644
+--- a/pkgs/servers/monitoring/grafana/plugins/grafana-clock-panel/default.nix
++++ b/pkgs/servers/monitoring/grafana/plugins/grafana-clock-panel/default.nix
+@@ -2,8 +2,8 @@
  
  grafanaPlugin rec {
-   pname = "grafana-clickhouse-datasource";
--  version = "3.1.0";
-+  version = "3.3.0";
-   zipHash = {
--    x86_64-linux = "sha256-x/Uruhk7mhPbsfAcST6tLnxJDd4vlqIkOUI4nAOZN50=";
--    aarch64-linux = "sha256-nNAIKoXYyhT1fwSB/a+uD1XUe5RxE9MYrbtHHx6T1fI=";
--    x86_64-darwin = "sha256-u9KRR7k/ktMu1KO5tpN/A+x48yDyXXPEnSNEx0hkT8Y=";
--    aarch64-darwin = "sha256-ME/LkVXoN1Sp4L3e9qFXgBfa7mCLRyKfEGHiBbaN8iY=";
-+    x86_64-linux = "sha256-FkOX/2vPmLtxe/oOISldlVhayy7AwfFxLeiwJ5TNgYY=";
-+    aarch64-linux = "sha256-4rCj+NaKPZbuVohlKmSf1M6n5ng9HZMrwzBCgLPdiok=";
-+    x86_64-darwin = "sha256-bpey6EwwAqXgxjvjJ6ou4rinidHCpUr+Z89YpAZK7z8=";
-+    aarch64-darwin = "sha256-u/U2lu4szf9JFt/zfhGmWKH2OUqpJDNaSI69EDdi1+w=";
-   };
+   pname = "grafana-clock-panel";
+-  version = "2.1.2";
+-  zipHash = "sha256-LRlyK0mv5gFNknjc9mDr84NDTIXDzlKV9spQVhZSv+I=";
++  version = "2.1.3";
++  zipHash = "sha256-ZedeV/SQsBu55jAxFyyXQefir4hEl1/TQDmaTJN9bag=";
    meta = with lib; {
-     description = "Connects Grafana to ClickHouse";
+     description = "Clock panel for Grafana";
+     license = licenses.mit;
