@@ -1,39 +1,43 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: =?utf-8?q?Christina_S=C3=B8rensen?= <christina@cafkafk.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] uiua: 0.0.18 -> 0.0.19
-Date: Sat, 14 Oct 2023 04:46:29 +0000
-Message-ID: <260991@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] uiua: 0.0.18 -> 0.0.19
+Date: Sat, 14 Oct 2023 04:46:30 +0000
+Message-ID: <260991.patch.dab7ac844346@nixpkgs.nixlore.dev>
+In-Reply-To: <260991@nixpkgs.nixlore.dev>
+References: <260991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260991/commits/dab7ac8443461973bfcf23a6beb0d1f72e241454
 X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Changelog: https://github.com/uiua-lang/uiua/releases/tag/0.0.19
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Christina Sørensen <christina@cafkafk.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260991
-base-commit: 97bb0c2bc700b162bfd19be154739165b42baa88
+ pkgs/by-name/ui/uiua/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ui/uiua/package.nix b/pkgs/by-name/ui/uiua/package.nix
+index cb8137b38f51..cd44df2a01bd 100644
+--- a/pkgs/by-name/ui/uiua/package.nix
++++ b/pkgs/by-name/ui/uiua/package.nix
+@@ -14,16 +14,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "uiua";
+-  version = "0.0.18";
++  version = "0.0.19";
+ 
+   src = fetchFromGitHub {
+     owner = "uiua-lang";
+     repo = "uiua";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-EXOBEvUAS0jCj9BAmy63dh0Dy30VOW0PBdsoa/2Jcx0=";
++    hash = "sha256-2DopXsYhEyD6JHEJgtiCGCzpcl/6nOQCDp0uHDCSEcs=";
+   };
+ 
+-  cargoHash = "sha256-8Cbks0oo8fgWj9Lxp0bwydYXkJD+fz3y+dZ7ne+RXdU=";
++  cargoHash = "sha256-WWIxXXuMbk7QqldJIxjWaaM946WGLuMl6mSw7Vc8LKo=";
+ 
+   nativeBuildInputs = lib.optionals stdenv.isDarwin [
+     rustPlatform.bindgenHook
