@@ -1,95 +1,86 @@
 From: "haras" <social@hrvojej.anonaddy.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/32] basicsr
-Date: Sat, 14 Oct 2023 00:13:29 +0000
-Message-ID: <260968.patch.323fc7f73ea5@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/32] blip
+Date: Sat, 14 Oct 2023 00:13:30 +0000
+Message-ID: <260968.patch.1b14a4ccfdeb@nixpkgs.nixlore.dev>
 In-Reply-To: <260968@nixpkgs.nixlore.dev>
 References: <260968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260968/commits/323fc7f73ea55923da285ec3a147ca2b13ca9169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260968/commits/1b14a4ccfdeb2a9b1ad6df08035d0f4d0b00147f
 X-GitHub-Login: haras-unicorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/basicsr/default.nix        | 56 +++++++++++++++++++
+ .../python-modules/blip/default.nix           | 47 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 58 insertions(+)
- create mode 100644 pkgs/development/python-modules/basicsr/default.nix
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/blip/default.nix
 
-diff --git a/pkgs/development/python-modules/basicsr/default.nix b/pkgs/development/python-modules/basicsr/default.nix
+diff --git a/pkgs/development/python-modules/blip/default.nix b/pkgs/development/python-modules/blip/default.nix
 new file mode 100644
-index 000000000000..cb787d7285cc
+index 000000000000..fc4a496cce92
 --- /dev/null
-+++ b/pkgs/development/python-modules/basicsr/default.nix
-@@ -0,0 +1,56 @@
-+{ addict
-+, buildPythonPackage
-+, cython
-+, fetchPypi
-+, future
-+, lmdb
-+, numpy
-+, opencv-python
-+, pillow
-+, pyyaml
-+, requests
-+, scikit-image
-+, scipy
-+, torch
-+, torchvision
-+, tqdm
-+, yapf
-+, tensorboard
++++ b/pkgs/development/python-modules/blip/default.nix
+@@ -0,0 +1,47 @@
++{ stdenv
++, fetchFromGitHub
++, timm
++, transformers
++, fairscale
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "basicsr";
-+  version = "1.4.2";
++stdenv.mkDerivation {
++  pname = "blip";
++  version = "0.1.0";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "11qy60qqxdxp1k0w0xsmjr65bdnxh29xkd0kk7d4r5pghxd5k6xq";
++  src = fetchFromGitHub {
++    owner = "salesforce";
++    repo = "BLIP";
++    rev = "48211a1594f1321b00f14c9f7a5b4813144b2fb9";
++    sha256 = "sha256-0IO+3M/Gy4VrNBFYYgZB2CzWhT3PTGBXNKPad61px5k=";
 +  };
 +
-+  buildInputs = [ cython numpy torch ];
++
++  buildPhase = ''
++    mkdir -p $out/lib/python3.10/site-packages
++    cp -R ./ $out/lib/python3.10/site-packages/blip/
++  '';
++
++  dontInstall = true;
++
 +  propagatedBuildInputs = [
-+    addict
-+    future
-+    lmdb
-+    numpy
-+    opencv-python
-+    pillow
-+    pyyaml
-+    requests
-+    scikit-image
-+    scipy
-+    torch
-+    torchvision
-+    tqdm
-+    yapf
-+    tensorboard
++    timm
++    transformers
++    fairscale
++    #pycocoevalcap
 +  ];
++
++  # pythonImportsCheck = [
++  #  "blip"
++  #];
 +
 +  # TODO FIXME
 +  doCheck = false;
 +
 +  meta = {
-+    description = "Open Source Image and Video Super-Resolution Toolbox";
-+    homepage = "https://github.com/xinntao/BasicSR";
++    description =
++      "Bootstrapping Language-Image Pre-training for Unified Vision-Language Understanding and Generation";
++    homepage = "https://github.com/salesforce/BLIP";
 +  };
 +}
++
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6397e6b00679..b4b09157fc2a 100644
+index b4b09157fc2a..cd234d09f48c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1329,6 +1329,8 @@ self: super: with self; {
+@@ -1506,6 +1506,8 @@ self: super: with self; {
  
-   basiciw = callPackage ../development/python-modules/basiciw { };
+   blinkstick = callPackage ../development/python-modules/blinkstick { };
  
-+  basicsr = callPackage ../development/python-modules/basicsr { };
++  blip = callPackage ../development/python-modules/blip { };
 +
-   batchgenerators = callPackage ../development/python-modules/batchgenerators { };
+   blis = callPackage ../development/python-modules/blis { };
  
-   batchspawner = callPackage ../development/python-modules/batchspawner { };
+   blobfile = callPackage ../development/python-modules/blobfile { };
