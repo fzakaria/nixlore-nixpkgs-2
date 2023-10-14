@@ -1,15 +1,17 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] check: fix compilation on cross-compiled musl
-Date: Sat, 14 Oct 2023 15:00:01 +0000
-Message-ID: <260675.c1762960483@nixpkgs.nixlore.dev>
-In-Reply-To: <260675@nixpkgs.nixlore.dev>
-References: <260675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vesktop: init at 0.3.3
+Date: Sat, 14 Oct 2023 15:03:22 +0000
+Message-ID: <261006.r1678155863@nixpkgs.nixlore.dev>
+In-Reply-To: <261006@nixpkgs.nixlore.dev>
+References: <261006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260675#issuecomment-1762960483
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261006#pullrequestreview-1678155863
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It still adds `"hardeningDisable": ""` to the derivation for native builds, so I think it will still cause a mass-rebuild. If ofborg says otherwise I'll rebase.
+Approved.
+
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
