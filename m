@@ -1,27 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "huantianad" <huantianad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/prosody: rewrite module
-Date: Sat, 14 Oct 2023 15:33:54 +0000
-Message-ID: <260006.rc1359446951@nixpkgs.nixlore.dev>
-In-Reply-To: <260006.rc1359203867@nixpkgs.nixlore.dev>
-References: <260006@nixpkgs.nixlore.dev> <260006.rc1359203867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webcord: 4.4.2 -> 4.4.3
+Date: Sat, 14 Oct 2023 17:18:39 +0000
+Message-ID: <259899.rc1359494054@nixpkgs.nixlore.dev>
+In-Reply-To: <259899.rc1358960067@nixpkgs.nixlore.dev>
+References: <259899@nixpkgs.nixlore.dev> <259899.rc1358960067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260006#discussion_r1359446951
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259899#discussion_r1359494054
+X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/prosody.nix b/nixos/modules/services/networking/prosody.nix
-> @@ -1,887 +1,675 @@
+> diff --git a/pkgs/applications/networking/instant-messengers/webcord/default.nix b/pkgs/applications/networking/instant-messengers/webcord/default.nix
+> @@ -13,79 +13,82 @@
 > [...]
-> -      description = lib.mdDoc "Send a message to users when they log in";
-> +    environmentFile = mkOption {
-> +      type = with types; nullOr path;
-> +      default = null;
-> +      description = mdDoc ''
-> +        File which may contain secrets in the format of an EnvironmentFile as described
-> +        by systemd.exec(5). The key for each secret must have a prefix of `ENV_` to be
-> +        utilized by the Prosody configuration file.
+> +        --suffix PATH : "${binPath}" \
+> +        --add-flags "--ozone-platform-hint=auto" \
+> +        --add-flags $out/lib/node_modules/webcord/
+> +
+> +      runHook postInstall
+> +    '';
+> +
+> +  desktopItems = makeDesktopItem {
 
-let me know how it looks now...
+Does it have to be a list? If it still works if you pass in a desktop item directly, that seems intentional.
