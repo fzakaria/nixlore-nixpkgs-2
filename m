@@ -1,27 +1,17 @@
 From: "autrimpo" <autrimpo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] onnxruntime: add CUDA support
-Date: Sat, 14 Oct 2023 15:54:58 +0000
-Message-ID: <260745.rc1359460195@nixpkgs.nixlore.dev>
-In-Reply-To: <260745.rc1357297760@nixpkgs.nixlore.dev>
-References: <260745@nixpkgs.nixlore.dev> <260745.rc1357297760@nixpkgs.nixlore.dev>
+Date: Sat, 14 Oct 2023 15:58:08 +0000
+Message-ID: <260745.c1762995362@nixpkgs.nixlore.dev>
+In-Reply-To: <260745@nixpkgs.nixlore.dev>
+References: <260745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260745#discussion_r1359460195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260745#issuecomment-1762995362
 X-GitHub-Login: autrimpo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/onnxruntime/default.nix b/pkgs/development/libraries/onnxruntime/default.nix
-> @@ -106,15 +115,25 @@ stdenv.mkDerivation rec {
-> [...]
->      re2
-> -    microsoft-gsl
-> +    (microsoft-gsl.overrideAttrs (oa: {
-> +      patches = [
-> +        (fetchurl {
-> +          url = "https://raw.githubusercontent.com/microsoft/onnxruntime/v${version}/cmake/patches/gsl/1064.patch";
-> +          sha256 = "sha256-0kv4z68mBuwrVe7UjTBbe0k7c1EAqm80JFaHrrPm3U0=";
-> +        })
+@samuela Thank you for the quick and thorough review! I pushed a new commit addressing all your comments.
 
-actually it's this: https://github.com/microsoft/onnxruntime/pull/13573
+@Cryolitia Yes, the build gets quite big - it peaks at ~30GB RAM and ~10GB swap for me, which makes the constant rebuilds very unpleasant. Not sure I understand the the referenced AUR package, setting `CUDNN_HOME` to `/usr` didn't work for me; CMake does some checks against `RPATH` as part of the install phase.
