@@ -1,15 +1,39 @@
-From: "gr4phite" <gr4phite@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: beeper
-Date: Sat, 14 Oct 2023 11:19:37 +0000
-Message-ID: <257111.closed.1697282377@nixpkgs.nixlore.dev>
-In-Reply-To: <257111@nixpkgs.nixlore.dev>
-References: <257111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.fakeredis: 2.18.1 -> 2.19.0
+Date: Sat, 14 Oct 2023 17:03:19 +0000
+Message-ID: <257397.c1763045547@nixpkgs.nixlore.dev>
+In-Reply-To: <257397@nixpkgs.nixlore.dev>
+References: <257397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257111
-X-GitHub-Login: gr4phite
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257397#issuecomment-1763045547
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Result of `nixpkgs-review pr 257397` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages failed to build:
+
+- python311Packages.optuna
+- python311Packages.optuna.dist
+
+  16 packages built:
+
+- baserow
+- baserow.dist
+- python310Packages.celery-redbeat
+- python310Packages.celery-redbeat.dist
+- python310Packages.fakeredis
+- python310Packages.fakeredis.dist
+- python310Packages.fastapi-mail
+- python310Packages.fastapi-mail.dist
+- python310Packages.optuna
+- python310Packages.optuna.dist
+- python311Packages.celery-redbeat
+- python311Packages.celery-redbeat.dist
+- python311Packages.fakeredis
+- python311Packages.fakeredis.dist
+- python311Packages.fastapi-mail
+- python311Packages.fastapi-mail.dist
