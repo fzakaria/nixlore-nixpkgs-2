@@ -1,39 +1,36 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/70] terraform-providers.datadog: 3.29.0 -> 3.30.0
-Date: Sat, 14 Oct 2023 05:59:21 +0000
-Message-ID: <260998.patch.03382f8ce9d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/70] terraform-providers.digitalocean: 2.29.0 -> 2.30.0
+Date: Sat, 14 Oct 2023 05:59:22 +0000
+Message-ID: <260998.patch.df35ff2f4e6a@nixpkgs.nixlore.dev>
 In-Reply-To: <260998@nixpkgs.nixlore.dev>
 References: <260998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260998/commits/03382f8ce9d76a31f3534aa6dcdd3218ce68ca71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260998/commits/df35ff2f4e6a39ca13da763c54afad3b4e7e81a8
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json     | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index ce95c8e86e27..c429e3e68014 100644
+index c429e3e68014..742e391a600e 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -291,13 +291,13 @@
-     "vendorHash": "sha256-ZCMSmOCPEMxCSpl3DjIUGPj1W/KNJgyjtHpmQ19JquA="
+@@ -318,11 +318,11 @@
+     "vendorHash": "sha256-BpXhKjfxyCLdGRHn1GexW0MoLj4/C6Bn7scZ76JARxQ="
    },
-   "datadog": {
--    "hash": "sha256-FAqtbze6Lw6SCU84R6aB0oY+pcWyDBdTZRBZhM2pjyc=",
-+    "hash": "sha256-tmiX8+PLBUK+0w2QrUsXSKmnxO6DbnrivwYB/skK064=",
-     "homepage": "https://registry.terraform.io/providers/DataDog/datadog",
-     "owner": "DataDog",
-     "repo": "terraform-provider-datadog",
--    "rev": "v3.29.0",
-+    "rev": "v3.30.0",
+   "digitalocean": {
+-    "hash": "sha256-CnakqGO/adv44knzp3Q5nC17tD+ZpOEFqfQXPk20klg=",
++    "hash": "sha256-i8jB3eLrhzvTq6ibc2u8XLK3SX41NU3dY1aGTwJtEq0=",
+     "homepage": "https://registry.terraform.io/providers/digitalocean/digitalocean",
+     "owner": "digitalocean",
+     "repo": "terraform-provider-digitalocean",
+-    "rev": "v2.29.0",
++    "rev": "v2.30.0",
      "spdx": "MPL-2.0",
--    "vendorHash": "sha256-UJRuj5qmWWjkqMBGf0500//83ky0Dxx04IQETPwwSsw="
-+    "vendorHash": "sha256-Wq2R+Yted1J8KNogGRXSw3P6C6qX/2ShXD7ZzLTpjRE="
+     "vendorHash": null
    },
-   "dexidp": {
-     "hash": "sha256-Sy/xkhuNTocCoD7Nlq+pbvYiat4du4vZtOOZD2Ig3OA=",
