@@ -1,16 +1,15 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "jfvillablanca" <jfvillablanca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] am2rlauncher: init at 2.3.0
-Date: Fri, 13 Oct 2023 22:54:25 +0000
-Message-ID: <253203.c1762349027@nixpkgs.nixlore.dev>
-In-Reply-To: <253203@nixpkgs.nixlore.dev>
-References: <253203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] salmon: init at 1.10.2
+Date: Sat, 14 Oct 2023 01:45:20 +0000
+Message-ID: <253179.c1762468517@nixpkgs.nixlore.dev>
+In-Reply-To: <253179@nixpkgs.nixlore.dev>
+References: <253179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253203#issuecomment-1762349027
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253179#issuecomment-1762468517
+X-GitHub-Login: jfvillablanca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Taken on the current version here (and rebased to nixpkgs' 01441e14af5e). Not much to see...
-[AM2RLauncher.log](https://github.com/NixOS/nixpkgs/files/12899821/AM2RLauncher.log)
+Can you use the new [by-name](https://github.com/NixOS/nixpkgs/blob/5f3699998b3282c1aa5ae73834ad494bc237345c/pkgs/by-name/README.md) convention
