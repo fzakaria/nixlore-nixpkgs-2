@@ -1,39 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.fakeredis: 2.18.1 -> 2.19.0
-Date: Sat, 14 Oct 2023 18:13:40 +0000
-Message-ID: <257397.c1763094005@nixpkgs.nixlore.dev>
-In-Reply-To: <257397@nixpkgs.nixlore.dev>
-References: <257397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3.pkgs.django-filter: 23.2 -> 23.3
+Date: Sat, 14 Oct 2023 19:26:09 +0000
+Message-ID: <257310.rc1359612348@nixpkgs.nixlore.dev>
+In-Reply-To: <257310.rc1359111511@nixpkgs.nixlore.dev>
+References: <257310@nixpkgs.nixlore.dev> <257310.rc1359111511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257397#issuecomment-1763094005
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257310#discussion_r1359612348
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 257397` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/django-filter/default.nix b/pkgs/development/python-modules/django-filter/default.nix
+> @@ -1,32 +1,32 @@
+> [...]
+>  , django
+>  , djangorestframework, python, mock
+>  }:
+>  
+>  buildPythonPackage rec {
+>    pname = "django-filter";
+> -  version = "23.2";
+> +  version = "23.3";
 
-  2 packages failed to build:
-
-- python311Packages.optuna
-- python311Packages.optuna.dist
-
-  16 packages built:
-
-- baserow
-- baserow.dist
-- python310Packages.celery-redbeat
-- python310Packages.celery-redbeat.dist
-- python310Packages.fakeredis
-- python310Packages.fakeredis.dist
-- python310Packages.fastapi-mail
-- python310Packages.fastapi-mail.dist
-- python310Packages.optuna
-- python310Packages.optuna.dist
-- python311Packages.celery-redbeat
-- python311Packages.celery-redbeat.dist
-- python311Packages.fakeredis
-- python311Packages.fakeredis.dist
-- python311Packages.fastapi-mail
-- python311Packages.fastapi-mail.dist
+Done
