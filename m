@@ -1,29 +1,17 @@
-From: "benneti" <benneti@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ollama: 0.0.17 -> 0.1.7
-Date: Sat, 14 Oct 2023 07:36:16 +0000
-Message-ID: <257760.rc1359230332@nixpkgs.nixlore.dev>
-In-Reply-To: <257760.patch.ff77d3c40992@nixpkgs.nixlore.dev>
-References: <257760@nixpkgs.nixlore.dev> <257760.patch.ff77d3c40992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: 23.1.7 -> 23.2.1
+Date: Sat, 14 Oct 2023 08:31:53 +0000
+Message-ID: <258017.c1762740598@nixpkgs.nixlore.dev>
+In-Reply-To: <258017@nixpkgs.nixlore.dev>
+References: <258017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257760#discussion_r1359230332
-X-GitHub-Login: benneti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258017#issuecomment-1762740598
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
-> @@ -0,0 +1,115 @@
-> [...]
-> +, symlinkJoin
-> +
-> +, config
-> +, cudaSupport ? config.cudaSupport
-> +, cudaPackages ? { }
-> +
-> +, rocmSupport ? false
-> +, hip
+> This branch has conflicts that must be resolved
 
-this leads to 
-`error: 'hip' has been removed in favor of 'rocmPackages.clr'`
-for me, I also think hipblas and rocblas should now be rocmPackages.hipblas and rocmPackages.rocblas.
+Does not apply to `staging` as is.
