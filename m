@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update Balena etcher to 1.18.14 with electron 25
-Date: Sat, 14 Oct 2023 13:58:20 +0000
-Message-ID: <261053.c1762923453@nixpkgs.nixlore.dev>
-In-Reply-To: <261053@nixpkgs.nixlore.dev>
-References: <261053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] erlang: 24.3.4.13 -> 24.3.4.14 25.3.2.6 -> 25.3.2.7 26.1.1 -> 26.1.2
+Date: Sat, 14 Oct 2023 14:00:21 +0000
+Message-ID: <261000.merged.1697292021@nixpkgs.nixlore.dev>
+In-Reply-To: <261000@nixpkgs.nixlore.dev>
+References: <261000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261053#issuecomment-1762923453
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261000
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI, Etcher doesn't work on Electron 20+: https://github.com/balena-io/etcher/issues/4087
+Merged into master as b0fed034e15ba5c6c974ae15e7218e069416654b.
