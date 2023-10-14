@@ -1,42 +1,130 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lomiri.lomiri-notifications: init at 1.3.0
-Date: Sat, 14 Oct 2023 11:00:37 +0000
-Message-ID: <261036@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lomiri.lomiri-notifications: init at 1.3.0
+Date: Sat, 14 Oct 2023 11:00:38 +0000
+Message-ID: <261036.patch.a9e9acff4f56@nixpkgs.nixlore.dev>
+In-Reply-To: <261036@nixpkgs.nixlore.dev>
+References: <261036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261036/commits/a9e9acff4f561c9d75f05b93c621a6d7f75f35ba
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Working towards #99090.
-
-[lomiri-notifications](https://gitlab.com/ubports/development/core/lomiri-notifications) "provides an implementation of the Free Desktop Notification server for Lomiri" as a QML module. The Lomiri Shell will use this.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261036
-base-commit: 3a16c6447466f4034c2d75fe7014477142c9513e
+ pkgs/desktops/lomiri/default.nix              |  1 +
+ .../qml/lomiri-notifications/default.nix      | 92 +++++++++++++++++++
+ 2 files changed, 93 insertions(+)
+ create mode 100644 pkgs/desktops/lomiri/qml/lomiri-notifications/default.nix
+
+diff --git a/pkgs/desktops/lomiri/default.nix b/pkgs/desktops/lomiri/default.nix
+index 7c65c7bddc89..fb25823d6a39 100644
+--- a/pkgs/desktops/lomiri/default.nix
++++ b/pkgs/desktops/lomiri/default.nix
+@@ -23,6 +23,7 @@ let
+ 
+     #### QML / QML-related
+     lomiri-action-api = callPackage ./qml/lomiri-action-api { };
++    lomiri-notifications = callPackage ./qml/lomiri-notifications { };
+     lomiri-settings-components = callPackage ./qml/lomiri-settings-components { };
+     lomiri-ui-toolkit = callPackage ./qml/lomiri-ui-toolkit { };
+ 
+diff --git a/pkgs/desktops/lomiri/qml/lomiri-notifications/default.nix b/pkgs/desktops/lomiri/qml/lomiri-notifications/default.nix
+new file mode 100644
+index 000000000000..56b86eaa3918
+--- /dev/null
++++ b/pkgs/desktops/lomiri/qml/lomiri-notifications/default.nix
+@@ -0,0 +1,92 @@
++{ stdenv
++, lib
++, fetchFromGitLab
++, fetchpatch
++, gitUpdater
++, cmake
++, dbus
++, libqtdbustest
++, lomiri-api
++, pkg-config
++, qtbase
++, qtdeclarative
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "lomiri-notifications";
++  version = "1.3.0";
++
++  src = fetchFromGitLab {
++    owner = "ubports";
++    repo = "development/core/lomiri-notifications";
++    rev = finalAttrs.version;
++    hash = "sha256-EGslfTgfADrmVGhNLG7HWqcDKhu52H/r41j7fxoliko=";
++  };
++
++  patches = [
++    # Drop use of deprecated qt5_use_modules
++    # Remove when https://gitlab.com/ubports/development/core/lomiri-notifications/-/merge_requests/11 merged & in release
++    (fetchpatch {
++      url = "https://gitlab.com/OPNA2608/lomiri-notifications/-/commit/5d164d6d8d68efe1d14154eca4d0d736ce2a1265.patch";
++      hash = "sha256-nUg0zUft1n4AlotOaZgDqWbiVDvWvMizdlClavwygoI=";
++    })
++  ];
++
++  postPatch = ''
++    substituteInPlace CMakeLists.txt \
++      --replace "\''${CMAKE_INSTALL_LIBDIR}/qt5/qml" "\''${CMAKE_INSTALL_PREFIX}/${qtbase.qtQmlPrefix}"
++
++    # Need to replace prefix to not try to install into lomiri-api prefix
++    substituteInPlace src/CMakeLists.txt \
++      --replace '--variable=plugindir' '--define-variable=prefix=''${CMAKE_INSTALL_PREFIX} --variable=plugindir'
++  '' + lib.optionalString (!finalAttrs.finalPackage.doCheck) ''
++    sed -i CMakeLists.txt -e '/add_subdirectory(test)/d'
++  '';
++
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++  ];
++
++  buildInputs = [
++    lomiri-api
++    qtbase
++    qtdeclarative
++  ];
++
++  nativeCheckInputs = [
++    dbus
++  ];
++
++  checkInputs = [
++    libqtdbustest
++  ];
++
++  dontWrapQtApps = true;
++
++  cmakeFlags = [
++    # In case anything still depends on deprecated hints
++    "-DENABLE_UBUNTU_COMPAT=ON"
++  ];
++
++  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
++
++  # Deals with DBus
++  enableParallelChecking = false;
++
++  preCheck = ''
++    export QT_PLUGIN_PATH=${lib.getBin qtbase}/${qtbase.qtPluginPrefix}
++  '';
++
++  passthru.updateScript = gitUpdater { };
++
++  meta = with lib; {
++    description = "Free Desktop Notification server QML implementation for Lomiri";
++    homepage = "https://gitlab.com/ubports/development/core/lomiri-notifications";
++    license = licenses.gpl3Only;
++    maintainers = teams.lomiri.members;
++    platforms = platforms.linux;
++  };
++})
