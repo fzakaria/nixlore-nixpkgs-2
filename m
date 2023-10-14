@@ -1,15 +1,27 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.ghc: 9.4.6 -> 9.4.7
-Date: Wed, 04 Oct 2023 20:24:11 +0000
-Message-ID: <252362.c1747586306@nixpkgs.nixlore.dev>
-In-Reply-To: <252362@nixpkgs.nixlore.dev>
-References: <252362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.django-allauth-2fa: init at 0.11.1
+Date: Sat, 14 Oct 2023 13:59:57 +0000
+Message-ID: <252442.rc1359401560@nixpkgs.nixlore.dev>
+In-Reply-To: <252442.patch.72ee8d9f12f9@nixpkgs.nixlore.dev>
+References: <252442@nixpkgs.nixlore.dev> <252442.patch.72ee8d9f12f9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252362#issuecomment-1747586306
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252442#discussion_r1359401560
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thx!
+> diff --git a/pkgs/development/python-modules/django-allauth-2fa/default.nix b/pkgs/development/python-modules/django-allauth-2fa/default.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +
+> +  propagatedBuildInputs = [
+> +    django
+> +    django-allauth
+> +    django-otp
+> +    qrcode
+> +  ];
+> +
+
+Could you please enable checkPhase with pytestCheckHook?
