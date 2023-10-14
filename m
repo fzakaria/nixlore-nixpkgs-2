@@ -1,39 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.google-cloud-bigquery: 3.11.4 -> 3.14.1
-Date: Sat, 14 Oct 2023 05:57:41 +0000
-Message-ID: <260997.patch.f7aeb11afc70@nixpkgs.nixlore.dev>
-In-Reply-To: <260997@nixpkgs.nixlore.dev>
-References: <260997@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/70] terraform-providers: update 2023-10-14
+Date: Sat, 14 Oct 2023 05:59:06 +0000
+Message-ID: <260998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260997/commits/f7aeb11afc70203a92a092e921d5bf43189460dd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260998
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-bigquery/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Automatic update by [update-terraform-providers](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/update-terraform-providers.yml) action.
 
-diff --git a/pkgs/development/python-modules/google-cloud-bigquery/default.nix b/pkgs/development/python-modules/google-cloud-bigquery/default.nix
-index 7edbedb80c6a..948383f13e67 100644
---- a/pkgs/development/python-modules/google-cloud-bigquery/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-bigquery/default.nix
-@@ -28,14 +28,14 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-bigquery";
--  version = "3.11.4";
-+  version = "3.14.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-aX3xFyQaIoO8u5OyHhC63BTlHJqQgA0qfho+HH2EKXQ=";
-+    hash = "sha256-qhW9hveep2gkx9cQ9a5TIyPEs7oB70q/9C1O56LpsUI=";
-   };
- 
-   propagatedBuildInputs = [
+https://github.com/NixOS/nixpkgs/actions/runs/6515460767
+
+These providers failed to update:
+```
+terraform-provider-aiven.log
+terraform-provider-auth0.log
+terraform-provider-aws.log
+terraform-provider-azurerm.log
+terraform-provider-hcloud.log
+terraform-provider-vault.log
+```
+
+Check that all providers build with:
+```
+@ofborg build terraform.full
+```
+If there is more than ten commits in the PR `ofborg` won't build it automatically and you will need to use the above command.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/260998
+base-commit: aef16f9cb42290dca27588d6229a668740a79296
