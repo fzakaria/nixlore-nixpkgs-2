@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jfvillablanca" <jfvillablanca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.galois: 0.3.5 -> 0.3.6
-Date: Sat, 14 Oct 2023 04:48:15 +0000
-Message-ID: <260992.patch.eb10d9ef461f@nixpkgs.nixlore.dev>
-In-Reply-To: <260992@nixpkgs.nixlore.dev>
-References: <260992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ember-cli: init at 5.3.0
+Date: Sat, 14 Oct 2023 04:55:41 +0000
+Message-ID: <260990.c1762596951@nixpkgs.nixlore.dev>
+In-Reply-To: <260990@nixpkgs.nixlore.dev>
+References: <260990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260992/commits/eb10d9ef461f1566165b4f584f328f91438aff13
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260990#issuecomment-1762596951
+X-GitHub-Login: jfvillablanca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/galois/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 260990` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/galois/default.nix b/pkgs/development/python-modules/galois/default.nix
-index 4012144710c8..e6a12ba415df 100644
---- a/pkgs/development/python-modules/galois/default.nix
-+++ b/pkgs/development/python-modules/galois/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "galois";
--  version = "0.3.5";
-+  version = "0.3.6";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "mhostetter";
-     repo = "galois";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-4eYDaQwjnYCTnobXRtFrToRyxxH2N2n9sh8z7oPC2Wc=";
-+    hash = "sha256-Lt55HUTBmrg0IX9oWUdh5zyxccViKq0X+9bhDEgUZjQ=";
-   };
- 
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+  1 package built:
+
+- ember-cli
