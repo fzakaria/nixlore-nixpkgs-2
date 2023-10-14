@@ -1,23 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.screenlogicpy: 0.8.2 -> 0.9.1
-Date: Sat, 14 Oct 2023 16:17:33 +0000
-Message-ID: <256839.c1763031006@nixpkgs.nixlore.dev>
+Date: Sat, 14 Oct 2023 17:16:10 +0000
+Message-ID: <256839.merged.1697303770@nixpkgs.nixlore.dev>
 In-Reply-To: <256839@nixpkgs.nixlore.dev>
 References: <256839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256839#issuecomment-1763031006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256839
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 256839` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages built:
-
-- home-assistant-component-tests.screenlogic
-- python310Packages.screenlogicpy
-- python310Packages.screenlogicpy.dist
-- python311Packages.screenlogicpy
-- python311Packages.screenlogicpy.dist
+Merged into master as 830010bdea599c3c551e374c5641d33312c6316b.
