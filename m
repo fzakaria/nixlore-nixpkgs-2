@@ -1,40 +1,52 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "kilianar" <mail@kilianar.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clickgen: 2.1.3 -> 2.1.9
-Date: Sat, 14 Oct 2023 11:40:53 +0000
-Message-ID: <261043@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clickgen: 2.1.3 -> 2.1.9
+Date: Sat, 14 Oct 2023 11:40:54 +0000
+Message-ID: <261043.patch.8d12a166e12e@nixpkgs.nixlore.dev>
+In-Reply-To: <261043@nixpkgs.nixlore.dev>
+References: <261043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261043/commits/8d12a166e12e6cc9d40b919af8c11222003ccd01
 X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
 https://github.com/ful1e5/clickgen/releases/tag/v2.1.9
-
-Resolves #260993
-
-## Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261043
-base-commit: 44688570acaa6bf06a50a479f5d86e9c1adbe033
+ pkgs/development/python-modules/clickgen/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/clickgen/default.nix b/pkgs/development/python-modules/clickgen/default.nix
+index c4598f86d9ac..e9296435e052 100644
+--- a/pkgs/development/python-modules/clickgen/default.nix
++++ b/pkgs/development/python-modules/clickgen/default.nix
+@@ -6,13 +6,14 @@
+ , pillow
+ , toml
+ , numpy
++, pyyaml
+ , python
+ , pytestCheckHook
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "clickgen";
+-  version = "2.1.3";
++  version = "2.1.9";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.8";
+@@ -21,10 +22,10 @@ buildPythonPackage rec {
+     owner = "ful1e5";
+     repo = "clickgen";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-qDaSfIeKCbyl3C2iKz9DYQc1oNwTe5xDlGg/yYhakSw=";
++    hash = "sha256-mSaltlX2eNRLJ09zN5Tim8mW8mnjPi10W4QIEpiBQvI=";
+   };
+ 
+-  propagatedBuildInputs = [ pillow toml numpy ];
++  propagatedBuildInputs = [ pillow toml numpy pyyaml ];
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
