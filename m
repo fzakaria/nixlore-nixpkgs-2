@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.remod-cli: init at 1.0.1
-Date: Wed, 27 Sep 2023 00:01:11 +0000
-Message-ID: <119589.c1736458919@nixpkgs.nixlore.dev>
-In-Reply-To: <119589@nixpkgs.nixlore.dev>
-References: <119589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] sozu: 0.11.56 -> 0.12.0, nixos/sozu: init
+Date: Sat, 14 Oct 2023 21:53:54 +0000
+Message-ID: <120010.c1763190685@nixpkgs.nixlore.dev>
+In-Reply-To: <120010@nixpkgs.nixlore.dev>
+References: <120010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119589#issuecomment-1736458919
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120010#issuecomment-1763190685
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> remod uses yarn, so afaiu it is not a candidate for `buildNpmPackage` based on my reading of #229475
-
-True but you can use `fetchYarnDeps`.
+sozu is at 0.15.6 on master, please rebase and reopen a new PR with updated options.
