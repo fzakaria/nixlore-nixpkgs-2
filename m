@@ -1,15 +1,19 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nuget-to-nix failes to resolve packages properly
-Date: Sat, 14 Oct 2023 20:46:17 +0000
-Message-ID: <261049.c1763176642@nixpkgs.nixlore.dev>
-In-Reply-To: <261049@nixpkgs.nixlore.dev>
-References: <261049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moar: 1.17.1 -> 1.18.1
+Date: Sat, 14 Oct 2023 20:50:47 +0000
+Message-ID: <261026.c1763177498@nixpkgs.nixlore.dev>
+In-Reply-To: <261026@nixpkgs.nixlore.dev>
+References: <261026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261049#issuecomment-1763176642
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261026#issuecomment-1763177498
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you provide an example file, and expected vs actual behaviour?
+Result of `nixpkgs-review pr 261026` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- moar
