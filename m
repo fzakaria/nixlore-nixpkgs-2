@@ -1,16 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Tochiaha" <Tochiaha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microsoft-edge-beta: 118.0.2088.17 -> 118.0.2088.46
-Date: Sat, 14 Oct 2023 20:13:12 +0000
-Message-ID: <261037.c1763167663@nixpkgs.nixlore.dev>
-In-Reply-To: <261037@nixpkgs.nixlore.dev>
-References: <261037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firewalk: init at 5.0
+Date: Sat, 14 Oct 2023 20:34:53 +0000
+Message-ID: <260590.rc1359638887@nixpkgs.nixlore.dev>
+In-Reply-To: <260590.rc1356736565@nixpkgs.nixlore.dev>
+References: <260590@nixpkgs.nixlore.dev> <260590.rc1356736565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261037#issuecomment-1763167663
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260590#discussion_r1359638887
+X-GitHub-Login: Tochiaha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #261109
+> diff --git a/pkgs/applications/networking/firewalk/default.nix b/pkgs/applications/networking/firewalk/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +        hash = "sha256-luFTi4DnXbiNDI2uPgbtF4Y9m/SdxQBs+Dfdmck7mFU=";
+> +    };
+> +
+> +    buildInputs = [ libnet libpcap libdnet ];
+> +
+> +    meta = with lib; {
+> +        description = "Gateway ACL scanner";
+> +        homepage = "http://www.packetfactory.net/firewalk";
+
+@natsukium, Thanks for the recommendation. Have i done the pkgs/by-name correctly?
