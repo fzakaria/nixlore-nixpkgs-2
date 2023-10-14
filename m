@@ -1,39 +1,80 @@
 From: "The Starfire" <stfr@pissmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add stfr
-Date: Sat, 14 Oct 2023 07:04:46 +0000
-Message-ID: <261004.patch.43e6e84156d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] reco: init at 4.0.1
+Date: Sat, 14 Oct 2023 07:04:47 +0000
+Message-ID: <261004.patch.0e4a3c753ca6@nixpkgs.nixlore.dev>
 In-Reply-To: <261004@nixpkgs.nixlore.dev>
 References: <261004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261004/commits/43e6e84156d859fe06639550c58a16ce9b751e94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261004/commits/0e4a3c753ca660c3963458de2e980c13537625da
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/by-name/re/reco/package.nix | 55 ++++++++++++++++++++++++++++++++
+ 1 file changed, 55 insertions(+)
+ create mode 100644 pkgs/by-name/re/reco/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 9698a503e118..92cb765f6ffa 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -16695,6 +16695,16 @@
-     githubId = 853468;
-     name = "Steven Roose";
-   };
-+  stfr = {
-+    name = "The Starfire";
-+    email = "stfr@pissmail.com";
-+    matrix = "@starsfire:mozilla.org";
-+    github = "stf1re";
-+    githubId = 147901952;
-+    keys = [{
-+      fingerprint = "C772 5ECE 3EB6 7A6B 4E81  E305 EE30 6F66 485B 6D4D";
-+    }];
+diff --git a/pkgs/by-name/re/reco/package.nix b/pkgs/by-name/re/reco/package.nix
+new file mode 100644
+index 000000000000..62861163f2f5
+--- /dev/null
++++ b/pkgs/by-name/re/reco/package.nix
+@@ -0,0 +1,55 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, meson
++, ninja
++, pkg-config
++, vala
++, pantheon
++, gst_all_1
++, libgee
++, libpulseaudio
++, wrapGAppsHook
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "reco";
++  version = "4.0.1";
++
++  src = fetchFromGitHub {
++    owner = "ryonakano";
++    repo = "reco";
++    rev = finalAttrs.version;
++    fetchSubmodules = true;
++    hash = "sha256-tRb43SCDTeEfLIQz3tpzN7Kh4EXmntZ9C+z2yn+4fiY=";
 +  };
-   stianlagstad = {
-     email = "stianlagstad@gmail.com";
-     github = "stianlagstad";
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++    vala
++    wrapGAppsHook
++  ];
++
++  buildInputs = [
++    libgee
++    gst_all_1.gstreamer
++    pantheon.granite7
++    libpulseaudio
++  ];
++
++  postInstall = ''
++    mv $out/bin/com.github.ryonakano.reco $out/bin/reco
++    substituteInPlace $out/share/applications/com.github.ryonakano.reco.desktop \
++      --replace 'Exec=com.github.ryonakano.reco' 'Exec=${placeholder "out"}/bin/reco'
++  '';
++
++  meta = with lib; {
++    homepage = "https://github.com/ryonakano/reco";
++    description = "An audio recorder focused on recording";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ stfr ];
++    platforms = platforms.linux;
++  };
++})
