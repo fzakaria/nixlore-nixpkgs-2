@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 46/70] terraform-providers.opsgenie: 0.6.29 -> 0.6.30
-Date: Sat, 14 Oct 2023 05:59:52 +0000
-Message-ID: <260998.patch.bdde47220238@nixpkgs.nixlore.dev>
+Subject: [PATCH 47/70] terraform-providers.ovh: 0.33.0 -> 0.34.0
+Date: Sat, 14 Oct 2023 05:59:53 +0000
+Message-ID: <260998.patch.fdd75e110bf9@nixpkgs.nixlore.dev>
 In-Reply-To: <260998@nixpkgs.nixlore.dev>
 References: <260998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260998/commits/bdde47220238ff8d7088655fb67c954a27d0ab6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260998/commits/fdd75e110bf9fd1156070a3dda3a6fc174f2add7
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index bc42b05d3a87..1ffc771ae0f8 100644
+index 1ffc771ae0f8..f264975ded20 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -899,11 +899,11 @@
-     "vendorHash": "sha256-8+cwt7ONirs7XzXQ5q3Xspz0Uzn1jOVWVYrVZXa9MKM="
+@@ -908,11 +908,11 @@
+     "vendorHash": null
    },
-   "opsgenie": {
--    "hash": "sha256-Jz3JMq39C2NvA0kvJdjjkOHNvZOMuw4Fq2+nyVHRIL4=",
-+    "hash": "sha256-QZspThq58IjyNDSXwyZ1XDeNY6WRxSj5YnZjHKSM0Rc=",
-     "homepage": "https://registry.terraform.io/providers/opsgenie/opsgenie",
-     "owner": "opsgenie",
-     "repo": "terraform-provider-opsgenie",
--    "rev": "v0.6.29",
-+    "rev": "v0.6.30",
+   "ovh": {
+-    "hash": "sha256-U1gjD3NUm3/KqnbjgM91qe5gy/x/9Mn3Q4VW2XXBRw4=",
++    "hash": "sha256-FvWA1uS70sterPTSBMBclrMtNjxWPZPTgSuEdslUgvg=",
+     "homepage": "https://registry.terraform.io/providers/ovh/ovh",
+     "owner": "ovh",
+     "repo": "terraform-provider-ovh",
+-    "rev": "v0.33.0",
++    "rev": "v0.34.0",
      "spdx": "MPL-2.0",
      "vendorHash": null
    },
