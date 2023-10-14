@@ -1,40 +1,81 @@
-From: "lorenz" <lorenz@users.noreply.github.com>
+From: "Lorenz Brun" <lorenz@brun.one>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] litmus: init at 0.14
-Date: Sat, 14 Oct 2023 01:11:18 +0000
-Message-ID: <260974@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] litmus: init at 0.14
+Date: Sat, 14 Oct 2023 01:11:19 +0000
+Message-ID: <260974.patch.11382318ec89@nixpkgs.nixlore.dev>
+In-Reply-To: <260974@nixpkgs.nixlore.dev>
+References: <260974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260974/commits/11382318ec89ed5131e5750786b2dacdcff25c3f
 X-GitHub-Login: lorenz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Adds litmus, a WebDAV compliance tester.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260974
-base-commit: 10e4eb07ad6e588eb7fdd133683ce255ec121ae5
+ pkgs/by-name/li/litmus/package.nix | 55 ++++++++++++++++++++++++++++++
+ 1 file changed, 55 insertions(+)
+ create mode 100644 pkgs/by-name/li/litmus/package.nix
+
+diff --git a/pkgs/by-name/li/litmus/package.nix b/pkgs/by-name/li/litmus/package.nix
+new file mode 100644
+index 000000000000..11068ea39fb7
+--- /dev/null
++++ b/pkgs/by-name/li/litmus/package.nix
+@@ -0,0 +1,55 @@
++{ stdenv
++, lib
++, fetchFromGitHub
++, autoreconfHook
++, pkg-config
++, expat
++, libproxy
++, neon
++, zlib
++}:
++
++stdenv.mkDerivation rec {
++  version = "0.14";
++  pname = "litmus";
++
++  src = fetchFromGitHub {
++    owner = "notroj";
++    repo = "litmus";
++    rev = version;
++    # Required for neon m4 macros, bundled neon not used
++    fetchSubmodules = true;
++    hash = "sha256-jWz0cnytgn7px3vvB9/ilWBNALQiW5/QvgguM27I3yQ=";
++  };
++
++  postPatch = ''
++    # neon version requirements are broken, remove them:
++    # configure: incompatible neon library version 0.32.5: wanted 0.27 28 29 30 31 32
++    # configure: using bundled neon (0.32.5)
++    sed -i /NE_REQUIRE_VERSIONS/d configure.ac
++  '';
++
++  nativeBuildInputs = [
++    autoreconfHook
++    pkg-config
++  ];
++
++  buildInputs = [
++    expat
++    libproxy
++    neon
++    zlib
++  ];
++
++  autoreconfFlags = [ "-I" "neon/macros" ];
++
++  meta = with lib; {
++    description = "WebDAV server protocol compliance test suite";
++    homepage = "http://www.webdav.org/neon/litmus/";
++    license = licenses.gpl2Plus;
++    platforms = platforms.linux;
++    maintainers = [ maintainers.lorenz ];
++    mainProgram = "litmus";
++  };
++}
++
