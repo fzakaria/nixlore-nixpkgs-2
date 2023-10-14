@@ -1,19 +1,30 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "mrtnvgr" <mrtnvgr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uiua: 0.0.18 -> 0.0.19
-Date: Sat, 14 Oct 2023 05:07:44 +0000
-Message-ID: <260991.c1762599487@nixpkgs.nixlore.dev>
-In-Reply-To: <260991@nixpkgs.nixlore.dev>
-References: <260991@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_clickgen_2.1.3_=E2=86=92_2.1.9?=
+Date: Sat, 14 Oct 2023 05:25:46 +0000
+Message-ID: <260993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260991#issuecomment-1762599487
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260993
+X-GitHub-Login: mrtnvgr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 260991` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+- Package name: clickgen
+- Latest released version: 2.1.9
 
-  1 package built:
+- Current version on the unstable channel: 2.1.3
+- Current version on the stable/release channel: 2.1.3
 
-- uiua
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@AdsonCicilioti
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/260993
