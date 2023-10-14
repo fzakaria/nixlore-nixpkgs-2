@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "onemoresuza" <onemoresuza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xssstate: refactor drv and add `meta.mainProgram`
-Date: Sat, 14 Oct 2023 21:06:34 +0000
-Message-ID: <259473.rc1359645432@nixpkgs.nixlore.dev>
-In-Reply-To: <259473.patch.119714f57871@nixpkgs.nixlore.dev>
-References: <259473@nixpkgs.nixlore.dev> <259473.patch.119714f57871@nixpkgs.nixlore.dev>
+Date: Sat, 14 Oct 2023 21:56:43 +0000
+Message-ID: <259473.rc1359657755@nixpkgs.nixlore.dev>
+In-Reply-To: <259473.rc1359645432@nixpkgs.nixlore.dev>
+References: <259473@nixpkgs.nixlore.dev> <259473.rc1359645432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259473#discussion_r1359645432
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259473#discussion_r1359657755
+X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +stdenv.mkDerivation {
 >    pname = "xssstate";
 
-I think we should convert this to finalAttrs instead.
+Converted to `finalAttrs`.
