@@ -1,70 +1,70 @@
 From: "haras" <social@hrvojej.anonaddy.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/32] rouge
-Date: Sat, 14 Oct 2023 00:13:57 +0000
-Message-ID: <260968.patch.48f378bde28d@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/32] rwkv
+Date: Sat, 14 Oct 2023 00:13:58 +0000
+Message-ID: <260968.patch.9f7affd16177@nixpkgs.nixlore.dev>
 In-Reply-To: <260968@nixpkgs.nixlore.dev>
 References: <260968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260968/commits/48f378bde28dc9607da08e5706f5128ed73ae278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260968/commits/9f7affd16177ebf08366953ff387c2fe0db17265
 X-GitHub-Login: haras-unicorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/rouge/default.nix          | 31 +++++++++++++++++++
+ .../python-modules/rwkv/default.nix           | 31 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
  2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/python-modules/rouge/default.nix
+ create mode 100644 pkgs/development/python-modules/rwkv/default.nix
 
-diff --git a/pkgs/development/python-modules/rouge/default.nix b/pkgs/development/python-modules/rouge/default.nix
+diff --git a/pkgs/development/python-modules/rwkv/default.nix b/pkgs/development/python-modules/rwkv/default.nix
 new file mode 100644
-index 000000000000..655a26755b91
+index 000000000000..fd09aa30e7ba
 --- /dev/null
-+++ b/pkgs/development/python-modules/rouge/default.nix
++++ b/pkgs/development/python-modules/rwkv/default.nix
 @@ -0,0 +1,31 @@
 +{ lib
 +, buildPythonPackage
-+, fetchFromGitHub
-+, six
++, fetchPypi
++, setuptools
++, tokenizers
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "rouge";
-+  version = "1.0.1";
-+  format = "setuptools";
++  pname = "rwkv";
++  version = "0.7.4";
++  format = "pyproject";
 +
-+  src = fetchFromGitHub {
-+    owner = "pltrdy";
-+    repo = "rouge";
-+    rev = version;
-+    hash = "sha256-Xxq0N3mwy8+O8PrHNia9RovHS74+029Z+yhT7kdkLbk=";
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-35hoK+o0xE+Pcc3V7G/+c8rOpQL1Xwj3JbAU3oIHM+Y=";
 +  };
 +
-+  pythonImportsCheck = [ "rouge" ];
++  propagatedBuildInputs = [
++    setuptools
++    tokenizers
++  ];
 +
-+  propagatedBuildInputs = [ six ];
-+
-+  doCheck = false;
++  pythonImportsCheck = [ "rwkv" ];
 +
 +  meta = with lib; {
-+    description = "A full Python Implementation of the ROUGE Metric (not a wrapper)";
-+    homepage = "https://github.com/pltrdy/rouge";
++    description = "The RWKV Language Model";
++    homepage = "https://github.com/BlinkDL/ChatRWKV";
 +    license = licenses.asl20;
 +    maintainers = [ ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 79137a80105d..4b68bafa03a6 100644
+index 4b68bafa03a6..66cad29ba855 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12472,6 +12472,8 @@ self: super: with self; {
+@@ -12556,6 +12556,8 @@ self: super: with self; {
  
-   rotary-embedding-torch = callPackage ../development/python-modules/rotary-embedding-torch { };
+   ruyaml = callPackage ../development/python-modules/ruyaml { };
  
-+  rouge = callPackage ../development/python-modules/rouge { };
++  rwkv = callPackage ../development/python-modules/rwkv { };
 +
-   rouge-score = callPackage ../development/python-modules/rouge-score { };
+   rx = callPackage ../development/python-modules/rx { };
  
-   routeros-api = callPackage ../development/python-modules/routeros-api { };
+   rxv = callPackage ../development/python-modules/rxv { };
