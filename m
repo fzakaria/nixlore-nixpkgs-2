@@ -1,15 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "mattmelling" <mattmelling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/network-interfaces-systemd: fix DHCP setting
-Date: Sat, 14 Oct 2023 18:47:37 +0000
-Message-ID: <259619.merged.1697309257@nixpkgs.nixlore.dev>
-In-Reply-To: <259619@nixpkgs.nixlore.dev>
-References: <259619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudlog: 2.4.9 -> 2.4.10
+Date: Sat, 14 Oct 2023 21:07:36 +0000
+Message-ID: <259678.r1678471546@nixpkgs.nixlore.dev>
+In-Reply-To: <259678@nixpkgs.nixlore.dev>
+References: <259678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259619
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259678#pullrequestreview-1678471546
+X-GitHub-Login: mattmelling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 632cfff25741c2cff9d22164bcb141cb7ca6f7af.
+Approved.
+
+Tests passing, lgtm
+
+Reviewed-by: mattmelling <mattmelling@users.noreply.github.com>
