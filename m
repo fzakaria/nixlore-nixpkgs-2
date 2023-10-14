@@ -1,58 +1,58 @@
 From: "haras" <social@hrvojej.anonaddy.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/32] font-roboto
-Date: Sat, 14 Oct 2023 00:13:36 +0000
-Message-ID: <260968.patch.ca4beb7bd9e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/32] fonts
+Date: Sat, 14 Oct 2023 00:13:37 +0000
+Message-ID: <260968.patch.3c8bab6701c0@nixpkgs.nixlore.dev>
 In-Reply-To: <260968@nixpkgs.nixlore.dev>
 References: <260968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260968/commits/ca4beb7bd9e9a617a12c32d9ce9733916536704d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260968/commits/3c8bab6701c055894af78176c4fc33487bb22268
 X-GitHub-Login: haras-unicorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/font-roboto/default.nix    | 19 +++++++++++++++++++
+ .../python-modules/fonts/default.nix          | 19 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
  2 files changed, 21 insertions(+)
- create mode 100644 pkgs/development/python-modules/font-roboto/default.nix
+ create mode 100644 pkgs/development/python-modules/fonts/default.nix
 
-diff --git a/pkgs/development/python-modules/font-roboto/default.nix b/pkgs/development/python-modules/font-roboto/default.nix
+diff --git a/pkgs/development/python-modules/fonts/default.nix b/pkgs/development/python-modules/fonts/default.nix
 new file mode 100644
-index 000000000000..dbd09c0f9425
+index 000000000000..f687f9c4b13b
 --- /dev/null
-+++ b/pkgs/development/python-modules/font-roboto/default.nix
++++ b/pkgs/development/python-modules/fonts/default.nix
 @@ -0,0 +1,19 @@
 +{ buildPythonPackage, fetchPypi }:
 +
 +buildPythonPackage rec {
-+  pname = "font-roboto";
-+  version = "0.0.1";
++  pname = "fonts";
++  version = "0.0.3";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "sha256-i8kTa/RmCfuxOvR4MBZ5mxTiPdopSmF5EXHefqLsRX8=";
++    sha256 = "sha256-xiZlW3WmBxXhGOROJwZW/SL9j1QlKQH/br8TCK0BxAU=";
 +  };
 +
 +  # TODO FIXME
 +  doCheck = false;
 +
 +  meta = {
-+    description = "Roboto is a neo-grotesque sans-serif font family designed by Google for the Android mobile OS.";
++    description = "A Python framework for distributing and managing fonts.";
 +    homepage = "https://github.com/pimoroni/fonts-python";
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3de1a26b9f38..051dfb1d94d8 100644
+index 051dfb1d94d8..e86e49697d14 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4159,6 +4159,8 @@ self: super: with self; {
+@@ -4196,6 +4196,8 @@ self: super: with self; {
  
-   folium = callPackage ../development/python-modules/folium { };
+   glyphslib = callPackage ../development/python-modules/glyphslib { };
  
-+  font-roboto = callPackage ../development/python-modules/font-roboto { };
++  fonts = callPackage ../development/python-modules/fonts { };
 +
-   fontawesomefree = callPackage ../development/python-modules/fontawesomefree { };
+   foobot-async = callPackage ../development/python-modules/foobot-async { };
  
-   fontforge = toPythonModule (pkgs.fontforge.override {
+   foolscap = callPackage ../development/python-modules/foolscap { };
