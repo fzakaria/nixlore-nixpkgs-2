@@ -1,15 +1,23 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networking: warn when both networkd and dhcpcd can collide
-Date: Sat, 14 Oct 2023 10:24:24 +0000
-Message-ID: <256598.merged.1697279064@nixpkgs.nixlore.dev>
-In-Reply-To: <256598@nixpkgs.nixlore.dev>
-References: <256598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.screenlogicpy: 0.8.2 -> 0.9.1
+Date: Sat, 14 Oct 2023 16:17:33 +0000
+Message-ID: <256839.c1763031006@nixpkgs.nixlore.dev>
+In-Reply-To: <256839@nixpkgs.nixlore.dev>
+References: <256839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256598
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256839#issuecomment-1763031006
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d6645716606ee63eb585f106339c8452a4c4813e.
+Result of `nixpkgs-review pr 256839` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- home-assistant-component-tests.screenlogic
+- python310Packages.screenlogicpy
+- python310Packages.screenlogicpy.dist
+- python311Packages.screenlogicpy
+- python311Packages.screenlogicpy.dist
