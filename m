@@ -1,15 +1,17 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: llpp
-Date: Sat, 14 Oct 2023 14:15:15 +0000
-Message-ID: <260888.c1762927195@nixpkgs.nixlore.dev>
-In-Reply-To: <260888@nixpkgs.nixlore.dev>
-References: <260888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pynina: 0.3.2 -> 0.3.3
+Date: Sat, 14 Oct 2023 14:15:53 +0000
+Message-ID: <260999.r1678115100@nixpkgs.nixlore.dev>
+In-Reply-To: <260999@nixpkgs.nixlore.dev>
+References: <260999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260888#issuecomment-1762927195
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260999#pullrequestreview-1678115100
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll still merge #260982 in a bit to fix build for now, but I may have gotten sniped into taking #237199 back up again and will hopefully making a staging PR today (because we really should fix that....)
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
