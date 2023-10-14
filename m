@@ -1,44 +1,38 @@
-From: "vgskye" <vgskye@users.noreply.github.com>
+From: "Skye" <me@skye.vg>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vesktop: init at 0.3.3
-Date: Sat, 14 Oct 2023 07:36:54 +0000
-Message-ID: <261006@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add vgskye
+Date: Sat, 14 Oct 2023 07:36:55 +0000
+Message-ID: <261006.patch.b6f4c16d0e56@nixpkgs.nixlore.dev>
+In-Reply-To: <261006@nixpkgs.nixlore.dev>
+References: <261006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261006/commits/b6f4c16d0e56ec864c8cb44a2663ae1d2e5a42f8
 X-GitHub-Login: vgskye
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds [vesktop](https://github.com/Vencord/Vesktop)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-package was tested with the commits cherry-picked onto unstable due to me not wanting to compile electron from scratch just because it's not cached in hydra yet
-
-closes #259297
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261006
-base-commit: 94b909b50fe08132b84177493a01fe5e76ae2bb3
+ maintainers/maintainer-list.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 9698a503e118..08051c60f46e 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -18328,6 +18328,15 @@
+     githubId = 245573;
+     name = "Dmitry Kalinkin";
+   };
++  vgskye = {
++    name = "Skye Green";
++    email = "me@skye.vg";
++    github = "vgskye";
++    githubId = 116078858;
++    keys = [{
++      fingerprint = "CDEA 7E04 69E3 0885 A754  4B05 0104 BC05 F41B 77B8";
++    }];
++  };
+   victormeriqui = {
+     name = "Victor Meriqui";
+     email = "victor.meriqui@ororatech.com";
