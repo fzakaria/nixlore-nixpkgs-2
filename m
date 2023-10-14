@@ -1,27 +1,35 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "qubitnano" <qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv: substituteStream: deprecate `--replace` in favor of `--replace-{fail,warn,quiet}`
-Date: Sat, 14 Oct 2023 01:23:46 +0000
-Message-ID: <260776.rc1359026283@nixpkgs.nixlore.dev>
-In-Reply-To: <260776.rc1358697138@nixpkgs.nixlore.dev>
-References: <260776@nixpkgs.nixlore.dev> <260776.rc1358697138@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_samba_4.18.6_=E2=86=92_4.19.1?=
+Date: Sat, 14 Oct 2023 01:24:37 +0000
+Message-ID: <260976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260776#discussion_r1359026283
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260976
+X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-> @@ -834,9 +834,24 @@ substituteStream() {
-> [...]
->              --replace)
-> +                if [ -z "$has_warned_replace_deprecation" ]; then
-> +                    echo "substituteStream(): WARNING: '--replace' is deprecated, use --replace-{fail,warn,quiet}. (in $description)" >&2
-> +                    has_warned_replace_deprecation=1
-> +                fi
-> +                ;&
-> +            --replace-warn)
-> +                is_required=
+https://www.samba.org/samba/security/CVE-2023-3961.html
+https://www.samba.org/samba/security/CVE-2023-4091.html
+https://www.samba.org/samba/security/CVE-2023-4154.html
+https://www.samba.org/samba/security/CVE-2023-42669.html
+https://www.samba.org/samba/security/CVE-2023-42670.html
 
-Yes. Shell script is known to be a very sensitive language.
+- Package name: samba
+- Latest released version: 4.19.1
+
+- Current version on the unstable channel: 4.18.6
+- Current version on the stable/release channel: 4.17.10
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@aneeshusa
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/260976
