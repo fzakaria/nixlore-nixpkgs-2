@@ -1,24 +1,25 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linux_4_14: remove
-Date: Sat, 14 Oct 2023 22:42:05 +0000
-Message-ID: <260415.rc1359667164@nixpkgs.nixlore.dev>
-In-Reply-To: <260415.patch.17d99c500b93@nixpkgs.nixlore.dev>
-References: <260415@nixpkgs.nixlore.dev> <260415.patch.17d99c500b93@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse-unwrapped: 1.93.0 -> 1.94.0
+Date: Sat, 14 Oct 2023 22:42:45 +0000
+Message-ID: <260332.c1763199668@nixpkgs.nixlore.dev>
+In-Reply-To: <260332@nixpkgs.nixlore.dev>
+References: <260332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260415#discussion_r1359667164
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260332#issuecomment-1763199668
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-> @@ -599,6 +575,7 @@ in {
->      linux_6_5 = recurseIntoAttrs (packagesFor kernels.linux_6_5);
->    } // lib.optionalAttrs config.allowAliases {
->      linux_4_9 = throw "linux 4.9 was removed because it will reach its end of life within 22.11"; # Added 2022-11-08
-> +    linux_4_14 = throw "linux 4.9 was removed because it will reach its end of life within 23.11"; # Added 2023-10-11
+Backport failed for `release-23.05`, because it was unable to cherry-pick the commit(s).
 
-```suggestion
-    linux_4_14 = throw "linux 4.14 was removed because it will reach its end of life within 23.11"; # Added 2023-10-11
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-23.05
+git worktree add -d .worktree/backport-260332-to-release-23.05 origin/release-23.05
+cd .worktree/backport-260332-to-release-23.05
+git checkout -b backport-260332-to-release-23.05
+ancref=$(git merge-base aae49a5cc79bef00b503792e4e467e01970774aa 2a28e230babb2c3ff64059bc683a17829bb2656c)
+git cherry-pick -x $ancref..2a28e230babb2c3ff64059bc683a17829bb2656c
 ```
