@@ -1,15 +1,15 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3.pkgs.django-webpush: init at 0.3.4
-Date: Sat, 14 Oct 2023 01:18:47 +0000
-Message-ID: <258404.r1677620402@nixpkgs.nixlore.dev>
+Date: Sat, 14 Oct 2023 01:19:15 +0000
+Message-ID: <258404.c1762461426@nixpkgs.nixlore.dev>
 In-Reply-To: <258404@nixpkgs.nixlore.dev>
 References: <258404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258404#pullrequestreview-1677620402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258404#issuecomment-1762461426
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Besides this, LGTM.
+@ofborg build python311Packages.django-webpush python310Packages.django-webpush
