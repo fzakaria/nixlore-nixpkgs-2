@@ -1,72 +1,74 @@
 From: "haras" <social@hrvojej.anonaddy.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/32] easing-functions
-Date: Sat, 14 Oct 2023 00:13:50 +0000
-Message-ID: <260968.patch.33de4f5dc4cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/32] fastapi-events
+Date: Sat, 14 Oct 2023 00:13:51 +0000
+Message-ID: <260968.patch.7693d0c6a766@nixpkgs.nixlore.dev>
 In-Reply-To: <260968@nixpkgs.nixlore.dev>
 References: <260968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260968/commits/33de4f5dc4cf92c60ff05bee0ab427b66a2b4082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260968/commits/7693d0c6a766b026c0fdc5aee2b8d8d554317450
 X-GitHub-Login: haras-unicorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../easing-functions/default.nix              | 33 +++++++++++++++++++
+ .../python-modules/fastapi-events/default.nix | 35 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/python-modules/easing-functions/default.nix
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/fastapi-events/default.nix
 
-diff --git a/pkgs/development/python-modules/easing-functions/default.nix b/pkgs/development/python-modules/easing-functions/default.nix
+diff --git a/pkgs/development/python-modules/fastapi-events/default.nix b/pkgs/development/python-modules/fastapi-events/default.nix
 new file mode 100644
-index 000000000000..ee20e4766dcf
+index 000000000000..27d4bf6b1bde
 --- /dev/null
-+++ b/pkgs/development/python-modules/easing-functions/default.nix
-@@ -0,0 +1,33 @@
++++ b/pkgs/development/python-modules/fastapi-events/default.nix
+@@ -0,0 +1,35 @@
 +{ lib
 +, buildPythonPackage
-+, fetchPypi
++, fetchFromGitHub
 +, setuptools
 +, wheel
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "easing-functions";
-+  version = "1.0.4";
++  pname = "fastapi-events";
++  version = "0.8.0";
 +  pyproject = true;
 +
-+  src = fetchPypi {
-+    pname = "easing_functions";
-+    inherit version;
-+    hash = "sha256-4Yx5MdRFuF8oxNFa0Kmke7ZdTi7vwNs4QESPriXj+d4=";
++  src = fetchFromGitHub {
++    owner = "melvinkcx";
++    repo = "fastapi-events";
++    rev = "v${version}";
++    hash = "sha256-dfLZDacu5jb2HcfI1Y2/xCDr1kTM6E5xlHAPratD+Yw=";
 +  };
++
++  doCheck = false;
 +
 +  nativeBuildInputs = [
 +    setuptools
 +    wheel
 +  ];
 +
-+  pythonImportsCheck = [ "easing_functions" ];
++  pythonImportsCheck = [ "fastapi_events" ];
 +
 +  meta = with lib; {
-+    description = "A collection of the basic easing functions for python";
-+    homepage = "https://pypi.org/project/easing-functions/";
-+    # FIXME: nix-init did not found a license
-+    license = licenses.unfree;
++    description = "Asynchronous event dispatching/handling library for FastAPI and Starlette";
++    homepage = "https://github.com/melvinkcx/fastapi-events";
++    license = licenses.mit;
 +    maintainers = [ ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f4cfe43c033d..019720f6478e 100644
+index 019720f6478e..9d13a5a6648e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3434,6 +3434,8 @@ self: super: with self; {
+@@ -3827,6 +3827,8 @@ self: super: with self; {
  
-   eagle100 = callPackage ../development/python-modules/eagle100 { };
+   fastapi-mail = callPackage ../development/python-modules/fastapi-mail { };
  
-+  easing-functions = callPackage ../development/python-modules/easing-functions { };
++  fastapi-events = callPackage ../development/python-modules/fastapi-events { };
 +
-   easydict = callPackage ../development/python-modules/easydict { };
+   fastavro = callPackage ../development/python-modules/fastavro { };
  
-   easyenergy = callPackage ../development/python-modules/easyenergy { };
+   fastbencode = callPackage ../development/python-modules/fastbencode { };
