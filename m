@@ -1,19 +1,19 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codeium: init at 1.2.104
-Date: Sat, 14 Oct 2023 12:11:01 +0000
-Message-ID: <261029.r1678048075@nixpkgs.nixlore.dev>
-In-Reply-To: <261029@nixpkgs.nixlore.dev>
-References: <261029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guile-zstd: init at 0.1.1
+Date: Sat, 14 Oct 2023 12:14:12 +0000
+Message-ID: <261035.c1762855980@nixpkgs.nixlore.dev>
+In-Reply-To: <261035@nixpkgs.nixlore.dev>
+References: <261035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261029#pullrequestreview-1678048075
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261035#issuecomment-1762855980
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 261035` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-The program starts correctly, haven't fully tested yet but this looks ok
+  1 package failed to build:
 
-Reviewed-by: teto <teto@users.noreply.github.com>
+- guile-zstd
