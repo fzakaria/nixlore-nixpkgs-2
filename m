@@ -1,24 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.hglib: remove
-Date: Sat, 14 Oct 2023 19:07:19 +0000
-Message-ID: <260849.c1763136078@nixpkgs.nixlore.dev>
+Date: Sat, 14 Oct 2023 19:07:34 +0000
+Message-ID: <260849.r1678396696@nixpkgs.nixlore.dev>
 In-Reply-To: <260849@nixpkgs.nixlore.dev>
 References: <260849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260849#issuecomment-1763136078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260849#pullrequestreview-1678396696
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 260849` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  6 packages built:
+Change looks good to me.
 
-- powerline (python310Packages.powerline)
-- powerline.dist (python310Packages.powerline.dist)
-- python311Packages.powerline
-- python311Packages.powerline.dist
-- sourcehut.hgsrht
-- sourcehut.hgsrht.dist
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
