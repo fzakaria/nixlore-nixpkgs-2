@@ -1,12 +1,12 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/prosody: rewrite module
-Date: Sat, 14 Oct 2023 15:30:46 +0000
-Message-ID: <260006.rc1359441298@nixpkgs.nixlore.dev>
+Date: Sat, 14 Oct 2023 15:33:54 +0000
+Message-ID: <260006.rc1359446951@nixpkgs.nixlore.dev>
 In-Reply-To: <260006.rc1359203867@nixpkgs.nixlore.dev>
 References: <260006@nixpkgs.nixlore.dev> <260006.rc1359203867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260006#discussion_r1359441298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260006#discussion_r1359446951
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        by systemd.exec(5). The key for each secret must have a prefix of `ENV_` to be
 > +        utilized by the Prosody configuration file.
 
-oof... just checked some earlier tests i ran and the environment file shouldn't have the `ENV_` prefix... :sweat:
+let me know how it looks now...
