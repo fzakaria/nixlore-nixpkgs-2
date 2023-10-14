@@ -1,42 +1,148 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lomiri.biometryd: init at 0.3.0
-Date: Sat, 14 Oct 2023 08:59:01 +0000
-Message-ID: <261018@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lomiri.biometryd: init at 0.3.0
+Date: Sat, 14 Oct 2023 08:59:02 +0000
+Message-ID: <261018.patch.4aac5539d0ea@nixpkgs.nixlore.dev>
+In-Reply-To: <261018@nixpkgs.nixlore.dev>
+References: <261018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261018/commits/4aac5539d0ea8e4a7ef830ee748a1cc78b519bf6
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Working towards #99090.
-
-[Biometryd](https://gitlab.com/ubports/development/core/biometryd) multiplexes and mediates access to biometric identification & verification hardware for the Lomiri stack. I lack the hardware to test this, and I think it might be designed more for mobile devices (via Hybris) than the desktop, but some applications depend on in: Lomiri Shell, system settings app & file manager app.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261018
-base-commit: 21735d31cf4b091d69f5dd24d5a06a874eb33499
+ pkgs/desktops/lomiri/default.nix              |   3 +
+ .../lomiri/services/biometryd/default.nix     | 108 ++++++++++++++++++
+ 2 files changed, 111 insertions(+)
+ create mode 100644 pkgs/desktops/lomiri/services/biometryd/default.nix
+
+diff --git a/pkgs/desktops/lomiri/default.nix b/pkgs/desktops/lomiri/default.nix
+index 4aa91bae9f9c..fc471855639e 100644
+--- a/pkgs/desktops/lomiri/default.nix
++++ b/pkgs/desktops/lomiri/default.nix
+@@ -14,6 +14,9 @@ let
+     gmenuharness = callPackage ./development/gmenuharness { };
+     libusermetrics = callPackage ./development/libusermetrics { };
+     lomiri-api = callPackage ./development/lomiri-api { };
++
++    #### Services
++    biometryd = callPackage ./services/biometryd { };
+   };
+ in
+   lib.makeScope libsForQt5.newScope packages
+diff --git a/pkgs/desktops/lomiri/services/biometryd/default.nix b/pkgs/desktops/lomiri/services/biometryd/default.nix
+new file mode 100644
+index 000000000000..f04b1fa47fcc
+--- /dev/null
++++ b/pkgs/desktops/lomiri/services/biometryd/default.nix
+@@ -0,0 +1,108 @@
++{ stdenv
++, lib
++, fetchFromGitLab
++, gitUpdater
++, testers
++, boost
++, cmake
++, cmake-extras
++, dbus
++, dbus-cpp
++, gtest
++, libapparmor
++, libelf
++, pkg-config
++, process-cpp
++, properties-cpp
++, qtbase
++, qtdeclarative
++, sqlite
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "biometryd";
++  version = "0.3.0";
++
++  src = fetchFromGitLab {
++    owner = "ubports";
++    repo = "development/core/biometryd";
++    rev = finalAttrs.version;
++    hash = "sha256-b095rsQnd63Ziqe+rn3ROo4LGXZxZ3Sa6h3apzCuyCs=";
++  };
++
++  outputs = [
++    "out"
++    "dev"
++  ];
++
++  postPatch = ''
++    substituteInPlace data/CMakeLists.txt \
++      --replace '/etc' "\''${CMAKE_INSTALL_SYSCONFDIR}" \
++      --replace '/lib' "\''${CMAKE_INSTALL_LIBDIR}"
++
++    substituteInPlace data/biometryd.{conf,service} \
++      --replace '/usr/bin' "$out/bin"
++
++    substituteInPlace src/biometry/qml/Biometryd/CMakeLists.txt \
++      --replace "\''${CMAKE_INSTALL_LIBDIR}/qt5/qml" "\''${CMAKE_INSTALL_PREFIX}/${qtbase.qtQmlPrefix}"
++  '' + lib.optionalString (!finalAttrs.doCheck) ''
++    sed -i -e '/add_subdirectory(tests)/d' CMakeLists.txt
++  '';
++
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    qtdeclarative # qmlplugindump
++  ];
++
++  buildInputs = [
++    boost
++    cmake-extras
++    dbus
++    dbus-cpp
++    libapparmor
++    libelf
++    process-cpp
++    properties-cpp
++    qtbase
++    qtdeclarative
++    sqlite
++  ];
++
++  checkInputs = [
++    gtest
++  ];
++
++  dontWrapQtApps = true;
++
++  cmakeFlags = [
++    "-DENABLE_WERROR=OFF"
++    "-DWITH_HYBRIS=OFF"
++  ];
++
++  preBuild = ''
++    # Generating plugins.qmltypes (also used in checkPhase?)
++    export QT_PLUGIN_PATH=${lib.getBin qtbase}/${qtbase.qtPluginPrefix}
++  '';
++
++  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
++
++  meta = with lib; {
++    description = "Mediates/multiplexes access to biometric devices";
++    longDescription = ''
++      biometryd mediates and multiplexes access to biometric devices present
++      on the system, enabling applications and system components to leverage
++      them for identification and verification of users.
++    '';
++    homepage = "https://gitlab.com/ubports/development/core/biometryd";
++    license = licenses.lgpl3Only;
++    maintainers = teams.lomiri.members;
++    mainProgram = "biometryd";
++    platforms = platforms.linux;
++    pkgConfigModules = [
++      "biometryd"
++    ];
++  };
++})
