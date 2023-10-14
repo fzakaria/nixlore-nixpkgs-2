@@ -1,36 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python310Packages.flask-paginate: 2022.1.8 -> 2023.10.8
-Date: Sat, 14 Oct 2023 03:41:44 +0000
-Message-ID: <260986.patch.db27cd3aadb2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python310Packages.flask-paginate: add changelog to meta
+Date: Sat, 14 Oct 2023 03:41:45 +0000
+Message-ID: <260986.patch.986676913b3b@nixpkgs.nixlore.dev>
 In-Reply-To: <260986@nixpkgs.nixlore.dev>
 References: <260986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260986/commits/db27cd3aadb2d1c1783a85fbf8dc37b46ed70b52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260986/commits/986676913b3bcde33863879106bc882ac818abd0
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/flask-paginate/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/flask-paginate/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/flask-paginate/default.nix b/pkgs/development/python-modules/flask-paginate/default.nix
-index d73ad8d35c0d..e0a8b5b756f2 100644
+index e0a8b5b756f2..2af71ff42f45 100644
 --- a/pkgs/development/python-modules/flask-paginate/default.nix
 +++ b/pkgs/development/python-modules/flask-paginate/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonPackage rec {
-   pname = "flask-paginate";
--  version = "2022.1.8";
-+  version = "2023.10.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "a32996ec07ca004c45b768b0d50829728ab8f3986c0650ef538e42852c7aeba2";
-+    sha256 = "sha256-P6Q/Q6+kUzby+wXPjO7TqjeL9LydqbNgceu2juWeEpM=";
-   };
- 
+@@ -12,8 +12,9 @@ buildPythonPackage rec {
    propagatedBuildInputs = [ flask ];
+ 
+   meta = with lib; {
+-    homepage = "https://github.com/lixxu/flask-paginate";
+     description = "Pagination support for Flask";
++    homepage = "https://github.com/lixxu/flask-paginate";
++    changelog = "https://github.com/lixxu/flask-paginate/releases/tag/v${version}";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ ];
+   };
