@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_python310Packages.textual_0.37.1_=E2=86=92_?= =?utf-8?q?0.38.1?=
-Date: Fri, 13 Oct 2023 23:44:56 +0000
-Message-ID: <259028.closed.1697240696@nixpkgs.nixlore.dev>
-In-Reply-To: <259028@nixpkgs.nixlore.dev>
-References: <259028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mariadb: 1.1.4 -> 1.1.7
+Date: Sat, 14 Oct 2023 02:42:41 +0000
+Message-ID: <259041.rc1359072551@nixpkgs.nixlore.dev>
+In-Reply-To: <259041.patch.686f7c95a783@nixpkgs.nixlore.dev>
+References: <259041@nixpkgs.nixlore.dev> <259041.patch.686f7c95a783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259028
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259041#discussion_r1359072551
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/python-modules/mariadb/default.nix b/pkgs/development/python-modules/mariadb/default.nix
+> @@ -1,19 +1,33 @@
+> [...]
+>  
+>    nativeBuildInputs = [
+>      libmysqlclient
+> +    setuptools
+> +  ];
+> +
+> +  propagatedBuildInputs = [
+> +    packaging
+
+I think `packaging` should go to `nativeBuildInputs`.
