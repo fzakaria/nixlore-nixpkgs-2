@@ -1,27 +1,39 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "unclamped" <unclamped@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/32] nixified-ai
-Date: Sat, 14 Oct 2023 03:19:12 +0000
-Message-ID: <260968.rc1359102507@nixpkgs.nixlore.dev>
-In-Reply-To: <260968.rc1359023207@nixpkgs.nixlore.dev>
-References: <260968@nixpkgs.nixlore.dev> <260968.rc1359023207@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] scantailor-universal: init at 0.2.14
+Date: Sat, 14 Oct 2023 03:19:37 +0000
+Message-ID: <260983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260968#discussion_r1359102507
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260983
+X-GitHub-Login: unclamped
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/analytics-python/default.nix b/pkgs/development/python-modules/analytics-python/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +    "analytics.version"
-> +  ];
-> +
-> +  meta = with lib; {
-> +    homepage = "https://segment.com/libraries/python";
-> +    description = "Hassle-free way to integrate analytics into any python application";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ pbsds ];
+## Description of changes
+Adds [scantailor-universal](https://github.com/trufanov-nok/scantailor-universal), a fork based on Enhanced+Featured+Master versions of ScanTailor to the pkgs
 
-There is a high likelyhood this package is not needed, since it was a transitive dependency in gradio
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/260983
+base-commit: f19166f1cb67c0350330d6790cd0ee633bc17a7e
