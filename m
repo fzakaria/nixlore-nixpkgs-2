@@ -1,16 +1,38 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yt-dlp: 2023.10.7 -> 2023.10.13
+Subject: [PATCH 1/1] yt-dlp: 2023.10.7 -> 2023.10.13
 Date: Sat, 14 Oct 2023 12:27:07 +0000
-Message-ID: <260966.c1762867728@nixpkgs.nixlore.dev>
-In-Reply-To: <260966@nixpkgs.nixlore.dev>
-References: <260966@nixpkgs.nixlore.dev>
+Message-ID: <261048.patch.89dbff4ba31a@nixpkgs.nixlore.dev>
+In-Reply-To: <261048@nixpkgs.nixlore.dev>
+References: <261048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260966#issuecomment-1762867728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261048/commits/89dbff4ba31a0bbf37091b3a74cc80dd5c29a1fa
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #261048
+Changelog: https://github.com/yt-dlp/yt-dlp/releases/tag/2023.10.13
+(cherry picked from commit 984dee9fb41740b522d01510016441cfec7b8cac)
+---
+ pkgs/tools/misc/yt-dlp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/yt-dlp/default.nix b/pkgs/tools/misc/yt-dlp/default.nix
+index d5d0efbe45a2..8fe478716ede 100644
+--- a/pkgs/tools/misc/yt-dlp/default.nix
++++ b/pkgs/tools/misc/yt-dlp/default.nix
+@@ -22,11 +22,11 @@ buildPythonPackage rec {
+   # The websites yt-dlp deals with are a very moving target. That means that
+   # downloads break constantly. Because of that, updates should always be backported
+   # to the latest stable release.
+-  version = "2023.10.7";
++  version = "2023.10.13";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-/IZlepskDPZf7z/2J+Sg3jNeclk2/nDUQCxx3ZdFLzY=";
++    hash = "sha256-4CbqHENf827vEhW8TFu4xHmTi5AFSZe6mfY6RUH+Y7Q=";
+   };
+ 
+   propagatedBuildInputs = [
