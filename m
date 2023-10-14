@@ -1,19 +1,22 @@
-From: "Gerg-L" <Gerg-L@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib.getExe': check arguments
-Date: Sat, 14 Oct 2023 21:27:27 +0000
-Message-ID: <260971.c1763185469@nixpkgs.nixlore.dev>
-In-Reply-To: <260971@nixpkgs.nixlore.dev>
-References: <260971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dbus-cpp: init at 5.0.3
+Date: Sat, 14 Oct 2023 21:34:03 +0000
+Message-ID: <260941.c1763186740@nixpkgs.nixlore.dev>
+In-Reply-To: <260941@nixpkgs.nixlore.dev>
+References: <260941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260971#issuecomment-1763185469
-X-GitHub-Login: Gerg-L
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260941#issuecomment-1763186740
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We don't really need to specify that this originates from `getExe'` as this will generate a trace anyway
+Result of `nixpkgs-review pr 260941` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-ah yes it's very clear with a `--show-trace`
+  4 packages built:
 
-same thing with using `${x}` I thought the error wouldn't be less clear  if `x` cannot be coerced into a string
+- dbus-cpp
+- dbus-cpp.dev
+- dbus-cpp.doc
+- dbus-cpp.examples
