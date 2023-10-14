@@ -1,31 +1,17 @@
-From: "OTABI Tomoya" <tomoya.otabi@gmail.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.jupyterlab-lsp: unbreak
-Date: Sat, 14 Oct 2023 13:03:09 +0000
-Message-ID: <261054.patch.9e5d3151a9f6@nixpkgs.nixlore.dev>
-In-Reply-To: <261054@nixpkgs.nixlore.dev>
-References: <261054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zfs/zfsUnstable: 2.1.13/2.2.0-rc5 -> 2.2.0
+Date: Sat, 14 Oct 2023 13:03:22 +0000
+Message-ID: <261047.c1762888662@nixpkgs.nixlore.dev>
+In-Reply-To: <261047@nixpkgs.nixlore.dev>
+References: <261047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261054/commits/9e5d3151a9f6cbdd70c8881a80268bcaf1be10e0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261047#issuecomment-1762888662
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/jupyterlab-lsp/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
+> I've seen that there is a bit of logic to remove in the ZFS NixOS test: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/zfs.nix#L116
 
-diff --git a/pkgs/development/python-modules/jupyterlab-lsp/default.nix b/pkgs/development/python-modules/jupyterlab-lsp/default.nix
-index 0caf088a40c5..6d57bc519646 100644
---- a/pkgs/development/python-modules/jupyterlab-lsp/default.nix
-+++ b/pkgs/development/python-modules/jupyterlab-lsp/default.nix
-@@ -28,8 +28,5 @@ buildPythonPackage rec {
-     license = licenses.bsd3;
-     platforms = platforms.all;
-     maintainers = with maintainers; [ ];
--    # No support for Jupyterlab > 4
--    # https://github.com/jupyter-lsp/jupyterlab-lsp/pull/949
--    broken = lib.versionAtLeast jupyterlab.version "4.0";
-   };
- }
+Cleaned up. Thank you.
