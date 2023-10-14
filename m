@@ -1,41 +1,23 @@
-From: "stephen-huan" <stephen-huan@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Spurious messages when setting environment.usrbinenv to null
-Date: Sat, 14 Oct 2023 12:36:59 +0000
-Message-ID: <260658.c1762882620@nixpkgs.nixlore.dev>
-In-Reply-To: <260658@nixpkgs.nixlore.dev>
-References: <260658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ibm-sw-tpm2: backport openssl-3.1 support
+Date: Sat, 14 Oct 2023 12:37:44 +0000
+Message-ID: <261034.rc1359371665@nixpkgs.nixlore.dev>
+In-Reply-To: <261034.rc1359348507@nixpkgs.nixlore.dev>
+References: <261034@nixpkgs.nixlore.dev> <261034.rc1359348507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260658#issuecomment-1762882620
-X-GitHub-Login: stephen-huan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261034#discussion_r1359371665
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Somewhat related, `systemd-update-done.service` will error when it tries to `stat` the (non-existent) `/usr`.
+> diff --git a/pkgs/tools/security/ibm-sw-tpm2/default.nix b/pkgs/tools/security/ibm-sw-tpm2/default.nix
+> @@ -9,6 +9,12 @@ stdenv.mkDerivation rec {
+>      hash = "sha256-PLZC+HGheyPVCwRuX5X0ScIodBX8HnrrS9u4kg28s48=";
+>    };
+>  
+> +  patches = [
+> +    # Backport openssl-3.1 gtom development branch.
 
-Wrapping the service to make `/usr` and remove it again seems to work.
-```nix
-  systemd.services.systemd-update-done.serviceConfig.ExecStart = [
-    "" # clear
-    (
-      pkgs.writeShellScript "systemd-update-done-wrapper" ''
-        mkdir -p /usr
-        ${pkgs.systemd}/lib/systemd/systemd-update-done
-        rmdir --ignore-fail-on-non-empty /usr
-      ''
-    )
-  ];
-```
-
-The implementation of the first fix proposed above also seems to work.
-```nix
-  system.activationScripts.usrbinenv =
-    lib.mkIf (config.environment.usrbinenv == null) (
-      lib.mkForce ''
-        rm -f /usr/bin/env
-        mkdir -p /usr/bin
-        rmdir --ignore-fail-on-non-empty /usr/bin /usr
-      ''
-    );
-```
+Sounds good. Updated the PR.
