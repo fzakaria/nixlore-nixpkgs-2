@@ -1,17 +1,15 @@
-From: "ocfox" <ocfox@users.noreply.github.com>
+From: "farcaller" <farcaller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustplayer: init at unstable-2022-12-29
-Date: Mon, 09 Oct 2023 09:47:20 +0000
-Message-ID: <204763.r1664084196@nixpkgs.nixlore.dev>
-In-Reply-To: <204763@nixpkgs.nixlore.dev>
-References: <204763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Allow rpfilter spoofing on the trusted interfaces
+Date: Sat, 14 Oct 2023 07:37:20 +0000
+Message-ID: <204666.closed.1697269040@nixpkgs.nixlore.dev>
+In-Reply-To: <204666@nixpkgs.nixlore.dev>
+References: <204666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204763#pullrequestreview-1664084196
-X-GitHub-Login: ocfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204666
+X-GitHub-Login: farcaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ocfox <ocfox@users.noreply.github.com>
+Closed without merging.
