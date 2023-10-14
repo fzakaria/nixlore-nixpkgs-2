@@ -1,15 +1,17 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "BeanGalSolina" <BeanGalSolina@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radarr: 4.7.5.7809 -> 5.0.3.8127
-Date: Sat, 14 Oct 2023 17:55:13 +0000
-Message-ID: <260155.c1763064660@nixpkgs.nixlore.dev>
-In-Reply-To: <260155@nixpkgs.nixlore.dev>
-References: <260155@nixpkgs.nixlore.dev>
+Subject: Re: Package request: TurboWarp Desktop
+Date: Sat, 14 Oct 2023 19:40:00 +0000
+Message-ID: <260277.c1763158881@nixpkgs.nixlore.dev>
+In-Reply-To: <260277@nixpkgs.nixlore.dev>
+References: <260277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260155#issuecomment-1763064660
-X-GitHub-Login: devusb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260277#issuecomment-1763158881
+X-GitHub-Login: BeanGalSolina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Verified web interface opens and seems to work normally.
+> I think this package request should wait until they have updated their release tag > 1.9.3 because it would contain a fix for a known vulnerability (;
+
+I might start working on it and then update it to 1.9.3
