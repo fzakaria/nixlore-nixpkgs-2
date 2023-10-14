@@ -1,27 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vesktop: init at 0.3.3
-Date: Sat, 14 Oct 2023 12:53:30 +0000
-Message-ID: <261006.rc1359373392@nixpkgs.nixlore.dev>
-In-Reply-To: <261006.rc1359372758@nixpkgs.nixlore.dev>
-References: <261006@nixpkgs.nixlore.dev> <261006.rc1359372758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zfs/zfsUnstable: 2.1.13/2.2.0-rc5 -> 2.2.0
+Date: Sat, 14 Oct 2023 12:57:56 +0000
+Message-ID: <261047.c1762887520@nixpkgs.nixlore.dev>
+In-Reply-To: <261047@nixpkgs.nixlore.dev>
+References: <261047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261006#discussion_r1359373392
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261047#issuecomment-1762887520
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ve/vesktop/package.nix b/pkgs/by-name/ve/vesktop/package.nix
-> @@ -0,0 +1,91 @@
-> [...]
-> +  version = "0.3.3";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "Vencord";
-> +    repo = "Vesktop";
-> +    rev = "v${version}";
-> +    sha256 = "sha256-Njs3tACxUyRolYUtS/q2lITIQnUBFXVXWZEfQ66HpPM=";
-> +  };
-
-I just remembered that this doesn't work with buildNpmPackage (yet). Disregard this!
+I've seen that there is a bit of logic to remove in the ZFS NixOS test: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/zfs.nix#L116
