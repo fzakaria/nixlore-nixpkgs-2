@@ -1,17 +1,22 @@
-From: "dansbandit" <dansbandit@users.noreply.github.com>
+From: "pwaller" <pwaller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-djvulibre: init at 0.9.0
-Date: Thu, 21 Sep 2023 19:17:57 +0000
-Message-ID: <220465.c1730159855@nixpkgs.nixlore.dev>
-In-Reply-To: <220465@nixpkgs.nixlore.dev>
-References: <220465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_*.clangUseLLVM: add libunwind to lib search path (#201591)
+Date: Sat, 14 Oct 2023 14:15:42 +0000
+Message-ID: <220520.rc1359403392@nixpkgs.nixlore.dev>
+In-Reply-To: <220520.patch.810cef75ba11@nixpkgs.nixlore.dev>
+References: <220520@nixpkgs.nixlore.dev> <220520.patch.810cef75ba11@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220465#issuecomment-1730159855
-X-GitHub-Login: dansbandit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220520#discussion_r1359403392
+X-GitHub-Login: pwaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I agree that this package is actually quite usefull. I needed to convert a DjVu to pdf but with it still being searchable. However I tried using this pull request and got the following error:
+> diff --git a/pkgs/development/compilers/llvm/10/default.nix b/pkgs/development/compilers/llvm/10/default.nix
+> @@ -155,6 +155,7 @@ let
+>        extraBuildCommands = ''
+>          echo "-rtlib=compiler-rt -Wno-unused-command-line-argument" >> $out/nix-support/cc-cflags
+>          echo "-B${targetLlvmLibraries.compiler-rt}/lib" >> $out/nix-support/cc-cflags
+> +        echo "-L${targetLlvmLibraries.libunwind}/lib" >> $out/nix-support/cc-ldflags
 
-It works now.
+Given that the library is conditional on !isWasm below and targetPlatform.useLLVM, this should probably be along side that.
