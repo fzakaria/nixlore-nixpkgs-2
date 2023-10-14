@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "timlinux" <timlinux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.trimesh: 3.23.5 -> 4.0.0
-Date: Sat, 14 Oct 2023 17:43:42 +0000
-Message-ID: <260883.c1763061602@nixpkgs.nixlore.dev>
-In-Reply-To: <260883@nixpkgs.nixlore.dev>
-References: <260883@nixpkgs.nixlore.dev>
+Subject: Re: QGIS build fails with exiv 2.0.8
+Date: Sat, 14 Oct 2023 17:49:13 +0000
+Message-ID: <260780.c1763063192@nixpkgs.nixlore.dev>
+In-Reply-To: <260780@nixpkgs.nixlore.dev>
+References: <260780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260883#issuecomment-1763061602
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260780#issuecomment-1763063192
+X-GitHub-Login: timlinux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good to me. Waiting 24h in case the current maintainer has a comment.
+@imincik ah my apologies I should've pulled your upstream changes before filing this. Glad to know you are already on top of this.
