@@ -1,13 +1,13 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] check: fix compilation on cross-compiled musl
-Date: Sat, 14 Oct 2023 14:36:20 +0000
-Message-ID: <260675.rc1359428602@nixpkgs.nixlore.dev>
-In-Reply-To: <260675.patch.79cca073ceb1@nixpkgs.nixlore.dev>
-References: <260675@nixpkgs.nixlore.dev> <260675.patch.79cca073ceb1@nixpkgs.nixlore.dev>
+Date: Sat, 14 Oct 2023 14:47:46 +0000
+Message-ID: <260675.rc1359431581@nixpkgs.nixlore.dev>
+In-Reply-To: <260675.rc1359428602@nixpkgs.nixlore.dev>
+References: <260675@nixpkgs.nixlore.dev> <260675.rc1359428602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260675#discussion_r1359428602
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260675#discussion_r1359431581
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  nativeBuildInputs = [ autoreconfHook pkg-config ];
 
-why the autoreconfHook? pkgsStatic.check also builds without it
+Ah, that was required when the fix involved changing the configure.ac file since it invalidated the `configure` script included with the release.
+
+I can remove it unless there is an upside to generating the autoconf script within the nix sandbox?
