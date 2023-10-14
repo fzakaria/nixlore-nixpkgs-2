@@ -1,15 +1,28 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caddy: add `meta.mainProgram` attribute
-Date: Sat, 14 Oct 2023 10:37:50 +0000
-Message-ID: <261009.c1762813891@nixpkgs.nixlore.dev>
-In-Reply-To: <261009@nixpkgs.nixlore.dev>
-References: <261009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vesktop: init at 0.3.3
+Date: Sat, 14 Oct 2023 10:39:18 +0000
+Message-ID: <261006.rc1359317444@nixpkgs.nixlore.dev>
+In-Reply-To: <261006.rc1359293885@nixpkgs.nixlore.dev>
+References: <261006@nixpkgs.nixlore.dev> <261006.rc1359293885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261009#issuecomment-1762813891
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261006#discussion_r1359317444
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please don't push PR branches to https://github.com/NixOS/nixpkgs. Push them to your personal fork.
+> diff --git a/pkgs/by-name/ve/vesktop/package.nix b/pkgs/by-name/ve/vesktop/package.nix
+> @@ -0,0 +1,62 @@
+> +{ buildNpmPackage, fetchFromGitHub, vencord, electron, pipewire, lib }:
+
+hmm. I would expect it to do something like this:
+```suggestion
+{ lib
+, buildNpmPackage
+, fetchFromGitHub
+, vencord
+, electron
+, pipewire
+}:
+```
