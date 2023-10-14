@@ -1,38 +1,29 @@
-From: "Gabriel Arazas" <foodogsquared@foodogsquared.one>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] moar: 1.17.1 -> 1.18.1
-Date: Sat, 14 Oct 2023 09:46:05 +0000
-Message-ID: <261026.patch.26ee55cab775@nixpkgs.nixlore.dev>
-In-Reply-To: <261026@nixpkgs.nixlore.dev>
-References: <261026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/inadyn: init
+Date: Sat, 14 Oct 2023 09:54:49 +0000
+Message-ID: <260962.rc1359291391@nixpkgs.nixlore.dev>
+In-Reply-To: <260962.patch.121490461b1c@nixpkgs.nixlore.dev>
+References: <260962@nixpkgs.nixlore.dev> <260962.patch.121490461b1c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261026/commits/26ee55cab7752e342aac87333170dff7051fe16d
-X-GitHub-Login: foo-dogsquared
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260962#discussion_r1359291391
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/moar/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/networking/inadyn.nix b/nixos/modules/services/networking/inadyn.nix
+> @@ -0,0 +1,193 @@
+> [...]
+> +          type = bool;
+> +        };
+> +        username = mkOption {
+> +          default = null;
+> +          description = mdDoc "Username for this DDNS provider.";
+> +          type = nullOr str;
+> +        };
+> +        password = mkOption {
 
-diff --git a/pkgs/tools/misc/moar/default.nix b/pkgs/tools/misc/moar/default.nix
-index dc63dd7a8b55..cce2da5a70d2 100644
---- a/pkgs/tools/misc/moar/default.nix
-+++ b/pkgs/tools/misc/moar/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "moar";
--  version = "1.17.1";
-+  version = "1.18.1";
- 
-   src = fetchFromGitHub {
-     owner = "walles";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-ifpPShDI0JNkFXrrZEsQ+bvHMe7AgaZm30dnvsj8vDA=";
-+    hash = "sha256-E0wJ0P4ofkfKU6HKEZ+D6fT7EMKlHrGioEMJPi9T+9E=";
-   };
- 
-   vendorHash = "sha256-aFCv6VxHD1bOLhCHXhy4ubik8Z9uvU6AeqcMqIZI2Oo=";
+I'm not sure if it's a blocker, but personally I can't/won't use this module before it has a passwordFile option that doesn't leak secrets.
+
+Btw, here's another inadyn NixOS module I saw recently, in case it can provide some inspiration: https://github.com/Mic92/sops-nix/issues/412#issue-1920132366.
