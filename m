@@ -1,81 +1,44 @@
-From: "OPNA2608" <christoph.neidahl@gmail.com>
+From: "Nebdir" <Nebdir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wlcs: Migrate to finalAttrs, enable strictDeps, add pkg-config details & test
-Date: Sat, 14 Oct 2023 12:28:41 +0000
-Message-ID: <261050.patch.db9f5a667d55@nixpkgs.nixlore.dev>
-In-Reply-To: <261050@nixpkgs.nixlore.dev>
-References: <261050@nixpkgs.nixlore.dev>
+Subject: nuget-to-nix does not properly resolve anything if a source with credentials is present
+Date: Sat, 14 Oct 2023 12:32:22 +0000
+Message-ID: <261051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261050/commits/db9f5a667d55219a33d26a75ba16a55eaf350f30
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261051
+X-GitHub-Login: Nebdir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/wlcs/default.nix | 21 ++++++++++++++++-----
- 1 file changed, 16 insertions(+), 5 deletions(-)
+### Describe the bug
+the generation completely stops, the result is an empty file
 
-diff --git a/pkgs/development/tools/wlcs/default.nix b/pkgs/development/tools/wlcs/default.nix
-index 96eeb8c2cdbf..7f573d1566d7 100644
---- a/pkgs/development/tools/wlcs/default.nix
-+++ b/pkgs/development/tools/wlcs/default.nix
-@@ -2,27 +2,32 @@
- , lib
- , gitUpdater
- , fetchFromGitHub
-+, testers
- , cmake
- , pkg-config
- , boost
- , gtest
- , wayland
-+, wayland-scanner
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "wlcs";
-   version = "1.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "MirServer";
-     repo = "wlcs";
--    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
-     hash = "sha256-YYrhcN1BSJISn/7lxu7Db5YaOK+okdHVJuMwqSDzAIU=";
-   };
- 
-+  strictDeps = true;
-+
-   nativeBuildInputs = [
-     cmake
-     pkg-config
-+    wayland-scanner
-   ];
- 
-   buildInputs = [
-@@ -31,8 +36,11 @@ stdenv.mkDerivation rec {
-     wayland
-   ];
- 
--  passthru.updateScript = gitUpdater {
--    rev-prefix = "v";
-+  passthru = {
-+    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-+    updateScript = gitUpdater {
-+      rev-prefix = "v";
-+    };
-   };
- 
-   meta = with lib; {
-@@ -57,5 +65,8 @@ stdenv.mkDerivation rec {
-     license = licenses.gpl3Only;
-     maintainers = with maintainers; [ OPNA2608 ];
-     platforms = platforms.linux;
-+    pkgConfigModules = [
-+      "wlcs"
-+    ];
-   };
--}
-+})
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. add a nuget source with an username and password
+2. run `dotnet restore -p packages`
+3. run `nuget-to-nix packages > deps.nix`
+
+### Expected behavior
+a valid generated `desp.nix` file
+
+### Notify maintainers
+@IvarWithoutBones
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+**Caution, im running everything here inside a nix docker container**
+found in the same session as #261049 
+```console
+bash-5.1# nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.5.6-200.fc.x86_64`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.17.0`
+ - channels(root): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/261051
