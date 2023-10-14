@@ -1,15 +1,15 @@
-From: "jfvillablanca" <jfvillablanca@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] salmon: init at 1.10.2
-Date: Sat, 14 Oct 2023 01:45:20 +0000
-Message-ID: <253179.c1762468517@nixpkgs.nixlore.dev>
-In-Reply-To: <253179@nixpkgs.nixlore.dev>
-References: <253179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] am2rlauncher: init at 2.3.0
+Date: Sat, 14 Oct 2023 10:16:25 +0000
+Message-ID: <253203.c1762786428@nixpkgs.nixlore.dev>
+In-Reply-To: <253203@nixpkgs.nixlore.dev>
+References: <253203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253179#issuecomment-1762468517
-X-GitHub-Login: jfvillablanca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253203#issuecomment-1762786428
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you use the new [by-name](https://github.com/NixOS/nixpkgs/blob/5f3699998b3282c1aa5ae73834ad494bc237345c/pkgs/by-name/README.md) convention
+Back to the FHS environment, I made it myself. Cherry-pick it from https://github.com/SuperSamus/nixpkgs/tree/am2rlauncher-init.
