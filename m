@@ -1,15 +1,17 @@
-From: "aviallon" <aviallon@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.certbot-dns-ovh: init at 2.6.0 (follows python3Packages.certbot)
-Date: Fri, 13 Oct 2023 17:03:15 +0000
-Message-ID: <255362.c1761830686@nixpkgs.nixlore.dev>
-In-Reply-To: <255362@nixpkgs.nixlore.dev>
-References: <255362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasma5/systemsettings: add kirigami-addons
+Date: Sat, 14 Oct 2023 22:02:23 +0000
+Message-ID: <255206.r1678491771@nixpkgs.nixlore.dev>
+In-Reply-To: <255206@nixpkgs.nixlore.dev>
+References: <255206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255362#issuecomment-1761830686
-X-GitHub-Login: aviallon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255206#pullrequestreview-1678491771
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/acme would it be possible to review and merge this before 23.11 branching?
+Approved.
+
+Reviewed-by: ttuegel <ttuegel@users.noreply.github.com>
