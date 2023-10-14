@@ -1,13 +1,13 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] webcord: 4.4.2 -> 4.4.3
-Date: Sat, 14 Oct 2023 17:18:39 +0000
-Message-ID: <259899.rc1359494054@nixpkgs.nixlore.dev>
+Date: Sat, 14 Oct 2023 17:21:48 +0000
+Message-ID: <259899.rc1359494560@nixpkgs.nixlore.dev>
 In-Reply-To: <259899.rc1358960067@nixpkgs.nixlore.dev>
 References: <259899@nixpkgs.nixlore.dev> <259899.rc1358960067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259899#discussion_r1359494054
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259899#discussion_r1359494560
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  desktopItems = makeDesktopItem {
 
-Does it have to be a list? If it still works if you pass in a desktop item directly, that seems intentional.
+It's implemented as a bash array and works fine as a single item
