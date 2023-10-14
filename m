@@ -1,42 +1,137 @@
-From: "fee1-dead" <fee1-dead@users.noreply.github.com>
+From: "Deadbeef" <ent3rm4n@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] youtube-music: use system electron
-Date: Sat, 14 Oct 2023 05:36:26 +0000
-Message-ID: <260995@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] youtube-music: use system electron
+Date: Sat, 14 Oct 2023 05:36:27 +0000
+Message-ID: <260995.patch.1451ba6dfe08@nixpkgs.nixlore.dev>
+In-Reply-To: <260995@nixpkgs.nixlore.dev>
+References: <260995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260995/commits/1451ba6dfe08ac695365ddced9bff69664157bc8
 X-GitHub-Login: fee1-dead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-bumped version to 2.1.0, made it so that it builds from source and uses the system electron instead of extracting the appimage.
-
-~~Note that this drops macos support as we don't package electron on macos (there is electron_bin but looks like packages don't use them)~~ Nevermind, the original package didn't support macos either
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260995
-base-commit: 44e948bc21d59decf2b5fb5d1a48bc419b905e5c
+ .../audio/youtube-music/default.nix           | 97 +++++++++++++------
+ 1 file changed, 70 insertions(+), 27 deletions(-)
+
+diff --git a/pkgs/applications/audio/youtube-music/default.nix b/pkgs/applications/audio/youtube-music/default.nix
+index d6313c6bd84f..3ebcb823acba 100644
+--- a/pkgs/applications/audio/youtube-music/default.nix
++++ b/pkgs/applications/audio/youtube-music/default.nix
+@@ -1,44 +1,87 @@
+-{ lib, fetchurl, appimageTools, makeWrapper }:
++{ lib
++, fetchFromGitHub
++, buildNpmPackage
++, makeWrapper
++, electron_25
++, python3
++, copyDesktopItems
++, makeDesktopItem
++}:
+ 
+ let
+   pname = "youtube-music";
+-  version = "1.20.0";
++  version = "2.1.0";
+ 
+-  src = fetchurl {
+-    url = "https://github.com/th-ch/youtube-music/releases/download/v${version}/YouTube-Music-${version}.AppImage";
+-    hash = "sha256-eTPWLD9KUs2ZsLbYRkknnx5uDyrNSbFHPyv6gU+wL/c=";
++  src = fetchFromGitHub {
++    owner = "th-ch";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-aYEEUv+dybzcH0aNJlZ19XF++8cswFunrU0H+ZaKm4Y=";
+   };
+ 
+-  appimageContents = appimageTools.extract { inherit pname version src; };
++  electron = electron_25;
++
+ in
+-(appimageTools.wrapType2 rec {
++buildNpmPackage rec {
+   inherit pname version src;
+-  extraPkgs = pkgs: (appimageTools.defaultFhsEnvArgs.multiPkgs pkgs)
+-    ++ [ pkgs.libappindicator ];
+-
+-  extraInstallCommands = ''
+-    mv $out/bin/{${pname}-${version},${pname}}
+-    wrapProgram "$out/bin/${pname}" \
+-       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform=wayland --enable-features=WaylandWindowDecorations}}"
+-
+-    install -m 444 \
+-        -D ${appimageContents}/youtube-music.desktop \
+-        -t $out/share/applications
+-    substituteInPlace \
+-        $out/share/applications/youtube-music.desktop \
+-        --replace 'Exec=AppRun' 'Exec=${pname}'
+-    cp -r ${appimageContents}/usr/share/icons $out/share
++
++  nativeBuildInputs = [ makeWrapper python3 copyDesktopItems ];
++
++  npmDepsHash = "sha256-XGV0mTywYYxpMitojzIILB/Eu/8dfk/aCvUxIkx4SDQ=";
++  makeCacheWritable = true;
++
++  env = {
++    ELECTRON_SKIP_BINARY_DOWNLOAD = 1;
++  };
++
++  postBuild = ''
++    npm exec electron-builder -- \
++      --dir \
++      -c.electronDist=${electron}/libexec/electron \
++      -c.electronVersion=${electron.version}
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p "$out/share/lib/youtube-music"
++    cp -r pack/*-unpacked/{locales,resources{,.pak}} "$out/share/lib/youtube-music"
++
++    pushd assets/generated/icons/png
++    for file in *.png; do
++      install -Dm0644 $file $out/share/icons/hicolor/''${file//.png}/apps/youtube-music.png
++    done
++    popd
++
++    runHook postInstall
+   '';
+ 
++  postFixup = ''
++    makeWrapper ${electron}/bin/electron $out/bin/youtube-music \
++      --add-flags $out/share/lib/youtube-music/resources/app.asar \
++      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}" \
++      --set-default ELECTRON_FORCE_IS_PACKAGED 1 \
++      --set-default ELECTRON_IS_DEV 0 \
++      --inherit-argv0
++  '';
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "youtube-music";
++      exec = "youtube-music %u";
++      icon = "youtube-music";
++      desktopName = "Youtube Music";
++      startupWMClass = "Youtube Music";
++      categories = ["AudioVideo"];
++    })
++  ];
++
+   meta = with lib; {
+     description = "Electron wrapper around YouTube Music";
+     homepage = "https://th-ch.github.io/youtube-music/";
+     license = licenses.mit;
+-    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+-    platforms = platforms.linux;
++    inherit (electron.meta) platforms;
+     maintainers = [ maintainers.aacebedo ];
+     mainProgram = "youtube-music";
+   };
+-}).overrideAttrs ({ nativeBuildInputs ? [ ], ... }: {
+-  nativeBuildInputs = nativeBuildInputs ++ [ makeWrapper ];
+-})
++}
