@@ -1,29 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "onemoresuza" <onemoresuza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsForQt5.applet-window-appmenu: init at unstable-2022-06-27
-Date: Fri, 13 Oct 2023 23:20:35 +0000
-Message-ID: <259478.rc1358953919@nixpkgs.nixlore.dev>
-In-Reply-To: <259478.patch.0cd23f39223a@nixpkgs.nixlore.dev>
-References: <259478@nixpkgs.nixlore.dev> <259478.patch.0cd23f39223a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtickit: refactor derivation
+Date: Sat, 14 Oct 2023 10:34:55 +0000
+Message-ID: <259479.rc1359316966@nixpkgs.nixlore.dev>
+In-Reply-To: <259479.rc1357042575@nixpkgs.nixlore.dev>
+References: <259479@nixpkgs.nixlore.dev> <259479.rc1357042575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259478#discussion_r1358953919
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259479#discussion_r1359316966
+X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/applet-window-appmenu/default.nix b/pkgs/development/libraries/applet-window-appmenu/default.nix
-> @@ -0,0 +1,51 @@
+> diff --git a/pkgs/development/libraries/libtickit/default.nix b/pkgs/development/libraries/libtickit/default.nix
+> @@ -1,54 +1,67 @@
 > [...]
-> +, qtx11extras
-> +, kwindowsystem
-> +, libdbusmenu
-> +}:
-> +
-> +mkDerivation rec {
-> +  pname = "applet-window-appmenu";
-> +  version = "unstable-27-06-2022";
+>        programs. It provides a full set of output drawing functions, and handles keyboard and mouse
+>        input events.
+>      '';
+>      homepage = "https://www.leonerd.org.uk/code/libtickit/";
+> -    license = licenses.mit;
+> -    maintainers = with maintainers; [ onemoresuza ];
+> -    platforms = platforms.unix;
+> +    license = lib.licenses.mit;
 
-```suggestion
-  version = "unstable-2022-06-27";
-```
+Went back to the `with lib;` statement.
