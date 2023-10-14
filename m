@@ -1,19 +1,17 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.evaluate: 0.4.0 -> 0.4.1
-Date: Sat, 14 Oct 2023 02:56:39 +0000
-Message-ID: <260981.r1677692390@nixpkgs.nixlore.dev>
-In-Reply-To: <260981@nixpkgs.nixlore.dev>
-References: <260981@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: llpp
+Date: Sat, 14 Oct 2023 03:12:20 +0000
+Message-ID: <260888.c1762541311@nixpkgs.nixlore.dev>
+In-Reply-To: <260888@nixpkgs.nixlore.dev>
+References: <260888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260981#pullrequestreview-1677692390
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260888#issuecomment-1762541311
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+ohh, thanks for looking at this! I build it with that version of mupdf and the aur patch, and it does build fine, but I get a runtime error now if run without arguments `Fatal error: exception Invalid_argument("index out of bounds")`.
 
-Looks fine to me.  Unsure what is causing the `openllm` breakage as it requires building CUDA, but it also doesn't depend directly on `evaluate` so quite possibly unrelated.
-
-Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
+Still, it does seem able to open pdfs now, so it's sort of usable :p
