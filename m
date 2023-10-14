@@ -1,27 +1,17 @@
-From: "Gerg-L" <Gerg-L@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib.getExe': check arguments
-Date: Sat, 14 Oct 2023 21:34:40 +0000
-Message-ID: <260971.rc1359650879@nixpkgs.nixlore.dev>
-In-Reply-To: <260971.rc1359647536@nixpkgs.nixlore.dev>
-References: <260971@nixpkgs.nixlore.dev> <260971.rc1359647536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dbus-cpp: init at 5.0.3
+Date: Sat, 14 Oct 2023 21:42:43 +0000
+Message-ID: <260941.r1678484693@nixpkgs.nixlore.dev>
+In-Reply-To: <260941@nixpkgs.nixlore.dev>
+References: <260941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260971#discussion_r1359650879
-X-GitHub-Login: Gerg-L
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260941#pullrequestreview-1678484693
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/meta.nix b/lib/meta.nix
-> @@ -162,5 +162,10 @@ rec {
-> [...]
->         => "/nix/store/5rs48jamq7k6sal98ymj9l4k2bnwq515-imagemagick-7.1.1-15/bin/convert"
->    */
-> -  getExe' = x: y: "${lib.getBin x}/bin/${y}";
-> +  getExe' = x: y:
-> +    if !lib.isDerivation x
-> +    then throw "A non-derivation value has been passed to lib.getExe"
-> +    else if builtins.length (lib.splitString "/" y) > 1
-> +    then throw "A nested path has been passed to lib.getExe"
+Approved.
 
-worded this one slightly differently to be more clear but should be good
+Reviewed-by: mrcjkb <mrcjkb@users.noreply.github.com>
