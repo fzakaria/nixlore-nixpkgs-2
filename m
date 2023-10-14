@@ -1,23 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "aacebedo" <aacebedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pynina: 0.3.2 -> 0.3.3
-Date: Sat, 14 Oct 2023 06:29:32 +0000
-Message-ID: <260999.c1762663977@nixpkgs.nixlore.dev>
-In-Reply-To: <260999@nixpkgs.nixlore.dev>
-References: <260999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] youtube-music: use system electron
+Date: Sat, 14 Oct 2023 06:29:36 +0000
+Message-ID: <260995.rc1359201688@nixpkgs.nixlore.dev>
+In-Reply-To: <260995.patch.1451ba6dfe08@nixpkgs.nixlore.dev>
+References: <260995@nixpkgs.nixlore.dev> <260995.patch.1451ba6dfe08@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260999#issuecomment-1762663977
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260995#discussion_r1359201688
+X-GitHub-Login: aacebedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 260999` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/audio/youtube-music/default.nix b/pkgs/applications/audio/youtube-music/default.nix
+> @@ -1,44 +1,86 @@
+> [...]
+> -        -D ${appimageContents}/youtube-music.desktop \
+> -        -t $out/share/applications
+> -    substituteInPlace \
+> -        $out/share/applications/youtube-music.desktop \
+> -        --replace 'Exec=AppRun' 'Exec=${pname}'
+> -    cp -r ${appimageContents}/usr/share/icons $out/share
+> +
+> +  nativeBuildInputs = [ makeWrapper python3 ];
 
-  5 packages built:
-
-- home-assistant-component-tests.nina
-- python310Packages.pynina
-- python310Packages.pynina.dist
-- python311Packages.pynina
-- python311Packages.pynina.dist
+```suggestion
+  nativeBuildInputs = [ makeWrapper python3 copyDesktopItems ];
+```
