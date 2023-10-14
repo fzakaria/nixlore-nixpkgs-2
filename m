@@ -1,30 +1,19 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eclipse: 2023-06 -> 2023-09
-Date: Sat, 14 Oct 2023 14:51:10 +0000
-Message-ID: <258421.r1678154604@nixpkgs.nixlore.dev>
-In-Reply-To: <258421@nixpkgs.nixlore.dev>
-References: <258421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.tensorflow-bin: 2.13.0 -> 2.15.0
+Date: Sat, 14 Oct 2023 21:32:51 +0000
+Message-ID: <258546.c1763186506@nixpkgs.nixlore.dev>
+In-Reply-To: <258546@nixpkgs.nixlore.dev>
+References: <258546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258421#pullrequestreview-1678154604
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258546#issuecomment-1763186506
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+`tensorflow` builds fine for me on x86, with and without CUDA.
+If all the versions/flavors build fine, **I would plead to merge this ASAP.**
+Indeed, several packages are broken as they depend on TF. Furthermore, this could let us update many packages in the python ecosystem.
 
-> someone else will need to test on `aarch64`
-
-Can't `nixpkgs-review` on the hardware in question, but I built all of the updated eclipses on aarch64-linux. I also tested launching `eclipses.eclipse-cpp`, `eclipses.eclipse-java` and
-```nix
-eclipses.eclipseWithPlugins {
-  eclipse = eclipses.eclipse-sdk;
-  plugins = with eclipses.plugins; [
-    cdt
-  ];
-};
-```
-and they all work. LGTM.
-
-Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
+EDIT: This comment was supposed to be posted on #255998
