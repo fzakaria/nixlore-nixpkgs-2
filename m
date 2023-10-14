@@ -1,26 +1,43 @@
-From: "NovaViper" <NovaViper@users.noreply.github.com>
+From: "ajbouh" <ajbouh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: discord: krisp module doesn't load
-Date: Wed, 04 Oct 2023 02:21:04 +0000
-Message-ID: <195512.c1746027974@nixpkgs.nixlore.dev>
-In-Reply-To: <195512@nixpkgs.nixlore.dev>
-References: <195512@nixpkgs.nixlore.dev>
+Subject: Re: darwin: qemu does not build with vmnet support
+Date: Sat, 14 Oct 2023 19:19:17 +0000
+Message-ID: <195459.c1763143049@nixpkgs.nixlore.dev>
+In-Reply-To: <195459@nixpkgs.nixlore.dev>
+References: <195459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195512#issuecomment-1746027974
-X-GitHub-Login: NovaViper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195459#issuecomment-1763143049
+X-GitHub-Login: ajbouh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Has anyone made a patcher for v0.0.29? The patchers listed here don't seem to work at all. I keep getting this error when I try to run the proposed solution
-> > ```
-> > ❯ nix run "github:steinerkelvin/dotfiles#discord-krisp-patch"
-> > 
-> > Cannot open file '/home/novaviper/.config/discord/0.0.28/modules/discord_krisp/discord_krisp.node'
-> > /nix/store/8282h0glfi8bv28j8z0g09hh37qfgicj-rizin-0.5.2/share/rizin/magic/archive, 139: Warning: New continuation level 2 is more than one larger than current level 0
-> > ERROR: core: hack: analysis op fail
-> > ```
-> 
-> pin the nixpkgs in the registry to your system revision and do `--override-input nixpkgs nixpkgs` to override it to your version
+Is there a chance this has this regressed?
 
-Thank you! But how the issue is that it's still hardcoded to 0.0.28 and not to the latest version of Discord (which is 0.0.29). Like what @S-NA, the versions shouldn't be hardcoded because then it requires the repo to be updated every time Discord updates
+```
+$ qemu-system-x86_64 -help | grep vmnet
+$ qemu-system-x86_64 -version
+QEMU emulator version 8.1.1
+Copyright (c) 2003-2023 Fabrice Bellard and the QEMU Project developers
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 23.0.0, macOS 10.16`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
+
+When I look at the build logs for the qemu, I see:
+```
+$ nix --extra-experimental-features 'nix-command flakes' log --store https://cache.nixos.org /nix/store/xxszflxbwz0wxbff2rs68vzy8wnqvqc3-qemu-8.1.1/
+
+...
+
+Run-time dependency appleframeworks found: YES (vmnet)
+Header "vmnet/vmnet.h" has symbol "VMNET_BRIDGED_MODE" with dependency appleframeworks: NO
+../meson.build:917: WARNING: vmnet.framework API is outdated, disabling
+
+...
+```
