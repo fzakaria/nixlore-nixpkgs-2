@@ -1,17 +1,25 @@
-From: "autrimpo" <autrimpo@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ferdium: add aarch64-linux
-Date: Sat, 14 Oct 2023 12:09:39 +0000
-Message-ID: <260279.c1762855102@nixpkgs.nixlore.dev>
-In-Reply-To: <260279@nixpkgs.nixlore.dev>
-References: <260279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uptime-kuma: 1.23.2 -> 1.23.3
+Date: Sat, 14 Oct 2023 12:38:18 +0000
+Message-ID: <260183.r1678077843@nixpkgs.nixlore.dev>
+In-Reply-To: <260183@nixpkgs.nixlore.dev>
+References: <260183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260279#issuecomment-1762855102
-X-GitHub-Login: autrimpo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260183#pullrequestreview-1678077843
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It does, but it only updates the hash for  x86_64-linux. I suppose running it on aarch64-linux would update the other hash.
+Approved.
 
-Seems like lidarr solves it with a [custom update script](https://github.com/NixOS/nixpkgs/blob/952869b980485e5d491eafb33516f5bd911fcd53/pkgs/servers/lidarr/update.sh).
+Looks good, tests are passing.
+
+Result of `nixpkgs-review pr 260183` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- uptime-kuma
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
