@@ -1,17 +1,30 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vesktop: init at 0.3.3
-Date: Sat, 14 Oct 2023 14:28:26 +0000
-Message-ID: <261006.r1678122538@nixpkgs.nixlore.dev>
-In-Reply-To: <261006@nixpkgs.nixlore.dev>
-References: <261006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guile-zstd: init at 0.1.1
+Date: Sat, 14 Oct 2023 14:28:33 +0000
+Message-ID: <261035.rc1359410705@nixpkgs.nixlore.dev>
+In-Reply-To: <261035.patch.dff9e5f8f6a4@nixpkgs.nixlore.dev>
+References: <261035@nixpkgs.nixlore.dev> <261035.patch.dff9e5f8f6a4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261006#pullrequestreview-1678122538
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261035#discussion_r1359410705
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/gu/guile-zstd/package.nix b/pkgs/by-name/gu/guile-zstd/package.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +    domain = "notabug.org";
+> +    owner = "guile-zstd";
+> +    repo = "guile-zstd";
+> +    rev = "v${version}";
+> +    hash = "sha256-IAyDoqb7qHAy666hxs6CCZrFnfwwV8AaR92XlQQ6FLE=";
+> +  };
+> +
+> +  nativeBuildInputs = [ autoreconfHook pkg-config texinfo ];
 
-Reviewed-by: getchoo <getchoo@users.noreply.github.com>
+```suggestion
+  strictDeps = true;
+  nativeBuildInputs = [ autoreconfHook guile pkg-config texinfo ];
+```
