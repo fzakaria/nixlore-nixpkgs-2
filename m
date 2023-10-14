@@ -1,27 +1,15 @@
-From: "vgskye" <vgskye@users.noreply.github.com>
+From: "ankhers" <ankhers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vesktop: init at 0.3.3
-Date: Sat, 14 Oct 2023 12:48:36 +0000
-Message-ID: <261006.rc1359372893@nixpkgs.nixlore.dev>
-In-Reply-To: <261006.rc1359372758@nixpkgs.nixlore.dev>
-References: <261006@nixpkgs.nixlore.dev> <261006.rc1359372758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] erlang: 24.3.4.13 -> 24.3.4.14 25.3.2.6 -> 25.3.2.7 26.1.1 -> 26.1.2
+Date: Sat, 14 Oct 2023 12:52:20 +0000
+Message-ID: <261000.c1762886451@nixpkgs.nixlore.dev>
+In-Reply-To: <261000@nixpkgs.nixlore.dev>
+References: <261000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261006#discussion_r1359372893
-X-GitHub-Login: vgskye
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261000#issuecomment-1762886451
+X-GitHub-Login: ankhers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ve/vesktop/package.nix b/pkgs/by-name/ve/vesktop/package.nix
-> @@ -0,0 +1,91 @@
-> [...]
-> +  version = "0.3.3";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "Vencord";
-> +    repo = "Vesktop";
-> +    rev = "v${version}";
-> +    sha256 = "sha256-Njs3tACxUyRolYUtS/q2lITIQnUBFXVXWZEfQ66HpPM=";
-> +  };
-
-huh?
+The change looks alright. But I don't have a Mac to test on.
