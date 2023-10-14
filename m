@@ -1,15 +1,18 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "adam248" <adam248@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocm-smi: 5.4.4 -> 5.6.1
-Date: Tue, 10 Oct 2023 20:20:44 +0000
-Message-ID: <238109.closed.1696969244@nixpkgs.nixlore.dev>
-In-Reply-To: <238109@nixpkgs.nixlore.dev>
-References: <238109@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Decent Sampler
+Date: Sat, 14 Oct 2023 12:51:45 +0000
+Message-ID: <238499.c1762886350@nixpkgs.nixlore.dev>
+In-Reply-To: <238499@nixpkgs.nixlore.dev>
+References: <238499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238109
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238499#issuecomment-1762886350
+X-GitHub-Login: adam248
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I have raised an issue with the dev here:
+https://www.decentsamples.com/bugtracker/view.php?id=37
+Anyone who wishes to comment on the bugtracker to help get it resolved will be most welcome.
+Thanks
