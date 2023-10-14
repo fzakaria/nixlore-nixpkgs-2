@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.gtts: 2.3.2 -> 2.4.0
-Date: Sat, 14 Oct 2023 07:50:12 +0000
-Message-ID: <261010.patch.e4f1b6e15f0c@nixpkgs.nixlore.dev>
-In-Reply-To: <261010@nixpkgs.nixlore.dev>
-References: <261010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.aioesphomeapi: 17.0.1 -> 17.1.5
+Date: Sat, 14 Oct 2023 07:53:46 +0000
+Message-ID: <260830.merged.1697270026@nixpkgs.nixlore.dev>
+In-Reply-To: <260830@nixpkgs.nixlore.dev>
+References: <260830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261010/commits/e4f1b6e15f0ccc9dff67681fbcfb3ec4c296d277
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260830
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/gtts/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/gtts/default.nix b/pkgs/development/python-modules/gtts/default.nix
-index aaf2886d81b8..bfdc1b0aecb6 100644
---- a/pkgs/development/python-modules/gtts/default.nix
-+++ b/pkgs/development/python-modules/gtts/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage rec {
-   pname = "gtts";
--  version = "2.3.2";
-+  version = "2.4.0";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "pndurette";
-     repo = "gTTS";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-Z5dM/PzIA8qtw0RepTKmHpqBwYMRwNLhWuEC0aBGL3U=";
-+    hash = "sha256-M/RbNw5SJb1R78MDTqBHNWE0I/9PlqikrrJAy1r02f8=";
-   };
- 
-   propagatedBuildInputs = [
+Merged into master as 4fc27bc59ea4b7b93fb372f4740303c7195dfb0b.
