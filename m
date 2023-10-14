@@ -1,36 +1,55 @@
 From: "Gerg-L" <GregLeyda@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lib.getExe': check arguments
-Date: Sat, 14 Oct 2023 00:50:11 +0000
-Message-ID: <260971.patch.d7c49ca71527@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lib/tests: add tests for getExe' and getExe
+Date: Sat, 14 Oct 2023 00:50:12 +0000
+Message-ID: <260971.patch.d2161d063217@nixpkgs.nixlore.dev>
 In-Reply-To: <260971@nixpkgs.nixlore.dev>
 References: <260971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260971/commits/d7c49ca7152768114a9359b729557f77b8343545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260971/commits/d2161d06321770f37fd86bfa15296dd8de0196a0
 X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/meta.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ lib/tests/misc.nix | 28 ++++++++++++++++++++++++++++
+ 1 file changed, 28 insertions(+)
 
-diff --git a/lib/meta.nix b/lib/meta.nix
-index 44730a71551e..2e817c42327d 100644
---- a/lib/meta.nix
-+++ b/lib/meta.nix
-@@ -162,5 +162,12 @@ rec {
-        getExe' pkgs.imagemagick "convert"
-        => "/nix/store/5rs48jamq7k6sal98ymj9l4k2bnwq515-imagemagick-7.1.1-15/bin/convert"
-   */
--  getExe' = x: y: "${lib.getBin x}/bin/${y}";
-+  getExe' = x: y:
-+    assert lib.assertMsg (lib.isDerivation x)
-+      "lib.meta.getExe': The first argument is of type ${builtins.typeOf x}, but it should be a derivation instead.";
-+    assert lib.assertMsg (lib.isString y)
-+     "lib.meta.getExe': The second argument is of type ${builtins.typeOf y}, but it should be a string instead.";
-+    assert lib.assertMsg (builtins.length (lib.splitString "/" y) == 1)
-+     "lib.meta.getExe': The second argument \"${y}\" is a nested path with a \"/\" character, but it should just be the name of the executable instead.";
-+    "${lib.getBin x}/bin/${y}";
+diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
+index 2e7fda2b1f8b..47853f47278a 100644
+--- a/lib/tests/misc.nix
++++ b/lib/tests/misc.nix
+@@ -1906,4 +1906,32 @@ runTests {
+     expr = (with types; either int (listOf (either bool str))).description;
+     expected = "signed integer or list of (boolean or string)";
+   };
++
++# Meta
++  testGetExe'Output = {
++    expr = getExe' {
++      type = "derivation";
++      out = "somelonghash";
++      bin = "somelonghash";
++    } "executable";
++    expected = "somelonghash/bin/executable";
++  };
++
++  testGetExeOutput = {
++    expr = getExe {
++      type = "derivation";
++      out = "somelonghash";
++      bin = "somelonghash";
++      meta.mainProgram = "mainProgram";
++    };
++    expected = "somelonghash/bin/mainProgram";
++  };
++
++  testGetExe'FailureFirstArg = testingThrow (
++    getExe' "not a derivation" "executable"
++  );
++
++  testGetExe'FailureSecondArg = testingThrow (
++    getExe' { type = "derivation"; } "dir/executable"
++  );
  }
