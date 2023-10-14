@@ -1,27 +1,17 @@
-From: "Majiir" <Majiir@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/network-interfaces-systemd: fix DHCP setting
-Date: Sat, 14 Oct 2023 17:58:10 +0000
-Message-ID: <259619.rc1359508009@nixpkgs.nixlore.dev>
-In-Reply-To: <259619.rc1359374245@nixpkgs.nixlore.dev>
-References: <259619@nixpkgs.nixlore.dev> <259619.rc1359374245@nixpkgs.nixlore.dev>
+Date: Sat, 14 Oct 2023 18:47:30 +0000
+Message-ID: <259619.r1678377453@nixpkgs.nixlore.dev>
+In-Reply-To: <259619@nixpkgs.nixlore.dev>
+References: <259619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259619#discussion_r1359508009
-X-GitHub-Login: Majiir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259619#pullrequestreview-1678377453
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/network-interfaces.nix b/nixos/modules/tasks/network-interfaces.nix
-> @@ -190,9 +190,11 @@ let
-> [...]
->          default = null;
->          description = lib.mdDoc ''
-> -          Whether this interface should be configured with dhcp.
-> -          Null implies the old behavior which depends on whether ip addresses
-> -          are specified or not.
-> +          Whether this interface should be configured with DHCP. Overrides the
-> +          default set by {option}`networking.useDHCP`. If `null` (the default),
-> +          DHCP is enabled if the interface has any IPv4 addresses configured
+Approved.
 
-Oops, fixed!
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
