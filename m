@@ -1,29 +1,38 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lsp-plugins: 1.2.11 -> 1.2.12
-Date: Sat, 14 Oct 2023 12:43:51 +0000
-Message-ID: <261042.r1678078332@nixpkgs.nixlore.dev>
-In-Reply-To: <261042@nixpkgs.nixlore.dev>
-References: <261042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vesktop: init at 0.3.3
+Date: Sat, 14 Oct 2023 12:47:22 +0000
+Message-ID: <261006.rc1359372758@nixpkgs.nixlore.dev>
+In-Reply-To: <261006.patch.a26baa1954d3@nixpkgs.nixlore.dev>
+References: <261006@nixpkgs.nixlore.dev> <261006.patch.a26baa1954d3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261042#pullrequestreview-1678078332
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261006#discussion_r1359372758
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ve/vesktop/package.nix b/pkgs/by-name/ve/vesktop/package.nix
+> @@ -0,0 +1,91 @@
+> [...]
+> +  version = "0.3.3";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "Vencord";
+> +    repo = "Vesktop";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-Njs3tACxUyRolYUtS/q2lITIQnUBFXVXWZEfQ66HpPM=";
+> +  };
 
-Result of `nixpkgs-review pr 261042` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+```suggestion
+buildNpmPackage (finalAttrs: {
+  pname = "vesktop";
+  version = "0.3.3";
 
-  7 packages built:
-
-- easyeffects
-- easyeffects.debug
-- gnomeExtensions.easyeffects-preset-selector
-- lsp-plugins
-- lsp-plugins.dev
-- lsp-plugins.doc
-- pulseeffects-legacy
-
-Reviewed-by: magnetophon <magnetophon@users.noreply.github.com>
+  src = fetchFromGitHub {
+    owner = "Vencord";
+    repo = "Vesktop";
+    rev = "v${finalAttrs.version}";
+    sha256 = "sha256-Njs3tACxUyRolYUtS/q2lITIQnUBFXVXWZEfQ66HpPM=";
+  };
+```
