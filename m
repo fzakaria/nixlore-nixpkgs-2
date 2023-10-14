@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] papermc: 1.20.1.83 -> 1.20.2.223
-Date: Sat, 14 Oct 2023 07:18:01 +0000
-Message-ID: <256981.merged.1697267881@nixpkgs.nixlore.dev>
-In-Reply-To: <256981@nixpkgs.nixlore.dev>
-References: <256981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networking: warn when both networkd and dhcpcd can collide
+Date: Sat, 14 Oct 2023 10:24:17 +0000
+Message-ID: <256598.r1677995223@nixpkgs.nixlore.dev>
+In-Reply-To: <256598@nixpkgs.nixlore.dev>
+References: <256598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256981
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256598#pullrequestreview-1677995223
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 310299b585963d44f1e2bccd4ebcbc14a7e0730d.
+Approved.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
