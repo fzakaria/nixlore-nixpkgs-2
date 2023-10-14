@@ -1,20 +1,37 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.05] libxls: mark knownVulnerabilities CVE-2023-38851 - CVE-2023-38856
-Date: Sat, 14 Oct 2023 08:26:36 +0000
-Message-ID: <261015@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libxls: mark knownVulnerabilities CVE-2023-38851 - CVE-2023-38856
+Date: Sat, 14 Oct 2023 08:26:37 +0000
+Message-ID: <261015.patch.ce8c7b9c746b@nixpkgs.nixlore.dev>
+In-Reply-To: <261015@nixpkgs.nixlore.dev>
+References: <261015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261015/commits/ce8c7b9c746b0fd6e665b726b1d4e66f85849f82
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.05`, triggered by a label in #259269.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 2a8f6ebd6044c3161d553fdd648ccbb5f8d76e77)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261015
-base-commit: 7f6ca295edeaf3037853cdc4beec2ccf880e65ca
+ pkgs/development/libraries/libxls/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/development/libraries/libxls/default.nix b/pkgs/development/libraries/libxls/default.nix
+index 8ba48e15f226..4c9b77d7c387 100644
+--- a/pkgs/development/libraries/libxls/default.nix
++++ b/pkgs/development/libraries/libxls/default.nix
+@@ -30,5 +30,13 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ abbradar ];
+     mainProgram = "xls2csv";
+     platforms = platforms.unix;
++    knownVulnerabilities = [
++      "CVE-2023-38851"
++      "CVE-2023-38852"
++      "CVE-2023-38853"
++      "CVE-2023-38854"
++      "CVE-2023-38855"
++      "CVE-2023-38856"
++    ];
+   };
+ }
