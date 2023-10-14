@@ -1,39 +1,36 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 50/70] terraform-providers.project: 1.3.1 -> 1.3.2
-Date: Sat, 14 Oct 2023 05:59:56 +0000
-Message-ID: <260998.patch.9dca802049ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 51/70] terraform-providers.rundeck: 0.4.3 -> 0.4.6
+Date: Sat, 14 Oct 2023 05:59:57 +0000
+Message-ID: <260998.patch.6113c2999fe1@nixpkgs.nixlore.dev>
 In-Reply-To: <260998@nixpkgs.nixlore.dev>
 References: <260998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260998/commits/9dca802049aba0818622e0ce20830775749f4637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260998/commits/6113c2999fe1b7a902910642db20d321a87a13a8
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json     | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 8b7d827a1a1d..63e77b2f1255 100644
+index 63e77b2f1255..582dadb9555c 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -953,13 +953,13 @@
+@@ -998,11 +998,11 @@
+     "vendorHash": "sha256-dMT3PEYNu9NxwLmY5SHa79yeVSB8Pi3UBEHiGvGGVmU="
+   },
+   "rundeck": {
+-    "hash": "sha256-GkX5p6hV66G45JG3aJmYD5e2LQvf6kmfa6fQK10tc68=",
++    "hash": "sha256-PVLehIrj4vleOtcpNcHfpk6NOKsmrF8FCJXILlru7Ss=",
+     "homepage": "https://registry.terraform.io/providers/rundeck/rundeck",
+     "owner": "rundeck",
+     "repo": "terraform-provider-rundeck",
+-    "rev": "v0.4.3",
++    "rev": "v0.4.6",
+     "spdx": "MPL-2.0",
      "vendorHash": null
    },
-   "project": {
--    "hash": "sha256-MrzuyL0aVOzMuIeJLzH/oElbY6nG0xPG5H0vovBsVgA=",
-+    "hash": "sha256-D+UBv6JEbJKGfwTJU7/W5N6otOLW2lq6+euUKpoJ+To=",
-     "homepage": "https://registry.terraform.io/providers/jfrog/project",
-     "owner": "jfrog",
-     "repo": "terraform-provider-project",
--    "rev": "v1.3.1",
-+    "rev": "v1.3.2",
-     "spdx": "Apache-2.0",
--    "vendorHash": "sha256-AdkyM9Uvv9BLfxex9a+KFom0cV9GrQSVaZ3qw/UehLQ="
-+    "vendorHash": "sha256-Tj+NefCIacwpPS9rNPPxV2lLeKsXJMZhf9Xo+Rzz6gI="
-   },
-   "rabbitmq": {
-     "hash": "sha256-ArteHTNNUxgiBJamnR1bJFDrvNnqjbJ6D3mj1XlpVUA=",
