@@ -1,17 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "6t8k" <6t8k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] harlequin: init at v1.0.1
-Date: Sat, 14 Oct 2023 13:37:38 +0000
-Message-ID: <256516.rc1359399007@nixpkgs.nixlore.dev>
-In-Reply-To: <256516.patch.30bdb5579092@nixpkgs.nixlore.dev>
-References: <256516@nixpkgs.nixlore.dev> <256516.patch.30bdb5579092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fuse3: 3.11.0 -> 3.16.2
+Date: Sat, 14 Oct 2023 15:17:38 +0000
+Message-ID: <256312.c1762964459@nixpkgs.nixlore.dev>
+In-Reply-To: <256312@nixpkgs.nixlore.dev>
+References: <256312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256516#discussion_r1359399007
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256312#issuecomment-1762964459
+X-GitHub-Login: 6t8k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ha/harlequin/update.sh b/pkgs/by-name/ha/harlequin/update.sh
+Upstream released `3.16.2`; bumped here accordingly. The branch name is now incorrect, I hope that doesn't really matter.
 
-Can we use `nix-update-script` instead?
+Re-tested basic functionality of all binary files, the `Things done` section remains applicable.
