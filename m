@@ -1,86 +1,73 @@
 From: "haras" <social@hrvojej.anonaddy.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/32] blip
-Date: Sat, 14 Oct 2023 00:13:30 +0000
-Message-ID: <260968.patch.1b14a4ccfdeb@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/32] clipseg
+Date: Sat, 14 Oct 2023 00:13:31 +0000
+Message-ID: <260968.patch.1321bc6f461d@nixpkgs.nixlore.dev>
 In-Reply-To: <260968@nixpkgs.nixlore.dev>
 References: <260968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260968/commits/1b14a4ccfdeb2a9b1ad6df08035d0f4d0b00147f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260968/commits/1321bc6f461de1dcaed0ba99c04adfe4283353d5
 X-GitHub-Login: haras-unicorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/blip/default.nix           | 47 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/python-modules/blip/default.nix
+ .../python-modules/clipseg/default.nix        | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/clipseg/default.nix
 
-diff --git a/pkgs/development/python-modules/blip/default.nix b/pkgs/development/python-modules/blip/default.nix
+diff --git a/pkgs/development/python-modules/clipseg/default.nix b/pkgs/development/python-modules/clipseg/default.nix
 new file mode 100644
-index 000000000000..fc4a496cce92
+index 000000000000..c0cc34725f0f
 --- /dev/null
-+++ b/pkgs/development/python-modules/blip/default.nix
-@@ -0,0 +1,47 @@
-+{ stdenv
++++ b/pkgs/development/python-modules/clipseg/default.nix
+@@ -0,0 +1,34 @@
++{ buildPythonPackage
++, clip-anytorch
 +, fetchFromGitHub
-+, timm
-+, transformers
-+, fairscale
++, matplotlib
++, numpy
++, opencv-python
++, scipy
++, torch
++, torchvision
 +}:
 +
-+stdenv.mkDerivation {
-+  pname = "blip";
-+  version = "0.1.0";
++buildPythonPackage {
++  pname = "clipseg";
++  version = "0.0.1";
 +
 +  src = fetchFromGitHub {
-+    owner = "salesforce";
-+    repo = "BLIP";
-+    rev = "48211a1594f1321b00f14c9f7a5b4813144b2fb9";
-+    sha256 = "sha256-0IO+3M/Gy4VrNBFYYgZB2CzWhT3PTGBXNKPad61px5k=";
++    owner = "invoke-ai";
++    repo = "clipseg";
++    rev = "master";
++    sha256 = "sha256-S5RAeodqG7X6E5hnFhorR3LmfapKD9r50PqXGuc5sXE=";
 +  };
 +
-+
-+  buildPhase = ''
-+    mkdir -p $out/lib/python3.10/site-packages
-+    cp -R ./ $out/lib/python3.10/site-packages/blip/
-+  '';
-+
-+  dontInstall = true;
-+
-+  propagatedBuildInputs = [
-+    timm
-+    transformers
-+    fairscale
-+    #pycocoevalcap
-+  ];
-+
-+  # pythonImportsCheck = [
-+  #  "blip"
-+  #];
++  propagatedBuildInputs =
++    [ numpy scipy matplotlib torch torchvision opencv-python clip-anytorch ];
 +
 +  # TODO FIXME
 +  doCheck = false;
 +
 +  meta = {
-+    description =
-+      "Bootstrapping Language-Image Pre-training for Unified Vision-Language Understanding and Generation";
-+    homepage = "https://github.com/salesforce/BLIP";
++    description = ''
++      This repository contains the code used in the paper "Image Segmentation Using Text and Image Prompts".'';
++    homepage = "https://github.com/timojl/clipseg";
 +  };
 +}
-+
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b4b09157fc2a..cd234d09f48c 100644
+index cd234d09f48c..69d401bd86b3 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1506,6 +1506,8 @@ self: super: with self; {
+@@ -2058,6 +2058,8 @@ self: super: with self; {
  
-   blinkstick = callPackage ../development/python-modules/blinkstick { };
+   clip-anytorch = callPackage ../development/python-modules/clip-anytorch { };
  
-+  blip = callPackage ../development/python-modules/blip { };
++  clipseg = callPackage ../development/python-modules/clipseg { };
 +
-   blis = callPackage ../development/python-modules/blis { };
+   clr-loader = callPackage ../development/python-modules/clr-loader { };
  
-   blobfile = callPackage ../development/python-modules/blobfile { };
+   cock = callPackage ../development/python-modules/cock { };
