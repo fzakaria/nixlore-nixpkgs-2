@@ -1,27 +1,26 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/vaultwarden: create backupDir using tmpfiles.d
-Date: Sun, 15 Oct 2023 07:01:45 +0000
-Message-ID: <259849.rc1359796660@nixpkgs.nixlore.dev>
-In-Reply-To: <259849.rc1359666136@nixpkgs.nixlore.dev>
-References: <259849@nixpkgs.nixlore.dev> <259849.rc1359666136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faustPhysicalModeling: 2.60.3 -> 2.68.1
+Date: Sun, 15 Oct 2023 08:04:09 +0000
+Message-ID: <259775.r1678717465@nixpkgs.nixlore.dev>
+In-Reply-To: <259775@nixpkgs.nixlore.dev>
+References: <259775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259849#discussion_r1359796660
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259775#pullrequestreview-1678717465
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/vaultwarden/default.nix b/nixos/modules/services/security/vaultwarden/default.nix
-> @@ -235,6 +236,10 @@ in {
->        };
->        wantedBy = [ "multi-user.target" ];
->      };
-> +
-> +    systemd.tmpfiles.rules = optional (cfg.backupDir != null) ''
+Approved.
 
-I can see that both `lib.optional` and `lib.mkIf` are used throughout nixpkgs. Not sure which one would be preferred, though.
+Result of `nixpkgs-review pr 259775` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://github.com/NixOS/nixpkgs/blob/f320b0d46ee33f521f50d7c6885605714210e5c9/nixos/modules/virtualisation/qemu-vm.nix#L1009
+  1 package built:
 
-https://github.com/NixOS/nixpkgs/blob/f320b0d46ee33f521f50d7c6885605714210e5c9/nixos/modules/system/boot/tmp.nix#L67
+- faustPhysicalModeling
+
+I can get the lv2 versions to make sound, but not the standalones.
+However, this is also the case for the version in current nixpkgs unstable.
+
+Reviewed-by: magnetophon <magnetophon@users.noreply.github.com>
