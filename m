@@ -1,19 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Nebdir" <Nebdir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPluginsUpdater: fix treesitter updates
-Date: Sun, 15 Oct 2023 16:47:54 +0000
-Message-ID: <260927.c1763444926@nixpkgs.nixlore.dev>
-In-Reply-To: <260927@nixpkgs.nixlore.dev>
-References: <260927@nixpkgs.nixlore.dev>
+Subject: Re: nuget-to-nix failes to resolve packages properly
+Date: Sun, 15 Oct 2023 16:55:29 +0000
+Message-ID: <261049.c1763446701@nixpkgs.nixlore.dev>
+In-Reply-To: <261049@nixpkgs.nixlore.dev>
+References: <261049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260927#issuecomment-1763444926
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261049#issuecomment-1763446701
+X-GitHub-Login: Nebdir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the fix @teto. It now works.
+Shure, ill add this tomorrow. But maybe this helps already: the slash should be located between the baseurl and the package
+ https://github.com/NixOS/nixpkgs/blob/9606c209b83b772aea897eeb1468aec9d21033c3/pkgs/build-support/dotnet/nuget-to-nix/nuget-to-nix.sh#L48
 
-A few observations:
-- The new version of the script seems more obscure and slower than the old version. When I look at the output, I fear that it is doing things twice. For instance `1345 plugins were checked` appears twice.
-- Secondly, the plugins update commit as expected, but the nvim-treesitter grammars update the file without committing like it was the case before.
+prefixing the package var. but this should be only there if the baseurl does not have already one at the end. 
+
+my bash isnt good enaught to fix this, without breaking other edgecases. i thought about rebuilding the helper with rust, as i saw other issues about this script noticing that the amout of regex makes it more complicated to implement more fixes sooner. also a dedicated helper could solve other feature requests like the one about powershell api, authentication. could you add your opinion here if my thought makes sense? feels like a bit overengeneering the problem.
