@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lesspipe: 2.08 -> 2.10
-Date: Sun, 15 Oct 2023 00:03:31 +0000
-Message-ID: <259972.merged.1697328211@nixpkgs.nixlore.dev>
-In-Reply-To: <259972@nixpkgs.nixlore.dev>
-References: <259972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xpipe: init at 1.7.3
+Date: Sun, 15 Oct 2023 00:03:57 +0000
+Message-ID: <259855.rc1359690283@nixpkgs.nixlore.dev>
+In-Reply-To: <259855.patch.5b38e9fe1310@nixpkgs.nixlore.dev>
+References: <259855@nixpkgs.nixlore.dev> <259855.patch.5b38e9fe1310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259972
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259855#discussion_r1359690283
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 348dd18e8b856477c5683ef23d5df2e4d6556cde.
+> diff --git a/pkgs/applications/networking/xpipe/default.nix b/pkgs/applications/networking/xpipe/default.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +
+> +  sha256 = {
+> +    x86_64-linux = "VmJa0DqnFSzq4wJ+HchguDK4tMeKP/XaE2MidXfootM=";
+> +    aarch64-linux = "LdXfhZK4n8HqN1u/rKIIZhFk7fREXbTuAzyvvhFR6Lo=";
+> +  }.${system} or throwSystem;
+> +
+> +in stdenv.mkDerivation rec {
+> +  displayname = "XPipe";
+
+Does this even do anything, apart from being a common attribute for the desktop item?
