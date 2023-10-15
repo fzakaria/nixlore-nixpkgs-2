@@ -1,15 +1,15 @@
-From: "hraban" <hraban@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireguard-tools: remove dependency on wireguard-go
-Date: Mon, 02 Oct 2023 01:20:30 +0000
-Message-ID: <160951.c1742282800@nixpkgs.nixlore.dev>
-In-Reply-To: <160951@nixpkgs.nixlore.dev>
-References: <160951@nixpkgs.nixlore.dev>
+Subject: Re: yubikey-personalization-gui fails to build
+Date: Sun, 15 Oct 2023 08:06:36 +0000
+Message-ID: <160625.c1763313246@nixpkgs.nixlore.dev>
+In-Reply-To: <160625@nixpkgs.nixlore.dev>
+References: <160625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160951#issuecomment-1742282800
-X-GitHub-Login: hraban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160625#issuecomment-1763313246
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi all, any update on why this was done? Otherwise do I have your blessing to revert it, in #251911 ? wireguard-tools is currently broken on Mac unless you have wireguard-go installed in your PATH.
+Build works with current nixpkgs.
