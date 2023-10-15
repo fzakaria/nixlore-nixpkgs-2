@@ -1,15 +1,29 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tailscale-nginx-auth: init at 1.48.2
-Date: Fri, 13 Oct 2023 18:16:47 +0000
-Message-ID: <255023.c1761973924@nixpkgs.nixlore.dev>
-In-Reply-To: <255023@nixpkgs.nixlore.dev>
-References: <255023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maa-assistant-arknights: init at 5.2.0, maa-cli: init at 0.4.4
+Date: Sun, 15 Oct 2023 15:07:31 +0000
+Message-ID: <254916.rc1359894529@nixpkgs.nixlore.dev>
+In-Reply-To: <254916@nixpkgs.nixlore.dev>
+References: <254916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255023#issuecomment-1761973924
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254916#discussion_r1359894529
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No worry, no hurry! It's all volunteer work :)
+> diff --git a/pkgs/by-name/ma/MaaAssistantArknights/package.nix b/pkgs/by-name/ma/MaaAssistantArknights/package.nix
+> @@ -0,0 +1,139 @@
+> [...]
+> +, libcpr
+> +, python3
+> +, android-tools
+> +, rustPlatform
+> +, makeWrapper
+> +, maaVersion ? "4.23.3"
+> +, maaSourceHash ? "sha256-A41kk1Xg9c/QZHOhyakcBULzsNTrsfnGYZ0df+MKWfc="
+> +, }:
+
+```suggestion
+}:
+```
