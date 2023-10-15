@@ -1,19 +1,15 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cudaPackages: GPU-enabled tests
-Date: Sat, 14 Oct 2023 12:37:56 +0000
-Message-ID: <225912.c1762883674@nixpkgs.nixlore.dev>
-In-Reply-To: <225912@nixpkgs.nixlore.dev>
-References: <225912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s_1_24: 1.24.10+k3s1 -> 1.24.12+k3s1
+Date: Sun, 15 Oct 2023 00:00:47 +0000
+Message-ID: <225562.c1763213707@nixpkgs.nixlore.dev>
+In-Reply-To: <225562@nixpkgs.nixlore.dev>
+References: <225562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225912#issuecomment-1762883674
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225562#issuecomment-1763213707
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It might be an idea to work on creating runnable tests for gpu-enabled applications as a separate issue to actually running those tests.
-
-Suppose you define a list on `passthru.gpuTests` that, when executed, check whether the functionality is working correctly. You could then execute these tests manually on the host gpu at the beginning and transition to either executing the tests in a derivation with a build-hook or executing them in a nixos tests with a passthrough gpu. 
-
-The tests themselves would remain the same regardless of the final solution.
+Already dropped in 23.05, closing.
