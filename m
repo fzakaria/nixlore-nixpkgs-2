@@ -1,15 +1,19 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minicom: 2.8 -> 2.9
-Date: Sun, 15 Oct 2023 01:08:25 +0000
-Message-ID: <256771.c1763225098@nixpkgs.nixlore.dev>
-In-Reply-To: <256771@nixpkgs.nixlore.dev>
-References: <256771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] actiona: init at 3.10.2
+Date: Sun, 15 Oct 2023 02:07:44 +0000
+Message-ID: <256946.r1678553815@nixpkgs.nixlore.dev>
+In-Reply-To: <256946@nixpkgs.nixlore.dev>
+References: <256946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256771#issuecomment-1763225098
-X-GitHub-Login: hzeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256946#pullrequestreview-1678553815
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the suggestion @peterhoeg - I've move the Darwin-related import to the all-packages.nix now
+Approved.
+
+LGeTM
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
