@@ -1,12 +1,12 @@
 From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] lomiri.lomiri-ui-toolkit: init at 1.3.5011
-Date: Sun, 15 Oct 2023 19:31:44 +0000
-Message-ID: <241717.rc1359933423@nixpkgs.nixlore.dev>
-In-Reply-To: <241717.rc1359746597@nixpkgs.nixlore.dev>
-References: <241717@nixpkgs.nixlore.dev> <241717.rc1359746597@nixpkgs.nixlore.dev>
+Date: Sun, 15 Oct 2023 19:32:07 +0000
+Message-ID: <241717.rc1359933469@nixpkgs.nixlore.dev>
+In-Reply-To: <241717.rc1359748595@nixpkgs.nixlore.dev>
+References: <241717@nixpkgs.nixlore.dev> <241717.rc1359748595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241717#discussion_r1359933423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241717#discussion_r1359933469
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/desktops/lomiri/qml/lomiri-ui-toolkit/default.nix b/pkgs/desktops/lomiri/qml/lomiri-ui-toolkit/default.nix
 > @@ -0,0 +1,337 @@
 > [...]
-> +      --replace '_IMPORT_PATH=$BUILD_DIR/qml' '_IMPORT_PATH=$BUILD_DIR/qml:${qtQmlPaths}'
+> +      tests/unit/visual/tst_visual.cpp \
+> +      tests/unit/visual/tst_icon.{11,13}.qml \
+> +      tests/unit/visual/tst_imageprovider.11.qml \
+> +      --replace '/usr/share' '${ubuntu-themes}/share'
 > +
-> +    # statesaver test overrides XDG_RUNTIME_DIR with a custom path that it creates, in an attempt to ensure correct permissions
-> +    # Ironically this causes a warning by Qt about the permissions being wrong (755 instead of 700), which the test suite treats as an error
-> +    # Fix by setting the directory permissions
-> +    sed -i \
-> +      -e '/setenv("XDG_RUNTIME_DIR", testRuntimeDir.toUtf8()/a QFile::setPermissions(testRuntimeDir.toUtf8(), QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ExeOwner);' \
-> +      tests/unit/statesaver/tst_statesaver.cpp
+> +    # lomiri-mobile rename comes from where? maybe distro-specific change, maybe they use a different Suru?
+> +    substituteInPlace tests/unit/visual/tst_imageprovider.11.qml \
+> +      --replace 'lomiri-mobile' 'ubuntu-mobile'
 
-Submitted, fetching patch now.
+Also submitted.
