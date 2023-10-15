@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ericdallo" <ericdallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] owncloud-client: 4.2.0 -> 5.0.0
-Date: Sun, 15 Oct 2023 21:31:48 +0000
-Message-ID: <259634.c1763509293@nixpkgs.nixlore.dev>
-In-Reply-To: <259634@nixpkgs.nixlore.dev>
-References: <259634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graalvm-oracle: init at 21
+Date: Sun, 15 Oct 2023 21:39:26 +0000
+Message-ID: <259639.c1763510998@nixpkgs.nixlore.dev>
+In-Reply-To: <259639@nixpkgs.nixlore.dev>
+References: <259639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259634#issuecomment-1763509293
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259639#issuecomment-1763510998
+X-GitHub-Login: ericdallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2764
+Is there anything missing @thiagokokada?
