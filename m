@@ -1,17 +1,27 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "hraban" <hraban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/cryptpad: init, cryptpad: init at 2024.6.0
-Date: Sun, 15 Oct 2023 11:16:15 +0000
-Message-ID: <251687.c1763357488@nixpkgs.nixlore.dev>
-In-Reply-To: <251687@nixpkgs.nixlore.dev>
-References: <251687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireguard-tools: bake wireguard-go in PATH on Darwin
+Date: Sun, 15 Oct 2023 15:03:58 +0000
+Message-ID: <251911.rc1359893910@nixpkgs.nixlore.dev>
+In-Reply-To: <251911.rc1306967925@nixpkgs.nixlore.dev>
+References: <251911@nixpkgs.nixlore.dev> <251911.rc1306967925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251687#issuecomment-1763357488
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251911#discussion_r1359893910
+X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If you don't have time either (let's say until the end of the year), let's just make this simple and proxy it all for now and I'll open a follow-up PR later™
+> diff --git a/pkgs/tools/networking/wireguard-tools/default.nix b/pkgs/tools/networking/wireguard-tools/default.nix
+> @@ -35,18 +36,27 @@ stdenv.mkDerivation rec {
+> [...]
+> +  postFixup =
+> +    let
+> +      # Which firewall and resolvconf implementations to use should be
+> +      # determined by the environment, we provide the "default" ones as
+> +      # fallback.
+> +      wrapProgramFlags = [
+> +        ''--suffix PATH : ${lib.makeBinPath (
+> +          [ wireguard-go ] ++
 
-Sounds good for now for me. (unfortunately always too many things to do…)
+Thanks @wegank
