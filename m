@@ -1,15 +1,15 @@
-From: "krlmlr" <krlmlr@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] igraph: drop failing test on darwin
-Date: Sun, 15 Oct 2023 21:59:10 +0000
-Message-ID: <258647.c1763515179@nixpkgs.nixlore.dev>
+Date: Sun, 15 Oct 2023 22:21:31 +0000
+Message-ID: <258647.c1763520074@nixpkgs.nixlore.dev>
 In-Reply-To: <258647@nixpkgs.nixlore.dev>
 References: <258647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258647#issuecomment-1763515179
-X-GitHub-Login: krlmlr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258647#issuecomment-1763520074
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This might be fixed in 14.1 Beta 3. How can I double-check with nix?
+The easiest and the cheapest way would be to shallow clone nixpkgs, undo the change of this PR, and `nix-build -A igraph`.
