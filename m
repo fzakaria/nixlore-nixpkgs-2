@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-music: use system electron
-Date: Sun, 15 Oct 2023 02:07:45 +0000
-Message-ID: <260995.c1763236753@nixpkgs.nixlore.dev>
-In-Reply-To: <260995@nixpkgs.nixlore.dev>
-References: <260995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] freecell-solver: migrate to by-name
+Date: Sun, 15 Oct 2023 02:08:29 +0000
+Message-ID: <260768.merged.1697335709@nixpkgs.nixlore.dev>
+In-Reply-To: <260768@nixpkgs.nixlore.dev>
+References: <260768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260995#issuecomment-1763236753
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260768
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1159
+Merged into master as 6a057c21bf1e88840ff8bec0717db9a4b173d08e.
