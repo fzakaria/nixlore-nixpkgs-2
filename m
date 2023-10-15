@@ -1,17 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] curl: fix infinite recursion in staging-next
-Date: Sun, 15 Oct 2023 11:38:27 +0000
-Message-ID: <260963.c1763362753@nixpkgs.nixlore.dev>
-In-Reply-To: <260963@nixpkgs.nixlore.dev>
-References: <260963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] scantailor-universal: init at 0.2.14
+Date: Sun, 15 Oct 2023 12:49:01 +0000
+Message-ID: <260983.rc1359872558@nixpkgs.nixlore.dev>
+In-Reply-To: <260983.patch.ec65f9cfd908@nixpkgs.nixlore.dev>
+References: <260983@nixpkgs.nixlore.dev> <260983.patch.ec65f9cfd908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260963#issuecomment-1763362753
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260983#discussion_r1359872558
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The recursion issue had been reverted/solved, so I think the main expected benefit of this PR should be in adding those frameworks, which supposedly fixes [some issues with macOS 14](https://github.com/curl/curl/issues/11893)?
+> diff --git a/pkgs/applications/graphics/scantailor/universal.nix b/pkgs/applications/graphics/scantailor/universal.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +
+> +  buildInputs = [ qtbase zlib libjpeg_turbo libpng libtiff boost libcanberra openjpeg ];
+> +  nativeBuildInputs = [ cmake wrapQtAppsHook qttools ];
+> +
+> +  meta = with lib; {
+> +      description = "Interactive post-processing tool for scanned pages";
+> +      homepage = "https://github.com/trufanov-nok/scantailor";
+> +      license = licenses.gpl3;
 
-Those issues were reported with 8.3.0 which we already had in nixpkgs master, so let's not be hasty here and keep the current `staging-next` iteration without this nontrivial change?  Hopefully it could get better review thanks to that.  (I expect it's still desirable to catch 23.11.)
+https://discourse.nixos.org/t/lib-licenses-gpl3-co-are-now-deprecated/8206
