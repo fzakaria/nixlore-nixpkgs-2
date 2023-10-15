@@ -1,19 +1,33 @@
-From: "mzabani" <mzabani@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_seahub_9.0.10_=E2=86=92_11.0.0?=
-Date: Sun, 15 Oct 2023 19:36:14 +0000
-Message-ID: <258719.c1763484342@nixpkgs.nixlore.dev>
-In-Reply-To: <258719@nixpkgs.nixlore.dev>
-References: <258719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/no-x-libs: fix build packages
+Date: Sun, 15 Oct 2023 20:58:17 +0000
+Message-ID: <258812.rc1359948974@nixpkgs.nixlore.dev>
+In-Reply-To: <258812.rc1346582198@nixpkgs.nixlore.dev>
+References: <258812@nixpkgs.nixlore.dev> <258812.rc1346582198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258719#issuecomment-1763484342
-X-GitHub-Login: mzabani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258812#discussion_r1359948974
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have a local branch that updates seafile-server and seahub to the latest, but it doesn't yet handle upgrading the local database. I'm also unsure I've covered every new python dependency, but it's at least got me to the point where it passes `nix-build -A nixosTests.seafile`, seahub working locally and I can upload a file.
+> diff --git a/pkgs/development/libraries/qt-5/modules/qtbase.nix b/pkgs/development/libraries/qt-5/modules/qtbase.nix
+> @@ -311,7 +311,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      ] ++ lib.optionals (mysqlSupport) [
+>        "-L" "${libmysqlclient}/lib"
+>        "-I" "${libmysqlclient}/include"
+> -    ] ++ lib.optional (qttranslations != null) [
+> +    ] ++ lib.optional (withQttranslation && (qttranslations != null)) [
 
-In case that amount of work helps maintainers, please let me know and I can push my branch somewhere or open a draft PR against nixpkgs.
+Error with this variant:
+```
+       error: cannot coerce null to a string
 
-EDIT: if maintainers find themselves too busy at this moment, I could put in some more time and try to work the database migration out by myself and get a PR out for review.
+       at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/mr-est/ofborg-evaluator-5/pkgs/development/libraries/qt-5/modules/qtbase.nix:316:26:
+
+          315|       # depends on x11
+          316|       "-translationdir" "${qttranslations}/translations"
+             |                          ^
+          317|     ]
+```
