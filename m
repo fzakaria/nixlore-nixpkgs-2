@@ -1,15 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "Schweber" <Schweber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nanopb: 0.4.6 -> 0.4.7
-Date: Tue, 10 Oct 2023 11:41:08 +0000
-Message-ID: <211895.closed.1696938068@nixpkgs.nixlore.dev>
-In-Reply-To: <211895@nixpkgs.nixlore.dev>
-References: <211895@nixpkgs.nixlore.dev>
+Subject: Re: kitty_mod+j not working with fish shell integration
+Date: Sun, 15 Oct 2023 06:24:33 +0000
+Message-ID: <211771.closed.1697351073@nixpkgs.nixlore.dev>
+In-Reply-To: <211771@nixpkgs.nixlore.dev>
+References: <211771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211895
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211771
+X-GitHub-Login: Schweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
