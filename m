@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lemminx: init at 0.17.1
-Date: Fri, 22 Sep 2023 15:42:24 +0000
-Message-ID: <132335.closed.1695397344@nixpkgs.nixlore.dev>
-In-Reply-To: <132335@nixpkgs.nixlore.dev>
-References: <132335@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 104: gradle-7.0: 1 advisory [7.5]
+Date: Sun, 15 Oct 2023 07:47:27 +0000
+Message-ID: <132128.c1763309395@nixpkgs.nixlore.dev>
+In-Reply-To: <132128@nixpkgs.nixlore.dev>
+References: <132128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132335
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132128#issuecomment-1763309395
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Fixed by #136230
