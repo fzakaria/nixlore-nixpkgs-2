@@ -1,27 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsForQt5.applet-window-appmenu: init at unstable-2022-06-27
-Date: Sat, 14 Oct 2023 23:12:28 +0000
-Message-ID: <259478.rc1359669841@nixpkgs.nixlore.dev>
-In-Reply-To: <259478.patch.0cd23f39223a@nixpkgs.nixlore.dev>
-References: <259478@nixpkgs.nixlore.dev> <259478.patch.0cd23f39223a@nixpkgs.nixlore.dev>
+Subject: Re: Firefox Speech Synthesis option should be enabled by default
+Date: Sun, 15 Oct 2023 20:31:39 +0000
+Message-ID: <259497.c1763496849@nixpkgs.nixlore.dev>
+In-Reply-To: <259497@nixpkgs.nixlore.dev>
+References: <259497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259478#discussion_r1359669841
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259497#issuecomment-1763496849
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/applet-window-appmenu/default.nix b/pkgs/development/libraries/applet-window-appmenu/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +, plasma-workspace
-> +, libSM
-> +, qtx11extras
-> +, kwindowsystem
-> +, libdbusmenu
-> +}:
-> +
-> +mkDerivation rec {
-
-Could you try using `stdenv.mkDerivation` here? #180841
+#261058 got closed.
