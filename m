@@ -1,32 +1,23 @@
-From: "auroraanna" <auroraanna@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audio-sharing: init at 0.2.2
-Date: Sun, 15 Oct 2023 21:07:48 +0000
-Message-ID: <259976.c1763504209@nixpkgs.nixlore.dev>
-In-Reply-To: <259976@nixpkgs.nixlore.dev>
-References: <259976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/vaultwarden: create backupDir using tmpfiles.d
+Date: Sun, 15 Oct 2023 21:40:07 +0000
+Message-ID: <259849.rc1359954673@nixpkgs.nixlore.dev>
+In-Reply-To: <259849.rc1359666136@nixpkgs.nixlore.dev>
+References: <259849@nixpkgs.nixlore.dev> <259849.rc1359666136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259976#issuecomment-1763504209
-X-GitHub-Login: auroraanna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259849#discussion_r1359954673
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The test works for me.
+> diff --git a/nixos/modules/services/security/vaultwarden/default.nix b/nixos/modules/services/security/vaultwarden/default.nix
+> @@ -235,6 +236,10 @@ in {
+>        };
+>        wantedBy = [ "multi-user.target" ];
+>      };
+> +
+> +    systemd.tmpfiles.rules = optional (cfg.backupDir != null) ''
 
-My audio config (excluding bluetooth stuff):
-```nix
-  hardware.pulseaudio.enable = false;
-
-  services.pipewire = {
-    enable = true;
-    audio.enable = true;
-    # Support alsa programs
-    alsa.enable = true;
-    alsa.support32Bit = true;
-    # Support pulseaudio programs
-    pulse.enable = true;
-    # Support JACK programs
-    jack.enable = true;
-  };
-```
+I think the only difference is that lib.optional returns an empty array on false which is sometimes not desired because it creates the attr path.
