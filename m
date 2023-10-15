@@ -1,29 +1,15 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obsidian: update desktop icon
-Date: Sun, 15 Oct 2023 20:00:38 +0000
-Message-ID: <260553.rc1359941278@nixpkgs.nixlore.dev>
-In-Reply-To: <260553.rc1355925371@nixpkgs.nixlore.dev>
-References: <260553@nixpkgs.nixlore.dev> <260553.rc1355925371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] peering-manager: 1.8.1 -> 1.8.2
+Date: Sun, 15 Oct 2023 20:01:05 +0000
+Message-ID: <260199.merged.1697400065@nixpkgs.nixlore.dev>
+In-Reply-To: <260199@nixpkgs.nixlore.dev>
+References: <260199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260553#discussion_r1359941278
-X-GitHub-Login: MikaelFangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260199
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/obsidian/default.nix b/pkgs/applications/misc/obsidian/default.nix
-> @@ -29,8 +29,8 @@ let
->    };
->  
->    icon = fetchurl {
-> -    url = "https://obsidian.md/images/obsidian-logo-gradient.svg";
-> -    hash = "sha256-EZsBuWyZ9zYJh0LDKfRAMTtnY70q6iLK/ggXlplDEoA=";
-> +    url = "https://forum.obsidian.md/uploads/default/original/3X/9/f/9f1b5b46aed533f5386cf276ab2cdce48cbd2e25.png";
-> +    hash = "sha256-GujZZXexbv7aYCzZ7uRvX1uhOQ7vU9+SaGc4ht0qzhI=";
-
-Thanks for being patient. Again, great idea, but to quote the [README.md](https://github.com/flathub/md.obsidian.Obsidian/blob/master/README.md?plain=1#L4C8-L4C8)
-
-> This distribution is not officially supported by the Obsidian team.
-
-Maybe I'm being a bit picky, but I think the icon should come from an official source AND from a stable link.
+Merged into master as 3488f86bafdce82700231f4b89bd51193dff07e5.
