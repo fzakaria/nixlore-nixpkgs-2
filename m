@@ -1,17 +1,15 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-runner: 2.309.0 -> 2.310.2
-Date: Sun, 15 Oct 2023 14:14:20 +0000
-Message-ID: <260314.r1678801858@nixpkgs.nixlore.dev>
-In-Reply-To: <260314@nixpkgs.nixlore.dev>
-References: <260314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.sentry-sdk: 1.31.0 -> 1.32.0
+Date: Sun, 15 Oct 2023 14:24:03 +0000
+Message-ID: <260511.merged.1697379843@nixpkgs.nixlore.dev>
+In-Reply-To: <260511@nixpkgs.nixlore.dev>
+References: <260511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260314#pullrequestreview-1678801858
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260511
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: veehaitch <veehaitch@users.noreply.github.com>
+Merged into master as 12bdeb01ff9e2d3917e6a44037ed7df6e6c3df9d.
