@@ -1,17 +1,27 @@
 From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gama: refactor
-Date: Sun, 15 Oct 2023 09:25:17 +0000
-Message-ID: <260146.rc1359841041@nixpkgs.nixlore.dev>
-In-Reply-To: <260146.rc1359838104@nixpkgs.nixlore.dev>
-References: <260146@nixpkgs.nixlore.dev> <260146.rc1359838104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] csh: init at 20230828
+Date: Sun, 15 Oct 2023 09:27:28 +0000
+Message-ID: <260470.rc1359841380@nixpkgs.nixlore.dev>
+In-Reply-To: <260470.rc1359801828@nixpkgs.nixlore.dev>
+References: <260470@nixpkgs.nixlore.dev> <260470.rc1359801828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260146#discussion_r1359841041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260470#discussion_r1359841380
 X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ga/gama/result.yaml b/pkgs/by-name/ga/gama/result.yaml
+> diff --git a/pkgs/by-name/cs/csh/package.nix b/pkgs/by-name/cs/csh/package.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +      maintainers = [maintainers.cafkafk];
+> +      mainProgram = "csh";
+> +      platforms = ["aarch64-linux" "x86_64-linux"];
+> +    };
+> +
+> +    passthru = {
+> +      shellPath = "/bin/csh";
+> +    };
 
-And looking at the actual result of it more closely, it seems like gama doesn't support yaml input actually, I'll have to rethink how I do this a little
+It's probably most interesting to have around for very dated legacy software, peculiar bsd scritps and historical appreciation really, I don't think there's any reason to use csh over tcsh for any *serious* program written nowadays.
