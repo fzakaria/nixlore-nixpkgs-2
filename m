@@ -1,15 +1,295 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lunar-client: wayland support
-Date: Sun, 15 Oct 2023 04:20:04 +0000
-Message-ID: <257645.merged.1697343604@nixpkgs.nixlore.dev>
-In-Reply-To: <257645@nixpkgs.nixlore.dev>
-References: <257645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.netaddr: 0.8.0 -> 0.9.0
+Date: Sun, 15 Oct 2023 07:13:54 +0000
+Message-ID: <257703.c1763301398@nixpkgs.nixlore.dev>
+In-Reply-To: <257703@nixpkgs.nixlore.dev>
+References: <257703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257645
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257703#issuecomment-1763301398
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 129176b48e55deb5f1c817013822dfb337b7ea8a.
+Result of `nixpkgs-review pr 257703` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  47 packages marked as broken and skipped:
+
+- libvmi
+- linuxKernel.packages.linux_6_4.bcc
+- linuxKernel.packages.linux_6_4.bpftrace
+- linuxKernel.packages.linux_6_4.oci-seccomp-bpf-hook
+- linuxKernel.packages.linux_6_4.system76-scheduler
+- linuxKernel.packages.linux_6_4_hardened.bcc
+- linuxKernel.packages.linux_6_4_hardened.bpftrace
+- linuxKernel.packages.linux_6_4_hardened.oci-seccomp-bpf-hook
+- linuxKernel.packages.linux_6_4_hardened.system76-scheduler
+- linuxPackages_6_4_hardened.bcc
+- linuxPackages_6_4_hardened.bpftrace
+- linuxPackages_6_4_hardened.oci-seccomp-bpf-hook
+- linuxPackages_6_4_hardened.system76-scheduler
+- netbox_3_5
+- python310Packages.oslo-db
+- python310Packages.oslo-db.dist
+- python310Packages.subunit2sql
+- python310Packages.subunit2sql.dist
+- python311Packages.oslo-db
+- python311Packages.oslo-db.dist
+- python311Packages.subunit2sql
+- python311Packages.subunit2sql.dist
+- qemu_xen
+- qemu_xen-light
+- qemu_xen-light.debug
+- qemu_xen-light.ga
+- qemu_xen.debug
+- qemu_xen.ga
+- qemu_xen_4_15
+- qemu_xen_4_15-light
+- qemu_xen_4_15-light.debug
+- qemu_xen_4_15-light.ga
+- qemu_xen_4_15.debug
+- qemu_xen_4_15.ga
+- qubes-core-vchan-xen
+- xen
+- xen-light
+- xen-slim
+- xenPackages.xen-light
+- xenPackages.xen-slim
+- xenPackages.xen-vanilla
+- xenPackages.xen_4_15-light
+- xenPackages.xen_4_15-slim
+- xenPackages.xen_4_15-vanilla
+- xen_4_15
+- xen_4_15-light
+- xen_4_15-slim
+
+  8 packages failed to build:
+
+- octoprint
+- octoprint.dist
+- privacyidea
+- privacyidea.dist
+- python310Packages.ansible-kernel
+- python310Packages.ansible-kernel.dist
+- python310Packages.ansible-runner
+- python310Packages.ansible-runner.dist
+
+  216 packages built:
+
+- ansible (ansible_2_15 ,python310Packages.ansible-core)
+- ansible-later
+- ansible-later.dist
+- ansible-lint
+- ansible-lint.dist
+- ansible.dist (ansible_2_15.dist ,python310Packages.ansible-core.dist)
+- ansible_2_13
+- ansible_2_13.dist
+- ansible_2_14
+- ansible_2_14.dist
+- bcc (linuxKernel.packages.hardkernel_4_14.bcc ,linuxKernel.packages.linux_4_14.bcc ,linuxKernel.packages.linux_4_14_hardened.bcc ,linuxKernel.packages.linux_4_19.bcc ,linuxKernel.packages.linux_4_19_hardened.bcc ,linuxKernel.packages.linux_5_10.bcc ,linuxKernel.packages.linux_5_10_hardened.bcc ,linuxKernel.packages.linux_5_15.bcc ,linuxKernel.packages.linux_5_15_hardened.bcc ,linuxKernel.packages.linux_5_4.bcc ,linuxKernel.packages.linux_5_4_hardened.bcc ,linuxKernel.packages.linux_6_1.bcc ,linuxKernel.packages.linux_6_1_hardened.bcc ,linuxKernel.packages.linux_6_5.bcc ,linuxKernel.packages.linux_6_5_hardened.bcc ,linuxKernel.packages.linux_hardened.bcc ,linuxKernel.packages.linux_latest_libre.bcc ,linuxKernel.packages.linux_libre.bcc ,linuxKernel.packages.linux_lqx.bcc ,linuxKernel.packages.linux_testing_bcachefs.bcc ,linuxKernel.packages.linux_xanmod.bcc ,linuxKernel.packages.linux_xanmod_latest.bcc ,linuxKernel.packages.linux_xanmod_stable.bcc ,linuxKernel.packages.linux_zen.bcc ,linuxPackages-libre.bcc ,linuxPackages.bcc ,linuxPackages_4_14_hardened.bcc ,linuxPackages_4_19_hardened.bcc ,linuxPackages_5_10_hardened.bcc ,linuxPackages_5_15_hardened.bcc ,linuxPackages_5_4_hardened.bcc ,linuxPackages_6_1_hardened.bcc ,linuxPackages_6_5_hardened.bcc ,linuxPackages_hardened.bcc ,linuxPackages_hardkernel_latest.bcc ,linuxPackages_latest-libre.bcc ,linuxPackages_latest.bcc ,linuxPackages_lqx.bcc ,linuxPackages_testing_bcachefs.bcc ,linuxPackages_xanmod.bcc ,linuxPackages_xanmod_latest.bcc ,linuxPackages_xanmod_stable.bcc ,linuxPackages_zen.bcc)
+- bcc.man (linuxKernel.packages.hardkernel_4_14.bcc.man ,linuxKernel.packages.linux_4_14.bcc.man ,linuxKernel.packages.linux_4_14_hardened.bcc.man ,linuxKernel.packages.linux_4_19.bcc.man ,linuxKernel.packages.linux_4_19_hardened.bcc.man ,linuxKernel.packages.linux_5_10.bcc.man ,linuxKernel.packages.linux_5_10_hardened.bcc.man ,linuxKernel.packages.linux_5_15.bcc.man ,linuxKernel.packages.linux_5_15_hardened.bcc.man ,linuxKernel.packages.linux_5_4.bcc.man ,linuxKernel.packages.linux_5_4_hardened.bcc.man ,linuxKernel.packages.linux_6_1.bcc.man ,linuxKernel.packages.linux_6_1_hardened.bcc.man ,linuxKernel.packages.linux_6_5.bcc.man ,linuxKernel.packages.linux_6_5_hardened.bcc.man ,linuxKernel.packages.linux_hardened.bcc.man ,linuxKernel.packages.linux_latest_libre.bcc.man ,linuxKernel.packages.linux_libre.bcc.man ,linuxKernel.packages.linux_lqx.bcc.man ,linuxKernel.packages.linux_testing_bcachefs.bcc.man ,linuxKernel.packages.linux_xanmod.bcc.man ,linuxKernel.packages.linux_xanmod_latest.bcc.man ,linuxKernel.packages.linux_xanmod_stable.bcc.man ,linuxKernel.packages.linux_zen.bcc.man ,linuxPackages-libre.bcc.man ,linuxPackages.bcc.man ,linuxPackages_4_14_hardened.bcc.man ,linuxPackages_4_19_hardened.bcc.man ,linuxPackages_5_10_hardened.bcc.man ,linuxPackages_5_15_hardened.bcc.man ,linuxPackages_5_4_hardened.bcc.man ,linuxPackages_6_1_hardened.bcc.man ,linuxPackages_6_5_hardened.bcc.man ,linuxPackages_hardened.bcc.man ,linuxPackages_hardkernel_latest.bcc.man ,linuxPackages_latest-libre.bcc.man ,linuxPackages_latest.bcc.man ,linuxPackages_lqx.bcc.man ,linuxPackages_testing_bcachefs.bcc.man ,linuxPackages_xanmod.bcc.man ,linuxPackages_xanmod_latest.bcc.man ,linuxPackages_xanmod_stable.bcc.man ,linuxPackages_zen.bcc.man)
+- bpftrace (linuxKernel.packages.hardkernel_4_14.bpftrace ,linuxKernel.packages.linux_4_14.bpftrace ,linuxKernel.packages.linux_4_14_hardened.bpftrace ,linuxKernel.packages.linux_4_19.bpftrace ,linuxKernel.packages.linux_4_19_hardened.bpftrace ,linuxKernel.packages.linux_5_10.bpftrace ,linuxKernel.packages.linux_5_10_hardened.bpftrace ,linuxKernel.packages.linux_5_15.bpftrace ,linuxKernel.packages.linux_5_15_hardened.bpftrace ,linuxKernel.packages.linux_5_4.bpftrace ,linuxKernel.packages.linux_5_4_hardened.bpftrace ,linuxKernel.packages.linux_6_1.bpftrace ,linuxKernel.packages.linux_6_1_hardened.bpftrace ,linuxKernel.packages.linux_6_5.bpftrace ,linuxKernel.packages.linux_6_5_hardened.bpftrace ,linuxKernel.packages.linux_hardened.bpftrace ,linuxKernel.packages.linux_latest_libre.bpftrace ,linuxKernel.packages.linux_libre.bpftrace ,linuxKernel.packages.linux_lqx.bpftrace ,linuxKernel.packages.linux_testing_bcachefs.bpftrace ,linuxKernel.packages.linux_xanmod.bpftrace ,linuxKernel.packages.linux_xanmod_latest.bpftrace ,linuxKernel.packages.linux_xanmod_stable.bpftrace ,linuxKernel.packages.linux_zen.bpftrace ,linuxPackages-libre.bpftrace ,linuxPackages.bpftrace ,linuxPackages_4_14_hardened.bpftrace ,linuxPackages_4_19_hardened.bpftrace ,linuxPackages_5_10_hardened.bpftrace ,linuxPackages_5_15_hardened.bpftrace ,linuxPackages_5_4_hardened.bpftrace ,linuxPackages_6_1_hardened.bpftrace ,linuxPackages_6_5_hardened.bpftrace ,linuxPackages_hardened.bpftrace ,linuxPackages_hardkernel_latest.bpftrace ,linuxPackages_latest-libre.bpftrace ,linuxPackages_latest.bpftrace ,linuxPackages_lqx.bpftrace ,linuxPackages_testing_bcachefs.bpftrace ,linuxPackages_xanmod.bpftrace ,linuxPackages_xanmod_latest.bpftrace ,linuxPackages_xanmod_stable.bpftrace ,linuxPackages_zen.bpftrace)
+- bpftrace.man (linuxKernel.packages.hardkernel_4_14.bpftrace.man ,linuxKernel.packages.linux_4_14.bpftrace.man ,linuxKernel.packages.linux_4_14_hardened.bpftrace.man ,linuxKernel.packages.linux_4_19.bpftrace.man ,linuxKernel.packages.linux_4_19_hardened.bpftrace.man ,linuxKernel.packages.linux_5_10.bpftrace.man ,linuxKernel.packages.linux_5_10_hardened.bpftrace.man ,linuxKernel.packages.linux_5_15.bpftrace.man ,linuxKernel.packages.linux_5_15_hardened.bpftrace.man ,linuxKernel.packages.linux_5_4.bpftrace.man ,linuxKernel.packages.linux_5_4_hardened.bpftrace.man ,linuxKernel.packages.linux_6_1.bpftrace.man ,linuxKernel.packages.linux_6_1_hardened.bpftrace.man ,linuxKernel.packages.linux_6_5.bpftrace.man ,linuxKernel.packages.linux_6_5_hardened.bpftrace.man ,linuxKernel.packages.linux_hardened.bpftrace.man ,linuxKernel.packages.linux_latest_libre.bpftrace.man ,linuxKernel.packages.linux_libre.bpftrace.man ,linuxKernel.packages.linux_lqx.bpftrace.man ,linuxKernel.packages.linux_testing_bcachefs.bpftrace.man ,linuxKernel.packages.linux_xanmod.bpftrace.man ,linuxKernel.packages.linux_xanmod_latest.bpftrace.man ,linuxKernel.packages.linux_xanmod_stable.bpftrace.man ,linuxKernel.packages.linux_zen.bpftrace.man ,linuxPackages-libre.bpftrace.man ,linuxPackages.bpftrace.man ,linuxPackages_4_14_hardened.bpftrace.man ,linuxPackages_4_19_hardened.bpftrace.man ,linuxPackages_5_10_hardened.bpftrace.man ,linuxPackages_5_15_hardened.bpftrace.man ,linuxPackages_5_4_hardened.bpftrace.man ,linuxPackages_6_1_hardened.bpftrace.man ,linuxPackages_6_5_hardened.bpftrace.man ,linuxPackages_hardened.bpftrace.man ,linuxPackages_hardkernel_latest.bpftrace.man ,linuxPackages_latest-libre.bpftrace.man ,linuxPackages_latest.bpftrace.man ,linuxPackages_lqx.bpftrace.man ,linuxPackages_testing_bcachefs.bpftrace.man ,linuxPackages_xanmod.bpftrace.man ,linuxPackages_xanmod_latest.bpftrace.man ,linuxPackages_xanmod_stable.bpftrace.man ,linuxPackages_zen.bpftrace.man)
+- crackmapexec
+- crackmapexec.dist
+- das
+- das.dist
+- dnsrecon
+- dnsrecon.dist
+- evillimiter
+- evillimiter.dist
+- freeipa
+- glanceclient (python310Packages.python-glanceclient)
+- glanceclient.dist (python310Packages.python-glanceclient.dist)
+- heatclient (python310Packages.python-heatclient)
+- heatclient.dist (python310Packages.python-heatclient.dist)
+- ironicclient (python310Packages.python-ironicclient)
+- ironicclient.dist (python310Packages.python-ironicclient.dist)
+- kargo
+- kargo.dist
+- kube-hunter
+- kube-hunter.dist
+- oci-seccomp-bpf-hook (linuxPackages.oci-seccomp-bpf-hook)
+- oci-seccomp-bpf-hook.man (linuxPackages.oci-seccomp-bpf-hook.man)
+- linuxPackages.system76-scheduler (linuxPackages-libre.system76-scheduler ,linuxPackages_4_14_hardened.system76-scheduler ,linuxPackages_4_19_hardened.system76-scheduler ,linuxPackages_5_10_hardened.system76-scheduler ,linuxPackages_5_15_hardened.system76-scheduler ,linuxPackages_5_4_hardened.system76-scheduler ,linuxPackages_6_1_hardened.system76-scheduler ,linuxPackages_6_5_hardened.system76-scheduler ,linuxPackages_hardened.system76-scheduler ,linuxPackages_hardkernel_latest.system76-scheduler ,linuxPackages_latest-libre.system76-scheduler ,linuxPackages_latest.system76-scheduler ,linuxPackages_lqx.system76-scheduler ,linuxPackages_testing_bcachefs.system76-scheduler ,linuxPackages_xanmod.system76-scheduler ,linuxPackages_xanmod_latest.system76-scheduler ,linuxPackages_xanmod_stable.system76-scheduler ,linuxPackages_zen.system76-scheduler)
+- manilaclient (python310Packages.python-manilaclient)
+- manilaclient.dist (python310Packages.python-manilaclient.dist)
+- matrix-synapse
+- matrix-synapse-plugins.matrix-synapse-ldap3
+- matrix-synapse-plugins.matrix-synapse-ldap3.dist
+- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
+- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam.dist
+- matrix-synapse-plugins.matrix-synapse-s3-storage-provider
+- matrix-synapse-plugins.matrix-synapse-s3-storage-provider.dist
+- matrix-synapse-plugins.matrix-synapse-shared-secret-auth
+- matrix-synapse-plugins.matrix-synapse-shared-secret-auth.dist
+- matrix-synapse-unwrapped
+- matrix-synapse-unwrapped.dist
+- molecule (python310Packages.molecule)
+- molecule.dist (python310Packages.molecule.dist)
+- napalm
+- napalm.dist
+- netbox (netbox_3_6)
+- openstackclient (python310Packages.python-openstackclient)
+- openstackclient.dist (python310Packages.python-openstackclient.dist)
+- openvswitch
+- openvswitch-lts
+- openvswitch-lts.man
+- openvswitch.man
+- peering-manager
+- picosnitch
+- picosnitch.dist
+- pipework
+- python310Packages.ansible
+- python310Packages.ansible-compat
+- python310Packages.ansible-compat.dist
+- python310Packages.ansible-vault-rw
+- python310Packages.ansible-vault-rw.dist
+- python310Packages.ansible.dist
+- python310Packages.django-postgresql-netfields
+- python310Packages.django-postgresql-netfields.dist
+- python310Packages.fiblary3-fork
+- python310Packages.fiblary3-fork.dist
+- python310Packages.ipfshttpclient
+- python310Packages.ipfshttpclient.dist
+- python310Packages.junos-eznc
+- python310Packages.junos-eznc.dist
+- python310Packages.keystoneauth1
+- python310Packages.keystoneauth1.dist
+- python310Packages.lsassy
+- python310Packages.lsassy.dist
+- python310Packages.napalm
+- python310Packages.napalm-hp-procurve
+- python310Packages.napalm-hp-procurve.dist
+- python310Packages.napalm.dist
+- python310Packages.netaddr
+- python310Packages.netaddr.dist
+- python310Packages.netutils
+- python310Packages.netutils.dist
+- python310Packages.niko-home-control
+- python310Packages.niko-home-control.dist
+- python310Packages.openstacksdk
+- python310Packages.openstacksdk.dist
+- python310Packages.osc-lib
+- python310Packages.osc-lib.dist
+- python310Packages.oslo-concurrency
+- python310Packages.oslo-concurrency.dist
+- python310Packages.oslo-config
+- python310Packages.oslo-config.dist
+- python310Packages.oslo-log
+- python310Packages.oslo-log.dist
+- python310Packages.oslo-serialization
+- python310Packages.oslo-serialization.dist
+- python310Packages.oslo-utils
+- python310Packages.oslo-utils.dist
+- python310Packages.py-multiaddr
+- python310Packages.py-multiaddr.dist
+- python310Packages.pyeapi
+- python310Packages.pyeapi.dist
+- python310Packages.pyrad
+- python310Packages.pyrad.dist
+- python310Packages.pytest-ansible
+- python310Packages.pytest-ansible.dist
+- python310Packages.pytest-testinfra
+- python310Packages.pytest-testinfra.dist
+- python310Packages.python-cinderclient
+- python310Packages.python-cinderclient.dist
+- python310Packages.python-keystoneclient
+- python310Packages.python-keystoneclient.dist
+- python310Packages.python-novaclient
+- python310Packages.python-novaclient.dist
+- swiftclient (python310Packages.python-swiftclient)
+- swiftclient.dist (python310Packages.python-swiftclient.dist)
+- python310Packages.tempest
+- python310Packages.tempest.dist
+- wfuzz (python310Packages.wfuzz)
+- wfuzz.dist (python310Packages.wfuzz.dist)
+- python311Packages.ansible
+- python311Packages.ansible-compat
+- python311Packages.ansible-compat.dist
+- python311Packages.ansible-core
+- python311Packages.ansible-core.dist
+- python311Packages.ansible-kernel
+- python311Packages.ansible-kernel.dist
+- python311Packages.ansible-runner
+- python311Packages.ansible-runner.dist
+- python311Packages.ansible-vault-rw
+- python311Packages.ansible-vault-rw.dist
+- python311Packages.ansible.dist
+- python311Packages.django-postgresql-netfields
+- python311Packages.django-postgresql-netfields.dist
+- python311Packages.fiblary3-fork
+- python311Packages.fiblary3-fork.dist
+- python311Packages.ipfshttpclient
+- python311Packages.ipfshttpclient.dist
+- python311Packages.junos-eznc
+- python311Packages.junos-eznc.dist
+- python311Packages.keystoneauth1
+- python311Packages.keystoneauth1.dist
+- python311Packages.lsassy
+- python311Packages.lsassy.dist
+- python311Packages.molecule
+- python311Packages.molecule.dist
+- python311Packages.napalm
+- python311Packages.napalm-hp-procurve
+- python311Packages.napalm-hp-procurve.dist
+- python311Packages.napalm.dist
+- python311Packages.netaddr
+- python311Packages.netaddr.dist
+- python311Packages.netutils
+- python311Packages.netutils.dist
+- python311Packages.niko-home-control
+- python311Packages.niko-home-control.dist
+- python311Packages.openstacksdk
+- python311Packages.openstacksdk.dist
+- python311Packages.osc-lib
+- python311Packages.osc-lib.dist
+- python311Packages.oslo-concurrency
+- python311Packages.oslo-concurrency.dist
+- python311Packages.oslo-config
+- python311Packages.oslo-config.dist
+- python311Packages.oslo-log
+- python311Packages.oslo-log.dist
+- python311Packages.oslo-serialization
+- python311Packages.oslo-serialization.dist
+- python311Packages.oslo-utils
+- python311Packages.oslo-utils.dist
+- python311Packages.py-multiaddr
+- python311Packages.py-multiaddr.dist
+- python311Packages.pyeapi
+- python311Packages.pyeapi.dist
+- python311Packages.pyrad
+- python311Packages.pyrad.dist
+- python311Packages.pytest-ansible
+- python311Packages.pytest-ansible.dist
+- python311Packages.pytest-testinfra
+- python311Packages.pytest-testinfra.dist
+- python311Packages.python-cinderclient
+- python311Packages.python-cinderclient.dist
+- python311Packages.python-glanceclient
+- python311Packages.python-glanceclient.dist
+- python311Packages.python-heatclient
+- python311Packages.python-heatclient.dist
+- python311Packages.python-ironicclient
+- python311Packages.python-ironicclient.dist
+- python311Packages.python-keystoneclient
+- python311Packages.python-keystoneclient.dist
+- python311Packages.python-manilaclient
+- python311Packages.python-manilaclient.dist
+- python311Packages.python-novaclient
+- python311Packages.python-novaclient.dist
+- python311Packages.python-openstackclient
+- python311Packages.python-openstackclient.dist
+- python311Packages.python-swiftclient
+- python311Packages.python-swiftclient.dist
+- python311Packages.tempest
+- python311Packages.tempest.dist
+- python311Packages.wfuzz
+- python311Packages.wfuzz.dist
+- sockdump
+- terraform-compliance
+- terraform-compliance.dist
+- theharvester
+- theharvester.dist
+- whatip
