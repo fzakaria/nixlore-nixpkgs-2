@@ -1,23 +1,26 @@
-From: "lunik1" <lunik1@users.noreply.github.com>
+From: "AdrieVanDijk" <AdrieVanDijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Racket FFI can't find external libraries
-Date: Fri, 13 Oct 2023 09:17:20 +0000
-Message-ID: <209660.c1761191971@nixpkgs.nixlore.dev>
-In-Reply-To: <209660@nixpkgs.nixlore.dev>
-References: <209660@nixpkgs.nixlore.dev>
+Subject: Re: Mlt glaxnimate missing from Kdenlive
+Date: Sun, 15 Oct 2023 16:28:58 +0000
+Message-ID: <209923.c1763440170@nixpkgs.nixlore.dev>
+In-Reply-To: <209923@nixpkgs.nixlore.dev>
+References: <209923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209660#issuecomment-1761191971
-X-GitHub-Login: lunik1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209923#issuecomment-1763440170
+X-GitHub-Login: AdrieVanDijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was having issues with racket language server on macOS crashing because it was unable to find X11 libraries. Replacing `--enable-xonx` with `--enable-prefix` fixed it.
+> @lcuevastodoit said:
+> 
+> > You can install glaxnimate via snap using snap at the same time
+> > `snap install glaxnimate`
+> 
+> Negative ghostrider.
+> 
+> Ubuntu 22.04 snap installed kdenlive (23.04.3)
+> 
+> When it starts up, it throws the same "missing glaxnimate" as the OP (only mine is in English). Aborted, snap installed glaxnimate, same error.
 
-Here's the error message:
-```
-Process racket-langserver stderr finished
-ffi-lib: could not load foreign library
-  path: libX11.6.dylib
-  system error: dlopen(libX11.6.dylib, 0x0006): tried: '/nix/store/wh9b3qchfz22ar7gjraza7fkj6nqxnw0-cairo-1.16.0/lib/libX11.6.dylib' (no such file), [snip]
-```
+After installing the glaxnimate snap, I entered '/usr/bin/snap' as path for 'Animation editing' in the 'Default Apps' tab, (see 'Possible fix' from the OP) and then the error message did not appear anymore.
