@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "necauqua" <necauqua@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: postgresql_15 requires granting permissions on schema public, ensureUsers insufficient
-Date: Sun, 10 Sep 2023 22:43:33 +0000
-Message-ID: <216989.c1712960425@nixpkgs.nixlore.dev>
-In-Reply-To: <216989@nixpkgs.nixlore.dev>
-References: <216989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] starsector: fix the icon symlink
+Date: Sun, 15 Oct 2023 20:21:58 +0000
+Message-ID: <216917.c1763494868@nixpkgs.nixlore.dev>
+In-Reply-To: <216917@nixpkgs.nixlore.dev>
+References: <216917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216989#issuecomment-1712960425
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216917#issuecomment-1763494868
+X-GitHub-Login: necauqua
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/nextcloud-does-not-start-anymore/32891/3
+Hey @bbigras, this is still relevant, there's no desktop icon :upside_down_face:
+Also `0.96a-RC10` was released since, could also update
