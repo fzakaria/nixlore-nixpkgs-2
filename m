@@ -1,15 +1,15 @@
-From: "EsAu79p" <EsAu79p@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unsilence: init at 1.0.9
-Date: Sun, 15 Oct 2023 10:01:34 +0000
-Message-ID: <258179.c1763340906@nixpkgs.nixlore.dev>
-In-Reply-To: <258179@nixpkgs.nixlore.dev>
-References: <258179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] awscli: 1.29.9 -> 1.29.57
+Date: Sun, 15 Oct 2023 17:53:54 +0000
+Message-ID: <258389.merged.1697392434@nixpkgs.nixlore.dev>
+In-Reply-To: <258389@nixpkgs.nixlore.dev>
+References: <258389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258179#issuecomment-1763340906
-X-GitHub-Login: EsAu79p
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258389
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have moved it to pkgs/by-name and it still works when I build locally.
+Merged into staging as c25fcec7324616ae2cd0825b53e2deff6a557314.
