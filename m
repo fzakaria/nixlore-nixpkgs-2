@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nomeata" <nomeata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains: add support for plugins on darwin
-Date: Fri, 13 Oct 2023 22:37:02 +0000
-Message-ID: <242562.closed.1697236622@nixpkgs.nixlore.dev>
-In-Reply-To: <242562@nixpkgs.nixlore.dev>
-References: <242562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.cabal-plan-bounds: Unbreak, add myself as maintainer
+Date: Sun, 15 Oct 2023 19:21:14 +0000
+Message-ID: <242609.c1763480901@nixpkgs.nixlore.dev>
+In-Reply-To: <242609@nixpkgs.nixlore.dev>
+References: <242609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242562
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242609#issuecomment-1763480901
+X-GitHub-Login: nomeata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+New attempt at https://github.com/NixOS/nixpkgs/pull/261261
