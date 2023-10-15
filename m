@@ -1,27 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] csh: init at 20230828
-Date: Sun, 15 Oct 2023 09:16:21 +0000
-Message-ID: <260470.rc1359839524@nixpkgs.nixlore.dev>
-In-Reply-To: <260470.rc1359801828@nixpkgs.nixlore.dev>
-References: <260470@nixpkgs.nixlore.dev> <260470.rc1359801828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gama: refactor
+Date: Sun, 15 Oct 2023 09:17:58 +0000
+Message-ID: <260146.rc1359839820@nixpkgs.nixlore.dev>
+In-Reply-To: <260146.rc1359838104@nixpkgs.nixlore.dev>
+References: <260146@nixpkgs.nixlore.dev> <260146.rc1359838104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260470#discussion_r1359839524
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260146#discussion_r1359839820
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cs/csh/package.nix b/pkgs/by-name/cs/csh/package.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +      maintainers = [maintainers.cafkafk];
-> +      mainProgram = "csh";
-> +      platforms = ["aarch64-linux" "x86_64-linux"];
-> +    };
-> +
-> +    passthru = {
-> +      shellPath = "/bin/csh";
-> +    };
+> diff --git a/pkgs/by-name/ga/gama/result.yaml b/pkgs/by-name/ga/gama/result.yaml
 
-Is there any benefit to csh over tcsh which we build from source instead of using a binary
+Confusingly, `gama-local` outputs `xml` when you input `yaml`, I'll change the name of the result file to make that more obvious.
