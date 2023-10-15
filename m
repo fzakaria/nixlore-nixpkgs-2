@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libayatana-indicator: 0.9.3 -> 0.9.4
-Date: Sun, 15 Oct 2023 02:05:50 +0000
-Message-ID: <261039.merged.1697335550@nixpkgs.nixlore.dev>
-In-Reply-To: <261039@nixpkgs.nixlore.dev>
-References: <261039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] youtube-music: use system electron
+Date: Sun, 15 Oct 2023 02:07:45 +0000
+Message-ID: <260995.c1763236753@nixpkgs.nixlore.dev>
+In-Reply-To: <260995@nixpkgs.nixlore.dev>
+References: <260995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261039
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260995#issuecomment-1763236753
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7764d1cbaf123bf0392b5c7bf7972f3697973fe2.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1159
