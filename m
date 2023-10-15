@@ -1,15 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: Formally deprecate `boot.loader.raspberryPi`
-Date: Sat, 14 Oct 2023 12:22:31 +0000
-Message-ID: <241534.c1762857907@nixpkgs.nixlore.dev>
-In-Reply-To: <241534@nixpkgs.nixlore.dev>
-References: <241534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cups-brother-hl2260d: init at 3.2.0-1
+Date: Sun, 15 Oct 2023 21:36:25 +0000
+Message-ID: <241283.merged.1697405785@nixpkgs.nixlore.dev>
+In-Reply-To: <241283@nixpkgs.nixlore.dev>
+References: <241283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241534#issuecomment-1762857907
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241283
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've tried to migrate from `boot.loader.raspberryPi` to `boot.loader.generic-extlinux-compatible` (via the Raspberry Pi 4 module in `nixos-hardware`). I think I've got the dtparams -> device tree overlay solved, but it looks like the system keeps booting into the last generation that uses `boot.loader.raspberryPi`; what is the migration path here? I do see new entries in `/boot/extlinux/extlinux.conf`, and also the old ones from a couple of days ago before I made the aforementioned changes. This is all a bit of a pain.
+Merged into master as e2246cd1c791c227ae93d3a82cd4bce8e685cae6.
