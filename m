@@ -1,27 +1,15 @@
 From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ember-cli: init at 5.3.0
-Date: Sun, 15 Oct 2023 01:28:56 +0000
-Message-ID: <260990.rc1359697304@nixpkgs.nixlore.dev>
-In-Reply-To: <260990.rc1359695511@nixpkgs.nixlore.dev>
-References: <260990@nixpkgs.nixlore.dev> <260990.rc1359695511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xvfb-run: only set fontconfig if not specified
+Date: Sun, 15 Oct 2023 01:30:48 +0000
+Message-ID: <260841.c1763228706@nixpkgs.nixlore.dev>
+In-Reply-To: <260841@nixpkgs.nixlore.dev>
+References: <260841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260990#discussion_r1359697304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260841#issuecomment-1763228706
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/em/ember-cli/package.nix b/pkgs/by-name/em/ember-cli/package.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +, fetchYarnDeps
-> +}:
-> +
-> +let
-> +  pname = "ember-cli";
-> +  version = "5.3.0";
-> +in
-> +mkYarnPackage rec {
-
-alternatively, `src` can be moved into the `let` block, then we can remove `rec`.
+@ofborg build xvfb-run
