@@ -1,15 +1,15 @@
-From: "iavael" <iavael@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nfs4-acl-tools: init at 0.3.7
-Date: Sun, 01 Oct 2023 00:41:19 +0000
-Message-ID: <176132.c1741896885@nixpkgs.nixlore.dev>
-In-Reply-To: <176132@nixpkgs.nixlore.dev>
-References: <176132@nixpkgs.nixlore.dev>
+Subject: Re: iBus does not work in Discord on 22.05
+Date: Sun, 15 Oct 2023 08:18:01 +0000
+Message-ID: <176188.c1763315643@nixpkgs.nixlore.dev>
+In-Reply-To: <176188@nixpkgs.nixlore.dev>
+References: <176188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176132#issuecomment-1741896885
-X-GitHub-Login: iavael
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176188#issuecomment-1763315643
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kwohlfahrt any change for this PR to get merged?
+NixOS 22.05 is no longer supported. Does the issue still occur on 23.05 or unstable?
