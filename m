@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vgskye" <vgskye@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.dllogger: init at 1.0.0
-Date: Sun, 15 Oct 2023 08:36:46 +0000
-Message-ID: <260613.merged.1697359006@nixpkgs.nixlore.dev>
-In-Reply-To: <260613@nixpkgs.nixlore.dev>
-References: <260613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vesktop: init at 0.3.3
+Date: Sun, 15 Oct 2023 08:36:47 +0000
+Message-ID: <261006.c1763321848@nixpkgs.nixlore.dev>
+In-Reply-To: <261006@nixpkgs.nixlore.dev>
+References: <261006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260613
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261006#issuecomment-1763321848
+X-GitHub-Login: vgskye
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e08b88feed981d17f4729a68d1bb717fc8622e18.
+ofborg's drunk, apparently!
