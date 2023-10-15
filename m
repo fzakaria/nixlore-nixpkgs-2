@@ -1,27 +1,30 @@
-From: "crschnick" <crschnick@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xpipe: init at 1.7.3
-Date: Sun, 15 Oct 2023 01:04:57 +0000
-Message-ID: <259855.rc1359694685@nixpkgs.nixlore.dev>
-In-Reply-To: <259855.rc1359690283@nixpkgs.nixlore.dev>
-References: <259855@nixpkgs.nixlore.dev> <259855.rc1359690283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/prosody: rewrite module
+Date: Sun, 15 Oct 2023 01:09:37 +0000
+Message-ID: <260006.rc1359694931@nixpkgs.nixlore.dev>
+In-Reply-To: <260006.rc1359231232@nixpkgs.nixlore.dev>
+References: <260006@nixpkgs.nixlore.dev> <260006.rc1359231232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259855#discussion_r1359694685
-X-GitHub-Login: crschnick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260006#discussion_r1359694931
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/xpipe/default.nix b/pkgs/applications/networking/xpipe/default.nix
-> @@ -0,0 +1,66 @@
+> diff --git a/nixos/modules/services/networking/prosody.nix b/nixos/modules/services/networking/prosody.nix
+> @@ -1,887 +1,675 @@
 > [...]
-> +
-> +  sha256 = {
-> +    x86_64-linux = "VmJa0DqnFSzq4wJ+HchguDK4tMeKP/XaE2MidXfootM=";
-> +    aarch64-linux = "LdXfhZK4n8HqN1u/rKIIZhFk7fREXbTuAzyvvhFR6Lo=";
-> +  }.${system} or throwSystem;
-> +
-> +in stdenv.mkDerivation rec {
-> +  displayname = "XPipe";
+> +        cfg = config.services.prosody;
+> +      in
+> +      {
+> +        ${cfg.uploadHttp.domain} = {
+> +          module = "http_upload";
+> +          # these values are to preserve compatibility with this module pre nixos 23.11
+> +          settings = {
+> +            http_upload_file_size_limit = cfg.uploadHttp.uploadFileSizeLimit or "50 * 1024 * 1024";
 
-Oh then nope
+Thanks!
+The fix makes sense to me (I'd nitpick and rename __compat to __compat_int or something to hint at why we do this in the code, but it's probably fine)
+
+And.. yeah, probably want to get rid of this next year; there's a huge wall of warnings when building one's config through these remaps so hopefully people will be encouraged to migrate faster than later (I sure will!)
