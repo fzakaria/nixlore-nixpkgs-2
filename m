@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/release: don't block on firefox tests
-Date: Sun, 15 Oct 2023 06:22:30 +0000
-Message-ID: <260185.c1763289569@nixpkgs.nixlore.dev>
-In-Reply-To: <260185@nixpkgs.nixlore.dev>
-References: <260185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] python311Packages.angr: 9.2.71 -> 9.2.72
+Date: Sun, 15 Oct 2023 07:03:12 +0000
+Message-ID: <260531.merged.1697353392@nixpkgs.nixlore.dev>
+In-Reply-To: <260531@nixpkgs.nixlore.dev>
+References: <260531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260185#issuecomment-1763289569
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260531
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uh https://github.com/NixOS/nixpkgs/pull/261161
+Merged into master as 2f50a7a642a691ae899db657c02b6ee4c20a9f22.
