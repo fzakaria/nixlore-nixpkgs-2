@@ -1,49 +1,29 @@
-From: "elsbrock" <elsbrock@users.noreply.github.com>
+From: "totoroot" <totoroot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caddy: Allow adding external plugins
-Date: Sun, 15 Oct 2023 19:13:35 +0000
-Message-ID: <259275.c1763478985@nixpkgs.nixlore.dev>
-In-Reply-To: <259275@nixpkgs.nixlore.dev>
-References: <259275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kapacitor: 1.5.7 -> 1.7.0
+Date: Sun, 15 Oct 2023 19:38:31 +0000
+Message-ID: <259152.rc1359934201@nixpkgs.nixlore.dev>
+In-Reply-To: <259152.rc1350465880@nixpkgs.nixlore.dev>
+References: <259152@nixpkgs.nixlore.dev> <259152.rc1350465880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259275#issuecomment-1763478985
-X-GitHub-Login: elsbrock
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259152#discussion_r1359934201
+X-GitHub-Login: totoroot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tried it like this:
+> diff --git a/pkgs/servers/monitoring/kapacitor/default.nix b/pkgs/servers/monitoring/kapacitor/default.nix
+> @@ -1,23 +1,94 @@
+> [...]
+> +      mkdir -p $out/include $out/pkgconfig
+> +      cp -r $NIX_BUILD_TOP/source/libflux/include/influxdata $out/include
+> +      substitute $pkgcfgPath $out/pkgconfig/flux.pc \
+> +        --replace /out $out
+> +    '' + lib.optionalString stdenv.isDarwin ''
+> +      install_name_tool -id $out/lib/libflux.dylib $out/lib/libflux.dylib
+> +    '';
+> +  };
 
-```nix
-  services.caddy = {
-    enable = true;
-    package = (pkgs.callPackage ./custom-caddy.nix {
-      externalPlugins = [
-        {name = "caddy-security"; repo = "github.com/greenpau/caddy-security"; version = "v1.1.20"; }
-      ];
-      vendorHash = "sha256-YNcQtjPGQ0XMSog+sWlH4lG/QdbdI0Lyh/fUGqQUFaY=";
-    });
-  };
-```
+Because `kapacitor` requires version 0.171.0 as a dependency. The same is done for packages `influxdb` defined in `pkgs/servers/nosql/influxdb/default.nix` and `influxdb2` defined in `pkgs/servers/nosql/influxdb2/default.nix`.
 
-I am getting
-
-```
-@nix { "action": "setPhase", "phase": "unpackPhase" }
-unpacking sources
-unpacking source archive /nix/store/6qhv0b3ripxgjyw8jhibqmn1i3r91bzs-source
-source root is source
-@nix { "action": "setPhase", "phase": "patchPhase" }
-patching sources
-@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
-updateAutotoolsGnuConfigScriptsPhase
-@nix { "action": "setPhase", "phase": "configurePhase" }
-configuring
-@nix { "action": "setPhase", "phase": "buildPhase" }
-building
-Building subPackage ./cmd/caddy
-go: finding module for package github.com/greenpau/caddy-security
-cmd/caddy/main.go:36:1: cannot query module due to -mod=vendor
-```
-
-**Edit**: nevermind, got it working by resetting the vendorHash to something else. Cool, works for me and solves the issue.
+I could package the latest version of `flux`/`libflux`, but we still need version 0.171.0 for packaging `kapacitor`.
