@@ -1,27 +1,15 @@
-From: "hraban" <hraban@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wireguard-tools: bake wireguard-go in PATH on Darwin
-Date: Sun, 15 Oct 2023 15:03:58 +0000
-Message-ID: <251911.rc1359893910@nixpkgs.nixlore.dev>
-In-Reply-To: <251911.rc1306967925@nixpkgs.nixlore.dev>
-References: <251911@nixpkgs.nixlore.dev> <251911.rc1306967925@nixpkgs.nixlore.dev>
+Date: Sun, 15 Oct 2023 19:46:01 +0000
+Message-ID: <251911.merged.1697399161@nixpkgs.nixlore.dev>
+In-Reply-To: <251911@nixpkgs.nixlore.dev>
+References: <251911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251911#discussion_r1359893910
-X-GitHub-Login: hraban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251911
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/wireguard-tools/default.nix b/pkgs/tools/networking/wireguard-tools/default.nix
-> @@ -35,18 +36,27 @@ stdenv.mkDerivation rec {
-> [...]
-> +  postFixup =
-> +    let
-> +      # Which firewall and resolvconf implementations to use should be
-> +      # determined by the environment, we provide the "default" ones as
-> +      # fallback.
-> +      wrapProgramFlags = [
-> +        ''--suffix PATH : ${lib.makeBinPath (
-> +          [ wireguard-go ] ++
-
-Thanks @wegank
+Merged into master as dc945c57832657f516cea7beee1d1ce852d970ae.
