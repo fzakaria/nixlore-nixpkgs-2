@@ -1,27 +1,15 @@
-From: "samueltardieu" <samueltardieu@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.imgtool: init at 1.10.0
-Date: Sun, 15 Oct 2023 16:17:23 +0000
-Message-ID: <258858.rc1359905582@nixpkgs.nixlore.dev>
-In-Reply-To: <258858.rc1359081613@nixpkgs.nixlore.dev>
-References: <258858@nixpkgs.nixlore.dev> <258858.rc1359081613@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_zeek_5.2.2_=E2=86=92_6.0.1?=
+Date: Sun, 15 Oct 2023 19:32:12 +0000
+Message-ID: <258954.closed.1697398332@nixpkgs.nixlore.dev>
+In-Reply-To: <258954@nixpkgs.nixlore.dev>
+References: <258954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258858#discussion_r1359905582
-X-GitHub-Login: samueltardieu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258954
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/imgtool/default.nix b/pkgs/development/python-modules/imgtool/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +, cryptography
-> +, intelhex
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "imgtool";
-> +  version = "1.10.0";
-> +  format = "setuptools";
-
-Done, `setuptools` added in `nativeDependencies`.
+Closed.
