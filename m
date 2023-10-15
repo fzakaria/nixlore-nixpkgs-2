@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xorg.libXrandr: 1.5.3 -> 1.5.4
-Date: Sun, 15 Oct 2023 04:11:59 +0000
-Message-ID: <259845.merged.1697343119@nixpkgs.nixlore.dev>
-In-Reply-To: <259845@nixpkgs.nixlore.dev>
-References: <259845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xpipe: init at 1.7.3
+Date: Sun, 15 Oct 2023 06:18:05 +0000
+Message-ID: <259855.c1763288472@nixpkgs.nixlore.dev>
+In-Reply-To: <259855@nixpkgs.nixlore.dev>
+References: <259855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259845
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259855#issuecomment-1763288472
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 2b1084857d3ee8dcd0ff414007879a502c965df4.
+Feel free to mark the comments as resolved, and squash the fixups into `xpipe: init at 1.6.0`
