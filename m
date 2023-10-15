@@ -1,15 +1,30 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aw-watcher-window-wayland: init at 0.1.0
-Date: Sun, 15 Oct 2023 04:24:59 +0000
-Message-ID: <258114.merged.1697343899@nixpkgs.nixlore.dev>
-In-Reply-To: <258114@nixpkgs.nixlore.dev>
-References: <258114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python311Packages.py-serializable: 0.12.0 -> 0.13.0
+Date: Sun, 15 Oct 2023 07:19:58 +0000
+Message-ID: <258534.c1763303599@nixpkgs.nixlore.dev>
+In-Reply-To: <258534@nixpkgs.nixlore.dev>
+References: <258534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258114
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258534#issuecomment-1763303599
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 982b24c40e743793c966b47b3bb3699881489ae0.
+Result of `nixpkgs-review pr 258534` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  12 packages built:
+
+- checkov
+- checkov.dist
+- pip-audit
+- pip-audit.dist
+- python310Packages.cyclonedx-python-lib
+- python310Packages.cyclonedx-python-lib.dist
+- python310Packages.py-serializable
+- python310Packages.py-serializable.dist
+- python311Packages.cyclonedx-python-lib
+- python311Packages.cyclonedx-python-lib.dist
+- python311Packages.py-serializable
+- python311Packages.py-serializable.dist
