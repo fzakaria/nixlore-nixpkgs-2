@@ -1,27 +1,22 @@
 From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] {,nixos/}rkvm: init
-Date: Mon, 16 Oct 2023 12:09:24 +0000
-Message-ID: <250792.rc1360559522@nixpkgs.nixlore.dev>
-In-Reply-To: <250792.rc1360553212@nixpkgs.nixlore.dev>
-References: <250792@nixpkgs.nixlore.dev> <250792.rc1360553212@nixpkgs.nixlore.dev>
+Date: Mon, 16 Oct 2023 12:10:47 +0000
+Message-ID: <250792.rc1360561292@nixpkgs.nixlore.dev>
+In-Reply-To: <250792.rc1360554957@nixpkgs.nixlore.dev>
+References: <250792@nixpkgs.nixlore.dev> <250792.rc1360554957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250792#discussion_r1360559522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250792#discussion_r1360561292
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/rkvm/default.nix b/pkgs/tools/misc/rkvm/default.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +  meta = with lib; {
-> +    description = "Virtual KVM switch for Linux machines";
-> +    homepage = "https://github.com/htrefil/rkvm";
-> +    changelog = "https://github.com/htrefil/rkvm/releases/tag/${version}";
-> +    license = licenses.mit;
-> +    platforms = platforms.linux;
-> +    maintainers = with maintainers; [ ckie ];
-> +  };
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -12446,6 +12446,8 @@ with pkgs;
+>  
+>    rkflashtool = callPackage ../tools/misc/rkflashtool { };
+>  
+> +  rkvm = callPackage ../tools/misc/rkvm { };
 
-I do not think so.  It has three binaries, and none of them should be the main one.
+This should not be a blocker.  IIRC, there will be tree-wide PR for these things.
