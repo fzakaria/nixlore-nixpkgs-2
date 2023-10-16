@@ -1,17 +1,35 @@
-From: "seghers" <seghers@users.noreply.github.com>
+From: "yajo" <yajo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_lightburn_1.2.01_=E2=86=92_1.4.00?=
-Date: Sun, 15 Oct 2023 08:14:33 +0000
-Message-ID: <229515.c1763314909@nixpkgs.nixlore.dev>
-In-Reply-To: <229515@nixpkgs.nixlore.dev>
-References: <229515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] setuptools-scm: add setup hook for version and sources inclusion
+Date: Mon, 16 Oct 2023 11:34:56 +0000
+Message-ID: <229460.c1764278013@nixpkgs.nixlore.dev>
+In-Reply-To: <229460@nixpkgs.nixlore.dev>
+References: <229460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229515#issuecomment-1763314909
-X-GitHub-Login: seghers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229460#issuecomment-1764278013
+X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a 'test' release on google drive. I hope there next version will have the appimage released to there deployment repo.
+> Should we add the same setup hook for hatch-vcs ?
 
-Anyone feel free to use the snippet.
+Yes. See https://github.com/ofek/hatch-vcs#version-source-environment-variables.
+
+> This is also not compatible with 5b90f7a
+
+Those cases can be fixed with:
+
+```nix
+SETUPTOOLS_SCM_PRETEND_VERSION = "1.2.3"; # or the version you want
+```
+
+... which is exactly how that would be handled until today. So I don't see an incompatibility here. Just a lack of comfort, but not worse that what we had.
+
+
+
+> It would also be really cool if you could include a treewide commit cleaning up SETUPTOOLS_SCM_PRETEND_VERSION.
+
+The patch is backwards compatible, so this shouldn't be needed in reality. However, I could add PR that later.
+
+I don't want to add that into this PR because I'll be getting merge conflicts very often.
