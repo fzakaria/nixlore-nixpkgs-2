@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] reactphysics3d: init at 0.9.0
-Date: Mon, 16 Oct 2023 10:35:52 +0000
-Message-ID: <258555.c1764188385@nixpkgs.nixlore.dev>
-In-Reply-To: <258555@nixpkgs.nixlore.dev>
-References: <258555@nixpkgs.nixlore.dev>
+Date: Mon, 16 Oct 2023 17:34:52 +0000
+Message-ID: <258555.rc1361033039@nixpkgs.nixlore.dev>
+In-Reply-To: <258555.rc1348317012@nixpkgs.nixlore.dev>
+References: <258555@nixpkgs.nixlore.dev> <258555.rc1348317012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258555#issuecomment-1764188385
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258555#discussion_r1361033039
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/libraries/reactphysics3d/default.nix b/pkgs/development/libraries/reactphysics3d/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "reactphysics3d";
+> +  version = "0.9.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "DanielChappuis";
+> +    repo = "reactphysics3d";
+> +    rev = "v${finalAttrs.version}";
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1160
+we should just use rec here
