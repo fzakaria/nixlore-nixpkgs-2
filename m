@@ -1,23 +1,24 @@
 From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dotnetCorePackages: refactor aliases to microsoft naming scheme
-Date: Mon, 16 Oct 2023 06:32:36 +0000
-Message-ID: <260946.r1679206933@nixpkgs.nixlore.dev>
-In-Reply-To: <260946@nixpkgs.nixlore.dev>
-References: <260946@nixpkgs.nixlore.dev>
+Subject: Re: naming issues: dotnet-sdk dotnet-runtime dotnet-aspnetcore
+Date: Mon, 16 Oct 2023 06:35:51 +0000
+Message-ID: <260915.c1763819364@nixpkgs.nixlore.dev>
+In-Reply-To: <260915@nixpkgs.nixlore.dev>
+References: <260915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260946#pullrequestreview-1679206933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260915#issuecomment-1763819364
 X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I don't see much value in aligning with Microsoft naming conventions, when that would mean a pointless breaking change in nixpkgs.
 
-Not a fan of this. This is basically a breaking change for no technical reason, only a rename that is not to everybody's preference.
+That means we should leave the no-postfix package names (ie. `dotnet-sdk`) to point to the latest LTS version like we already do.
 
-We definitialy don't want to change what the no-postfix packages (`dotnet-sdk`, etc.) point to, it's been pretty established that they point to the latest LTS version. 
+We can then add new aliases without breaking changes:
 
-You can still add the `-preview` and `-lts` aliases without changing the existing no-postfix ones. If you want an alias for the stable channel, you can use `-sts` (for Standard Term Support)
+- `-preview` as you suggest
+- `-sts` (for Standard Term Support) to the latest STS package
 
-@NixOS/dotnet
+We can also add the `-lts` alias now that I think about it, just don't change the no-alias names.
