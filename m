@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "crschnick" <crschnick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simplenote: drop
-Date: Mon, 16 Oct 2023 09:43:46 +0000
-Message-ID: <259889.merged.1697449426@nixpkgs.nixlore.dev>
-In-Reply-To: <259889@nixpkgs.nixlore.dev>
-References: <259889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xpipe: init at 1.7.3
+Date: Mon, 16 Oct 2023 10:29:20 +0000
+Message-ID: <259855.c1764178677@nixpkgs.nixlore.dev>
+In-Reply-To: <259855@nixpkgs.nixlore.dev>
+References: <259855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259889
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259855#issuecomment-1764178677
+X-GitHub-Login: crschnick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 493c4e6a0cfb9b05cdc870cbd94b10a0528aff4a.
+So I guess this is ready to be merged or this anything else that needs to be done?
