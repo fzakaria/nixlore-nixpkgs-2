@@ -1,21 +1,27 @@
 From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] {,nixos/}rkvm: init
-Date: Mon, 16 Oct 2023 15:53:19 +0000
-Message-ID: <250792.rc1360893552@nixpkgs.nixlore.dev>
-In-Reply-To: <250792.rc1343705770@nixpkgs.nixlore.dev>
-References: <250792@nixpkgs.nixlore.dev> <250792.rc1343705770@nixpkgs.nixlore.dev>
+Date: Mon, 16 Oct 2023 15:57:47 +0000
+Message-ID: <250792.rc1360899422@nixpkgs.nixlore.dev>
+In-Reply-To: <250792.rc1360553212@nixpkgs.nixlore.dev>
+References: <250792@nixpkgs.nixlore.dev> <250792.rc1360553212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250792#discussion_r1360893552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250792#discussion_r1360899422
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/rkvm.nix b/nixos/modules/services/misc/rkvm.nix
-> @@ -0,0 +1,168 @@
-> +{ config, pkgs, lib, ... }:
-> +
-> +with lib;
+> diff --git a/pkgs/tools/misc/rkvm/default.nix b/pkgs/tools/misc/rkvm/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +  meta = with lib; {
+> +    description = "Virtual KVM switch for Linux machines";
+> +    homepage = "https://github.com/htrefil/rkvm";
+> +    changelog = "https://github.com/htrefil/rkvm/releases/tag/${version}";
+> +    license = licenses.mit;
+> +    platforms = platforms.linux;
+> +    maintainers = with maintainers; [ ckie ];
+> +  };
 
-I'm not going to block this PR on this issue, but I'll link #208242. I don't really mind either outcome, but it would be good to come to some sort of agreement, so people don't have to go back and forth on this for every PR.
+I agree with jian-lin, I don't believe this program has an intrinsic `mainProgram`. For every server, there's one or more clients, and both are useless without each other. I can't imagine someone using `lib.getExe pkgs.rkvm` as if the outcome is obvious.
