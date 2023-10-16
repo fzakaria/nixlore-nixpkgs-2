@@ -1,15 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "999eagle" <999eagle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faustPhysicalModeling: 2.60.3 -> 2.68.1
-Date: Mon, 16 Oct 2023 04:36:55 +0000
-Message-ID: <259775.merged.1697431015@nixpkgs.nixlore.dev>
-In-Reply-To: <259775@nixpkgs.nixlore.dev>
-References: <259775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/matrix-synapse: mergeable log configuration
+Date: Mon, 16 Oct 2023 06:42:03 +0000
+Message-ID: <260008.r1679218940@nixpkgs.nixlore.dev>
+In-Reply-To: <260008@nixpkgs.nixlore.dev>
+References: <260008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259775
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260008#pullrequestreview-1679218940
+X-GitHub-Login: 999eagle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5bc2a8708d7312c32e3f03dc1ceb2dbd6b82b281.
+Approved.
+
+Reviewed-by: 999eagle <999eagle@users.noreply.github.com>
