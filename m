@@ -1,29 +1,27 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/hedgedoc: refactor to reduce option count
-Date: Sun, 15 Oct 2023 08:45:04 +0000
-Message-ID: <244941.rc1359834756@nixpkgs.nixlore.dev>
-In-Reply-To: <244941.patch.abe468822f04@nixpkgs.nixlore.dev>
-References: <244941@nixpkgs.nixlore.dev> <244941.patch.abe468822f04@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] writers: add data-centric writers
+Date: Mon, 16 Oct 2023 07:30:56 +0000
+Message-ID: <244835.rc1360229406@nixpkgs.nixlore.dev>
+In-Reply-To: <244835.patch.504e42b559d7@nixpkgs.nixlore.dev>
+References: <244835@nixpkgs.nixlore.dev> <244835.patch.504e42b559d7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244941#discussion_r1359834756
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244835#discussion_r1360229406
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/hedgedoc.nix b/nixos/modules/services/web-apps/hedgedoc.nix
-> @@ -1028,45 +227,91 @@ in
+> diff --git a/pkgs/build-support/writers/test.nix b/pkgs/build-support/writers/test.nix
+> @@ -12,29 +12,62 @@
 > [...]
-> +        ];
-> +        RestrictNamespaces = true;
-> +        RestrictRealtime = true;
-> +        RestrictSUIDSGID = true;
-> +        SystemCallArchitectures = "native";
-> +        SystemCallFilter = [
-> +          "@system-service"
-> +          "~@privileged"
+> +        exit 1
+> +      fi
+> +
+> +      touch $out
+>      '';
+>  
+> -    fish = writeFishBin "test-writers-fish-bin" ''
+> +  expectDataEqual = { file, expected }:
 
-```suggestion
-          "~@privileged @obsolete"
-```
+You could use `testers.testEqualContents` instead.
