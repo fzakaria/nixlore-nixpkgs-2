@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] silver-platter: init at 0.5.12
-Date: Sun, 15 Oct 2023 23:03:26 +0000
-Message-ID: <256920.merged.1697411006@nixpkgs.nixlore.dev>
-In-Reply-To: <256920@nixpkgs.nixlore.dev>
-References: <256920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [23.05] erofs-utils: 1.6 -> 1.7
+Date: Mon, 16 Oct 2023 11:37:16 +0000
+Message-ID: <256937.c1764281795@nixpkgs.nixlore.dev>
+In-Reply-To: <256937@nixpkgs.nixlore.dev>
+References: <256937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256920
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256937#issuecomment-1764281795
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as df009d423fdf3212b7c0c96ae47cc53388436186.
+@blitz and I can confirm that 1.7 breaks creating erofs images (even outside testing).
