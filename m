@@ -1,22 +1,30 @@
-From: "alejandrosame" <alejandrosame@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] rl-2311 updates
-Date: Mon, 16 Oct 2023 13:19:14 +0000
-Message-ID: <260467.rc1360655758@nixpkgs.nixlore.dev>
-In-Reply-To: <260467.rc1355311035@nixpkgs.nixlore.dev>
-References: <260467@nixpkgs.nixlore.dev> <260467.rc1355311035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/shiori: add web root option
+Date: Mon, 16 Oct 2023 15:40:16 +0000
+Message-ID: <260346.rc1360876945@nixpkgs.nixlore.dev>
+In-Reply-To: <260346.patch.8da856302cf6@nixpkgs.nixlore.dev>
+References: <260346@nixpkgs.nixlore.dev> <260346.patch.8da856302cf6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260467#discussion_r1360655758
-X-GitHub-Login: alejandrosame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260346#discussion_r1360876945
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
-> @@ -29,72 +29,100 @@
->  - All [ROCm](https://rocm.docs.amd.com/en/latest/) packages have been updated to 5.7.0.
->    - [ROCm](https://rocm.docs.amd.com/en/latest/) package attribute sets are versioned: `rocmPackages` -> `rocmPackages_5`.
->  
-> -## New Services {#sec-release-23.11-new-services}
+> diff --git a/nixos/modules/services/web-apps/shiori.nix b/nixos/modules/services/web-apps/shiori.nix
+> @@ -29,6 +29,12 @@ in {
+>          default = 8080;
+>          description = lib.mdDoc "The port of the Shiori web application";
+>        };
+> +
+> +      webRoot = mkOption {
+> +        type = types.str;
+> +        default = "/";
 
-@RaitoBezarius how does it look to you now?
+I think this is one of the cases where an example would be useful. It's not always clear whether a trailing slash is required, optional or breaking. (also, I'm just guessing that it works without trailing slash, hopefully it does?)
+
+```suggestion
+        default = "/";
+        example = "/shiori";
+```
