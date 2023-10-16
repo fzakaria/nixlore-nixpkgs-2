@@ -1,29 +1,15 @@
-From: "chayleaf" <chayleaf@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bonsai: init at 1.0.2
-Date: Sun, 08 Oct 2023 05:30:15 +0000
-Message-ID: <233892.rc1349629441@nixpkgs.nixlore.dev>
-In-Reply-To: <233892@nixpkgs.nixlore.dev>
-References: <233892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/librenms: init at 23.9.1
+Date: Mon, 16 Oct 2023 11:28:23 +0000
+Message-ID: <233991.merged.1697455703@nixpkgs.nixlore.dev>
+In-Reply-To: <233991@nixpkgs.nixlore.dev>
+References: <233991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233892#discussion_r1349629441
-X-GitHub-Login: chayleaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233991
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/hare-ev/default.nix b/pkgs/development/libraries/hare-ev/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +    hash = "sha256-lB+ZPKGeYASV9oCE5iyDUCCPu2V07hqMXEktIY4fn1E=";
-> +  };
-> +
-> +  nativeCheckInputs = [
-> +    hare
-> +  ];
-> +
-> +  preConfigure = ''
-
-```suggestion
-  preCheck = ''
-```
+Merged into master as d4b59bcdb05069c4692f2cf628dad321f476fb53.
