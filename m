@@ -1,17 +1,26 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zfs/zfsUnstable: 2.1.13/2.2.0-rc5 -> 2.2.0
-Date: Mon, 16 Oct 2023 05:19:10 +0000
-Message-ID: <261047.r1679121876@nixpkgs.nixlore.dev>
-In-Reply-To: <261047@nixpkgs.nixlore.dev>
-References: <261047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.tyxml: 4.5.0 -> 4.6.0
+Date: Mon, 16 Oct 2023 05:19:13 +0000
+Message-ID: <260557.rc1360119718@nixpkgs.nixlore.dev>
+In-Reply-To: <260557.patch.d3db65e93f7b@nixpkgs.nixlore.dev>
+References: <260557@nixpkgs.nixlore.dev> <260557.patch.d3db65e93f7b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261047#pullrequestreview-1679121876
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260557#discussion_r1360119718
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/ocaml-modules/tyxml/default.nix b/pkgs/development/ocaml-modules/tyxml/default.nix
+> @@ -2,13 +2,13 @@
+>  
+>  buildDunePackage rec {
+>    pname = "tyxml";
+> -  version = "4.5.0";
+> +  version = "4.6.0";
+>  
+>    useDune2 = true;
 
-Reviewed-by: numinit <numinit@users.noreply.github.com>
+```suggestion
+```
