@@ -1,13 +1,13 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lib.getExe': check arguments
-Date: Mon, 16 Oct 2023 14:26:53 +0000
-Message-ID: <260971.rc1360750193@nixpkgs.nixlore.dev>
+Date: Mon, 16 Oct 2023 14:35:02 +0000
+Message-ID: <260971.rc1360761445@nixpkgs.nixlore.dev>
 In-Reply-To: <260971.rc1360708534@nixpkgs.nixlore.dev>
 References: <260971@nixpkgs.nixlore.dev> <260971.rc1360708534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260971#discussion_r1360750193
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260971#discussion_r1360761445
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,6 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +    if !lib.isDerivation x
 > +    then throw "\"${x}\" is not a derivation"
 
-> This should be checked in the `getExe` function instead.
-
-Why? `getExe'` can be used standalone too. That was actually my main use case when I added this function in https://github.com/NixOS/nixpkgs/pull/248895
+This was my thought
