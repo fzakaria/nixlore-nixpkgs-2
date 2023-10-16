@@ -1,15 +1,152 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh-f-sy-h: init at v1.67
-Date: Sun, 15 Oct 2023 02:59:44 +0000
-Message-ID: <216387.merged.1697338784@nixpkgs.nixlore.dev>
-In-Reply-To: <216387@nixpkgs.nixlore.dev>
-References: <216387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] arpack: 3.8.0 -> 3.9.1
+Date: Mon, 16 Oct 2023 21:50:21 +0000
+Message-ID: <216404.c1765332635@nixpkgs.nixlore.dev>
+In-Reply-To: <216404@nixpkgs.nixlore.dev>
+References: <216404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216387
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216404#issuecomment-1765332635
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 53dc0a0eb21b2a2c75b68a060796e9a24b22c95f.
+Result of `nixpkgs-review pr 216404` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  16 packages marked as broken and skipped:
+
+- octavePackages.fem-fenics
+- octavePackages.image-acquisition
+- octavePackages.level-set
+- octavePackages.parallel
+- octavePackages.sparsersb
+- octavePackages.tisean
+- octavePackages.vibes
+- octavePackages.vrml
+- python310Packages.kmapper
+- python310Packages.kmapper.dist
+- python310Packages.scikit-tda
+- python310Packages.scikit-tda.dist
+- python311Packages.kmapper
+- python311Packages.kmapper.dist
+- python311Packages.scikit-tda
+- python311Packages.scikit-tda.dist
+
+  115 packages built:
+
+- arpack
+- calculix
+- checkov
+- checkov.dist
+- gama
+- hal-hardware-analyzer
+- igraph
+- igraph.dev
+- igraph.doc
+- jupyter-all
+- jupyter-all.dist
+- librsb
+- minc_widgets
+- octave
+- octaveFull
+- octavePackages.arduino
+- octavePackages.audio
+- octavePackages.bim
+- octavePackages.bsltl
+- octavePackages.cgi
+- octavePackages.communications
+- octavePackages.control
+- octavePackages.data-smoothing
+- octavePackages.database
+- octavePackages.dataframe
+- octavePackages.dicom
+- octavePackages.divand
+- octavePackages.doctest
+- octavePackages.econometrics
+- octavePackages.financial
+- octavePackages.fits
+- octavePackages.fpl
+- octavePackages.fuzzy-logic-toolkit
+- octavePackages.ga
+- octavePackages.general
+- octavePackages.generate_html
+- octavePackages.geometry
+- octavePackages.gsl
+- octavePackages.image
+- octavePackages.instrument-control
+- octavePackages.interval
+- octavePackages.io
+- octavePackages.linear-algebra
+- octavePackages.lssa
+- octavePackages.ltfat
+- octavePackages.mapping
+- octavePackages.matgeom
+- octavePackages.miscellaneous
+- octavePackages.msh
+- octavePackages.mvn
+- octavePackages.nan
+- octavePackages.ncarray
+- octavePackages.netcdf
+- octavePackages.nurbs
+- octavePackages.ocl
+- octavePackages.octclip
+- octavePackages.octproj
+- octavePackages.optics
+- octavePackages.optim
+- octavePackages.optiminterp
+- octavePackages.quaternion
+- octavePackages.queueing
+- octavePackages.signal
+- octavePackages.sockets
+- octavePackages.splines
+- octavePackages.statistics
+- octavePackages.stk
+- octavePackages.strings
+- octavePackages.struct
+- octavePackages.symbolic
+- octavePackages.tsa
+- octavePackages.video
+- octavePackages.windows
+- octavePackages.zeromq
+- octopus
+- openems
+- python310Packages.explorerscript
+- python310Packages.explorerscript.dist
+- python310Packages.igraph
+- python310Packages.igraph.dist
+- python310Packages.leidenalg
+- python310Packages.leidenalg.dist
+- python310Packages.python-csxcad
+- python310Packages.python-csxcad.dist
+- python310Packages.python-openems
+- python310Packages.python-openems.dist
+- python310Packages.skytemple-dtef
+- python310Packages.skytemple-dtef.dist
+- python310Packages.skytemple-files
+- python310Packages.skytemple-files.dist
+- python310Packages.skytemple-ssb-debugger
+- python310Packages.skytemple-ssb-debugger.dist
+- python310Packages.textnets
+- python310Packages.textnets.dist
+- python311Packages.explorerscript
+- python311Packages.explorerscript.dist
+- python311Packages.igraph
+- python311Packages.igraph.dist
+- python311Packages.leidenalg
+- python311Packages.leidenalg.dist
+- python311Packages.python-csxcad
+- python311Packages.python-csxcad.dist
+- python311Packages.python-openems
+- python311Packages.python-openems.dist
+- python311Packages.skytemple-dtef
+- python311Packages.skytemple-dtef.dist
+- python311Packages.skytemple-files
+- python311Packages.skytemple-files.dist
+- python311Packages.skytemple-ssb-debugger
+- python311Packages.skytemple-ssb-debugger.dist
+- python311Packages.textnets
+- python311Packages.textnets.dist
+- skytemple
+- skytemple.dist
+- vpv
