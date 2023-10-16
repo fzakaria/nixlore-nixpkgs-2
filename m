@@ -1,26 +1,29 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/hedgedoc: refactor to reduce option count
-Date: Mon, 16 Oct 2023 08:46:10 +0000
-Message-ID: <244941.rc1360327926@nixpkgs.nixlore.dev>
-In-Reply-To: <244941.rc1359832955@nixpkgs.nixlore.dev>
-References: <244941@nixpkgs.nixlore.dev> <244941.rc1359832955@nixpkgs.nixlore.dev>
+Date: Mon, 16 Oct 2023 09:00:34 +0000
+Message-ID: <244941.rc1360347961@nixpkgs.nixlore.dev>
+In-Reply-To: <244941.rc1359833338@nixpkgs.nixlore.dev>
+References: <244941@nixpkgs.nixlore.dev> <244941.rc1359833338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244941#discussion_r1360327926
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244941#discussion_r1360347961
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/web-apps/hedgedoc.nix b/nixos/modules/services/web-apps/hedgedoc.nix
-> @@ -1003,7 +202,7 @@ in
->        type = with types; nullOr path;
->        default = null;
->        example = "/var/lib/hedgedoc/hedgedoc.env";
-> -      description = lib.mdDoc ''
-> +      description = mdDoc ''
->          Environment file as defined in {manpage}`systemd.exec(5)`.
->  
->          Secrets may be passed to the service without adding them to the world-readable
+> @@ -1028,45 +227,91 @@ in
+> [...]
+> +        '';
+>        serviceConfig = {
+> -        WorkingDirectory = cfg.workDir;
+> -        StateDirectory = [ cfg.workDir cfg.settings.uploadsPath ];
+> -        ExecStart = "${lib.getExe cfg.package}";
+> -        EnvironmentFile = mkIf (cfg.environmentFile != null) [ cfg.environmentFile ];
+> +        User = name;
+> +        Group = name;
 
-I guess I got caught by the description mentioning secrets provisioning, which is in general better done using `LoadCredential`. However, after studying the documentation of Hedgedoc on how to configure it, I no longer believe that `LoadCredential` is a good fit here.
+Are you suggesting we make this a part of the module? If not, I don't think shipping a broken systemd config for the program is acceptable (broken in the sense that `DynamicUser` doesn't let us use unix sockets, which hedgedoc states as a feature). I know it's a bit of a slippery slope argument, but I'm having some feelings against using the socket proxy for every program that supports unix sockets in nixpkgs, just to allow us to use `DynamicUser`.
+
+Maybe we could leave this for another PR? The hedgedoc system user existed before this PR, so I'm not adding or removing anything by reusing the UID and GID here.
