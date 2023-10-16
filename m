@@ -1,15 +1,15 @@
-From: "anpin" <anpin@users.noreply.github.com>
+From: "dritter" <dritter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] codeium: init at 1.2.26
-Date: Sat, 14 Oct 2023 10:25:26 +0000
-Message-ID: <234808.c1762796214@nixpkgs.nixlore.dev>
-In-Reply-To: <234808@nixpkgs.nixlore.dev>
-References: <234808@nixpkgs.nixlore.dev>
+Subject: Re: jetbrains.idea-ultimate: add linux-aarch64 support
+Date: Mon, 16 Oct 2023 04:22:31 +0000
+Message-ID: <234769.c1763702404@nixpkgs.nixlore.dev>
+In-Reply-To: <234769@nixpkgs.nixlore.dev>
+References: <234769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234808#issuecomment-1762796214
-X-GitHub-Login: anpin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/234769#issuecomment-1763702404
+X-GitHub-Login: dritter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@teto thanks for the suggestion. I have removed the jetbrains plugin, made the update script and rebased in the new PR   #261029
+linux-aarch64 support landed in master via #249659
