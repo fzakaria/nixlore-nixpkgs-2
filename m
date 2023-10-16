@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] reactphysics3d: init at 0.9.0
-Date: Mon, 16 Oct 2023 17:34:52 +0000
-Message-ID: <258555.rc1361033039@nixpkgs.nixlore.dev>
+Date: Mon, 16 Oct 2023 18:39:15 +0000
+Message-ID: <258555.rc1361131650@nixpkgs.nixlore.dev>
 In-Reply-To: <258555.rc1348317012@nixpkgs.nixlore.dev>
 References: <258555@nixpkgs.nixlore.dev> <258555.rc1348317012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258555#discussion_r1361033039
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258555#discussion_r1361131650
+X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    repo = "reactphysics3d";
 > +    rev = "v${finalAttrs.version}";
 
-we should just use rec here
+Unfortunate, I'm the one who told them to use finalAttrs. As far as I know, it's the preferred pattern.
