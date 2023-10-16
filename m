@@ -1,31 +1,24 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/tachidesk-server: init at 0.7.0
-Date: Mon, 16 Oct 2023 13:17:02 +0000
-Message-ID: <257733.rc1360652934@nixpkgs.nixlore.dev>
-In-Reply-To: <257733.patch.2920ae5b5baf@nixpkgs.nixlore.dev>
-References: <257733@nixpkgs.nixlore.dev> <257733.patch.2920ae5b5baf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2023-09-28
+Date: Mon, 16 Oct 2023 13:19:33 +0000
+Message-ID: <257792.c1764471382@nixpkgs.nixlore.dev>
+In-Reply-To: <257792@nixpkgs.nixlore.dev>
+References: <257792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257733#discussion_r1360652934
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257792#issuecomment-1764471382
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/tachidesk-server.nix b/nixos/modules/services/web-apps/tachidesk-server.nix
-> @@ -0,0 +1,200 @@
-> [...]
-> +            else if attrType == "int" then ''${toString attr}''
-> +            else if attrType == "bool" then boolToString attr
-> +            else ''${toString attr}''
-> +        );
-> +        configFile = pkgs.writeText "server.conf" (strings.concatStrings [
-> +          ''
-> +            server.ip = "${cfg.config.ip}"
-> +            server.port = ${toString cfg.config.port}
+@joelmo Just a heads-up: A bunch of `rpy2` tests are failing because the "postFixup" and "postPatch" environment variables contain newline characters and `rpy2` does not sanitize them before processing envvars (see https://github.com/rpy2/rpy2/issues/1066). The exact value of the variables, as appearing in [the CSV exported by R](https://github.com/rpy2/rpy2/blob/f8770064227b2ea5695d8627a4d1476f6d39361a/rpy2/rinterface.py#L1131), is
 
-While it's a bit confusing, the upstream config seems to wrap this in quotes
-
-```suggestion
-            server.port = "${toString cfg.config.port}"
 ```
+"postFixup","wrapPythonPrograms
+"
+"postPatch","substituteInPlace 'rpy2/rinterface_lib/embedded.py' --replace '@NIX_R_LIBS_SITE@' \"$R_LIBS_SITE\"
+substituteInPlace 'requirements.txt' --replace 'pytest' \"\"
+"
+```
+The "postPatch" variable in particular causes problems in the tests; the handling of "postFixup" does not go too astray and doesn't mess up tests.
