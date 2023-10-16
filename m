@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-music: use system electron
-Date: Mon, 16 Oct 2023 17:33:55 +0000
-Message-ID: <260995.rc1361030585@nixpkgs.nixlore.dev>
-In-Reply-To: <260995.patch.1451ba6dfe08@nixpkgs.nixlore.dev>
-References: <260995@nixpkgs.nixlore.dev> <260995.patch.1451ba6dfe08@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] onnxruntime: add CUDA support
+Date: Mon, 16 Oct 2023 19:26:28 +0000
+Message-ID: <260745.rc1361175658@nixpkgs.nixlore.dev>
+In-Reply-To: <260745.rc1359984857@nixpkgs.nixlore.dev>
+References: <260745@nixpkgs.nixlore.dev> <260745.rc1359984857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260995#discussion_r1361030585
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260745#discussion_r1361175658
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/youtube-music/default.nix b/pkgs/applications/audio/youtube-music/default.nix
-> @@ -1,44 +1,88 @@
+> diff --git a/pkgs/development/libraries/onnxruntime/default.nix b/pkgs/development/libraries/onnxruntime/default.nix
+> @@ -152,10 +205,24 @@ stdenv.mkDerivation rec {
 > [...]
-> +
->    meta = with lib; {
->      description = "Electron wrapper around YouTube Music";
->      homepage = "https://th-ch.github.io/youtube-music/";
->      license = licenses.mit;
-> -    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-> -    platforms = platforms.linux;
-> +    inherit (electron.meta) platforms;
+> +    "-DCMAKE_CUDA_ARCHITECTURES=${cudaArchitecturesString}"
+>    ];
+>  
+>    doCheck = true;
+>  
+> +  checkPhase = ''
+> +    true
+> +  '';
 
-If it doesn't support macos shouldn't we mark it broken for that?
+why not `doCheck = false;`?
