@@ -1,15 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: paperless-ngx: classifier training hangs & times out
-Date: Mon, 16 Oct 2023 11:43:53 +0000
-Message-ID: <240591.c1764291977@nixpkgs.nixlore.dev>
-In-Reply-To: <240591@nixpkgs.nixlore.dev>
-References: <240591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vagrant: 2.3.4 -> 2.3.7, vagrant-libvirt-provider: 0.8.2 -> 0.12.2
+Date: Mon, 16 Oct 2023 16:02:57 +0000
+Message-ID: <240996.c1764806311@nixpkgs.nixlore.dev>
+In-Reply-To: <240996@nixpkgs.nixlore.dev>
+References: <240996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/240591#issuecomment-1764291977
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240996#issuecomment-1764806311
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It appears it can get stuck on any classification task. A temporary workaround is to disable classification for some of the lesser used tags/correspondents/doctypes until it works again.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2765
