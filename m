@@ -1,27 +1,27 @@
-From: "simsor" <simsor@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] passwdqc: init at 2.0.3
-Date: Mon, 16 Oct 2023 15:19:20 +0000
-Message-ID: <260903.rc1360846111@nixpkgs.nixlore.dev>
-In-Reply-To: <260903.rc1360799365@nixpkgs.nixlore.dev>
-References: <260903@nixpkgs.nixlore.dev> <260903.rc1360799365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] preload: init at 0.6.4
+Date: Mon, 16 Oct 2023 15:20:14 +0000
+Message-ID: <260902.rc1360847932@nixpkgs.nixlore.dev>
+In-Reply-To: <260902@nixpkgs.nixlore.dev>
+References: <260902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260903#discussion_r1360846111
-X-GitHub-Login: simsor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260902#discussion_r1360847932
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/passwdqc/package.nix b/pkgs/by-name/pa/passwdqc/package.nix
+> diff --git a/pkgs/misc/preload/default.nix b/pkgs/misc/preload/default.nix
 > @@ -0,0 +1,34 @@
 > [...]
-> +  version = "2.0.3";
 > +
-> +  src = fetchzip {
-> +    url = "https://www.openwall.com/passwdqc/passwdqc-${version}.tar.gz";
-> +    hash = "sha256-EgPeccqS+DDDMBVMc4bd70EMnXFuyglftxuqoaYHwNY=";
-> +  };
-> +
-> +  propagatedBuildInputs = [
+> +  meta = with lib; {
+> +    description =
+> +      "Makes applications run faster by prefetching binaries and shared objects";
+> +    homepage = "http://sourceforge.net/projects/preload";
+> +    license = licenses.gpl2;
+> +    platforms = lib.platforms.unix;
+> +    maintainers = with maintainers; [ ];
 
-Indeed, I misunderstood what `propagatedBuildInput` was doing
+Please add yourself as a maintainer (or someone else if you don't want to).
