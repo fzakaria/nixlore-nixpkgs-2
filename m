@@ -1,27 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zfs/zfsUnstable: 2.1.13/2.2.0-rc5 -> 2.2.0
-Date: Mon, 16 Oct 2023 09:14:00 +0000
-Message-ID: <261047.rc1360364604@nixpkgs.nixlore.dev>
-In-Reply-To: <261047.patch.1a81fe0cc89a@nixpkgs.nixlore.dev>
-References: <261047@nixpkgs.nixlore.dev> <261047.patch.1a81fe0cc89a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] scantailor-universal: init at 0.2.14
+Date: Mon, 16 Oct 2023 09:19:20 +0000
+Message-ID: <260983.rc1360371012@nixpkgs.nixlore.dev>
+In-Reply-To: <260983.patch.ec65f9cfd908@nixpkgs.nixlore.dev>
+References: <260983@nixpkgs.nixlore.dev> <260983.patch.ec65f9cfd908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261047#discussion_r1360364604
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260983#discussion_r1360371012
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/zfs/stable.nix b/pkgs/os-specific/linux/zfs/stable.nix
-> @@ -16,20 +16,13 @@ callPackage ./generic.nix args {
+> diff --git a/pkgs/applications/graphics/scantailor/universal.nix b/pkgs/applications/graphics/scantailor/universal.nix
+> @@ -0,0 +1,40 @@
 > [...]
-> -  ];
->  
->    # this package should point to the latest release.
-> -  version = "2.1.13";
-> +  version = "2.2.0";
->  
-> -  sha256 = "tqUCn/Hf/eEmyWRQthWQdmTJK2sDspnHiiEfn9rz2Kc=";
-> +  sha256 = "sha256-s1sdXSrLu6uSOmjprbUa4cFsE2Vj7JX5i75e4vRnlvg=";
+> +  nativeBuildInputs = [ cmake wrapQtAppsHook qttools ];
+> +
+> +  meta = with lib; {
+> +    description = "Interactive post-processing tool for scanned pages";
+> +    homepage = "https://github.com/trufanov-nok/scantailor";
+> +    license = licenses.gpl3Plus;
+> +    maintainers = with maintainers; [ unclamped ];
+> +    platforms = platforms.unix;
 
-nit those could be changed to hash
+Almost there. Only one nitpick left.
+
+```suggestion
+    platforms = platforms.unix;
+    mainProgram = "scantailor-universal-cli";
+```
