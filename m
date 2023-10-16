@@ -1,27 +1,31 @@
-From: "Majiir" <Majiir@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] aerc: fix version number and wrap gnupg
-Date: Sun, 15 Oct 2023 23:41:15 +0000
-Message-ID: <259861.rc1359974087@nixpkgs.nixlore.dev>
-In-Reply-To: <259861@nixpkgs.nixlore.dev>
-References: <259861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pylutron-caseta: 0.18.2 -> 0.18.3
+Date: Mon, 16 Oct 2023 04:25:40 +0000
+Message-ID: <259720.c1763704637@nixpkgs.nixlore.dev>
+In-Reply-To: <259720@nixpkgs.nixlore.dev>
+References: <259720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259861#discussion_r1359974087
-X-GitHub-Login: Majiir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259720#issuecomment-1763704637
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mailreaders/aerc/version.patch b/pkgs/applications/networking/mailreaders/aerc/version.patch
-> @@ -0,0 +1,12 @@
-> [...]
-> +index 95556bc..05bb92d 100644
-> +--- a/GNUmakefile
-> ++++ b/GNUmakefile
-> +@@ -1,6 +1,6 @@
-> + # variables that can be changed by users
-> + #
-> +-VERSION ?= $(shell git describe --long --abbrev=12 --tags --dirty 2>/dev/null || echo 0.15.2)
-> ++VERSION ?= $(shell git describe --long --abbrev=12 --tags --dirty 2>/dev/null || echo 0.16.0)
-
-What if we set this automatically from the derivation `version`? (For that matter, does it work to set `VERSION` directly in the derivation rather than using a patch?)
+We need `async-timeout` for pythonOlder "3.11".
+```
+error: builder for '/nix/store/9c8mgfssi6p6a0hsbkblqijxvbww16ld-python3.10-pylutron-caseta-0.18.3.drv' failed with exit code 2;
+       last 10 log lines:
+       >     from async_timeout import timeout as asyncio_timeout
+       > E   ModuleNotFoundError: No module named 'async_timeout'
+       > collected 7 items / 1 error                                                    
+       >
+       > =========================== short test summary info ============================
+       > FAILED tests/test_smartbridge.py
+       > !!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+       >
+       > Results (0.15s):
+       > /nix/store/3pfjacvdg9f491lfqc9qb2d0nknx73fb-stdenv-linux/setup: line 1596: pop_var_context: head of shell_variables not a function context
+       For full logs, run 'nix log /nix/store/9c8mgfssi6p6a0hsbkblqijxvbww16ld-python3.10-pylutron-caseta-0.18.3.drv'.
+```
+https://github.com/gurumitts/pylutron-caseta/blame/0c327110670fa61b5adba0aa9484007403ae77b7/setup.cfg#L15-L17
