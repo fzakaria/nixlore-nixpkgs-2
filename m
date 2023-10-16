@@ -1,28 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lib.getExe': check arguments
-Date: Mon, 16 Oct 2023 14:14:07 +0000
-Message-ID: <260971.r1680056744@nixpkgs.nixlore.dev>
-In-Reply-To: <260971@nixpkgs.nixlore.dev>
-References: <260971@nixpkgs.nixlore.dev>
+Date: Mon, 16 Oct 2023 14:26:53 +0000
+Message-ID: <260971.rc1360750193@nixpkgs.nixlore.dev>
+In-Reply-To: <260971.rc1360708534@nixpkgs.nixlore.dev>
+References: <260971@nixpkgs.nixlore.dev> <260971.rc1360708534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260971#pullrequestreview-1680056744
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260971#discussion_r1360750193
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/lib/meta.nix b/lib/meta.nix
+> @@ -162,5 +162,10 @@ rec {
+>         getExe' pkgs.imagemagick "convert"
+>         => "/nix/store/5rs48jamq7k6sal98ymj9l4k2bnwq515-imagemagick-7.1.1-15/bin/convert"
+>    */
+> -  getExe' = x: y: "${lib.getBin x}/bin/${y}";
+> +  getExe' = x: y:
+> +    if !lib.isDerivation x
+> +    then throw "\"${x}\" is not a derivation"
 
-> We don't really need to specify that this originates from `getExe'` as this will generate a trace anyway
+> This should be checked in the `getExe` function instead.
 
-I don't agree, depending on how it's run, this requires users rerunning with `--show-trace`. And it's never harmful to provide as much context as possible. And it's also what other library functions do:
-
-```
-nix-repl> lists.removePrefix [ 1 ] [ 2 3 ]
-error: lib.lists.removePrefix: First argument is not a list prefix of the second argument
-
-nix-repl> path.subpath.join [ "foo" ./bar ]     
-error: lib.path.subpath.join: Element at index 1 is not a valid subpath string:
-    The given value is of type path, but a string was expected
-```
+Why? `getExe'` can be used standalone too. That was actually my main use case when I added this function in https://github.com/NixOS/nixpkgs/pull/248895
