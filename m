@@ -1,25 +1,15 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obsidian: update desktop icon
-Date: Sun, 15 Oct 2023 20:15:04 +0000
-Message-ID: <260553.rc1359943285@nixpkgs.nixlore.dev>
-In-Reply-To: <260553.rc1355925371@nixpkgs.nixlore.dev>
-References: <260553@nixpkgs.nixlore.dev> <260553.rc1355925371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] minimal-bootstrap: component packages for `bootstrap-tools`
+Date: Mon, 16 Oct 2023 00:29:57 +0000
+Message-ID: <260193.c1763556400@nixpkgs.nixlore.dev>
+In-Reply-To: <260193@nixpkgs.nixlore.dev>
+References: <260193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260553#discussion_r1359943285
-X-GitHub-Login: MikaelFangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260193#issuecomment-1763556400
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/obsidian/default.nix b/pkgs/applications/misc/obsidian/default.nix
-> @@ -29,8 +29,8 @@ let
->    };
->  
->    icon = fetchurl {
-> -    url = "https://obsidian.md/images/obsidian-logo-gradient.svg";
-> -    hash = "sha256-EZsBuWyZ9zYJh0LDKfRAMTtnY70q6iLK/ggXlplDEoA=";
-> +    url = "https://forum.obsidian.md/uploads/default/original/3X/9/f/9f1b5b46aed533f5386cf276ab2cdce48cbd2e25.png";
-> +    hash = "sha256-GujZZXexbv7aYCzZ7uRvX1uhOQ7vU9+SaGc4ht0qzhI=";
-
-Also, to be noted from inspecting the website. Using the .svg link and then adding the background is the same method as they use on their site.
+So you are saying regardless of the naming we currently need all these duplicated package definitions for the next round of bootstrapping?
