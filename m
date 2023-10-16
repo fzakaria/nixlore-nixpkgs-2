@@ -1,13 +1,13 @@
-From: "totoroot" <totoroot@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kapacitor: 1.5.7 -> 1.7.0
-Date: Mon, 16 Oct 2023 07:15:46 +0000
-Message-ID: <259152.rc1360213412@nixpkgs.nixlore.dev>
+Date: Mon, 16 Oct 2023 10:30:33 +0000
+Message-ID: <259152.rc1360456671@nixpkgs.nixlore.dev>
 In-Reply-To: <259152.rc1350465880@nixpkgs.nixlore.dev>
 References: <259152@nixpkgs.nixlore.dev> <259152.rc1350465880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259152#discussion_r1360213412
-X-GitHub-Login: totoroot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259152#discussion_r1360456671
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    '';
 > +  };
 
-I tried to package the latest version of libflux but am running into issues building it.
-Can we merge this update first (since it builds and works fine) and I then work on packaging kapacitor, influxdb and influxdb2 using `overrideAttrs` in a separate PR when I find the time next week?
+Yeah fair enough, don't worry if you don't find time that's also okay.
