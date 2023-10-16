@@ -1,27 +1,19 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yunfaavatar: init at 0.2.0
-Date: Mon, 16 Oct 2023 15:26:39 +0000
-Message-ID: <255688.rc1360858819@nixpkgs.nixlore.dev>
-In-Reply-To: <255688.patch.70f36277f975@nixpkgs.nixlore.dev>
-References: <255688@nixpkgs.nixlore.dev> <255688.patch.70f36277f975@nixpkgs.nixlore.dev>
+Subject: Re: Package request: buildBunModule
+Date: Mon, 16 Oct 2023 15:38:58 +0000
+Message-ID: <255890.c1764762222@nixpkgs.nixlore.dev>
+In-Reply-To: <255890@nixpkgs.nixlore.dev>
+References: <255890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255688#discussion_r1360858819
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255890#issuecomment-1764762222
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/yu/yunfaavatar/package.nix b/pkgs/by-name/yu/yunfaavatar/package.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +  nativeBuildInputs = [makeWrapper];
-> +
-> +  makeFlags = [
-> +    "PREFIX=${placeholder "out"}"
-> +  ];
-> +
-> +  postInstall = ''
-> +    wrapProgram "$out/opt/yunfaavatar" \
+I dont think yarn2nix projects are affected (since what i said is bun spevific, i have never checked the internals of yarn2nix)
 
-It should really go into $out/bin, otherwise it won't be added to PATH.
+
+
+I couldnt verify that its fully reproducible everytime, i just havent found a problem yet. I believe asking more people to test might surface some problems. For my package on darwin i havent had a problem yet.
