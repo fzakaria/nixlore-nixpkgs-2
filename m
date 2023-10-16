@@ -1,15 +1,15 @@
-From: "nomeata" <nomeata@users.noreply.github.com>
+From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.cabal-plan-bounds: Unbreak, add myself as maintainer
-Date: Sun, 15 Oct 2023 19:21:17 +0000
-Message-ID: <242609.closed.1697397677@nixpkgs.nixlore.dev>
-In-Reply-To: <242609@nixpkgs.nixlore.dev>
-References: <242609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] g3kb-switch: init at 1.3
+Date: Mon, 16 Oct 2023 07:58:19 +0000
+Message-ID: <243032.c1763933207@nixpkgs.nixlore.dev>
+In-Reply-To: <243032@nixpkgs.nixlore.dev>
+References: <243032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242609
-X-GitHub-Login: nomeata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243032#issuecomment-1763933207
+X-GitHub-Login: Freed-Wu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@piegamesde @jtojnar
