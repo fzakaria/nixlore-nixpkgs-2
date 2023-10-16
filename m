@@ -1,27 +1,17 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "RohanHart" <RohanHart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] microbin: add service
-Date: Sun, 15 Oct 2023 21:59:35 +0000
-Message-ID: <251996.rc1359957328@nixpkgs.nixlore.dev>
-In-Reply-To: <251996.rc1359956595@nixpkgs.nixlore.dev>
-References: <251996@nixpkgs.nixlore.dev> <251996.rc1359956595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] aws-workspaces: 4.6.0.4187 -> 2023.0.4395
+Date: Mon, 16 Oct 2023 02:01:26 +0000
+Message-ID: <251976.c1763612335@nixpkgs.nixlore.dev>
+In-Reply-To: <251976@nixpkgs.nixlore.dev>
+References: <251976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251996#discussion_r1359957328
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251976#issuecomment-1763612335
+X-GitHub-Login: RohanHart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/microbin.nix b/nixos/modules/services/web-apps/microbin.nix
-> @@ -0,0 +1,93 @@
-> [...]
-> +    passwordFile = lib.mkOption {
-> +      type = lib.types.nullOr lib.types.path;
-> +      default = null;
-> +      example = "/run/secrets/microbin.env";
-> +      description = lib.mdDoc ''
-> +        Path to file containing environment variables.
-> +        Useful for passing down secrets.
-> +        Variables that can be considered secret are:
+> I looked in the files for jbigkit and we don't have a .so file there. It doesn't work with the libjbig.a file that is present. I'm not sure how to make this software work on the new version.
 
-done
+Debian patch the Makefile to enable building the shared object https://sources.debian.org/src/jbigkit/2.1-6.1/debian/patches/improve-upstream-Makefiles.diff
