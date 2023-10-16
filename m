@@ -1,25 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trashy: Generate and install man page
-Date: Mon, 16 Oct 2023 15:32:47 +0000
-Message-ID: <260782.r1680330157@nixpkgs.nixlore.dev>
-In-Reply-To: <260782@nixpkgs.nixlore.dev>
-References: <260782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib.getExe': check arguments
+Date: Mon, 16 Oct 2023 15:38:47 +0000
+Message-ID: <260971.c1764761818@nixpkgs.nixlore.dev>
+In-Reply-To: <260971@nixpkgs.nixlore.dev>
+References: <260971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260782#pullrequestreview-1680330157
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260971#issuecomment-1764761818
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Can confirm `man trash` and `man trashy` works fine.
-
-Result of `nixpkgs-review pr 260782` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- trashy
-
-Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
+It should be good now
