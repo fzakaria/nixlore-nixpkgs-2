@@ -1,34 +1,39 @@
-From: "sorki" <sorki@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos: Formally deprecate `boot.loader.raspberryPi`
-Date: Mon, 16 Oct 2023 16:57:46 +0000
-Message-ID: <241534.c1764896962@nixpkgs.nixlore.dev>
+Date: Mon, 16 Oct 2023 18:08:53 +0000
+Message-ID: <241534.c1765019642@nixpkgs.nixlore.dev>
 In-Reply-To: <241534@nixpkgs.nixlore.dev>
 References: <241534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241534#issuecomment-1764896962
-X-GitHub-Login: sorki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241534#issuecomment-1765019642
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I've tried to migrate from `boot.loader.raspberryPi` to `boot.loader.generic-extlinux-compatible` (via the Raspberry Pi 4 module in `nixos-hardware`). I think I've got the dtparams -> device tree overlay solved, but it looks like the system keeps booting into the last generation that uses `boot.loader.raspberryPi`; what is the migration path here? I do see new entries in `/boot/extlinux/extlinux.conf`, and also the old ones from a couple of days ago before I made the aforementioned changes. This is all a bit of a pain.
+Thanks, that's very helpful.
 
-On rPi, the actual bootloader is located on the first SD card partition. `generic-extlinux` only generates `/boot/extlinux/extlinux.conf` which is loaded by bootloader on `/dev/mmcblk0p1` that is typically not mounted and even if it was we don't have an update mechanism for its contents (i.e. no automatic updates of `/boot/firmware`).
+I'm actually booting from a SSD drive via USB (and using a ZFS / ephemeral setup as well), so it looks a bit different for me:
 
-You have several options how to fix this
-- Build a new SD image and grab firmware directory from there
-- Manually mount the partition and re-do `populateFirmwareCommands` from https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/installer/sd-card/sd-image-aarch64.nix#L22 (provided you are on `aarch64`)
-- Figure out a firmware updater that would do it automagically :smiley:
-
-The last one would be really neat.
-
-If `sd-image<...>.nix` is imported you have access to `config.sdImage.populateFirmwareCommands` but it isn't a derivation, it looks like it could be turned into one and the image builder would just `cp` the output into place.
-
-At that point you could just grab that using something like
 ```
-nix-build '<nixpkgs/nixos>' -A config.sdImage.populateFirmwareCommands -I nixos-config=..
+$ lsblk
+NAME   MAJ:MIN RM   SIZE RO TYPE MOUNTPOINTS
+sda      8:0    0 223.6G  0 disk 
+├─sda1   8:1    0  1023M  0 part /boot
+├─sda2   8:2    0     8G  0 part [SWAP]
+└─sda3   8:3    0 214.6G  0 part 
+zram0  253:0    0   1.8G  0 disk [SWAP]
 ```
-and it could also be used by the update mechanism. I can help with all this I think.
 
-Edit: this was actually previously done by https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/system/boot/loader/raspberrypi/raspberrypi.nix#L146
+But, looking at the nix files you linked, it looks like the stuff from the 'old' boot setup is sitting in my `/boot/` (which is defined as a `fileSystems` entry in `hardware-configuration.nix`):
+
+```
+ls /boot
+bcm2710-rpi-2-b.dtb       bcm2710-rpi-zero-2.dtb    bcm2711-rpi-cm4.dtb       bcm2837-rpi-3-b.dtb       bcm2838-rpi-4-b.dtb  config.txt    fixup4db.dat  fixup_db.dat  kernel.img      old           start4x.elf   start_x.elf
+bcm2710-rpi-3-b.dtb       bcm2710-rpi-zero-2-w.dtb  bcm2711-rpi-cm4-io.dtb    bcm2837-rpi-3-b-plus.dtb  bootcode.bin         extlinux      fixup4x.dat   fixup_x.dat   kernel.img.bak  start4cd.elf  start_cd.elf
+bcm2710-rpi-3-b-plus.dtb  bcm2711-rpi-400.dtb       bcm2711-rpi-cm4s.dtb      bcm2837-rpi-cm3.dtb       cmdline.txt          fixup4cd.dat  fixup_cd.dat  initrd        nixos           start4db.elf  start_db.elf
+bcm2710-rpi-cm3.dtb       bcm2711-rpi-4-b.dtb       bcm2837-rpi-3-a-plus.dtb  bcm2837-rpi-zero-2.dtb    cmdline.txt.bak      fixup4.dat    fixup.dat     initrd.bak    nixos-init      start4.elf    start.elf
+```
+
+So I think if I do follow the script in https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/installer/sd-card/sd-image-aarch64.nix#L22 I should just splat all these files into `/boot` (and update `config.txt`)?
