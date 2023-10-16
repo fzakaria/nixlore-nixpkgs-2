@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] indent: 2.2.12 -> 2.2.13, add patches for CVE-2023-40305
-Date: Mon, 16 Oct 2023 13:05:20 +0000
-Message-ID: <256880.c1764445675@nixpkgs.nixlore.dev>
-In-Reply-To: <256880@nixpkgs.nixlore.dev>
-References: <256880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mysql-shell-innovation: init at 8.1.1
+Date: Mon, 16 Oct 2023 13:25:55 +0000
+Message-ID: <256888.merged.1697462755@nixpkgs.nixlore.dev>
+In-Reply-To: <256888@nixpkgs.nixlore.dev>
+References: <256888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256880#issuecomment-1764445675
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256888
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The tests regressed on aarch64-darwin (two attempts now):
-https://hydra.nixos.org/build/238402143/nixlog/2/tail
-It succeeded on x86_64-{darwin,linux} though.
+Merged into master as 1bdb15dea71ce3f650fe2b3eaeafa684a989efb3.
