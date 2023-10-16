@@ -1,15 +1,18 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "MayNiklas" <MayNiklas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] media-types: init at 10.1.0
-Date: Mon, 16 Oct 2023 10:35:11 +0000
-Message-ID: <203433.c1764187395@nixpkgs.nixlore.dev>
-In-Reply-To: <203433@nixpkgs.nixlore.dev>
-References: <203433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.PyLaTeX: init at 1.4.2
+Date: Mon, 16 Oct 2023 17:18:50 +0000
+Message-ID: <203093.c1764929860@nixpkgs.nixlore.dev>
+In-Reply-To: <203093@nixpkgs.nixlore.dev>
+References: <203093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203433#issuecomment-1764187395
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203093#issuecomment-1764929860
+X-GitHub-Login: MayNiklas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If the current option doesn't fits, perhaps then bury the file in a separate repository, such as nix-community, and update manually?
+@FRidh could you maybe please take another look at this PR?
+I implemented all the changes discussed.
+
+Should be finally ready to merge.
