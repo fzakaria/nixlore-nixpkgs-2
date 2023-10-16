@@ -1,31 +1,17 @@
-From: "Cryolitia" <Cryolitia@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maa-assistant-arknights: init at 5.2.0, maa-cli: init at 0.4.4
-Date: Sun, 15 Oct 2023 23:31:33 +0000
-Message-ID: <254916.rc1359971589@nixpkgs.nixlore.dev>
-In-Reply-To: <254916.rc1359896548@nixpkgs.nixlore.dev>
-References: <254916@nixpkgs.nixlore.dev> <254916.rc1359896548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixci: 0.1.3 -> 0.2.0
+Date: Mon, 16 Oct 2023 14:37:31 +0000
+Message-ID: <254996.c1764623055@nixpkgs.nixlore.dev>
+In-Reply-To: <254996@nixpkgs.nixlore.dev>
+References: <254996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254916#discussion_r1359971589
-X-GitHub-Login: Cryolitia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254996#issuecomment-1764623055
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/MaaAssistantArknights/package.nix b/pkgs/by-name/ma/MaaAssistantArknights/package.nix
-> @@ -0,0 +1,139 @@
-> [...]
-> +, maaVersion ? "4.23.3"
-> +, maaSourceHash ? "sha256-A41kk1Xg9c/QZHOhyakcBULzsNTrsfnGYZ0df+MKWfc="
-> +, }:
-> +
-> +let
-> +
-> +  fastdeploy = stdenv.mkDerivation rec {
-> +
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-These is a customized version of Fastdeploy by MAA org，not the original version.
-
-MaaCore will be exposed after maa-cli release after a commit requested by me that makes maa-cli independent from MaaCore.
-
-This pr needs lots of work to do, after upstreams improve MAA these days.
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1161
