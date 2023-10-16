@@ -1,39 +1,32 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos: Formally deprecate `boot.loader.raspberryPi`
-Date: Mon, 16 Oct 2023 18:08:53 +0000
-Message-ID: <241534.c1765019642@nixpkgs.nixlore.dev>
+Date: Mon, 16 Oct 2023 18:50:23 +0000
+Message-ID: <241534.c1765090386@nixpkgs.nixlore.dev>
 In-Reply-To: <241534@nixpkgs.nixlore.dev>
 References: <241534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241534#issuecomment-1765019642
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241534#issuecomment-1765090386
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, that's very helpful.
+> On rPi, the actual bootloader is located on the first SD card partition. `generic-extlinux` only generates `/boot/extlinux/extlinux.conf` which is loaded by bootloader on `/dev/mmcblk0p1` that is typically not mounted and even if it was we don't have an update mechanism for its contents (i.e. no automatic updates of `/boot/firmware`).
 
-I'm actually booting from a SSD drive via USB (and using a ZFS / ephemeral setup as well), so it looks a bit different for me:
+I'm not sure I understand this correctly, but it might be misleading.
 
-```
-$ lsblk
-NAME   MAJ:MIN RM   SIZE RO TYPE MOUNTPOINTS
-sda      8:0    0 223.6G  0 disk 
-├─sda1   8:1    0  1023M  0 part /boot
-├─sda2   8:2    0     8G  0 part [SWAP]
-└─sda3   8:3    0 214.6G  0 part 
-zram0  253:0    0   1.8G  0 disk [SWAP]
-```
+ - `generic-extlinux` will generate the `extlinux/extlinux.conf` file on whichever filesystem `/boot` comes from. It does not care about the partition.
+ - U-Boot, the platform firmware installed in the first partition for Raspberry Pi, does not care about the partition outright, as long as it's marked "bootable", either the (legacy) MBR flag, or marked as the ESP, it will load `[/boot]/extlinux/extlinux.conf` from the filesystem.
 
-But, looking at the nix files you linked, it looks like the stuff from the 'old' boot setup is sitting in my `/boot/` (which is defined as a `fileSystems` entry in `hardware-configuration.nix`):
+We have mechanisms to update `/boot/extlinux/extlinux.conf`.
 
-```
-ls /boot
-bcm2710-rpi-2-b.dtb       bcm2710-rpi-zero-2.dtb    bcm2711-rpi-cm4.dtb       bcm2837-rpi-3-b.dtb       bcm2838-rpi-4-b.dtb  config.txt    fixup4db.dat  fixup_db.dat  kernel.img      old           start4x.elf   start_x.elf
-bcm2710-rpi-3-b.dtb       bcm2710-rpi-zero-2-w.dtb  bcm2711-rpi-cm4-io.dtb    bcm2837-rpi-3-b-plus.dtb  bootcode.bin         extlinux      fixup4x.dat   fixup_x.dat   kernel.img.bak  start4cd.elf  start_cd.elf
-bcm2710-rpi-3-b-plus.dtb  bcm2711-rpi-400.dtb       bcm2711-rpi-cm4s.dtb      bcm2837-rpi-cm3.dtb       cmdline.txt          fixup4cd.dat  fixup_cd.dat  initrd        nixos           start4db.elf  start_db.elf
-bcm2710-rpi-cm3.dtb       bcm2711-rpi-4-b.dtb       bcm2837-rpi-3-a-plus.dtb  bcm2837-rpi-zero-2.dtb    cmdline.txt.bak      fixup4.dat    fixup.dat     initrd.bak    nixos-init      start4.elf    start.elf
-```
+The first partition *shouldn't be mounted ever*, unless you want to manually edit `config.txt` to change options, but even then it's a rare one-off for people who know they have to.
 
-So I think if I do follow the script in https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/installer/sd-card/sd-image-aarch64.nix#L22 I should just splat all these files into `/boot` (and update `config.txt`)?
+The migrations step will be varied from situation to situation due to the myriad ways to setup a system.
+
+* * *
+
+Looking at your `lsblk` output, you have an unsupported layout from the olden times, or a custom made install.
+
+If you want to have the rootfs on a filesystem unsupported by U-Boot, you will need to at least have a `/boot` partition with a filesystem supported by U-Boot (FAT is okay, ext4 preferred if not doing "by-the-spec" UEFI boot).
