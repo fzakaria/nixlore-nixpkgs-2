@@ -1,19 +1,15 @@
-From: "jshcmpbll" <jshcmpbll@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beeper: fix wrapper
-Date: Tue, 17 Oct 2023 04:27:53 +0000
-Message-ID: <260701.r1681339481@nixpkgs.nixlore.dev>
-In-Reply-To: <260701@nixpkgs.nixlore.dev>
-References: <260701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] signal-desktop-beta: fix desktop file
+Date: Tue, 17 Oct 2023 04:59:39 +0000
+Message-ID: <260749.merged.1697518779@nixpkgs.nixlore.dev>
+In-Reply-To: <260749@nixpkgs.nixlore.dev>
+References: <260749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260701#pullrequestreview-1681339481
-X-GitHub-Login: jshcmpbll
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260749
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM! Thanks again for helping on this 🥳
-
-Reviewed-by: jshcmpbll <jshcmpbll@users.noreply.github.com>
+Merged into release-23.05 as cc3530e0d26a0087e139b06345c6040b441020ed.
