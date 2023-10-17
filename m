@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gperftools: 2.10 -> 2.15
-Date: Tue, 17 Oct 2023 03:20:39 +0000
-Message-ID: <253556.c1765600261@nixpkgs.nixlore.dev>
-In-Reply-To: <253556@nixpkgs.nixlore.dev>
-References: <253556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] centrifugo: init at 5.1.1
+Date: Tue, 17 Oct 2023 10:39:00 +0000
+Message-ID: <253918.c1766146794@nixpkgs.nixlore.dev>
+In-Reply-To: <253918@nixpkgs.nixlore.dev>
+References: <253918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253556#issuecomment-1765600261
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253918#issuecomment-1766146794
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2766
+@jian-lin, can you take a look at this again please, is there anything else that should be done for this package to be merged?
