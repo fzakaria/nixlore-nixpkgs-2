@@ -1,26 +1,19 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] coqPackages.deriving: 0.1.1 -> 0.2.0
-Date: Tue, 17 Oct 2023 12:03:18 +0000
-Message-ID: <258038.rc1362004473@nixpkgs.nixlore.dev>
-In-Reply-To: <258038.rc1361996818@nixpkgs.nixlore.dev>
-References: <258038@nixpkgs.nixlore.dev> <258038.rc1361996818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syslogng: 3.38.1 -> 4.4.0
+Date: Tue, 17 Oct 2023 12:30:07 +0000
+Message-ID: <257696.r1682194329@nixpkgs.nixlore.dev>
+In-Reply-To: <257696@nixpkgs.nixlore.dev>
+References: <257696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258038#discussion_r1362004473
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257696#pullrequestreview-1682194329
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/coq-modules/deriving/default.nix b/pkgs/development/coq-modules/deriving/default.nix
-> @@ -7,12 +7,14 @@ mkCoqDerivation {
->    owner = "arthuraa";
->  
->    inherit version;
-> -  defaultVersion = with lib.versions; lib.switch coq.coq-version [
-> -    { case = range "8.11" "8.18"; out = "0.1.1"; }
-> +  defaultVersion = with lib.versions; lib.switch [coq.coq-version ssreflect.version] [
-> +    { case = [(range "8.17" "8.18") (isGe "2.0.0")] ; out = "0.2.0"; }
-> +    { case = [(range "8.11" "8.18") (isLe "2.0.0")] ; out = "0.1.1"; }
+Approved.
 
-I'm testing the PR with this fix at: https://github.com/coq-community/coq-nix-toolbox/pull/168
+Thank you!
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
