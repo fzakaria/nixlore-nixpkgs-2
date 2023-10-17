@@ -1,32 +1,31 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libicns: 0.8.1 -> unstable-2022-04-10
-Date: Fri, 13 Oct 2023 20:53:28 +0000
-Message-ID: <252255.rc1358835696@nixpkgs.nixlore.dev>
-In-Reply-To: <252255.patch.99e0607c5a9c@nixpkgs.nixlore.dev>
-References: <252255@nixpkgs.nixlore.dev> <252255.patch.99e0607c5a9c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] fetchers: Add `fetchDebianPatch`
+Date: Tue, 17 Oct 2023 17:24:58 +0000
+Message-ID: <252225.rc1362511603@nixpkgs.nixlore.dev>
+In-Reply-To: <252225.rc1347322119@nixpkgs.nixlore.dev>
+References: <252225@nixpkgs.nixlore.dev> <252225.rc1347322119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252255#discussion_r1358835696
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252225#discussion_r1362511603
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libicns/default.nix b/pkgs/development/libraries/libicns/default.nix
-> @@ -1,24 +1,18 @@
-> -{ lib, stdenv, fetchurl, fetchpatch, autoreconfHook, libpng, openjpeg }:
-> +{ lib, stdenv, fetchgit, autoreconfHook, pkg-config, libpng, openjpeg, zlib }:
->  
-> -stdenv.mkDerivation rec {
-> +stdenv.mkDerivation {
->    pname = "libicns";
-> -  version = "0.8.1";
-> +  version = "unstable-2022-04-10";
+> diff --git a/doc/builders/fetchers.chapter.md b/doc/builders/fetchers.chapter.md
+> @@ -82,6 +82,53 @@ Note that because the checksum is computed after applying these effects, using o
+> [...]
+> +}
+> +```
+> +
+> +Patches are fetched from `sources.debian.org`, and so must come from a
+> +package version that was uploaded to the Debian archive.  Packages may
+> +be removed from there once that specific version isn't in any suite
+> +anymore (stable, testing, unstable, etc.), so maintainers should use
+> +`copy-tarballs.pl` to archive the patch if it needs to be available
 
-Should be `0.8.1-unstable-2022-04-10`, based on [`pkgs/README.md`](https://github.com/NixOS/nixpkgs/blob/5e4c2ada4fcd54b99d56d7bd62f384511a7e2593/pkgs/README.md):
+To be clear, I added that warning as a matter of correctness, but any patch is very likely to remain available if it's fetched from a package version that's in a stable Debian release.
 
-> - If a package is a commit from a repository without a version assigned, then the `version` attribute _should_ be the latest upstream version preceding that commit, followed by `-unstable-` and the date of the (fetched) commit. The date _must_ be in `"YYYY-MM-DD"` format.
->
-> Example: Given a project had its latest releases `2.2` in November 2021, and `3.0` in January 2022, a commit authored on March 15, 2022 for an upcoming bugfix release `2.2.1` would have `version = "2.2-unstable-2022-03-15"`.
+In practice, I doubt `fetchDebianPatch` is going to be a significant cause of instability, and I agree the correct solution is probably to make tarball-mirror apply to current NixOS releases (in that it solves the entire class of problem, and doesn't negatively impact developers or users)
 
-(This is so that `0.8.1` < `0.8.1-unstable-2022-04-10` < `0.8.2` can be correctly compared, both manually and automatically.)
+@Artturin By “mirror the patches,” did you mean through `tarball-mirror.nix` or by manually copying the patch files into the repo?
