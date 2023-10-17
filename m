@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gqrx-gr-audio: 2.17 -> 2.17.2
-Date: Tue, 17 Oct 2023 21:52:10 +0000
-Message-ID: <260270.merged.1697579530@nixpkgs.nixlore.dev>
-In-Reply-To: <260270@nixpkgs.nixlore.dev>
-References: <260270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lcdf-typetools: 2.108 -> 2.110
+Date: Tue, 17 Oct 2023 21:52:47 +0000
+Message-ID: <260281.merged.1697579567@nixpkgs.nixlore.dev>
+In-Reply-To: <260281@nixpkgs.nixlore.dev>
+References: <260281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260281
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ce0b258216fc5d6a9976d7b9b07fe16e3d74d8b.
+Merged into master as f4049073c123d5eca044cf9022cea8efa4148e17.
