@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "michaeladler" <michaeladler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spicy-parser-generator: 1.7.0 -> 1.8.1
-Date: Tue, 17 Oct 2023 11:01:35 +0000
-Message-ID: <238420.merged.1697540495@nixpkgs.nixlore.dev>
-In-Reply-To: <238420@nixpkgs.nixlore.dev>
-References: <238420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnu-efi: 3.0.15 -> 3.0.18
+Date: Tue, 17 Oct 2023 11:39:12 +0000
+Message-ID: <238494.c1766236185@nixpkgs.nixlore.dev>
+In-Reply-To: <238494@nixpkgs.nixlore.dev>
+References: <238494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238420
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238494#issuecomment-1766236185
+X-GitHub-Login: michaeladler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6ca70351595fb36820286ff15d1aca90feeb0d14.
+~~How about merging this? systemd-boot no longer depends on gnu-efi (see fe6e29938174d1548bdcf02e0100824b272442ed), so the potential issues mentioned above are probably no longer relevant.~~
+
+EDIT: Okay, it turns out that gnu-efi .17 is indeed broken on aarch64.
