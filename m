@@ -1,22 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixci: 0.1.3 -> 0.2.0
-Date: Tue, 17 Oct 2023 09:33:55 +0000
-Message-ID: <254996.rc1361814301@nixpkgs.nixlore.dev>
-In-Reply-To: <254996.rc1361035080@nixpkgs.nixlore.dev>
-References: <254996@nixpkgs.nixlore.dev> <254996.rc1361035080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] shattered-pixel-dungeon: add some mods/forks
+Date: Tue, 17 Oct 2023 12:46:56 +0000
+Message-ID: <254749.c1766348960@nixpkgs.nixlore.dev>
+In-Reply-To: <254749@nixpkgs.nixlore.dev>
+References: <254749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254996#discussion_r1361814301
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254749#issuecomment-1766348960
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -597,8 +597,6 @@ with pkgs;
->  
->    dec-decode = callPackage ../development/tools/dec-decode { };
->  
-> -  devour-flake = callPackage ../tools/nix/devour-flake { };
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-That you add a throw to aliases.nix so that evaluation is not broken if someone for whatever reason used this.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2772
