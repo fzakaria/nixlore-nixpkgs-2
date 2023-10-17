@@ -1,40 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] fit-trackee: init at 0.7.15
-Date: Mon, 16 Oct 2023 12:37:58 +0000
-Message-ID: <227869.c1764384331@nixpkgs.nixlore.dev>
-In-Reply-To: <227869@nixpkgs.nixlore.dev>
-References: <227869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] n2: init at unstable-2022-12-21
+Date: Tue, 17 Oct 2023 17:30:41 +0000
+Message-ID: <227808.c1766864527@nixpkgs.nixlore.dev>
+In-Reply-To: <227808@nixpkgs.nixlore.dev>
+References: <227808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227869#issuecomment-1764384331
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227808#issuecomment-1766864527
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 227869` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-  22 packages built:
-
-- fit-trackee
-- fit-trackee.dist
-- python310Packages.dramatiq
-- python310Packages.dramatiq.dist
-- python310Packages.flask-dramatiq
-- python310Packages.flask-dramatiq.dist
-- python310Packages.periodiq
-- python310Packages.periodiq.dist
-- python310Packages.staticmap
-- python310Packages.staticmap.dist
-- python310Packages.watchdog-gevent
-- python310Packages.watchdog-gevent.dist
-- python311Packages.dramatiq
-- python311Packages.dramatiq.dist
-- python311Packages.flask-dramatiq
-- python311Packages.flask-dramatiq.dist
-- python311Packages.periodiq
-- python311Packages.periodiq.dist
-- python311Packages.staticmap
-- python311Packages.staticmap.dist
-- python311Packages.watchdog-gevent
-- python311Packages.watchdog-gevent.dist
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2773
