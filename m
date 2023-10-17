@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Occasional `pkgs/by-name` checkout failure
-Date: Tue, 17 Oct 2023 19:26:13 +0000
-Message-ID: <256756.reopened.1697570773@nixpkgs.nixlore.dev>
-In-Reply-To: <256756@nixpkgs.nixlore.dev>
-References: <256756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyvis: 0.3.1 -> 0.3.2
+Date: Tue, 17 Oct 2023 19:39:45 +0000
+Message-ID: <256790.c1767051937@nixpkgs.nixlore.dev>
+In-Reply-To: <256790@nixpkgs.nixlore.dev>
+References: <256790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256756
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256790#issuecomment-1767051937
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Already at 0.3.1 on staging-next, would you please rebase on that branch?
