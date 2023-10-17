@@ -1,15 +1,27 @@
-From: "Gobidev" <Gobidev@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pfetch-rs: 2.7.0 -> 2.8.0
-Date: Mon, 16 Oct 2023 19:02:13 +0000
-Message-ID: <242081.closed.1697482933@nixpkgs.nixlore.dev>
-In-Reply-To: <242081@nixpkgs.nixlore.dev>
-References: <242081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lambda-lisp: init at 2022-08-18
+Date: Tue, 17 Oct 2023 05:16:28 +0000
+Message-ID: <242101.rc1361519232@nixpkgs.nixlore.dev>
+In-Reply-To: <242101.patch.52bdc84582b4@nixpkgs.nixlore.dev>
+References: <242101@nixpkgs.nixlore.dev> <242101.patch.52bdc84582b4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242081
-X-GitHub-Login: Gobidev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242101#discussion_r1361519232
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/interpreters/lambda-lisp/default.nix b/pkgs/development/interpreters/lambda-lisp/default.nix
+> @@ -0,0 +1,82 @@
+> [...]
+> +, fetchFromGitHub
+> +, fetchurl
+> +, runtimeShell
+> +}:
+> +
+> +let
+> +  stdenv = gccStdenv;
+> +  s = import ./sources.nix { inherit fetchurl fetchFromGitHub; };
+
+https://github.com/Mic92/nix-update/pull/202 would make updating the `fetchFromGitHub` sources faster to update
