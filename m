@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rss-bridge: 2022-06-14 -> 2023-09-24
-Date: Tue, 17 Oct 2023 09:42:29 +0000
-Message-ID: <257641.r1681857916@nixpkgs.nixlore.dev>
-In-Reply-To: <257641@nixpkgs.nixlore.dev>
-References: <257641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ssm-agent: use buildGoModule
+Date: Tue, 17 Oct 2023 10:38:40 +0000
+Message-ID: <257846.merged.1697539120@nixpkgs.nixlore.dev>
+In-Reply-To: <257846@nixpkgs.nixlore.dev>
+References: <257846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257641#pullrequestreview-1681857916
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257846
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as 739a8820a85c07e2650abe5d448c719eaa5265b1.
