@@ -1,29 +1,31 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/28] GPU access in the sandbox
-Date: Tue, 17 Oct 2023 18:39:58 +0000
-Message-ID: <256230.rc1362605998@nixpkgs.nixlore.dev>
-In-Reply-To: <256230.patch.6a0f2aedc14d@nixpkgs.nixlore.dev>
-References: <256230@nixpkgs.nixlore.dev> <256230.patch.6a0f2aedc14d@nixpkgs.nixlore.dev>
+Date: Tue, 17 Oct 2023 19:21:31 +0000
+Message-ID: <256230.rc1362647386@nixpkgs.nixlore.dev>
+In-Reply-To: <256230.patch.79a7186f1ce8@nixpkgs.nixlore.dev>
+References: <256230@nixpkgs.nixlore.dev> <256230.patch.79a7186f1ce8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256230#discussion_r1362605998
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256230#discussion_r1362647386
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nix-required-mounts/main.py b/pkgs/by-name/ni/nix-required-mounts/main.py
-> @@ -0,0 +1,121 @@
+> diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
+> @@ -225,6 +225,16 @@ stdenv.mkDerivation (finalAttrs: rec {
 > [...]
+>          done
+>        '';
 > +
-> +    if not Path(drv_path).exists():
-> +        print(
-> +            f"[E] {drv_path} doesn't exist."
-> +            " This may happen with the remote builds."
-> +            " Exiting the hook",
-> +            file=stderr,
-> +        )
+> +      cudaAvailable = runCommand
+> +      "blender-cuda-available"
+> +      {
+> +        nativeBuildInputs = [ finalAttrs.finalPackage ];
+> +        requiredSystemFeatures = [ "cuda" ];
 
-When using remote builds, the `.drv` apparently isn't available on the remote builder by the time when the pre-build-hook executes.
-
-Thoughts?
+is there a way we could avoid having a stringly-typed API here? eg something like
+```suggestion
+        requiredSystemFeatures = [ system-features.cuda ];
+```
+I'm a fan of whatever works, but I think avoiding a stringly-typed interface would be preferable, ceteris paribus.
