@@ -1,15 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcifpp: 5.1.2 -> 5.2.1
-Date: Tue, 17 Oct 2023 09:40:45 +0000
-Message-ID: <257796.merged.1697535645@nixpkgs.nixlore.dev>
-In-Reply-To: <257796@nixpkgs.nixlore.dev>
-References: <257796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rss-bridge: 2022-06-14 -> 2023-09-24
+Date: Tue, 17 Oct 2023 09:42:29 +0000
+Message-ID: <257641.r1681857916@nixpkgs.nixlore.dev>
+In-Reply-To: <257641@nixpkgs.nixlore.dev>
+References: <257641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257796
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257641#pullrequestreview-1681857916
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6b4981ec81b0b99c7a79537b4674a3f24ce5acea.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
