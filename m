@@ -1,17 +1,17 @@
-From: "plarpoon" <plarpoon@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: naming issues: dotnet-sdk dotnet-runtime dotnet-aspnetcore
-Date: Tue, 17 Oct 2023 19:12:37 +0000
-Message-ID: <260915.c1767008815@nixpkgs.nixlore.dev>
-In-Reply-To: <260915@nixpkgs.nixlore.dev>
-References: <260915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] litmus: init at 0.14
+Date: Tue, 17 Oct 2023 20:08:25 +0000
+Message-ID: <260974.c1767092130@nixpkgs.nixlore.dev>
+In-Reply-To: <260974@nixpkgs.nixlore.dev>
+References: <260974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260915#issuecomment-1767008815
-X-GitHub-Login: plarpoon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260974#issuecomment-1767092130
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have never opened a PR before in my life @mdarocha so if you see that I landed flat on my face can you please tell me?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-https://github.com/NixOS/nixpkgs/pull/261695
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1167
