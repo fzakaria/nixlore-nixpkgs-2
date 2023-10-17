@@ -1,83 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python311Packages.tldextract: 3.6.0 -> 5.0.0
-Date: Tue, 17 Oct 2023 11:15:30 +0000
-Message-ID: <260512.c1766202365@nixpkgs.nixlore.dev>
-In-Reply-To: <260512@nixpkgs.nixlore.dev>
-References: <260512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next-23.05 iteration 9 - 2023-10-10
+Date: Tue, 17 Oct 2023 11:35:44 +0000
+Message-ID: <260159.c1766231424@nixpkgs.nixlore.dev>
+In-Reply-To: <260159@nixpkgs.nixlore.dev>
+References: <260159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260512#issuecomment-1766202365
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260159#issuecomment-1766231424
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 260512` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+That's really weird.  I see no change in `libcurl.pc` (except hashes and versions of dependencies).  It would also be surprising, given the curl diff on nix level, only 87ef095bdd15612e839c03b5de0332b7636807a5
 
-  65 packages built:
-
-- cloudhunter
-- corsair (python310Packages.corsair-scan)
-- corsair.dist (python310Packages.corsair-scan.dist)
-- ghauri
-- ghauri.dist
-- ioccheck
-- ioccheck.dist
-- lexicon (python310Packages.dns-lexicon)
-- lexicon.dist (python310Packages.dns-lexicon.dist)
-- python310Packages.asyncwhois
-- python310Packages.asyncwhois.dist
-- python310Packages.certauth
-- python310Packages.certauth.dist
-- python310Packages.scrapy
-- python310Packages.scrapy-deltafetch
-- python310Packages.scrapy-deltafetch.dist
-- python310Packages.scrapy-fake-useragent
-- python310Packages.scrapy-fake-useragent.dist
-- python310Packages.scrapy-splash
-- python310Packages.scrapy-splash.dist
-- python310Packages.scrapy.dist
-- python310Packages.shodan
-- python310Packages.shodan.dist
-- python310Packages.surt
-- python310Packages.surt.dist
-- python310Packages.tldextract
-- python310Packages.tldextract.dist
-- python310Packages.warcio
-- python310Packages.warcio.dist
-- python310Packages.wsgiprox
-- python310Packages.wsgiprox.dist
-- python311Packages.asyncwhois
-- python311Packages.asyncwhois.dist
-- python311Packages.certauth
-- python311Packages.certauth.dist
-- python311Packages.corsair-scan
-- python311Packages.corsair-scan.dist
-- python311Packages.dns-lexicon
-- python311Packages.dns-lexicon.dist
-- python311Packages.scrapy
-- python311Packages.scrapy-deltafetch
-- python311Packages.scrapy-deltafetch.dist
-- python311Packages.scrapy-fake-useragent
-- python311Packages.scrapy-fake-useragent.dist
-- python311Packages.scrapy-splash
-- python311Packages.scrapy-splash.dist
-- python311Packages.scrapy.dist
-- python311Packages.shodan
-- python311Packages.shodan.dist
-- python311Packages.surt
-- python311Packages.surt.dist
-- python311Packages.tldextract
-- python311Packages.tldextract.dist
-- python311Packages.warcio
-- python311Packages.warcio.dist
-- python311Packages.wsgiprox
-- python311Packages.wsgiprox.dist
-- qutebrowser
-- qutebrowser.dist
-- sewer
-- sewer.dist
-- theharvester
-- theharvester.dist
-- wtfis
-- wtfis.dist
+I wonder if it's another instance of /nix/store hashes matching a hacky regex, or something similar.
