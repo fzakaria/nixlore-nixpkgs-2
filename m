@@ -1,27 +1,27 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libunwind: 1.6.2 -> 1.7.2
-Date: Tue, 17 Oct 2023 18:03:40 +0000
-Message-ID: <253133.rc1362553876@nixpkgs.nixlore.dev>
-In-Reply-To: <253133.patch.803ba5276526@nixpkgs.nixlore.dev>
-References: <253133@nixpkgs.nixlore.dev> <253133.patch.803ba5276526@nixpkgs.nixlore.dev>
+Date: Tue, 17 Oct 2023 18:05:18 +0000
+Message-ID: <253133.r1683035304@nixpkgs.nixlore.dev>
+In-Reply-To: <253133@nixpkgs.nixlore.dev>
+References: <253133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253133#discussion_r1362553876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253133#pullrequestreview-1683035304
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libunwind/default.nix b/pkgs/development/libraries/libunwind/default.nix
-> @@ -2,21 +2,13 @@
-> [...]
->    pname = "libunwind";
-> -  version = "1.6.2";
-> +  version = "1.7.2";
->  
->    src = fetchurl {
-> -    url = "mirror://savannah/libunwind/${pname}-${version}.tar.gz";
-> -    sha256 = "sha256-SmrsZmmR+0XQiJxErt6K1usQgHHDVU/N/2cfnJR5SXY=";
-> +    url = "https://github.com/libunwind/libunwind/releases/download/v${version}/libunwind-${version}.tar.gz";
+Changes requested.
 
-Should we use their provided tarballs, or should we rather use `fetchFromGitHub`? I can't seem to find any CI job creating those tarballs.
+nixpkgs-review is being a bit grumpy, so a review of the diff will have to do for now:
+
+The switch from gnu savannah to github is mentioned [here](https://github.com/libunwind/libunwind/discussions/629), but not discussed.
+
+* The removed patch is tagged in 1.7.2
+* loongarch64-linux is added in https://github.com/libunwind/libunwind/pull/316
+
+changelog:
+* https://github.com/libunwind/libunwind/releases/tag/v1.7.0
+* https://github.com/libunwind/libunwind/releases/tag/v1.7.1
+* https://github.com/libunwind/libunwind/releases/tag/v1.7.2
