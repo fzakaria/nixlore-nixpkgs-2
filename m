@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] critcl: init at 3.2, use in tcllib
-Date: Tue, 17 Oct 2023 17:30:43 +0000
-Message-ID: <259346.c1766864558@nixpkgs.nixlore.dev>
-In-Reply-To: <259346@nixpkgs.nixlore.dev>
-References: <259346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.simplejson: 3.19.1 -> 3.19.2
+Date: Tue, 17 Oct 2023 21:00:10 +0000
+Message-ID: <259452.c1767172909@nixpkgs.nixlore.dev>
+In-Reply-To: <259452@nixpkgs.nixlore.dev>
+References: <259452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259346#issuecomment-1766864558
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259452#issuecomment-1767172909
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2773
+@ofborg build python311Packages.simplejson python311Packages.pgadmin python311Packages.uritemplate
