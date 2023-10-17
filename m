@@ -1,26 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lobre" <lobre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tkdiff: init at 5.6
-Date: Tue, 17 Oct 2023 11:09:47 +0000
-Message-ID: <259340.rc1361934348@nixpkgs.nixlore.dev>
-In-Reply-To: <259340.rc1357525224@nixpkgs.nixlore.dev>
-References: <259340@nixpkgs.nixlore.dev> <259340.rc1357525224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kak-lsp: 14.1.0 -> 14.2.0
+Date: Tue, 17 Oct 2023 11:45:46 +0000
+Message-ID: <259199.c1766251806@nixpkgs.nixlore.dev>
+In-Reply-To: <259199@nixpkgs.nixlore.dev>
+References: <259199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259340#discussion_r1361934348
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259199#issuecomment-1766251806
+X-GitHub-Login: lobre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tk/tkdiff/package.nix b/pkgs/by-name/tk/tkdiff/package.nix
-> @@ -0,0 +1,40 @@
-> +{ diffutils, fetchurl, lib, makeBinaryWrapper, stdenv, tk, unzip }:
-> +
-> +stdenv.mkDerivation {
-> +  pname = "tkdiff";
-> +  version = "5.6-r189";
-> +
-> +  src = fetchurl {
-> +    # 5.6 + fix to make "tkdiff /dev/null file" work again.
-
-should be good enough
+Is there anything blocking this PR? If it can help, I have also tested building with this PR and kak-lsp works correctly.
