@@ -1,15 +1,23 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_23.11_=E2=80=94_Release_Schedule?=
-Date: Tue, 17 Oct 2023 00:59:41 +0000
-Message-ID: <258640.c1765490884@nixpkgs.nixlore.dev>
-In-Reply-To: <258640@nixpkgs.nixlore.dev>
-References: <258640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/no-x-libs: fix build packages
+Date: Tue, 17 Oct 2023 17:16:47 +0000
+Message-ID: <258812.rc1362502297@nixpkgs.nixlore.dev>
+In-Reply-To: <258812.rc1346582198@nixpkgs.nixlore.dev>
+References: <258812@nixpkgs.nixlore.dev> <258812.rc1346582198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258640#issuecomment-1765490884
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258812#discussion_r1362502297
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The date for restricting breaking changes to Release Critical Packages has been delayed for #241692 (llvmPackages: 11 -> 16 on Darwin and Linux), in particular we are waiting for #253031 and #253009
+> diff --git a/pkgs/development/libraries/qt-5/modules/qtbase.nix b/pkgs/development/libraries/qt-5/modules/qtbase.nix
+> @@ -311,7 +311,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      ] ++ lib.optionals (mysqlSupport) [
+>        "-L" "${libmysqlclient}/lib"
+>        "-I" "${libmysqlclient}/include"
+> -    ] ++ lib.optional (qttranslations != null) [
+> +    ] ++ lib.optional (withQttranslation && (qttranslations != null)) [
+
+Returned previous variant.
