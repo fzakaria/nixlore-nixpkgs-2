@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dhcpcd: 9.4.1 -> 10.0.3
-Date: Tue, 17 Oct 2023 03:20:42 +0000
-Message-ID: <253129.c1765600301@nixpkgs.nixlore.dev>
-In-Reply-To: <253129@nixpkgs.nixlore.dev>
-References: <253129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rekor-cli, rekor-server: 1.2.2 -> 1.3.2
+Date: Tue, 17 Oct 2023 13:05:27 +0000
+Message-ID: <253272.c1766380485@nixpkgs.nixlore.dev>
+In-Reply-To: <253272@nixpkgs.nixlore.dev>
+References: <253272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253129#issuecomment-1765600301
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253272#issuecomment-1766380485
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2766
+Can the title be modified (I can't edit it).
+otherwise looks good
