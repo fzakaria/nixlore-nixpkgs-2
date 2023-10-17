@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] litmus: init at 0.14
-Date: Tue, 17 Oct 2023 20:08:25 +0000
-Message-ID: <260974.c1767092130@nixpkgs.nixlore.dev>
-In-Reply-To: <260974@nixpkgs.nixlore.dev>
-References: <260974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parallel: 20230822 -> 20230922
+Date: Tue, 17 Oct 2023 21:20:26 +0000
+Message-ID: <260634.merged.1697577626@nixpkgs.nixlore.dev>
+In-Reply-To: <260634@nixpkgs.nixlore.dev>
+References: <260634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260974#issuecomment-1767092130
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260634
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1167
+Merged into master as 07d29b2aae478686a228e4397316bfa367038ece.
