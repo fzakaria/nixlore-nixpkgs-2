@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doc manuals: add reference to nixos-render-docs
-Date: Mon, 16 Oct 2023 18:05:56 +0000
-Message-ID: <251190.merged.1697479556@nixpkgs.nixlore.dev>
-In-Reply-To: <251190@nixpkgs.nixlore.dev>
-References: <251190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] cosmic-comp: fix cross compilation
+Date: Tue, 17 Oct 2023 13:03:15 +0000
+Message-ID: <251555.c1766376753@nixpkgs.nixlore.dev>
+In-Reply-To: <251555@nixpkgs.nixlore.dev>
+References: <251555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251190
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251555#issuecomment-1766376753
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4fe863a485aa8419a90724b817e686a388d8e7b0.
+I think I'm not sure though. cc @amjoseph-nixpkgs
