@@ -1,15 +1,23 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.flask-wtf: 1.1.1 -> 1.2.1
-Date: Tue, 17 Oct 2023 10:41:06 +0000
-Message-ID: <258233.merged.1697539266@nixpkgs.nixlore.dev>
-In-Reply-To: <258233@nixpkgs.nixlore.dev>
-References: <258233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coqPackages.vcfloat: init at 2.1.1
+Date: Tue, 17 Oct 2023 11:46:37 +0000
+Message-ID: <258096.r1682113401@nixpkgs.nixlore.dev>
+In-Reply-To: <258096@nixpkgs.nixlore.dev>
+References: <258096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258233
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258096#pullrequestreview-1682113401
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 28c72be95bae3b18bb4185469c2b4d596065e2b9.
+Approved.
+
+Hello,
+
+Sorry for the long delay to review this PR!
+
+I've opened https://github.com/coq-community/coq-nix-toolbox/pull/167 to test that there is no build issue and I'll merge CI passes there after.
+
+Reviewed-by: Zimmi48 <Zimmi48@users.noreply.github.com>
