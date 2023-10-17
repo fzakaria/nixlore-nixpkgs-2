@@ -1,15 +1,37 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/environment: move XDG_CONFIG_DIRS to sessionVariables
-Date: Mon, 02 Oct 2023 18:47:49 +0000
-Message-ID: <239885.merged.1696272469@nixpkgs.nixlore.dev>
-In-Reply-To: <239885@nixpkgs.nixlore.dev>
-References: <239885@nixpkgs.nixlore.dev>
+Subject: Re: qt6ct and qt6Packages.qtstyleplugins-kvantum are not working together
+Date: Tue, 17 Oct 2023 12:28:09 +0000
+Message-ID: <239909.c1766317147@nixpkgs.nixlore.dev>
+In-Reply-To: <239909@nixpkgs.nixlore.dev>
+References: <239909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239885
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239909#issuecomment-1766317147
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dc439e41db1136d63f15fd42c0fa8b4f3b65f93b.
+Ok, so if I set:
+
+```nix
+# NixOS
+qt = {
+  enable = true;
+  platformTheme = "qt5ct";
+};
+```
+
+It works for both `qt5ct` and `qt6ct`, however:
+
+```nix
+# Home-Manager
+qt = {
+  enable = true;
+  platformTheme = "qtct";
+};
+```
+
+Only works in `qt5ct`, even if it basically does the same (export `QT_QPA_PLATFORMTHEME=qt5ct`). If you set both in NixOS and Home-Manager it also works.
+
+So I assume the issue here is either that `qt5ct` only works when added to `environment.systemPackages` (but doesn't work with the Home-Manager equivalent, `home.packages`) or is that the NixOS module is adding extra packages that are missing in the Home-Manager module.
