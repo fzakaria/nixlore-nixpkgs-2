@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deepgit: 4.3 -> 4.3.1
-Date: Tue, 17 Oct 2023 21:41:22 +0000
-Message-ID: <260104.merged.1697578882@nixpkgs.nixlore.dev>
-In-Reply-To: <260104@nixpkgs.nixlore.dev>
-References: <260104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] felix: 7.0.1 -> 7.0.5
+Date: Tue, 17 Oct 2023 21:42:27 +0000
+Message-ID: <260113.merged.1697578947@nixpkgs.nixlore.dev>
+In-Reply-To: <260113@nixpkgs.nixlore.dev>
+References: <260113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260113
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c3c49b8da7ebc9ceae8d254d2aae19d7c69032f0.
+Merged into master as cec63ae6c2634bb181792c04bc9c46042757888d.
