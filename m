@@ -1,17 +1,22 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "hellwolf" <hellwolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] sigrok and friends: Update to nightly
-Date: Mon, 16 Oct 2023 23:06:25 +0000
-Message-ID: <259629.c1765403970@nixpkgs.nixlore.dev>
-In-Reply-To: <259629@nixpkgs.nixlore.dev>
-References: <259629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] owncloud-client: 4.2.0 -> 5.0.0
+Date: Tue, 17 Oct 2023 08:00:05 +0000
+Message-ID: <259634.c1765877690@nixpkgs.nixlore.dev>
+In-Reply-To: <259634@nixpkgs.nixlore.dev>
+References: <259634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259629#issuecomment-1765403970
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259634#issuecomment-1765877690
+X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Seeking some clarification re "internal libraries" from more people.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1162
+By internal library, I mean the libraries that for all its intended purpose and likelihood, only the said package will be using them.
+
+In case of this package, there are two of them: 
+
+1. pkgs/applications/networking/owncloud-client/kdsingleapplication.nix
+2. pkgs/applications/networking/owncloud-client/libre-graph-api-cpp-qt-client.nix
