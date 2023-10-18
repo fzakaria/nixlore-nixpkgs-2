@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openfec: 1.4.2 -> 1.4.2.9
-Date: Wed, 18 Oct 2023 10:49:25 +0000
-Message-ID: <257242.c1768188201@nixpkgs.nixlore.dev>
-In-Reply-To: <257242@nixpkgs.nixlore.dev>
-References: <257242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] turtlevcs: init at 0.6
+Date: Wed, 18 Oct 2023 11:48:27 +0000
+Message-ID: <257062.c1768280904@nixpkgs.nixlore.dev>
+In-Reply-To: <257062@nixpkgs.nixlore.dev>
+References: <257062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257242#issuecomment-1768188201
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257062#issuecomment-1768280904
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2778
+The package needs a `meta` attribute.
