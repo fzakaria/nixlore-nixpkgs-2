@@ -1,15 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: Formally deprecate `boot.loader.raspberryPi`
-Date: Tue, 17 Oct 2023 09:55:49 +0000
-Message-ID: <241534.c1766076750@nixpkgs.nixlore.dev>
-In-Reply-To: <241534@nixpkgs.nixlore.dev>
-References: <241534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] voms, xrootd: clean up $out/etc.orig
+Date: Wed, 18 Oct 2023 20:39:53 +0000
+Message-ID: <241466.c1769286921@nixpkgs.nixlore.dev>
+In-Reply-To: <241466@nixpkgs.nixlore.dev>
+References: <241466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241534#issuecomment-1766076750
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241466#issuecomment-1769286921
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sorki Thanks! This is how I'm doing it now, all based on the device tree overlays - at least I'm fairly confident it will work once I can actually switch into the new boot generation! https://gist.github.com/SFrijters/206d2c09656affb04284f076c75a1969
+@ajs124 Done.
