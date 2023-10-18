@@ -1,13 +1,13 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/30] rocm-related: 5.4.X -> 5.7.0
-Date: Tue, 17 Oct 2023 22:38:23 +0000
-Message-ID: <258328.rc1362891026@nixpkgs.nixlore.dev>
+Date: Wed, 18 Oct 2023 03:58:34 +0000
+Message-ID: <258328.rc1363138554@nixpkgs.nixlore.dev>
 In-Reply-To: <258328.rc1355354497@nixpkgs.nixlore.dev>
 References: <258328@nixpkgs.nixlore.dev> <258328.rc1355354497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258328#discussion_r1362891026
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258328#discussion_r1363138554
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  postPatch = let
 > +    # Bash was getting weird without linting,
 
-What I think I remember is a comment from SuperSandro, but I'm failing to find it. The logic was, roughly speaking, to list attributes in the "chronological" order of when they are relevant: the first phase is unpacking the sources, so `src` goes first, and the very next thing is patching, and the very next after that is `postPatch`, and all of that happens before the configurePhase and before the build
+I see. Are native/build/propagated/inputs and cmakeFlags after patchPhase?
