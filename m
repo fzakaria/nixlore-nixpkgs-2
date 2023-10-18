@@ -1,34 +1,27 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] auto-cpufreq: 1.9.9 -> 2.2.0
-Date: Wed, 18 Oct 2023 11:04:48 +0000
-Message-ID: <258684.rc1363680837@nixpkgs.nixlore.dev>
-In-Reply-To: <258684.patch.c5751ac9bfe3@nixpkgs.nixlore.dev>
-References: <258684@nixpkgs.nixlore.dev> <258684.patch.c5751ac9bfe3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jetporch init at unstable-2023-10-16
+Date: Wed, 18 Oct 2023 11:53:50 +0000
+Message-ID: <258879.rc1363733749@nixpkgs.nixlore.dev>
+In-Reply-To: <258879.r1684853076@nixpkgs.nixlore.dev>
+References: <258879@nixpkgs.nixlore.dev> <258879.r1684853076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258684#discussion_r1363680837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258879#discussion_r1363733749
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/auto-cpufreq/default.nix b/pkgs/tools/system/auto-cpufreq/default.nix
-> @@ -36,6 +46,16 @@ python3Packages.buildPythonPackage rec {
->      # systemd service
->      mkdir -p $out/lib/systemd/system
->      cp ${src}/scripts/auto-cpufreq.service $out/lib/systemd/system
+> diff --git a/pkgs/tools/admin/jetporch/default.nix b/pkgs/tools/admin/jetporch/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
 > +
-> +    # desktop icon
-> +    mkdir -p $out/share/applications
-> +    mkdir $out/share/pixmaps
+> +  cargoHash = "sha256-sdMYj3gtgwp7PftpmClWY8AGbVctOgicbw2s8E1PMiA=";
+> +
+> +  meta = with lib; {
+> +    homepage = "https://www.jetporch.com";
+> +    description = "Jet is a general-purpose, community-driven IT automation platform for configuration, deployment, orchestration, patching, and arbitrary task execution workflows";
+> +    sourceProvenance = with sourceTypes; [ fromSource ];
+> +    license = with licenses; [ gpl3 ];
 
-```suggestion
-    # copy style and icon
-    mkdir -p $out/share/auto-cpufreq/{images,scripts}/
-    cp ${src}/images/icon.png $out/share/auto-cpufreq/images/
-    cp ${src}/scripts/style.css $out/share/auto-cpufreq/scripts/
-
-    # desktop icon
-    mkdir -p $out/share/applications
-    mkdir $out/share/pixmaps
-```
+gpl3 is imprecise, should be either `gpl3Only` or `gpl3Plus`.
