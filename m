@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whois: fix build with Clang
-Date: Wed, 18 Oct 2023 16:37:57 +0000
-Message-ID: <260791.merged.1697647077@nixpkgs.nixlore.dev>
-In-Reply-To: <260791@nixpkgs.nixlore.dev>
-References: <260791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/flamenco, flamenco: init at 3.5
+Date: Wed, 18 Oct 2023 16:57:11 +0000
+Message-ID: <260812.c1768966567@nixpkgs.nixlore.dev>
+In-Reply-To: <260812@nixpkgs.nixlore.dev>
+References: <260812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260791
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260812#issuecomment-1768966567
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 195726bfaa3e30623a72ec3d1b039fb8404ffb9d.
+@ofborg build flamenco flamenco.passthru.tests
