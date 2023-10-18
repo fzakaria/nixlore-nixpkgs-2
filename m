@@ -1,28 +1,19 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mfcj5620dw: init at 3.0.1-1
-Date: Wed, 18 Oct 2023 21:03:39 +0000
-Message-ID: <225131.rc1364532339@nixpkgs.nixlore.dev>
+Date: Wed, 18 Oct 2023 21:03:55 +0000
+Message-ID: <225131.rc1364532569@nixpkgs.nixlore.dev>
 In-Reply-To: <225131.patch.2136d190d3f9@nixpkgs.nixlore.dev>
 References: <225131@nixpkgs.nixlore.dev> <225131.patch.2136d190d3f9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225131#discussion_r1364532339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225131#discussion_r1364532569
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/cups/drivers/brother/mfcj5620dw/cupswrapper.nix b/pkgs/misc/cups/drivers/brother/mfcj5620dw/cupswrapper.nix
-> @@ -0,0 +1,64 @@
-> +{ lib, stdenv, fetchurl, mfcj5620dwlpr, makeWrapper }:
+> diff --git a/pkgs/misc/cups/drivers/brother/mfcj5620dw/lpr.nix b/pkgs/misc/cups/drivers/brother/mfcj5620dw/lpr.nix
+> @@ -0,0 +1,93 @@
+> +{ lib, stdenv, fetchurl, cups, dpkg, ghostscript, a2ps, coreutils, gnused, gawk
 
-I also recommend:
-
-```suggestion
-{ lib
-, stdenv
-, fetchurl
-, mfcj5620dwlpr
-, makeWrapper
-}:
-```
+Same here...
