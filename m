@@ -1,18 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lxc-container: Why is "LoadCredential=" overwritten
-Date: Wed, 18 Oct 2023 17:29:18 +0000
-Message-ID: <260670.c1769013746@nixpkgs.nixlore.dev>
-In-Reply-To: <260670@nixpkgs.nixlore.dev>
-References: <260670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] carapace: 0.27.0 -> 0.28.0
+Date: Wed, 18 Oct 2023 19:19:59 +0000
+Message-ID: <260931.merged.1697656799@nixpkgs.nixlore.dev>
+In-Reply-To: <260931@nixpkgs.nixlore.dev>
+References: <260931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260670#issuecomment-1769013746
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260931
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, I understand the problem and have an idea of how to test it. It's just a matter of time and priority. If you're interested in attempting this, I plan to `nixos/tests/lxd/container.nix`:
-
-- add to the release configuration a simple service which will read a credential and write an output file with the data
-- a check that will compare and verify the output file matches the original content
+Merged into master as 49a18623b06db5b76cb0fd6c714bc2a61a12d77f.
