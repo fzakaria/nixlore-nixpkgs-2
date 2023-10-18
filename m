@@ -1,15 +1,21 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "sorki" <sorki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pid1: init at 0.1.2
-Date: Wed, 18 Oct 2023 15:21:37 +0000
-Message-ID: <258928.merged.1697642497@nixpkgs.nixlore.dev>
-In-Reply-To: <258928@nixpkgs.nixlore.dev>
-References: <258928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] u-boot: 2023.07.02 -> 2023.10
+Date: Wed, 18 Oct 2023 15:29:57 +0000
+Message-ID: <258701.c1768740124@nixpkgs.nixlore.dev>
+In-Reply-To: <258701@nixpkgs.nixlore.dev>
+References: <258701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258928
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258701#issuecomment-1768740124
+X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bda90b865005f2a2a1660124c3e75960a2f0096b.
+I missed this one and created https://github.com/NixOS/nixpkgs/pull/261775 which does bunch of other things as well. 
+
+Except for `DTC=dtc` removal the first patch is pretty much identical
+- I've added another patch fixing QEMU test
+- We can still use external `dtc` but it has to be a full path otherwise it fails horribly.
+
+@jmbaur do you mind if I pick the 3 other patches to my branch and we continue there?
