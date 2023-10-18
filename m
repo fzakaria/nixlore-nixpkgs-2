@@ -1,15 +1,17 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] g3kb-switch: init at 1.3
-Date: Wed, 18 Oct 2023 13:28:27 +0000
-Message-ID: <243032.c1768462918@nixpkgs.nixlore.dev>
-In-Reply-To: <243032@nixpkgs.nixlore.dev>
-References: <243032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/waybar: use upstream service file
+Date: Wed, 18 Oct 2023 20:59:22 +0000
+Message-ID: <242728.c1769311247@nixpkgs.nixlore.dev>
+In-Reply-To: <242728@nixpkgs.nixlore.dev>
+References: <242728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243032#issuecomment-1768462918
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242728#issuecomment-1769311247
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR has been open for a while now, and in the meantime RFC 140 got merged. I think that moving it to `pkgs/by-name` now instead of later would be preferable.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2781
