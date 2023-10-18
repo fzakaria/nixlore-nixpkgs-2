@@ -1,17 +1,31 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] percona-server_8_0: init at 8.0.34
-Date: Wed, 18 Oct 2023 16:08:03 +0000
-Message-ID: <259053.c1768858207@nixpkgs.nixlore.dev>
-In-Reply-To: <259053@nixpkgs.nixlore.dev>
-References: <259053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] c2FmZQ: init at 0.4.8
+Date: Wed, 18 Oct 2023 16:08:27 +0000
+Message-ID: <258558.rc1364143168@nixpkgs.nixlore.dev>
+In-Reply-To: <258558.r1685451141@nixpkgs.nixlore.dev>
+References: <258558@nixpkgs.nixlore.dev> <258558.r1685451141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259053#issuecomment-1768858207
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258558#discussion_r1364143168
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/services/web-apps/c2FmZQ-server.nix b/nixos/modules/services/web-apps/c2FmZQ-server.nix
+> @@ -0,0 +1,158 @@
+> [...]
+> +        "-base-url" cfg.baseUrl
+> +        "-redirect-404" cfg.redirect404
+> +        (optionalString cfg.allowNewAccounts "-allow-new-accounts")
+> +        (optionalString cfg.autoApproveNewAccounts "-auto-approve-new-accounts")
+> +        "-verbose" (toString cfg.verbose)
+> +        (optionalString cfg.encryptMetadata "-encrypt-metadata")
+> +        (optionalString cfg.enableWebapp "-enable-webapp")
+> +      ];
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2780
+```suggestion
+      ] ++ cfg.extraArgs;
+```
+
+, or if possible, can this list of args be expressed as a RFC42-style `settings` object?
