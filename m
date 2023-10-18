@@ -1,25 +1,27 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/23] fontbakery: init at 0.10.40
-Date: Wed, 18 Oct 2023 20:14:39 +0000
-Message-ID: <228099.rc1364484063@nixpkgs.nixlore.dev>
-In-Reply-To: <228099.patch.b863e2cab811@nixpkgs.nixlore.dev>
-References: <228099@nixpkgs.nixlore.dev> <228099.patch.b863e2cab811@nixpkgs.nixlore.dev>
+Date: Wed, 18 Oct 2023 20:26:32 +0000
+Message-ID: <228099.rc1364495469@nixpkgs.nixlore.dev>
+In-Reply-To: <228099.patch.1e0460a07291@nixpkgs.nixlore.dev>
+References: <228099@nixpkgs.nixlore.dev> <228099.patch.1e0460a07291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228099#discussion_r1364484063
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228099#discussion_r1364495469
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/youseedee/default.nix b/pkgs/development/python-modules/youseedee/default.nix
-> @@ -13,13 +14,26 @@ buildPythonPackage rec {
->      hash = "sha256-fdI4CBUSMbdKW0qg4y22wjWI6bhotgDkQdFMc9X00as=";
->    };
->  
-> +  patches = [
-> +    ./0001-use-packaged-unicode-data.patch
+> diff --git a/pkgs/development/python-modules/glyphtools/default.nix b/pkgs/development/python-modules/glyphtools/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +    hash = "sha256-PXwXHWMJbsi6ZtN+daaXAnlw3gV5DFAhyRxdBa7UP+M=";
+> +  };
+> +
+> +  propagatedBuildInputs = [
+> +    beziers
+> +    glyphslib
+> +    numpy
+> +  ];
 
-1. Add a comment near the patch, and squash this commit to the 
-2. Instead of the `substituteInPlace` used in `preBuild`, use the Nix function `substituteAll`.
-3. Squash this commit to the previous, `init` commit.
+Nit: Usually in Python's `.pkgs`, explicitly enable or disable tests with `doCheck`. Could you verify that indeed tests are being run here (with the default `doCheck = true` value)?
