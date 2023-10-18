@@ -1,15 +1,18 @@
-From: "sielicki" <sielicki@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages.ena: bump 2.8.9 -> 2.9.1, set priority.
-Date: Tue, 17 Oct 2023 04:06:15 +0000
-Message-ID: <255995.c1765630491@nixpkgs.nixlore.dev>
-In-Reply-To: <255995@nixpkgs.nixlore.dev>
-References: <255995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tensorflow: 2.11.1 -> 2.13.0
+Date: Wed, 18 Oct 2023 13:04:30 +0000
+Message-ID: <255998.c1768411761@nixpkgs.nixlore.dev>
+In-Reply-To: <255998@nixpkgs.nixlore.dev>
+References: <255998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255995#issuecomment-1765630491
-X-GitHub-Login: sielicki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255998#issuecomment-1768411761
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-bump
+@natsukium @samuela @NickCao 
+Tensorflow seems to build fine with this PR.
+I would lean on merging this and fix the eventual bugs afterwards. Right now the situation is quite stuck as all the packages depending on TF are unusable.
+If this update happens to break some packages, we can handle that in a second time, right ?
