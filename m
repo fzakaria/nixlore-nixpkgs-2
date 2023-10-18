@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nevivurn" <nevivurn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] duckdb: 0.9.0 -> 0.9.1
-Date: Wed, 18 Oct 2023 01:10:02 +0000
-Message-ID: <260423.c1767439431@nixpkgs.nixlore.dev>
-In-Reply-To: <260423@nixpkgs.nixlore.dev>
-References: <260423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redfishtool: init at 1.1.8
+Date: Wed, 18 Oct 2023 04:05:49 +0000
+Message-ID: <260447.r1683950426@nixpkgs.nixlore.dev>
+In-Reply-To: <260447@nixpkgs.nixlore.dev>
+References: <260447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260423#issuecomment-1767439431
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260447#pullrequestreview-1683950426
+X-GitHub-Login: nevivurn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1169
+Reviewed-by: nevivurn <nevivurn@users.noreply.github.com>
