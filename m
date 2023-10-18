@@ -1,17 +1,22 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paperjam: init at 1.2
-Date: Sun, 15 Oct 2023 23:37:38 +0000
-Message-ID: <216782.r1678896188@nixpkgs.nixlore.dev>
-In-Reply-To: <216782@nixpkgs.nixlore.dev>
-References: <216782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] supercronic: init at 0.2.27
+Date: Wed, 18 Oct 2023 21:40:08 +0000
+Message-ID: <216746.rc1364569911@nixpkgs.nixlore.dev>
+In-Reply-To: <216746.patch.8b1325bc4695@nixpkgs.nixlore.dev>
+References: <216746@nixpkgs.nixlore.dev> <216746.patch.8b1325bc4695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216782#pullrequestreview-1678896188
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216746#discussion_r1364569911
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -10310,6 +10310,11 @@
+>      githubId = 6709831;
+>      name = "Jake Hill";
+>    };
+> +  nasageek = {
 
-I will not focus on formatting issues this time.
+Should be a separate commit.
