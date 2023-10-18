@@ -1,21 +1,15 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] x42-mclk: init at v0.2.3
-Date: Wed, 18 Oct 2023 20:51:27 +0000
-Message-ID: <241874.rc1364521340@nixpkgs.nixlore.dev>
-In-Reply-To: <241874.patch.45235fe2df8d@nixpkgs.nixlore.dev>
-References: <241874@nixpkgs.nixlore.dev> <241874.patch.45235fe2df8d@nixpkgs.nixlore.dev>
+Date: Wed, 18 Oct 2023 20:52:24 +0000
+Message-ID: <241874.r1686120110@nixpkgs.nixlore.dev>
+In-Reply-To: <241874@nixpkgs.nixlore.dev>
+References: <241874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241874#discussion_r1364521340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241874#pullrequestreview-1686120110
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/x42-mclk/default.nix b/pkgs/applications/audio/x42-mclk/default.nix
-> @@ -0,0 +1,30 @@
-> +{ lib, stdenv, fetchFromGitHub, pkg-config, lv2 }:
-> +
-> +stdenv.mkDerivation rec {
-
-I'd also recommend `stdenv.mkDerivation(finalAttrs: {`.
+I'd recommend using the modern `pkgs/by-name`.
