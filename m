@@ -1,27 +1,19 @@
-From: "vifino" <vifino@users.noreply.github.com>
+From: "nviets" <nviets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syslogng: 3.38.1 -> 4.4.0
-Date: Wed, 18 Oct 2023 15:53:06 +0000
-Message-ID: <257696.rc1364122095@nixpkgs.nixlore.dev>
-In-Reply-To: <257696.rc1364061976@nixpkgs.nixlore.dev>
-References: <257696@nixpkgs.nixlore.dev> <257696.rc1364061976@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: xgboost 2.0.0 fails on darwin
+Date: Wed, 18 Oct 2023 16:34:21 +0000
+Message-ID: <257752.c1768926493@nixpkgs.nixlore.dev>
+In-Reply-To: <257752@nixpkgs.nixlore.dev>
+References: <257752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257696#discussion_r1364122095
-X-GitHub-Login: vifino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257752#issuecomment-1768926493
+X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/syslog-ng/default.nix b/pkgs/tools/system/syslog-ng/default.nix
-> @@ -1,29 +1,82 @@
-> [...]
-> +    requests-oauthlib
-> +    rsa
-> +    six
-> +    urllib3
-> +    websocket-client
-> +    ply
-> +  ];
-> +  myPy3 = (python3.withPackages python-deps);
+Thanks for catching that, @hcho3. That did the trick, and xgboost is building again on Mac. I am updating my draft branch to this commit. What's your timeline for a 2.0.1 release? I'd rather use a formal release in nixpkgs' derivation than cherry pick an interim commit.
 
-Addressed in #261862.
+```
+nix build github:nviets/nixpkgs/8ec018bcfbee692dc81d5ca8fbd23de8b5a14c74#xgboost
+```
