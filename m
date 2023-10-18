@@ -1,18 +1,27 @@
-From: "chewblacka" <chewblacka@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codebraid: 0.5.0 -> 0.11.0
-Date: Wed, 18 Oct 2023 12:37:58 +0000
-Message-ID: <257894.c1768364260@nixpkgs.nixlore.dev>
-In-Reply-To: <257894@nixpkgs.nixlore.dev>
-References: <257894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syslogng: 3.38.1 -> 4.4.0
+Date: Wed, 18 Oct 2023 15:11:27 +0000
+Message-ID: <257696.rc1364061953@nixpkgs.nixlore.dev>
+In-Reply-To: <257696.patch.0f05d404c248@nixpkgs.nixlore.dev>
+References: <257696@nixpkgs.nixlore.dev> <257696.patch.0f05d404c248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257894#issuecomment-1768364260
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257696#discussion_r1364061953
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> v0.11.0 was released recently.
+> diff --git a/pkgs/tools/system/syslog-ng/default.nix b/pkgs/tools/system/syslog-ng/default.nix
+> @@ -1,29 +1,82 @@
+> [...]
+> +, rabbitmq-c
+>  , libesmtp
+> +, rdkafka
+>  }:
+> -
+> +let
+> +  python-deps = ps: with ps; [
+> +    pip
 
-v0.11.0, needs python3Packages.bespon 0.7.0 (currently at 0.6.0).
-I've created a PR for bespon here: https://github.com/NixOS/nixpkgs/pull/261822
+You are sure we need pip here? Is it used as a package manager? then it will likely not do what upstream expects it to do.
