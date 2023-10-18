@@ -1,15 +1,29 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.whois-api: init at 1.2.0
-Date: Wed, 18 Oct 2023 13:35:45 +0000
-Message-ID: <259606.merged.1697636145@nixpkgs.nixlore.dev>
-In-Reply-To: <259606@nixpkgs.nixlore.dev>
-References: <259606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scd2html: init at 1.0.0
+Date: Wed, 18 Oct 2023 13:40:39 +0000
+Message-ID: <259582.rc1363902123@nixpkgs.nixlore.dev>
+In-Reply-To: <259582.patch.7ee3760c985b@nixpkgs.nixlore.dev>
+References: <259582@nixpkgs.nixlore.dev> <259582.patch.7ee3760c985b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259606
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259582#discussion_r1363902123
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 028029876bfa413723e05630cce969ad6312b3d0.
+> diff --git a/pkgs/by-name/sc/scd2html/package.nix b/pkgs/by-name/sc/scd2html/package.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +
+> +  nativeBuildInputs = [
+> +    scdoc
+> +  ];
+> +
+> +  postPatch = ''
+> +    substituteInPlace Makefile \
+> +      --replace "-static" ""
+
+```suggestion
+      --replace "LDFLAGS+=-static" ""
+```
