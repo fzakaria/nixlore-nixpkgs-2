@@ -1,17 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix for Feh's right-click buffer overflow crash
-Date: Wed, 18 Oct 2023 11:52:03 +0000
-Message-ID: <259649.c1768285998@nixpkgs.nixlore.dev>
-In-Reply-To: <259649@nixpkgs.nixlore.dev>
-References: <259649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scd2html: init at 1.0.0
+Date: Wed, 18 Oct 2023 12:29:08 +0000
+Message-ID: <259582.c1768349358@nixpkgs.nixlore.dev>
+In-Reply-To: <259582@nixpkgs.nixlore.dev>
+References: <259582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259649#issuecomment-1768285998
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259582#issuecomment-1768349358
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the fix.
-Please change the commit message so it follows the guidelines in https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md.
-Also link your PR https://github.com/derf/feh/pull/723 in a comment next to the patch.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2779
