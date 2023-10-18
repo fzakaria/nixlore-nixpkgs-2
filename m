@@ -1,18 +1,17 @@
-From: "MayNiklas" <MayNiklas@users.noreply.github.com>
+From: "jicksaw" <jicksaw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.PyLaTeX: init at 1.4.2
-Date: Mon, 16 Oct 2023 17:18:50 +0000
-Message-ID: <203093.c1764929860@nixpkgs.nixlore.dev>
-In-Reply-To: <203093@nixpkgs.nixlore.dev>
-References: <203093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clang: Properly wrap clangd to make it usable
+Date: Wed, 18 Oct 2023 23:31:10 +0000
+Message-ID: <203434.c1769577515@nixpkgs.nixlore.dev>
+In-Reply-To: <203434@nixpkgs.nixlore.dev>
+References: <203434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203093#issuecomment-1764929860
-X-GitHub-Login: MayNiklas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203434#issuecomment-1769577515
+X-GitHub-Login: jicksaw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh could you maybe please take another look at this PR?
-I implemented all the changes discussed.
+> Alternative idea: Don't provide `clangd` with `clang`.
 
-Should be finally ready to merge.
+The `clangd` in `clang-tools` uses a wrapper for `clang`, which doesn't work if your target doesn't use the wrapped headers (in my case, freestanding embedded). I'd be fine with removing `clangd` from `clang`, but I guess we'd need a `clang-tools-unwrapped`.
