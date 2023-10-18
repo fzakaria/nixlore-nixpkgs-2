@@ -1,22 +1,15 @@
-From: "lunaticare" <lunaticare@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radicle-cli: 0.6.1 -> 0.8.0-unstable-2023-10-11
-Date: Tue, 17 Oct 2023 21:38:17 +0000
-Message-ID: <244417.c1767231149@nixpkgs.nixlore.dev>
-In-Reply-To: <244417@nixpkgs.nixlore.dev>
-References: <244417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] xrootd: wrap executables with [DY]LD_LIBRARY_PATH prefix
+Date: Wed, 18 Oct 2023 20:35:13 +0000
+Message-ID: <244545.c1769280364@nixpkgs.nixlore.dev>
+In-Reply-To: <244545@nixpkgs.nixlore.dev>
+References: <244545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244417#issuecomment-1767231149
-X-GitHub-Login: lunaticare
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244545#issuecomment-1769280364
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @lunaticare Maybe you could test this on aarch64-darwin?
-
-@Luz Test are failing:
-```
-thread 'tests::e2e::test_clone' panicked at 'called `Result::unwrap()` on an `Err` value: Io(Error { kind: InvalidInput, message: "path must be shorter than SUN_LEN" })', radicle-node/src/test/environment.rs:371:10
-```
-
-Full build log https://pastebin.com/pwhnS2fS
+As this PR has been approved since August, could it be merged now?
