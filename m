@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-music: use system electron
-Date: Wed, 18 Oct 2023 11:32:21 +0000
-Message-ID: <260995.c1768256790@nixpkgs.nixlore.dev>
-In-Reply-To: <260995@nixpkgs.nixlore.dev>
-References: <260995@nixpkgs.nixlore.dev>
+Subject: Re: `qtct` is generally poorly supported by NixOS/HM
+Date: Wed, 18 Oct 2023 12:20:02 +0000
+Message-ID: <260696.c1768331855@nixpkgs.nixlore.dev>
+In-Reply-To: <260696@nixpkgs.nixlore.dev>
+References: <260696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260995#issuecomment-1768256790
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260696#issuecomment-1768331855
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> There is currently a https://github.com/NixOS/nixpkgs/issues/239909 preventing qt6ct from accessing the Kvantum style.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1170
+Opened a PR to fix this issue in Home-Manager: https://github.com/nix-community/home-manager/pull/4579.
