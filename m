@@ -1,13 +1,13 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "lblasc" <lblasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] stage-2: don't write to /dev/kmsg if booting in container
-Date: Wed, 18 Oct 2023 08:33:04 +0000
-Message-ID: <254416.rc1363479541@nixpkgs.nixlore.dev>
-In-Reply-To: <254416.patch.d6fcc9719eb7@nixpkgs.nixlore.dev>
-References: <254416@nixpkgs.nixlore.dev> <254416.patch.d6fcc9719eb7@nixpkgs.nixlore.dev>
+Date: Wed, 18 Oct 2023 08:39:22 +0000
+Message-ID: <254416.rc1363488049@nixpkgs.nixlore.dev>
+In-Reply-To: <254416.rc1363479541@nixpkgs.nixlore.dev>
+References: <254416@nixpkgs.nixlore.dev> <254416.rc1363479541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254416#discussion_r1363479541
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254416#discussion_r1363488049
+X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,8 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -if [ "${IN_NIXOS_SYSTEMD_STAGE1:-}" = true ]; then
 > +if [ "${IN_NIXOS_SYSTEMD_STAGE1:-}" = true ] || [ ! -z "$container" ] ; then
 
-```suggestion
-if [ "${IN_NIXOS_SYSTEMD_STAGE1:-}" = true ] || [ -n "$container" ] ; then
-```
-
-Not empty instead of negating empty
+thank you for the review! I've pushed the changes you requested.
