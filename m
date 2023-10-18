@@ -1,27 +1,27 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "rexxDigital" <rexxDigital@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/30] rocm-related: 5.4.X -> 5.7.0
-Date: Wed, 18 Oct 2023 10:00:03 +0000
-Message-ID: <258328.rc1363597525@nixpkgs.nixlore.dev>
-In-Reply-To: <258328.rc1355354497@nixpkgs.nixlore.dev>
-References: <258328@nixpkgs.nixlore.dev> <258328.rc1355354497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] reactphysics3d: init at 0.9.0
+Date: Wed, 18 Oct 2023 12:08:57 +0000
+Message-ID: <258555.rc1363753386@nixpkgs.nixlore.dev>
+In-Reply-To: <258555.rc1348317012@nixpkgs.nixlore.dev>
+References: <258555@nixpkgs.nixlore.dev> <258555.rc1348317012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258328#discussion_r1363597525
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258555#discussion_r1363753386
+X-GitHub-Login: rexxDigital
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/openai-triton/default.nix b/pkgs/development/python-modules/openai-triton/default.nix
-> @@ -170,70 +81,86 @@ buildPythonPackage {
+> diff --git a/pkgs/development/libraries/reactphysics3d/default.nix b/pkgs/development/libraries/reactphysics3d/default.nix
+> @@ -0,0 +1,22 @@
 > [...]
->  
-> -  propagatedBuildInputs = [
-> -    filelock
-> -  ];
-> +  propagatedBuildInputs = [ filelock ];
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "reactphysics3d";
+> +  version = "0.9.0";
 > +
-> +  postPatch = let
-> +    # Bash was getting weird without linting,
+> +  src = fetchFromGitHub {
+> +    owner = "DanielChappuis";
+> +    repo = "reactphysics3d";
+> +    rev = "v${finalAttrs.version}";
 
-But also generally big formatting changes are undesirable because they're inconvenient to review, especially when formatting changes are entangled with functional changes
+Will change back to rec after work
