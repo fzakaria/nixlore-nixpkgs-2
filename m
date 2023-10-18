@@ -1,15 +1,24 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] carapace: 0.27.0 -> 0.28.0
-Date: Wed, 18 Oct 2023 19:19:59 +0000
-Message-ID: <260931.merged.1697656799@nixpkgs.nixlore.dev>
-In-Reply-To: <260931@nixpkgs.nixlore.dev>
-References: <260931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dbus-cpp: init at 5.0.3
+Date: Wed, 18 Oct 2023 21:51:49 +0000
+Message-ID: <260941.c1769390185@nixpkgs.nixlore.dev>
+In-Reply-To: <260941@nixpkgs.nixlore.dev>
+References: <260941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260931
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260941#issuecomment-1769390185
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 49a18623b06db5b76cb0fd6c714bc2a61a12d77f.
+Re-tested by packaging more packages that depend on this, and eventually noticed that it was missing a fix:
+
+```
+CMake Error in src/qml/MediaScanner.0.1/CMakeLists.txt:
+  Imported target "PkgConfig::DBUSCPP" includes non-existent path
+
+    "/nix/store/jz9cc5mrw7vw9mrqmyp4xs1rhn0q4p4v-dbus-cpp-5.0.3/include"
+```
+
+Should be good-er now.
