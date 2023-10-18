@@ -1,12 +1,12 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/30] rocm-related: 5.4.X -> 5.7.0
-Date: Wed, 18 Oct 2023 09:58:08 +0000
-Message-ID: <258328.rc1363595066@nixpkgs.nixlore.dev>
+Date: Wed, 18 Oct 2023 10:00:03 +0000
+Message-ID: <258328.rc1363597525@nixpkgs.nixlore.dev>
 In-Reply-To: <258328.rc1355354497@nixpkgs.nixlore.dev>
 References: <258328@nixpkgs.nixlore.dev> <258328.rc1355354497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258328#discussion_r1363595066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258328#discussion_r1363597525
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  postPatch = let
 > +    # Bash was getting weird without linting,
 
-Something like https://discourse.nixos.org/t/document-attribute-ordering-in-package-expressions/4887?u=sergek:
-
->  `# Phases attrs are ordered exactly as they're executed in setup.sh`
-
-That being said, it's just a convention
+But also generally big formatting changes are undesirable because they're inconvenient to review, especially when formatting changes are entangled with functional changes
