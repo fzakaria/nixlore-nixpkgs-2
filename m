@@ -1,23 +1,40 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "glennpratt" <glennpratt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] c2FmZQ: init at 0.4.8
-Date: Wed, 18 Oct 2023 16:22:01 +0000
-Message-ID: <258558.r1685451141@nixpkgs.nixlore.dev>
-In-Reply-To: <258558@nixpkgs.nixlore.dev>
-References: <258558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tilt: 0.33.5 -> 0.33.6
+Date: Wed, 18 Oct 2023 16:38:47 +0000
+Message-ID: <258621.c1768935788@nixpkgs.nixlore.dev>
+In-Reply-To: <258621@nixpkgs.nixlore.dev>
+References: <258621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258558#pullrequestreview-1685451141
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258621#issuecomment-1768935788
+X-GitHub-Login: glennpratt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This build is broken for myself and others. Not yet sure if that's a nix issue or upstream issue.
 
-This is some great work. The nixos test in particular. 
 
-It seems the package doesn't build on darwin, please view the ofborg logs. Either fix the build, remove darwin from platforms, or mark it as broken on darwin.
+# Broken
+```
+$ tilt up
+Tilt started on http://localhost:10350/
+v0.33.6, built 
+Tilt analytics disabled: Environment variable DO_NOT_TRACK=1
+Error: running in prod mode, but JS/CSS files are not available.
+Please report this: https://github.com/tilt-dev/tilt/issues
+```
 
-I'm not the best when it comes to systemd hardening options, so i hold of on that for now, but i wouldn't dismiss the comments by schuelermine without a response. I've commonly seen other modules tag the redundant options with a comment stating where it is also implied.
+# Not broken
+```
+$ tilt up
+Tilt started on http://localhost:10350/
+v0.33.5, built 
 
-Can the `args` be rephrased in accordance with RFC42 as a `settings` attr where `name = true` adds a `--name`? I'm not sure if there is a precedent for this. If not, i'd appreciate a `extraArgs` option.
+Tilt analytics disabled: Environment variable DO_NOT_TRACK=1
+
+(space) to open the browser
+(s) to stream logs (--stream=true)
+(t) to open legacy terminal mode (--legacy=true)
+(ctrl-c) to exit
+```
