@@ -1,27 +1,21 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/23] fontbakery: init at 0.10.40
-Date: Wed, 18 Oct 2023 20:42:00 +0000
-Message-ID: <228099.rc1364512825@nixpkgs.nixlore.dev>
-In-Reply-To: <228099.patch.9ef74b5fc467@nixpkgs.nixlore.dev>
-References: <228099@nixpkgs.nixlore.dev> <228099.patch.9ef74b5fc467@nixpkgs.nixlore.dev>
+Date: Wed, 18 Oct 2023 20:48:29 +0000
+Message-ID: <228099.r1686060349@nixpkgs.nixlore.dev>
+In-Reply-To: <228099@nixpkgs.nixlore.dev>
+References: <228099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228099#discussion_r1364512825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228099#pullrequestreview-1686060349
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/fontbakery/default.nix b/pkgs/development/python-modules/fontbakery/default.nix
-> @@ -0,0 +1,141 @@
-> [...]
-> +    # Fix tests when not inside a fontbakery git checkout
-> +    # https://github.com/googlefonts/fontbakery/pull/4125
-> +    ./0002-don-t-assume-the-tests-are-always-running-in-a-git-c.patch
-> +    # Mock HTTP requests in tests (note we still have to skip some below)
-> +    # https://github.com/googlefonts/fontbakery/pull/4124
-> +    ./0003-use-not-listed_on_gfonts_api-condition-instead-of-no.patch
-> +    ./0004-use-requests-instead-of-download_file-in-github_gfon.patch
-> +    ./0005-mock-HTTP-requests-in-tests.patch
+Changes requested.
 
-Tests that have open PRs, please use `fetchpatch`. I guess many of these patches are already merged upstream so hopefully this will look different after you'd revisit this PR.
+Great PR overall! General tip: Because there are so many new packages, it'd be nice to test them on Darwin with ofborg as well. You could trigger that automatically if all the commits' messages' titles will be change from `python3Packages...` to `python311Packages...`. Only the latest is directly evaluated by Hydra, and ofborg counts on that as well.
+
+Also, sorry for waiting so long for a review. We'll sure get all of these packages as quick as possible.
+
+P.S There's a small, trivial merge conflict.
