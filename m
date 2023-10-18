@@ -1,15 +1,27 @@
 From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/tachidesk-server: init at 0.7.0
-Date: Wed, 18 Oct 2023 20:46:35 +0000
-Message-ID: <257733.c1769295429@nixpkgs.nixlore.dev>
-In-Reply-To: <257733@nixpkgs.nixlore.dev>
-References: <257733@nixpkgs.nixlore.dev>
+Date: Wed, 18 Oct 2023 20:51:35 +0000
+Message-ID: <257733.rc1364521458@nixpkgs.nixlore.dev>
+In-Reply-To: <257733.patch.2920ae5b5baf@nixpkgs.nixlore.dev>
+References: <257733@nixpkgs.nixlore.dev> <257733.patch.2920ae5b5baf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257733#issuecomment-1769295429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257733#discussion_r1364521458
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think `nixos/tachidesk-server: change password option to passwordFile` should probably be merged into `nixos/tachidesk-server: init at 0.7.0`
+> diff --git a/nixos/modules/services/web-apps/tachidesk-server.nix b/nixos/modules/services/web-apps/tachidesk-server.nix
+> @@ -0,0 +1,211 @@
+> [...]
+> +
+> +        Type = "simple";
+> +        Restart = "on-failure";
+> +        EnvironmentFile = "";
+> +        ExecStartPre = [
+> +          "${pkgs.envsubst}/bin/envsubst -i ${configFile} -o ${tmpConfigFile}"
+> +          "${pkgs.coreutils}/bin/cp ${tmpConfigFile} ${cfg.dataDir}/.local/share/Tachidesk/server.conf"
+> +          "${pkgs.coreutils}/bin/rm ${tmpConfigFile}"
+
+Maybe this could just substitute straight into `dataDir`, without needing to go via `/tmp`?
