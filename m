@@ -1,20 +1,27 @@
-From: "Majiir" <Majiir@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/network-interfaces-systemd: support and require defaultGateway.interface
-Date: Wed, 18 Oct 2023 16:45:38 +0000
-Message-ID: <258695.c1768949377@nixpkgs.nixlore.dev>
-In-Reply-To: <258695@nixpkgs.nixlore.dev>
-References: <258695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jetporch init at unstable-2023-10-16
+Date: Wed, 18 Oct 2023 16:49:30 +0000
+Message-ID: <258879.rc1364213947@nixpkgs.nixlore.dev>
+In-Reply-To: <258879.rc1363790957@nixpkgs.nixlore.dev>
+References: <258879@nixpkgs.nixlore.dev> <258879.rc1363790957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258695#issuecomment-1768949377
-X-GitHub-Login: Majiir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258879#discussion_r1364213947
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you are getting the error "networking.defaultGateway.interface is not optional when using networkd", this means that **when** you use `networking.defaultGateway`, you must also provide the `interface` sub-option. You should only see this error if your config or another module is configuring `networking.defaultGateway`.
+> diff --git a/pkgs/tools/admin/jetporch/default.nix b/pkgs/tools/admin/jetporch/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +  version = "0.0.1";
+> +
+> +  src = fetchFromSourcehut {
+> +    owner = "jetporch";
+> +    repo = "jetporch";
+> +    rev = "v${version}";
+> +    hash = "sha256-Gp/HnCM/+1wroC8gLRdm2BY/qadboPQyirYYvL7fED8=";
+> +  };
 
-Can you check the `networking.defaultGateway` definitions in your config to see where it's coming from?
-```
-nix eval /etc/nixos#nixosConfigurations.<system>.options.networking.defaultGateway.definitionsWithLocations
-```
+The download still does not work. In fact I haven't found any versioned releases in that repo... I think it would be best to use the "unstable-YYYY-MM-DD" version scheme. See https://nixos.org/manual/nixpkgs/stable/#sec-package-naming
