@@ -1,15 +1,40 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Python 3: update 3.11 and 3.12
-Date: Wed, 18 Oct 2023 08:18:03 +0000
-Message-ID: <259968.c1767929887@nixpkgs.nixlore.dev>
-In-Reply-To: <259968@nixpkgs.nixlore.dev>
-References: <259968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] exegol: init at 4.3.1
+Date: Wed, 18 Oct 2023 11:27:27 +0000
+Message-ID: <259785.rc1363705186@nixpkgs.nixlore.dev>
+In-Reply-To: <259785.patch.d42c54bbb73b@nixpkgs.nixlore.dev>
+References: <259785@nixpkgs.nixlore.dev> <259785.patch.d42c54bbb73b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259968#issuecomment-1767929887
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259785#discussion_r1363705186
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Shouldn't it target staging-23.05?
+> diff --git a/pkgs/by-name/ex/exegol/package.nix b/pkgs/by-name/ex/exegol/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +}:
+> +pkgs.python311Packages.buildPythonPackage rec {
+> +  pname = "Exegol";
+> +  version = "4.2.5";
+> +  format = "setuptools";
+> +  doCheck = false;
+> +
+> +  propagatedBuildInputs = with pkgs.python311.pkgs; [
+
+```suggestion
+{
+  fetchPypi,
+  lib,
+  python3,
+}:
+python3.pkgs.buildPythonApplication rec {
+  pname = "Exegol";
+  version = "4.2.5";
+  format = "setuptools";
+  doCheck = false;
+
+  propagatedBuildInputs = with python3.pkgs; [
+```
