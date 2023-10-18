@@ -1,20 +1,21 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tensorflow: 2.11.1 -> 2.13.0
-Date: Wed, 18 Oct 2023 14:07:59 +0000
-Message-ID: <255998.c1768542167@nixpkgs.nixlore.dev>
+Date: Wed, 18 Oct 2023 21:17:30 +0000
+Message-ID: <255998.c1769335109@nixpkgs.nixlore.dev>
 In-Reply-To: <255998@nixpkgs.nixlore.dev>
 References: <255998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255998#issuecomment-1768542167
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255998#issuecomment-1769335109
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree with you.
-With the 23.11 release coming in a month and a half, there doesn't seem to be much time left for downstream package maintenance.
-I have not yet checked all the patches submitted in this PR, but we need to do at least two things to merge.
+> mark as broken on darwin
 
-1. mark as broken on darwin
-2. clean up the commits
+👍 
+
+> clean up the commits
+
+we can always squash and merge unless folks care about having the commit history in master
