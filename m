@@ -1,33 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] c2FmZQ: init at 0.4.8
-Date: Wed, 18 Oct 2023 16:11:51 +0000
-Message-ID: <258558.rc1364148619@nixpkgs.nixlore.dev>
-In-Reply-To: <258558.rc1348751723@nixpkgs.nixlore.dev>
-References: <258558@nixpkgs.nixlore.dev> <258558.rc1348751723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/network-interfaces-systemd: support and require defaultGateway.interface
+Date: Wed, 18 Oct 2023 16:19:43 +0000
+Message-ID: <258695.c1768890669@nixpkgs.nixlore.dev>
+In-Reply-To: <258695@nixpkgs.nixlore.dev>
+References: <258695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258558#discussion_r1364148619
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258695#issuecomment-1768890669
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/c2FmZQ-server.nix b/nixos/modules/services/web-apps/c2FmZQ-server.nix
-> @@ -0,0 +1,214 @@
-> [...]
-> +      default = "${cfg.bindIP}:${toString cfg.port}";
-> +    };
-> +
-> +    package = mkOption {
-> +      internal = true;
-> +      type = types.package;
-> +      default = pkgs.c2FmZQ;
-> +    };
+Can someone add some commentary on how to handle updating for this PR?
 
-True, but other services commonly expose this, just in case you need to override the package definition, or use the version in `nixos-unstable`.
-
-This is possible, but i'd prefer to remove the `internal = true;`
-
-```suggestion
-    package = mkPackageOptionMD pkgs "c2FmZQ" { internal = true; };
-```
+For example, I `useNetworkd`, but I don't use any of the convenience nixos module options for configuring networkd, I basically do it all by hand with `systemd.network.*`. It seems odd that I'm now being forced to use one of the other networking options, and I'm not sure I understand what "issue" I was supposedly experiencing that this resolved.
