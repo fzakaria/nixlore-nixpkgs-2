@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] indilib: fix udev rules
-Date: Wed, 18 Oct 2023 13:02:20 +0000
-Message-ID: <258667.c1768407582@nixpkgs.nixlore.dev>
-In-Reply-To: <258667@nixpkgs.nixlore.dev>
-References: <258667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/release-combined: make gitlab a channel blocker
+Date: Wed, 18 Oct 2023 13:06:06 +0000
+Message-ID: <258573.c1768414762@nixpkgs.nixlore.dev>
+In-Reply-To: <258573@nixpkgs.nixlore.dev>
+References: <258573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258667#issuecomment-1768407582
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258573#issuecomment-1768414762
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1171
+The test failure should be fixed by #261661
