@@ -1,27 +1,27 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/23] fontbakery: init at 0.10.40
-Date: Wed, 18 Oct 2023 20:27:54 +0000
-Message-ID: <228099.rc1364498336@nixpkgs.nixlore.dev>
-In-Reply-To: <228099.patch.b863e2cab811@nixpkgs.nixlore.dev>
-References: <228099@nixpkgs.nixlore.dev> <228099.patch.b863e2cab811@nixpkgs.nixlore.dev>
+Date: Wed, 18 Oct 2023 20:28:52 +0000
+Message-ID: <228099.rc1364499366@nixpkgs.nixlore.dev>
+In-Reply-To: <228099.patch.60553f445ae5@nixpkgs.nixlore.dev>
+References: <228099@nixpkgs.nixlore.dev> <228099.patch.60553f445ae5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228099#discussion_r1364498336
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228099#discussion_r1364499366
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/youseedee/default.nix b/pkgs/development/python-modules/youseedee/default.nix
-> @@ -13,13 +14,26 @@ buildPythonPackage rec {
+> diff --git a/pkgs/development/python-modules/fontfeatures/default.nix b/pkgs/development/python-modules/fontfeatures/default.nix
+> @@ -0,0 +1,65 @@
 > [...]
->      requests
->    ];
->  
-> -  # Package has no unit tests, also it requires network access so we can't
-> -  # try to exercise it in checkPhase.
-> -  pythonImportsCheck = [ "youseedee" ];
-> +  # Package has no unit tests, but we can check an example as per README.rst:
-> +  checkPhase = ''
+> +  ];
+> +
+> +  pytestFlagsArray = [
+> +    # Failing upstream:
+> +    # https://github.com/simoncozens/fontFeatures/pull/60#issuecomment-1518963962
+> +    # Have to write out the -k option instead of using disabledTests because
+> +    # of the test parameter.
+> +    "-k 'not (test_round_trip and mark_attachment)'"
 
-So use `doCheck = true` :)
+Is it possible to use `disabledTests` here instead?
