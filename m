@@ -1,15 +1,15 @@
-From: "liff" <liff@users.noreply.github.com>
+From: "nixdrin" <nixdrin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/systemd-lock-handler: init with corresponding package at 2.4.2
-Date: Wed, 18 Oct 2023 18:36:02 +0000
-Message-ID: <259196.c1769111706@nixpkgs.nixlore.dev>
-In-Reply-To: <259196@nixpkgs.nixlore.dev>
-References: <259196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gtimelog: unstable-2020-05-16 -> unstable-2023-10-05 & cleanup
+Date: Wed, 18 Oct 2023 20:51:03 +0000
+Message-ID: <259395.c1769301063@nixpkgs.nixlore.dev>
+In-Reply-To: <259395@nixpkgs.nixlore.dev>
+References: <259395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259196#issuecomment-1769111706
-X-GitHub-Login: liff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259395#issuecomment-1769301063
+X-GitHub-Login: nixdrin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review @SuperSandro2000, I’ve applied your suggestions.
+Fixed the trivial conflict in `pkgs/top-level/python-aliases.nix`. No other changes.
