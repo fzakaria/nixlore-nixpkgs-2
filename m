@@ -1,17 +1,25 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sladeUnstable: unstable-2022-08-15 -> unstable-2023-09-30
-Date: Wed, 18 Oct 2023 10:49:18 +0000
-Message-ID: <259374.c1768187790@nixpkgs.nixlore.dev>
-In-Reply-To: <259374@nixpkgs.nixlore.dev>
-References: <259374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/systemd-lock-handler: init with corresponding package at 2.4.2
+Date: Wed, 18 Oct 2023 15:05:38 +0000
+Message-ID: <259196.rc1364046236@nixpkgs.nixlore.dev>
+In-Reply-To: <259196.patch.e103c5cfcf63@nixpkgs.nixlore.dev>
+References: <259196@nixpkgs.nixlore.dev> <259196.patch.e103c5cfcf63@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259374#issuecomment-1768187790
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259196#discussion_r1364046236
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+> @@ -1184,6 +1184,7 @@
+>    ./services/system/saslauthd.nix
+>    ./services/system/self-deploy.nix
+>    ./services/system/systembus-notify.nix
+> +  ./services/system/systemd-lock-handler
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2778
+```suggestion
+  ./services/system/systemd-lock-handler.nix
+```
+normally we place the files like this
