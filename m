@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "f-f" <f-f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openssh: add {Allow,Deny}{Users,Groups} settings
-Date: Wed, 18 Oct 2023 17:48:47 +0000
-Message-ID: <227442.c1769045436@nixpkgs.nixlore.dev>
-In-Reply-To: <227442@nixpkgs.nixlore.dev>
-References: <227442@nixpkgs.nixlore.dev>
+Subject: Re: libvirt dnsmasq conflicts with normal dnsmasq
+Date: Thu, 19 Oct 2023 09:02:36 +0000
+Message-ID: <227070.c1770374841@nixpkgs.nixlore.dev>
+In-Reply-To: <227070@nixpkgs.nixlore.dev>
+References: <227070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227442#issuecomment-1769045436
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227070#issuecomment-1770374841
+X-GitHub-Login: f-f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-that seems like the best thing to do I agree.
+This happens when trying to enable `OpenDNS` as well.
