@@ -1,13 +1,13 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pkgs.formats: Add libconfig format generator
-Date: Thu, 19 Oct 2023 11:51:18 +0000
-Message-ID: <246115.rc1365386371@nixpkgs.nixlore.dev>
-In-Reply-To: <246115.patch.18ca8b21e291@nixpkgs.nixlore.dev>
-References: <246115@nixpkgs.nixlore.dev> <246115.patch.18ca8b21e291@nixpkgs.nixlore.dev>
+Date: Thu, 19 Oct 2023 12:10:43 +0000
+Message-ID: <246115.rc1365407997@nixpkgs.nixlore.dev>
+In-Reply-To: <246115.rc1365386371@nixpkgs.nixlore.dev>
+References: <246115@nixpkgs.nixlore.dev> <246115.rc1365386371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246115#discussion_r1365386371
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246115#discussion_r1365407997
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    val=1;
 > +  '';
 
-This is a regular input-addressed derivation, which means that the output path will change whenever anything about the implementation changes, ie some updates to Nixpkgs.
+The intent of the test is to verify that the output of having files in `_includes` (which are most likely to be nix store paths) are accepted as valid config by the upstream library.
 
-You could change it to `builtins.toFile`, but that would turn it from a package attrset to a simple string with context, which I don't think is what you want to test here? Perhaps a better alternative is to make this a fixed output derivation, such as what can be done with a fetcher. That will make for unchanging output paths, as suggested by "fixed output".
+I could make it a FOD, but I don't really see how it would help. What kind of changes to the lowlevel implementations in nixpkgs could change the hash of a static text file, without also affecting the hashes of FODs? Extra meta attributes in `writeFile`?
