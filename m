@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "totoroot" <totoroot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ollama: 0.0.17 -> 0.1.7
-Date: Thu, 19 Oct 2023 08:00:45 +0000
-Message-ID: <257760.c1770271106@nixpkgs.nixlore.dev>
-In-Reply-To: <257760@nixpkgs.nixlore.dev>
-References: <257760@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_kapacitor_1.5.7_=E2=86=92_1.7.0?=
+Date: Thu, 19 Oct 2023 08:22:40 +0000
+Message-ID: <258037.c1770307086@nixpkgs.nixlore.dev>
+In-Reply-To: <258037@nixpkgs.nixlore.dev>
+References: <258037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257760#issuecomment-1770271106
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258037#issuecomment-1770307086
+X-GitHub-Login: totoroot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1174
+Done in #259152
