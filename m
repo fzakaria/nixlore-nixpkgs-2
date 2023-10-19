@@ -1,15 +1,24 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "jakubgs" <jakubgs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/outline: Add the possibility of using local storage instead of S3
-Date: Thu, 19 Oct 2023 22:10:40 +0000
-Message-ID: <259254.merged.1697753440@nixpkgs.nixlore.dev>
-In-Reply-To: <259254@nixpkgs.nixlore.dev>
-References: <259254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] soundconverter: 4.0.3 -> 4.0.4
+Date: Thu, 19 Oct 2023 23:14:50 +0000
+Message-ID: <259343.rc1366226299@nixpkgs.nixlore.dev>
+In-Reply-To: <259343.rc1357522989@nixpkgs.nixlore.dev>
+References: <259343@nixpkgs.nixlore.dev> <259343.rc1357522989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259254
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259343#discussion_r1366226299
+X-GitHub-Login: jakubgs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d0db3bfeece43d981f663a1ad0369dc12081d40.
+> diff --git a/pkgs/applications/audio/soundconverter/default.nix b/pkgs/applications/audio/soundconverter/default.nix
+> @@ -67,6 +67,11 @@ python3Packages.buildPythonApplication rec {
+>      runHook postCheck
+>    '';
+>  
+> +  postInstall = ''
+> +    wrapProgram $out/bin/soundconverter \
+> +      --prefix PYTHONPATH : "$PYTHONPATH:$out/lib:"
+
+Fixed.
