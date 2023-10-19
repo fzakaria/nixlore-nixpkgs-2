@@ -1,15 +1,18 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "ndrnk" <ndrnk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] epson-tm-m30ii: init at 3.0.0.0
-Date: Wed, 18 Oct 2023 20:57:32 +0000
-Message-ID: <241780.r1686128743@nixpkgs.nixlore.dev>
-In-Reply-To: <241780@nixpkgs.nixlore.dev>
-References: <241780@nixpkgs.nixlore.dev>
+Subject: Re: rxvt-unicode 9.31 gives prompt in the middle of the screen
+Date: Thu, 19 Oct 2023 13:37:47 +0000
+Message-ID: <241646.c1771008919@nixpkgs.nixlore.dev>
+In-Reply-To: <241646@nixpkgs.nixlore.dev>
+References: <241646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241780#pullrequestreview-1686128743
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241646#issuecomment-1771008919
+X-GitHub-Login: ndrnk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I had the same problem. Solved by adding `URxvt*geometry: 80x240+0+0` in .**Xresources**. 
+(Gentoo Linux, bash, rxvt-unicode, i3wm)
+
+Thanks a lot!
