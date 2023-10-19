@@ -1,13 +1,13 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "thillux" <thillux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jitterentropy-rngd: init at 1.2.8
-Date: Thu, 19 Oct 2023 20:07:55 +0000
-Message-ID: <260275.rc1366052286@nixpkgs.nixlore.dev>
+Date: Thu, 19 Oct 2023 20:10:33 +0000
+Message-ID: <260275.rc1366054517@nixpkgs.nixlore.dev>
 In-Reply-To: <260275.rc1365740548@nixpkgs.nixlore.dev>
 References: <260275@nixpkgs.nixlore.dev> <260275.rc1365740548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260275#discussion_r1366052286
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260275#discussion_r1366054517
+X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  config = lib.mkIf cfg.enable {
 > +    systemd.packages = [ cfg.package ];
 
-Nevermind, I read `environment.packages`. Feel free to mark as resolved
+This is not the purpose of this line. It makes systemd services already contained in the package available for the module.
