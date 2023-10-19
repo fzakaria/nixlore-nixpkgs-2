@@ -1,15 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dockerTools: add extraPackages to streamNixShellImage
-Date: Thu, 19 Oct 2023 17:36:06 +0000
-Message-ID: <260064.closed.1697736966@nixpkgs.nixlore.dev>
-In-Reply-To: <260064@nixpkgs.nixlore.dev>
-References: <260064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.prefect: init at 2.14.13
+Date: Thu, 19 Oct 2023 18:41:13 +0000
+Message-ID: <260496.rc1365966274@nixpkgs.nixlore.dev>
+In-Reply-To: <260496.patch.fa9e0ddcd161@nixpkgs.nixlore.dev>
+References: <260496@nixpkgs.nixlore.dev> <260496.patch.fa9e0ddcd161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260064
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260496#discussion_r1365966274
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/python-modules/asgi-lifespan/default.nix b/pkgs/development/python-modules/asgi-lifespan/default.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +, black
+> +, mypy
+> +, pytest
+> +, ruff
+> +, starlette
+> +, trio
+> +, httpx
+> +, setuptools
+
+We try to remove dependencies on linters and coverage.
