@@ -1,17 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "SoftwareRat" <SoftwareRat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bugfix/bitcoind-enable
-Date: Thu, 19 Oct 2023 17:46:56 +0000
-Message-ID: <259765.c1771447901@nixpkgs.nixlore.dev>
-In-Reply-To: <259765@nixpkgs.nixlore.dev>
-References: <259765@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: exodus
+Date: Thu, 19 Oct 2023 20:43:27 +0000
+Message-ID: <259735.c1771679139@nixpkgs.nixlore.dev>
+In-Reply-To: <259735@nixpkgs.nixlore.dev>
+References: <259735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259765#issuecomment-1771447901
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259735#issuecomment-1771679139
+X-GitHub-Login: SoftwareRat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There's a slight chance that it might break some users configs, which are using a `bitcoind` service but don't have `enable` set to `true`.
+> wget -U "Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1; SV1)" https://downloads.exodus.com/releases/exodus-linux-x64-23.5.8.zip
 
-I think it doesn't hurt to add it to the release notes, for that potential one or two people who did this.
+On my macOS it works
