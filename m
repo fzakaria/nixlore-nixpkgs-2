@@ -1,27 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tailscale-nginx-auth: init at 1.48.2
-Date: Thu, 19 Oct 2023 13:11:58 +0000
-Message-ID: <255023.rc1365510070@nixpkgs.nixlore.dev>
-In-Reply-To: <255023.patch.1f915de20803@nixpkgs.nixlore.dev>
-References: <255023@nixpkgs.nixlore.dev> <255023.patch.1f915de20803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] shattered-pixel-dungeon: add some mods/forks
+Date: Thu, 19 Oct 2023 13:14:27 +0000
+Message-ID: <254749.c1770966394@nixpkgs.nixlore.dev>
+In-Reply-To: <254749@nixpkgs.nixlore.dev>
+References: <254749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255023#discussion_r1365510070
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254749#issuecomment-1770966394
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/nginx/tailscale-auth.nix b/nixos/modules/services/web-servers/nginx/tailscale-auth.nix
-> @@ -0,0 +1,166 @@
-> [...]
-> +      default = "";
-> +      type = types.str;
-> +      example = "tailnet012345.ts.net";
-> +      description = lib.mdDoc ''
-> +        If you want to prevent node sharing from allowing users to access services
-> +        across tailnets, declare your expected tailnets domain here.
-> +      '';
-> +    };
-
-Would you mind making this nullable, to clarify the intent that you can disable it?
+@gmemstr could you also have a look at the diff? :pray:
