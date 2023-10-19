@@ -1,38 +1,17 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] scd2html: init at 1.0.0
-Date: Thu, 19 Oct 2023 09:24:31 +0000
-Message-ID: <259582.c1770415864@nixpkgs.nixlore.dev>
+Date: Thu, 19 Oct 2023 09:24:35 +0000
+Message-ID: <259582.r1687171334@nixpkgs.nixlore.dev>
 In-Reply-To: <259582@nixpkgs.nixlore.dev>
 References: <259582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259582#issuecomment-1770415864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259582#pullrequestreview-1687171334
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Approved.
 
-- [x] package path fits guidelines
-- [x] package name fits guidelines
-- [x] package version fits guidelines
-- [x] package build on x86_64-linux
-- [x] executables tested on x86_64-linux
-- [x] `meta.description` is set and fits guidelines
-- [x] `meta.license` fits upstream license
-- [x] `meta.platforms` is set
-- [x] `meta.maintainers` is set
-- [x] build time only dependencies are declared in `nativeBuildInputs`
-- [x] source is fetched using the appropriate function
-- [x] the list of `phases` is not overridden
-- [x] when a phase (like `installPhase`) is overridden it starts with `runHook preInstall` and ends with `runHook postInstall`.
-- [x] patches have a comment describing either the upstream URL or a reason why the patch wasn't upstreamed
-- [x] patches that are remotely available are fetched rather than vendored
-
----
-
-Result of `nixpkgs-review pr 259582` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- scd2html
+Reviewed-by: pbsds <pbsds@users.noreply.github.com>
