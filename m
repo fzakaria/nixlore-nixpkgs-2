@@ -1,15 +1,15 @@
-From: "dixslyf" <dixslyf@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linuxKernel.packages.linux_zen.ddcci-driver_6.1.3-0.4.2 fails to build
-Date: Fri, 22 Sep 2023 03:27:06 +0000
-Message-ID: <210408.closed.1695353226@nixpkgs.nixlore.dev>
-In-Reply-To: <210408@nixpkgs.nixlore.dev>
-References: <210408@nixpkgs.nixlore.dev>
+Subject: Re: psycopg2: cross compilation fails again
+Date: Thu, 19 Oct 2023 09:28:35 +0000
+Message-ID: <210265.c1770423019@nixpkgs.nixlore.dev>
+In-Reply-To: <210265@nixpkgs.nixlore.dev>
+References: <210265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210408
-X-GitHub-Login: dixslyf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210265#issuecomment-1770423019
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+https://github.com/NixOS/nixpkgs/pull/262010
