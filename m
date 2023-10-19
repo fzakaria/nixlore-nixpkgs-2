@@ -1,12 +1,12 @@
 From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tailscale-nginx-auth: init at 1.48.2
-Date: Thu, 19 Oct 2023 12:53:56 +0000
-Message-ID: <255023.rc1365482294@nixpkgs.nixlore.dev>
+Date: Thu, 19 Oct 2023 12:55:05 +0000
+Message-ID: <255023.rc1365483950@nixpkgs.nixlore.dev>
 In-Reply-To: <255023.patch.1f915de20803@nixpkgs.nixlore.dev>
 References: <255023@nixpkgs.nixlore.dev> <255023.patch.1f915de20803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255023#discussion_r1365482294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255023#discussion_r1365483950
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,17 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/web-servers/nginx/tailscale-auth.nix b/nixos/modules/services/web-servers/nginx/tailscale-auth.nix
 > @@ -0,0 +1,166 @@
 > [...]
-> +      '';
-> +    };
+> +    systemd.services.tailscale-nginx-auth = {
+> +      description = "Tailscale NGINX Authentication service";
+> +      after = [ "nginx.service" ];
+> +      wants = [ "nginx.service" ];
+> +      requires = [ "tailscale-nginx-auth.socket" ];
 > +
-> +    virtualHosts = mkOption {
-> +      type = types.listOf types.str;
-> +      default = [];
-> +      description = lib.mdDoc ''
-> +        A list of nginx virtual hosts to put behind tailscale.nginx-auth
+> +      serviceConfig = {
+> +        ExecStart = "${lib.getExe cfg.package}";
+
+Unnecessary string interpolation
 
 ```suggestion
-        A list of nginx virtual hosts to put behind {command}`tailscale.nginx-auth`
+        ExecStart = lib.getExe cfg.package;
 ```
