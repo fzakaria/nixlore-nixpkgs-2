@@ -1,15 +1,15 @@
-From: "Ovyerus" <Ovyerus@users.noreply.github.com>
+From: "avanderbergh" <avanderbergh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rootless podman/slirp4netns sandbox blocks dns
-Date: Thu, 19 Oct 2023 07:00:52 +0000
-Message-ID: <231191.c1770182946@nixpkgs.nixlore.dev>
-In-Reply-To: <231191@nixpkgs.nixlore.dev>
-References: <231191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] shantell-sans: init at 1.008
+Date: Thu, 19 Oct 2023 17:03:32 +0000
+Message-ID: <231059.c1771388543@nixpkgs.nixlore.dev>
+In-Reply-To: <231059@nixpkgs.nixlore.dev>
+References: <231059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231191#issuecomment-1770182946
-X-GitHub-Login: Ovyerus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231059#issuecomment-1771388543
+X-GitHub-Login: avanderbergh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ran into this today with Docker Rootless as well! The `resolv.conf` fix above worked.
+Hello? Can someone approve this? Or shall I just close pull request?
