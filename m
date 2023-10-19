@@ -1,12 +1,12 @@
 From: "jakubgs" <jakubgs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] soundconverter: 4.0.3 -> 4.0.4
-Date: Thu, 19 Oct 2023 23:14:50 +0000
-Message-ID: <259343.rc1366226299@nixpkgs.nixlore.dev>
-In-Reply-To: <259343.rc1357522989@nixpkgs.nixlore.dev>
-References: <259343@nixpkgs.nixlore.dev> <259343.rc1357522989@nixpkgs.nixlore.dev>
+Date: Thu, 19 Oct 2023 23:14:55 +0000
+Message-ID: <259343.rc1366226338@nixpkgs.nixlore.dev>
+In-Reply-To: <259343.rc1349559179@nixpkgs.nixlore.dev>
+References: <259343@nixpkgs.nixlore.dev> <259343.rc1349559179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259343#discussion_r1366226299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259343#discussion_r1366226338
 X-GitHub-Login: jakubgs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,5 +20,6 @@ Content-Transfer-Encoding: 8bit
 > +  postInstall = ''
 > +    wrapProgram $out/bin/soundconverter \
 > +      --prefix PYTHONPATH : "$PYTHONPATH:$out/lib:"
+> +  '';
 
-Fixed.
+I'm not sure what you mean. Sorry, I don't know what `gapps wrapper` is.
