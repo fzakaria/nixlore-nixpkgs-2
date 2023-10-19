@@ -1,25 +1,39 @@
-From: "frencojobs" <frencojobs@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: emacs29-rc1 slow scroll + slow screen update on cursor hover
-Date: Thu, 19 Oct 2023 07:02:59 +0000
-Message-ID: <246589.c1770185738@nixpkgs.nixlore.dev>
-In-Reply-To: <246589@nixpkgs.nixlore.dev>
-References: <246589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guix: init at 1.4.0
+Date: Thu, 19 Oct 2023 22:49:00 +0000
+Message-ID: <246975.c1771807559@nixpkgs.nixlore.dev>
+In-Reply-To: <246975@nixpkgs.nixlore.dev>
+References: <246975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246589#issuecomment-1770185738
-X-GitHub-Login: frencojobs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246975#issuecomment-1771807559
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm experiencing the same problems as well. It has made emacs via nixpkgs unusable for me.
+It seems to be working:
 
+```bash
+$ sudo result/bin/guix-daemon --build-users-group=nixbld
+accepted connection from pid 730770, user weijia
 ```
- - system: `"aarch64-darwin"`
- - host os: `Darwin 23.0.0, macOS 14.0`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.17.0`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+
+```bash
+$ result/bin/guix build hello --check
+La dérivation suivante sera compilée :
+  /gnu/store/as3n66w4nd9s0lrq8i0w6xlh58hps9p1-hello-2.12.1.drv
+construction de /gnu/store/as3n66w4nd9s0lrq8i0w6xlh58hps9p1-hello-2.12.1.drv...
+starting phase `set-SOURCE-DATE-EPOCH'
+phase `set-SOURCE-DATE-EPOCH' succeeded after 0.0 seconds
+starting phase `set-paths'
+...
+phase `compress-documentation' succeeded after 0.1 seconds
+construction de /gnu/store/as3n66w4nd9s0lrq8i0w6xlh58hps9p1-hello-2.12.1.drv réussie
+construction de /gnu/store/as3n66w4nd9s0lrq8i0w6xlh58hps9p1-hello-2.12.1.drv réussie
+/gnu/store/s2qnbdlrwlx47h5p6rxlylny1259srmj-hello-2.12.1
+
+$ result/bin/guix shell hello
+$ hello
+Hello, world!
 ```
