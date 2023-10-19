@@ -1,17 +1,17 @@
-From: "rexxDigital" <rexxDigital@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] reactphysics3d: init at 0.9.0
-Date: Thu, 19 Oct 2023 16:32:52 +0000
-Message-ID: <258555.c1771341575@nixpkgs.nixlore.dev>
-In-Reply-To: <258555@nixpkgs.nixlore.dev>
-References: <258555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iamb: install manpages
+Date: Thu, 19 Oct 2023 17:11:49 +0000
+Message-ID: <258330.r1688271313@nixpkgs.nixlore.dev>
+In-Reply-To: <258330@nixpkgs.nixlore.dev>
+References: <258330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258555#issuecomment-1771341575
-X-GitHub-Login: rexxDigital
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258330#pullrequestreview-1688271313
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Wait does this have 2 or 3 approvals
+Approved.
 
-Depends if @eclairevoyant still approves
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
