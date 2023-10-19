@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.scikit-survival: 0.20.0 -> 0.21.0
-Date: Sun, 15 Oct 2023 00:14:42 +0000
-Message-ID: <239143.closed.1697328882@nixpkgs.nixlore.dev>
-In-Reply-To: <239143@nixpkgs.nixlore.dev>
-References: <239143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inkscape/silhouette: init at 1.28
+Date: Thu, 19 Oct 2023 17:00:25 +0000
+Message-ID: <239349.c1771383742@nixpkgs.nixlore.dev>
+In-Reply-To: <239349@nixpkgs.nixlore.dev>
+References: <239349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239143
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239349#issuecomment-1771383742
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Looking at the docs at https://github.com/fablabnbg/inkscape-silhouette/blob/main/USERGUIDE.md , I don't see the "Extention > Render > Silhouette Regmarks" option - is that a problem with the packaging or an upstream problem?
