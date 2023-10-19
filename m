@@ -1,17 +1,29 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libusbp: init at 1.3.0 AND pololu-tic: init at 1.8.1
-Date: Wed, 18 Oct 2023 21:29:46 +0000
-Message-ID: <224796.r1686184267@nixpkgs.nixlore.dev>
-In-Reply-To: <224796@nixpkgs.nixlore.dev>
-References: <224796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] scalingo: init at 1.29.1
+Date: Thu, 19 Oct 2023 07:14:35 +0000
+Message-ID: <224858.rc1365023261@nixpkgs.nixlore.dev>
+In-Reply-To: <224858.patch.cc298ebf7dfc@nixpkgs.nixlore.dev>
+References: <224858@nixpkgs.nixlore.dev> <224858.patch.cc298ebf7dfc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224796#pullrequestreview-1686184267
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224858#discussion_r1365023261
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/tools/scalingo/default.nix b/pkgs/development/tools/scalingo/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  ];
+> +
+> +  preConfigure = ''
+> +    export HOME=$TMPDIR
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Command Line client for Scalingo PaaS";
 
-I'd recommend also using `pkgs/by-name`, and add the stepper motor package you mentioned in this PR as well, in a separate commit.
+```suggestion
+    description = "Command line client for the Scalingo PaaS";
+```
