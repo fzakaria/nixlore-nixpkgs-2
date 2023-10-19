@@ -1,17 +1,17 @@
-From: "michaeladler" <michaeladler@users.noreply.github.com>
+From: "undyamon" <undyamon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnu-efi: 3.0.15 -> 3.0.18
-Date: Tue, 17 Oct 2023 11:39:12 +0000
-Message-ID: <238494.c1766236185@nixpkgs.nixlore.dev>
-In-Reply-To: <238494@nixpkgs.nixlore.dev>
-References: <238494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] devilutionx: 1.4.1 -> 1.5.0
+Date: Thu, 19 Oct 2023 09:53:15 +0000
+Message-ID: <238457.c1770467055@nixpkgs.nixlore.dev>
+In-Reply-To: <238457@nixpkgs.nixlore.dev>
+References: <238457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238494#issuecomment-1766236185
-X-GitHub-Login: michaeladler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238457#issuecomment-1770467055
+X-GitHub-Login: undyamon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~How about merging this? systemd-boot no longer depends on gnu-efi (see fe6e29938174d1548bdcf02e0100824b272442ed), so the potential issues mentioned above are probably no longer relevant.~~
+So, I tried to test the build locally with 1.5.1 (basically updating the version and the `rev` and `hash` fields of all custom dependencies). Once in the menu, the game freezes on the second press of a button (so I can go down twice, or up twice or inside a menu entry, etc) but no error or report is displayed.
 
-EDIT: Okay, it turns out that gnu-efi .17 is indeed broken on aarch64.
+I don't know if this helps but the appimage version of the game, run with `appimage-run`, works and does not freeze.
