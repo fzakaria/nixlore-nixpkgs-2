@@ -1,15 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "darichey" <darichey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linux_4_14: remove
-Date: Thu, 19 Oct 2023 02:09:49 +0000
-Message-ID: <260415.merged.1697681389@nixpkgs.nixlore.dev>
-In-Reply-To: <260415@nixpkgs.nixlore.dev>
-References: <260415@nixpkgs.nixlore.dev>
+Subject: Re: flutter android cannot build
+Date: Thu, 19 Oct 2023 06:48:54 +0000
+Message-ID: <260278.c1770168637@nixpkgs.nixlore.dev>
+In-Reply-To: <260278@nixpkgs.nixlore.dev>
+References: <260278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260415
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260278#issuecomment-1770168637
+X-GitHub-Login: darichey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 27cb30e0ad5ca454b1fc85030d6bf751d399b0a1.
+I can repro. I also believe the `FLUTTER_ROOT` issue may be related to https://github.com/Dart-Code/Dart-Code/issues/4800. Downgrading fixed that as well.
