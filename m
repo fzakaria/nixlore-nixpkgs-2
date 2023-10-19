@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jetbrains.idea-ultimate - aarch64-linux
-Date: Fri, 13 Oct 2023 22:08:44 +0000
-Message-ID: <222947.closed.1697234924@nixpkgs.nixlore.dev>
-In-Reply-To: <222947@nixpkgs.nixlore.dev>
-References: <222947@nixpkgs.nixlore.dev>
+Subject: Re: Package request: xwayland video bridge
+Date: Thu, 19 Oct 2023 01:57:35 +0000
+Message-ID: <222741.closed.1697680655@nixpkgs.nixlore.dev>
+In-Reply-To: <222741@nixpkgs.nixlore.dev>
+References: <222741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222947
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222741
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
