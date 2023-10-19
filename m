@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildDotnetModule small improvements
-Date: Thu, 19 Oct 2023 17:33:00 +0000
-Message-ID: <258184.c1771428194@nixpkgs.nixlore.dev>
-In-Reply-To: <258184@nixpkgs.nixlore.dev>
-References: <258184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fable: 4.1.4 -> 4.5.0
+Date: Thu, 19 Oct 2023 17:33:01 +0000
+Message-ID: <258174.c1771428217@nixpkgs.nixlore.dev>
+In-Reply-To: <258174@nixpkgs.nixlore.dev>
+References: <258174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258184#issuecomment-1771428194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258174#issuecomment-1771428217
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
