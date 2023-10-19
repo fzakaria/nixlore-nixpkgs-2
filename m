@@ -1,38 +1,26 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-music: use system electron
-Date: Thu, 19 Oct 2023 13:24:59 +0000
-Message-ID: <260995.c1770985395@nixpkgs.nixlore.dev>
-In-Reply-To: <260995@nixpkgs.nixlore.dev>
-References: <260995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Electron updates
+Date: Thu, 19 Oct 2023 13:25:47 +0000
+Message-ID: <260788.c1770986768@nixpkgs.nixlore.dev>
+In-Reply-To: <260788@nixpkgs.nixlore.dev>
+References: <260788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260995#issuecomment-1770985395
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260788#issuecomment-1770986768
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess this package should be marked as broken on darwin, as every other package calling `electron-builder` in nixpkgs.
+Result of `nixpkgs-review pr 260788` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-If anyone is interested in Darwin support, there is a fix, though. `electronDist` should point to the folder containing a **writable** `Electron.app`, and `installPhase` should just copy the modified `YouTube Music.app` to `$out`. No `postFixup` is required.
+  8 packages built:
 
-```nix
-  postBuild = ''
-    cp -R ${electron}/Applications/Electron.app Electron.app
-    chmod -R u+w Electron.app
-    npm exec electron-builder -- \
-      --dir \
-      -c.electronDist=. \
-      -c.electronVersion=${electron.version}
-  '';
-  
-  installPhase = ''
-    runHook preInstall
-
-    mkdir -p $out/{Applications,bin}
-    mv pack/mac*/*.app $out/Applications
-    makeWrapper $out/Applications/*.app/Contents/MacOS/* $out/bin/youtube-music
-
-    runHook postInstall
-  '';
-```
+- blockbench-electron
+- electron_25
+- electron_26
+- element-desktop
+- element-desktop-wayland
+- mattermost-desktop
+- micropad
+- r2modman
