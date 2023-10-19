@@ -1,27 +1,23 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "shadeyg56" <shadeyg56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] c2FmZQ: init at 0.4.8
-Date: Thu, 19 Oct 2023 14:06:39 +0000
-Message-ID: <258558.rc1365607469@nixpkgs.nixlore.dev>
-In-Reply-To: <258558.rc1365577486@nixpkgs.nixlore.dev>
-References: <258558@nixpkgs.nixlore.dev> <258558.rc1365577486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] auto-cpufreq: 1.9.9 -> 2.2.0
+Date: Thu, 19 Oct 2023 14:31:30 +0000
+Message-ID: <258684.rc1365647412@nixpkgs.nixlore.dev>
+In-Reply-To: <258684.rc1365083597@nixpkgs.nixlore.dev>
+References: <258684@nixpkgs.nixlore.dev> <258684.rc1365083597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258558#discussion_r1365607469
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258684#discussion_r1365647412
+X-GitHub-Login: shadeyg56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/c2FmZQ-server.nix b/nixos/modules/services/web-apps/c2FmZQ-server.nix
-> @@ -0,0 +1,123 @@
-> [...]
-> +          verbose = mkOption {
-> +            type = types.enum [ 1 2 3 ];
-> +            default = 2;
-> +            description = "The level of logging verbosity: 1:Error 2:Info 3:Debug";
-> +          };
-> +        };
-> +      };
-> +      default = {};
+> diff --git a/pkgs/tools/system/auto-cpufreq/default.nix b/pkgs/tools/system/auto-cpufreq/default.nix
+> @@ -1,17 +1,21 @@
+> -{ lib, python3Packages, fetchFromGitHub, substituteAll }:
+> +{ lib, pkgs, python310Packages, fetchFromGitHub, substituteAll }:
+>  
+> -python3Packages.buildPythonPackage rec {
+> +python310Packages.buildPythonPackage rec {
 
-Leave it if it is required for `cfg.enable=true` only to be a valid config
+No reason in particular. Currently, they are on the same version but I assume the default `python3` will be updated eventually?
