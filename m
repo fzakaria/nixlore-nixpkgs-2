@@ -1,15 +1,21 @@
-From: "lilyball" <lilyball@users.noreply.github.com>
+From: "nitrocode" <nitrocode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: macvim fails to install on MacOS Ventura
-Date: Mon, 09 Oct 2023 22:48:57 +0000
-Message-ID: <201197.c1754011872@nixpkgs.nixlore.dev>
-In-Reply-To: <201197@nixpkgs.nixlore.dev>
-References: <201197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atmos: 1.13.1 -> 1.16.0
+Date: Thu, 19 Oct 2023 16:09:07 +0000
+Message-ID: <201336.c1771301724@nixpkgs.nixlore.dev>
+In-Reply-To: <201336@nixpkgs.nixlore.dev>
+References: <201336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201197#issuecomment-1754011872
-X-GitHub-Login: lilyball
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201336#issuecomment-1771301724
+X-GitHub-Login: nitrocode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just submitted https://github.com/NixOS/nixpkgs/pull/260094 which should fix this.
+Hmm. Unsure why but this was the last package update for atmos.
+
+https://github.com/cloudposse/atmos/releases/tag/v1.16.0
+
+latest release is
+
+https://github.com/cloudposse/atmos/releases/tag/v1.46.0
