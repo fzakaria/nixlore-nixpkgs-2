@@ -1,35 +1,22 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] spice-autorandr: init at 0.0.2
-Date: Thu, 19 Oct 2023 00:18:18 +0000
-Message-ID: <259784.rc1364717293@nixpkgs.nixlore.dev>
-In-Reply-To: <259784.patch.965f09efa46a@nixpkgs.nixlore.dev>
-References: <259784@nixpkgs.nixlore.dev> <259784.patch.965f09efa46a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] onedriver: init at 0.13.0-2
+Date: Thu, 19 Oct 2023 00:19:03 +0000
+Message-ID: <259753.rc1364717585@nixpkgs.nixlore.dev>
+In-Reply-To: <259753@nixpkgs.nixlore.dev>
+References: <259753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259784#discussion_r1364717293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259753#discussion_r1364717585
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/spice-autorandr/package.nix b/pkgs/by-name/sp/spice-autorandr/package.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "spice-autorandr";
-> +  version = "0.0.2";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "seife";
-> +    repo = pname;
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -24458,6 +24458,8 @@ with pkgs;
+>  
+>    onedrive = callPackage ../applications/networking/sync/onedrive { };
+>  
+> +  onedriver = callPackage ../applications/networking/onedriver { };
 
-```suggestion
-stdenv.mkDerivation {
-  pname = "spice-autorandr";
-  version = "0.0.2";
-
-  src = fetchFromGitHub {
-    owner = "seife";
-    repo = "spice-autorandr";
-```
+Please move the package to `pkgs/by-name/on/onedriver/package.nix` and remove this line, thanks.
