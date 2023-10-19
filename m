@@ -1,12 +1,12 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] openbangla-keyboard: 2.0.0 -> unstable-2023-07-21; add fcitx5 support
-Date: Thu, 19 Oct 2023 17:16:40 +0000
-Message-ID: <258314.rc1365879214@nixpkgs.nixlore.dev>
+Date: Thu, 19 Oct 2023 17:17:03 +0000
+Message-ID: <258314.rc1365879586@nixpkgs.nixlore.dev>
 In-Reply-To: <258314.rc1365876604@nixpkgs.nixlore.dev>
 References: <258314@nixpkgs.nixlore.dev> <258314.rc1365876604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258314#discussion_r1365879214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258314#discussion_r1365879586
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,6 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +    openbangla-keyboard = libsForQt5.callPackage ../applications/misc/openbangla-keyboard { withIbusSupport = true; };
 > +
 
-Because you both added a alias throwing this and add this to all-packages.
-
-Unless I understood this wrong.
+https://github.com/NixOS/nixpkgs/pull/258314/files#diff-29ed0f5fda84c91253503c1664d60a194a324e29518d472adf846f30b8db52e3R598
