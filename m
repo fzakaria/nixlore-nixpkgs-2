@@ -1,27 +1,27 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tailscale-nginx-auth: init at 1.48.2
-Date: Thu, 19 Oct 2023 18:01:39 +0000
-Message-ID: <255023.rc1365925552@nixpkgs.nixlore.dev>
-In-Reply-To: <255023.rc1365494521@nixpkgs.nixlore.dev>
-References: <255023@nixpkgs.nixlore.dev> <255023.rc1365494521@nixpkgs.nixlore.dev>
+Date: Thu, 19 Oct 2023 18:04:14 +0000
+Message-ID: <255023.rc1365928103@nixpkgs.nixlore.dev>
+In-Reply-To: <255023.rc1365489643@nixpkgs.nixlore.dev>
+References: <255023@nixpkgs.nixlore.dev> <255023.rc1365489643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255023#discussion_r1365925552
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255023#discussion_r1365928103
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/nginx/tailscale-auth.nix b/nixos/modules/services/web-servers/nginx/tailscale-auth.nix
-> @@ -0,0 +1,166 @@
+> diff --git a/pkgs/by-name/ta/tailscale-nginx-auth/package.nix b/pkgs/by-name/ta/tailscale-nginx-auth/package.nix
+> @@ -0,0 +1,43 @@
 > [...]
-> +        User = cfg.user;
-> +        Group = cfg.group;
+> +    "-w"
+> +    "-s"
+> +    "-X tailscale.com/version.longStamp=${version}"
+> +    "-X tailscale.com/version.shortStamp=${version}"
+> +  ];
 > +
-> +
-> +        BindReadOnlyPaths = [
-> +          "/nix/store"
-> +        ];
-> +        BindPaths = [ "/run/tailscale/tailscaled.sock" ];
+> +  postInstall = lib.optionalString stdenv.isLinux ''
+> +    mv $out/bin/nginx-auth $out/bin/tailscale.nginx-auth
 
-Fine with that, will do so. Only unix sockets are supported here and they tend to be local
+That's nuts. Fair enough
