@@ -1,15 +1,22 @@
-From: "camillemndn" <camillemndn@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/clevis: init & support for zfs, bcachefs and luks
-Date: Wed, 18 Oct 2023 22:00:36 +0000
-Message-ID: <257525.c1769442929@nixpkgs.nixlore.dev>
-In-Reply-To: <257525@nixpkgs.nixlore.dev>
-References: <257525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unifi7: 7.4.156 -> 7.5.176
+Date: Thu, 19 Oct 2023 08:44:51 +0000
+Message-ID: <257104.c1770344489@nixpkgs.nixlore.dev>
+In-Reply-To: <257104@nixpkgs.nixlore.dev>
+References: <257104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257525#issuecomment-1769442929
-X-GitHub-Login: camillemndn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257104#issuecomment-1770344489
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We will have to rebase on https://github.com/NixOS/nixpkgs/pull/261884 when it is merged.
+@vifino I'm using
+```nix
+  services.unifi = {
+    enable = true;
+    unifiPackage = pkgs.unifi6;
+};
+```
+How would be the correct `serivices.unifi.jrePackge` be for that controller?
