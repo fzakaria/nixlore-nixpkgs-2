@@ -1,25 +1,17 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] bump luarocks packages
-Date: Thu, 19 Oct 2023 17:06:31 +0000
-Message-ID: <258819.rc1365869437@nixpkgs.nixlore.dev>
-In-Reply-To: <258819.rc1365798051@nixpkgs.nixlore.dev>
-References: <258819@nixpkgs.nixlore.dev> <258819.rc1365798051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] percona-server_8_0: init at 8.0.34
+Date: Thu, 19 Oct 2023 17:17:38 +0000
+Message-ID: <259053.r1688281154@nixpkgs.nixlore.dev>
+In-Reply-To: <259053@nixpkgs.nixlore.dev>
+References: <259053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258819#discussion_r1365869437
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259053#pullrequestreview-1688281154
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
-> @@ -386,6 +387,11 @@ with prev;
->      ];
->    });
->  
-> +  # lua-resty-session =  prev.lua-resty-session.overrideAttrs (oa: {
-> +  #   # lua_pack and lua-ffi-zlib are unpackaged, causing this package to not evaluate
-> +  #   meta.broken = true;
-> +  # });
+Approved.
 
-It looks like it's already marked broken on `master`?
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
