@@ -1,18 +1,19 @@
-From: "ndrnk" <ndrnk@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rxvt-unicode 9.31 gives prompt in the middle of the screen
-Date: Thu, 19 Oct 2023 13:37:47 +0000
-Message-ID: <241646.c1771008919@nixpkgs.nixlore.dev>
-In-Reply-To: <241646@nixpkgs.nixlore.dev>
-References: <241646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvmPackages: 11 -> 16 on Darwin and Linux
+Date: Thu, 19 Oct 2023 21:54:15 +0000
+Message-ID: <241692.r1688746604@nixpkgs.nixlore.dev>
+In-Reply-To: <241692@nixpkgs.nixlore.dev>
+References: <241692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241646#issuecomment-1771008919
-X-GitHub-Login: ndrnk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241692#pullrequestreview-1688746604
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had the same problem. Solved by adding `URxvt*geometry: 80x240+0+0` in .**Xresources**. 
-(Gentoo Linux, bash, rxvt-unicode, i3wm)
+Approved.
 
-Thanks a lot!
+LGTM
+
+Reviewed-by: toonn <toonn@users.noreply.github.com>
