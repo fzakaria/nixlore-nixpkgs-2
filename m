@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/kmscon: use upstream service file
-Date: Wed, 18 Oct 2023 20:59:23 +0000
-Message-ID: <244684.c1769311265@nixpkgs.nixlore.dev>
+Date: Thu, 19 Oct 2023 15:45:26 +0000
+Message-ID: <244684.r1688093959@nixpkgs.nixlore.dev>
 In-Reply-To: <244684@nixpkgs.nixlore.dev>
 References: <244684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244684#issuecomment-1769311265
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244684#pullrequestreview-1688093959
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2781
+manually verified and LGTM
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
