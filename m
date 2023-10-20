@@ -1,29 +1,24 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "sorki" <sorki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] fetchers: Add `fetchDebianPatch`
-Date: Tue, 17 Oct 2023 17:29:51 +0000
-Message-ID: <252225.rc1362516522@nixpkgs.nixlore.dev>
-In-Reply-To: <252225.rc1347322119@nixpkgs.nixlore.dev>
-References: <252225@nixpkgs.nixlore.dev> <252225.rc1347322119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix uboot build on some Allwinner sunxi platforms
+Date: Fri, 20 Oct 2023 10:04:35 +0000
+Message-ID: <252111.r1689689264@nixpkgs.nixlore.dev>
+In-Reply-To: <252111@nixpkgs.nixlore.dev>
+References: <252111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252225#discussion_r1362516522
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252111#pullrequestreview-1689689264
+X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/builders/fetchers.chapter.md b/doc/builders/fetchers.chapter.md
-> @@ -82,6 +82,53 @@ Note that because the checksum is computed after applying these effects, using o
-> [...]
-> +}
-> +```
-> +
-> +Patches are fetched from `sources.debian.org`, and so must come from a
-> +package version that was uploaded to the Debian archive.  Packages may
-> +be removed from there once that specific version isn't in any suite
-> +anymore (stable, testing, unstable, etc.), so maintainers should use
-> +`copy-tarballs.pl` to archive the patch if it needs to be available
+Changes requested.
 
-tarball-mirror
+LGTM, only thing that needs changing is the commit message. It should have `uboot: ` prefix.
 
-https://github.com/NixOS/nixos-org-configurations/pull/242 has to be fixed and merged for the mirroring to continue
+```diff
+-Fix uboot build on some Allwinner sunxi platforms 
++uboot: fix build on Allwinner sunxi platforms 
+```
+
+Thank you for your contribution!
