@@ -1,17 +1,17 @@
-From: "peeley" <peeley@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] am2rlauncher: init at 2.3.0
-Date: Thu, 19 Oct 2023 05:52:16 +0000
-Message-ID: <253203.c1770103469@nixpkgs.nixlore.dev>
-In-Reply-To: <253203@nixpkgs.nixlore.dev>
-References: <253203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dhcpcd: 9.4.1 -> 10.0.3
+Date: Fri, 20 Oct 2023 00:13:22 +0000
+Message-ID: <253129.r1688902084@nixpkgs.nixlore.dev>
+In-Reply-To: <253129@nixpkgs.nixlore.dev>
+References: <253129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253203#issuecomment-1770103469
-X-GitHub-Login: peeley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253129#pullrequestreview-1688902084
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cherry-picked and pushed up the changes. I'm unfortunately still having a hell of a time reproducing the `Invalid URI` exception, even after running on a fresh install of NixOS on a separate machine.
+Approved.
 
-I have a [branch](https://github.com/peeley/AM2RLauncher/tree/nixify) of AM2RLauncher that contains a `flake.nix` for running and testing local changes to the launcher. I'll try to introduce breaking changes to find the root cause of the exception.
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
