@@ -1,26 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] blender: implement multiple versions, move to fetchFromGitea
-Date: Fri, 20 Oct 2023 20:43:01 +0000
-Message-ID: <257780.c1773369587@nixpkgs.nixlore.dev>
-In-Reply-To: <257780@nixpkgs.nixlore.dev>
-References: <257780@nixpkgs.nixlore.dev>
+Subject: Re: CVE-2023-5217 (libvpx heap buffer overflow) tracking
+Date: Fri, 20 Oct 2023 20:52:43 +0000
+Message-ID: <258048.c1773379499@nixpkgs.nixlore.dev>
+In-Reply-To: <258048@nixpkgs.nixlore.dev>
+References: <258048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257780#issuecomment-1773369587
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258048#issuecomment-1773379499
+X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 257780` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package blacklisted:
-
-- nixos-install-tools
-
-  4 packages built:
-
-- blender
-- blender-hip (blender-hip-lts ,blenderVersions.blender-hip_3_6)
-- blenderVersions.blender-hip_3_3
-- blenderVersions.blender_3_3
+I suggest marking pulsar, as vulnerable in #262376 because it uses a very outdated version of electron and doesn't seem to plan to bundle a new version anytime soon.
