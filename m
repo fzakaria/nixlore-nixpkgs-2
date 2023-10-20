@@ -1,13 +1,13 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bootstrap-tools-cross: Rename bootstrap file jobs to be more descriptive
-Date: Fri, 20 Oct 2023 21:12:06 +0000
-Message-ID: <258540.rc1367487906@nixpkgs.nixlore.dev>
-In-Reply-To: <258540.patch.1270ef59e9aa@nixpkgs.nixlore.dev>
-References: <258540@nixpkgs.nixlore.dev> <258540.patch.1270ef59e9aa@nixpkgs.nixlore.dev>
+Date: Fri, 20 Oct 2023 21:27:22 +0000
+Message-ID: <258540.rc1367496695@nixpkgs.nixlore.dev>
+In-Reply-To: <258540.rc1367487906@nixpkgs.nixlore.dev>
+References: <258540@nixpkgs.nixlore.dev> <258540.rc1367487906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258540#discussion_r1367487906
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258540#discussion_r1367496695
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -      riscv64-linux = import ./bootstrap-files/riscv64.nix;
 > +        then ./bootstrap-files/mips64el-unknown-linux-gnuabin32.nix.nix
 
-```suggestion
-        then ./bootstrap-files/mips64el-unknown-linux-gnuabin32.nix
-```
+https://github.com/NixOS/nixpkgs/pull/262382
