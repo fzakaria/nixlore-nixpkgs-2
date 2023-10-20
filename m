@@ -1,17 +1,19 @@
-From: "nakato" <nakato@users.noreply.github.com>
+From: "sorki" <sorki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Fix uboot build on some Allwinner sunxi platforms
-Date: Fri, 20 Oct 2023 10:34:23 +0000
-Message-ID: <252111.c1772497828@nixpkgs.nixlore.dev>
+Date: Fri, 20 Oct 2023 10:48:39 +0000
+Message-ID: <252111.r1689772863@nixpkgs.nixlore.dev>
 In-Reply-To: <252111@nixpkgs.nixlore.dev>
 References: <252111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252111#issuecomment-1772497828
-X-GitHub-Login: nakato
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252111#pullrequestreview-1689772863
+X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've updated the commit message subject.
+Approved.
 
-Thanks for reviewing.
+LGTM!
+
+Reviewed-by: sorki <sorki@users.noreply.github.com>
