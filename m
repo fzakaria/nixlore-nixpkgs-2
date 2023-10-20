@@ -1,15 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "GenericNerdyUsername" <GenericNerdyUsername@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tkdiff: init at 5.6
-Date: Fri, 20 Oct 2023 13:55:29 +0000
-Message-ID: <259340.merged.1697810129@nixpkgs.nixlore.dev>
-In-Reply-To: <259340@nixpkgs.nixlore.dev>
-References: <259340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Intellij overhaul
+Date: Fri, 20 Oct 2023 17:15:07 +0000
+Message-ID: <259373.c1773107781@nixpkgs.nixlore.dev>
+In-Reply-To: <259373@nixpkgs.nixlore.dev>
+References: <259373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259340
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259373#issuecomment-1773107781
+X-GitHub-Login: GenericNerdyUsername
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b9ab92dea431d0f5ff513f9a7da984ef9c22e65.
+@wegank would you be able to check if this works on aarch64? If you're busy/don't want to, that's cool, just let me know so I can setup stuff with `boot.binfmt` and work on it myself.
