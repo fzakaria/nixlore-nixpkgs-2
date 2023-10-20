@@ -1,27 +1,26 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] blender: implement multiple versions, move to fetchFromGitea
-Date: Fri, 20 Oct 2023 13:59:58 +0000
-Message-ID: <257780.c1772794013@nixpkgs.nixlore.dev>
-In-Reply-To: <257780@nixpkgs.nixlore.dev>
-References: <257780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codebraid: 0.5.0 -> 0.11.0
+Date: Fri, 20 Oct 2023 19:23:10 +0000
+Message-ID: <257894.rc1367414153@nixpkgs.nixlore.dev>
+In-Reply-To: <257894.patch.9079318a9a29@nixpkgs.nixlore.dev>
+References: <257894@nixpkgs.nixlore.dev> <257894.patch.9079318a9a29@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257780#issuecomment-1772794013
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257894#discussion_r1367414153
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 257780` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/misc/codebraid/default.nix b/pkgs/tools/misc/codebraid/default.nix
+> @@ -2,16 +2,16 @@
+>  
+>  python3Packages.buildPythonApplication rec {
+>    pname = "codebraid";
+> -  version = "0.5.0-unstable-2020-08-14";
+> +  version = "0.11.0";
 
-  2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  4 packages failed to build:
-
-- blender (blender-lts ,blenderVersions.blender_3_6 ,blenderVersions.lts ,blenderVersions.stable)
-- blender-hip (blender-hip-lts ,blenderVersions.blender-hip_3_6)
-- blenderVersions.blender-hip_3_3
-- blenderVersions.blender_3_3
+```suggestion
+  version = "0.11.0";
+  pyproject = true;
+```
