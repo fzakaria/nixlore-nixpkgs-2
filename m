@@ -1,28 +1,15 @@
-From: "PaulGrandperrin" <PaulGrandperrin@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rclone: add filesystem helpers
-Date: Fri, 20 Oct 2023 13:42:44 +0000
-Message-ID: <258487.rc1366995163@nixpkgs.nixlore.dev>
-In-Reply-To: <258487.rc1343152469@nixpkgs.nixlore.dev>
-References: <258487@nixpkgs.nixlore.dev> <258487.rc1343152469@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_lemmy-{server,ui}:_0.18.4_=E2=86=92_0.18.5?=
+Date: Fri, 20 Oct 2023 13:43:17 +0000
+Message-ID: <258552.merged.1697809397@nixpkgs.nixlore.dev>
+In-Reply-To: <258552@nixpkgs.nixlore.dev>
+References: <258552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258487#discussion_r1366995163
-X-GitHub-Login: PaulGrandperrin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258552
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/sync/rclone/default.nix b/pkgs/applications/networking/sync/rclone/default.nix
-> @@ -41,6 +41,11 @@ buildGoModule rec {
->          ${rcloneBin}/bin/rclone genautocomplete $shell rclone.$shell
->          installShellCompletion rclone.$shell
->        done
-> +
-> +      # filesystem helpers
-> +      ln -sf $out/bin/rclone $out/bin/rclonefs
-> +      mkdir -p $out/sbin
-> +      ln -sf $out/bin/rclone $out/sbin/mount.rclone
-
-I tried to do it, but there's way too many references to `sbin` everywhere in those packages. I don't feel confident changing their code.
-
-I'll just do for `rclonefs`
+Merged into master as 3fdf8edafb616f55ed47d28086c3f2d8eeb14d7b.
