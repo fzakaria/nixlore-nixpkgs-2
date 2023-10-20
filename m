@@ -1,15 +1,15 @@
-From: "a12l" <a12l@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] oil: 0.17.0 -> 0.18.0
-Date: Fri, 20 Oct 2023 12:16:12 +0000
-Message-ID: <255073.c1772633598@nixpkgs.nixlore.dev>
+Date: Fri, 20 Oct 2023 12:19:17 +0000
+Message-ID: <255073.c1772638075@nixpkgs.nixlore.dev>
 In-Reply-To: <255073@nixpkgs.nixlore.dev>
 References: <255073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255073#issuecomment-1772633598
-X-GitHub-Login: a12l
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255073#issuecomment-1772638075
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nagy What's your current opinion of this?
+It's fine like it is, we can change things later.
