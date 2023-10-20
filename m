@@ -1,27 +1,16 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bootstrap-tools-cross: Rename bootstrap file jobs to be more descriptive
-Date: Fri, 20 Oct 2023 21:27:22 +0000
-Message-ID: <258540.rc1367496695@nixpkgs.nixlore.dev>
-In-Reply-To: <258540.rc1367487906@nixpkgs.nixlore.dev>
-References: <258540@nixpkgs.nixlore.dev> <258540.rc1367487906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] exiftool: 12.65 -> 12.68
+Date: Fri, 20 Oct 2023 22:59:24 +0000
+Message-ID: <258383.c1773488055@nixpkgs.nixlore.dev>
+In-Reply-To: <258383@nixpkgs.nixlore.dev>
+References: <258383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258540#discussion_r1367496695
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258383#issuecomment-1773488055
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
-> @@ -59,24 +59,24 @@
-> [...]
-> +      mipsel-linux = import ./bootstrap-files/mipsel-unknown-linux-gnu.nix;
->        mips64el-linux = import
->         (if localSystem.isMips64n32
-> -        then ./bootstrap-files/mips64el-n32.nix
-> -        else ./bootstrap-files/mips64el.nix);
-> -      powerpc64le-linux = import ./bootstrap-files/powerpc64le.nix;
-> -      riscv64-linux = import ./bootstrap-files/riscv64.nix;
-> +        then ./bootstrap-files/mips64el-unknown-linux-gnuabin32.nix.nix
-
-https://github.com/NixOS/nixpkgs/pull/262382
+for mat2, just ignore the test or update the list of expected parameters.
+The paperless test looks to be time sensitive, I would just disable it
