@@ -1,15 +1,16 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] box64: Post-0.2.4 refactoring
-Date: Fri, 20 Oct 2023 15:39:51 +0000
-Message-ID: <251662.c1772973699@nixpkgs.nixlore.dev>
-In-Reply-To: <251662@nixpkgs.nixlore.dev>
-References: <251662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mastodon: 4.1.9 -> 4.2.1
+Date: Fri, 20 Oct 2023 17:31:06 +0000
+Message-ID: <251950.c1773128754@nixpkgs.nixlore.dev>
+In-Reply-To: <251950@nixpkgs.nixlore.dev>
+References: <251950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251662#issuecomment-1772973699
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251950#issuecomment-1773128754
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gador you co-maintain this package, could you find the time to give this a review so we can get it in for 23.11 please?
+I updated my instance without updating systemd services. It seems to be working fine.
+I think this can be done as a separate PR?
