@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pgadmin4: 7.5 -> 7.7
-Date: Fri, 20 Oct 2023 07:39:31 +0000
-Message-ID: <257119.c1772238665@nixpkgs.nixlore.dev>
-In-Reply-To: <257119@nixpkgs.nixlore.dev>
-References: <257119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lib/test-driver: use QMP API to watch for VM state
+Date: Fri, 20 Oct 2023 12:39:01 +0000
+Message-ID: <257535.c1772667297@nixpkgs.nixlore.dev>
+In-Reply-To: <257535@nixpkgs.nixlore.dev>
+References: <257535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257119#issuecomment-1772238665
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257535#issuecomment-1772667297
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1175
+@ofborg test login
