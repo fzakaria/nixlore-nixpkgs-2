@@ -1,15 +1,27 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.annotated-types: 0.5.0 -> 0.6.0
-Date: Fri, 20 Oct 2023 05:16:18 +0000
-Message-ID: <260843.merged.1697778978@nixpkgs.nixlore.dev>
-In-Reply-To: <260843@nixpkgs.nixlore.dev>
-References: <260843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.lxml-stubs: init at 0.4.0
+Date: Fri, 20 Oct 2023 05:28:15 +0000
+Message-ID: <260772.rc1366487652@nixpkgs.nixlore.dev>
+In-Reply-To: <260772.patch.730aecd9964d@nixpkgs.nixlore.dev>
+References: <260772@nixpkgs.nixlore.dev> <260772.patch.730aecd9964d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260772#discussion_r1366487652
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 225ed8f292d882a557d46fafd60f54f1d0ea30c9.
+> diff --git a/pkgs/development/python-modules/lxml-stubs/default.nix b/pkgs/development/python-modules/lxml-stubs/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +    repo = "lxml-stubs";
+> +    rev = version;
+> +    hash = "sha256-RRH/taLtgaXOl0G/ve2Ad7Xy8WRDUG2/k26EFMv1PRM=";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    setuptools
+> +    pytest-mypy-plugins
+
+`pytest-mypy-plugins` should go to `nativeCheckInputs`.
