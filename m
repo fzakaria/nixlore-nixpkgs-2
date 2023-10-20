@@ -1,27 +1,27 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tree-wide: make rust jemalloc-sys use nixpkgs jemalloc build
-Date: Fri, 20 Oct 2023 10:04:55 +0000
-Message-ID: <243324.rc1366762008@nixpkgs.nixlore.dev>
-In-Reply-To: <243324.rc1366634185@nixpkgs.nixlore.dev>
-References: <243324@nixpkgs.nixlore.dev> <243324.rc1366634185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ayatana-indicators: init messaging indicator, module, test
+Date: Fri, 20 Oct 2023 10:13:28 +0000
+Message-ID: <243476.rc1366771049@nixpkgs.nixlore.dev>
+In-Reply-To: <243476.rc1359754131@nixpkgs.nixlore.dev>
+References: <243476@nixpkgs.nixlore.dev> <243476.rc1359754131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243324#discussion_r1366762008
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243476#discussion_r1366771049
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/jemalloc/rust.nix b/pkgs/development/libraries/jemalloc/rust.nix
-> @@ -0,0 +1,24 @@
+> diff --git a/nixos/modules/services/desktops/ayatana-indicators.nix b/nixos/modules/services/desktops/ayatana-indicators.nix
+> @@ -0,0 +1,54 @@
 > [...]
-> +    "--with-jemalloc-prefix=_rjem_"
-> +  ] ++ [
-> +    "--with-private-namespace=_rjem_"
-> +  ];
+> +  options.services.ayatana-indicators = {
+> +    enable = lib.mkEnableOption (lib.mdDoc ''
+> +      Ayatana Indicators, a continuation of Canonical's Application Indicators
+> +    '');
 > +
-> +  setupHook = writeText "setup-hook.sh" ''
-> +    export JEMALLOC_OVERRIDE="@out@/lib/libjemalloc${stdenv.hostPlatform.extensions.library}"
-> +  '';
+> +    packages = lib.mkOption {
+> +      type = lib.types.listOf lib.types.package;
+> +      default = [ ];
 
-done
+`example` added, `description` expanded.
