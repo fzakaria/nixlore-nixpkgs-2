@@ -1,15 +1,31 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_fishPlugins.tide:_5.6.0_=E2=86=92_6.0.1?=
-Date: Fri, 20 Oct 2023 05:38:27 +0000
-Message-ID: <260257.merged.1697780307@nixpkgs.nixlore.dev>
-In-Reply-To: <260257@nixpkgs.nixlore.dev>
-References: <260257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] csh: init at 20230828
+Date: Fri, 20 Oct 2023 06:54:38 +0000
+Message-ID: <260470.rc1366550355@nixpkgs.nixlore.dev>
+In-Reply-To: <260470.rc1359801828@nixpkgs.nixlore.dev>
+References: <260470@nixpkgs.nixlore.dev> <260470.rc1359801828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260257
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260470#discussion_r1366550355
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5bf82c5a0be600bf8129bc27977205e0806e5a8b.
+> diff --git a/pkgs/by-name/cs/csh/package.nix b/pkgs/by-name/cs/csh/package.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +      maintainers = [maintainers.cafkafk];
+> +      mainProgram = "csh";
+> +      platforms = ["aarch64-linux" "x86_64-linux"];
+> +    };
+> +
+> +    passthru = {
+> +      shellPath = "/bin/csh";
+> +    };
+
+But the tcsh man page says 
+
+> tcsh is an enhanced but completely compatible version of the Berkeley UNIX C shell, csh
+
+so there should be no need for csh
