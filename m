@@ -1,15 +1,27 @@
-From: "the-furry-hubofeverything" <the-furry-hubofeverything@users.noreply.github.com>
+From: "chewblacka" <chewblacka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] blender: implement multiple versions, move to fetchFromGitea
-Date: Fri, 20 Oct 2023 19:45:38 +0000
-Message-ID: <257780.c1773308344@nixpkgs.nixlore.dev>
-In-Reply-To: <257780@nixpkgs.nixlore.dev>
-References: <257780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codebraid: 0.5.0 -> 0.11.0
+Date: Fri, 20 Oct 2023 20:22:21 +0000
+Message-ID: <257894.rc1367455588@nixpkgs.nixlore.dev>
+In-Reply-To: <257894.rc1367414502@nixpkgs.nixlore.dev>
+References: <257894@nixpkgs.nixlore.dev> <257894.rc1367414502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257780#issuecomment-1773308344
-X-GitHub-Login: the-furry-hubofeverything
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257894#discussion_r1367455588
+X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lucasew hashes should be corrected now
+> diff --git a/pkgs/tools/misc/codebraid/default.nix b/pkgs/tools/misc/codebraid/default.nix
+> @@ -2,16 +2,16 @@
+> [...]
+> -    rev = "526a223c4fc32c37d6c5c9133524dfa0e1811ca4";
+> -    sha256 = "0qkqaj49k584qzgx9jlsf5vlv4lq7x403s1kig8v87i0kgh55p56";
+> +    rev = "v${version}";
+> +    hash = "sha256-E9vzGK9ZEVwF+UBpSkdM+hm6vINen/A+LgnnPpc77QQ=";
+>    };
+>  
+> -  propagatedBuildInputs = with python3Packages; [ bespon ];
+> +  propagatedBuildInputs = with python3Packages; [ bespon setuptools ];
+
+Many thanks for those fixes. Much appreciated.
