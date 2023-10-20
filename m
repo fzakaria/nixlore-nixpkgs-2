@@ -1,30 +1,15 @@
-From: "simon-andrews" <simon-andrews@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: aws-cdk: Can not initialize project
-Date: Thu, 19 Oct 2023 17:38:05 +0000
-Message-ID: <236151.c1771435599@nixpkgs.nixlore.dev>
-In-Reply-To: <236151@nixpkgs.nixlore.dev>
-References: <236151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eclipses.eclipse-dsl: Init at 2023-09
+Date: Fri, 20 Oct 2023 00:35:06 +0000
+Message-ID: <236094.c1771889883@nixpkgs.nixlore.dev>
+In-Reply-To: <236094@nixpkgs.nixlore.dev>
+References: <236094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236151#issuecomment-1771435599
-X-GitHub-Login: simon-andrews
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236094#issuecomment-1771889883
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am experiencing this same issue on macOS.
-
-```
-$ cdk --version
-2.99.1 (build b2a895e)
-```
-```
-$ nix-info -m
- - system: `"x86_64-darwin"`
- - host os: `Darwin 22.6.0, macOS 10.16`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.17.0`
- - channels(root): `"home-manager, nixpkgs"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-```
+I tried at 21fbcce7a85b, on `x86_64`, and and all four of `eclipse-platform`, `eclipse-java`, `eclipse-jee`, and `eclipse-dsl` launched to the welcome screen cleanly for me.  Not sure what might be different for you, @OPNA2608.  :-/
