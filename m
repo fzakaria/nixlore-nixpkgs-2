@@ -1,20 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "GenericNerdyUsername" <GenericNerdyUsername@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Intellij overhaul
-Date: Fri, 20 Oct 2023 18:09:38 +0000
-Message-ID: <259373.c1773182121@nixpkgs.nixlore.dev>
+Date: Fri, 20 Oct 2023 18:12:18 +0000
+Message-ID: <259373.c1773185173@nixpkgs.nixlore.dev>
 In-Reply-To: <259373@nixpkgs.nixlore.dev>
 References: <259373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259373#issuecomment-1773182121
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259373#issuecomment-1773185173
+X-GitHub-Login: GenericNerdyUsername
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It works.
-
-```
-$ nix-build -A jetbrains.idea-community
-/nix/store/hrj83zrbsg7lfi26jl82hks7lxcfnpy7-idea-community-2023.2.3
-```
+Does it run? are any the binaries in there built for x86?
