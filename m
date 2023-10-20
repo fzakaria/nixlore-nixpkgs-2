@@ -1,19 +1,26 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc: add documentation on using FIDO2 tokens in systemd stage1
-Date: Fri, 20 Oct 2023 20:46:47 +0000
-Message-ID: <259773.r1690881754@nixpkgs.nixlore.dev>
-In-Reply-To: <259773@nixpkgs.nixlore.dev>
-References: <259773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/prosody: rewrite module
+Date: Fri, 20 Oct 2023 21:42:23 +0000
+Message-ID: <260006.rc1367504401@nixpkgs.nixlore.dev>
+In-Reply-To: <260006.rc1358082689@nixpkgs.nixlore.dev>
+References: <260006@nixpkgs.nixlore.dev> <260006.rc1358082689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259773#pullrequestreview-1690881754
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260006#discussion_r1367504401
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/networking/prosody.nix b/nixos/modules/services/networking/prosody.nix
+> @@ -1,885 +1,659 @@
+> -{ config, lib, pkgs, ... }:
+> -
+> -with lib;
+> +{ options, config, pkgs, lib, ... }:
+>  let
+> -  cfg = config.services.prosody;
+> +  inherit (lib) mkChangedOptionModule mkDefault mkEnableOption mkForce mkIf mkMerge mkOption mkRenamedOptionModule;
+> +  inherit (lib) all any attrValues boolToString concatStringsSep filterAttrs genAttrs hasPrefix listToAttrs literalExpression mapAttrsToList mdDoc optionals optionalAttrs optionalString types unique;
 
-LGTM
-
-Reviewed-by: Janik-Haag <Janik-Haag@users.noreply.github.com>
+oof
