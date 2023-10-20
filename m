@@ -1,15 +1,18 @@
-From: "GenericNerdyUsername" <GenericNerdyUsername@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Intellij overhaul
-Date: Fri, 20 Oct 2023 18:20:46 +0000
-Message-ID: <259373.c1773195374@nixpkgs.nixlore.dev>
+Date: Fri, 20 Oct 2023 19:17:39 +0000
+Message-ID: <259373.c1773276158@nixpkgs.nixlore.dev>
 In-Reply-To: <259373@nixpkgs.nixlore.dev>
 References: <259373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259373#issuecomment-1773195374
-X-GitHub-Login: GenericNerdyUsername
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259373#issuecomment-1773276158
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you could build pycharm from source as well, that'd be great. I think if that goes well, theres nothing I can think of to do before removing draft status
+```
+$ nix-build -A jetbrains.pycharm-community                                                                                     intellij-overhaul
+/nix/store/iylba5d5vzqpw7xfmmb13x4qaz2jqhxz-pycharm-community-2023.2.3
+```
