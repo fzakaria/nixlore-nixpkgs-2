@@ -1,15 +1,15 @@
-From: "omasanori" <omasanori@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] veryl: init at 0.5.5
-Date: Fri, 20 Oct 2023 04:48:08 +0000
-Message-ID: <241198.closed.1697777288@nixpkgs.nixlore.dev>
-In-Reply-To: <241198@nixpkgs.nixlore.dev>
-References: <241198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] voms, xrootd: clean up $out/etc.orig
+Date: Fri, 20 Oct 2023 05:13:22 +0000
+Message-ID: <241466.c1772093697@nixpkgs.nixlore.dev>
+In-Reply-To: <241466@nixpkgs.nixlore.dev>
+References: <241466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241198
-X-GitHub-Login: omasanori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241466#issuecomment-1772093697
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@GrahamcOfBorg build root
