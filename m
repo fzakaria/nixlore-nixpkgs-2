@@ -1,25 +1,36 @@
-From: "jakubgs" <jakubgs@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] soundconverter: 4.0.3 -> 4.0.4
-Date: Thu, 19 Oct 2023 23:14:55 +0000
-Message-ID: <259343.rc1366226338@nixpkgs.nixlore.dev>
-In-Reply-To: <259343.rc1349559179@nixpkgs.nixlore.dev>
-References: <259343@nixpkgs.nixlore.dev> <259343.rc1349559179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] critcl: init at 3.2, use in tcllib
+Date: Fri, 20 Oct 2023 13:10:54 +0000
+Message-ID: <259346.rc1366956493@nixpkgs.nixlore.dev>
+In-Reply-To: <259346.patch.f5ac67c84073@nixpkgs.nixlore.dev>
+References: <259346@nixpkgs.nixlore.dev> <259346.patch.f5ac67c84073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259343#discussion_r1366226338
-X-GitHub-Login: jakubgs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259346#discussion_r1366956493
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/soundconverter/default.nix b/pkgs/applications/audio/soundconverter/default.nix
-> @@ -67,6 +67,11 @@ python3Packages.buildPythonApplication rec {
->      runHook postCheck
->    '';
->  
-> +  postInstall = ''
-> +    wrapProgram $out/bin/soundconverter \
-> +      --prefix PYTHONPATH : "$PYTHONPATH:$out/lib:"
-> +  '';
+> diff --git a/pkgs/development/compilers/critcl/default.nix b/pkgs/development/compilers/critcl/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +, makeWrapper
+> +, tcl
+> +, tcllib
+> +}:
+> +
+> +tcl.mkTclDerivation rec {
+> +  pname = "critcl";
+> +  version = "3.2";
 
-I'm not sure what you mean. Sorry, I don't know what `gapps wrapper` is.
+```suggestion
+let
+  version = "3.2";
+in
+tcl.mkTclDerivation {
+  pname = "critcl";
+  inherit version;
+```
+
+no rec?
