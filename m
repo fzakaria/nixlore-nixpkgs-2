@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/hedgedoc: refactor to reduce option count
-Date: Fri, 20 Oct 2023 13:57:01 +0000
-Message-ID: <244941.r1690102784@nixpkgs.nixlore.dev>
+Date: Fri, 20 Oct 2023 14:07:16 +0000
+Message-ID: <244941.merged.1697810836@nixpkgs.nixlore.dev>
 In-Reply-To: <244941@nixpkgs.nixlore.dev>
 References: <244941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244941#pullrequestreview-1690102784
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244941
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-didn't test this yet but if others tested it than it is probably fine
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as fdecb1dabf4df8143faa75d6efcf46923448f59e.
