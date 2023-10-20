@@ -1,12 +1,12 @@
 From: "PaulGrandperrin" <PaulGrandperrin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rclone: add filesystem helpers
-Date: Fri, 20 Oct 2023 13:33:42 +0000
-Message-ID: <258487.rc1366984082@nixpkgs.nixlore.dev>
+Date: Fri, 20 Oct 2023 13:42:44 +0000
+Message-ID: <258487.rc1366995163@nixpkgs.nixlore.dev>
 In-Reply-To: <258487.rc1343152469@nixpkgs.nixlore.dev>
 References: <258487@nixpkgs.nixlore.dev> <258487.rc1343152469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258487#discussion_r1366984082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258487#discussion_r1366995163
 X-GitHub-Login: PaulGrandperrin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,14 +23,6 @@ Content-Transfer-Encoding: 8bit
 > +      mkdir -p $out/sbin
 > +      ln -sf $out/bin/rclone $out/sbin/mount.rclone
 
-Yes it does!
+I tried to do it, but there's way too many references to `sbin` everywhere in those packages. I don't feel confident changing their code.
 
-Should I also change the others so that things stay consistent across all helpers?
-
-Those are using `sbin`:
-- ecryptfs
-- ntfs-3g
-- hubicfuse
-- gclusterfs
-- unionfs-fuse
-- sshfs
+I'll just do for `rclonefs`
