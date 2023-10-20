@@ -1,15 +1,15 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pgadmin4: 7.5 -> 7.7
-Date: Fri, 20 Oct 2023 15:39:56 +0000
-Message-ID: <257119.c1772973813@nixpkgs.nixlore.dev>
-In-Reply-To: <257119@nixpkgs.nixlore.dev>
-References: <257119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] cairo: 1.16.0 -> 1.18.0
+Date: Fri, 20 Oct 2023 15:43:25 +0000
+Message-ID: <257301.c1772978750@nixpkgs.nixlore.dev>
+In-Reply-To: <257301@nixpkgs.nixlore.dev>
+References: <257301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257119#issuecomment-1772973813
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257301#issuecomment-1772978750
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yayayayaka thanks. I'll check out 7.8 in a bit
+OK, I stopped the eval timer.  Ping me when you want it.
