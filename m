@@ -1,24 +1,28 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/28] GPU access in the sandbox
-Date: Thu, 19 Oct 2023 23:17:00 +0000
-Message-ID: <256230.rc1366227479@nixpkgs.nixlore.dev>
-In-Reply-To: <256230.rc1366187764@nixpkgs.nixlore.dev>
-References: <256230@nixpkgs.nixlore.dev> <256230.rc1366187764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] hadoop: 3.3.5 -> 3.3.6, build container executor from source
+Date: Fri, 20 Oct 2023 23:00:07 +0000
+Message-ID: <256449.rc1367538619@nixpkgs.nixlore.dev>
+In-Reply-To: <256449.patch.190f3903bb70@nixpkgs.nixlore.dev>
+References: <256449@nixpkgs.nixlore.dev> <256449.patch.190f3903bb70@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256230#discussion_r1366227479
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256449#discussion_r1367538619
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/torch/default.nix b/pkgs/development/python-modules/torch/default.nix
-> @@ -4,6 +4,10 @@
->    MPISupport ? false, mpi,
->    buildDocs ? false,
->  
-> +  # tests.gpu:
-> +  callPackage,
-> +  torch,
+> diff --git a/pkgs/applications/networking/cluster/hadoop/containerExecutor.nix b/pkgs/applications/networking/cluster/hadoop/containerExecutor.nix
+> @@ -0,0 +1,37 @@
+> +{ version, stdenv, fetchurl, lib, cmake, openssl, platformAttrs, ... }:
+> +
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "hadoop-yarn-containerexecutor";
+> +  inherit version;
+> +
+> +  src = fetchurl {
+> +    url = with finalAttrs; "mirror://apache/hadoop/common/hadoop-${finalAttrs.version}/hadoop-${finalAttrs.version}-src.tar.gz";
 
-Sure, because it's not used by torch itself, only by the passthru
+```suggestion
+    url = "mirror://apache/hadoop/common/hadoop-${finalAttrs.version}/hadoop-${finalAttrs.version}-src.tar.gz";
+```
