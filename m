@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib.sourceSubdirs: init
-Date: Tue, 17 Oct 2023 22:23:33 +0000
-Message-ID: <234297.c1767283634@nixpkgs.nixlore.dev>
-In-Reply-To: <234297@nixpkgs.nixlore.dev>
-References: <234297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minimal-bootstrap.live-bootstrap: add helper for fetching useful files
+Date: Fri, 20 Oct 2023 23:33:13 +0000
+Message-ID: <234468.closed.1697844793@nixpkgs.nixlore.dev>
+In-Reply-To: <234468@nixpkgs.nixlore.dev>
+References: <234468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234297#issuecomment-1767283634
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234468
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now opened https://github.com/NixOS/nixpkgs/pull/261732 for this, I should be able to polish that soon
+Closed without merging.
