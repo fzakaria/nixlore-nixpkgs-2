@@ -1,23 +1,15 @@
-From: "lblasc" <lblasc@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stage-2: don't write to /dev/kmsg if booting in container
-Date: Wed, 18 Oct 2023 08:39:22 +0000
-Message-ID: <254416.rc1363488049@nixpkgs.nixlore.dev>
-In-Reply-To: <254416.rc1363479541@nixpkgs.nixlore.dev>
-References: <254416@nixpkgs.nixlore.dev> <254416.rc1363479541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.librosa: 0.10.0 -> 0.10.1
+Date: Fri, 20 Oct 2023 09:08:56 +0000
+Message-ID: <254179.c1772363260@nixpkgs.nixlore.dev>
+In-Reply-To: <254179@nixpkgs.nixlore.dev>
+References: <254179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254416#discussion_r1363488049
-X-GitHub-Login: lblasc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254179#issuecomment-1772363260
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/stage-2-init.sh b/nixos/modules/system/boot/stage-2-init.sh
-> @@ -54,7 +54,7 @@ if [ ! -e /proc/1 ]; then
->  fi
->  
->  
-> -if [ "${IN_NIXOS_SYSTEMD_STAGE1:-}" = true ]; then
-> +if [ "${IN_NIXOS_SYSTEMD_STAGE1:-}" = true ] || [ ! -z "$container" ] ; then
-
-thank you for the review! I've pushed the changes you requested.
+It is already included in staging-next.
