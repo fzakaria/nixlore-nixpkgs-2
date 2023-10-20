@@ -1,27 +1,26 @@
-From: "chewblacka" <chewblacka@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codebraid: 0.5.0 -> 0.11.0
-Date: Fri, 20 Oct 2023 20:22:21 +0000
-Message-ID: <257894.rc1367455588@nixpkgs.nixlore.dev>
-In-Reply-To: <257894.rc1367414502@nixpkgs.nixlore.dev>
-References: <257894@nixpkgs.nixlore.dev> <257894.rc1367414502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] blender: implement multiple versions, move to fetchFromGitea
+Date: Fri, 20 Oct 2023 20:43:01 +0000
+Message-ID: <257780.c1773369587@nixpkgs.nixlore.dev>
+In-Reply-To: <257780@nixpkgs.nixlore.dev>
+References: <257780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257894#discussion_r1367455588
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257780#issuecomment-1773369587
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/codebraid/default.nix b/pkgs/tools/misc/codebraid/default.nix
-> @@ -2,16 +2,16 @@
-> [...]
-> -    rev = "526a223c4fc32c37d6c5c9133524dfa0e1811ca4";
-> -    sha256 = "0qkqaj49k584qzgx9jlsf5vlv4lq7x403s1kig8v87i0kgh55p56";
-> +    rev = "v${version}";
-> +    hash = "sha256-E9vzGK9ZEVwF+UBpSkdM+hm6vINen/A+LgnnPpc77QQ=";
->    };
->  
-> -  propagatedBuildInputs = with python3Packages; [ bespon ];
-> +  propagatedBuildInputs = with python3Packages; [ bespon setuptools ];
+Result of `nixpkgs-review pr 257780` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Many thanks for those fixes. Much appreciated.
+  1 package blacklisted:
+
+- nixos-install-tools
+
+  4 packages built:
+
+- blender
+- blender-hip (blender-hip-lts ,blenderVersions.blender-hip_3_6)
+- blenderVersions.blender-hip_3_3
+- blenderVersions.blender_3_3
