@@ -1,27 +1,30 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tailscale-nginx-auth: init at 1.48.2
-Date: Thu, 19 Oct 2023 20:06:15 +0000
-Message-ID: <255023.rc1366050895@nixpkgs.nixlore.dev>
-In-Reply-To: <255023.rc1365505887@nixpkgs.nixlore.dev>
-References: <255023@nixpkgs.nixlore.dev> <255023.rc1365505887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rosenpass: refactor, add module and test
+Date: Fri, 20 Oct 2023 13:59:25 +0000
+Message-ID: <254813.rc1367015546@nixpkgs.nixlore.dev>
+In-Reply-To: <254813.patch.ed1399a80fc3@nixpkgs.nixlore.dev>
+References: <254813@nixpkgs.nixlore.dev> <254813.patch.ed1399a80fc3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255023#discussion_r1366050895
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254813#discussion_r1367015546
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/nginx/tailscale-auth.nix b/nixos/modules/services/web-servers/nginx/tailscale-auth.nix
-> @@ -0,0 +1,166 @@
+> diff --git a/nixos/modules/services/networking/rosenpass.nix b/nixos/modules/services/networking/rosenpass.nix
+> @@ -0,0 +1,208 @@
 > [...]
-> +        ProtectClock = true;
-> +        ProtectControlGroups = true;
-> +        ProtectHome = true;
-> +        ProtectHostname = true;
-> +        ProtectKernelLogs = true;
-> +        ProtectKernelModules = true;
-> +        ProtectKernelTunables = true;
-> +        RestrictNamespaces = true;
+> +, pkgs
+> +, ...
+> +}:
+> +let
+> +  inherit (lib) getExe mdDoc mkIf;
+> +  inherit (lib.attrsets) attrValues filterAttrsRecursive;
+> +  inherit (lib.lists) concatMap filter flatten map optional;
+> +  inherit (lib.strings) concatLines;
 
-That's fine. Feel free to mark as resolved!
+```suggestion
+  inherit (lib) getExe mdDoc mkIf attrValues filterAttrsRecursive concatMap filter flatten map optional concatLines;
+```
+Where does lib functions are placed in an implementation detail and they are unique across lib on purpose. We don't need to make this list even more complicated for little benefit.
