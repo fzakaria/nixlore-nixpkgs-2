@@ -1,17 +1,22 @@
-From: "name-snrl" <name-snrl@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/openvpn3: Add support for systemd-resolved
-Date: Thu, 19 Oct 2023 04:56:06 +0000
-Message-ID: <242371.c1769939847@nixpkgs.nixlore.dev>
-In-Reply-To: <242371@nixpkgs.nixlore.dev>
-References: <242371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/soft-serve: init
+Date: Fri, 20 Oct 2023 21:39:38 +0000
+Message-ID: <242467.rc1367502981@nixpkgs.nixlore.dev>
+In-Reply-To: <242467.patch.77f7b5a3e5cf@nixpkgs.nixlore.dev>
+References: <242467@nixpkgs.nixlore.dev> <242467.patch.77f7b5a3e5cf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242371#issuecomment-1769939847
-X-GitHub-Login: name-snrl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242467#discussion_r1367502981
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> kind of a one-shot service
+> diff --git a/pkgs/servers/soft-serve/default.nix b/pkgs/servers/soft-serve/default.nix
+> @@ -21,9 +21,14 @@ buildGoModule rec {
+>  
+>    postInstall = ''
+>      wrapProgram $out/bin/soft \
 
-I did this in my PR(#227687), where I also just create a symlink in package to /var. This fixes cli commands perfectly. But that doesn't matter anymore, all I wanted was to fix openvpn on my system with resolved
+can you add a comment telling us why you are doing wrapProgram instead of patching it?
+IIRC you mentioned something about scripts getting generated at runtime from a go template file.
