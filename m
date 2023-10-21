@@ -1,13 +1,13 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] zfs/zfsUnstable: 2.1.13/2.2.0-rc5 -> 2.2.0
-Date: Sat, 21 Oct 2023 16:27:16 +0000
-Message-ID: <261047.rc1367756148@nixpkgs.nixlore.dev>
+Date: Sat, 21 Oct 2023 16:38:20 +0000
+Message-ID: <261047.rc1367758768@nixpkgs.nixlore.dev>
 In-Reply-To: <261047.rc1367755488@nixpkgs.nixlore.dev>
 References: <261047@nixpkgs.nixlore.dev> <261047.rc1367755488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261047#discussion_r1367756148
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261047#discussion_r1367758768
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,6 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +  version = "2.2.1-unstable-2023-10-21";
 > +  rev = "95785196f26e92d82cf4445654ba84e4a9671c57";
 
-How do you propose to get a reproducible rev from a branch, if not a git commit SHA? There is no tag for this staging branch...
-
-And the comment has the words *or commits from the zfs-<version>-staging branch*
+You are totally right... Apologies, I must be very tired.
