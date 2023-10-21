@@ -1,15 +1,29 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zip: fix buffer overflow on Unicode path names
-Date: Sat, 21 Oct 2023 14:37:59 +0000
-Message-ID: <260710.c1773812516@nixpkgs.nixlore.dev>
-In-Reply-To: <260710@nixpkgs.nixlore.dev>
-References: <260710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] passwdqc: init at 2.0.3
+Date: Sat, 21 Oct 2023 15:17:03 +0000
+Message-ID: <260903.rc1367745668@nixpkgs.nixlore.dev>
+In-Reply-To: <260903.patch.7d002329524f@nixpkgs.nixlore.dev>
+References: <260903@nixpkgs.nixlore.dev> <260903.patch.7d002329524f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260710#issuecomment-1773812516
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260903#discussion_r1367745668
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR should target the staging branch as it rebuilds >500 packages.
+> diff --git a/pkgs/by-name/pa/passwdqc/package.nix b/pkgs/by-name/pa/passwdqc/package.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +
+> +  buildInputs = [
+> +    linux-pam
+> +    libxcrypt
+> +  ];
+> +
+> +  makeFlags = [
+> +    "DESTDIR=$(out)"
+
+Do not use DESTDIR on Nixpkgs.
+```suggestion
+```
