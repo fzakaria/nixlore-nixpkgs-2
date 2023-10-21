@@ -1,19 +1,19 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Emscripten docs: reword and remove mention of `nix-env`
-Date: Sat, 21 Oct 2023 17:01:03 +0000
-Message-ID: <258595.r1691299515@nixpkgs.nixlore.dev>
-In-Reply-To: <258595@nixpkgs.nixlore.dev>
-References: <258595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_17: init
+Date: Sat, 21 Oct 2023 18:15:24 +0000
+Message-ID: <258614.c1773883210@nixpkgs.nixlore.dev>
+In-Reply-To: <258614@nixpkgs.nixlore.dev>
+References: <258614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258595#pullrequestreview-1691299515
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258614#issuecomment-1773883210
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> @rrbutani I'm not sure how I could safely unsquash the commits.
 
-LGTM
+Anything is safe as long as you have a backup!
 
-Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
+Do a rebase to modify the commit, then `git reset --hard HEAD~` to undo the commit, then copy the files, commit that, then `git checkout ORIG_HEAD` to the files back into the state they were in before the reset.
