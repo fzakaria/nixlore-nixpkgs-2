@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.readmdict: init at 0.1.1
-Date: Sat, 21 Oct 2023 08:44:08 +0000
-Message-ID: <257437.merged.1697877848@nixpkgs.nixlore.dev>
-In-Reply-To: <257437@nixpkgs.nixlore.dev>
-References: <257437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] cairo: 1.16.0 -> 1.18.0
+Date: Sat, 21 Oct 2023 08:46:34 +0000
+Message-ID: <257301.c1773721504@nixpkgs.nixlore.dev>
+In-Reply-To: <257301@nixpkgs.nixlore.dev>
+References: <257301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257437
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257301#issuecomment-1773721504
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5746fe0a80ca278a058067f3ff4ca538626c2241.
+@vcunat I've now addressed all the direct new build failures from the last Hydra run, so I think it's time for another.
