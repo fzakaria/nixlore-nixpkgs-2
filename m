@@ -1,19 +1,17 @@
-From: "the-furry-hubofeverything" <the-furry-hubofeverything@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Having Blender stable and LTS versions
-Date: Fri, 20 Oct 2023 04:12:48 +0000
-Message-ID: <256845.c1772050186@nixpkgs.nixlore.dev>
-In-Reply-To: <256845@nixpkgs.nixlore.dev>
-References: <256845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lib/make-squashfs.nix: allow disabling compression
+Date: Sat, 21 Oct 2023 10:10:12 +0000
+Message-ID: <256709.c1773741975@nixpkgs.nixlore.dev>
+In-Reply-To: <256709@nixpkgs.nixlore.dev>
+References: <256709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256845#issuecomment-1772050186
-X-GitHub-Login: the-furry-hubofeverything
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256709#issuecomment-1773741975
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > @kirillrdy The latest version for Blender 3.3 is `3.3.11` - I think it would still be nice to have an option in nixpkgs
-> 
-> you can contribute this flake and add 3.3.11 https://github.com/edolstra/nix-warez/blob/master/blender/flake.nix
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-[edolstra/nixwarez#15](https://github.com/edolstra/nix-warez/pull/15)
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2789
