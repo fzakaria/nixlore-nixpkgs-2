@@ -1,17 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zfs/zfsUnstable: 2.1.13/2.2.0-rc5 -> 2.2.0
-Date: Sat, 21 Oct 2023 16:39:35 +0000
-Message-ID: <261047.r1691290227@nixpkgs.nixlore.dev>
-In-Reply-To: <261047@nixpkgs.nixlore.dev>
-References: <261047@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_samba_4.18.6_=E2=86=92_4.19.1?=
+Date: Sat, 21 Oct 2023 16:54:52 +0000
+Message-ID: <260976.closed.1697907292@nixpkgs.nixlore.dev>
+In-Reply-To: <260976@nixpkgs.nixlore.dev>
+References: <260976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261047#pullrequestreview-1691290227
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260976
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
+Closed.
