@@ -1,15 +1,15 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nodejs: fix build with clang 16
-Date: Thu, 19 Oct 2023 21:49:16 +0000
-Message-ID: <253009.merged.1697752156@nixpkgs.nixlore.dev>
-In-Reply-To: <253009@nixpkgs.nixlore.dev>
-References: <253009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.wagtail: 5.0.2 -> 5.1.1
+Date: Sat, 21 Oct 2023 14:06:41 +0000
+Message-ID: <252728.closed.1697897201@nixpkgs.nixlore.dev>
+In-Reply-To: <252728@nixpkgs.nixlore.dev>
+References: <252728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253009
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252728
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as d7d8f296e72931c51cdbae9009b469da33dd9564.
+Closed without merging.
