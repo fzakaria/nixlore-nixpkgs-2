@@ -1,21 +1,17 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/soft-serve: init
-Date: Sat, 21 Oct 2023 14:24:24 +0000
-Message-ID: <242467.rc1367737955@nixpkgs.nixlore.dev>
-In-Reply-To: <242467.patch.77f7b5a3e5cf@nixpkgs.nixlore.dev>
-References: <242467@nixpkgs.nixlore.dev> <242467.patch.77f7b5a3e5cf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blackvoxel: init at 2.5
+Date: Sat, 21 Oct 2023 16:53:03 +0000
+Message-ID: <242445.c1773859142@nixpkgs.nixlore.dev>
+In-Reply-To: <242445@nixpkgs.nixlore.dev>
+References: <242445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242467#discussion_r1367737955
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242445#issuecomment-1773859142
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/soft-serve.nix b/nixos/tests/soft-serve.nix
-> @@ -0,0 +1,104 @@
-> +import ./make-test-python.nix ({ pkgs, ... }:
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```suggestion
-import ./make-test-python.nix ({ lib, pkgs, ... }:
-```
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1180
