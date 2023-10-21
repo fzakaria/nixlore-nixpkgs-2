@@ -1,27 +1,24 @@
-From: "chewblacka" <chewblacka@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onedrivegui: init at 1.0.3
-Date: Sat, 21 Oct 2023 20:27:51 +0000
-Message-ID: <259224.rc1367794058@nixpkgs.nixlore.dev>
-In-Reply-To: <259224.rc1367775146@nixpkgs.nixlore.dev>
-References: <259224@nixpkgs.nixlore.dev> <259224.rc1367775146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.{torch,torch-bin}: 2.0.1 -> 2.1.1
+Date: Sat, 21 Oct 2023 22:23:49 +0000
+Message-ID: <259068.rc1367805715@nixpkgs.nixlore.dev>
+In-Reply-To: <259068.rc1357277736@nixpkgs.nixlore.dev>
+References: <259068@nixpkgs.nixlore.dev> <259068.rc1357277736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259224#discussion_r1367794058
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259068#discussion_r1367805715
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/on/onedrivegui/package.nix b/pkgs/by-name/on/onedrivegui/package.nix
-> @@ -0,0 +1,86 @@
-> [...]
-> +      terminal = false;
-> +      categories = [ "Utility" ];
-> +    })
-> +  ];
-> +
-> +  postPatch = ''
-> +    # Patch OneDriveGUI.py so DIR_PATH points to shared files location
-> +    sed -i "s|\(DIR_PATH = \)os.path.*|\1'$out/share/OneDriveGUI'|" src/OneDriveGUI.py
+> diff --git a/pkgs/development/python-modules/torch/default.nix b/pkgs/development/python-modules/torch/default.nix
+> @@ -307,6 +308,7 @@ in buildPythonPackage rec {
+>        cuda_nvrtc.lib
+>        cuda_nvtx.dev
+>        cuda_nvtx.lib # -llibNVToolsExt
+> +      cudatoolkit
 
-Many thanks for those helpful suggestions! I have implemented all of them and re-pushed a commit.
+For me, the issue is that it does not fail because of a specific library lookup error.
+It fails as soon as the cmake check error: It seems that it tries to look for cudatoolkit itself...
+I guess that it happens [here](https://github.com/pytorch/pytorch/blob/7bd004297a8280af138bbd92d370fcae9aa1b4a9/cmake/Modules/FindCUDAToolkit.cmake#L496-L562)
