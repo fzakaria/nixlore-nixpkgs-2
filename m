@@ -1,15 +1,17 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tailscale-nginx-auth: init at 1.48.2
-Date: Sat, 21 Oct 2023 12:06:55 +0000
-Message-ID: <255023.c1773770703@nixpkgs.nixlore.dev>
-In-Reply-To: <255023@nixpkgs.nixlore.dev>
-References: <255023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networkmanager: add declarative profiles
+Date: Sat, 21 Oct 2023 14:05:49 +0000
+Message-ID: <254647.r1691263881@nixpkgs.nixlore.dev>
+In-Reply-To: <254647@nixpkgs.nixlore.dev>
+References: <254647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255023#issuecomment-1773770703
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254647#pullrequestreview-1691263881
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Drafted as I just noticed that the changes from review broke it. Going to fix it in the next days.
+Approved.
+
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
