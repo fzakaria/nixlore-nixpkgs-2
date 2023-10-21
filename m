@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.wagtail: 5.0.2 -> 5.1.1
-Date: Sat, 21 Oct 2023 14:08:55 +0000
-Message-ID: <252728.c1773802932@nixpkgs.nixlore.dev>
-In-Reply-To: <252728@nixpkgs.nixlore.dev>
-References: <252728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] igir: init at 2.0.6
+Date: Sat, 21 Oct 2023 16:53:02 +0000
+Message-ID: <252765.c1773859136@nixpkgs.nixlore.dev>
+In-Reply-To: <252765@nixpkgs.nixlore.dev>
+References: <252765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252728#issuecomment-1773802932
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252765#issuecomment-1773859136
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wagtail 5.1.1 is on staging-next.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1180
