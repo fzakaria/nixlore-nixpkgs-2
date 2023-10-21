@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvmPackages: 11 -> 16 on Darwin and Linux
-Date: Fri, 20 Oct 2023 11:48:02 +0000
-Message-ID: <241692.c1772589952@nixpkgs.nixlore.dev>
-In-Reply-To: <241692@nixpkgs.nixlore.dev>
-References: <241692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nitrocli: init at 0.9.0
+Date: Sat, 21 Oct 2023 23:52:43 +0000
+Message-ID: <241785.c1773948021@nixpkgs.nixlore.dev>
+In-Reply-To: <241785@nixpkgs.nixlore.dev>
+References: <241785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241692#issuecomment-1772589952
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241785#issuecomment-1773948021
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/breaking-changes-announcement-for-unstable/17574/37
+Hi there, sorry, I don't own any of those Nitrokey devices.
