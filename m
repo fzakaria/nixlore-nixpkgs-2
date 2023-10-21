@@ -1,15 +1,15 @@
-From: "skorpy2009" <skorpy2009@users.noreply.github.com>
+From: "ivan-timokhin" <ivan-timokhin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitkraken: Respect NIXOS_OZONE_WL
-Date: Fri, 20 Oct 2023 18:33:34 +0000
-Message-ID: <250178.c1773211176@nixpkgs.nixlore.dev>
-In-Reply-To: <250178@nixpkgs.nixlore.dev>
-References: <250178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] junicode: 1.003 -> 2.200
+Date: Sat, 21 Oct 2023 08:39:27 +0000
+Message-ID: <250525.c1773719903@nixpkgs.nixlore.dev>
+In-Reply-To: <250525@nixpkgs.nixlore.dev>
+References: <250525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250178#issuecomment-1773211176
-X-GitHub-Login: skorpy2009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250525#issuecomment-1773719903
+X-GitHub-Login: ivan-timokhin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xNWDD @evanjs @arkivm please have a look
+@h7x4 thank you for the reminder.
