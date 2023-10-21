@@ -1,16 +1,17 @@
-From: "returntoreality" <returntoreality@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: indilib: ZWO and QHY cameras aren't recognised
-Date: Thu, 19 Oct 2023 11:57:23 +0000
-Message-ID: <176838.c1770750450@nixpkgs.nixlore.dev>
-In-Reply-To: <176838@nixpkgs.nixlore.dev>
-References: <176838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchFromGitLab: support for private repositories
+Date: Sat, 21 Oct 2023 13:30:57 +0000
+Message-ID: <176950.c1773793211@nixpkgs.nixlore.dev>
+In-Reply-To: <176950@nixpkgs.nixlore.dev>
+References: <176950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176838#issuecomment-1770750450
-X-GitHub-Login: returntoreality
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176950#issuecomment-1773793211
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have a Qhy camera and it works with #258667
-You'll need to add indi-full to services.udev.packages to make sure the rules are used in the system.
+Rebased and added an `expires_at` attribute to the API calls creating new tokens (otherwise the call fails). I was unsuccessful using `nix-store --realise` as suggested by @roberth (see discussion above).
+
+If you think it makes sense, I could split out the first 3 commits (to add `forceFetchGit` and `sparseCheckout` to `fetchFromGitLab`) into a separate PR, which is less complex and more generally useful than this one.
