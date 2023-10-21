@@ -1,23 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cruft: init at 2.15.0
-Date: Sat, 21 Oct 2023 14:43:44 +0000
-Message-ID: <259529.rc1367740235@nixpkgs.nixlore.dev>
-In-Reply-To: <259529.patch.718846995b86@nixpkgs.nixlore.dev>
-References: <259529@nixpkgs.nixlore.dev> <259529.patch.718846995b86@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netdata-go-plugins: 0.54.1 -> 0.56.0
+Date: Sat, 21 Oct 2023 23:25:38 +0000
+Message-ID: <259546.closed.1697930738@nixpkgs.nixlore.dev>
+In-Reply-To: <259546@nixpkgs.nixlore.dev>
+References: <259546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259529#discussion_r1367740235
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259546
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cruft/default.nix b/pkgs/development/python-modules/cruft/default.nix
-> @@ -0,0 +1,33 @@
-> +{ lib, buildPythonPackage, fetchPypi, poetry-core
-> +, click, cookiecutter, gitpython, importlib-metadata, toml, typer
-> +}:
-> +
-> +buildPythonPackage rec {
-
-Why not `buildPythonApplication`?
+Closed without merging.
