@@ -1,17 +1,27 @@
 From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fetchFromGitLab: support for private repositories
-Date: Sat, 21 Oct 2023 13:30:57 +0000
-Message-ID: <176950.c1773793211@nixpkgs.nixlore.dev>
-In-Reply-To: <176950@nixpkgs.nixlore.dev>
-References: <176950@nixpkgs.nixlore.dev>
+Date: Sat, 21 Oct 2023 13:49:00 +0000
+Message-ID: <176950.rc1367732910@nixpkgs.nixlore.dev>
+In-Reply-To: <176950.rc1212184014@nixpkgs.nixlore.dev>
+References: <176950@nixpkgs.nixlore.dev> <176950.rc1212184014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176950#issuecomment-1773793211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176950#discussion_r1367732910
 X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased and added an `expires_at` attribute to the API calls creating new tokens (otherwise the call fails). I was unsuccessful using `nix-store --realise` as suggested by @roberth (see discussion above).
+> diff --git a/nixos/tests/gitlab-fetch-private.nix b/nixos/tests/gitlab-fetch-private.nix
+> @@ -0,0 +1,374 @@
+> [...]
+> +
+> +      # The fetchers don't honor the OS trusted CAs as this would be impure.
+> +      # To make it accept our custom (self-signed) CA, it must be added to cacert.
+> +      #
+> +      # Fetch as if the repo was public. This must fail.
+> +      fetchAsPublic = pkgs.writeText "fetch-as-public.nix" ''
+> +        let
+> +          pkgs = import <nixpkgs> {};
 
-If you think it makes sense, I could split out the first 3 commits (to add `forceFetchGit` and `sparseCheckout` to `fetchFromGitLab`) into a separate PR, which is less complex and more generally useful than this one.
+I tried to implement your suggestion, but got "path ... is not valid" errors. Could you give me more hints what to do? My current attempt is in branch https://github.com/panicgh/nixpkgs/commits/fetchgitlab-netrc-failed_attempt
