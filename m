@@ -1,15 +1,16 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slack-term: update from 0.5.0 to latest master
-Date: Sat, 21 Oct 2023 14:40:59 +0000
-Message-ID: <260123.r1691269056@nixpkgs.nixlore.dev>
-In-Reply-To: <260123@nixpkgs.nixlore.dev>
-References: <260123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electron_{22,24}-bin: Mark EOL
+Date: Sat, 21 Oct 2023 14:42:41 +0000
+Message-ID: <260555.c1773814131@nixpkgs.nixlore.dev>
+In-Reply-To: <260555@nixpkgs.nixlore.dev>
+References: <260555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260123#pullrequestreview-1691269056
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260555#issuecomment-1773814131
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Successfully created backport PR for `release-23.05`:
+- #262556
