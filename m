@@ -1,17 +1,15 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "jfvillablanca" <jfvillablanca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/luksroot: ignore redundant fallbackToPassword (systemd-initrd)
-Date: Fri, 20 Oct 2023 23:44:30 +0000
-Message-ID: <195758.c1773527235@nixpkgs.nixlore.dev>
-In-Reply-To: <195758@nixpkgs.nixlore.dev>
-References: <195758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jazzy: 0.13.5 -> 0.14.3
+Date: Sat, 21 Oct 2023 12:11:44 +0000
+Message-ID: <195637.c1773771773@nixpkgs.nixlore.dev>
+In-Reply-To: <195637@nixpkgs.nixlore.dev>
+References: <195637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195758#issuecomment-1773527235
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195637#issuecomment-1773771773
+X-GitHub-Login: jfvillablanca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased. @ElvishJerricco I don't understand your comment. I thought `headless` was to prevent fallbackToPassword behavior.
-
-I guess we could make the option null, and then if true and not sysd-init, old behavior, if false and sysd-init, then use `headless`?
+Result of `nixpkgs-review pr 195637` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
