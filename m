@@ -1,17 +1,15 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] readexe: init at 0.1.3
-Date: Thu, 19 Oct 2023 17:56:02 +0000
-Message-ID: <247799.c1771460652@nixpkgs.nixlore.dev>
-In-Reply-To: <247799@nixpkgs.nixlore.dev>
-References: <247799@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_44_=E2=86=92_45?=
+Date: Sat, 21 Oct 2023 07:29:44 +0000
+Message-ID: <247766.closed.1697873384@nixpkgs.nixlore.dev>
+In-Reply-To: <247766@nixpkgs.nixlore.dev>
+References: <247766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247799#issuecomment-1771460652
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247766
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hey, I'm the upstream maintainer; I'm just curious when this is going to finally end up in `nixpkgs` 😀
-
-someone with commit bit needs to take a look at it, or someone without needs to bring it to their attention by e.g. asking on matrix
+Closed without merging.
