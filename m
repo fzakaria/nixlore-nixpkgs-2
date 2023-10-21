@@ -1,27 +1,15 @@
-From: "DerDennisOP" <DerDennisOP@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.django-allauth-2fa: init at 0.11.1
-Date: Wed, 18 Oct 2023 12:46:34 +0000
-Message-ID: <252442.rc1363821996@nixpkgs.nixlore.dev>
-In-Reply-To: <252442.rc1359401887@nixpkgs.nixlore.dev>
-References: <252442@nixpkgs.nixlore.dev> <252442.rc1359401887@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Onedriver
+Date: Sat, 21 Oct 2023 13:51:27 +0000
+Message-ID: <252398.closed.1697896287@nixpkgs.nixlore.dev>
+In-Reply-To: <252398@nixpkgs.nixlore.dev>
+References: <252398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252442#discussion_r1363821996
-X-GitHub-Login: DerDennisOP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252398
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/django-allauth-2fa/default.nix b/pkgs/development/python-modules/django-allauth-2fa/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +, qrcode
-> +, hatchling
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "django-allauth-2fa";
-> +  version = "0.11.1";
-> +  format = "pyproject";
-
-Well ok, but you can merge it it seams to work anyway.
+Closed.
