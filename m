@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mjm" <mjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] nixos/pam: assemble rules from modular configuration
-Date: Fri, 20 Oct 2023 23:34:20 +0000
-Message-ID: <255547.c1773522552@nixpkgs.nixlore.dev>
+Date: Sat, 21 Oct 2023 00:17:51 +0000
+Message-ID: <255547.c1773548622@nixpkgs.nixlore.dev>
 In-Reply-To: <255547@nixpkgs.nixlore.dev>
 References: <255547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255547#issuecomment-1773522552
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255547#issuecomment-1773548622
+X-GitHub-Login: mjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am here because I just hit a merge conflict on rebasing my fork where I changed the pam module rather than using options because the old module just didn't allow it. I just wanted to say a huge thank you to everyone involved that helped closing this giant gap! ❤️
+I've been eagerly awaiting this PR landing in unstable so I could reorder my swaylock auth lines and make both fprintd and password work, thank you for the work that went into this!
