@@ -1,15 +1,17 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] glslang: 12.3.1 -> 13.1.1
-Date: Fri, 20 Oct 2023 23:30:54 +0000
-Message-ID: <256154.c1773520820@nixpkgs.nixlore.dev>
+Date: Sat, 21 Oct 2023 10:10:13 +0000
+Message-ID: <256154.c1773741978@nixpkgs.nixlore.dev>
 In-Reply-To: <256154@nixpkgs.nixlore.dev>
 References: <256154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256154#issuecomment-1773520820
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256154#issuecomment-1773741978
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this is now a bump to 13.1.1. Upstream changelog: https://github.com/KhronosGroup/glslang/compare/12.3.1...13.1.1 and CHANGES.md:  https://github.com/KhronosGroup/glslang/blob/main/CHANGES.md
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2789
