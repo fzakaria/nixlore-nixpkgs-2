@@ -1,19 +1,17 @@
-From: "TheRealGramdalf" <TheRealGramdalf@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_gnomeExtensions.ddterm_43_=E2=86=92_45?=
-Date: Fri, 20 Oct 2023 23:37:26 +0000
-Message-ID: <259035.c1773523887@nixpkgs.nixlore.dev>
-In-Reply-To: <259035@nixpkgs.nixlore.dev>
-References: <259035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_17: init
+Date: Sat, 21 Oct 2023 05:39:41 +0000
+Message-ID: <258614.c1773679000@nixpkgs.nixlore.dev>
+In-Reply-To: <258614@nixpkgs.nixlore.dev>
+References: <258614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259035#issuecomment-1773523887
-X-GitHub-Login: TheRealGramdalf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258614#issuecomment-1773679000
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apologies for the inconvenience, I know that you  (@piegamesde ) are busy with gnome-shell 44 -> 45 - but is it possible for ddterm to be updated for gnome 44 while gnome 45 is still in progress? 
+@rrbutani I'm not sure how I could safely unsquash the commits.
 
-I followed the commit trail so I'm aware of why this is tricky - it's simply an unfortunate coincidence between gnome-shell breaking every single extension, ddterm trying out an experiment with a library that didn't work out, and nixos taking longer to package GS45 (for good reason - I've found nixos to be quite stable, even on the "unstable" channel).
-
-If it's relatively simple to do, an update to this would be appreciated - but if it's not worth the time, it's not the end of the world if I need to wait for GS45.
+@fgaz I don't have any RISC-V hardware and I don't think many others do as well. It's possible your setup could be misconfigured though but I think for this PR, it's safe to ignore that failure for the merge. We can patch it if it turns out to be a reproducible issue that isn't specific to your configuration.
