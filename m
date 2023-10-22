@@ -1,26 +1,18 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.django-pwa: init at 1.1.0
-Date: Sun, 22 Oct 2023 15:09:41 +0000
-Message-ID: <235422.rc1367921893@nixpkgs.nixlore.dev>
-In-Reply-To: <235422.patch.03938279300e@nixpkgs.nixlore.dev>
-References: <235422@nixpkgs.nixlore.dev> <235422.patch.03938279300e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/33] lib/tests/triples.nix: add test suite and fix our parser so it passes
+Date: Sun, 22 Oct 2023 22:48:26 +0000
+Message-ID: <235230.c1774220741@nixpkgs.nixlore.dev>
+In-Reply-To: <235230@nixpkgs.nixlore.dev>
+References: <235230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235422#discussion_r1367921893
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235230#issuecomment-1774220741
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/django-pwa/default.nix b/pkgs/development/python-modules/django-pwa/default.nix
-> @@ -0,0 +1,47 @@
-> +{ lib
-> +, buildPythonPackage
-> +, django
-> +, fetchFromGitHub
-> +, pytest
-> +, pytest-django
+Upstream commit 6c78704d542cebfb56d17474fe9f8395e9defb94 allows us to drop one of the three exceptions, so now only two remain:
 
-```suggestion
-```
-Please remove unused inputs.
+- `vc4-elf`
+- nixpkgs canonicalizes `""-linux` to `unknown-linux` instead of `pc-linux`
