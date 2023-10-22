@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ollama: 0.0.17 -> 0.1.7
-Date: Sun, 22 Oct 2023 00:15:51 +0000
-Message-ID: <257760.c1773952551@nixpkgs.nixlore.dev>
-In-Reply-To: <257760@nixpkgs.nixlore.dev>
-References: <257760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2023-09-28
+Date: Sun, 22 Oct 2023 00:42:33 +0000
+Message-ID: <257792.merged.1697935353@nixpkgs.nixlore.dev>
+In-Reply-To: <257792@nixpkgs.nixlore.dev>
+References: <257792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257760#issuecomment-1773952551
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257792
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-from ofborg: `substituteStream(): ERROR: variable $llamaCppServer is unset`
+Merged into master as 8dfad603247387df1df4826b8bea58efc5d012d8.
