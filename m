@@ -1,27 +1,20 @@
 From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] input-remapper: 1.5.0 -> 2.0.1
-Date: Sun, 22 Oct 2023 08:05:00 +0000
-Message-ID: <249777.rc1367858421@nixpkgs.nixlore.dev>
-In-Reply-To: <249777.rc1300176016@nixpkgs.nixlore.dev>
-References: <249777@nixpkgs.nixlore.dev> <249777.rc1300176016@nixpkgs.nixlore.dev>
+Date: Sun, 22 Oct 2023 08:09:07 +0000
+Message-ID: <249777.c1774027080@nixpkgs.nixlore.dev>
+In-Reply-To: <249777@nixpkgs.nixlore.dev>
+References: <249777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249777#discussion_r1367858421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249777#issuecomment-1774027080
 X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/inputmethods/input-remapper/default.nix b/pkgs/tools/inputmethods/input-remapper/default.nix
-> @@ -35,13 +35,13 @@ let
-> [...]
-> -  version = "1.5.0";
-> +  version = "2.0.0";
->  
->    src = fetchFromGitHub {
-> -    rev = "e31a1b2bc5d23fe13130afcc242063196335399f";
-> +    rev = "9e04df79ca4dca77516a9864d740b9b2d4aef788";
->      owner = "sezanzeb";
->      repo = "input-remapper";
+Result of `nixpkgs-review pr 249777` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Using the rev now
+  2 packages built:
+
+- input-remapper
+- input-remapper.dist
