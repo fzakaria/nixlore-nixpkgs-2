@@ -1,12 +1,12 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3.pkgs.django-pwa: init at 1.1.0
-Date: Sun, 22 Oct 2023 15:04:37 +0000
-Message-ID: <235422.rc1367921213@nixpkgs.nixlore.dev>
+Date: Sun, 22 Oct 2023 15:06:19 +0000
+Message-ID: <235422.rc1367921410@nixpkgs.nixlore.dev>
 In-Reply-To: <235422.patch.03938279300e@nixpkgs.nixlore.dev>
 References: <235422@nixpkgs.nixlore.dev> <235422.patch.03938279300e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235422#discussion_r1367921213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235422#discussion_r1367921410
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,16 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/django-pwa/default.nix b/pkgs/development/python-modules/django-pwa/default.nix
 > @@ -0,0 +1,47 @@
 > [...]
-> +    ${python.interpreter} runtests.py
-> +    runHook postCheck
-> +  '';
+> +    owner = "silviolleite";
+> +    repo = "django-pwa";
+> +    rev = "refs/tags/v${version}";
+> +    hash = "sha256-tP1+Jm9hdvN/ZliuVHN8tqy24/tOK1LUUiJv1xUqRrY=";
+> +  };
 > +
-> +  meta = with lib; {
-> +    description = "A Django app to include a manifest.json and Service Worker instance to enable progressive web app behavoir";
-> +    homepage = "https://github.com/jazzband/django-pwa/";
-> +    changelog = "https://github.com/jazzband/django-pwa/releases/tag/v${version}";
+> +  nativeBuildInputs = [
+> +    setuptools-scm
 
-ditto
+```suggestion
+    setuptools
+```
+Can we use `setuptools`?
