@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] simpleitk: improvements and enable SimpleElastix cmake module
-Date: Sun, 22 Oct 2023 20:59:09 +0000
-Message-ID: <259647.merged.1698008349@nixpkgs.nixlore.dev>
-In-Reply-To: <259647@nixpkgs.nixlore.dev>
-References: <259647@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_agda_2.6.3_=E2=86=92_2.6.4?=
+Date: Sun, 22 Oct 2023 22:00:55 +0000
+Message-ID: <259572.c1774210978@nixpkgs.nixlore.dev>
+In-Reply-To: <259572@nixpkgs.nixlore.dev>
+References: <259572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259647
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259572#issuecomment-1774210978
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a6207181cf6300566bc15f38cf8e4d4c7ce6bc90.
+https://github.com/NixOS/nixpkgs/pull/262814
