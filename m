@@ -1,15 +1,15 @@
-From: "rhysmdnz" <rhysmdnz@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Microsoft Intune
-Date: Wed, 18 Oct 2023 04:28:55 +0000
-Message-ID: <221628.c1767618647@nixpkgs.nixlore.dev>
-In-Reply-To: <221628@nixpkgs.nixlore.dev>
-References: <221628@nixpkgs.nixlore.dev>
+Subject: Re: fscrypt is no longer experimental
+Date: Sun, 22 Oct 2023 13:29:27 +0000
+Message-ID: <221731.c1774096404@nixpkgs.nixlore.dev>
+In-Reply-To: <221731@nixpkgs.nixlore.dev>
+References: <221731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221628#issuecomment-1767618647
-X-GitHub-Login: rhysmdnz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221731#issuecomment-1774096404
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated the Pam patches, dropped the change to Microsoft edge, as it now has the dbus support built in and doesn't require msalsdk-dbusclient
+Time's running out if you want this to happen before 23.11
