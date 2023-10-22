@@ -1,57 +1,15 @@
-From: "c4710n" <c4710n@users.noreply.github.com>
+From: "ctem" <ctem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: plausible: clickhouse database gets very big
-Date: Wed, 18 Oct 2023 01:23:39 +0000
-Message-ID: <196935.c1767451038@nixpkgs.nixlore.dev>
-In-Reply-To: <196935@nixpkgs.nixlore.dev>
-References: <196935@nixpkgs.nixlore.dev>
+Subject: Re: Remove `ardour_6` package once ardour 7 is stable
+Date: Sun, 22 Oct 2023 12:25:13 +0000
+Message-ID: <196841.c1774080826@nixpkgs.nixlore.dev>
+In-Reply-To: <196841@nixpkgs.nixlore.dev>
+References: <196841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196935#issuecomment-1767451038
-X-GitHub-Login: c4710n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196841#issuecomment-1774080826
+X-GitHub-Login: ctem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found a related article - https://theorangeone.net/posts/calming-down-clickhouse/, it tunes ClickHouse for small use case, disregarding the potential issues with Plausible.
-
-Perhaps we can add some reasonable default values through `users.d` or `config.d`.
-
----
-
-Currently, I'm using:
-```nix
-{
-  environment.etc = {
-    "clickhouse-server/users.d/disable-logging-query.xml" = {
-      text = ''
-        <clickhouse>
-          <profiles>
-            <default>
-              <log_queries>0</log_queries>
-              <log_query_threads>0</log_query_threads>
-            </default>
-          </profiles>
-        </clickhouse>
-      '';
-    };
-    "clickhouse-server/config.d/reduce-logging.xml" = {
-      text = ''
-        <clickhouse>
-          <logger>
-            <level>warning</level>
-            <console>true</console>
-          </logger>
-          <query_thread_log remove="remove"/>
-          <query_log remove="remove"/>
-          <text_log remove="remove"/>
-          <trace_log remove="remove"/>
-          <metric_log remove="remove"/>
-          <asynchronous_metric_log remove="remove"/>
-          <session_log remove="remove"/>
-          <part_log remove="remove"/>
-        </clickhouse>
-      '';
-    };
-  };
-}
-```
+#259979 updated `ardour_6` to `ardour_7` in preparation for 8.0, so this issue should be either closed or updated. Fwiw, maintaining the package of the last stable release of the previous major version seems like a good tradition for Ardour.
