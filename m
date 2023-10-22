@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "megheaiulian" <megheaiulian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc: create dummy crtstuff on loongarch64
-Date: Sun, 22 Oct 2023 09:48:16 +0000
-Message-ID: <258032.merged.1697968096@nixpkgs.nixlore.dev>
-In-Reply-To: <258032@nixpkgs.nixlore.dev>
-References: <258032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rss-bridge: 2022-06-14 -> 2023-09-24
+Date: Sun, 22 Oct 2023 14:35:38 +0000
+Message-ID: <257641.c1774111691@nixpkgs.nixlore.dev>
+In-Reply-To: <257641@nixpkgs.nixlore.dev>
+References: <257641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258032
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257641#issuecomment-1774111691
+X-GitHub-Login: megheaiulian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a8e3e0748c41d3c1989b17738f589b8b1bb2378.
+@Mynacol i think you need to add yourself in maintainers/maintainer-list.nix if not already there. And afterwards in meta.maintainers for the package.
