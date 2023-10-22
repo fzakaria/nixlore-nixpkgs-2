@@ -1,27 +1,26 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/module-system: Introduce concepts
-Date: Sun, 22 Oct 2023 15:15:30 +0000
-Message-ID: <240531.rc1367922758@nixpkgs.nixlore.dev>
-In-Reply-To: <240531.rc1246731792@nixpkgs.nixlore.dev>
-References: <240531@nixpkgs.nixlore.dev> <240531.rc1246731792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] animdl: init at 1.7.27
+Date: Sun, 22 Oct 2023 15:38:29 +0000
+Message-ID: <240329.rc1367926084@nixpkgs.nixlore.dev>
+In-Reply-To: <240329.patch.62beb3db5bb3@nixpkgs.nixlore.dev>
+References: <240329@nixpkgs.nixlore.dev> <240329.patch.62beb3db5bb3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240531#discussion_r1367922758
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240329#discussion_r1367926084
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/module-system/module-system.chapter.md b/doc/module-system/module-system.chapter.md
-> @@ -1,14 +1,207 @@
-> [...]
-> +
-> +The module system provides its caller with _all_ the options and their values. It is up to the [application] to assign meaning to the options and to pick options (typically one option) that represents the value of the entire configuration.
-> +
-> +### Module {#module-system-concept-module}
-> +
-> +
-> +
-> +A module is a function that produces part of the configuration.
+> diff --git a/pkgs/applications/video/animdl/default.nix b/pkgs/applications/video/animdl/default.nix
+> @@ -0,0 +1,61 @@
+> +{ lib,
+> +  buildPythonApplication,
+> +  fetchFromGitHub,
+> +  poetry-core,
 
-See https://diataxis.fr/reference-explanation/#work-and-study
+```suggestion
+  poetry-core,
+  anchor-kr,
+  anitopy,
+```
