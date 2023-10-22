@@ -1,15 +1,15 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mullvad-vpn: respect `NIXOS_OZONE_WL`
-Date: Sun, 22 Oct 2023 19:26:33 +0000
-Message-ID: <260769.c1774178310@nixpkgs.nixlore.dev>
-In-Reply-To: <260769@nixpkgs.nixlore.dev>
-References: <260769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwarden: 2023.9.0 -> 2023.9.3
+Date: Sun, 22 Oct 2023 19:36:06 +0000
+Message-ID: <260699.c1774180425@nixpkgs.nixlore.dev>
+In-Reply-To: <260699@nixpkgs.nixlore.dev>
+References: <260699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260769#issuecomment-1774178310
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260699#issuecomment-1774180425
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does it actually for you in wayland mode? For me it shows the app and then segfaults (I'm using Hyprland).
+Here's a version with the requested changes cause I don't have permission to push to this branch: https://github.com/NixOS/nixpkgs/pull/262797
