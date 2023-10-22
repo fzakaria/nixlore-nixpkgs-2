@@ -1,22 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.{torch,torch-bin}: 2.0.1 -> 2.1.1
-Date: Sat, 21 Oct 2023 22:50:38 +0000
-Message-ID: <259068.rc1367808144@nixpkgs.nixlore.dev>
-In-Reply-To: <259068.rc1357277736@nixpkgs.nixlore.dev>
-References: <259068@nixpkgs.nixlore.dev> <259068.rc1357277736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/55] haskellPackages: update stackage and hackage
+Date: Sun, 22 Oct 2023 00:31:16 +0000
+Message-ID: <259060.merged.1697934676@nixpkgs.nixlore.dev>
+In-Reply-To: <259060@nixpkgs.nixlore.dev>
+References: <259060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259068#discussion_r1367808144
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259060
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/torch/default.nix b/pkgs/development/python-modules/torch/default.nix
-> @@ -307,6 +308,7 @@ in buildPythonPackage rec {
->        cuda_nvrtc.lib
->        cuda_nvtx.dev
->        cuda_nvtx.lib # -llibNVToolsExt
-> +      cudatoolkit
-
-This is where it crashes to be exact: https://github.com/pytorch/pytorch/blob/v2.1.0/cmake/Modules/FindCUDAToolkit.cmake#L837
+Merged into master as 9e1ae78a702a764d6815dac293f460f14720d140.
