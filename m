@@ -1,21 +1,24 @@
-From: "duament" <duament@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] NixOS `networking.nat`: only port-forward traffic destined for externalIP
-Date: Sat, 21 Oct 2023 17:47:46 +0000
-Message-ID: <254025.c1773876187@nixpkgs.nixlore.dev>
-In-Reply-To: <254025@nixpkgs.nixlore.dev>
-References: <254025@nixpkgs.nixlore.dev>
+Subject: Re: `bootstrapFiles` should be updated periodically to avoid arcane bugs in stale binaries
+Date: Sun, 22 Oct 2023 08:31:30 +0000
+Message-ID: <253713.c1774031599@nixpkgs.nixlore.dev>
+In-Reply-To: <253713@nixpkgs.nixlore.dev>
+References: <253713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254025#issuecomment-1773876187
-X-GitHub-Login: duament
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253713#issuecomment-1774031599
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Unless it's possible to have arbitrary combinations of dports and daddrs within one entry, but I don't think so.
+One of the native bootstrap-files is failing to build
+https://github.com/NixOS/nixpkgs/pull/258032
+Would fix it but I don't know if it's the correct way
+(A cross job should be added for it, but it'll still fail)
 
-It is possible 😀. You may try this
+One of the cross bootstrap-files is failing to build
+ 
+`nix build --impure --expr 'with import ./pkgs/top-level/release-cross.nix {supportedSystems = [builtins.currentSystem];}; builtins.mapAttrs (k: v: v.bootstrapFiles.bootstrapTools) bootstrapTools'`
 
-```
-sudo nft add ip nixos-nat pre iifname wlp1s0 dnat ip daddr . meta l4proto . th dport map '{ 123.123.123.123 . tcp . 80 : 192.168.1.1 . 80 }'
-```
+Fails at the check phase of `diffutils-x86_64-unknown-linux-musl`
