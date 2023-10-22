@@ -1,15 +1,19 @@
-From: "lukebfox" <lukebfox@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: uwsgi 2.0.21: python plugin doesn't work
-Date: Fri, 20 Oct 2023 18:57:44 +0000
-Message-ID: <240391.c1773247223@nixpkgs.nixlore.dev>
-In-Reply-To: <240391@nixpkgs.nixlore.dev>
-References: <240391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] animdl: init at 1.7.27
+Date: Sun, 22 Oct 2023 10:20:48 +0000
+Message-ID: <240329.rc1367877808@nixpkgs.nixlore.dev>
+In-Reply-To: <240329.patch.62beb3db5bb3@nixpkgs.nixlore.dev>
+References: <240329@nixpkgs.nixlore.dev> <240329.patch.62beb3db5bb3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/240391#issuecomment-1773247223
-X-GitHub-Login: lukebfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240329#discussion_r1367877808
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you have a fix, please open a PR 🙏.
+> diff --git a/pkgs/applications/video/animdl/default.nix b/pkgs/applications/video/animdl/default.nix
+> @@ -0,0 +1,70 @@
+> +{ python3Packages,
+
+python3Packages here is unused, you should remove it
