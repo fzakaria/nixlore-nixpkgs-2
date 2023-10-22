@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_codebraid_0.5.0-unstable-2020-08-14_?= =?utf-8?q?=E2=86=92_0.10.3?=
-Date: Sat, 21 Oct 2023 15:02:57 +0000
-Message-ID: <257670.closed.1697900577@nixpkgs.nixlore.dev>
-In-Reply-To: <257670@nixpkgs.nixlore.dev>
-References: <257670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ollama: 0.0.17 -> 0.1.7
+Date: Sun, 22 Oct 2023 00:15:51 +0000
+Message-ID: <257760.c1773952551@nixpkgs.nixlore.dev>
+In-Reply-To: <257760@nixpkgs.nixlore.dev>
+References: <257760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257670
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257760#issuecomment-1773952551
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+from ofborg: `substituteStream(): ERROR: variable $llamaCppServer is unset`
