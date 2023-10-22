@@ -1,12 +1,12 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] qemu-vm: support TPM usecases
-Date: Sun, 22 Oct 2023 13:55:34 +0000
-Message-ID: <229035.rc1367910489@nixpkgs.nixlore.dev>
+Date: Sun, 22 Oct 2023 13:59:20 +0000
+Message-ID: <229035.rc1367911038@nixpkgs.nixlore.dev>
 In-Reply-To: <229035.rc1367837362@nixpkgs.nixlore.dev>
 References: <229035@nixpkgs.nixlore.dev> <229035.rc1367837362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229035#discussion_r1367910489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229035#discussion_r1367911038
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          read || :
 > +          echo "" | ${lib.getExe hostPkgs.socat} STDIO UNIX-CONNECT:"$NIX_SWTPM_DIR"/socket
 
-Can we avoid the sleep?
+(If I'm not wrong, on hydra.nixos.org, this has the potential to exercise spurious failures under heavy load…)
