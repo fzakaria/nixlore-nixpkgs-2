@@ -1,22 +1,21 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.{torch,torch-bin}: 2.0.1 -> 2.1.1
-Date: Sun, 22 Oct 2023 11:34:39 +0000
-Message-ID: <259068.rc1367888771@nixpkgs.nixlore.dev>
-In-Reply-To: <259068.rc1357277736@nixpkgs.nixlore.dev>
-References: <259068@nixpkgs.nixlore.dev> <259068.rc1357277736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onedrivegui: init at 1.0.3
+Date: Sun, 22 Oct 2023 12:03:39 +0000
+Message-ID: <259224.r1691422215@nixpkgs.nixlore.dev>
+In-Reply-To: <259224@nixpkgs.nixlore.dev>
+References: <259224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259068#discussion_r1367888771
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259224#pullrequestreview-1691422215
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/torch/default.nix b/pkgs/development/python-modules/torch/default.nix
-> @@ -307,6 +308,7 @@ in buildPythonPackage rec {
->        cuda_nvrtc.lib
->        cuda_nvtx.dev
->        cuda_nvtx.lib # -llibNVToolsExt
-> +      cudatoolkit
+Approved.
 
-I tried `-DCUDA_INCLUDE_DIRS=$CUDAToolkit_INCLUDE_DIR` but they must be resetting the variable somwhere so I get the same error 😭
+> All requested changes have been applied. Package can be unblocked and merged unless there are any further changes that need applying.
+
+Yes I know and the changes LGTM but I would wait a few days if @peterhoeg still has something
+
+Reviewed-by: Janik-Haag <Janik-Haag@users.noreply.github.com>
