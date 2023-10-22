@@ -1,12 +1,12 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] python3Packages.{torch,torch-bin}: 2.0.1 -> 2.1.1
-Date: Sun, 22 Oct 2023 11:32:22 +0000
-Message-ID: <259068.rc1367888426@nixpkgs.nixlore.dev>
+Date: Sun, 22 Oct 2023 11:34:39 +0000
+Message-ID: <259068.rc1367888771@nixpkgs.nixlore.dev>
 In-Reply-To: <259068.rc1357277736@nixpkgs.nixlore.dev>
 References: <259068@nixpkgs.nixlore.dev> <259068.rc1357277736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259068#discussion_r1367888426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259068#discussion_r1367888771
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >        cuda_nvtx.lib # -llibNVToolsExt
 > +      cudatoolkit
 
-Ah right, their custom logic for syncing FindCUDA and FindCUDAToolkit afaiu. I thought Connor had to deal with the same stuff when migrating torch to the hook
+I tried `-DCUDA_INCLUDE_DIRS=$CUDAToolkit_INCLUDE_DIR` but they must be resetting the variable somwhere so I get the same error 😭
