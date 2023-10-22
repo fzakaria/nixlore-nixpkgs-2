@@ -1,33 +1,28 @@
 From: "deftdawg" <deftdawg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [Packaging requests] CrossOver
-Date: Sun, 22 Oct 2023 02:03:18 +0000
-Message-ID: <209545.c1773970578@nixpkgs.nixlore.dev>
+Date: Sun, 22 Oct 2023 03:36:35 +0000
+Message-ID: <209545.c1773983852@nixpkgs.nixlore.dev>
 In-Reply-To: <209545@nixpkgs.nixlore.dev>
 References: <209545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209545#issuecomment-1773970578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209545#issuecomment-1773983852
 X-GitHub-Login: deftdawg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zDEFz 's procedure as a shellscript at the bottom :wink:
+I had a go at trying to get the package to find `<nix-dir>/opt/cxoffice/license.txt` at `/etc/cxoffice/license.txt` and while it looks good running `ls -l result/opt/cxoffice` and running `cat result/opt/cxoffice/license.txt`,
 
-License didn't work though... when I try to open the `About` screen, crossover fails to find `<nixstore-package-dir>/opt/cxoffice/license.txt`  (`license.txt` is inside the[ generated license zip file](https://www.codeweavers.com/account/edit?inp=lic)) ~~and `<nixstore-package-dir>/opt/cxoffice/doc/license.txt.gz`~~ - neither of those locations is writable
-```
-Traceback (most recent call last):
-  File "/nix/store/jqg51ln7y8bdsdaan43nv1s4zhwrywrv-crossover-22.1.1-1/opt/cxoffice/lib/python/crossoverui.py", line 1111, in on_about_activate
-    with open(os.path.join(cxutils.CX_ROOT, 'license.txt'), 'r', encoding='utf8') as f:
-FileNotFoundError: [Errno 2] No such file or directory: '/nix/store/jqg51ln7y8bdsdaan43nv1s4zhwrywrv-crossover-22.1.1-1/opt/cxoffice/license.txt'
-```
-Seems like `crossover.nix` will need to symlink `/opt/cxoffice/etc` to `~/.cxoffice` (created by crossover) or something else writable and we put the license in there.
+~/crossover/result/opt/cxoffice/lib/python/crossoverui.py:1111 still fails to find the license.txt file...
 
----
-
-~/build-crossover.sh
+Here is the updated script including the postInstall step that makes the link to `/etc/cxoffice`:
 ```sh
 #!/usr/bin/env bash
+
+if [ ! -e /etc/cxoffice/license.txt ]; then
+    sudo unzip -d /etc/cxoffice ~/Downloads/crossover-linux-license.zip || exit
+fi 
 
 mkdir ~/crossover
 cd ~/crossover || exit
@@ -37,8 +32,7 @@ cat <<EOF > default.nix
 pkgs.callPackage ./crossover.nix {}
 EOF
 
-# copied from https://github.com/NixOS/nixpkgs/issues/209545#issuecomment-1650166979
-# then escaped to stop bad substitution -> all $ replaced with \$
+# copied from https://github.com/NixOS/nixpkgs/issues/209545#issuecomment-1650166979, then all $ replaced with \$
 cat <<EOF > crossover.nix
 { lib
 , stdenv
@@ -139,6 +133,13 @@ stdenv.mkDerivation rec {
     runHook postInstall
   '';
 
+  # Added post Install to replace out/opt/cxoffice with a symlink to /etc/cxoffice on the host
+  postInstall = ''
+    rmdir \$out/opt/cxoffice/etc
+    ln -s /etc/cxoffice/license.txt \$out/opt/cxoffice
+    ln -s /etc/cxoffice \$out/opt/cxoffice/etc
+  '';
+
   meta = with lib; {
     description = "Run your Windows® app on MacOS, Linux, or ChromeOS";
     maintainers = with maintainers; [ yswtrue ];
@@ -149,8 +150,6 @@ stdenv.mkDerivation rec {
 }
 EOF
 
-export NIXPKGS_ALLOW_UNFREE=1
-nix-build
-
+NIXPKGS_ALLOW_UNFREE=1 nix-build
 ./result/bin/crossover # Run it
 ```
