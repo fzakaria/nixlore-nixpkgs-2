@@ -1,12 +1,12 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] python3Packages.{torch,torch-bin}: 2.0.1 -> 2.1.1
-Date: Sun, 22 Oct 2023 22:35:31 +0000
-Message-ID: <259068.rc1367980639@nixpkgs.nixlore.dev>
+Date: Sun, 22 Oct 2023 22:35:47 +0000
+Message-ID: <259068.rc1367980654@nixpkgs.nixlore.dev>
 In-Reply-To: <259068.rc1357277736@nixpkgs.nixlore.dev>
 References: <259068@nixpkgs.nixlore.dev> <259068.rc1357277736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259068#discussion_r1367980639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259068#discussion_r1367980654
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >        cuda_nvtx.lib # -llibNVToolsExt
 > +      cudatoolkit
 
-I'm comparing the upstream `FindCUDAToolkit.cmake` against the vendored noe from pytorch/pytorch, and upstream hasn't got any variables the like of `CUDAToolkit_nvToolsExt_INCLUDE_DIR`
+I think they did something custom and somehow broke the splayed install? Or maybe it's an older version of the module?
