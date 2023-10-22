@@ -1,12 +1,12 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] python3Packages.{torch,torch-bin}: 2.0.1 -> 2.1.1
-Date: Sun, 22 Oct 2023 17:48:32 +0000
-Message-ID: <259068.rc1367944521@nixpkgs.nixlore.dev>
+Date: Sun, 22 Oct 2023 18:08:26 +0000
+Message-ID: <259068.rc1367947196@nixpkgs.nixlore.dev>
 In-Reply-To: <259068.rc1357277736@nixpkgs.nixlore.dev>
 References: <259068@nixpkgs.nixlore.dev> <259068.rc1357277736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259068#discussion_r1367944521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259068#discussion_r1367947196
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,6 @@ Content-Transfer-Encoding: 8bit
 >        cuda_nvtx.lib # -llibNVToolsExt
 > +      cudatoolkit
 
-`cudatoolkit` \approx `symlinkJoin (filter isDerivation (attrValues cudaPackages))` and you can't discard anything from the runtime closure because everything is linked through the single output and legally ambiguous (it's probably fine to use and redistribute, but nobody wants to touch it)
+RE: nvToolsExt
+
+Uhmmm, I tried `rm cmake/Modules/FindCUDAToolkit.cmake` and I think now everything works
