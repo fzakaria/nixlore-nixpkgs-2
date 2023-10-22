@@ -1,27 +1,17 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] minimal-bootstrap: component packages for `bootstrap-tools`
-Date: Sun, 22 Oct 2023 20:00:56 +0000
-Message-ID: <260193.rc1367961801@nixpkgs.nixlore.dev>
-In-Reply-To: <260193.rc1367957322@nixpkgs.nixlore.dev>
-References: <260193@nixpkgs.nixlore.dev> <260193.rc1367957322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] thanos: 0.31.0 -> 0.32.5
+Date: Sun, 22 Oct 2023 20:44:15 +0000
+Message-ID: <260089.c1774194331@nixpkgs.nixlore.dev>
+In-Reply-To: <260089@nixpkgs.nixlore.dev>
+References: <260089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260193#discussion_r1367961801
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260089#issuecomment-1774194331
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/minimal-bootstrap/binutils/static.nix b/pkgs/os-specific/linux/minimal-bootstrap/binutils/static.nix
-> @@ -0,0 +1,97 @@
-> [...]
-> +    '';
-> +} ''
-> +  # Unpack
-> +  tar xf ${src}
-> +  cd binutils-${version}
-> +
-> +  # Patch
-> +  ${lib.concatMapStringsSep "\n" (f: "patch -Np1 -i ${f}") patches}
+> I've pushed up a commit on top of this branch for .5 if you'd like to cherry-pick that in: [jpds@ddd780a](https://github.com/jpds/nixpkgs/commit/ddd780aef9196af6ef3e3072922e178dc7e37020)
 
-This is a code style choice where we don't create abstractions over the run command semantics so that it can be easily understood when reading the code
+@jpds Thanks! I've updated the pull-request for Thanos v0.32.5
