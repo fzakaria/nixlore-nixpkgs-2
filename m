@@ -1,22 +1,27 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.{torch,torch-bin}: 2.0.1 -> 2.1.1
-Date: Sun, 22 Oct 2023 22:35:47 +0000
-Message-ID: <259068.rc1367980654@nixpkgs.nixlore.dev>
-In-Reply-To: <259068.rc1357277736@nixpkgs.nixlore.dev>
-References: <259068@nixpkgs.nixlore.dev> <259068.rc1357277736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onedrivegui: init at 1.0.3
+Date: Sun, 22 Oct 2023 22:53:57 +0000
+Message-ID: <259224.rc1367984376@nixpkgs.nixlore.dev>
+In-Reply-To: <259224.patch.d559e9cdb130@nixpkgs.nixlore.dev>
+References: <259224@nixpkgs.nixlore.dev> <259224.patch.d559e9cdb130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259068#discussion_r1367980654
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259224#discussion_r1367984376
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/torch/default.nix b/pkgs/development/python-modules/torch/default.nix
-> @@ -307,6 +308,7 @@ in buildPythonPackage rec {
->        cuda_nvrtc.lib
->        cuda_nvtx.dev
->        cuda_nvtx.lib # -llibNVToolsExt
-> +      cudatoolkit
+> diff --git a/pkgs/by-name/on/onedrivegui/package.nix b/pkgs/by-name/on/onedrivegui/package.nix
+> @@ -0,0 +1,89 @@
+> [...]
+> +    )
+> +  '';
+> +
+> +in
+> +python3Packages.buildPythonApplication rec {
+> +  pname = "onedrivegui";
+> +  inherit version;
+> +  disabled = python3Packages.pythonOlder "3.0";
 
-I think they did something custom and somehow broke the splayed install? Or maybe it's an older version of the module?
+Do we know which exact version (3.x) is needed?
