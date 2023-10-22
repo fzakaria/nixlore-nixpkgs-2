@@ -1,22 +1,19 @@
-From: "oluceps" <oluceps@users.noreply.github.com>
+From: "kloenk" <kloenk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rio: update version and hashes
-Date: Sun, 22 Oct 2023 07:14:13 +0000
-Message-ID: <260413.c1774016712@nixpkgs.nixlore.dev>
-In-Reply-To: <260413@nixpkgs.nixlore.dev>
-References: <260413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moodle: 4.1.4 -> 4.3
+Date: Sun, 22 Oct 2023 10:44:28 +0000
+Message-ID: <260399.r1691411207@nixpkgs.nixlore.dev>
+In-Reply-To: <260399@nixpkgs.nixlore.dev>
+References: <260399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260413#issuecomment-1774016712
-X-GitHub-Login: oluceps
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260399#pullrequestreview-1691411207
+X-GitHub-Login: kloenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Approved.
 
-> plz update it to https://github.com/raphamorim/rio/releases/tag/v0.0.24
+Deployed on my server, LGTM
 
-```
-error: package `copa v0.0.24 (/build/source/copa)` cannot be built because it requires rustc 1.73.0 or newer, while the currently active rustc version is 1.72.1
-```
-
-Looks like we need to wait for the next round..
+Reviewed-by: kloenk <kloenk@users.noreply.github.com>
