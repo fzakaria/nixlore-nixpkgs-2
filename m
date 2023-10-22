@@ -1,19 +1,29 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cc-wrapper: fix -mtune= validation, add ARM, add fallbacks
-Date: Sun, 22 Oct 2023 09:17:04 +0000
-Message-ID: <205091.r1691390243@nixpkgs.nixlore.dev>
-In-Reply-To: <205091@nixpkgs.nixlore.dev>
-References: <205091@nixpkgs.nixlore.dev>
+Date: Sun, 22 Oct 2023 10:37:13 +0000
+Message-ID: <205091.rc1367880239@nixpkgs.nixlore.dev>
+In-Reply-To: <205091.rc1367858828@nixpkgs.nixlore.dev>
+References: <205091@nixpkgs.nixlore.dev> <205091.rc1367858828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205091#pullrequestreview-1691390243
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205091#discussion_r1367880239
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+> @@ -102,6 +115,48 @@ let
+> [...]
+> +  # Clang does not support as many `-mtune=` values as gcc does;
+> +  # this function will return the best possible approximation of the
+> +  # provided `-mtune=` value, or `null` if none exists.
+> +  findBestTuneApproximation = tune:
+> +    let guess = if isClang
+> +                then {
+> +                  # clang does not tune for big.LITTLE chips
+> +                  "cortex-a72.cortex-a53" = "cortex-a53";
 
-Looks pretty good to me.
+Good point.  I had been thinking `-march` (where you would want the least common denominator) even though this code is for `-mtune` where it's safe to tune for a chip that has features you don't support.
 
-Reviewed-by: Atemu <Atemu@users.noreply.github.com>
+I'll add this.
