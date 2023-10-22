@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Update sm64ex and sm64ex-coop packages
-Date: Sat, 21 Oct 2023 16:53:04 +0000
-Message-ID: <247227.c1773859147@nixpkgs.nixlore.dev>
-In-Reply-To: <247227@nixpkgs.nixlore.dev>
-References: <247227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pynacl: fix cross
+Date: Sun, 22 Oct 2023 07:35:39 +0000
+Message-ID: <247418.closed.1697960139@nixpkgs.nixlore.dev>
+In-Reply-To: <247418@nixpkgs.nixlore.dev>
+References: <247418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247227#issuecomment-1773859147
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247418
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1180
+Closed without merging.
