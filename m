@@ -1,16 +1,22 @@
-From: "cmm" <cmm@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adaptivemm: init at unstable-20230116
-Date: Sat, 21 Oct 2023 07:07:33 +0000
-Message-ID: <225782.c1773699944@nixpkgs.nixlore.dev>
-In-Reply-To: <225782@nixpkgs.nixlore.dev>
-References: <225782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3.pkgs.django-shortuuidfield: init at 0.1.3
+Date: Sun, 22 Oct 2023 15:14:32 +0000
+Message-ID: <225789.c1774120676@nixpkgs.nixlore.dev>
+In-Reply-To: <225789@nixpkgs.nixlore.dev>
+References: <225789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225782#issuecomment-1773699944
-X-GitHub-Login: cmm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225789#issuecomment-1774120676
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@h7x4 I packaged adaptivemm speculatively, hoping to solve some problem I don't even remember specifics of at this point (it was a kernel bug in the end, fixed since). should've just abandoned this PR but forgot, sorry!
-(so if you are actually interested in packaging this, it's all yours as far as I'm concerned)
+Result of `nixpkgs-review pr 225789` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python310Packages.django-shortuuidfield
+- python310Packages.django-shortuuidfield.dist
+- python311Packages.django-shortuuidfield
+- python311Packages.django-shortuuidfield.dist
