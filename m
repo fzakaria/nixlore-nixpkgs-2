@@ -1,39 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `python-matter-server` missing runtime dependencies in nixpkgs-unstable.
-Date: Sat, 21 Oct 2023 12:17:47 +0000
-Message-ID: <255774.c1773773009@nixpkgs.nixlore.dev>
-In-Reply-To: <255774@nixpkgs.nixlore.dev>
-References: <255774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] paperwork: 2.1.2 -> 2.2.1
+Date: Sun, 22 Oct 2023 13:31:16 +0000
+Message-ID: <255734.c1774096823@nixpkgs.nixlore.dev>
+In-Reply-To: <255734@nixpkgs.nixlore.dev>
+References: <255734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255774#issuecomment-1773773009
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255734#issuecomment-1774096823
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also building things from the `connectedhomeip` is problematic, since the full source checkout is a whopping 27 GB, while our current output limit is 3 GB.
-
-And then it goes on to download even more things to "bootstrap".
-
-```
-❯ ./scripts/build_python.sh
-Input values: chip_detail_logging = false , chip_mdns = "", enable_pybindings = false, chip_case_retry_delta="", pregen_dir=""
-
-  WELCOME TO...
-
-         █
-         █
-     ▄   █   ▄                                █     █
-     ▀▀█████▀▀      ▄▀▀▀▄ ▄▀▀▀▄    ▄▀▀▀▀▄█  ▀▀█▀▀▀▀▀█▀▀   ▄▀▀▀▀▄    ▄▀▀
-   ▀█▄       ▄█▀   █     █     █  █      █    █     █    █▄▄▄▄▄▄█  █   
-     ▀█▄   ▄█▀     █     █     █  █      █    █     █    █         █   
-  ▄██▀▀█   █▀▀██▄  █     █     █   ▀▄▄▄▄▀█    ▀▄▄   ▀▄▄   ▀▄▄▄▄▀   █   
- ▀▀    █   █    ▀▀
-
-  BOOTSTRAP! Bootstrap may take a few minutes; please be patient.
-
-Downloading and installing packages into local source directory:
-
-  Setting up CIPD package manager...[-]
-```
+will self-merge next week if nobody complains.
