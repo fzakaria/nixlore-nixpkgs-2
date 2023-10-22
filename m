@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dolphin: add qtimageformats
-Date: Sat, 14 Oct 2023 21:58:27 +0000
-Message-ID: <233248.merged.1697320707@nixpkgs.nixlore.dev>
-In-Reply-To: <233248@nixpkgs.nixlore.dev>
-References: <233248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.k-diffusion: 0.0.14 -> 0.0.15
+Date: Sun, 22 Oct 2023 23:38:33 +0000
+Message-ID: <233254.closed.1698017913@nixpkgs.nixlore.dev>
+In-Reply-To: <233254@nixpkgs.nixlore.dev>
+References: <233254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233248
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233254
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7a30529a18431c474f5df5270b88526e1ce6ff6c.
+Closed without merging.
