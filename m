@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nftables module: absorb into firewall module, rename ruleset options
-Date: Thu, 05 Oct 2023 04:57:32 +0000
-Message-ID: <161428.c1748032557@nixpkgs.nixlore.dev>
-In-Reply-To: <161428@nixpkgs.nixlore.dev>
-References: <161428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mips64: have mips64el chips auto-detect abi=n64
+Date: Sun, 22 Oct 2023 07:40:06 +0000
+Message-ID: <161159.closed.1697960406@nixpkgs.nixlore.dev>
+In-Reply-To: <161159@nixpkgs.nixlore.dev>
+References: <161159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/161428#issuecomment-1748032557
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161159
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The parts needing work here are more the ruleset related parts also mentioned in the issue description.
+Closed without merging.
