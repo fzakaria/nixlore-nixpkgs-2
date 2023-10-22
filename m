@@ -1,12 +1,12 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cc-wrapper: fix -mtune= validation, add ARM, add fallbacks
-Date: Sun, 22 Oct 2023 10:37:19 +0000
-Message-ID: <205091.rc1367880244@nixpkgs.nixlore.dev>
+Date: Sun, 22 Oct 2023 10:40:31 +0000
+Message-ID: <205091.rc1367880671@nixpkgs.nixlore.dev>
 In-Reply-To: <205091.rc1367868591@nixpkgs.nixlore.dev>
 References: <205091@nixpkgs.nixlore.dev> <205091.rc1367868591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205091#discussion_r1367880244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205091#discussion_r1367880671
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    let guess = if isClang
 > +                then {
 
-Yes, you could certainly do that.
+3175b0790844657a1fa9e6f725bfe6a1ad820b62
