@@ -1,15 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyqt5: add enableVerbose?false
-Date: Sun, 22 Oct 2023 05:37:51 +0000
-Message-ID: <227898.closed.1697953071@nixpkgs.nixlore.dev>
-In-Reply-To: <227898@nixpkgs.nixlore.dev>
-References: <227898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/35] stdenv: begin work on 256b bootstrap i.e. Trusting Trust
+Date: Sun, 22 Oct 2023 09:45:54 +0000
+Message-ID: <227914.c1774047644@nixpkgs.nixlore.dev>
+In-Reply-To: <227914@nixpkgs.nixlore.dev>
+References: <227914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227898
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227914#issuecomment-1774047644
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/nixpkgs-supply-chain-security-project/34345/5
