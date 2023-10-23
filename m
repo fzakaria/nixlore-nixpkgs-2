@@ -1,16 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "tensor5" <tensor5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fuse3: 3.11.0 -> 3.16.2
-Date: Sun, 22 Oct 2023 21:56:14 +0000
-Message-ID: <256312.c1774209734@nixpkgs.nixlore.dev>
-In-Reply-To: <256312@nixpkgs.nixlore.dev>
-References: <256312@nixpkgs.nixlore.dev>
+Subject: Re: PAM integration does not allow per-application configuration
+Date: Mon, 23 Oct 2023 11:41:53 +0000
+Message-ID: <256342.c1775009825@nixpkgs.nixlore.dev>
+In-Reply-To: <256342@nixpkgs.nixlore.dev>
+References: <256342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256312#issuecomment-1774209734
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256342#issuecomment-1775009825
+X-GitHub-Login: tensor5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thank you for bearing with us!
-rebasing is not a problem, and since the contributing guide insists on the shape of commits, cannot be avoided in many cases.
+Probably @Majiir.
