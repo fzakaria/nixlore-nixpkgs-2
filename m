@@ -1,25 +1,17 @@
-From: "Trundle" <Trundle@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulumiPackages.pulumi-hcloud: init at 1.20.4
-Date: Mon, 23 Oct 2023 10:55:59 +0000
-Message-ID: <257331.r1692244821@nixpkgs.nixlore.dev>
-In-Reply-To: <257331@nixpkgs.nixlore.dev>
-References: <257331@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_nginxModules.http=5Fproxy=5Fconnect=5Fmodule=5F?= =?utf-8?q?v{24,25}:_new_modules_for_up_t=E2=80=A6?=
+Date: Mon, 23 Oct 2023 11:52:55 +0000
+Message-ID: <257336.r1692344484@nixpkgs.nixlore.dev>
+In-Reply-To: <257336@nixpkgs.nixlore.dev>
+References: <257336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257331#pullrequestreview-1692244821
-X-GitHub-Login: Trundle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257336#pullrequestreview-1692344484
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-The changes look good and it builds on `x86_64-linux`, I didn't test the plugin though.
-
-You could also add the Python package to `pkgs/top-level/python-packages.nix`, for Pulumi stacks in Python:
-
-```
-pulumi-hcloud = pkgs.pulumiPackages.pulumi-hcloud.sdks.python;
-```
-
-Reviewed-by: Trundle <Trundle@users.noreply.github.com>
+Reviewed-by: marsam <marsam@users.noreply.github.com>
