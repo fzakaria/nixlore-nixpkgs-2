@@ -1,19 +1,21 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rust.lib.envVars: clean up unnecessary variables
-Date: Mon, 23 Oct 2023 20:27:02 +0000
-Message-ID: <260167.c1775966787@nixpkgs.nixlore.dev>
-In-Reply-To: <260167@nixpkgs.nixlore.dev>
-References: <260167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustPlatform.cargoSetupHook: fix platform check
+Date: Mon, 23 Oct 2023 20:28:01 +0000
+Message-ID: <260068.c1775968077@nixpkgs.nixlore.dev>
+In-Reply-To: <260068@nixpkgs.nixlore.dev>
+References: <260068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260167#issuecomment-1775966787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260068#issuecomment-1775968077
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, I don't want to be a jerk and mark this as changes requested, but we really really really really should not merge this.
+Yeah.
 
-These environment variables seem unnecessary because right now hook splicing for rust is broken.  As soon as we fix that, we're going to need these environment variables.  Please leave them until we get the hooks spliced; if they still appear unnecessary after that we can revisit this.
+So this PR is correct at the moment, because our rust hooks aren't spliced.
+
+When we get the rust hooks spliced we will need to revert this, however.  But until then it's the right change.
 
 https://github.com/NixOS/nixpkgs/issues/263019
