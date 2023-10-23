@@ -1,15 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: don't use python3Minimal where it is not required
-Date: Mon, 23 Oct 2023 00:36:19 +0000
-Message-ID: <254773.c1774253601@nixpkgs.nixlore.dev>
-In-Reply-To: <254773@nixpkgs.nixlore.dev>
-References: <254773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go, buildGoModule, buildGoPackage: default to 1.21
+Date: Mon, 23 Oct 2023 07:07:57 +0000
+Message-ID: <254878.c1774558511@nixpkgs.nixlore.dev>
+In-Reply-To: <254878@nixpkgs.nixlore.dev>
+References: <254878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254773#issuecomment-1774253601
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254878#issuecomment-1774558511
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM except `pkgs/os-specific/linux/kernel/manual-config.nix`; could we undo that one?  Anybody building a whole kernel won't mind building (or downloading) pythonMinimal.  And the linux kernel is one of those packages that we ought to support on all sorts of really-obscure platforms (which might not support the kitchen-sink dependencies of full python), since getting the kernel built is one of the first steps to adding a new platform.
+I think several others as well.  At a quick glance I see traefik, cloudflared, erigon and maybe most of other go-related regressions.  It will get more visibility now that it's newly in nixpkgs master.
+
+There's an interesting question about how exactly we deal with such regressions, in particular who is supposed to discover and resolve them &ndash; and at which stage.  (Fortunately, trivial pinning to 1.20 should work basically always, I think.)
