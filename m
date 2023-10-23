@@ -1,13 +1,13 @@
-From: "johannwagner" <johannwagner@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/fastnetmon-advanced: init
-Date: Mon, 23 Oct 2023 20:10:42 +0000
-Message-ID: <231065.rc1369215897@nixpkgs.nixlore.dev>
+Date: Mon, 23 Oct 2023 20:12:19 +0000
+Message-ID: <231065.rc1369217342@nixpkgs.nixlore.dev>
 In-Reply-To: <231065.rc1190244784@nixpkgs.nixlore.dev>
 References: <231065@nixpkgs.nixlore.dev> <231065.rc1190244784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231065#discussion_r1369215897
-X-GitHub-Login: johannwagner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231065#discussion_r1369217342
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    };
 > +  })
 
-So, we have integration tests for this, therefore we could try to unvendor this. Would be good for BGP security related updates.
-
-If it does not work, we can still vendor it.
+I'm not saying no if you want to invest the extra effort :D
