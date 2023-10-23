@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "gmemstr" <gmemstr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper: ensure `NIX_HARDENING_ENABLE` `fortify3` implies `fortify` too
-Date: Mon, 23 Oct 2023 18:23:03 +0000
-Message-ID: <253194.merged.1698085383@nixpkgs.nixlore.dev>
-In-Reply-To: <253194@nixpkgs.nixlore.dev>
-References: <253194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coder: fix build and update to v2.0.2
+Date: Mon, 23 Oct 2023 20:12:02 +0000
+Message-ID: <253235.c1775945917@nixpkgs.nixlore.dev>
+In-Reply-To: <253235@nixpkgs.nixlore.dev>
+References: <253235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253194
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253235#issuecomment-1775945917
+X-GitHub-Login: gmemstr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 25920d8de2f828907aa4059e9330a1edfecceeb8.
+Regardless of that issue, even if you get it running environments won't actually come up because the webserver doesn't have the binaries to serve up to the containers :/
