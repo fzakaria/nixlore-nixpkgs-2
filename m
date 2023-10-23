@@ -1,12 +1,12 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] runInMkShell: init
-Date: Mon, 23 Oct 2023 17:03:30 +0000
-Message-ID: <256153.rc1368993182@nixpkgs.nixlore.dev>
+Date: Mon, 23 Oct 2023 17:11:44 +0000
+Message-ID: <256153.rc1369001886@nixpkgs.nixlore.dev>
 In-Reply-To: <256153.rc1359841860@nixpkgs.nixlore.dev>
 References: <256153@nixpkgs.nixlore.dev> <256153.rc1359841860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256153#discussion_r1368993182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256153#discussion_r1369001886
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,9 +24,7 @@ Content-Transfer-Encoding: 8bit
 > +
 > +This function will always generate a executable script.
 
-> checks if it's being sourced
+`writeScriptBin` mostly accomplishes that.
 
-Then you could symlink the `.sh` file to the executable.
-
-My main point is that a directory can serve more purposes. For instance, `shell.env` could be the backend for `nix print-dev-env`, to support other shells, IDE extensions, ...
-That's a bit more work to extract those variables, which is why I'm suggesting to do it later, but leave an "empty spot" for it in the output by making it a directory.
+I don't want Nix to impose a requirement that the script must also be source-able or anything, which is why I lean towards having separate files for these purposes.
+For instance we'll probably want to do something like [`setPersonality`](https://github.com/NixOS/nix/blob/3b99c6291377cbd22607896af9dfafa857d2f2dc/src/nix/run.cc#L58) at some point, which seems like it will need a little C wrapper, which would not be natural to also support with the source-able executable pattern.
