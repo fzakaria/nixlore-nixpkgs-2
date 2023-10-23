@@ -1,19 +1,27 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onedrivegui: init at 1.0.3
-Date: Mon, 23 Oct 2023 08:55:03 +0000
-Message-ID: <259224.c1774726789@nixpkgs.nixlore.dev>
-In-Reply-To: <259224@nixpkgs.nixlore.dev>
-References: <259224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mkDerivation, bintools-wrapper: move `defaultHardeningFlags` determination to `bintools-wrapper`
+Date: Mon, 23 Oct 2023 08:58:53 +0000
+Message-ID: <259070.rc1368343536@nixpkgs.nixlore.dev>
+In-Reply-To: <259070.rc1367856230@nixpkgs.nixlore.dev>
+References: <259070@nixpkgs.nixlore.dev> <259070.rc1367856230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259224#issuecomment-1774726789
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259070#discussion_r1368343536
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> No, there is no mention of minimum python version that I could find. I don’t know what a sensible default would be so I just went with 3.0. Happy to set to something else.
+> diff --git a/pkgs/build-support/bintools-wrapper/setup-hook.sh b/pkgs/build-support/bintools-wrapper/setup-hook.sh
+> @@ -65,7 +65,7 @@ do
+>  done
+>  
+>  # If unset, assume the default hardening flags.
+> -: ${NIX_HARDENING_ENABLE="fortify stackprotector pic strictoverflow format relro bindnow"}
+> +: ${NIX_HARDENING_ENABLE="@default_hardening_flags_str@"}
 
-In that case let’s just drop it - we are building it only with py3 anyway.
+> If you're going to have the wrapper defaults synchronized with the `mkDerivation` defaults, you _have_ to generate a new `setup-hook.sh` when those defaults are updated.
 
-There’s been a lot of churn on this PR - thank you for your work and patience!
+I guess doing the defaulting in Nix code would only avoid rebuilds for derivations which *don't* use the defaults -- which is a small minority of the cases.
+
+So yeah I guess it doesn't matter.
