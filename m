@@ -1,12 +1,12 @@
 From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] nixos/netmeta: init
-Date: Mon, 23 Oct 2023 18:58:38 +0000
-Message-ID: <232490.rc1369145287@nixpkgs.nixlore.dev>
+Date: Mon, 23 Oct 2023 19:00:40 +0000
+Message-ID: <232490.rc1369149217@nixpkgs.nixlore.dev>
 In-Reply-To: <232490.patch.519dc43336de@nixpkgs.nixlore.dev>
 References: <232490@nixpkgs.nixlore.dev> <232490.patch.519dc43336de@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232490#discussion_r1369145287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232490#discussion_r1369149217
 X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,14 +14,17 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/tools/networking/netmeta/default.nix b/pkgs/tools/networking/netmeta/default.nix
 > @@ -0,0 +1,33 @@
-> +{ lib
-> +, buildGoModule
-> +, fetchFromGitHub
-> +}:
+> [...]
+> +    "cmd/reconciler"
+> +    "cmd/risinfo"
+> +  ];
 > +
-> +buildGoModule rec {
+> +  vendorHash = "sha256-sgv3WhtqMcZoUYmBBBKhgNtpRYdW9dMWbB+4L3Gyv5E=";
+> +
+> +  meta = with lib; {
+> +    description = "scalable network observability toolkit optimized for performance";
 
+just a small nit
 ```suggestion
-buildGoModule {
+    description = "A scalable network observability toolkit optimized for performance";
 ```
-the rec is unused
