@@ -1,15 +1,15 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mullvad-vpn: respect `NIXOS_OZONE_WL`
-Date: Sun, 22 Oct 2023 20:51:24 +0000
-Message-ID: <260769.c1774195718@nixpkgs.nixlore.dev>
-In-Reply-To: <260769@nixpkgs.nixlore.dev>
-References: <260769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ferretdb: 1.11.0 -> 1.12.1
+Date: Mon, 23 Oct 2023 00:46:11 +0000
+Message-ID: <260862.merged.1698021971@nixpkgs.nixlore.dev>
+In-Reply-To: <260862@nixpkgs.nixlore.dev>
+References: <260862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260769#issuecomment-1774195718
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260862
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wouldn't oppose merging since this seems to be compositor-specific, so if it works on Plasma it's probably good enough. I'll just handle it locally myself.
+Merged into master as e42f00c96cb7048375ceb6d5def91a531c8c6c53.
