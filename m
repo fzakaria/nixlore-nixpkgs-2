@@ -1,21 +1,27 @@
-From: "jacobranson" <jacobranson@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Any version of Steam Proton past version 5.0-10 causes games to not launch.
-Date: Wed, 18 Oct 2023 02:34:43 +0000
-Message-ID: <207374.c1767519177@nixpkgs.nixlore.dev>
-In-Reply-To: <207374@nixpkgs.nixlore.dev>
-References: <207374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] at: 3.1.23 -> 3.2.5
+Date: Mon, 23 Oct 2023 16:55:58 +0000
+Message-ID: <207172.rc1368984190@nixpkgs.nixlore.dev>
+In-Reply-To: <207172.rc1333696606@nixpkgs.nixlore.dev>
+References: <207172@nixpkgs.nixlore.dev> <207172.rc1333696606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207374#issuecomment-1767519177
-X-GitHub-Login: jacobranson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207172#discussion_r1368984190
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have found that doing the following makes my games work under Proton again. For reference, I have tested with Hogwarts Legacy and Red Dead Redemption 2.
+> diff --git a/pkgs/tools/system/at/default.nix b/pkgs/tools/system/at/default.nix
+> @@ -5,22 +5,38 @@
+> [...]
+> +  postPatch = ''
+> +    # Remove chown commands and setuid bit
+> +    substituteInPlace Makefile.in \
+> +      --replace '$(INSTALL) -o root -g root' '$(INSTALL)' \
+> +      --replace '$(INSTALL) -d -o root -g root' '$(INSTALL) -d' \
+> +      --replace '$(INSTALL) -g root -o root' '$(INSTALL)' \
+> +      --replace '$(INSTALL) -g $(DAEMON_GROUPNAME) -o $(DAEMON_USERNAME)' '$(INSTALL)' \
+> +      --replace '$(INSTALL) -o root -g $(DAEMON_GROUPNAME)' '$(INSTALL)' \
 
-- In the Steam UI, search your library for "Steam Linux Runtime 2.0 (soldier)".
-- Right click it, click "Properties".
-- Click the "Betas" tab, and select "Previous Release" in the dropdown.
-
-This is the same workaround as listed in this closed issue #130699. I wonder if something has regressed?
+Hello. I've done the changes, thanks for the review!
