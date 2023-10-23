@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "DerDennisOP" <DerDennisOP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.moto: 4.1.3 -> 4.1.11
-Date: Sun, 22 Oct 2023 06:12:12 +0000
-Message-ID: <236908.closed.1697955132@nixpkgs.nixlore.dev>
-In-Reply-To: <236908@nixpkgs.nixlore.dev>
-References: <236908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.complycube: init at 1.1.6
+Date: Mon, 23 Oct 2023 13:49:02 +0000
+Message-ID: <236895.c1775243476@nixpkgs.nixlore.dev>
+In-Reply-To: <236895@nixpkgs.nixlore.dev>
+References: <236895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236908
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236895#issuecomment-1775243476
+X-GitHub-Login: DerDennisOP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+updated to version 1.1.6
