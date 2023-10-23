@@ -1,35 +1,27 @@
-From: "kurnevsky" <kurnevsky@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [Tracking] ROCm packages
-Date: Mon, 23 Oct 2023 13:08:46 +0000
-Message-ID: <197885.c1775155746@nixpkgs.nixlore.dev>
+Date: Mon, 23 Oct 2023 15:19:54 +0000
+Message-ID: <197885.c1775445722@nixpkgs.nixlore.dev>
 In-Reply-To: <197885@nixpkgs.nixlore.dev>
 References: <197885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197885#issuecomment-1775155746
-X-GitHub-Login: kurnevsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197885#issuecomment-1775445722
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With `torchWithRocm` itself. Could you try running this script:
-
-```python
-import torch as trc
-gpu = trc.device("cuda")
-
-ex1 = trc.zeros(1, 1, 5, 5)
-ex1[0, 0, :, 2] = 1
-
-conv1 = trc.nn.Conv2d(in_channels=1, out_channels=1, kernel_size=3)
-res1 = conv1(ex1)
-print(res1)  #shows result
-
-ex2 = ex1.to(gpu)
-conv2 = conv1.to(gpu)
-
-res2 = conv2(ex2) #error here
-print(res2)
+Took me a bit to compile ``torchWithRocm``. I need to fix ``openai-triton`` to be free again.
+Anyway, the test worked just fine for me.
+``nix-shell -I nixpkgs=/home/mado/Documents/Development/nixpkgs -p python3Packages.torchWithRocm``
+```console
+❯ python test.py
+tensor([[[[ 0.1783, -0.3823, -0.0870],
+          [ 0.1783, -0.3823, -0.0870],
+          [ 0.1783, -0.3823, -0.0870]]]], grad_fn=<ConvolutionBackward0>)
+tensor([[[[ 0.1783, -0.3823, -0.0870],
+          [ 0.1783, -0.3823, -0.0870],
+          [ 0.1783, -0.3823, -0.0870]]]], device='cuda:0',
+       grad_fn=<ConvolutionBackward0>)
 ```
-
-Does it work for you? For me it fails with the error I mentioned.
