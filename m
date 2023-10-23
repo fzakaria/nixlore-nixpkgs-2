@@ -1,23 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ejabberd:_23.01_=E2=86=92_23.10?=
-Date: Mon, 23 Oct 2023 16:34:11 +0000
-Message-ID: <257225.c1775581514@nixpkgs.nixlore.dev>
-In-Reply-To: <257225@nixpkgs.nixlore.dev>
-References: <257225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/clevis: init & support for zfs, bcachefs and luks
+Date: Mon, 23 Oct 2023 17:56:19 +0000
+Message-ID: <257525.rc1369053270@nixpkgs.nixlore.dev>
+In-Reply-To: <257525.patch.27493b4d49b6@nixpkgs.nixlore.dev>
+References: <257525@nixpkgs.nixlore.dev> <257525.patch.27493b4d49b6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257225#issuecomment-1775581514
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257525#discussion_r1369053270
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You forgot to clear the hash when testing
+> diff --git a/nixos/modules/system/boot/luksroot.nix b/nixos/modules/system/boot/luksroot.nix
+> @@ -1096,42 +1096,33 @@ in
+> [...]
+> +            ];
+> +            script = ''
+> +              mkdir -p /clevis-${name}
+> +              mount -t ramfs none /clevis-${name}
+> +              clevis decrypt < /etc/clevis/${name}.jwe > /clevis-${name}/decrypted
+> +              chmod 400 /clevis-${name}/decrypted
+> +            '';
+> +            conflicts = [ "initrd-switch-root.target" "shutdown.target" ];
 
-```
-rm: cannot remove 'deps/.git': No such file or directory
-```
-
-Seems like that fix was not it, my bad.
-
-I'd love to find the source of the [hash instability](https://github.com/NixOS/nixpkgs/pull/257225#pullrequestreview-1691214378). Any ideas @abbradar @svanderburg?
+There also needs to be an ordering between this unit and these conflicting ones. It doesn't matter if the ordering is before or after (though before is typical); when there is *any* ordering between two units, and one is being stopped at the same time that the other is being started, the stop happens before the start. Without the ordering, however, the stop can happen simultaneously, which is especially problematic when isolating something like `initrd-switch-root.target`.
