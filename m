@@ -1,17 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tensorflow: 2.11.1 -> 2.13.0
-Date: Mon, 23 Oct 2023 23:05:33 +0000
-Message-ID: <255998.c1776163327@nixpkgs.nixlore.dev>
-In-Reply-To: <255998@nixpkgs.nixlore.dev>
-References: <255998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] opentelemetry-collector-contrib: 0.78.0 -> 0.87.0
+Date: Mon, 23 Oct 2023 23:49:41 +0000
+Message-ID: <255969.c1776231366@nixpkgs.nixlore.dev>
+In-Reply-To: <255969@nixpkgs.nixlore.dev>
+References: <255969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255998#issuecomment-1776163327
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255969#issuecomment-1776231366
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why is the package called libtensorflow now, and not python311Packages.tensorflow?
-
-AFAICT that's only the commit message. Attribute names have not changed... but still prob worth fixing the commit message
+@ofborg build opentelemetry-collector-contrib
