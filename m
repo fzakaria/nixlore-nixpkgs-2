@@ -1,42 +1,19 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustPlatform.cargoSetupHook: fix platform check
-Date: Mon, 23 Oct 2023 20:04:42 +0000
-Message-ID: <260068.c1775935594@nixpkgs.nixlore.dev>
-In-Reply-To: <260068@nixpkgs.nixlore.dev>
-References: <260068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rust.lib.envVars: clean up unnecessary variables
+Date: Mon, 23 Oct 2023 20:27:02 +0000
+Message-ID: <260167.c1775966787@nixpkgs.nixlore.dev>
+In-Reply-To: <260167@nixpkgs.nixlore.dev>
+References: <260167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260068#issuecomment-1775935594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260167#issuecomment-1775966787
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That's only a issue inside the python set with its own hooks
+Hi, I don't want to be a jerk and mark this as changes requested, but we really really really really should not merge this.
 
-They're spliced if you access the hooks directly, but the hook that's finding its way into `nativeBuildInputs` *is not* spliced:
+These environment variables seem unnecessary because right now hook splicing for rust is broken.  As soon as we fix that, we're going to need these environment variables.  Please leave them until we get the hooks spliced; if they still appear unnecessary after that we can revisit this.
 
-```diff
-diff --git a/pkgs/build-support/rust/build-rust-package/default.nix b/pkgs/build-support/rust/build-rust-package/default.nix
-index b75d429ef598..e2f8ad40f23f 100644
---- a/pkgs/build-support/rust/build-rust-package/default.nix
-+++ b/pkgs/build-support/rust/build-rust-package/default.nix
-@@ -114,7 +114,9 @@ stdenv.mkDerivation ((removeAttrs args [ "depsExtraArgs" "cargoUpdateHook" "carg
-
-   patchRegistryDeps = ./patch-registry-deps;
-
--  nativeBuildInputs = nativeBuildInputs ++ lib.optionals auditable [
-+  nativeBuildInputs =
-+    assert args.pname == "fd" && !(cargoSetupHook?__spliced) -> throw "it is not spliced";
-+    nativeBuildInputs ++ lib.optionals auditable [
-     (buildPackages.cargo-auditable-cargo-wrapper.override {
-       inherit cargo cargo-auditable;
-     })
-```
-
-```
-$ nix-instantiate . -A pkgsMusl.__splicedPackages.fd
-error: it is not spliced
-```
-
-`makeRustPlatform` is a scope, but it isn't using `makeScopeWithSplicing`.
+https://github.com/NixOS/nixpkgs/issues/263019
