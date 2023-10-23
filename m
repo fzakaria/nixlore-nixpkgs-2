@@ -1,29 +1,29 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "MinerSebas" <MinerSebas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotherside: init at 0.9.0
-Date: Thu, 05 Oct 2023 19:05:52 +0000
-Message-ID: <193979.rc1347857328@nixpkgs.nixlore.dev>
-In-Reply-To: <193979.patch.2c755a669cc7@nixpkgs.nixlore.dev>
-References: <193979@nixpkgs.nixlore.dev> <193979.patch.2c755a669cc7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/s3fs-fuse: init
+Date: Mon, 23 Oct 2023 16:48:14 +0000
+Message-ID: <194034.rc1368975082@nixpkgs.nixlore.dev>
+In-Reply-To: <194034.patch.add472cb4e9f@nixpkgs.nixlore.dev>
+References: <194034@nixpkgs.nixlore.dev> <194034.patch.add472cb4e9f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193979#discussion_r1347857328
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194034#discussion_r1368975082
+X-GitHub-Login: MinerSebas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/dotherside/default.nix b/pkgs/development/libraries/dotherside/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "dotherside";
-> +  version = "0.9.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "filcuc";
-> +    repo = "DOtherside";
+> diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+> @@ -791,6 +791,8 @@
+>    ./services/network-filesystems/orangefs/client.nix
+>    ./services/network-filesystems/orangefs/server.nix
+>    ./services/network-filesystems/rsyncd.nix
+> +  ./services/network-filesystems/s3fs-fuse.nix
+> +  ./services/network-filesystems/samba.nix
+>    ./services/network-filesystems/samba-wsdd.nix
+>    ./services/network-filesystems/samba.nix
 
 ```suggestion
-    repo = "dotherside";
+  ./services/network-filesystems/samba-wsdd.nix
+  ./services/network-filesystems/samba.nix
 ```
+You accidentlly added the samba.nix file a second time
