@@ -1,27 +1,24 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] nixosTests.nixos-test-driver: init
-Date: Mon, 23 Oct 2023 17:17:49 +0000
-Message-ID: <157161.rc1369009105@nixpkgs.nixlore.dev>
-In-Reply-To: <157161.patch.773ef3690c2e@nixpkgs.nixlore.dev>
-References: <157161@nixpkgs.nixlore.dev> <157161.patch.773ef3690c2e@nixpkgs.nixlore.dev>
+Date: Mon, 23 Oct 2023 17:19:08 +0000
+Message-ID: <157161.rc1369010401@nixpkgs.nixlore.dev>
+In-Reply-To: <157161.patch.ede6179b901e@nixpkgs.nixlore.dev>
+References: <157161@nixpkgs.nixlore.dev> <157161.patch.ede6179b901e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157161#discussion_r1369009105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157161#discussion_r1369010401
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/nixos-test-driver/default.nix b/nixos/tests/nixos-test-driver/default.nix
-> @@ -0,0 +1,75 @@
-> [...]
-> +  mkTest =
-> +    name:
-> +    { script
-> +    , nodes ? { inherit (machines) basic; }
-> +    , enableOCR ? false
-> +    , skipTypeCheck ? false
-> +    }:
-> +    import ../make-test-python.nix
+> diff --git a/nixos/lib/test-driver/default.nix b/nixos/lib/test-driver/default.nix
+> @@ -41,4 +42,8 @@ python3Packages.buildPythonApplication {
+>      echo -e "\x1b[32m## run black\x1b[0m"
+>      black --check --diff .
+>    '';
+> +
+> +  passthru.tests = {
+> +    inherit (nixosTests.nixos-test-driver) driver;
 
-This could be simplified with [`pkgs.testers.runNixOSTest`](https://nixos.org/manual/nixpkgs/unstable/#tester-runNixOSTest). Also evals faster because it reuses `pkgs`.
+Should we add all of them?
