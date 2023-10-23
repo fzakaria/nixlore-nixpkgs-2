@@ -1,13 +1,13 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] runInMkShell: init
-Date: Mon, 23 Oct 2023 22:16:07 +0000
-Message-ID: <256153.rc1369316635@nixpkgs.nixlore.dev>
+Date: Mon, 23 Oct 2023 22:23:37 +0000
+Message-ID: <256153.rc1369321942@nixpkgs.nixlore.dev>
 In-Reply-To: <256153.rc1359841860@nixpkgs.nixlore.dev>
 References: <256153@nixpkgs.nixlore.dev> <256153.rc1359841860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256153#discussion_r1369316635
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256153#discussion_r1369321942
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +This function will always generate a executable script.
 
-`print-dev-env` dumps a bash `declare -p` after jumping through some hoops. That's hard for other software to ingest, so maybe it should be [dotenv](https://github.com/motdotla/dotenv)? Although dotenv may not actually be easy for shells to parse, paradoxically, because of `"\n"`. I really don't know what's best at this point, and I'm ok to postpone the actual `.env` file.
+I was thinking about using python to dump os.environ as json
