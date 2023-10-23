@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sink-rotate: init at 1.0.4
-Date: Mon, 23 Oct 2023 15:01:49 +0000
-Message-ID: <257997.c1775406947@nixpkgs.nixlore.dev>
-In-Reply-To: <257997@nixpkgs.nixlore.dev>
-References: <257997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] stash: init package and module at 0.22.1
+Date: Mon, 23 Oct 2023 16:17:38 +0000
+Message-ID: <258030.c1775552547@nixpkgs.nixlore.dev>
+In-Reply-To: <258030@nixpkgs.nixlore.dev>
+References: <258030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257997#issuecomment-1775406947
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258030#issuecomment-1775552547
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2798
+Note that there's also #210307 and #173799
