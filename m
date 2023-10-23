@@ -1,30 +1,23 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] runInMkShell: init
-Date: Mon, 23 Oct 2023 17:11:44 +0000
-Message-ID: <256153.rc1369001886@nixpkgs.nixlore.dev>
-In-Reply-To: <256153.rc1359841860@nixpkgs.nixlore.dev>
-References: <256153@nixpkgs.nixlore.dev> <256153.rc1359841860@nixpkgs.nixlore.dev>
+Date: Mon, 23 Oct 2023 18:35:50 +0000
+Message-ID: <256153.rc1369100098@nixpkgs.nixlore.dev>
+In-Reply-To: <256153.rc1359840480@nixpkgs.nixlore.dev>
+References: <256153@nixpkgs.nixlore.dev> <256153.rc1359840480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256153#discussion_r1369001886
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256153#discussion_r1369100098
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/doc/builders/special/runinmkshell.section.md b/doc/builders/special/runinmkshell.section.md
 > @@ -0,0 +1,64 @@
-> [...]
-> + attrset of the arguments for `mkShell` or the list of the packages.
-> +* `prelude`: Code to be pasted just before the script runs the command
-> + passed with the arguments. It has access to the arguments using the
-> + standard variables such as `$@`.
+> +# pkgs.runInMkShell {#sec-pkgs-runInMkShell}
 > +
-> +## Function result {#sec-pkgs-runInMkShell-result}
-> +
-> +This function will always generate a executable script.
+> +`pkgs.runInMkShell` is a function that generates a wrapper script that
+> +receives the command to be run as arguments and then run it inside a special
+> +environment created with [`mkShell`](#sec-pkgs-mkShell).
 
-`writeScriptBin` mostly accomplishes that.
-
-I don't want Nix to impose a requirement that the script must also be source-able or anything, which is why I lean towards having separate files for these purposes.
-For instance we'll probably want to do something like [`setPersonality`](https://github.com/NixOS/nix/blob/3b99c6291377cbd22607896af9dfafa857d2f2dc/src/nix/run.cc#L58) at some point, which seems like it will need a little C wrapper, which would not be natural to also support with the source-able executable pattern.
+I explained a bit about the context of it's creation there.
