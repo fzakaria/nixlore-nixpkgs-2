@@ -1,15 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bugfix/bitcoind-enable
-Date: Mon, 23 Oct 2023 21:44:21 +0000
-Message-ID: <259765.c1776070284@nixpkgs.nixlore.dev>
-In-Reply-To: <259765@nixpkgs.nixlore.dev>
-References: <259765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.aiohttp: 3.8.5 -> 3.8.6
+Date: Mon, 23 Oct 2023 21:57:22 +0000
+Message-ID: <259904.c1776086085@nixpkgs.nixlore.dev>
+In-Reply-To: <259904@nixpkgs.nixlore.dev>
+References: <259904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259765#issuecomment-1776070284
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259904#issuecomment-1776086085
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@1000101 Maybe that could be done in another PR? Removing a maintainer is a simpler change than editing implementation, so it would probably get merged quicker as well.
+I'm a bit worried about what happened to home-assistant, so we'll have to keep an eye on other regressions.
