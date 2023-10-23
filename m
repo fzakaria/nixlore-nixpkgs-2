@@ -1,19 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/29] sourcehut: update all component; lots of fixes
-Date: Sun, 22 Oct 2023 19:41:01 +0000
-Message-ID: <245394.r1691474297@nixpkgs.nixlore.dev>
-In-Reply-To: <245394@nixpkgs.nixlore.dev>
-References: <245394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rust: add isMips64n32 to badPlatforms
+Date: Mon, 23 Oct 2023 08:38:26 +0000
+Message-ID: <245304.merged.1698050306@nixpkgs.nixlore.dev>
+In-Reply-To: <245304@nixpkgs.nixlore.dev>
+References: <245304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245394#pullrequestreview-1691474297
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245304
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-I have not looked at the packages, only a few comments on the module stuff.
-
-It also seems to have a few merge conflicts going on.
+Merged into master as 4fc0e3369810899279f0423699e2604e7088ff76.
