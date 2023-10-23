@@ -1,15 +1,15 @@
-From: "avanderbergh" <avanderbergh@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] shantell-sans: init at 1.008
-Date: Thu, 19 Oct 2023 17:03:32 +0000
-Message-ID: <231059.c1771388543@nixpkgs.nixlore.dev>
-In-Reply-To: <231059@nixpkgs.nixlore.dev>
-References: <231059@nixpkgs.nixlore.dev>
+Subject: Re: neovim/wrapper.nix bug, wrapperArgs applied twice to makeWrapper
+Date: Mon, 23 Oct 2023 00:13:31 +0000
+Message-ID: <231172.c1774242890@nixpkgs.nixlore.dev>
+In-Reply-To: <231172@nixpkgs.nixlore.dev>
+References: <231172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231059#issuecomment-1771388543
-X-GitHub-Login: avanderbergh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231172#issuecomment-1774242890
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello? Can someone approve this? Or shall I just close pull request?
+should be fixed now
