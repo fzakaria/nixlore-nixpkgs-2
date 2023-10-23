@@ -1,17 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_nginxModules.http=5Fproxy=5Fconnect=5Fmodule=5F?= =?utf-8?q?v{24,25}:_new_modules_for_up_t=E2=80=A6?=
-Date: Mon, 23 Oct 2023 11:52:55 +0000
-Message-ID: <257336.r1692344484@nixpkgs.nixlore.dev>
-In-Reply-To: <257336@nixpkgs.nixlore.dev>
-References: <257336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stratovirt: 2.2.0 -> 2.3.0
+Date: Mon, 23 Oct 2023 12:54:47 +0000
+Message-ID: <257319.c1775131230@nixpkgs.nixlore.dev>
+In-Reply-To: <257319@nixpkgs.nixlore.dev>
+References: <257319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257336#pullrequestreview-1692344484
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257319#issuecomment-1775131230
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Great news, the PR got synced upstream: https://gitee.com/openeuler/stratovirt/pulls/1254
 
-Reviewed-by: marsam <marsam@users.noreply.github.com>
+(I emailed one of the authors directly.)
