@@ -1,17 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_23.11_=E2=80=94_Feature_Freeze_&_Release_Blockers?=
-Date: Mon, 23 Oct 2023 15:05:09 +0000
-Message-ID: <259040.c1775414046@nixpkgs.nixlore.dev>
-In-Reply-To: <259040@nixpkgs.nixlore.dev>
-References: <259040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] c2FmZQ: init at 0.4.8
+Date: Mon, 23 Oct 2023 19:30:01 +0000
+Message-ID: <258558.c1775887752@nixpkgs.nixlore.dev>
+In-Reply-To: <258558@nixpkgs.nixlore.dev>
+References: <258558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259040#issuecomment-1775414046
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258558#issuecomment-1775887752
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We need a fix for the regressions around the postgresql 15 bump and ensureUsers.
-
-https://github.com/NixOS/nixpkgs/issues/216989
+I think I am for the most part happy about the module itself, just a few nits lefts: `meta.doc` seems to be missing, and there is a merge conflict.
