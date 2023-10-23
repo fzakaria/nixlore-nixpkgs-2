@@ -1,26 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minimal-bootstrap.coreutils-musl: change pname to not break `nix-env`
-Date: Sun, 22 Oct 2023 16:48:01 +0000
-Message-ID: <259934.c1774141568@nixpkgs.nixlore.dev>
-In-Reply-To: <259934@nixpkgs.nixlore.dev>
-References: <259934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: use libgcc from pkgsHostHost
+Date: Mon, 23 Oct 2023 08:34:41 +0000
+Message-ID: <259964.c1774691554@nixpkgs.nixlore.dev>
+In-Reply-To: <259964@nixpkgs.nixlore.dev>
+References: <259964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259934#issuecomment-1774141568
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259964#issuecomment-1774691554
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wouldn't personally worry to much about nix-env and pname's. It is fundamentally completely broken by design and using python3 is since years absolutely broken.
+@alyssais thank you so much for tracking down this circular dependency!  However breaking the chain by taking libgcc from pkgsHostHost adds considerable additional complexity (which really should be explained in the codebase if we go that route -- as it stands this PR doesn't add anything to the code explaining *why* `libgccHostHost` is used, nor why `pkgsHostHost.libgcc` doesn't fix the recursion).
 
-```
-nix-repl> python38.pname
-"python3"
+Would you consider this alternative fix?  (Note I am still building it to verify that it works):
 
-nix-repl> python39.pname
-"python3"
+- https://github.com/NixOS/nixpkgs/pull/262881
 
-nix-repl> python310.pname
-"python3"
-```
+IMHO the alternative adds no extra complexity, and actually makes `libgcc/default.nix` easier to understand.  I have however added the circularity you discovered as a comment there to warn anybody who thinks of changing it back.  I'm a bit suspicious of the original reasoning for using `pkgsBuildHost` instead of `pkgsBuildBuild`; `glibc` is a pretty fast compile and unless you're starting from `bootstrap-files/musl.nix` it's already built anyways.
