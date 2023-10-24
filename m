@@ -1,17 +1,15 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_23.11_=E2=80=94_Release_Schedule?=
-Date: Mon, 23 Oct 2023 21:16:18 +0000
-Message-ID: <258640.c1776034596@nixpkgs.nixlore.dev>
-In-Reply-To: <258640@nixpkgs.nixlore.dev>
-References: <258640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blink: fix build
+Date: Tue, 24 Oct 2023 06:00:23 +0000
+Message-ID: <258922.merged.1698127223@nixpkgs.nixlore.dev>
+In-Reply-To: <258922@nixpkgs.nixlore.dev>
+References: <258922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258640#issuecomment-1776034596
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258922
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@figsoda  @RaitoBezarius Looking for input on whether it would be appropriate to merge at this point. It's not intentionally breaking but the answer may still be no as there's risk?
-
-https://github.com/NixOS/nixpkgs/pull/259070#issuecomment-1776030017
+Merged into master as cddf3ed1df29c9d0f4e4730cdfe6d0b7614caefb.
