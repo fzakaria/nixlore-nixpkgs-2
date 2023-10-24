@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.glean-parser: 7.2.1 -> 9.0.0
-Date: Tue, 24 Oct 2023 04:05:04 +0000
-Message-ID: <246339.closed.1698120304@nixpkgs.nixlore.dev>
-In-Reply-To: <246339@nixpkgs.nixlore.dev>
-References: <246339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.flake8: 6.0.0 -> 6.1.0
+Date: Tue, 24 Oct 2023 04:06:09 +0000
+Message-ID: <246217.c1776507070@nixpkgs.nixlore.dev>
+In-Reply-To: <246217@nixpkgs.nixlore.dev>
+References: <246217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246217#issuecomment-1776507070
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merge conflict, please rebase.
