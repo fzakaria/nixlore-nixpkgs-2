@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: late-bind xdg-utils if broken
-Date: Sun, 22 Oct 2023 07:23:35 +0000
-Message-ID: <225114.c1774018689@nixpkgs.nixlore.dev>
-In-Reply-To: <225114@nixpkgs.nixlore.dev>
-References: <225114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pybigwig: 0.3.20 -> 0.3.21
+Date: Tue, 24 Oct 2023 04:17:02 +0000
+Message-ID: <225065.closed.1698121022@nixpkgs.nixlore.dev>
+In-Reply-To: <225065@nixpkgs.nixlore.dev>
+References: <225065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225114#issuecomment-1774018689
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225065
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is the last thing preventing chromium from cross-compiling.
+Closed without merging.
