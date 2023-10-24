@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: calc: fails via "nix run nixpkgs#calc"
-Date: Tue, 24 Oct 2023 05:52:33 +0000
-Message-ID: <260051.closed.1698126753@nixpkgs.nixlore.dev>
-In-Reply-To: <260051@nixpkgs.nixlore.dev>
-References: <260051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fastcdr: 1.1.1 -> 2.1.0
+Date: Tue, 24 Oct 2023 16:46:41 +0000
+Message-ID: <260019.c1777631470@nixpkgs.nixlore.dev>
+In-Reply-To: <260019@nixpkgs.nixlore.dev>
+References: <260019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260051
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260019#issuecomment-1777631470
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2807
