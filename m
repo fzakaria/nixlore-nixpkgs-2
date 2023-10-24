@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] writers: add data-centric writers
-Date: Tue, 24 Oct 2023 11:30:10 +0000
-Message-ID: <244835.c1777026963@nixpkgs.nixlore.dev>
+Date: Tue, 24 Oct 2023 12:03:32 +0000
+Message-ID: <244835.c1777074795@nixpkgs.nixlore.dev>
 In-Reply-To: <244835@nixpkgs.nixlore.dev>
 References: <244835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244835#issuecomment-1777026963
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244835#issuecomment-1777074795
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You don't have to read it all to figure out what's relevant, but yeah, maybe I'm putting in too much effort.
+I wanted to fix that but the TODO list was already to long. also I'm not super familiar with pkgs.formats (still wondering why it's in pkgs and not lib?) so it would probably have taken more than 15mins for me. thanks for fixing though
