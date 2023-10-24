@@ -1,17 +1,16 @@
-From: "JulienMalka" <JulienMalka@users.noreply.github.com>
+From: "aykevl" <aykevl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jellyseerr: 1.4.1 -> 1.7.0
-Date: Tue, 24 Oct 2023 21:28:43 +0000
-Message-ID: <259076.r1695917111@nixpkgs.nixlore.dev>
-In-Reply-To: <259076@nixpkgs.nixlore.dev>
-References: <259076@nixpkgs.nixlore.dev>
+Subject: Re: Clang incorrectly includes glibc include dir with `-nostdlibinc`
+Date: Tue, 24 Oct 2023 22:53:42 +0000
+Message-ID: <259397.c1778179357@nixpkgs.nixlore.dev>
+In-Reply-To: <259397@nixpkgs.nixlore.dev>
+References: <259397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259076#pullrequestreview-1695917111
-X-GitHub-Login: JulienMalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259397#issuecomment-1778179357
+X-GitHub-Login: aykevl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: JulienMalka <JulienMalka@users.noreply.github.com>
+@anna328p yes that's my assumption as well.
+I've worked around this for now by using `clang.cc` and specifying the resource directory manually. This works well enough for me.
