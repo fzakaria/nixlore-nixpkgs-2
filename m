@@ -1,12 +1,12 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.urllib3: 1.26.14 -> 2.0.3
-Date: Tue, 24 Oct 2023 04:09:14 +0000
-Message-ID: <241825.closed.1698120554@nixpkgs.nixlore.dev>
-In-Reply-To: <241825@nixpkgs.nixlore.dev>
-References: <241825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.libarchive-c: 4.0 -> 5.0
+Date: Tue, 24 Oct 2023 04:09:31 +0000
+Message-ID: <241606.closed.1698120571@nixpkgs.nixlore.dev>
+In-Reply-To: <241606@nixpkgs.nixlore.dev>
+References: <241606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241606
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
