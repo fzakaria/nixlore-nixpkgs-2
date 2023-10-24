@@ -1,19 +1,15 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/fastnetmon-advanced: init
-Date: Mon, 23 Oct 2023 20:56:00 +0000
-Message-ID: <231065.r1693507146@nixpkgs.nixlore.dev>
-In-Reply-To: <231065@nixpkgs.nixlore.dev>
-References: <231065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.draftjs-exporter: 2.1.7 -> 5.0.0
+Date: Tue, 24 Oct 2023 04:12:29 +0000
+Message-ID: <231396.c1776511424@nixpkgs.nixlore.dev>
+In-Reply-To: <231396@nixpkgs.nixlore.dev>
+References: <231396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231065#pullrequestreview-1693507146
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231396#issuecomment-1776511424
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: Janik-Haag <Janik-Haag@users.noreply.github.com>
+Already on master.
