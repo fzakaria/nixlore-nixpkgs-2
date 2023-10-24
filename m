@@ -1,15 +1,23 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.databricks-sql-connector: 2.4.0 -> 2.9.3
-Date: Tue, 24 Oct 2023 03:59:49 +0000
-Message-ID: <257041.closed.1698119989@nixpkgs.nixlore.dev>
-In-Reply-To: <257041@nixpkgs.nixlore.dev>
-References: <257041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Enable cross-compilation between both Darwin platforms
+Date: Tue, 24 Oct 2023 12:14:38 +0000
+Message-ID: <256590.rc1370065246@nixpkgs.nixlore.dev>
+In-Reply-To: <256590.r1694695561@nixpkgs.nixlore.dev>
+References: <256590@nixpkgs.nixlore.dev> <256590.r1694695561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257041
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256590#discussion_r1370065246
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/os-specific/darwin/apple-source-releases/Csu/default.nix b/pkgs/os-specific/darwin/apple-source-releases/Csu/default.nix
+> @@ -1,7 +1,10 @@
+> -{ lib, appleDerivation', stdenv }:
+> -
+> -appleDerivation' stdenv {
+> +{ lib
+> +, Libsystem
+
+This isn't used and I don't think it serves the same unconditional override purpose?
