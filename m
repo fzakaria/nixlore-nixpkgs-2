@@ -1,27 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] treewide: expunge functions from platforms
-Date: Sun, 22 Oct 2023 23:12:53 +0000
-Message-ID: <238331.rc1367987641@nixpkgs.nixlore.dev>
-In-Reply-To: <238331.rc1367856764@nixpkgs.nixlore.dev>
-References: <238331@nixpkgs.nixlore.dev> <238331.rc1367856764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.preshed: 3.0.8 -> 4.0.0
+Date: Tue, 24 Oct 2023 04:10:39 +0000
+Message-ID: <238141.closed.1698120639@nixpkgs.nixlore.dev>
+In-Reply-To: <238141@nixpkgs.nixlore.dev>
+References: <238141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238331#discussion_r1367987641
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238141
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/default.nix b/lib/systems/default.nix
-> @@ -1,9 +1,60 @@
-> [...]
-> +  emulatorAvailable = platform: pkgs: (selectEmulator platform pkgs) != null;
-> +
-> +  emulator = platform: pkgs:
-> +    if (emulatorAvailable platform pkgs)
-> +    then selectEmulator platform pkgs
-> +    else throw "Don't know how to run ${platform.config} executables.";
-> +
-> + isCompatiblePlaceholder      = _: throw    "2022-05-23: isCompatible has been removed in favor of canExecute, refer to the 22.11 changelog for details";
-
-dd789192703c
+Closed without merging.
