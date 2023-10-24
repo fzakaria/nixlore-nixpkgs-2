@@ -1,17 +1,15 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bugfix/bitcoind-enable
-Date: Mon, 23 Oct 2023 22:23:59 +0000
-Message-ID: <259765.c1776116513@nixpkgs.nixlore.dev>
-In-Reply-To: <259765@nixpkgs.nixlore.dev>
-References: <259765@nixpkgs.nixlore.dev>
+Subject: Re: calc: fails via "nix run nixpkgs#calc"
+Date: Tue, 24 Oct 2023 05:52:33 +0000
+Message-ID: <260051.closed.1698126753@nixpkgs.nixlore.dev>
+In-Reply-To: <260051@nixpkgs.nixlore.dev>
+References: <260051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259765#issuecomment-1776116513
-X-GitHub-Login: 1000101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260051
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @1000101 Maybe that could be done in another PR? Removing a maintainer is a simpler change than editing implementation, so it would probably get merged quicker as well.
-
-Sure, np, but I don't have merge rights, so best I can do is **LGTM** :).
+Closed.
