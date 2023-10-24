@@ -1,23 +1,17 @@
-From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
+From: "CorbanR" <CorbanR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] isabelle: 2022 -> 2023
-Date: Tue, 24 Oct 2023 10:04:12 +0000
-Message-ID: <243497.rc1369917328@nixpkgs.nixlore.dev>
-In-Reply-To: <243497.rc1369357904@nixpkgs.nixlore.dev>
-References: <243497@nixpkgs.nixlore.dev> <243497.rc1369357904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libpulsar: 2.10.2 -> 3.5.0, pythonPackages.pulsar: init at 3.4.1
+Date: Tue, 24 Oct 2023 15:34:13 +0000
+Message-ID: <243288.r1695251362@nixpkgs.nixlore.dev>
+In-Reply-To: <243288@nixpkgs.nixlore.dev>
+References: <243288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243497#discussion_r1369917328
-X-GitHub-Login: jvanbruegge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243288#pullrequestreview-1695251362
+X-GitHub-Login: CorbanR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/logic/isabelle/components/isabelle-linter.nix b/pkgs/applications/science/logic/isabelle/components/isabelle-linter.nix
-> @@ -2,13 +2,13 @@
->  
->  stdenv.mkDerivation rec {
->    pname = "isabelle-linter";
-> -  version = "1.2.1";
-> +  version = "Isabelle${isabelle.version}-v1.0.0";
+Approved.
 
-done
+Reviewed-by: CorbanR <CorbanR@users.noreply.github.com>
