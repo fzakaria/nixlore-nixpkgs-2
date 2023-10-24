@@ -1,15 +1,15 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "kanashimia" <kanashimia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fedifetcher: 5.0.1 -> 7.0.1
-Date: Tue, 24 Oct 2023 18:13:26 +0000
-Message-ID: <259272.c1777773642@nixpkgs.nixlore.dev>
-In-Reply-To: <259272@nixpkgs.nixlore.dev>
-References: <259272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/sway: add enableRealtime option
+Date: Tue, 24 Oct 2023 18:26:15 +0000
+Message-ID: <259066.c1777795853@nixpkgs.nixlore.dev>
+In-Reply-To: <259066@nixpkgs.nixlore.dev>
+References: <259066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259272#issuecomment-1777773642
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259066#issuecomment-1777795853
+X-GitHub-Login: kanashimia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Self merging since this has ~ 0 complexity and has a review from a user of the derivation.)
+@thiagokokada can you please revert this PR? Or at least disable it by default. It doesn't work correctly and breaks pipewire-jack, as it relies on LD_LIBRARY_PATH and with this it is unset, previous PR also broke steam, but now it works for some reason, perhaps something was changed in the bubblewrap usage.
