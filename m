@@ -1,12 +1,12 @@
 From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] runInMkShell: init
-Date: Tue, 24 Oct 2023 00:22:21 +0000
-Message-ID: <256153.rc1369418671@nixpkgs.nixlore.dev>
+Date: Tue, 24 Oct 2023 01:12:17 +0000
+Message-ID: <256153.rc1369439689@nixpkgs.nixlore.dev>
 In-Reply-To: <256153.rc1359841860@nixpkgs.nixlore.dev>
 References: <256153@nixpkgs.nixlore.dev> <256153.rc1359841860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256153#discussion_r1369418671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256153#discussion_r1369439689
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +This function will always generate a executable script.
 
-got it
+That still didn't get multi line values
 
-![image](https://github.com/NixOS/nixpkgs/assets/15693688/fe25542b-5370-4f0e-a9d6-a34fb2a23fbe)
+But this works nice: https://github.com/lucasew/playground/blob/master/shell/dump-env-from-proc
