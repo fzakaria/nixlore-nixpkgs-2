@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustplayer: init at unstable-2022-12-29
-Date: Tue, 17 Oct 2023 12:30:09 +0000
-Message-ID: <204763.merged.1697545809@nixpkgs.nixlore.dev>
-In-Reply-To: <204763@nixpkgs.nixlore.dev>
-References: <204763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onionshare: add missing dependencies
+Date: Tue, 24 Oct 2023 19:03:47 +0000
+Message-ID: <204631.r1695689853@nixpkgs.nixlore.dev>
+In-Reply-To: <204631@nixpkgs.nixlore.dev>
+References: <204631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204763
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204631#pullrequestreview-1695689853
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b08bc0225f72f53122696b3a458e779fbaacfa52.
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
