@@ -1,30 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] lanzaboote-stub: init at 0.3.0
-Date: Tue, 24 Oct 2023 09:41:31 +0000
-Message-ID: <231951.rc1369889540@nixpkgs.nixlore.dev>
+Date: Tue, 24 Oct 2023 13:59:42 +0000
+Message-ID: <231951.c1777272461@nixpkgs.nixlore.dev>
 In-Reply-To: <231951@nixpkgs.nixlore.dev>
 References: <231951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231951#discussion_r1369889540
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231951#issuecomment-1777272461
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
-> @@ -236,10 +265,42 @@ in {
->        '';
->      };
->  
-> +    secureBoot = mkOption {
-> +      default = {};
-> +      type = types.submodule ({ config, ... }: {
-> +        options = {
-> +          enable = mkEnableOption "the Lanzaboote's SecureBoot implementation";
+@RaitoBezarius I very much like the look of this version :). The Nixpkgs code is normal, no funny bootstrapping, and NixOS instantiates the second Nixpkgs. Both are just as I wanted; thanks!
 
-This would complete to ``Whether to enable the Lanzaboote's SecureBoot implementation.`` I am not a native speaker but that sounds odd.
-
-```suggestion
-          enable = mkEnableOption "Lanzaboote's SecureBoot implementation";
-```
+Now let's just do make that GNU config patch ;).
