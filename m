@@ -1,19 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] writers: add data-centric writers
-Date: Tue, 24 Oct 2023 09:22:00 +0000
-Message-ID: <244835.c1776840798@nixpkgs.nixlore.dev>
-In-Reply-To: <244835@nixpkgs.nixlore.dev>
-References: <244835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.pydantic: 1.10.9 -> 2.0.3
+Date: Tue, 24 Oct 2023 10:36:16 +0000
+Message-ID: <244564.c1776953078@nixpkgs.nixlore.dev>
+In-Reply-To: <244564@nixpkgs.nixlore.dev>
+References: <244564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244835#issuecomment-1776840798
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244564#issuecomment-1776953078
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Haven't heard anything in over a week.
-This took 15 minutes, but 15 minutes too much nonetheless.
-- https://github.com/NixOS/nixpkgs/pull/263096
-
-Would have appreciated at least *some* response.
+This approach isn't feasible, as described in https://github.com/NixOS/nixpkgs/pull/244564#issuecomment-1644787817.
