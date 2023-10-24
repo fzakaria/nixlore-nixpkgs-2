@@ -1,15 +1,15 @@
-From: "3JlOy-PYCCKUi" <3JlOy-PYCCKUi@users.noreply.github.com>
+From: "kanashimia" <kanashimia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] protonup-rs: init 0.6.0
-Date: Tue, 24 Oct 2023 19:26:06 +0000
-Message-ID: <259262.r1695712259@nixpkgs.nixlore.dev>
-In-Reply-To: <259262@nixpkgs.nixlore.dev>
-References: <259262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/sway: add enableRealtime option
+Date: Tue, 24 Oct 2023 19:31:57 +0000
+Message-ID: <259066.c1777897574@nixpkgs.nixlore.dev>
+In-Reply-To: <259066@nixpkgs.nixlore.dev>
+References: <259066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259262#pullrequestreview-1695712259
-X-GitHub-Login: 3JlOy-PYCCKUi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259066#issuecomment-1777897574
+X-GitHub-Login: kanashimia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I created PR https://github.com/NixOS/nixpkgs/pull/263206 to revert this, feel free to voice your opinions there.
