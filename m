@@ -1,15 +1,19 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] opentelemetry-collector-contrib: 0.78.0 -> 0.87.0
-Date: Tue, 24 Oct 2023 07:53:40 +0000
-Message-ID: <255969.merged.1698134020@nixpkgs.nixlore.dev>
+Date: Tue, 24 Oct 2023 11:42:04 +0000
+Message-ID: <255969.c1777043813@nixpkgs.nixlore.dev>
 In-Reply-To: <255969@nixpkgs.nixlore.dev>
 References: <255969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255969
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255969#issuecomment-1777043813
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b1fda7cd4ae623a6b697074b26eed6355e3753b8.
+For future reference, this shouldn't have been merged with 3 commits as it's against the commit conventions outlined in CONTRIBUTING.md
+
+https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions
+
+They should have been squashed into the original and become `opentelemetry-collector-contrib: 0.78.0 -> 0.87.0`
