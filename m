@@ -1,27 +1,15 @@
-From: "onemoresuza" <onemoresuza@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sink-rotate: init at 1.0.4
-Date: Mon, 23 Oct 2023 17:39:08 +0000
-Message-ID: <257997.rc1369034767@nixpkgs.nixlore.dev>
-In-Reply-To: <257997.patch.3b1fa1b9af8d@nixpkgs.nixlore.dev>
-References: <257997@nixpkgs.nixlore.dev> <257997.patch.3b1fa1b9af8d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] certmgr: 1.6.4 -> 3.0.3
+Date: Tue, 24 Oct 2023 15:06:01 +0000
+Message-ID: <257935.closed.1698159961@nixpkgs.nixlore.dev>
+In-Reply-To: <257935@nixpkgs.nixlore.dev>
+References: <257935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257997#discussion_r1369034767
-X-GitHub-Login: onemoresuza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257935
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/si/sink-rotate/package.nix b/pkgs/by-name/si/sink-rotate/package.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +
-> +  buildInputs = [ pipewire wireplumber ];
-> +
-> +  meta = with lib; {
-> +    description = ''Command that sets "next" PipeWire audio sink as default'';
-> +    homepage = "https://github.com/mightyiam/sink-rotate";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ mightyiam ];
-
-Could you add both the [mainProgram](https://nixos.org/manual/nixpkgs/stable/#var-meta-mainProgram) and [platforms](https://nixos.org/manual/nixpkgs/stable/#var-meta-platforms) meta attributes?
+Closed without merging.
