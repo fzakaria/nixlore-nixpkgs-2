@@ -1,15 +1,26 @@
-From: "jokatzke" <jokatzke@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.trafilatura: init at 1.6.3
-Date: Tue, 24 Oct 2023 06:37:25 +0000
-Message-ID: <244656.c1776613635@nixpkgs.nixlore.dev>
-In-Reply-To: <244656@nixpkgs.nixlore.dev>
-References: <244656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/monado: init
+Date: Tue, 24 Oct 2023 06:51:06 +0000
+Message-ID: <245005.rc1369696440@nixpkgs.nixlore.dev>
+In-Reply-To: <245005.rc1369355425@nixpkgs.nixlore.dev>
+References: <245005@nixpkgs.nixlore.dev> <245005.rc1369355425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244656#issuecomment-1776613635
-X-GitHub-Login: jokatzke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245005#discussion_r1369696440
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now that a newer version of `charset-normalizer` is in the master branch, I removed my update to its version. This significantly reduced the number of affected packages by this pull request :)
+> diff --git a/nixos/modules/services/hardware/monado.nix b/nixos/modules/services/hardware/monado.nix
+> @@ -0,0 +1,73 @@
+> +{ config
+> +, lib
+> +, pkgs
+> +, ...
+> +}:
+> +let
+> +  inherit (lib.modules) mkIf;
+> +  inherit (lib.options) mkDefault mkEnableOption mkPackageOption;
+
+Rebased on latest master and fixed this. Not sure why it was that way. Might have been me making last minute changes without testing.
