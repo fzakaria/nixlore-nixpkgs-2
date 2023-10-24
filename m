@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python310Packages.flake8: 6.0.0 -> 6.1.0
-Date: Tue, 24 Oct 2023 04:06:09 +0000
-Message-ID: <246217.closed.1698120369@nixpkgs.nixlore.dev>
+Date: Tue, 24 Oct 2023 04:36:13 +0000
+Message-ID: <246217.reopened.1698122173@nixpkgs.nixlore.dev>
 In-Reply-To: <246217@nixpkgs.nixlore.dev>
 References: <246217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
 X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246217
-X-GitHub-Login: wegank
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
