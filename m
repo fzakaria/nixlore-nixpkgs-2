@@ -1,13 +1,13 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] nixosTests.nixos-test-driver: init
-Date: Mon, 23 Oct 2023 17:19:08 +0000
-Message-ID: <157161.rc1369010401@nixpkgs.nixlore.dev>
-In-Reply-To: <157161.patch.ede6179b901e@nixpkgs.nixlore.dev>
-References: <157161@nixpkgs.nixlore.dev> <157161.patch.ede6179b901e@nixpkgs.nixlore.dev>
+Date: Tue, 24 Oct 2023 00:42:53 +0000
+Message-ID: <157161.rc1369427160@nixpkgs.nixlore.dev>
+In-Reply-To: <157161.rc1369010401@nixpkgs.nixlore.dev>
+References: <157161@nixpkgs.nixlore.dev> <157161.rc1369010401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157161#discussion_r1369010401
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157161#discussion_r1369427160
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,9 @@ Content-Transfer-Encoding: 8bit
 > +  passthru.tests = {
 > +    inherit (nixosTests.nixos-test-driver) driver;
 
-Should we add all of them?
+All of them := all of the driver.*
+All of them := nixosTests.nixos-test.driver.* ?
+
+Either case, more tests is always good in my book and the test driver has suffered from several backlashes in the past due to excessively (good I guess) type checking and formatting.
+
+If you suggest me to add all of them, will do so.
