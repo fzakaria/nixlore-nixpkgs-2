@@ -1,29 +1,19 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] runInMkShell: init
-Date: Tue, 24 Oct 2023 01:12:17 +0000
-Message-ID: <256153.rc1369439689@nixpkgs.nixlore.dev>
-In-Reply-To: <256153.rc1359841860@nixpkgs.nixlore.dev>
-References: <256153@nixpkgs.nixlore.dev> <256153.rc1359841860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Update python310Packages.{dask, distributed, awkward, awkward-cpp, dask-awkward, dask-gateway-server}
+Date: Tue, 24 Oct 2023 06:26:21 +0000
+Message-ID: <256140.r1694102606@nixpkgs.nixlore.dev>
+In-Reply-To: <256140@nixpkgs.nixlore.dev>
+References: <256140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256153#discussion_r1369439689
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256140#pullrequestreview-1694102606
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/builders/special/runinmkshell.section.md b/doc/builders/special/runinmkshell.section.md
-> @@ -0,0 +1,64 @@
-> [...]
-> + attrset of the arguments for `mkShell` or the list of the packages.
-> +* `prelude`: Code to be pasted just before the script runs the command
-> + passed with the arguments. It has access to the arguments using the
-> + standard variables such as `$@`.
-> +
-> +## Function result {#sec-pkgs-runInMkShell-result}
-> +
-> +This function will always generate a executable script.
+Approved.
 
-That still didn't get multi line values
+Diff LGTM
 
-But this works nice: https://github.com/lucasew/playground/blob/master/shell/dump-env-from-proc
+Reviewed-by: veprbl <veprbl@users.noreply.github.com>
