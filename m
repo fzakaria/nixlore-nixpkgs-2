@@ -1,15 +1,17 @@
-From: "kanashimia" <kanashimia@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/sway: add enableRealtime option
-Date: Tue, 24 Oct 2023 19:31:57 +0000
-Message-ID: <259066.c1777897574@nixpkgs.nixlore.dev>
-In-Reply-To: <259066@nixpkgs.nixlore.dev>
-References: <259066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jellyseerr: 1.4.1 -> 1.7.0
+Date: Tue, 24 Oct 2023 21:28:43 +0000
+Message-ID: <259076.r1695917111@nixpkgs.nixlore.dev>
+In-Reply-To: <259076@nixpkgs.nixlore.dev>
+References: <259076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259066#issuecomment-1777897574
-X-GitHub-Login: kanashimia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259076#pullrequestreview-1695917111
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I created PR https://github.com/NixOS/nixpkgs/pull/263206 to revert this, feel free to voice your opinions there.
+Approved.
+
+Reviewed-by: JulienMalka <JulienMalka@users.noreply.github.com>
