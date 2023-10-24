@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nitrocli: init at 0.9.0
-Date: Sat, 21 Oct 2023 23:52:43 +0000
-Message-ID: <241785.c1773948021@nixpkgs.nixlore.dev>
-In-Reply-To: <241785@nixpkgs.nixlore.dev>
-References: <241785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.urllib3: 1.26.14 -> 2.0.3
+Date: Tue, 24 Oct 2023 04:09:14 +0000
+Message-ID: <241825.c1776509299@nixpkgs.nixlore.dev>
+In-Reply-To: <241825@nixpkgs.nixlore.dev>
+References: <241825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241785#issuecomment-1773948021
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241825#issuecomment-1776509299
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi there, sorry, I don't own any of those Nitrokey devices.
+Already on master.
