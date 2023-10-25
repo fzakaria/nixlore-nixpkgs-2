@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/mediawiki: add nginx option
-Date: Wed, 25 Oct 2023 07:02:38 +0000
-Message-ID: <255776.rc1371248757@nixpkgs.nixlore.dev>
+Date: Wed, 25 Oct 2023 07:04:06 +0000
+Message-ID: <255776.rc1371250200@nixpkgs.nixlore.dev>
 In-Reply-To: <255776.rc1357809674@nixpkgs.nixlore.dev>
 References: <255776@nixpkgs.nixlore.dev> <255776.rc1357809674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255776#discussion_r1371248757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255776#discussion_r1371250200
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            tryFiles = "$uri =404";
 > +            extraConfig = ''
 
-Can you make a pull request?
+Or if not, how can I test these changes?
