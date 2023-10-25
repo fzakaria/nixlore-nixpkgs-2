@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "DekoDX" <DekoDX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.ufoLib2: 0.14.0 -> 0.16.0
-Date: Tue, 24 Oct 2023 04:10:59 +0000
-Message-ID: <238135.closed.1698120659@nixpkgs.nixlore.dev>
-In-Reply-To: <238135@nixpkgs.nixlore.dev>
-References: <238135@nixpkgs.nixlore.dev>
+Subject: Re: Steam fails to launch on unstable
+Date: Wed, 25 Oct 2023 06:25:56 +0000
+Message-ID: <238101.c1778593963@nixpkgs.nixlore.dev>
+In-Reply-To: <238101@nixpkgs.nixlore.dev>
+References: <238101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238135
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238101#issuecomment-1778593963
+X-GitHub-Login: DekoDX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Don't know if this is a potential fix, but disabling the steam gamescope session had fixed this issue for me
