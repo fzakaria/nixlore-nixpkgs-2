@@ -1,15 +1,17 @@
-From: "nviets" <nviets@users.noreply.github.com>
+From: "the-furry-hubofeverything" <the-furry-hubofeverything@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: xgboost 2.0.0 fails on darwin
-Date: Wed, 25 Oct 2023 04:59:24 +0000
-Message-ID: <257752.c1778515635@nixpkgs.nixlore.dev>
-In-Reply-To: <257752@nixpkgs.nixlore.dev>
-References: <257752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] blender: implement multiple versions, move to fetchFromGitea
+Date: Wed, 25 Oct 2023 22:24:02 +0000
+Message-ID: <257780.c1780140018@nixpkgs.nixlore.dev>
+In-Reply-To: <257780@nixpkgs.nixlore.dev>
+References: <257780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257752#issuecomment-1778515635
-X-GitHub-Login: nviets
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257780#issuecomment-1780140018
+X-GitHub-Login: the-furry-hubofeverything
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This did the trick. Thanks @hcho3. I am updating in nixpkgs: https://github.com/NixOS/nixpkgs/pull/260985
+> @cillianderoiste @veprbl ready for review I think
+
+Boop!
