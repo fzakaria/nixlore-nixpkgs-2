@@ -1,13 +1,13 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] `lib.fileset.difference`: init
-Date: Wed, 25 Oct 2023 19:16:58 +0000
-Message-ID: <259065.rc1372222114@nixpkgs.nixlore.dev>
+Date: Wed, 25 Oct 2023 20:26:53 +0000
+Message-ID: <259065.rc1372289898@nixpkgs.nixlore.dev>
 In-Reply-To: <259065.rc1369885196@nixpkgs.nixlore.dev>
 References: <259065@nixpkgs.nixlore.dev> <259065.rc1369885196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259065#discussion_r1372222114
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259065#discussion_r1372289898
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +
 > +      # The filesetTree's need to have the same base path in order to be able to compute the difference between them.
 
-I was thinking of entirely unrelated trees, such as when one is an absolute path, but the other is a `fetchGit` lazy tree.
+Ah yeah, it will error for different filesystem roots, there's a comment on this in the comments for `_difference`:
 
-Rejecting `difference /foo /bar` seems excessive, I agree.
+```
+# The filesets must already be coerced and validated to be in the same filesystem root.
+```
+
+The public `difference` function passes its arguments through `_coerceMany`, which checks against this, before calling the internal one.
