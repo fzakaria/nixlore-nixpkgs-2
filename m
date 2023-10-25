@@ -1,35 +1,38 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "ToxicFrog" <ToxicFrog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mastodon: sync nginx configuration with upstream's recommendation
-Date: Sat, 21 Oct 2023 11:13:22 +0000
-Message-ID: <198130.c1773759095@nixpkgs.nixlore.dev>
-In-Reply-To: <198130@nixpkgs.nixlore.dev>
-References: <198130@nixpkgs.nixlore.dev>
+Subject: Re: nixos: losing network after "big" nixos-rebuild switch
+Date: Wed, 25 Oct 2023 20:44:56 +0000
+Message-ID: <198267.c1780026553@nixpkgs.nixlore.dev>
+In-Reply-To: <198267@nixpkgs.nixlore.dev>
+References: <198267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198130#issuecomment-1773759095
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198267#issuecomment-1780026553
+X-GitHub-Login: ToxicFrog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased PR.
-Update nginx configuration:
-```diff
-diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
-index 52a2708bde64..f5756b339396 100644
---- a/nixos/modules/services/web-apps/mastodon.nix
-+++ b/nixos/modules/services/web-apps/mastodon.nix
-@@ -789,6 +789,9 @@ in {
-       upstreams = {
-         "backend-mastodon-streaming" = {
-           servers = { ${if cfg.enableUnixSocket then "unix:/run/mastodon-streaming/streaming.socket" else "127.0.0.1:${toString cfg.streamingPort}"} = { fail_timeout = "0"; }; };
-+          extraConfig = ''
-+            least_conn;
-+          '';
-         };
-         "backend-mastodon-web" = {
-           servers = { ${if cfg.enableUnixSocket then "unix:/run/mastodon-web/web.socket" else "127.0.0.1:${toString cfg.webPort}"} = { fail_timeout = "0"; }; };
+Upon further testing, this does not work reliably; to actually get it to work you sometimes need to `dhcpcd -n br0` after the rebuild.
 
+~~Explicitly telling it to enable dhcp on the interface (not just listing it as the man page says) *seems to* work, so far:~~
+```
+networking.dhcpcd.extraConfig = ''
+       interface br0
+       dhcp
+       dhcp6
+       ipv4
+       ipv6
+
+'';
 ```
 
-cc @erictapen
+~~Along with making sure that dhcpcd doesn't start until after br0 is created:~~
+```
+  systemd.services.dhcpcd.after = [ "br0-netdev.service" ];
+```
+
+~~but we'll see if that remains working long-term.~~
+
+Update: I've been doing a lot of big updates, which means lots of testing this, which means I can now say this doesn't work reliably either.
+
+Explicitly telling dhcpcd about the bridge with `dhcpcd -n br0` doesn't work either. `systemctl restart network-setup` still does, though.
