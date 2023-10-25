@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "viperML" <viperML@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] owncloud-client: 4.2.0 -> 5.0.0
-Date: Tue, 24 Oct 2023 23:02:47 +0000
-Message-ID: <259634.r1696042627@nixpkgs.nixlore.dev>
-In-Reply-To: <259634@nixpkgs.nixlore.dev>
-References: <259634@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: COSMIC Desktop Environment
+Date: Wed, 25 Oct 2023 06:14:32 +0000
+Message-ID: <259641.c1778582669@nixpkgs.nixlore.dev>
+In-Reply-To: <259641@nixpkgs.nixlore.dev>
+References: <259641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259634#pullrequestreview-1696042627
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259641#issuecomment-1778582669
+X-GitHub-Login: viperML
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Looking forward to a matrix channel to cooperate the effort. I would be intersted in contributing to the packages or module(s).
