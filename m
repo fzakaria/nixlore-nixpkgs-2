@@ -1,17 +1,15 @@
-From: "zeuner" <zeuner@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tensorflow: 2.11.1 -> 2.13.0
-Date: Tue, 24 Oct 2023 13:57:02 +0000
-Message-ID: <255998.c1777264755@nixpkgs.nixlore.dev>
-In-Reply-To: <255998@nixpkgs.nixlore.dev>
-References: <255998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] opentelemetry-collector-contrib: 0.78.0 -> 0.87.0
+Date: Wed, 25 Oct 2023 04:55:07 +0000
+Message-ID: <255969.c1778512249@nixpkgs.nixlore.dev>
+In-Reply-To: <255969@nixpkgs.nixlore.dev>
+References: <255969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255998#issuecomment-1777264755
-X-GitHub-Login: zeuner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255969#issuecomment-1778512249
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why is the package called libtensorflow now, and not python311Packages.tensorflow?
-
-AFAIK, both `libtensorflow`, `python311Packages.tensorflow` (and others) are affected. But I can change the message if it helps.
+Apologies my bad.
