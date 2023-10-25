@@ -1,17 +1,16 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] stdenv: remove assumption of exactly two cross stages
-Date: Wed, 25 Oct 2023 19:46:47 +0000
-Message-ID: <251299.c1779946024@nixpkgs.nixlore.dev>
-In-Reply-To: <251299@nixpkgs.nixlore.dev>
-References: <251299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rnote: 0.7.1 -> 0.8.0
+Date: Wed, 25 Oct 2023 22:13:04 +0000
+Message-ID: <251391.c1780129305@nixpkgs.nixlore.dev>
+In-Reply-To: <251391@nixpkgs.nixlore.dev>
+References: <251391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251299#issuecomment-1779946024
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251391#issuecomment-1780129305
+X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> which will allow to eliminate all the `libcCrossChooser` and simply reuse `pkgs/stdenv/linux/default.nix` instead.
-
-This is not describing this PR, but this actually sounds quite bad to me. The `linux` bootstrap is totally overfit to GCC, and the current cross bootstrapping works with LLVM or GCC.
+rnote [0.9.0](https://github.com/flxzt/rnote/releases/tag/v0.9.0) is now already available :)
+Edit: cario got separated from the gnome 45 update: https://github.com/NixOS/nixpkgs/pull/257301 and seems already merged into staging, so it should be on master in the near future
