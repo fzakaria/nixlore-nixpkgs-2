@@ -1,17 +1,15 @@
-From: "the-furry-hubofeverything" <the-furry-hubofeverything@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] blender: implement multiple versions, move to fetchFromGitea
-Date: Wed, 25 Oct 2023 22:24:02 +0000
-Message-ID: <257780.c1780140018@nixpkgs.nixlore.dev>
-In-Reply-To: <257780@nixpkgs.nixlore.dev>
-References: <257780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: 23.1.7 -> 23.2.1
+Date: Wed, 25 Oct 2023 22:31:56 +0000
+Message-ID: <258017.c1780147223@nixpkgs.nixlore.dev>
+In-Reply-To: <258017@nixpkgs.nixlore.dev>
+References: <258017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257780#issuecomment-1780140018
-X-GitHub-Login: the-furry-hubofeverything
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258017#issuecomment-1780147223
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @cillianderoiste @veprbl ready for review I think
-
-Boop!
+Might as well start looking into [23.3.0-rc1](https://lists.freedesktop.org/archives/mesa-dev/2023-October/226071.html). I'm not too convinced that we'll ever see a 23.2.2.
