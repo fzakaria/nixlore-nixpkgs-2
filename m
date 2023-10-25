@@ -1,12 +1,12 @@
 From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] wordlists: init
-Date: Wed, 25 Oct 2023 12:40:22 +0000
-Message-ID: <260240.rc1371691218@nixpkgs.nixlore.dev>
+Date: Wed, 25 Oct 2023 12:43:07 +0000
+Message-ID: <260240.rc1371700201@nixpkgs.nixlore.dev>
 In-Reply-To: <260240.patch.f32c2fd32c18@nixpkgs.nixlore.dev>
 References: <260240@nixpkgs.nixlore.dev> <260240.patch.f32c2fd32c18@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260240#discussion_r1371691218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260240#discussion_r1371700201
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,16 +14,17 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/ro/rockyou/package.nix b/pkgs/by-name/ro/rockyou/package.nix
 > @@ -0,0 +1,35 @@
-> [...]
-> +  installPhase = ''
-> +    install -m 444 -D rockyou.txt $out/share/wordlists/rockyou.txt
-> +  '';
+> +{ lib
+> +, fetchFromGitLab
+> +, stdenvNoCC
+> +}:
 > +
-> +  meta = with lib; {
-> +    description = "A famous wordlist often used for brute force attacks";
-> +    homepage = "https://www.kali.org/tools/wordlists/";
-> +    license = "unknown";
+> +stdenvNoCC.mkDerivation rec {
+> +  pname = "rockyou";
+> +  version = "unstable-2023-05-12";
 
-Lol, never thought about that. Maybe we could [follow the footsteps of IEEE, and license it under Creative Commons BY](https://ieee-dataport.org/documents/rockyou)?
+I do see the point in making rockyou its own package due to it's fame. But the wordlist itself hasn't really been updated, and probably will never be (it says last modified 10 years ago in the repo). When you modify it, it just becomes "rockyou with xyz modifications".
 
-There's also [an interesting thread about it in the debian legal mailing lists](https://lists.debian.org/debian-legal/2016/09/msg00033.html)
+I don't see why we would need to source it from kali when it's already included in `SecLists`. Sure, you might not want to download all wordlists just to use rockyou,  but then it sounds like a better solution to split the derivation into different outputs. Maybe with some kind of package alias?
+
+What do you think?
