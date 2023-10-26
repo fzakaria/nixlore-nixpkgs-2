@@ -1,25 +1,37 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "999eagle" <999eagle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] space-station-14-launcher: 0.22.1 -> 0.24.0
-Date: Thu, 26 Oct 2023 10:27:21 +0000
-Message-ID: <260868.c1780844732@nixpkgs.nixlore.dev>
-In-Reply-To: <260868@nixpkgs.nixlore.dev>
-References: <260868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] viber: 16.1.0.37 -> 21.0.0.1
+Date: Thu, 26 Oct 2023 10:40:19 +0000
+Message-ID: <260580.rc1372954224@nixpkgs.nixlore.dev>
+In-Reply-To: <260580.patch.5fcb710206d0@nixpkgs.nixlore.dev>
+References: <260580@nixpkgs.nixlore.dev> <260580.patch.5fcb710206d0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260868#issuecomment-1780844732
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260580#discussion_r1372954224
+X-GitHub-Login: 999eagle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/applications/networking/instant-messengers/viber/default.nix b/pkgs/applications/networking/instant-messengers/viber/default.nix
+> @@ -1,111 +1,167 @@
+> [...]
+> +            (callPackage unwrappedPackage { })
+> +            # needed because of hard-coded lookup to /usr/share/X11/xkb
+> +            xorg.xkeyboardconfig
+> +            # needed because of hard-coded lookup to /usr/share/fonts
+> +            open-fonts
+> +            # needed for xdg-mime - improves startup time
+> +            xdg-utils
+> +          ];
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-23.05
-git worktree add -d .worktree/backport-260868-to-release-23.05 origin/release-23.05
-cd .worktree/backport-260868-to-release-23.05
-git checkout -b backport-260868-to-release-23.05
-ancref=$(git merge-base 39dee48a5c56aaf3b11c6a050d3347555960e1c1 dd8a65bb797c23e339720408ac7c5069f2cd5e8e)
-git cherry-pick -x $ancref..dd8a65bb797c23e339720408ac7c5069f2cd5e8e
+```suggestion
+        targetPkgs = [
+          (callPackage ./unwrapped.nix { })
+          # needed because of hard-coded lookup to /usr/share/X11/xkb
+          xorg.xkeyboardconfig
+          # needed because of hard-coded lookup to /usr/share/fonts
+          open-fonts
+          # needed for xdg-mime - improves startup time
+          xdg-utils
+        ];
 ```
