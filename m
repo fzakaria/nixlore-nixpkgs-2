@@ -1,23 +1,19 @@
-From: "JulienMalka" <JulienMalka@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/clevis: init & support for zfs, bcachefs and luks
-Date: Thu, 26 Oct 2023 19:49:14 +0000
-Message-ID: <257525.rc1373741850@nixpkgs.nixlore.dev>
-In-Reply-To: <257525.rc1373662866@nixpkgs.nixlore.dev>
-References: <257525@nixpkgs.nixlore.dev> <257525.rc1373662866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jdupes: 1.21.0 -> 1.27.3
+Date: Thu, 26 Oct 2023 20:16:47 +0000
+Message-ID: <257295.r1700575852@nixpkgs.nixlore.dev>
+In-Reply-To: <257295@nixpkgs.nixlore.dev>
+References: <257295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257525#discussion_r1373741850
-X-GitHub-Login: JulienMalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257295#pullrequestreview-1700575852
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
-> @@ -153,6 +156,10 @@ let
->            poolImported "${pool}" || poolImport "${pool}"  # Try one last time, e.g. to import a degraded pool.
->          fi
->          if poolImported "${pool}"; then
-> +        ${let cmd = concatMapStringsSep "\n" (elem: "clevis decrypt < /etc/clevis/${elem}.jwe | zfs load-key ${elem}") (filter (p: (elemAt (splitString "/" p) 0) == pool) clevisDatasets); in
-> +            optionalString (elem pool (map (e: elemAt (splitString "/" e) 0) clevisDatasets)) (optionalString (cmd != "") (cmd + " || "))}
+Approved.
 
-Agreed
+LGTM
+
+Reviewed-by: romildo <romildo@users.noreply.github.com>
