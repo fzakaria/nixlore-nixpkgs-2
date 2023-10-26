@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv.mkDerivation: Reject MD5 in outputHash
-Date: Thu, 26 Oct 2023 12:54:37 +0000
-Message-ID: <255150.merged.1698324877@nixpkgs.nixlore.dev>
-In-Reply-To: <255150@nixpkgs.nixlore.dev>
-References: <255150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] segger-jlink: init at 794a, nrfconnect: init at 4.3.0, nrf-command-line-tools: init at 10.23.2
+Date: Thu, 26 Oct 2023 14:37:32 +0000
+Message-ID: <255185.c1781261848@nixpkgs.nixlore.dev>
+In-Reply-To: <255185@nixpkgs.nixlore.dev>
+References: <255185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255150
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255185#issuecomment-1781261848
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d8bb0bda47dbe7fb569c6b4c6d46d349baae6e5d.
+@StarGate01 Are you still working on this? I'm waiting for this package.
