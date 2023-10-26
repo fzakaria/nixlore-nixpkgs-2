@@ -1,19 +1,27 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jdupes: 1.21.0 -> 1.27.3
-Date: Thu, 26 Oct 2023 20:16:47 +0000
-Message-ID: <257295.r1700575852@nixpkgs.nixlore.dev>
-In-Reply-To: <257295@nixpkgs.nixlore.dev>
-References: <257295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sqids: init at 0.3.0
+Date: Thu, 26 Oct 2023 21:09:35 +0000
+Message-ID: <257352.rc1373817916@nixpkgs.nixlore.dev>
+In-Reply-To: <257352.rc1349434738@nixpkgs.nixlore.dev>
+References: <257352@nixpkgs.nixlore.dev> <257352.rc1349434738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257295#pullrequestreview-1700575852
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257352#discussion_r1373817916
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/sqids/default.nix b/pkgs/development/python-modules/sqids/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    setuptools-scm
+> +  ];
+> +
+> +  doCheck = true;
+> +
 
-LGTM
-
-Reviewed-by: romildo <romildo@users.noreply.github.com>
+Fixed in #263651.
