@@ -1,15 +1,15 @@
-From: "patryk4815" <patryk4815@users.noreply.github.com>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixStatic broken on aarch64-linux
-Date: Mon, 16 Oct 2023 19:27:25 +0000
-Message-ID: <209834.closed.1697484445@nixpkgs.nixlore.dev>
-In-Reply-To: <209834@nixpkgs.nixlore.dev>
-References: <209834@nixpkgs.nixlore.dev>
+Subject: Re: cardinal: Cannot save or export patch
+Date: Thu, 26 Oct 2023 11:46:34 +0000
+Message-ID: <209754.c1780954808@nixpkgs.nixlore.dev>
+In-Reply-To: <209754@nixpkgs.nixlore.dev>
+References: <209754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209834
-X-GitHub-Login: patryk4815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209754#issuecomment-1780954808
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Heads up: #263570
