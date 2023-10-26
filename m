@@ -1,17 +1,20 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: 23.1.7 -> 23.2.1
-Date: Thu, 26 Oct 2023 08:30:43 +0000
-Message-ID: <258017.c1780653791@nixpkgs.nixlore.dev>
-In-Reply-To: <258017@nixpkgs.nixlore.dev>
-References: <258017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ollama: 0.0.17 -> 0.1.7
+Date: Thu, 26 Oct 2023 09:36:06 +0000
+Message-ID: <257760.c1780760249@nixpkgs.nixlore.dev>
+In-Reply-To: <257760@nixpkgs.nixlore.dev>
+References: <257760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258017#issuecomment-1780653791
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257760#issuecomment-1780760249
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes.  We have backported patch bumps, but not larger updates.  I was already thinking that I'd like to have 23.2 in NixOS 23.11.  At this point I'm still hoping for upstream release within a few days.
+Result of `nixpkgs-review pr 257760` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-EDIT: I suspect it was originally planned for yesterday: https://gitlab.freedesktop.org/mesa/mesa/-/commit/0af5a5e428309b5ddd35b516a421482ffa5e8239
+  2 packages built:
+
+- llama-cpp
+- ollama
