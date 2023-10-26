@@ -1,15 +1,27 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] localsend: 1.11.1 -> 1.12.0, build from source
-Date: Thu, 26 Oct 2023 10:49:11 +0000
-Message-ID: <259901.c1780876848@nixpkgs.nixlore.dev>
-In-Reply-To: <259901@nixpkgs.nixlore.dev>
-References: <259901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] circt: add shared libs
+Date: Thu, 26 Oct 2023 12:46:31 +0000
+Message-ID: <259725.rc1373112941@nixpkgs.nixlore.dev>
+In-Reply-To: <259725.rc1371815291@nixpkgs.nixlore.dev>
+References: <259725@nixpkgs.nixlore.dev> <259725.rc1371815291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259901#issuecomment-1780876848
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259725#discussion_r1373112941
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[1.12.0](https://github.com/localsend/localsend/releases/tag/v1.12.0) is out meanwhile
+> diff --git a/pkgs/development/compilers/circt/default.nix b/pkgs/development/compilers/circt/default.nix
+> @@ -60,13 +61,17 @@ stdenv.mkDerivation rec {
+> [...]
+> -    runHook postInstall
+> +  # Only keep circt-related binaries in $bin/bin
+> +  # Also note that bin/llvm-config may contain $dev string in its content, causing cycle references between $bin and $dev
+> +  postInstall = ''
+> +    mkdir -p $dev/bin bin-backup
+> +    mv $bin/bin/{fir,hls}tool $bin/bin/circt-* bin-backup
+> +    mv $bin/bin/* $dev/bin
+> +    mv bin-backup/* $bin/bin
+
+You can look at `pkgs/build-support/setup-hooks/multiple-outputs.sh` and grep for in-tree uses.
