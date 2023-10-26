@@ -1,27 +1,25 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] c2FmZQ: init at 0.4.8
-Date: Thu, 26 Oct 2023 10:00:56 +0000
-Message-ID: <258558.rc1372909475@nixpkgs.nixlore.dev>
-In-Reply-To: <258558.rc1372477997@nixpkgs.nixlore.dev>
-References: <258558@nixpkgs.nixlore.dev> <258558.rc1372477997@nixpkgs.nixlore.dev>
+Date: Thu, 26 Oct 2023 10:04:03 +0000
+Message-ID: <258558.c1780806263@nixpkgs.nixlore.dev>
+In-Reply-To: <258558@nixpkgs.nixlore.dev>
+References: <258558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258558#discussion_r1372909475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258558#issuecomment-1780806263
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/c2FmZQ-server.nix b/nixos/modules/services/web-apps/c2FmZQ-server.nix
-> @@ -0,0 +1,138 @@
-> [...]
-> +    systemd.services.c2FmZQ-server = {
-> +      description = "c2FmZQ is an application that can securely encrypt, store, and share files, including but not limited to pictures and videos.";
-> +      documentation = [ "https://github.com/c2FmZQ/c2FmZQ" ];
-> +      wantedBy = [ "multi-user.target" ];
-> +      after = [ "network.target" "network-online.target" ];
-> +
-> +      serviceConfig = {
-> +        ExecStart = "${cfg.package}/bin/c2FmZQ-server " + argsFormat.generate "c2FmZQ-server" cfg.settings;
+9hp71n helpfully pointed out on matrix that these paths have uppercase letters in them
+```
+nixos/modules/services/web-apps/c2FmZQ-server.md
+nixos/modules/services/web-apps/c2FmZQ-server.nix
+nixos/tests/c2FmZQ.nix
+pkgs/by-name/c2/c2FmZQ/package.nix
+```
 
-I believe `mainProgram` is set to `c2FmZQ-client`
+https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#file-naming-and-organisation:
+
+> Names of files and directories should be in lowercase, with dashes between words — not in camel case. For instance, it should be all-packages.nix, not allPackages.nix or AllPackages.nix.
