@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rsgain: init at 3.4
-Date: Wed, 25 Oct 2023 09:15:11 +0000
-Message-ID: <220842.c1778847209@nixpkgs.nixlore.dev>
-In-Reply-To: <220842@nixpkgs.nixlore.dev>
-References: <220842@nixpkgs.nixlore.dev>
+Subject: Re: cardinal: Communication error with the JACK server
+Date: Thu, 26 Oct 2023 11:45:48 +0000
+Message-ID: <220890.c1780953816@nixpkgs.nixlore.dev>
+In-Reply-To: <220890@nixpkgs.nixlore.dev>
+References: <220890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220842#issuecomment-1778847209
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220890#issuecomment-1780953816
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2810
+heads up: #263570
