@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] blender: implement multiple versions, move to fetchFromGitea
-Date: Thu, 26 Oct 2023 08:23:30 +0000
-Message-ID: <257780.rc1372778553@nixpkgs.nixlore.dev>
-In-Reply-To: <257780.rc1348611930@nixpkgs.nixlore.dev>
-References: <257780@nixpkgs.nixlore.dev> <257780.rc1348611930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libffi: remove --disable-exec-static-tramp flag
+Date: Thu, 26 Oct 2023 08:24:00 +0000
+Message-ID: <257742.c1780643209@nixpkgs.nixlore.dev>
+In-Reply-To: <257742@nixpkgs.nixlore.dev>
+References: <257742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257780#discussion_r1372778553
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257742#issuecomment-1780643209
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/blender/derivation.nix b/pkgs/applications/misc/blender/derivation.nix
-> @@ -0,0 +1,268 @@
-> [...]
-> +    for program in $out/bin/blender $out/bin/.blender-wrapped; do
-> +      isELF "$program" || continue
-> +      addOpenGLRunpath "$program"
-> +    done
-> +  '';
-> +
-> +  passthru = {
-> +    inherit python isLTS pythonPackages withPackages;
+The way I read it 9.0 is also OK.  9.0.2 is what we have and the upstream PR claims that it's fixed in there.
 
-Do we need python and python.pkgs here? Wouldn't one be enough and reduce the room for errors?
+EDIT: asking/notifying https://matrix.to/#/#haskell:nixos.org
