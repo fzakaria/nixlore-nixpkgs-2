@@ -1,31 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "returntoreality" <returntoreality@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] blender: implement multiple versions, move to fetchFromGitea
-Date: Thu, 26 Oct 2023 08:18:19 +0000
-Message-ID: <257780.rc1372771930@nixpkgs.nixlore.dev>
-In-Reply-To: <257780@nixpkgs.nixlore.dev>
-References: <257780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: 23.1.7 -> 23.2.1
+Date: Thu, 26 Oct 2023 08:18:32 +0000
+Message-ID: <258017.c1780634864@nixpkgs.nixlore.dev>
+In-Reply-To: <258017@nixpkgs.nixlore.dev>
+References: <258017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257780#discussion_r1372771930
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258017#issuecomment-1780634864
+X-GitHub-Login: returntoreality
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/blender/derivation.nix b/pkgs/applications/misc/blender/derivation.nix
-> @@ -0,0 +1,280 @@
-> [...]
-> +  blender-addons = fetchFromGitea {
-> +    domain = "projects.blender.org";
-> +    owner = "blender";
-> +    repo = "blender-addons";
-> +    rev = "v${version}";
-> +    hash = hashes.addons;
-> +
-> +    postFetch = "patch -p3 -d $out < ${./draco-p2.patch}";
-
-```suggestion
-    postFetch = ''
-      patch -p3 -d $out < ${./draco-p2.patch}
-    '';
-```
+I think updating to mesa 23.2 would be useful, since it would then be included in nixos 23.11, the final release of mesa 23.3 is probably after the nixos 23.11 release and I don't think mesa is something that would be eligible for backporting.
