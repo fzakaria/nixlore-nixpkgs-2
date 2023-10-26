@@ -1,15 +1,30 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "nviets" <nviets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ell: 0.58 -> 0.59
-Date: Thu, 26 Oct 2023 02:06:29 +0000
-Message-ID: <260857.merged.1698285989@nixpkgs.nixlore.dev>
-In-Reply-To: <260857@nixpkgs.nixlore.dev>
-References: <260857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xgboost: 2.0.0 -> 2.0.1
+Date: Thu, 26 Oct 2023 04:02:17 +0000
+Message-ID: <260985.c1780379594@nixpkgs.nixlore.dev>
+In-Reply-To: <260985@nixpkgs.nixlore.dev>
+References: <260985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260857
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260985#issuecomment-1780379594
+X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as e1471f6c3d4766c39e6e4da16dca22dbbcc1549e.
+Result of `nixpkgs-review pr 260985` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  12 packages built:
+
+- haskellPackages.xgboost-haskell
+- haskellPackages.xgboost-haskell.doc
+- python310Packages.shap
+- python310Packages.shap.dist
+- python310Packages.xgboost
+- python310Packages.xgboost.dist
+- python311Packages.shap
+- python311Packages.shap.dist
+- python311Packages.xgboost
+- python311Packages.xgboost.dist
+- xgboost
+- xgboostWithCuda
