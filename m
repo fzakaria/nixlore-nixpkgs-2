@@ -1,19 +1,17 @@
-From: "pvgoran" <pvgoran@users.noreply.github.com>
+From: "Mikilio" <Mikilio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onagre: fix add dependencies and wrap binary
-Date: Wed, 25 Oct 2023 07:23:18 +0000
-Message-ID: <235072.c1778666582@nixpkgs.nixlore.dev>
-In-Reply-To: <235072@nixpkgs.nixlore.dev>
-References: <235072@nixpkgs.nixlore.dev>
+Subject: Re: Add a way to declaratively install LibreOffice extensions
+Date: Thu, 26 Oct 2023 18:31:26 +0000
+Message-ID: <235416.c1781644893@nixpkgs.nixlore.dev>
+In-Reply-To: <235416@nixpkgs.nixlore.dev>
+References: <235416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235072#issuecomment-1778666582
-X-GitHub-Login: pvgoran
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235416#issuecomment-1781644893
+X-GitHub-Login: Mikilio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I built this PR with `nixpkgs-review pr 235072`, now Onagre runs for me under XFCE on a KVM virtual machine.
+Small correction: I wasn't looking for a global solution in nixos or anything. I just wanted a more convenient way to add plugins. So basically something more convenient than overriding postInstall to copy those zip-archives into `$out/share/libreoffice/share/config`. 
 
-It doesn't show any output, though. When compositing is enabled in Settings => Window Manager Tweaks => Compositor, it shows nothing at all. When compositing is disabled, it shows a black rectangle.
-
-Nevertheless, it kind of works. The task bar shows the "onagre" window. I can type `mousepad`, and Onagre starts Mousepad.
+Regarding purity: Yes, the plugins should be verified against a hash before being placed in the built derivation. However I have no idea of the specifics of the libreoffice ecosystem.
