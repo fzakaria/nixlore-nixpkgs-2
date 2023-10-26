@@ -1,19 +1,17 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "majiru" <majiru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] runelite: 2.5.0 -> 2.6.9, build jar from source
-Date: Wed, 25 Oct 2023 23:46:15 +0000
-Message-ID: <254634.r1698447898@nixpkgs.nixlore.dev>
+Date: Thu, 26 Oct 2023 00:08:11 +0000
+Message-ID: <254634.c1780221602@nixpkgs.nixlore.dev>
 In-Reply-To: <254634@nixpkgs.nixlore.dev>
 References: <254634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254634#pullrequestreview-1698447898
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254634#issuecomment-1780221602
+X-GitHub-Login: majiru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Have not tested, but LGTM if it works.
 
-Have not tested, but LGTM if it works.
-
-Reviewed-by: rhendric <rhendric@users.noreply.github.com>
+I have tested logging in and double checked that the GPU plugin functions as intended.
