@@ -1,15 +1,29 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] python3Packages.python3-saml: skip (more) tests with expired test data
-Date: Thu, 26 Oct 2023 13:18:55 +0000
-Message-ID: <251778.c1781109587@nixpkgs.nixlore.dev>
-In-Reply-To: <251778@nixpkgs.nixlore.dev>
-References: <251778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devpod: init at 0.4.1
+Date: Thu, 26 Oct 2023 15:44:46 +0000
+Message-ID: <251858.rc1373384683@nixpkgs.nixlore.dev>
+In-Reply-To: <251858.patch.4f2a79293fdc@nixpkgs.nixlore.dev>
+References: <251858@nixpkgs.nixlore.dev> <251858.patch.4f2a79293fdc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251778#issuecomment-1781109587
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251858#discussion_r1373384683
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Was in PR #260527
+> diff --git a/pkgs/development/tools/devpod/default.nix b/pkgs/development/tools/devpod/default.nix
+> @@ -0,0 +1,185 @@
+> [...]
+> +    maintainers = with maintainers; [ maxbrunet ];
+> +  };
+> +in
+> +rec {
+> +  cli = buildGoModule {
+> +    inherit version src pname meta;
+> +
+> +    vendorSha256 = null;
+
+```suggestion
+    vendorHash = null;
+```
