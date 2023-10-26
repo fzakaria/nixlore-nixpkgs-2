@@ -1,22 +1,23 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] blender: implement multiple versions, move to fetchFromGitea
-Date: Thu, 26 Oct 2023 08:12:06 +0000
-Message-ID: <257780.rc1372764219@nixpkgs.nixlore.dev>
+Date: Thu, 26 Oct 2023 08:12:59 +0000
+Message-ID: <257780.rc1372765252@nixpkgs.nixlore.dev>
 In-Reply-To: <257780@nixpkgs.nixlore.dev>
 References: <257780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257780#discussion_r1372764219
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257780#discussion_r1372765252
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
-> @@ -440,6 +440,22 @@ The module update takes care of the new config syntax and the data itself (user
+> @@ -481,3 +497,5 @@ The module update takes care of the new config syntax and the data itself (user
+>  - The `electron` packages now places its application files in `$out/libexec/electron` instead of `$out/lib/electron`. Packages using electron-builder will fail to build and need to be adjusted by changing `lib` to `libexec`.
 >  
->  - `fusuma` now enables the following plugins: [appmatcher](https://github.com/iberianpig/fusuma-plugin-appmatcher), [keypress](https://github.com/iberianpig/fusuma-plugin-keypress), [sendkey](https://github.com/iberianpig/fusuma-plugin-sendkey), [tap](https://github.com/iberianpig/fusuma-plugin-tap) and [wmctrl](https://github.com/iberianpig/fusuma-plugin-wmctrl).
->  
-> +- `blender` now provides both the lastest stable and LTS versions under `blenderVersions`. `blender` and `blender-hip` now default to `blenderVersions.stable`, which points to the latest stable version. The latest LTS version is available with `blender-lts`. Explicitly versioned packages are available with `blenderVersions.blender_3_3` and `blenderVersions.blender_3_6`, as well as their `blender-hip_3_x` variants. An attribute `isLTS` is added.
+>  - `teleport` has been upgraded from major version 12 to major version 14. Please see upstream [upgrade instructions](https://goteleport.com/docs/management/operations/upgrading/) and release notes for versions [13](https://goteleport.com/docs/changelog/#1300-050823) and [14](https://goteleport.com/docs/changelog/#1400-092023). Note that Teleport does not officially support upgrades across more than one major version at a time. If you're running Teleport server components, it is recommended to first upgrade to an intermediate 13.x version by setting `services.teleport.package = pkgs.teleport_13`. Afterwards, this option can be removed to upgrade to the default version (14).
+> +
+> +- All `blender` packages now passes its `pythonPackages` under `blender.pythonPackages`.
 
-We should not advertise explizit minor versions as they are going to be removed without aliases.
+Please follow the comment under the next headline and randomly sort this.
