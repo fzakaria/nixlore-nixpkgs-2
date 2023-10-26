@@ -1,15 +1,17 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "kd2flz" <kd2flz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Make glxinfo an alias to mesa-demos
-Date: Tue, 19 Sep 2023 15:22:42 +0000
-Message-ID: <181094.c1725882030@nixpkgs.nixlore.dev>
-In-Reply-To: <181094@nixpkgs.nixlore.dev>
-References: <181094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] realmd: init
+Date: Thu, 26 Oct 2023 21:09:19 +0000
+Message-ID: <181145.c1781897777@nixpkgs.nixlore.dev>
+In-Reply-To: <181145@nixpkgs.nixlore.dev>
+References: <181145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181094#issuecomment-1725882030
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181145#issuecomment-1781897777
+X-GitHub-Login: kd2flz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(In the end I never got back to it, better start from scratch if someone else cares.)
+@SohamG -
+Just wondering where you got to with this - did you hit roadblocks? Just interested...
+Thanks! It's good work :)
