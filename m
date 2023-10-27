@@ -1,15 +1,15 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] wordlists: init
-Date: Fri, 27 Oct 2023 15:03:26 +0000
-Message-ID: <260240.c1783069907@nixpkgs.nixlore.dev>
-In-Reply-To: <260240@nixpkgs.nixlore.dev>
-References: <260240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/shiori: add web root option
+Date: Fri, 27 Oct 2023 17:25:41 +0000
+Message-ID: <260346.merged.1698427541@nixpkgs.nixlore.dev>
+In-Reply-To: <260346@nixpkgs.nixlore.dev>
+References: <260346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260240#issuecomment-1783069907
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260346
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@h7x4 thank you for your review, I implemented most of the low effort stuff, and will try to get to the other stuff as soon as I can but my backlog of stuff is currently way too long so it will probably take me a few more days to come back to this.
+Merged into master as b42ca6b9929287a03c0b306ec471d6a74042d635.
