@@ -1,17 +1,17 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/64] deepin desktop environment: v20 -> v23Beta
-Date: Fri, 27 Oct 2023 02:19:51 +0000
-Message-ID: <257400.c1782184539@nixpkgs.nixlore.dev>
-In-Reply-To: <257400@nixpkgs.nixlore.dev>
-References: <257400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/clevis: init & support for zfs, bcachefs and luks
+Date: Fri, 27 Oct 2023 06:51:54 +0000
+Message-ID: <257525.c1782392247@nixpkgs.nixlore.dev>
+In-Reply-To: <257525@nixpkgs.nixlore.dev>
+References: <257525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257400#issuecomment-1782184539
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257525#issuecomment-1782392247
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-deepin-reader: fix build in 6.0.5
+There aren't breaking changes in this PR; there is no urgency.
 
-deepin-clone: mark as broken， Lack of maintenance in upstream, this package may be removed in the future https://github.com/linuxdeepin/developer-center/issues/6000
+I'm not comfortable with adding this test code. Like I said, it may ease *clevis* development, but it hurts *NixOS* development. I haven't been convinced that what I said before isn't true. If someone else feels this should be merged anyway, then go ahead because my feelings aren't super strong about this. But I think this testing methodology is the wrong approach.
