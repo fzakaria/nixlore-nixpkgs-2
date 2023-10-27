@@ -1,22 +1,17 @@
-From: "AleXoundOS" <AleXoundOS@users.noreply.github.com>
+From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] castopod: 1.6.4 -> 1.6.5, some fixes
-Date: Fri, 27 Oct 2023 02:06:20 +0000
-Message-ID: <260518.rc1373997387@nixpkgs.nixlore.dev>
-In-Reply-To: <260518.rc1358176657@nixpkgs.nixlore.dev>
-References: <260518@nixpkgs.nixlore.dev> <260518.rc1358176657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] floorp: init at 11.5.0
+Date: Fri, 27 Oct 2023 08:32:29 +0000
+Message-ID: <260246.c1782517593@nixpkgs.nixlore.dev>
+In-Reply-To: <260246@nixpkgs.nixlore.dev>
+References: <260246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260518#discussion_r1373997387
-X-GitHub-Login: AleXoundOS
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260246#issuecomment-1782517593
+X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/audio/castopod.nix b/nixos/modules/services/audio/castopod.nix
-> @@ -251,6 +249,7 @@ in
->          extraConfig = ''
->            try_files $uri $uri/ /index.php?$args;
->            index index.php index.html;
-> +          client_max_body_size 512M;
+> BTW are we waiting for something before a merge or is it just a matter of time?
 
-Done.
+From my side, all issues/questions are addressed and ready to go.
