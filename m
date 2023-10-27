@@ -1,20 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tensorflow: 2.11.1 -> 2.13.0
-Date: Fri, 27 Oct 2023 00:15:13 +0000
-Message-ID: <255998.r1700818694@nixpkgs.nixlore.dev>
-In-Reply-To: <255998@nixpkgs.nixlore.dev>
-References: <255998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.flask-cors: 3.0.10 -> 4.0.0
+Date: Fri, 27 Oct 2023 09:10:45 +0000
+Message-ID: <255983.c1782571077@nixpkgs.nixlore.dev>
+In-Reply-To: <255983@nixpkgs.nixlore.dev>
+References: <255983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255998#pullrequestreview-1700818694
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255983#issuecomment-1782571077
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-Great work, thank you @zeuner !
-
-Reviewed-by: natsukium <natsukium@users.noreply.github.com>
+Man.  `v4.0.0` tag doesn't exist anymore.  `4.0.0` does, but produces different source hash, so they apparently changed the contents as well.
