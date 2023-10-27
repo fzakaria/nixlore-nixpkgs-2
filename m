@@ -1,25 +1,26 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] lanzaboote-stub: init at 0.3.0
-Date: Fri, 27 Oct 2023 02:48:45 +0000
-Message-ID: <231951.r1492655171@nixpkgs.nixlore.dev>
-In-Reply-To: <231951@nixpkgs.nixlore.dev>
-References: <231951@nixpkgs.nixlore.dev>
+Date: Fri, 27 Oct 2023 02:57:46 +0000
+Message-ID: <231951.rc1374019819@nixpkgs.nixlore.dev>
+In-Reply-To: <231951.rc1371765044@nixpkgs.nixlore.dev>
+References: <231951@nixpkgs.nixlore.dev> <231951.rc1371765044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231951#pullrequestreview-1492655171
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231951#discussion_r1374019819
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I assume this PR is not targeted for 23.11 since it is still a draft, has a merge conflict, doesn't pass CI, and the feature freeze is four days away.
+> diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
+> @@ -297,6 +297,19 @@ rec {
+>      platform = {};
+>    };
+>  
+> +  #
+> +  # UEFI
+> +  #
+> +
+> +  # FIXME: this system double data may be disputed.
 
-Most of the commits in this PR should probably be broken out into separate PRs.  Could you please do that?  Most of them seem easily approvable assuming they pass CI (however there is a CI failure specifically related to the new triples which must be fixed).  Then this PR would be much more focused and easier to discuss without going off on side tangents.
-
-Once you get CI passing, please check that it still passes CI if rebased on https://github.com/NixOS/nixpkgs/pull/235230.
-
-Also:
-
-- https://lists.gnu.org/archive/html/config-patches/2023-10/msg00005.html
-
-Edit: apparently I had a bunch of really-ancient unsubmitted review comments which github resurrected when I submitted this review.  I have deleted those.
+does kexec pass the tpm eventlog to the new kernel?
