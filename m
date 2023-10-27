@@ -1,20 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "majiru" <majiru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/64] deepin desktop environment: v20 -> v23Beta
-Date: Fri, 27 Oct 2023 12:20:14 +0000
-Message-ID: <257400.c1782821679@nixpkgs.nixlore.dev>
-In-Reply-To: <257400@nixpkgs.nixlore.dev>
-References: <257400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drawterm: 2023-08-22 -> 2023-09-03
+Date: Fri, 27 Oct 2023 13:06:12 +0000
+Message-ID: <257524.c1782886125@nixpkgs.nixlore.dev>
+In-Reply-To: <257524@nixpkgs.nixlore.dev>
+References: <257524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257400#issuecomment-1782821679
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257524#issuecomment-1782886125
+X-GitHub-Login: majiru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Error in `deepin.dde-gsettings-schemas`:
-
-```
-cp: missing destination file operand after '/nix/store/7zrawcajf0d58jamclfamzwn1f7mqpza-nixos-gsettings-desktop-schemas/share/gsettings-schemas/nixos-gsettings-overrides/glib-2.0/schemas'
-Try 'cp --help' for more information.
-```
+this got merged in https://github.com/NixOS/nixpkgs/pull/263695 instead. Closing
