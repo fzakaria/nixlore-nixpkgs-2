@@ -1,19 +1,26 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] checksec: Fix deps
-Date: Fri, 27 Oct 2023 07:36:06 +0000
-Message-ID: <239085.r1701166474@nixpkgs.nixlore.dev>
-In-Reply-To: <239085@nixpkgs.nixlore.dev>
-References: <239085@nixpkgs.nixlore.dev>
+Date: Fri, 27 Oct 2023 09:25:20 +0000
+Message-ID: <239085.rc1374309652@nixpkgs.nixlore.dev>
+In-Reply-To: <239085.patch.031e6935f9c9@nixpkgs.nixlore.dev>
+References: <239085@nixpkgs.nixlore.dev> <239085.patch.031e6935f9c9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239085#pullrequestreview-1701166474
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239085#discussion_r1374309652
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/os-specific/linux/checksec/default.nix b/pkgs/os-specific/linux/checksec/default.nix
+> @@ -24,6 +30,7 @@ stdenv.mkDerivation rec {
+>  
+>    patches = [
+>      ./0001-attempt-to-modprobe-config-before-checking-kernel.patch
+> +    ./0001-Drop-env-purging.patch
 
-Builds and runs on `Linux tp 6.5.7 #1-NixOS SMP PREEMPT_DYNAMIC Tue Oct 10 20:03:06 UTC 2023 x86_64 GNU/Linux`
+```suggestion
+    ./0002-drop-env-purging.patch
+```
 
-Reviewed-by: msanft <msanft@users.noreply.github.com>
+There is already a 0001 patch.
