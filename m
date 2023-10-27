@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "strager" <strager@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitit: remove
-Date: Thu, 26 Oct 2023 17:03:40 +0000
-Message-ID: <224460.c1781507861@nixpkgs.nixlore.dev>
-In-Reply-To: <224460@nixpkgs.nixlore.dev>
-References: <224460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quick-lint-js: support cross compiling
+Date: Fri, 27 Oct 2023 03:08:04 +0000
+Message-ID: <224306.c1782217244@nixpkgs.nixlore.dev>
+In-Reply-To: <224306@nixpkgs.nixlore.dev>
+References: <224306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224460#issuecomment-1781507861
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224306#issuecomment-1782217244
+X-GitHub-Login: strager
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/get-a-nixpkgs-haskell-package-but-compiled-with-non-default-options/34640/2
+I updated the patch again:
+* Rebased onto master.
+* Called preInstall/postInstall hooks per @Artturin recommendation.
+* Patch an issue introduced in quick-lint-js 2.16.0 which broke cross-compilation.
+* Re-ran testing.
