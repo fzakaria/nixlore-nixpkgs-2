@@ -1,19 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libheif: 1.15.2 -> 1.17.5
-Date: Thu, 26 Oct 2023 16:25:54 +0000
-Message-ID: <254708.c1781451093@nixpkgs.nixlore.dev>
-In-Reply-To: <254708@nixpkgs.nixlore.dev>
-References: <254708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] shattered-pixel-dungeon: add some mods/forks
+Date: Fri, 27 Oct 2023 11:04:37 +0000
+Message-ID: <254749.c1782722381@nixpkgs.nixlore.dev>
+In-Reply-To: <254749@nixpkgs.nixlore.dev>
+References: <254749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254708#issuecomment-1781451093
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254749#issuecomment-1782722381
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Unfortunately, it's breaking llvm on aarch64-darwin
-
-I think the error is actually due to LLVM not building.
-
-Did you locally merge this PR with current staging?
+A SNAPSHOT dependency made the FOD nondeterministic. Fixed.
