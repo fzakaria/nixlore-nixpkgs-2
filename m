@@ -1,17 +1,19 @@
-From: "ovlach" <ovlach@users.noreply.github.com>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: OrcaSlicer
-Date: Tue, 24 Oct 2023 19:41:40 +0000
-Message-ID: <239390.c1777913483@nixpkgs.nixlore.dev>
-In-Reply-To: <239390@nixpkgs.nixlore.dev>
-References: <239390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checksec: Fix deps
+Date: Fri, 27 Oct 2023 07:36:06 +0000
+Message-ID: <239085.r1701166474@nixpkgs.nixlore.dev>
+In-Reply-To: <239085@nixpkgs.nixlore.dev>
+References: <239085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239390#issuecomment-1777913483
-X-GitHub-Login: ovlach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239085#pullrequestreview-1701166474
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @ovlach mind updating this to 1.7.0? I'd like to try out the Prusa Organic Supports.
+Approved.
 
-@Wulfsta Version is updated to 1.7.0
+Builds and runs on `Linux tp 6.5.7 #1-NixOS SMP PREEMPT_DYNAMIC Tue Oct 10 20:03:06 UTC 2023 x86_64 GNU/Linux`
+
+Reviewed-by: msanft <msanft@users.noreply.github.com>
