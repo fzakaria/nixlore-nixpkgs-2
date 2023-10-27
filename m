@@ -1,15 +1,19 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "kloenk" <kloenk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] scalingo: init at 1.29.1
-Date: Wed, 25 Oct 2023 13:42:36 +0000
-Message-ID: <224858.merged.1698241356@nixpkgs.nixlore.dev>
-In-Reply-To: <224858@nixpkgs.nixlore.dev>
-References: <224858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adoptopenjdk-bin/jdk17: Added jdk/jre-openj9 as throw-dummy
+Date: Fri, 27 Oct 2023 07:14:31 +0000
+Message-ID: <224876.r1701133677@nixpkgs.nixlore.dev>
+In-Reply-To: <224876@nixpkgs.nixlore.dev>
+References: <224876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224858
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224876#pullrequestreview-1701133677
+X-GitHub-Login: kloenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d5ceccccf0f07ea1869ef7cb2129634bc8c52c4c.
+Approved.
+
+Looks reasonable
+
+Reviewed-by: kloenk <kloenk@users.noreply.github.com>
