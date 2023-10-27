@@ -1,15 +1,20 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tensorflow: 2.11.1 -> 2.13.0
-Date: Thu, 26 Oct 2023 23:08:40 +0000
-Message-ID: <255998.c1782033580@nixpkgs.nixlore.dev>
+Date: Fri, 27 Oct 2023 00:15:13 +0000
+Message-ID: <255998.r1700818694@nixpkgs.nixlore.dev>
 In-Reply-To: <255998@nixpkgs.nixlore.dev>
 References: <255998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255998#issuecomment-1782033580
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255998#pullrequestreview-1700818694
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM! any objections to merging @mweinelt, @natsukium?
+Approved.
+
+LGTM
+Great work, thank you @zeuner !
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>
