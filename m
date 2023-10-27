@@ -1,27 +1,17 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sqids: init at 0.3.0
-Date: Thu, 26 Oct 2023 21:09:35 +0000
-Message-ID: <257352.rc1373817916@nixpkgs.nixlore.dev>
-In-Reply-To: <257352.rc1349434738@nixpkgs.nixlore.dev>
-References: <257352@nixpkgs.nixlore.dev> <257352.rc1349434738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/64] deepin desktop environment: v20 -> v23Beta
+Date: Fri, 27 Oct 2023 02:19:51 +0000
+Message-ID: <257400.c1782184539@nixpkgs.nixlore.dev>
+In-Reply-To: <257400@nixpkgs.nixlore.dev>
+References: <257400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257352#discussion_r1373817916
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257400#issuecomment-1782184539
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sqids/default.nix b/pkgs/development/python-modules/sqids/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    setuptools-scm
-> +  ];
-> +
-> +  doCheck = true;
-> +
+deepin-reader: fix build in 6.0.5
 
-Fixed in #263651.
+deepin-clone: mark as broken， Lack of maintenance in upstream, this package may be removed in the future https://github.com/linuxdeepin/developer-center/issues/6000
