@@ -1,15 +1,17 @@
-From: "nviets" <nviets@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xgboost: 2.0.0 -> 2.0.1
-Date: Fri, 27 Oct 2023 14:46:28 +0000
-Message-ID: <260985.c1783043029@nixpkgs.nixlore.dev>
-In-Reply-To: <260985@nixpkgs.nixlore.dev>
-References: <260985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.invisible-watermark: 0.1.5 -> 0.2.0
+Date: Fri, 27 Oct 2023 14:59:28 +0000
+Message-ID: <260784.c1783063729@nixpkgs.nixlore.dev>
+In-Reply-To: <260784@nixpkgs.nixlore.dev>
+References: <260784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260985#issuecomment-1783043029
-X-GitHub-Login: nviets
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260784#issuecomment-1783063729
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jbedo - would you be able to merge this one?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2827
