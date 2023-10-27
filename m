@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] c2FmZQ: init at 0.4.8
-Date: Thu, 26 Oct 2023 18:33:51 +0000
-Message-ID: <258558.merged.1698345231@nixpkgs.nixlore.dev>
-In-Reply-To: <258558@nixpkgs.nixlore.dev>
-References: <258558@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_23.11_=E2=80=94_Feature_Freeze_&_Release_Blockers?=
+Date: Fri, 27 Oct 2023 14:43:47 +0000
+Message-ID: <259040.c1783038523@nixpkgs.nixlore.dev>
+In-Reply-To: <259040@nixpkgs.nixlore.dev>
+References: <259040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258558
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259040#issuecomment-1783038523
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e8ff5952f65437b0fa6d310cb393d49b3aa48cc7.
+>If you have any breaking changes you want to see in 23.11, feel free to request reviews and try to get them merged in time!
+
+It would be nice to have this RFC 42 migration in the next release: https://github.com/NixOS/nixpkgs/pull/253428
