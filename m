@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "sedlund" <sedlund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.xdg: 5.1.1 -> 6.0.0
-Date: Tue, 24 Oct 2023 04:13:48 +0000
-Message-ID: <229815.closed.1698120828@nixpkgs.nixlore.dev>
-In-Reply-To: <229815@nixpkgs.nixlore.dev>
-References: <229815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes: 1.27.0 -> 1.27.1
+Date: Sat, 28 Oct 2023 02:58:28 +0000
+Message-ID: <229935.c1783676140@nixpkgs.nixlore.dev>
+In-Reply-To: <229935@nixpkgs.nixlore.dev>
+References: <229935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229815
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229935#issuecomment-1783676140
+X-GitHub-Login: sedlund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+is it by design 23.05 stable has not continued to get updates to 1.27.7 ?
