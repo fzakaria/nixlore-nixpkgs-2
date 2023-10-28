@@ -1,36 +1,15 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] sigrok and friends: Update to nightly
-Date: Fri, 27 Oct 2023 21:40:59 +0000
-Message-ID: <259629.r1702574450@nixpkgs.nixlore.dev>
-In-Reply-To: <259629@nixpkgs.nixlore.dev>
-References: <259629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] confluent-cli, confluent-platform: add maintainer autophagy
+Date: Sat, 28 Oct 2023 00:45:58 +0000
+Message-ID: <259623.merged.1698453958@nixpkgs.nixlore.dev>
+In-Reply-To: <259623@nixpkgs.nixlore.dev>
+References: <259623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259629#pullrequestreview-1702574450
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259623
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM. `collectd` fails because of an include file error unrelated to sigrok (see hydra).
-
-Result of `nixpkgs-review pr 259629` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- collectd
-
-  8 packages built:
-
-- libsigrok
-- libsigrokdecode
-- pulseview
-- python310Packages.sigrok
-- python311Packages.sigrok
-- sigrok-cli
-- sigrok-firmware-fx2lafw
-- smuview
-
-Reviewed-by: panicgh <panicgh@users.noreply.github.com>
+Merged into master as 76c1e03aee259842c8f20629c779fbeda87f3de2.
