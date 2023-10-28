@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "SrEstegosaurio" <SrEstegosaurio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jitsi-videobridge: 2.2-69-gad606ca2 -> 2.3-44-g8983b11f
-Date: Wed, 25 Oct 2023 19:20:05 +0000
-Message-ID: <238132.merged.1698261605@nixpkgs.nixlore.dev>
-In-Reply-To: <238132@nixpkgs.nixlore.dev>
-References: <238132@nixpkgs.nixlore.dev>
+Subject: Re: Steam fails to launch on unstable
+Date: Sat, 28 Oct 2023 12:28:50 +0000
+Message-ID: <238101.c1783795956@nixpkgs.nixlore.dev>
+In-Reply-To: <238101@nixpkgs.nixlore.dev>
+References: <238101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238132
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238101#issuecomment-1783795956
+X-GitHub-Login: SrEstegosaurio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as de22560d566a8003f984bc5d07539fd52126fba1.
+I also get stuck on _"loading user data"_ when using the Flatpak version but only under wayland _(Hyprland)_.
