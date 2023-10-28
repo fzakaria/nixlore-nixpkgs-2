@@ -1,21 +1,56 @@
-From: "tpwrules" <tpwrules@users.noreply.github.com>
+From: "jqqqqqqqqqq" <jqqqqqqqqqq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aravis: 0.8.28 -> 0.8.30
-Date: Fri, 27 Oct 2023 15:17:59 +0000
-Message-ID: <248644.r1702030186@nixpkgs.nixlore.dev>
-In-Reply-To: <248644@nixpkgs.nixlore.dev>
-References: <248644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/32] Python: change bootstrapping.
+Date: Sat, 28 Oct 2023 07:40:11 +0000
+Message-ID: <248866.c1783735830@nixpkgs.nixlore.dev>
+In-Reply-To: <248866@nixpkgs.nixlore.dev>
+References: <248866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248644#pullrequestreview-1702030186
-X-GitHub-Login: tpwrules
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248866#issuecomment-1783735830
+X-GitHub-Login: jqqqqqqqqqq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Should we backport this to 23.05?
 
-Tested and working with a real USB3Vision camera on aarch64-darwin and x86_64-linux.
+I'm seeing errors on 23.05 because some inconsistency happened:
 
-Tests do not pass on Darwin with the sandbox enabled due to an upstream test that uses networking but that is a minor issue for now.
+```
+[ERROR]   stderr) error: anonymous function at /nix/store/r5b4xjc4gvraxdslr98f1qpn62vp3gw8-source/pkgs/development/python-modules/wheel/default.nix:1:1 called with unexpected argument 'flit-core'
+[ERROR]   stderr)
+[ERROR]   stderr)        at /nix/store/r5b4xjc4gvraxdslr98f1qpn62vp3gw8-source/lib/customisation.nix:80:16:
+[ERROR]   stderr)
+[ERROR]   stderr)            79|     let
+[ERROR]   stderr)            80|       result = f origArgs;
+[ERROR]   stderr)              |                ^
+[ERROR]   stderr)            81|
+[ERROR]   stderr) (use '--show-trace' to show detailed location information)
+[ERROR]  failure) Child process exited with error code: 1
+```
 
-Reviewed-by: tpwrules <tpwrules@users.noreply.github.com>
+And 23.05 is still using the old wheel package:
+
+```
+cat /nix/store/r5b4xjc4gvraxdslr98f1qpn62vp3gw8-source/pkgs/development/python-modules/wheel/default.nix
+{ lib
+, buildPythonPackage
+, fetchFromGitHub
+, bootstrapped-pip
+, setuptools
+}:
+
+buildPythonPackage rec {
+  pname = "wheel";
+  version = "0.38.4";
+  format = "other";
+
+  src = fetchFromGitHub {
+    owner = "pypa";
+    repo = pname;
+    rev = version;
+    hash = "sha256-yZLU0t/nz6kfnnoLL15bybOxN4+SJUaTJsCpGffl1QU=";
+    name = "${pname}-${version}-source";
+    postFetch = ''
+...
+```
