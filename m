@@ -1,17 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/33] lib/tests/triples.nix: add test suite and fix our parser so it passes
-Date: Fri, 27 Oct 2023 19:02:58 +0000
-Message-ID: <235230.c1783377018@nixpkgs.nixlore.dev>
-In-Reply-To: <235230@nixpkgs.nixlore.dev>
-References: <235230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.django-pwa: init at 1.1.0
+Date: Sat, 28 Oct 2023 03:09:48 +0000
+Message-ID: <235422.c1783678497@nixpkgs.nixlore.dev>
+In-Reply-To: <235422@nixpkgs.nixlore.dev>
+References: <235422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235230#issuecomment-1783377018
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235422#issuecomment-1783678497
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We could submit an upstream patch for `vc4`, for example.
-
-I think we should try to merge the commits that don't add more special-casing first.
+@ofborg build python311Packages.django-pwa
