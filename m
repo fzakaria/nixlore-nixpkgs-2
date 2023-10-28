@@ -1,17 +1,34 @@
-From: "the-furry-hubofeverything" <the-furry-hubofeverything@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] blender: implement multiple versions, move to fetchFromGitea
-Date: Sat, 28 Oct 2023 21:24:45 +0000
-Message-ID: <257780.c1783924094@nixpkgs.nixlore.dev>
-In-Reply-To: <257780@nixpkgs.nixlore.dev>
-References: <257780@nixpkgs.nixlore.dev>
+Date: Sat, 28 Oct 2023 23:36:11 +0000
+Message-ID: <257780.rc1375334561@nixpkgs.nixlore.dev>
+In-Reply-To: <257780.patch.2f21b6da4d43@nixpkgs.nixlore.dev>
+References: <257780@nixpkgs.nixlore.dev> <257780.patch.2f21b6da4d43@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257780#issuecomment-1783924094
-X-GitHub-Login: the-furry-hubofeverything
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257780#discussion_r1375334561
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Edited the main message, but I'll repeat it here.
+> diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
+> @@ -1,243 +1,51 @@
+> [...]
+> -  # found. See the explanation in libglvnd.
+> -  postFixup = lib.optionalString cudaSupport ''
+> -    for program in $out/bin/blender $out/bin/.blender-wrapped; do
+> -      isELF "$program" || continue
+> -      addOpenGLRunpath "$program"
+> -    done
+> -  '';
+> +        withPackages = f: let packages = f value.python.pkgs; in buildEnv.override { blender = value; extraModules = packages; };
 
-**I moved a lot of the original code, but I kept it the same for the most part. I'm new to writing for nixpkgs, so I'm only implementing the parts I know and a major refactor of the original code is not within scope.**
+I suspect that if one defines
+
+```nix
+anotherBlender = oldBlender.override { ... };
+wrapped = anotherBlender.withPackages (ps: [ ... ]);
+```
+
+...then `wrapper.nix` might actually be called with `blender = oldBlender`, instead of `blender = anotherBlender`
