@@ -1,8 +1,8 @@
 From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/postgresql: add ensureRoles option to ensureUsers
-Date: Sat, 28 Oct 2023 14:16:29 +0000
-Message-ID: <252071.reopened.1698502589@nixpkgs.nixlore.dev>
+Date: Sat, 28 Oct 2023 14:35:58 +0000
+Message-ID: <252071.closed.1698503758@nixpkgs.nixlore.dev>
 In-Reply-To: <252071@nixpkgs.nixlore.dev>
 References: <252071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
