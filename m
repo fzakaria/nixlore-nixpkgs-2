@@ -1,15 +1,28 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.pysnooz: 0.8.6 -> 0.10.0
-Date: Tue, 24 Oct 2023 04:31:16 +0000
-Message-ID: <259455.closed.1698121876@nixpkgs.nixlore.dev>
-In-Reply-To: <259455@nixpkgs.nixlore.dev>
-References: <259455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssh: enable ldns
+Date: Sat, 28 Oct 2023 05:53:24 +0000
+Message-ID: <259459.c1783713816@nixpkgs.nixlore.dev>
+In-Reply-To: <259459@nixpkgs.nixlore.dev>
+References: <259459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259455
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259459#issuecomment-1783713816
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I'm a keen user of SSHFP records, so I can see the value in this. As an alternative, I set up SSHFP on my own machine by using a DNSSEC-validating stub resolvers.
+
+DNSSEC-validating stubs such as systemd-resolved can and do set [`trust-ad` in `/etc/resolv.conf`](https://man7.org/linux/man-pages/man5/resolv.conf.5.html), so that glibc keeps the AD bit for `ssh` to see.
+
+```
+services.resolved = {
+    enable = true;
+    dnssec = "true";
+};
+```
+
+That enables DNSSEC-validation across your system, including SSHFP. Setting `programs.ssh.extraConfig = "VerifyHostKeyDNS yes";` is required either way.
+
+Moving DNSSEC-validation into each program that uses it won't scale well, but maybe a special case for SSH with SSHFP is a good tradeoff?
