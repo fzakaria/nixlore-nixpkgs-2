@@ -1,15 +1,15 @@
-From: "timlinux" <timlinux@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: .
-Date: Fri, 27 Oct 2023 22:44:23 +0000
-Message-ID: <260099.c1783586021@nixpkgs.nixlore.dev>
-In-Reply-To: <260099@nixpkgs.nixlore.dev>
-References: <260099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gwe: 0.15.5 -> 0.15.6
+Date: Sat, 28 Oct 2023 00:33:45 +0000
+Message-ID: <260147.merged.1698453225@nixpkgs.nixlore.dev>
+In-Reply-To: <260147@nixpkgs.nixlore.dev>
+References: <260147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260099#issuecomment-1783586021
-X-GitHub-Login: timlinux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260147
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Even nicer if we could get pysal itself - there are some QGIS plugins that depend on it.
+Merged into master as ad51ee19881237e235e6c67ec1907f130fa9420d.
