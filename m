@@ -1,25 +1,41 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "evandeaubl" <evandeaubl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] logseq: add darwin pkgs
-Date: Sat, 28 Oct 2023 21:54:26 +0000
-Message-ID: <248090.rc1375326404@nixpkgs.nixlore.dev>
-In-Reply-To: <248090.patch.c1fab0606692@nixpkgs.nixlore.dev>
-References: <248090@nixpkgs.nixlore.dev> <248090.patch.c1fab0606692@nixpkgs.nixlore.dev>
+Subject: Re: Bonded interface sometimes fails to get an IP address at boot
+Date: Sat, 28 Oct 2023 23:19:54 +0000
+Message-ID: <248407.c1783940922@nixpkgs.nixlore.dev>
+In-Reply-To: <248407@nixpkgs.nixlore.dev>
+References: <248407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248090#discussion_r1375326404
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248407#issuecomment-1783940922
+X-GitHub-Login: evandeaubl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/logseq/linux.nix b/pkgs/applications/misc/logseq/linux.nix
-> @@ -0,0 +1,67 @@
-> +{ lib
-> +, stdenv
-> +, fetchurl
-> +, appimageTools
-> +, makeWrapper
-> +  # graphs will not sync without matching upstream's major electron version
-> +, electron_24
+I have also reproduced this on a server machine of mine, much more consistently (every time). The `down`/`up` workaround also works for me.
 
-Electron version 24.8.6 is EOL
+```
+[evan@server01:~]$ nix run nixpkgs#nix-info -- -m -m
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.5.9, NixOS, 23.11 (Tapir), 23.11.20231026.63678e9`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.17.1`
+ - nixpkgs: `not found`
+```
+
+```
+  networking.bonds = {
+    bond0 = {
+      interfaces = [ "eno1" "eno2" ];
+      driverOptions = {
+        miimon = "100";
+        mode = "802.3ad";
+        xmit_hash_policy = "layer3+4";
+        lacp_rate = "fast";
+      };
+    };
+  };
+  networking.useDHCP = false;
+  networking.interfaces.bond0.useDHCP = true;
+```
