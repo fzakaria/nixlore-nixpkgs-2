@@ -1,34 +1,24 @@
-From: "deftdawg" <deftdawg@users.noreply.github.com>
+From: "dmytrokyrychuk" <dmytrokyrychuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Packaging requests] CrossOver
-Date: Sun, 22 Oct 2023 03:41:44 +0000
-Message-ID: <209545.c1773984491@nixpkgs.nixlore.dev>
-In-Reply-To: <209545@nixpkgs.nixlore.dev>
-References: <209545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/fishnet: init
+Date: Sat, 28 Oct 2023 12:33:26 +0000
+Message-ID: <209181.rc1375248116@nixpkgs.nixlore.dev>
+In-Reply-To: <209181.patch.149f03606395@nixpkgs.nixlore.dev>
+References: <209181@nixpkgs.nixlore.dev> <209181.patch.149f03606395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209545#issuecomment-1773984491
-X-GitHub-Login: deftdawg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209181#discussion_r1375248116
+X-GitHub-Login: dmytrokyrychuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Once we get past the license issue, we still have a number of libraries that Crossover reports as missing in `Help`->`System Information` that may break certain things:
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -10516,6 +10516,12 @@
+>      githubId = 72201;
+>      name = "Ole Jørgen Brønner";
+>    };
+> +  oliviermarty = {
 
-1. Missing 32-bit libcapi20.so.3 library
-2. Missing 32-bit libgssapi_krb5.so.2 library
-3. Missing 32-bit libkrb5.so.3 library
-4. Missing 32-bit libodbc.so.2 library
-5. Missing 32-bit libOSMesa.so.8 library
-6. Missing 32-bit libpcap.so.0.8 library
-7. Missing 32-bit libv4l2.so.0 library
-8. Missing 64-bit libcapi20.so.3 library
-9. Missing 64-bit libgssapi_krb5.so.2 library
-10. Missing 64-bit libkrb5.so.3 library
-11. Missing 64-bit libodbc.so.2 library
-12. Missing 64-bit libOSMesa.so.8 library
-13. Missing 64-bit libpcap.so.0.8 library
-14. Missing 64-bit libv4l2.so.0 library
-15. The gst-libav 32-bit GStreamer plugins appear to be missing avdec_eac3
-16. The gst-libav 64-bit GStreamer plugins appear to be missing avdec_eac3
-17. The gst-plugins-bad 32-bit GStreamer plugins appear to be missing h264parse
-18. The gst-plugins-bad 64-bit GStreamer plugins appear to be missing h264parse
+This must be done in a separate commit, as per [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)
+
+> When adding yourself as maintainer, in the same pull request, make a separate commit with the message `maintainers: add <handle>`. Add the commit before those making changes to the package or module
