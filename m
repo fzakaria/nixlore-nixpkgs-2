@@ -1,27 +1,17 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] blender: implement multiple versions, move to fetchFromGitea
-Date: Sat, 28 Oct 2023 19:23:18 +0000
-Message-ID: <257780.rc1375309721@nixpkgs.nixlore.dev>
-In-Reply-To: <257780.rc1372777508@nixpkgs.nixlore.dev>
-References: <257780@nixpkgs.nixlore.dev> <257780.rc1372777508@nixpkgs.nixlore.dev>
+Date: Sat, 28 Oct 2023 20:44:30 +0000
+Message-ID: <257780.rc1375319776@nixpkgs.nixlore.dev>
+In-Reply-To: <257780.r1702851184@nixpkgs.nixlore.dev>
+References: <257780@nixpkgs.nixlore.dev> <257780.r1702851184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257780#discussion_r1375309721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257780#discussion_r1375319776
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/misc/blender/derivation.nix b/pkgs/applications/misc/blender/derivation.nix
-> @@ -0,0 +1,280 @@
-> [...]
-> +  env.NIX_CFLAGS_COMPILE = "-I${ilmbase.dev}/include/OpenEXR -I${python}/include/${python.libPrefix}";
-> +
-> +  # Since some dependencies are built with gcc 6, we need gcc 6's
-> +  # libstdc++ in our RPATH. Sigh.
-> +  NIX_LDFLAGS = lib.optionalString cudaSupport "-rpath ${stdenv.cc.cc.lib}/lib";
-> +
-> +  blenderExecutable =
-> +    placeholder "out" + (if stdenv.isDarwin then "/Applications/Blender.app/Contents/MacOS/Blender" else "/bin/blender");
 
-You had it right, `placeholder` takes the name of the output, which is `"out". Although I think it's nice to avoid it when possible
+I think it's more conventional to name this `generic.nix`
