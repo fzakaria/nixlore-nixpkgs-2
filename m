@@ -1,13 +1,13 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "DerDennisOP" <DerDennisOP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3.pkgs.complycube: init at 1.1.6
-Date: Sat, 28 Oct 2023 15:10:30 +0000
-Message-ID: <236895.rc1375268700@nixpkgs.nixlore.dev>
+Date: Sat, 28 Oct 2023 15:25:47 +0000
+Message-ID: <236895.rc1375270924@nixpkgs.nixlore.dev>
 In-Reply-To: <236895.rc1375155831@nixpkgs.nixlore.dev>
 References: <236895@nixpkgs.nixlore.dev> <236895.rc1375155831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236895#discussion_r1375268700
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236895#discussion_r1375270924
+X-GitHub-Login: DerDennisOP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  version = "1.1.6";
 > +  format = "wheel";
 
-No, they also provide source code.
-https://pypi.org/project/complycube/#files
+here you go! :)
