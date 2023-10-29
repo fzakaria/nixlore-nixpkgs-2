@@ -1,15 +1,23 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-23.05]_zulip:_5.10.2_?= =?utf-8?q?=E2=86=92_5.10.3?=
-Date: Sat, 28 Oct 2023 11:28:38 +0000
-Message-ID: <258953.merged.1698492518@nixpkgs.nixlore.dev>
-In-Reply-To: <258953@nixpkgs.nixlore.dev>
-References: <258953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kotlin-language-server: 1.3.5 -> 1.3.7
+Date: Sun, 29 Oct 2023 18:04:45 +0000
+Message-ID: <259044.r1703014875@nixpkgs.nixlore.dev>
+In-Reply-To: <259044@nixpkgs.nixlore.dev>
+References: <259044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258953
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259044#pullrequestreview-1703014875
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as acc57f645548de69018c8579ce5c3e99ad709005.
+Approved.
+
+Result of `nixpkgs-review pr 259044` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- kotlin-language-server
+
+Reviewed-by: pbsds <pbsds@users.noreply.github.com>
