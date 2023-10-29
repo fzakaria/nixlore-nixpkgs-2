@@ -1,15 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnutar: disable fortify3 hardening flag
-Date: Sat, 28 Oct 2023 20:28:52 +0000
-Message-ID: <246134.closed.1698524932@nixpkgs.nixlore.dev>
-In-Reply-To: <246134@nixpkgs.nixlore.dev>
-References: <246134@nixpkgs.nixlore.dev>
+Subject: Re: vscode.fhs: won't start first time
+Date: Sun, 29 Oct 2023 03:47:33 +0000
+Message-ID: <246509.c1783990338@nixpkgs.nixlore.dev>
+In-Reply-To: <246509@nixpkgs.nixlore.dev>
+References: <246509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246134
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246509#issuecomment-1783990338
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/vs-code-and-other-processes-dump-core-unexpectedly/34746/3
