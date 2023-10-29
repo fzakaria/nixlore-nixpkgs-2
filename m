@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "rcannon" <rcannon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv/adapters.nix: add isStatic when static stdenv adapter is used
-Date: Fri, 22 Sep 2023 04:03:42 +0000
-Message-ID: <97047.closed.1695355422@nixpkgs.nixlore.dev>
-In-Reply-To: <97047@nixpkgs.nixlore.dev>
-References: <97047@nixpkgs.nixlore.dev>
+Subject: Re: xrandrHeads: only horizontal monitor setup is possible
+Date: Sun, 29 Oct 2023 20:14:44 +0000
+Message-ID: <96999.c1784214025@nixpkgs.nixlore.dev>
+In-Reply-To: <96999@nixpkgs.nixlore.dev>
+References: <96999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97047
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96999#issuecomment-1784214025
+X-GitHub-Login: rcannon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Still a problem in 23.05 it seems.
