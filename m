@@ -1,15 +1,17 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] shattered-pixel-dungeon: add some mods/forks
-Date: Sat, 28 Oct 2023 13:45:28 +0000
-Message-ID: <254749.c1783815997@nixpkgs.nixlore.dev>
-In-Reply-To: <254749@nixpkgs.nixlore.dev>
-References: <254749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/types: init taggedSubmodule
+Date: Sun, 29 Oct 2023 12:03:14 +0000
+Message-ID: <254790.c1784084811@nixpkgs.nixlore.dev>
+In-Reply-To: <254790@nixpkgs.nixlore.dev>
+References: <254790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254749#issuecomment-1783815997
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254790#issuecomment-1784084811
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Found and replaced another SNAPSHOT. Should be fine now.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/problems-with-types-oneof-and-submodules/15197/4
