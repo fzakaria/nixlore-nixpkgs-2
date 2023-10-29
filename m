@@ -1,15 +1,17 @@
-From: "devoneonone" <devoneonone@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberry Pi device tree overlays do not apply on 21.05
-Date: Sat, 28 Oct 2023 14:03:33 +0000
-Message-ID: <125354.c1783821745@nixpkgs.nixlore.dev>
-In-Reply-To: <125354@nixpkgs.nixlore.dev>
-References: <125354@nixpkgs.nixlore.dev>
+Subject: Re: some firmware packages timestamped with 1980 in iso_minimal
+Date: Sun, 29 Oct 2023 10:46:43 +0000
+Message-ID: <125380.c1784063289@nixpkgs.nixlore.dev>
+In-Reply-To: <125380@nixpkgs.nixlore.dev>
+References: <125380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125354#issuecomment-1783821745
-X-GitHub-Login: devoneonone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125380#issuecomment-1784063289
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Excuse me all of you that will be take some minutes to say if that, I think yes. AN OS TO Install on one dev board PINE A64 lts v2,  which ones we can access with programmes have access easily to some many GPio's  ? Thanks so much...
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/nixos-reproducible-builds-minimal-installation-iso-successfully-independently-rebuilt/34756/1
