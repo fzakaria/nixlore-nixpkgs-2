@@ -1,15 +1,17 @@
-From: "willcohen" <willcohen@users.noreply.github.com>
+From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add pkgsCross.emscripten, replacing hand-crafted emscriptenPackages
-Date: Thu, 12 Oct 2023 17:50:27 +0000
-Message-ID: <217428.c1760091326@nixpkgs.nixlore.dev>
-In-Reply-To: <217428@nixpkgs.nixlore.dev>
-References: <217428@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Calckey
+Date: Sun, 29 Oct 2023 13:46:05 +0000
+Message-ID: <217248.c1784117921@nixpkgs.nixlore.dev>
+In-Reply-To: <217248@nixpkgs.nixlore.dev>
+References: <217248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217428#issuecomment-1760091326
-X-GitHub-Login: willcohen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217248#issuecomment-1784117921
+X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As a quick note I've discovered working through https://github.com/NixOS/nixpkgs/pull/260267/ -- emscripten will now need access to emscripten's node_modules folder as well, so it can run `acorn-optimizer.js` during some of its passes.
+Hi, I've discovered a working version of [pnpm2nix](https://github.com/nzbr/pnpm2nix-nzbr), and it works really well:
+Usage example: https://github.com/tlm-solutions/kindergarten/blob/c24b8b3700658dd56ec163941a7e604eae0575c9/derivation.nix
+Maybe this would help, but I don't know, how it is about using external tooling in nixpkgs? Maybe this version of pnpm2nix would have to be merged into nixpkgs?
