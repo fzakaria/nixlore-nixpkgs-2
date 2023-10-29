@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] guix: init at 1.4.0
-Date: Sat, 28 Oct 2023 16:05:25 +0000
-Message-ID: <246975.merged.1698509125@nixpkgs.nixlore.dev>
-In-Reply-To: <246975@nixpkgs.nixlore.dev>
-References: <246975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/parsedmarc: fix validation for smtp
+Date: Sun, 29 Oct 2023 16:51:10 +0000
+Message-ID: <246992.r1702994089@nixpkgs.nixlore.dev>
+In-Reply-To: <246992@nixpkgs.nixlore.dev>
+References: <246992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246975
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246992#pullrequestreview-1702994089
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c3d06f4d2163fbd7588dccc3176d41f098a1ce62.
+Changes requested.
+
+Please fix the commit message.
