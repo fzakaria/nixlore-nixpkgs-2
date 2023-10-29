@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "gmemstr" <gmemstr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "Option definition" is confusing
-Date: Fri, 27 Oct 2023 03:43:39 +0000
-Message-ID: <185234.c1782242262@nixpkgs.nixlore.dev>
-In-Reply-To: <185234@nixpkgs.nixlore.dev>
-References: <185234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] machin: init at 0.5.3
+Date: Sun, 29 Oct 2023 09:51:59 +0000
+Message-ID: <185162.r1702927868@nixpkgs.nixlore.dev>
+In-Reply-To: <185162@nixpkgs.nixlore.dev>
+References: <185162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185234#issuecomment-1782242262
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185162#pullrequestreview-1702927868
+X-GitHub-Login: gmemstr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/2023-10-26-documentation-team-meeting-notes-89/34668/1
+Reviewed-by: gmemstr <gmemstr@users.noreply.github.com>
