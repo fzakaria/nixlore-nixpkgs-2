@@ -1,13 +1,13 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "0b11stan" <0b11stan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] exegol: init at 4.3.1
-Date: Sun, 29 Oct 2023 17:50:22 +0000
-Message-ID: <259785.rc1375481805@nixpkgs.nixlore.dev>
+Date: Sun, 29 Oct 2023 18:28:42 +0000
+Message-ID: <259785.rc1375491311@nixpkgs.nixlore.dev>
 In-Reply-To: <259785.rc1363706223@nixpkgs.nixlore.dev>
 References: <259785@nixpkgs.nixlore.dev> <259785.rc1363706223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259785#discussion_r1375481805
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259785#discussion_r1375491311
+X-GitHub-Login: 0b11stan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +    changelog = "https://github.com/ThePorgs/Exegol/releases/tag/${version}";
 > +    license = licenses.gpl3;
 
-The difference is whether the project is licensed under the GPLv3 or the GPLv3 + any later version. Can't be guessed by looking at other packages.
+Alright, I understand now thanks.
+I asked Exegol maintainers, we're going for gpl3Only.
