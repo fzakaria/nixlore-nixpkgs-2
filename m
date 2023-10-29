@@ -1,16 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] neovim: generate init.lua by default
-Date: Fri, 27 Oct 2023 16:26:36 +0000
-Message-ID: <222907.c1783190123@nixpkgs.nixlore.dev>
-In-Reply-To: <222907@nixpkgs.nixlore.dev>
-References: <222907@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_super-slicer-latest_2.4.58.3_=E2=86=92_2.5.?= =?utf-8?q?59.2?=
+Date: Sun, 29 Oct 2023 14:06:46 +0000
+Message-ID: <222788.closed.1698588406@nixpkgs.nixlore.dev>
+In-Reply-To: <222788@nixpkgs.nixlore.dev>
+References: <222788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222907#issuecomment-1783190123
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222788
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the attrset passed to `makeNeovimConfig` is passed on to the neovim wrapper so if you convert viml's customRC into lua and put it into `luaRcContent`, it should fix most tests. 
-We should keep one test that checks the generated viml (sourced by init.lua) script though because most people will keep their viml.
+Closed.
