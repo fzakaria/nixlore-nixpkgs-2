@@ -1,12 +1,12 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] blender: implement multiple versions, move to fetchFromGitea
-Date: Sun, 29 Oct 2023 11:00:18 +0000
-Message-ID: <257780.rc1375414487@nixpkgs.nixlore.dev>
+Date: Sun, 29 Oct 2023 11:19:28 +0000
+Message-ID: <257780.rc1375417184@nixpkgs.nixlore.dev>
 In-Reply-To: <257780.rc1375320207@nixpkgs.nixlore.dev>
 References: <257780@nixpkgs.nixlore.dev> <257780.rc1375320207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257780#discussion_r1375414487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257780#discussion_r1375417184
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +, callPackage
 > +, python310
 
-Well, my thinking was: ok, both `default.nix` and `generic.nix` take `python` as an argument (now `python310Packages` and `pythonPackages` resp.), so I can override either of them if I want to patch python. I probably want to do the most local override I can, i.e. `blender.override`. But is it safe, and how do I know whether `blender` consumes something else from `blenderVersions` that might have remembered the old python? (the answer is to read the code obviously)
+(moving the conversation back from [matrix](https://matrix.to/#/%23dev%3Anixos.org/%24N4UWVWsm6lh72clnVbJ-ongpUtbs77n8owzhty1WkM8?via=someonex.net&via=matrix.org&via=snug.si&via=turbo.ooo)) What you could do is remove any mentions of python from `default.nix`, and take both `python310Packages` and `pythonPackages ? python310Packages` in `generic.nix`
 
-Although now both should work, so maybe anything goes
+But I'm not saying you should. This is susceptible to yak shaving
