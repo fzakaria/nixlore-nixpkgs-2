@@ -1,29 +1,17 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] chromium: cross compilation support
-Date: Mon, 30 Oct 2023 10:01:08 +0000
-Message-ID: <229265.rc1375952830@nixpkgs.nixlore.dev>
-In-Reply-To: <229265.rc1375338759@nixpkgs.nixlore.dev>
-References: <229265@nixpkgs.nixlore.dev> <229265.rc1375338759@nixpkgs.nixlore.dev>
+Date: Mon, 30 Oct 2023 10:02:31 +0000
+Message-ID: <229265.c1784854490@nixpkgs.nixlore.dev>
+In-Reply-To: <229265@nixpkgs.nixlore.dev>
+References: <229265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229265#discussion_r1375952830
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229265#issuecomment-1784854490
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-> @@ -268,9 +321,27 @@ let
-> [...]
->        disable_fieldtrial_testing_config = true;
-> +
-> +      # note: chromium calls buildPlatform "host" and calls hostPlatform "target"
-> +      host_cpu      = chromiumRosettaStone.cpu stdenv.buildPlatform;
-> +      host_os       = chromiumRosettaStone.os  stdenv.buildPlatform;
-> +      target_cpu    = chromiumRosettaStone.cpu stdenv.hostPlatform;
-> +      v8_target_cpu = chromiumRosettaStone.cpu stdenv.hostPlatform;
-> +      target_os     = chromiumRosettaStone.os  stdenv.hostPlatform;
+> Edit: Wait. Are we cross-compiling to the same architecture if not invoked by `pkgsCross`?
 
-Possible improvement:
-
-- https://github.com/NixOS/nixpkgs/pull/264326
+Chromium has its own totally custom build system, and it's a gigantic pain in the ass.  That's why chromium (and *&(^*&% QT) were among the very last parts of nixpkgs to support cross-compiling.
