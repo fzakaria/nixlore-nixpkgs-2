@@ -1,15 +1,20 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] exegol: init at 4.3.1
-Date: Sun, 29 Oct 2023 18:49:13 +0000
-Message-ID: <259785.c1784195351@nixpkgs.nixlore.dev>
-In-Reply-To: <259785@nixpkgs.nixlore.dev>
-References: <259785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xpipe: init at 1.7.3
+Date: Mon, 30 Oct 2023 01:55:39 +0000
+Message-ID: <259855.rc1375589378@nixpkgs.nixlore.dev>
+In-Reply-To: <259855.patch.5b38e9fe1310@nixpkgs.nixlore.dev>
+References: <259855@nixpkgs.nixlore.dev> <259855.patch.5b38e9fe1310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259785#issuecomment-1784195351
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259855#discussion_r1375589378
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Usually the change to maintainers.nix is split into its own commit. Not sure if it's a hard requirement. Oh and usually the PR title also follows the commit message format.
+> diff --git a/pkgs/applications/networking/xpipe/default.nix b/pkgs/applications/networking/xpipe/default.nix
+> @@ -1,4 +1,4 @@
+> -{ stdenvNoCC, lib, fetchzip, makeDesktopItem }:
+> +{ stdenvNoCC, lib, fetchzip, makeDesktopItem, autoPatchelfHook, pkgs, makeShellWrapper}:
+
+Squash this.
