@@ -1,15 +1,17 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] buildFlutterApplication: Wrap buildDartApplication
-Date: Sat, 21 Oct 2023 21:42:02 +0000
-Message-ID: <231483.merged.1697924522@nixpkgs.nixlore.dev>
-In-Reply-To: <231483@nixpkgs.nixlore.dev>
-References: <231483@nixpkgs.nixlore.dev>
+Subject: Re: Add nixpkgs tooling for `pnpm-lock.yaml`
+Date: Mon, 30 Oct 2023 10:45:34 +0000
+Message-ID: <231513.c1784925635@nixpkgs.nixlore.dev>
+In-Reply-To: <231513@nixpkgs.nixlore.dev>
+References: <231513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231483
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231513#issuecomment-1784925635
+X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b465d339b38c883448a9b810159ec0cf82ba88ae.
+Hi, I've discovered a working version of [pnpm2nix](https://github.com/nzbr/pnpm2nix-nzbr), and it works really well:
+Usage example: https://github.com/tlm-solutions/kindergarten/blob/c24b8b3700658dd56ec163941a7e604eae0575c9/derivation.nix
+Maybe this would be something to integrate into nixpkgs.
