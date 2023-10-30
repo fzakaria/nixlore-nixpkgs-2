@@ -1,13 +1,13 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/19] writeTextFile: support `preInstall`, `postInstall`, `doInstallCheck`, and `installCheckPhase` attributes via `derivationArgs`
-Date: Mon, 30 Oct 2023 19:12:49 +0000
-Message-ID: <243023.rc1376696337@nixpkgs.nixlore.dev>
+Date: Mon, 30 Oct 2023 19:41:45 +0000
+Message-ID: <243023.rc1376723891@nixpkgs.nixlore.dev>
 In-Reply-To: <243023.rc1376695973@nixpkgs.nixlore.dev>
 References: <243023@nixpkgs.nixlore.dev> <243023.rc1376695973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243023#discussion_r1376696337
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243023#discussion_r1376723891
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,6 +19,8 @@ Content-Transfer-Encoding: 8bit
 >          else checkPhase;
 > +    } // optionalAttrs (postBuild == null) {
 
-tests.writeTextFile on x86_64-linux Skipped — [No attempt](https://github.com/NixOS/nixpkgs/pull/243023/checks?check_run_id=18100314083)
+> tests.writeTextFile on x86_64-linux Skipped — No attempt
 
-Apparently this test is not getting run as part of CI?
+It should be `tests.trivial-builders.writeTextFile`. I made it wrong when calling OfBorg to build.
+
+You're right about `tests.trivial-builders.writeTextFile` being skipped.
