@@ -1,15 +1,16 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.complycube: init at 1.1.6
-Date: Sun, 29 Oct 2023 16:07:02 +0000
-Message-ID: <236895.merged.1698595622@nixpkgs.nixlore.dev>
-In-Reply-To: <236895@nixpkgs.nixlore.dev>
-References: <236895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guayadeque: init at 0.4.7
+Date: Mon, 30 Oct 2023 01:46:03 +0000
+Message-ID: <237007.r1703130328@nixpkgs.nixlore.dev>
+In-Reply-To: <237007@nixpkgs.nixlore.dev>
+References: <237007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236895
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237007#pullrequestreview-1703130328
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d51318c492e102ed776dc2034c66c14bd68ba2c8.
+https://github.com/anonbeat/guayadeque#notice
+looks like this is EOL, unfortunately.
