@@ -1,41 +1,25 @@
-From: "evandeaubl" <evandeaubl@users.noreply.github.com>
+From: "klchen0112" <klchen0112@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bonded interface sometimes fails to get an IP address at boot
-Date: Sat, 28 Oct 2023 23:19:54 +0000
-Message-ID: <248407.c1783940922@nixpkgs.nixlore.dev>
-In-Reply-To: <248407@nixpkgs.nixlore.dev>
-References: <248407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] logseq: add darwin pkgs
+Date: Mon, 30 Oct 2023 08:14:58 +0000
+Message-ID: <248090.rc1375821204@nixpkgs.nixlore.dev>
+In-Reply-To: <248090.rc1375326404@nixpkgs.nixlore.dev>
+References: <248090@nixpkgs.nixlore.dev> <248090.rc1375326404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248407#issuecomment-1783940922
-X-GitHub-Login: evandeaubl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248090#discussion_r1375821204
+X-GitHub-Login: klchen0112
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have also reproduced this on a server machine of mine, much more consistently (every time). The `down`/`up` workaround also works for me.
+> diff --git a/pkgs/applications/misc/logseq/linux.nix b/pkgs/applications/misc/logseq/linux.nix
+> @@ -0,0 +1,67 @@
+> +{ lib
+> +, stdenv
+> +, fetchurl
+> +, appimageTools
+> +, makeWrapper
+> +  # graphs will not sync without matching upstream's major electron version
+> +, electron_24
 
-```
-[evan@server01:~]$ nix run nixpkgs#nix-info -- -m -m
- - system: `"x86_64-linux"`
- - host os: `Linux 6.5.9, NixOS, 23.11 (Tapir), 23.11.20231026.63678e9`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.17.1`
- - nixpkgs: `not found`
-```
-
-```
-  networking.bonds = {
-    bond0 = {
-      interfaces = [ "eno1" "eno2" ];
-      driverOptions = {
-        miimon = "100";
-        mode = "802.3ad";
-        xmit_hash_policy = "layer3+4";
-        lacp_rate = "fast";
-      };
-    };
-  };
-  networking.useDHCP = false;
-  networking.interfaces.bond0.useDHCP = true;
-```
+I am not very familiar with Electron. As mentioned in the link [release 0.9.19](https://github.com/logseq/logseq/blob/bd36efe4f7f5b56a59a160de75708270591ffc55/package.json#L113,) the Electron version for logseq 0.9.19 is still Electron 24. Therefore, it is necessary to use Electron 24. Alternatively,we can wait for the next release of logseq, where the Electron version in the master branch is already Electron 26.
