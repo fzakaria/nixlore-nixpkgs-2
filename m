@@ -1,13 +1,13 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] nixosTests.nixos-test-driver: init
-Date: Mon, 30 Oct 2023 21:29:10 +0000
-Message-ID: <157161.rc1376822782@nixpkgs.nixlore.dev>
-In-Reply-To: <157161.patch.ede6179b901e@nixpkgs.nixlore.dev>
-References: <157161@nixpkgs.nixlore.dev> <157161.patch.ede6179b901e@nixpkgs.nixlore.dev>
+Date: Mon, 30 Oct 2023 22:02:00 +0000
+Message-ID: <157161.rc1376846916@nixpkgs.nixlore.dev>
+In-Reply-To: <157161.rc1376822782@nixpkgs.nixlore.dev>
+References: <157161@nixpkgs.nixlore.dev> <157161.rc1376822782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157161#discussion_r1376822782
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157161#discussion_r1376846916
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,10 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  passthru.tests = nixosTests.nixos-test-driver.driver;
 
-I was thinking:
-
-```suggestion
-  passthru.tests = nixosTests.nixos-test-driver;
-```
-
-(Resuming thread https://github.com/NixOS/nixpkgs/pull/157161#discussion_r1369010401)
+*Ah*, why not, actually.
