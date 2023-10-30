@@ -1,20 +1,21 @@
-From: "greenm01" <greenm01@users.noreply.github.com>
+From: "eddyb" <eddyb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Changing from 22.11 to 23.05 has broken libGL
-Date: Thu, 26 Oct 2023 23:05:49 +0000
-Message-ID: <237938.c1782028556@nixpkgs.nixlore.dev>
-In-Reply-To: <237938@nixpkgs.nixlore.dev>
-References: <237938@nixpkgs.nixlore.dev>
+Subject: Re: vscode/vscodium: Random crashes
+Date: Mon, 30 Oct 2023 13:21:37 +0000
+Message-ID: <237978.c1785186389@nixpkgs.nixlore.dev>
+In-Reply-To: <237978@nixpkgs.nixlore.dev>
+References: <237978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237938#issuecomment-1782028556
-X-GitHub-Login: greenm01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237978#issuecomment-1785186389
+X-GitHub-Login: eddyb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was having this same issue with several opengl apps. As suggested in this thread, I did the following on my home-manager flake in ~/.config/home-manager
+Is there any chance we could somehow confirm whether this is the same bug as:
+- https://github.com/NixOS/nixpkgs/issues/263764
+  (I suppose if someone can repro w/ `vscodium` instead of `vscode`, they should be able to get debuginfo for `electron_25` from nixpkgs and compare the crashes in both cases)
 
-nix flake update
-home-manager switch
+On my end, I've had to start running them both via e.g. `env WAYLAND_DISPLAY= code --disable-gpu`, so I'm worried all apps that eventually upgrade to Electron 25 will hit this *and* there might not be a fix for a while...
 
-Boom, problem solved! Thanks!
+(**EDIT**: posted to https://github.com/NixOS/nixpkgs/issues/263764#issuecomment-1785184655 as well, apologies if that's confusing)
