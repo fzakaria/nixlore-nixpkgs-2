@@ -1,43 +1,45 @@
 From: "AleXoundOS" <AleXoundOS@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] castopod: 1.6.4 -> 1.6.5, some fixes
-Date: Mon, 30 Oct 2023 15:01:08 +0000
-Message-ID: <260518.c1785410436@nixpkgs.nixlore.dev>
+Date: Mon, 30 Oct 2023 15:10:07 +0000
+Message-ID: <260518.c1785428857@nixpkgs.nixlore.dev>
 In-Reply-To: <260518@nixpkgs.nixlore.dev>
 References: <260518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260518#issuecomment-1785410436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260518#issuecomment-1785428857
 X-GitHub-Login: AleXoundOS
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After rebasing, selenium driver is unable to initialize, hence NixOS tests cannot run:
+@mweinelt, hi! Do you know how to fix selenium for running the NixOS test?
+
+I can override selenium in the test (effectively reverting your changes):
+```diff
+diff --git a/nixos/tests/castopod.nix b/nixos/tests/castopod.nix
+index 9137c5df06b4..ddd8ca55a8fc 100644
+--- a/nixos/tests/castopod.nix
++++ b/nixos/tests/castopod.nix
+@@ -83,9 +83,19 @@ import ./make-test-python.nix ({ pkgs, lib, ... }:
+           password = "Abcd1234";
+           podcastTitle = "Some Title";
+           episodeTitle = "Episode Title";
++          selenium = pkgs.python3Packages.selenium.overrideAttrs (_: rec {
++            version = "4.8.0";
++            src = pkgs.fetchFromGitHub {
++              owner = "SeleniumHQ";
++              repo = "selenium";
++              # check if there is a newer tag with or without -python suffix
++              rev = "refs/tags/selenium-${version}";
++              hash = "sha256-YTi6SNtTWuEPlQ3PTeis9osvtnWmZ7SRQbne9fefdco=";
++            };
++          });
+           browser-test = pkgs.writers.writePython3Bin "browser-test"
+             {
+-              libraries = [ pkgs.python3Packages.selenium ];
++              libraries = [ selenium ];
+               flakeIgnore = [ "E124" "E501" ];
+             } ''
+             from selenium.webdriver.common.by import By
 ```
-vm-test-run-castopod> client # Traceback (most recent call last):
-vm-test-run-castopod> client #   File "/nix/store/jdm5chqkmh3z0wbip7r165fas3bfg1y4-python3-3.11.5-env/lib/python3.11/site-packages/selenium/webdriver/common/driver_finder.py", line 38, in get_path
-vm-test-run-castopod> client #     path = SeleniumManager().driver_location(options) if path is None else path
-vm-test-run-castopod> client #            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-vm-test-run-castopod> client #   File "/nix/store/jdm5chqkmh3z0wbip7r165fas3bfg1y4-python3-3.11.5-env/lib/python3.11/site-packages/selenium/webdriver/common/selenium_manager.py", line 78, in driver_location
-vm-test-run-castopod> client #     args = [str(self.get_binary()), "--browser", browser]
-vm-test-run-castopod> client #                 ^^^^^^^^^^^^^^^^^
-vm-test-run-castopod> client #   File "/nix/store/jdm5chqkmh3z0wbip7r165fas3bfg1y4-python3-3.11.5-env/lib/python3.11/site-packages/selenium/webdriver/common/selenium_manager.py", line 57, in get_binary
-vm-test-run-castopod> client #     if not path.is_file() and os.environ["CONDA_PREFIX"]:
-vm-test-run-castopod> client #                               ~~~~~~~~~~^^^^^^^^^^^^^^^^
-vm-test-run-castopod> client #   File "<frozen os>", line 679, in __getitem__
-vm-test-run-castopod> client # KeyError: 'CONDA_PREFIX'
-vm-test-run-castopod> client # 
-vm-test-run-castopod> client # The above exception was the direct cause of the following exception:
-vm-test-run-castopod> client # 
-vm-test-run-castopod> client # Traceback (most recent call last):
-vm-test-run-castopod> client #   File "/run/current-system/sw/bin/browser-test", line 10, in <module>
-vm-test-run-castopod> client #     driver = Firefox(options=options)
-vm-test-run-castopod> client #              ^^^^^^^^^^^^^^^^^^^^^^^^
-vm-test-run-castopod> client #   File "/nix/store/jdm5chqkmh3z0wbip7r165fas3bfg1y4-python3-3.11.5-env/lib/python3.11/site-packages/selenium/webdriver/firefox/webdriver.py", line 59, in __init__
-vm-test-run-castopod> client #     self.service.path = DriverFinder.get_path(self.service, options)
-vm-test-run-castopod> client #                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-vm-test-run-castopod> client #   File "/nix/store/jdm5chqkmh3z0wbip7r165fas3bfg1y4-python3-3.11.5-env/lib/python3.11/site-packages/selenium/webdriver/common/driver_finder.py", line 41, in get_path
-vm-test-run-castopod> client #     raise NoSuchDriverException(msg) from err
-vm-test-run-castopod> client # selenium.common.exceptions.NoSuchDriverException: Message: Unable to obtain driver for firefox using Selenium Manager.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors/driver_location
-```
-[2023-09-15 selenium has been updated in nixpkgs](https://github.com/NixOS/nixpkgs/commit/612f8e91417ec1985cc865b7c2b42819f7a0ece9), what supposedly broke its compatibility with the gecko driver.
+It works. But is it the right approach in this case?
