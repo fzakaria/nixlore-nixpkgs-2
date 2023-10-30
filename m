@@ -1,15 +1,19 @@
-From: "hmajid2301" <hmajid2301@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tmuxPlugins.t-smart-tmux-session-manager: init at 2.8.0
-Date: Mon, 30 Oct 2023 19:17:26 +0000
-Message-ID: <252214.c1785885031@nixpkgs.nixlore.dev>
+Date: Mon, 30 Oct 2023 22:30:26 +0000
+Message-ID: <252214.r1705173985@nixpkgs.nixlore.dev>
 In-Reply-To: <252214@nixpkgs.nixlore.dev>
 References: <252214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252214#issuecomment-1785885031
-X-GitHub-Login: hmajid2301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252214#pullrequestreview-1705173985
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i did not :sweat:, let me fix that :)
+Approved.
+
+Builds and runs fine, thanks!
+
+Reviewed-by: bbigras <bbigras@users.noreply.github.com>
