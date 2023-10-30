@@ -1,26 +1,15 @@
-From: "999eagle" <999eagle@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] viber: 16.1.0.37 -> 21.0.0.1
-Date: Sun, 29 Oct 2023 20:55:06 +0000
-Message-ID: <260580.r1703035059@nixpkgs.nixlore.dev>
-In-Reply-To: <260580@nixpkgs.nixlore.dev>
-References: <260580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] odoo: 16.20230722 -> 16.20231024
+Date: Mon, 30 Oct 2023 07:47:41 +0000
+Message-ID: <260842.c1784645815@nixpkgs.nixlore.dev>
+In-Reply-To: <260842@nixpkgs.nixlore.dev>
+References: <260842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260580#pullrequestreview-1703035059
-X-GitHub-Login: 999eagle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260842#issuecomment-1784645815
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM!
-
-Result of `nixpkgs-review pr 260580` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- tslib
-- viber
-
-Reviewed-by: 999eagle <999eagle@users.noreply.github.com>
+Updated to the latest version.
