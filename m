@@ -1,21 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/24] mozc: init at unstable-2024-02-09, fcitx5-mozc: 2.26.4220.102 -> unstable-2024-02-09
-Date: Sun, 29 Oct 2023 20:21:16 +0000
-Message-ID: <251706.r1703030091@nixpkgs.nixlore.dev>
+Date: Mon, 30 Oct 2023 11:50:28 +0000
+Message-ID: <251706.c1785022730@nixpkgs.nixlore.dev>
 In-Reply-To: <251706@nixpkgs.nixlore.dev>
 References: <251706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251706#pullrequestreview-1703030091
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251706#issuecomment-1785022730
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I don't know much about bazel packaging, so I've probably missed something. But this looks neat! Looking forward to use it!
-
-I have a few nits, nothing important. Good work!
-
-Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
+@h7x4 Thank you for your suggestion. With your advice, I'll try and derive `emacs_mozc_helper` from this newly packaged `mozc` somehow. I think I'll open up another PR for it if I can successfully package it because this PR has been open for a while now and it will involve updating elisp packages as well.
