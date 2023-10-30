@@ -1,21 +1,29 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_23.11_=E2=80=94_Feature_Freeze_&_Release_Blockers?=
-Date: Mon, 30 Oct 2023 02:58:54 +0000
-Message-ID: <259040.c1784399179@nixpkgs.nixlore.dev>
-In-Reply-To: <259040@nixpkgs.nixlore.dev>
-References: <259040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] soundfont-arachno: init at 1.0
+Date: Mon, 30 Oct 2023 03:32:37 +0000
+Message-ID: <258963.rc1375632797@nixpkgs.nixlore.dev>
+In-Reply-To: <258963.r1703197825@nixpkgs.nixlore.dev>
+References: <258963@nixpkgs.nixlore.dev> <258963.r1703197825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259040#issuecomment-1784399179
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258963#discussion_r1375632797
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It may seem impatient (since I recently got reviews), but It's almost 2 days away from feature freeze and I would really like to see my PR merged (#257780).
+> diff --git a/pkgs/data/soundfonts/arachno/default.nix b/pkgs/data/soundfonts/arachno/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +stdenvNoCC.mkDerivation rec {
+> +  pname = "arachno";
+> +  version = "1.0";
+> +
+> +  src = fetchzip {
+> +    # Linked on http://www.arachnosoft.com/main/download.php?id=soundfont-sf2:
+> +    url = "https://www.dropbox.com/s/2rnpya9ecb9m4jh/arachno-soundfont-${builtins.replaceStrings ["."] [""] version}-sf2.zip";
+> +    sha256 = "sha256-Z5ETe0AKPCi4KlM2xOlNcyQn1xvCuor3S/tcrF+AwNQ=";
 
-No worries!
-
-Looking at the changes, looks like the only breaking change is `blender-with-packages -> blender.withPackages`. If you think it might make it easier to review, taking this out into a new PR could be an option, and the rest of the changes can go in after feature freeze.
-
-Great work on the PR, I would love to see it in 23.11!
+```suggestion
+    hash = "sha256-Z5ETe0AKPCi4KlM2xOlNcyQn1xvCuor3S/tcrF+AwNQ=";
+```
