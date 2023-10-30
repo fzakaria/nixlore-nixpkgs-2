@@ -1,15 +1,15 @@
-From: "the-furry-hubofeverything" <the-furry-hubofeverything@users.noreply.github.com>
+From: "elohmeier" <elohmeier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] blender: implement multiple versions, move to fetchFromGitea
-Date: Mon, 30 Oct 2023 03:42:46 +0000
-Message-ID: <257780.c1784428506@nixpkgs.nixlore.dev>
-In-Reply-To: <257780@nixpkgs.nixlore.dev>
-References: <257780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ollama: 0.0.17 -> 0.1.7
+Date: Mon, 30 Oct 2023 05:53:13 +0000
+Message-ID: <257760.c1784527849@nixpkgs.nixlore.dev>
+In-Reply-To: <257760@nixpkgs.nixlore.dev>
+References: <257760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257780#issuecomment-1784428506
-X-GitHub-Login: the-furry-hubofeverything
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257760#issuecomment-1784527849
+X-GitHub-Login: elohmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Following a comment from Figsoda, I'll be moving the breaking changes to a separate PR. This will be converted back to draft until that PR is merged (hopefully before the release freeze, if not I'll put it back in)
+Thanks for testing, I had updated llama-cpp which introduced a regression how the completion endpoint works. I've now updated both llama-cpp and ollama to their latest versions and patched the issue within ollama.
