@@ -1,12 +1,12 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/28] GPU access in the sandbox
-Date: Tue, 31 Oct 2023 17:09:47 +0000
-Message-ID: <256230.rc1377919245@nixpkgs.nixlore.dev>
+Date: Tue, 31 Oct 2023 17:10:37 +0000
+Message-ID: <256230.rc1377920226@nixpkgs.nixlore.dev>
 In-Reply-To: <256230.rc1362647386@nixpkgs.nixlore.dev>
 References: <256230@nixpkgs.nixlore.dev> <256230.rc1362647386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256230#discussion_r1377919245
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256230#discussion_r1377920226
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        nativeBuildInputs = [ finalAttrs.finalPackage ];
 > +        requiredSystemFeatures = [ "cuda" ];
 
-I think `(import <nixpkgs> { config.cudaCapabilities = [ "8.6" ]; }).blender.tests.cuda-available.requiredSystemFeatures = [ "cuda-sm_86" ]` would be really great, but we run into the limitations of this mechanism very soon
+(Nix with an external scheduler when)
