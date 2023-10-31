@@ -1,32 +1,36 @@
 From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/28] GPU access in the sandbox
-Date: Tue, 31 Oct 2023 12:57:59 +0000
-Message-ID: <256230.rc1377547172@nixpkgs.nixlore.dev>
-In-Reply-To: <256230.patch.39f33456e444@nixpkgs.nixlore.dev>
-References: <256230@nixpkgs.nixlore.dev> <256230.patch.39f33456e444@nixpkgs.nixlore.dev>
+Date: Tue, 31 Oct 2023 13:03:18 +0000
+Message-ID: <256230.rc1377553987@nixpkgs.nixlore.dev>
+In-Reply-To: <256230.patch.79a7186f1ce8@nixpkgs.nixlore.dev>
+References: <256230@nixpkgs.nixlore.dev> <256230.patch.79a7186f1ce8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256230#discussion_r1377547172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256230#discussion_r1377553987
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/torch/test-cuda.nix b/pkgs/development/python-modules/torch/test-cuda.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +  requiredSystemFeatures = [
-> +    "cuda"
-> +  ];
-> +} ''
-> +  python3 << EOF
-> +  import torch
-> +  assert torch.cuda.is_available()
-> +  print(f"{torch.cuda.is_available()=}")
+> diff --git a/pkgs/development/python-modules/torch/default.nix b/pkgs/development/python-modules/torch/default.nix
+> @@ -4,6 +4,10 @@
+>    MPISupport ? false, mpi,
+>    buildDocs ? false,
+>  
+> +  # tests.cudaAvailable:
+> +  callPackage,
+> +  torch,
 
-Nit: swap the order of the print and the assert so `print` is always called, even if the assertion evaluates to false.
+@SomeoneSerge wouldn't this pull in the default version of `torch` in `python3Packages` instead of whichever version we produce here? For example, if we're in the `torchWithCuda` or `torchWithRocm` derivation, we should make sure that we pass that along to `passthru.tests`.
 
-```suggestion
-  print(f"{torch.cuda.is_available()=}")
-  assert torch.cuda.is_available()
+I think we can do that with something like
+
+```nix
+let
+  self = buildPythonPackage {
+    ...
+    passthru.tests.cudaAvailable = callPackage ./test-cuda.nix { torch = self; };
+  }
+in
+self
 ```
