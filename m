@@ -1,18 +1,15 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "IogaMaster" <IogaMaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/64] deepin desktop environment: v20 -> v23Beta
-Date: Tue, 31 Oct 2023 01:52:44 +0000
-Message-ID: <257400.c1786311539@nixpkgs.nixlore.dev>
-In-Reply-To: <257400@nixpkgs.nixlore.dev>
-References: <257400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nufmt: init at 0.1.0
+Date: Tue, 31 Oct 2023 02:22:47 +0000
+Message-ID: <257297.c1786333891@nixpkgs.nixlore.dev>
+In-Reply-To: <257297@nixpkgs.nixlore.dev>
+References: <257297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257400#issuecomment-1786311539
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257297#issuecomment-1786333891
+X-GitHub-Login: IogaMaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do you intend to push any more changes to this?
-
-
-I have rebased for https://github.com/NixOS/nixpkgs/pull/264280 , no other changes
+As I have made a mistake I am going to reopen this pr
