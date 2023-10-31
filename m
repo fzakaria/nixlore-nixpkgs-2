@@ -1,24 +1,19 @@
 From: "evanrichter" <evanrichter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Draft: oneVPL for intel gpu
-Date: Tue, 31 Oct 2023 14:59:12 +0000
-Message-ID: <242359.rc1377730404@nixpkgs.nixlore.dev>
-In-Reply-To: <242359.rc1377406615@nixpkgs.nixlore.dev>
-References: <242359@nixpkgs.nixlore.dev> <242359.rc1377406615@nixpkgs.nixlore.dev>
+Date: Tue, 31 Oct 2023 15:03:23 +0000
+Message-ID: <242359.c1787399991@nixpkgs.nixlore.dev>
+In-Reply-To: <242359@nixpkgs.nixlore.dev>
+References: <242359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242359#discussion_r1377730404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242359#issuecomment-1787399991
 X-GitHub-Login: evanrichter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
-> @@ -465,7 +465,6 @@ stdenv.mkDerivation (finalAttrs: {
->      (enableFeature withDrm "libdrm")
->      (enableFeature withIconv "iconv")
->      (enableFeature withJack "libjack")
-> -    (enableFeature withMfx "libmfx")
+> If you want to avoid rebuilds, keep libmfx and put the vpx enable behind an `optionals` (with separate patch to staging removing the `optionals` again).
 
-Upon reflection, I'll add this back in because I don't know for certain that vpl handles everything mfx does for older gpus.
+I think I know what you mean. I'll try it. Can those two commits be in the same Pr?
 
-mfx and vpl do conflict at configure time, so I will add a nand assertion to make sure they aren't both enabled
+Also ofborg tagging may be delayed, but I thought it was my intel-media-sdk commit that added all the rebuilds. As a user, it makes more sense for ffmpeg to be the root of the rebuilds however
