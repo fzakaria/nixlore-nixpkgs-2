@@ -1,18 +1,17 @@
-From: "IogaMaster" <IogaMaster@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Certain packages do not respect the `NIXOS_OZONE_WL` environment variable
-Date: Tue, 31 Oct 2023 02:59:54 +0000
-Message-ID: <256401.c1786361333@nixpkgs.nixlore.dev>
-In-Reply-To: <256401@nixpkgs.nixlore.dev>
-References: <256401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] {caffe,mxnet,sdrangel,video2midi,waifu2x-converter-cpp}: opencv3 -> opencv4
+Date: Tue, 31 Oct 2023 03:21:08 +0000
+Message-ID: <256550.r1705374797@nixpkgs.nixlore.dev>
+In-Reply-To: <256550@nixpkgs.nixlore.dev>
+References: <256550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256401#issuecomment-1786361333
-X-GitHub-Login: IogaMaster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256550#pullrequestreview-1705374797
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@prTopi 
-#264506 
+Approved.
 
-Sorry for taking so long, stuff happened
+Reviewed-by: marsam <marsam@users.noreply.github.com>
