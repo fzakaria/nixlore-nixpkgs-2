@@ -1,17 +1,17 @@
-From: "jicksaw" <jicksaw@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clang: Properly wrap clangd to make it usable
-Date: Wed, 18 Oct 2023 23:31:10 +0000
-Message-ID: <203434.c1769577515@nixpkgs.nixlore.dev>
-In-Reply-To: <203434@nixpkgs.nixlore.dev>
-References: <203434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] media-types: init at 10.1.0
+Date: Tue, 31 Oct 2023 14:25:02 +0000
+Message-ID: <203433.c1787324802@nixpkgs.nixlore.dev>
+In-Reply-To: <203433@nixpkgs.nixlore.dev>
+References: <203433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203434#issuecomment-1769577515
-X-GitHub-Login: jicksaw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203433#issuecomment-1787324802
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Alternative idea: Don't provide `clangd` with `clang`.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-The `clangd` in `clang-tools` uses a wrapper for `clang`, which doesn't work if your target doesn't use the wrapped headers (in my case, freestanding embedded). I'd be fine with removing `clangd` from `clang`, but I guess we'd need a `clang-tools-unwrapped`.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2851
