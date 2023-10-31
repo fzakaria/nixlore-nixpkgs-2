@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] xu4: init at 1.4.3
-Date: Sun, 29 Oct 2023 14:29:09 +0000
-Message-ID: <181866.c1784129629@nixpkgs.nixlore.dev>
+Date: Tue, 31 Oct 2023 20:27:14 +0000
+Message-ID: <181866.rc1378130821@nixpkgs.nixlore.dev>
 In-Reply-To: <181866@nixpkgs.nixlore.dev>
 References: <181866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181866#issuecomment-1784129629
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181866#discussion_r1378130821
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/libraries/audio/faun/default.nix b/pkgs/development/libraries/audio/faun/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +
+> +  buildInputs = [
+> +    libpulseaudio
+> +    libvorbis
+> +  ];
+> +
+> +  configurePhase = ''
+> +    patchShebangs .
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1187
+This should be done in postPatch or preConfigure to use the standard configurPhase
