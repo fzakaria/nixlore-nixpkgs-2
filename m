@@ -1,27 +1,22 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mathmod: init at 11.1-unstable-2024-01-26
-Date: Mon, 30 Oct 2023 21:53:31 +0000
-Message-ID: <254623.rc1376841116@nixpkgs.nixlore.dev>
-In-Reply-To: <254623.rc1376822851@nixpkgs.nixlore.dev>
-References: <254623@nixpkgs.nixlore.dev> <254623.rc1376822851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xxd: reduce closure size by splitting it into it's own output
+Date: Tue, 31 Oct 2023 00:18:58 +0000
+Message-ID: <254766.c1786243407@nixpkgs.nixlore.dev>
+In-Reply-To: <254766@nixpkgs.nixlore.dev>
+References: <254766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254623#discussion_r1376841116
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254766#issuecomment-1786243407
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/mathmod/default.nix b/pkgs/applications/science/math/mathmod/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +  '';
-> +
-> +  nativeBuildInputs = [ qmake ];
-> +
-> +  meta = {
-> +    description = "A mathematical modelling software";
-> +    homepage = "https://github.com/parisolab/mathmod";
-> +    license = lib.licenses.gpl2Only;
+There are some uses of using the vim package for xxd https://github.com/search?q=NOT+is%3Afork+lang%3Anix+%2Fvim.%2Bxxd%2F&type=code
 
-Nice catch, thanks
+Maybe add a stub that errors with a message to use the xxd package
+
+Needs a release note
+
+
+CC @matthewbauer who removed the separate xxd package https://github.com/nixos/nixpkgs/commit/2f523dd9a48112d878b65877c8ea923c63321fb4
