@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mosquitto: 2.0.17 -> 2.0.18
-Date: Tue, 31 Oct 2023 07:41:30 +0000
-Message-ID: <256051.c1786660301@nixpkgs.nixlore.dev>
-In-Reply-To: <256051@nixpkgs.nixlore.dev>
-References: <256051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geos: fetch source code from GitHub
+Date: Tue, 31 Oct 2023 16:07:16 +0000
+Message-ID: <255970.c1787529097@nixpkgs.nixlore.dev>
+In-Reply-To: <255970@nixpkgs.nixlore.dev>
+References: <255970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256051#issuecomment-1786660301
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255970#issuecomment-1787529097
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> Could you please include explanation why this is desirable in the commit message?
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2846
+Done. 
+
+Why at all people fetch source from other sources if the official source is on GH ? They often contains some extra binary files and some other random files. Is there any policy for that ?
