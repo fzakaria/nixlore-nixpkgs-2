@@ -1,27 +1,19 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Draft: oneVPL for intel gpu
-Date: Tue, 31 Oct 2023 15:14:37 +0000
-Message-ID: <242359.rc1377757096@nixpkgs.nixlore.dev>
-In-Reply-To: <242359.patch.24ea809b7be4@nixpkgs.nixlore.dev>
-References: <242359@nixpkgs.nixlore.dev> <242359.patch.24ea809b7be4@nixpkgs.nixlore.dev>
+Date: Tue, 31 Oct 2023 15:15:03 +0000
+Message-ID: <242359.c1787426122@nixpkgs.nixlore.dev>
+In-Reply-To: <242359@nixpkgs.nixlore.dev>
+References: <242359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242359#discussion_r1377757096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242359#issuecomment-1787426122
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/oneVPL-intel-gpu/default.nix b/pkgs/development/libraries/oneVPL-intel-gpu/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +  buildInputs = [ libdrm libva ];
-> +
-> +  meta = {
-> +    description = "oneAPI Video Processing Library Intel GPU implementation";
-> +    homepage = "https://github.com/oneapi-src/oneVPL-intel-gpu";
-> +    changelog = "";
-> +    license = [ lib.licenses.mit ];
-> +    platforms = lib.platforms.linux;
+> I think I know what you mean. I'll try it. Can those two commits be in the same Pr?
 
-According to ofBorg, it's broken on aarch64-linux.
+No, that's the whole point. The mass-rebuild is triggered by the `--disable-libvpl` addition and `--enable-libmfx` configure flag removal.
+
+Given this PR's uncriticality, I'd rather just target staging here.
