@@ -1,15 +1,17 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.dhall-lsp-server: Apply patch relaxing lens bound
-Date: Tue, 31 Oct 2023 10:50:26 +0000
-Message-ID: <258822.merged.1698749426@nixpkgs.nixlore.dev>
-In-Reply-To: <258822@nixpkgs.nixlore.dev>
-References: <258822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/no-x-libs: fix build packages
+Date: Tue, 31 Oct 2023 14:25:03 +0000
+Message-ID: <258812.c1787324850@nixpkgs.nixlore.dev>
+In-Reply-To: <258812@nixpkgs.nixlore.dev>
+References: <258812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258822
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258812#issuecomment-1787324850
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 86c26177c323059b668647fcbddc0392ce8ec601.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2851
