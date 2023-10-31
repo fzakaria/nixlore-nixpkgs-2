@@ -1,12 +1,12 @@
 From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Kafka: Settings and KRaft support
-Date: Tue, 31 Oct 2023 08:41:45 +0000
-Message-ID: <224611.rc1377229799@nixpkgs.nixlore.dev>
-In-Reply-To: <224611.rc1376753627@nixpkgs.nixlore.dev>
-References: <224611@nixpkgs.nixlore.dev> <224611.rc1376753627@nixpkgs.nixlore.dev>
+Date: Tue, 31 Oct 2023 08:42:15 +0000
+Message-ID: <224611.rc1377230414@nixpkgs.nixlore.dev>
+In-Reply-To: <224611.rc1376766205@nixpkgs.nixlore.dev>
+References: <224611@nixpkgs.nixlore.dev> <224611.rc1376766205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224611#discussion_r1377229799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224611#discussion_r1377230414
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +20,6 @@ Content-Transfer-Encoding: 8bit
 > +- The module `services.apache-kafka` was largely rewritten and has certain breaking changes. To be precise, this means that the following things have changed:
 > +
 > +  - Most settings has been migrated under [services.apache-kafka.settings](#opt-services.apache-kafka.settings) which is an attribute-set that will be converted into Apache Kafka's .properties config format. This means that the [Broker Configs documentation](https://kafka.apache.org/documentation/#brokerconfigs) should be followed closely and that the module is less opinionated. Note that dotted options in the upstream docs do _not_ correspond to nested Nix attrsets, but instead as quoted top level `settings` attributes, as in `services.apache-kafka.settings."broker.id"`, NOT `services.apache-kafka.settings.broker.id`. Care should be taken, especially when migrating clusters from the old module, to ensure that the same intended configuration is reproduced faithfully via `settings` alone.
+> +  - By virtue of being less opinionated, it is now possible to use the module to run Apache Kafka in KRaft mode instead of Zookeeper mode. New options have been provided to assist with formatting `"log.dirs"` for KRaft mode clusters: [services.apache-kafka.clusterId](#opt-services.apache-kafka.clusterId), [services.apache-kafka.formatLogDirs](#opt-services.apache-kafka.formatLogDirs), [services.apache-kafka.formatLogDirsIgnoreFormatted](#opt-services.apache-kafka.formatLogDirsIgnoreFormatted).
 
-I have tried to cut back on the release note and I have implemented the new option as you suggested, enforcing a `mkForce` for the `configFiles.serverProperties` by setting it in `config`.
-
-I have added a note to the manual on how to build this, as you said.
+I've done this, please take a look at the manual section to see if this looks better. It's a bit wordy, but maybe that's fine :sweat:
