@@ -1,17 +1,22 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Draft: oneVPL for intel gpu
-Date: Tue, 31 Oct 2023 06:55:20 +0000
-Message-ID: <242359.c1786554300@nixpkgs.nixlore.dev>
-In-Reply-To: <242359@nixpkgs.nixlore.dev>
-References: <242359@nixpkgs.nixlore.dev>
+Date: Tue, 31 Oct 2023 10:56:55 +0000
+Message-ID: <242359.rc1377406157@nixpkgs.nixlore.dev>
+In-Reply-To: <242359.patch.54439670f5e4@nixpkgs.nixlore.dev>
+References: <242359@nixpkgs.nixlore.dev> <242359.patch.54439670f5e4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242359#issuecomment-1786554300
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242359#discussion_r1377406157
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+> @@ -482,6 +481,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      (enableFeature withVorbis "libvorbis")
+>      (enableFeature withVmaf "libvmaf")
+>      (enableFeature withVpx "libvpx")
+> +    (optionalString withVpl "--enable-libvpl")
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2843
+Please use enableFeature.
