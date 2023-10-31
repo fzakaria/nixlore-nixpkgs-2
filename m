@@ -1,17 +1,17 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetty: 11.0.16 -> 12.0.1
-Date: Tue, 31 Oct 2023 14:18:02 +0000
-Message-ID: <260194.c1787311399@nixpkgs.nixlore.dev>
-In-Reply-To: <260194@nixpkgs.nixlore.dev>
-References: <260194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.prefect: init at 2.14.13
+Date: Tue, 31 Oct 2023 22:03:25 +0000
+Message-ID: <260496.c1788099574@nixpkgs.nixlore.dev>
+In-Reply-To: <260496@nixpkgs.nixlore.dev>
+References: <260496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260194#issuecomment-1787311399
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260496#issuecomment-1788099574
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ryantm This Jetty package is updated by `nixpkgs-update`, which appears to get version information from repology.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-If I were to add a top-level attribute for a secondary version of jetty (to mitigate API incompatabilities) my understanding is that `nixpkgs-update` would update both packages to the same version; The latest version. Is this correct? If so, it looks like my best bet is to add update scripts to both packages.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2855
