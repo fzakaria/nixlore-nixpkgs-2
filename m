@@ -1,15 +1,32 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] {caffe,mxnet,sdrangel,video2midi,waifu2x-converter-cpp}: opencv3 -> opencv4
-Date: Tue, 31 Oct 2023 03:21:15 +0000
-Message-ID: <256550.merged.1698722475@nixpkgs.nixlore.dev>
-In-Reply-To: <256550@nixpkgs.nixlore.dev>
-References: <256550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/28] GPU access in the sandbox
+Date: Tue, 31 Oct 2023 12:57:59 +0000
+Message-ID: <256230.rc1377547172@nixpkgs.nixlore.dev>
+In-Reply-To: <256230.patch.39f33456e444@nixpkgs.nixlore.dev>
+References: <256230@nixpkgs.nixlore.dev> <256230.patch.39f33456e444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256550
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256230#discussion_r1377547172
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f811a92b7b0d1fd0870bbd65bd1f36cbab85b8c5.
+> diff --git a/pkgs/development/python-modules/torch/test-cuda.nix b/pkgs/development/python-modules/torch/test-cuda.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +  requiredSystemFeatures = [
+> +    "cuda"
+> +  ];
+> +} ''
+> +  python3 << EOF
+> +  import torch
+> +  assert torch.cuda.is_available()
+> +  print(f"{torch.cuda.is_available()=}")
+
+Nit: swap the order of the print and the assert so `print` is always called, even if the assertion evaluates to false.
+
+```suggestion
+  print(f"{torch.cuda.is_available()=}")
+  assert torch.cuda.is_available()
+```
