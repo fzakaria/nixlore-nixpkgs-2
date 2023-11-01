@@ -1,15 +1,15 @@
-From: "maxaudron" <maxaudron@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/quassel: refactor quassel service
-Date: Wed, 01 Nov 2023 14:10:42 +0000
-Message-ID: <259357.c1789025866@nixpkgs.nixlore.dev>
-In-Reply-To: <259357@nixpkgs.nixlore.dev>
-References: <259357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] `lib.fileset.difference`: init
+Date: Wed, 01 Nov 2023 18:40:45 +0000
+Message-ID: <259065.merged.1698864045@nixpkgs.nixlore.dev>
+In-Reply-To: <259065@nixpkgs.nixlore.dev>
+References: <259065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259357#issuecomment-1789025866
-X-GitHub-Login: maxaudron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259065
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@h7x4 thanks for the review! I've addressed most points and think this is ready for a re-review.
+Merged into master as fc28c5e5b79ada17ce17b5c83e07a2949b959fcf.
