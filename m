@@ -1,15 +1,27 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/x11: refactor XKB options into a single attrset
-Date: Wed, 01 Nov 2023 10:02:23 +0000
-Message-ID: <259891.c1788699402@nixpkgs.nixlore.dev>
-In-Reply-To: <259891@nixpkgs.nixlore.dev>
-References: <259891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xpipe: init at 1.7.3
+Date: Wed, 01 Nov 2023 17:23:47 +0000
+Message-ID: <259855.rc1379096137@nixpkgs.nixlore.dev>
+In-Reply-To: <259855.patch.5b38e9fe1310@nixpkgs.nixlore.dev>
+References: <259855@nixpkgs.nixlore.dev> <259855.patch.5b38e9fe1310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259891#issuecomment-1788699402
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259855#discussion_r1379096137
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think there are other options. extraLayout is the only option living outside xserver.nix (extra-layouts.nix).
+> diff --git a/pkgs/applications/networking/xpipe/default.nix b/pkgs/applications/networking/xpipe/default.nix
+> @@ -0,0 +1,133 @@
+> +{ stdenvNoCC
+> +, lib
+> +, fetchzip
+> +, makeDesktopItem
+> +, autoPatchelfHook
+> +, zlib
+> +, pkgs
+
+do not use `pkgs`
+```suggestion
+```
