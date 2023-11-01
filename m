@@ -1,13 +1,13 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/28] GPU access in the sandbox
-Date: Wed, 01 Nov 2023 23:09:28 +0000
-Message-ID: <256230.rc1379417213@nixpkgs.nixlore.dev>
+Date: Wed, 01 Nov 2023 23:26:18 +0000
+Message-ID: <256230.rc1379425540@nixpkgs.nixlore.dev>
 In-Reply-To: <256230.rc1362605998@nixpkgs.nixlore.dev>
 References: <256230@nixpkgs.nixlore.dev> <256230.rc1362605998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256230#discussion_r1379417213
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256230#discussion_r1379425540
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            file=stderr,
 > +        )
 
-It bugged me too much :-D https://github.com/NixOS/nix/issues/9272
+Oh gosh, thanks a bunch @layus!
