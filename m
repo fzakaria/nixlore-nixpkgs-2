@@ -1,15 +1,23 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnutar: disable fortify3 hardening flag
-Date: Wed, 01 Nov 2023 10:16:03 +0000
-Message-ID: <246134.c1788715982@nixpkgs.nixlore.dev>
-In-Reply-To: <246134@nixpkgs.nixlore.dev>
-References: <246134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sn-cli: init at 0.2.4
+Date: Wed, 01 Nov 2023 13:11:15 +0000
+Message-ID: <246312.rc1378785191@nixpkgs.nixlore.dev>
+In-Reply-To: <246312.patch.9dc80d6a32b9@nixpkgs.nixlore.dev>
+References: <246312@nixpkgs.nixlore.dev> <246312.patch.9dc80d6a32b9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246134#issuecomment-1788715982
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246312#discussion_r1378785191
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-upstream issue https://github.com/dex4er/fakechroot/issues/114
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -6151,6 +6151,8 @@ with pkgs;
+>  
+>    smokeqt = callPackage ../development/libraries/smokeqt { };
+>  
+> +  sn-cli = callPackage ../applications/misc/sn-cli { };
+> +
+
+I believe the merge conflict is in this file. New packages are generally put in pkgs/by-name.
