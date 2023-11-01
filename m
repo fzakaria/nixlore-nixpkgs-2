@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "sdht0" <sdht0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.nuitka: 1.1.5 -> 1.8
-Date: Mon, 30 Oct 2023 04:10:34 +0000
-Message-ID: <253880.closed.1698639034@nixpkgs.nixlore.dev>
-In-Reply-To: <253880@nixpkgs.nixlore.dev>
-References: <253880@nixpkgs.nixlore.dev>
+Subject: Re: `bootstrapFiles` should be updated periodically to avoid arcane bugs in stale binaries
+Date: Wed, 01 Nov 2023 15:24:35 +0000
+Message-ID: <253713.c1789152748@nixpkgs.nixlore.dev>
+In-Reply-To: <253713@nixpkgs.nixlore.dev>
+References: <253713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253880
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253713#issuecomment-1789152748
+X-GitHub-Login: sdht0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Any chance this is still happening for 23.11?
