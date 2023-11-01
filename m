@@ -1,15 +1,17 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: MVAPICH segfaults Scalapack
-Date: Wed, 01 Nov 2023 10:02:59 +0000
-Message-ID: <258599.c1788700127@nixpkgs.nixlore.dev>
-In-Reply-To: <258599@nixpkgs.nixlore.dev>
-References: <258599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oreo-cursors-plus: init at unstable-2023-06-05
+Date: Wed, 01 Nov 2023 18:53:23 +0000
+Message-ID: <258995.c1789483136@nixpkgs.nixlore.dev>
+In-Reply-To: <258995@nixpkgs.nixlore.dev>
+References: <258995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258599#issuecomment-1788700127
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258995#issuecomment-1789483136
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm testing on my workstation with ethernet. However, my main goal is to use it on our cluster with OmniPath as CP2K has memory leaks with OpenMPI for some types of calculations (e.g. constrained DFT QM/MM).
+Currently the package definition is not referenced anywhere. I recommend moving it to the `pkgs/by-name` directory structure. (Alternatively, you would need to add it to `pkgs/top-level/all-packages.nix`.)
+
+See https://github.com/NixOS/nixpkgs/tree/master/pkgs#quick-start-to-adding-a-package (step 2)
