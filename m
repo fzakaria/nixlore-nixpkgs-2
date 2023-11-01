@@ -1,19 +1,17 @@
-From: "zmberber" <zmberber@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: cryptomator: Cannot mount vault as FUSE volume
-Date: Tue, 31 Oct 2023 22:11:37 +0000
-Message-ID: <256886.c1788107385@nixpkgs.nixlore.dev>
+Date: Wed, 01 Nov 2023 07:36:35 +0000
+Message-ID: <256886.c1788537263@nixpkgs.nixlore.dev>
 In-Reply-To: <256886@nixpkgs.nixlore.dev>
 References: <256886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256886#issuecomment-1788107385
-X-GitHub-Login: zmberber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256886#issuecomment-1788537263
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have the same issue.
+The fix for this is merged but not yet released https://github.com/cryptomator/fuse-nio-adapter/pull/81. It's in the 4.0.0 milestone of fuse-nio-adapter.
 
-Does somebody have some workaraound yet?
-
-EDIT:  so what I am currently doing, which is really not ideal, is just mounting the webdav directory with rclone, which, well, uses FUSE.  so yeah rclone has no problems with using FUSE...
+I'm currently using the flapak version of Cryptomator.
