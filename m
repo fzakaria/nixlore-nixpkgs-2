@@ -1,43 +1,30 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "tbaumann" <tbaumann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] coolercontrol: init at 1.1.1
-Date: Wed, 01 Nov 2023 01:58:20 +0000
-Message-ID: <248972.c1788280893@nixpkgs.nixlore.dev>
+Date: Wed, 01 Nov 2023 12:35:09 +0000
+Message-ID: <248972.c1788881650@nixpkgs.nixlore.dev>
 In-Reply-To: <248972@nixpkgs.nixlore.dev>
 References: <248972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248972#issuecomment-1788280893
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248972#issuecomment-1788881650
+X-GitHub-Login: tbaumann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `flake.nix`
+Thanks, overlays was a concept I hadn't learned yet. But it should have made sense that this is what I should look into.
 
-I don't use Flakes, so you may have to look up / ask in community channels about the specifics of how to do this in case it's different there, but perhaps you're lacking an overlay to add `coolercontrol` from `nixpkgs-coolercontrol`? With non-Flakes, this is prolly not perfect but evaluates & starts building everything:
+I will try that. Thanks
 
-```nix
-let                                                                                                                      
-  nixpkgs-coolercontrol-src = builtins.fetchTarball {                                                                    
-    # https://github.com/codifryed/nixpkgs/tree/coolercontrol-0.17.0                                                     
-    url = "https://github.com/codifryed/nixpkgs/archive/ed254575f639bc89d2b7856c603d46121f01bbc9.tar.gz";                
-    sha256 = "09jkms9a4yikipmzpvmy3ybisw0chpf8zlp0ss9sch3262y72wkc";                                                     
-  };                                                                                                                     
-  nixpkgs-coolercontrol = import nixpkgs-coolercontrol-src { };                                                          
-in {
-  # ...
-  imports = [
-    # ...
-    (nixpkgs-coolercontrol-src + "/nixos/modules/programs/coolercontrol.nix")
-    # ...
-  ];
-
-  nixpkgs.overlays = [
-    # Inherit `coolercontrol` attrset from coolercontrol PR
-    (self: super: {
-      inherit (nixpkgs-coolercontrol) coolercontrol;
-    })
-  ];
-
-  programs.coolercontrol.enable = true;
+[Edit]
+That kind-of worked. But it didn't ensure all correct dependencies
 ```
+› coolercontrol 
+Traceback (most recent call last):
+  File "/nix/store/if65mq6vmnpgsixav6hhgn3vp9pnh1zi-coolercontrol-0.17.1/bin/.coolercontrol-wrapped", line 6, in <module>
+    from coolercontrol.coolercontrol import main
+  File "/nix/store/if65mq6vmnpgsixav6hhgn3vp9pnh1zi-coolercontrol-0.17.1/lib/python3.10/site-packages/coolercontrol/coolercontrol.py", line 30, in <module>
+    from PySide6 import QtCore
+ImportError: /nix/store/ld03l52xq2ssn4x0g5asypsxqls40497-glibc-2.37-8/lib/libc.so.6: version `GLIBC_2.38' not found (required by /nix/store/zrq9b75k3sv0l45n66rz72c4h03i1dbw-glib-2.76.4/lib/libglib-2.0.so.0)
+```
+Perhaps I need to just wait for the merge...
