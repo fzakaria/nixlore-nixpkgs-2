@@ -1,13 +1,13 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] lanzaboote-stub: init at 0.3.0
-Date: Mon, 30 Oct 2023 10:05:35 +0000
-Message-ID: <231951.rc1375959455@nixpkgs.nixlore.dev>
+Date: Wed, 01 Nov 2023 07:06:19 +0000
+Message-ID: <231951.rc1378458580@nixpkgs.nixlore.dev>
 In-Reply-To: <231951.rc1375771767@nixpkgs.nixlore.dev>
 References: <231951@nixpkgs.nixlore.dev> <231951.rc1375771767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231951#discussion_r1375959455
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231951#discussion_r1378458580
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,6 @@ Content-Transfer-Encoding: 8bit
 >  
 > +    isEfiEnvironment = [
 
-It's weirdly close to `isEfi` which makes me meh, but why not.
+Well all that matters is that isn't exactly the same, so that this PR can merge concurrently with the deprecation period for `isEfi`.
+
+Also in general for every kernel `*-*-kernelname` we have `.isKernelName`, so having the predicate for `*-*-uefi` be `isUefi` is definitely "principle of least surprise".
