@@ -1,13 +1,13 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] make-derivation.nix: allow equality-test of meta-check-failing derivations
-Date: Sun, 22 Oct 2023 07:38:28 +0000
-Message-ID: <213096.closed.1697960308@nixpkgs.nixlore.dev>
-In-Reply-To: <213096@nixpkgs.nixlore.dev>
-References: <213096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] llvmPackages_latest: 14 -> 15
+Date: Wed, 01 Nov 2023 09:47:49 +0000
+Message-ID: <213202.closed.1698832069@nixpkgs.nixlore.dev>
+In-Reply-To: <213202@nixpkgs.nixlore.dev>
+References: <213202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213096
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213202
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
