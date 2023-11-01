@@ -1,15 +1,24 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "999eagle" <999eagle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-23.05] prefetch-npm-deps: add support for NIX_NPM_TOKENS env var; read url bodies within the retry loop
-Date: Tue, 31 Oct 2023 17:06:31 +0000
-Message-ID: <260742.merged.1698771991@nixpkgs.nixlore.dev>
-In-Reply-To: <260742@nixpkgs.nixlore.dev>
-References: <260742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] viber: 16.1.0.37 -> 21.0.0.1
+Date: Wed, 01 Nov 2023 07:28:24 +0000
+Message-ID: <260580.r1707699397@nixpkgs.nixlore.dev>
+In-Reply-To: <260580@nixpkgs.nixlore.dev>
+References: <260580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260742
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260580#pullrequestreview-1707699397
+X-GitHub-Login: 999eagle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as aa0db9dc0207adf37a8f11016640abea6860c926.
+Approved.
+
+Result of `nixpkgs-review pr 260580` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- tslib
+- viber
+
+Reviewed-by: 999eagle <999eagle@users.noreply.github.com>
