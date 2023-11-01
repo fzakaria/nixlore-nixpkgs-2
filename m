@@ -1,27 +1,17 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "the-furry-hubofeverything" <the-furry-hubofeverything@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_44_=E2=86=92_45?=
-Date: Mon, 30 Oct 2023 07:34:22 +0000
-Message-ID: <247766.rc1375774410@nixpkgs.nixlore.dev>
-In-Reply-To: <247766.rc1375521383@nixpkgs.nixlore.dev>
-References: <247766@nixpkgs.nixlore.dev> <247766.rc1375521383@nixpkgs.nixlore.dev>
+Date: Wed, 01 Nov 2023 02:15:22 +0000
+Message-ID: <247766.c1788292844@nixpkgs.nixlore.dev>
+In-Reply-To: <247766@nixpkgs.nixlore.dev>
+References: <247766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247766#discussion_r1375774410
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247766#issuecomment-1788292844
+X-GitHub-Login: the-furry-hubofeverything
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/gnome-extensions.nix b/nixos/tests/gnome-extensions.nix
-> @@ -0,0 +1,153 @@
-> [...]
-> +      imports = [ ./common/user-account.nix ];
-> +
-> +      # Install all extensions
-> +      environment.systemPackages = lib.pipe pkgs.gnomeExtensions [
-> +        (lib.filterAttrs (name: _: name != "buildShellExtension")) /* sigh */
-> +        (lib.filterAttrs (name: _: name != "recurseForDerivations")) /* more sigh */
-> +        lib.attrValues
-> +      ];
+@jtojnar The tracker-miners problem that we were talking about in matrix is fixed with `3.6.2` and `3.5.4` (among `3.4.6` and `3.3.3`)
 
-That's equally hacky to me, but given we're in an untyped language everything's going to be ugly anyways, so I don't mind changing that
+Context: https://github.com/the-furry-hubofeverything/hubble-systems/issues/14
