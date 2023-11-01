@@ -1,23 +1,15 @@
-From: "rrbutani" <rrbutani@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_*.clangUseLLVM: add libunwind to lib search path (#201591)
-Date: Tue, 31 Oct 2023 22:01:53 +0000
-Message-ID: <220520.r1707301209@nixpkgs.nixlore.dev>
-In-Reply-To: <220520@nixpkgs.nixlore.dev>
-References: <220520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qt5.wrapQtAppsHook: move libs to depsTargetTargetPropagated
+Date: Wed, 01 Nov 2023 23:31:35 +0000
+Message-ID: <220518.c1789831335@nixpkgs.nixlore.dev>
+In-Reply-To: <220518@nixpkgs.nixlore.dev>
+References: <220518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220520#pullrequestreview-1707301209
-X-GitHub-Login: rrbutani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220518#issuecomment-1789831335
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I think @sternenseemann's question is the right one. It would be nicer to have something other than `clangUseLLVM` intended for use outside of `stdenv` but in the interim I think it makes sense to merge this fix.
-
-It would be nice if we could have a test guarding against regressions but that doesn't need to block this PR.
-
-@SharzyL thanks for your patience.
-
-Reviewed-by: rrbutani <rrbutani@users.noreply.github.com>
+Split the `qt5:` commits to https://github.com/NixOS/nixpkgs/pull/264903 because they're not breaking
