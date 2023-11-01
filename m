@@ -1,19 +1,41 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] lib.systems.examples: use four component triples for embedded
-Date: Mon, 30 Oct 2023 07:59:30 +0000
-Message-ID: <247490.c1784660937@nixpkgs.nixlore.dev>
-In-Reply-To: <247490@nixpkgs.nixlore.dev>
-References: <247490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spip: init at unstable-2023-04-19
+Date: Wed, 01 Nov 2023 12:04:51 +0000
+Message-ID: <247476.rc1378713114@nixpkgs.nixlore.dev>
+In-Reply-To: <247476.r1708074653@nixpkgs.nixlore.dev>
+References: <247476@nixpkgs.nixlore.dev> <247476.r1708074653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247490#issuecomment-1784660937
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247476#discussion_r1378713114
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Our parser is much newer, and I do not believe we bound by such decades of weight, so we should strive to come up with something simple and more elegant.
+> diff --git a/pkgs/applications/science/biology/spip/default.nix b/pkgs/applications/science/biology/spip/default.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +    mkdir -p $out/bin
+> +    cp SPiPv2.1_main.r $out/
+> +    cp -r RefFiles $out/
+> +    ln -s ${transcriptome19} $out/RefFiles/transcriptome_hg19.RData
+> +    ln -s ${transcriptome38} $out/RefFiles/transcriptome_hg38.RData
+> +    makeWrapper ${my-r-packages}/bin/Rscript $out/bin/spip \
+> +      --add-flags "$out/SPiPv2.1_main.r"
+> +'';
 
-I think the parser is just an implementation detail.  The taxonomy is the real question.
+```suggestion
+  installPhase =''
+    runHook preInstall
+  
+    mkdir -p $out/bin
+    cp SPiPv2.1_main.r $out/
+    cp -r RefFiles $out/
+    ln -s ${transcriptome19} $out/RefFiles/transcriptome_hg19.RData
+    ln -s ${transcriptome38} $out/RefFiles/transcriptome_hg38.RData
+    makeWrapper ${my-r-packages}/bin/Rscript $out/bin/spip \
+      --add-flags "$out/SPiPv2.1_main.r"
 
-Are we trying to invent a new taxonomy?  I had hoped to avoid that.
+    runHook postInstall
+'';
+```
