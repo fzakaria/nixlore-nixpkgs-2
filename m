@@ -1,27 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lib.extendMkDerivation: init
-Date: Tue, 31 Oct 2023 22:03:27 +0000
-Message-ID: <234651.rc1378206319@nixpkgs.nixlore.dev>
-In-Reply-To: <234651.rc1377931501@nixpkgs.nixlore.dev>
-References: <234651@nixpkgs.nixlore.dev> <234651.rc1377931501@nixpkgs.nixlore.dev>
+Date: Thu, 02 Nov 2023 16:07:47 +0000
+Message-ID: <234651.c1791031205@nixpkgs.nixlore.dev>
+In-Reply-To: <234651@nixpkgs.nixlore.dev>
+References: <234651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234651#discussion_r1378206319
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234651#issuecomment-1791031205
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/customisation.nix b/lib/customisation.nix
-> @@ -102,8 +125,64 @@ rec {
-> [...]
-> +  applyToOverridable = modify: overridable:
-> +    let
-> +      r = modify overridable;
-> +    in
-> +    r // {
-> +      ${if r ? override then "override" else null} = lib.copyFunctionArgs r.override (fdrv: applyToOverridable modify (r.override fdrv));
-> +      ${if r ? overrideAttrs then "overrideAttrs" else null} = fdrv: applyToOverridable modify (r.overrideAttrs fdrv);
-> +      ${if r ? overrideDerivation then "overrideDerivation" else null} = fdrv: applyToOverridable modify (r.overrideDerivation fdrv);
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Ah you're right! Never mind :)
+https://discourse.nixos.org/t/2023-10-30-documentation-team-meeting-notes-90/34936/1
