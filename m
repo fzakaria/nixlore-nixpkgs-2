@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.icalendar: 5.0.7 -> 5.0.10
-Date: Thu, 02 Nov 2023 02:09:17 +0000
-Message-ID: <257383.merged.1698890957@nixpkgs.nixlore.dev>
-In-Reply-To: <257383@nixpkgs.nixlore.dev>
-References: <257383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zutty: init at 0.14
+Date: Thu, 02 Nov 2023 15:32:44 +0000
+Message-ID: <257156.rc1380341764@nixpkgs.nixlore.dev>
+In-Reply-To: <257156.patch.a2a68253ef04@nixpkgs.nixlore.dev>
+References: <257156@nixpkgs.nixlore.dev> <257156.patch.a2a68253ef04@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257383
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257156#discussion_r1380341764
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c082856b850ec60cda9f0a0db2bc7bd8900d708c.
+> diff --git a/pkgs/by-name/zu/zutty/package.nix b/pkgs/by-name/zu/zutty/package.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +    rev = finalAttrs.version;
+> +    hash = "sha256-b/q7hIi/U/GkKo+MIFX2wWnHZAy5rQGXNul3I1pxo1Q=";
+> +  };
+> +
+> +  postPatch = ''
+> +    substituteInPlace src/options.h \
+> +      --replace /usr/share/fonts ${ucs-fonts}/share/fonts
+> +  '';
+
+I'd probably add a `isNixOS ? true` and set the path to `/run/current-system/sw/share/X11/fonts` accordingly.
