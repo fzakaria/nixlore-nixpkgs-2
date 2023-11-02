@@ -1,15 +1,15 @@
-From: "sdht0" <sdht0@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `bootstrapFiles` should be updated periodically to avoid arcane bugs in stale binaries
-Date: Wed, 01 Nov 2023 15:24:35 +0000
-Message-ID: <253713.c1789152748@nixpkgs.nixlore.dev>
-In-Reply-To: <253713@nixpkgs.nixlore.dev>
-References: <253713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] draft: ligo: 0.72.0 -> 0.73.0
+Date: Thu, 02 Nov 2023 08:06:27 +0000
+Message-ID: <253859.closed.1698912387@nixpkgs.nixlore.dev>
+In-Reply-To: <253859@nixpkgs.nixlore.dev>
+References: <253859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253713#issuecomment-1789152748
-X-GitHub-Login: sdht0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253859
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any chance this is still happening for 23.11?
+Closed without merging.
