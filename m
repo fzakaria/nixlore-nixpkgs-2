@@ -1,15 +1,20 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/oci-containers: make systemd service pre-start extensible
-Date: Tue, 31 Oct 2023 14:53:35 +0000
-Message-ID: <241908.merged.1698764015@nixpkgs.nixlore.dev>
-In-Reply-To: <241908@nixpkgs.nixlore.dev>
-References: <241908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvmPackages: 11 -> 16 on Darwin and Linux
+Date: Thu, 02 Nov 2023 16:23:47 +0000
+Message-ID: <241692.c1791060836@nixpkgs.nixlore.dev>
+In-Reply-To: <241692@nixpkgs.nixlore.dev>
+References: <241692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241908
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241692#issuecomment-1791060836
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 265ca81834df6adfafa72c63829770aef2833521.
+I've looking at a couple of regressions from this:
+
+- pkgsCross.x86_64-freebsd.stdenv can no longer build, due to compiler-rt failing
+- spirv-llvm-translator no longer cross compiles
+
+I'd appreciate any help anybody could give.  Usually I'd try bisecting LLVM, but the GNU install dirs patches make inter-version bisects of LLVM quite difficult.
