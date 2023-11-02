@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "elohmeier" <elohmeier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.hass-nabucasa: 0.71.0 -> 0.71.1
-Date: Wed, 01 Nov 2023 18:03:07 +0000
-Message-ID: <257925.closed.1698861787@nixpkgs.nixlore.dev>
-In-Reply-To: <257925@nixpkgs.nixlore.dev>
-References: <257925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ollama: 0.0.17 -> 0.1.7
+Date: Thu, 02 Nov 2023 08:32:56 +0000
+Message-ID: <257760.c1790283749@nixpkgs.nixlore.dev>
+In-Reply-To: <257760@nixpkgs.nixlore.dev>
+References: <257760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257925
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257760#issuecomment-1790283749
+X-GitHub-Login: elohmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+The issue was fixed upstream, so I updated & removed the patch.
