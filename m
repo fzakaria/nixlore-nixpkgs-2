@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tree-wide: make rust jemalloc-sys use nixpkgs jemalloc build
-Date: Thu, 02 Nov 2023 16:40:46 +0000
-Message-ID: <243324.c1791091439@nixpkgs.nixlore.dev>
-In-Reply-To: <243324@nixpkgs.nixlore.dev>
-References: <243324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erofs-utils: add selinuxSupport option
+Date: Thu, 02 Nov 2023 19:45:53 +0000
+Message-ID: <243428.c1791444232@nixpkgs.nixlore.dev>
+In-Reply-To: <243428@nixpkgs.nixlore.dev>
+References: <243428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243324#issuecomment-1791091439
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243428#issuecomment-1791444232
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right, yes.  We have two options, then.  Make every package only conditionally depend on rust-jemalloc-sys when !stdenv.hostPlatform.isStatic, or set rust-jemalloc-sys to null in that case.  @yu-re-ka, any thoughts?
+@wineee  Can you rebase this please?
