@@ -1,13 +1,13 @@
-From: "MGlolenstine" <MGlolenstine@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] segger-jlink: init at 794a, nrfconnect: init at 4.3.0, nrf-command-line-tools: init at 10.23.2
-Date: Thu, 02 Nov 2023 09:40:20 +0000
-Message-ID: <255185.rc1379829726@nixpkgs.nixlore.dev>
+Date: Thu, 02 Nov 2023 13:58:17 +0000
+Message-ID: <255185.rc1380188087@nixpkgs.nixlore.dev>
 In-Reply-To: <255185.rc1349759893@nixpkgs.nixlore.dev>
 References: <255185@nixpkgs.nixlore.dev> <255185.rc1349759893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255185#discussion_r1379829726
-X-GitHub-Login: MGlolenstine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255185#discussion_r1380188087
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  url = "https://nsscprodmedia.blob.core.windows.net/prod/software-and-other-downloads/desktop-software/nrf-command-line-tools/sw/versions-${lib.versions.major version}-x-x/${lib.versions.major version}-${lib.versions.minor version}-${lib.versions.patch version}/nrf-command-line-tools-${lib.versions.major version}.${lib.versions.minor version}.${lib.versions.patch version}_${platform.name}.tar.gz";
 
-I think you could create a single string with one separator and then call [`replaceStrings`](https://noogle.dev/?selected=%22builtins.replaceStrings%22&term=%22replace%22) on it to switch the delimiters.
+Maybe something like this then?
+
+```suggestion
+  url = let
+    versionWithDashes = builtins.replaceStrings ["."] ["-"] version;
+  in "https://nsscprodmedia.blob.core.windows.net/prod/software-and-other-downloads/desktop-software/nrf-command-line-tools/sw/versions-${lib.versions.major version}-x-x/${versionWithDashes}/nrf-command-line-tools-${version}_${platform.name}.tar.gz";
+```
