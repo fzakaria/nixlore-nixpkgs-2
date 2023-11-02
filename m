@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python311Packages.zeroconf: 0.115.2 -> 0.116.0
-Date: Wed, 01 Nov 2023 18:46:34 +0000
-Message-ID: <260837.merged.1698864394@nixpkgs.nixlore.dev>
-In-Reply-To: <260837@nixpkgs.nixlore.dev>
-References: <260837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] passwdqc: init at 2.0.3
+Date: Thu, 02 Nov 2023 14:40:03 +0000
+Message-ID: <260903.r1710474291@nixpkgs.nixlore.dev>
+In-Reply-To: <260903@nixpkgs.nixlore.dev>
+References: <260903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260837
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260903#pullrequestreview-1710474291
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into home-assistant as .
+Approved.
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
