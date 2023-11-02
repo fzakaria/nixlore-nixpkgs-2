@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: highest rebuild count should NEVER be grayed out
-Date: Wed, 01 Nov 2023 23:26:17 +0000
-Message-ID: <253500.closed.1698881177@nixpkgs.nixlore.dev>
-In-Reply-To: <253500@nixpkgs.nixlore.dev>
-References: <253500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] salmon: init at 1.10.2
+Date: Thu, 02 Nov 2023 21:46:51 +0000
+Message-ID: <253179.c1791583312@nixpkgs.nixlore.dev>
+In-Reply-To: <253179@nixpkgs.nixlore.dev>
+References: <253179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253500
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253179#issuecomment-1791583312
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Thanks for your time and for picking up this PR, Flying Sausage!
