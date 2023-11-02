@@ -1,27 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "benneti" <benneti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zutty: init at 0.14
-Date: Thu, 02 Nov 2023 15:32:44 +0000
-Message-ID: <257156.rc1380341764@nixpkgs.nixlore.dev>
-In-Reply-To: <257156.patch.a2a68253ef04@nixpkgs.nixlore.dev>
-References: <257156@nixpkgs.nixlore.dev> <257156.patch.a2a68253ef04@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] turtlevcs: init at 0.6
+Date: Thu, 02 Nov 2023 21:24:20 +0000
+Message-ID: <257062.rc1380796159@nixpkgs.nixlore.dev>
+In-Reply-To: <257062.patch.096980bd879c@nixpkgs.nixlore.dev>
+References: <257062@nixpkgs.nixlore.dev> <257062.patch.096980bd879c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257156#discussion_r1380341764
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257062#discussion_r1380796159
+X-GitHub-Login: benneti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zu/zutty/package.nix b/pkgs/by-name/zu/zutty/package.nix
-> @@ -0,0 +1,47 @@
+> diff --git a/pkgs/by-name/tu/turtle/package.nix b/pkgs/by-name/tu/turtle/package.nix
+> @@ -0,0 +1,93 @@
 > [...]
-> +    rev = finalAttrs.version;
-> +    hash = "sha256-b/q7hIi/U/GkKo+MIFX2wWnHZAy5rQGXNul3I1pxo1Q=";
-> +  };
-> +
-> +  postPatch = ''
-> +    substituteInPlace src/options.h \
-> +      --replace /usr/share/fonts ${ucs-fonts}/share/fonts
-> +  '';
+> +, gobject-introspection
+> +, gtk4
+> +, glib
+> +, libadwaita
+> +, meld
+> +, python3
+> +, wrapGAppsHook4
+> +,
 
-I'd probably add a `isNixOS ? true` and set the path to `/run/current-system/sw/share/X11/fonts` accordingly.
+I think it is more common to either drop this last , or do a `, ...`
