@@ -1,16 +1,18 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "TheSirC" <TheSirC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Protonvpn-GUI fails to connect
-Date: Mon, 30 Oct 2023 15:52:13 +0000
-Message-ID: <128114.c1785515050@nixpkgs.nixlore.dev>
-In-Reply-To: <128114@nixpkgs.nixlore.dev>
-References: <128114@nixpkgs.nixlore.dev>
+Subject: Re: Building an custom install ISO with flakes
+Date: Thu, 02 Nov 2023 13:37:18 +0000
+Message-ID: <128130.c1790747791@nixpkgs.nixlore.dev>
+In-Reply-To: <128130@nixpkgs.nixlore.dev>
+References: <128130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128114#issuecomment-1785515050
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128130#issuecomment-1790747791
+X-GitHub-Login: TheSirC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-![image](https://github.com/NixOS/nixpkgs/assets/97130632/c951b2b5-e2dc-43f4-9fe2-48a82894ba9c)
-Getting something different entirely
+I think two options are preferable @nyarly : 
+
+1.  The NixOS manual, if you can [find how to contribute](https://nix.dev/contributing/documentation/) to it
+2.  The [NixOS wiki](https://nixos.wiki/)
