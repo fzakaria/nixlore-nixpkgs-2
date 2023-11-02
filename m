@@ -1,37 +1,15 @@
-From: "chrissound" <chrissound@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `error: executing 'git': No such file or directory` when executing `nixos-rebuild switch` with `doas`
-Date: Wed, 01 Nov 2023 13:45:24 +0000
-Message-ID: <251254.c1788983645@nixpkgs.nixlore.dev>
-In-Reply-To: <251254@nixpkgs.nixlore.dev>
-References: <251254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rnote: 0.7.1 -> 0.8.0
+Date: Thu, 02 Nov 2023 08:55:19 +0000
+Message-ID: <251391.c1790313967@nixpkgs.nixlore.dev>
+In-Reply-To: <251391@nixpkgs.nixlore.dev>
+References: <251391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251254#issuecomment-1788983645
-X-GitHub-Login: chrissound
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251391#issuecomment-1790313967
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using a fresh install of nixos 22.11.4773.ea4c80b39be4 (Raccoon)
-
-I get a similar error:
-
-```
-nixos-rebuild switch --max-jobs 2 --show-trace'
-building Nix...
-building the system configuration...
-error: executing 'git': No such file or directory
-error: program 'git' failed with exit code 1
-
-       … while fetching the input 'git+file:///root/gitrepo/************'
- ```
- 
- I'm just using `builtins.fetchGit`:
- ```
- (import (builtins.fetchGit {
-    url = "${repoHost}/root/gitrepo/*******";
-    rev = "*********";
-  }) {});
-  ```
-  
-  I solved(?) this error by just doing `nix-env -i git`.
+This has been done in: https://github.com/NixOS/nixpkgs/pull/263494
