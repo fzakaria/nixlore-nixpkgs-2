@@ -1,27 +1,29 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/28] GPU access in the sandbox
-Date: Wed, 01 Nov 2023 23:26:18 +0000
-Message-ID: <256230.rc1379425540@nixpkgs.nixlore.dev>
-In-Reply-To: <256230.rc1362605998@nixpkgs.nixlore.dev>
-References: <256230@nixpkgs.nixlore.dev> <256230.rc1362605998@nixpkgs.nixlore.dev>
+Date: Thu, 02 Nov 2023 01:50:27 +0000
+Message-ID: <256230.rc1379495414@nixpkgs.nixlore.dev>
+In-Reply-To: <256230.rc1362647386@nixpkgs.nixlore.dev>
+References: <256230@nixpkgs.nixlore.dev> <256230.rc1362647386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256230#discussion_r1379425540
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256230#discussion_r1379495414
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nix-required-mounts/main.py b/pkgs/by-name/ni/nix-required-mounts/main.py
-> @@ -0,0 +1,121 @@
+> diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
+> @@ -225,6 +225,16 @@ stdenv.mkDerivation (finalAttrs: rec {
 > [...]
+>          done
+>        '';
 > +
-> +    if not Path(drv_path).exists():
-> +        print(
-> +            f"[E] {drv_path} doesn't exist."
-> +            " This may happen with the remote builds."
-> +            " Exiting the hook",
-> +            file=stderr,
-> +        )
+> +      cudaAvailable = runCommand
+> +      "blender-cuda-available"
+> +      {
+> +        nativeBuildInputs = [ finalAttrs.finalPackage ];
+> +        requiredSystemFeatures = [ "cuda" ];
 
-Oh gosh, thanks a bunch @layus!
+I think we should model capabilities -- they're essentially features of the hardware which determine how different pieces of software should be built and whether or not they can run on the system.
+
+I do think it's a bit out of scope of this PR though; @SomeoneSerge would you make an issue so we can track this and have a longer discussion there?
