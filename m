@@ -1,17 +1,21 @@
-From: "jonathanlking" <jonathanlking@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bzip2, zstd: Add enableStatic option
-Date: Thu, 02 Nov 2023 13:42:44 +0000
-Message-ID: <243161.c1790760788@nixpkgs.nixlore.dev>
-In-Reply-To: <243161@nixpkgs.nixlore.dev>
-References: <243161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tree-wide: make rust jemalloc-sys use nixpkgs jemalloc build
+Date: Thu, 02 Nov 2023 14:56:03 +0000
+Message-ID: <243324.c1790894214@nixpkgs.nixlore.dev>
+In-Reply-To: <243324@nixpkgs.nixlore.dev>
+References: <243324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243161#issuecomment-1790760788
-X-GitHub-Login: jonathanlking
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243324#issuecomment-1790894214
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’m very keen on this being merged (both for simplicity and eventually for caching) — is there anything else outstanding? I’m very happy to help in any way I can!
-
-CC @l0b0 @SuperSandro2000
+This broke all Rust static builds that use jemalloc (which is pretty much everything). For example `ruff`
+```console
+$ git checkout 799fff889b1e
+$ nix-build -A pkgsStatic.ruff # error
+$ git checkout HEAD^
+$ nix-build -A pkgsStatic.ruff # succeeds
+```
