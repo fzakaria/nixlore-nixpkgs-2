@@ -1,19 +1,27 @@
 From: "benneti" <benneti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] turtlevcs: init at 0.6
-Date: Thu, 02 Nov 2023 21:27:14 +0000
-Message-ID: <257062.r1711266824@nixpkgs.nixlore.dev>
-In-Reply-To: <257062@nixpkgs.nixlore.dev>
-References: <257062@nixpkgs.nixlore.dev>
+Date: Thu, 02 Nov 2023 21:58:05 +0000
+Message-ID: <257062.rc1380823816@nixpkgs.nixlore.dev>
+In-Reply-To: <257062.patch.096980bd879c@nixpkgs.nixlore.dev>
+References: <257062@nixpkgs.nixlore.dev> <257062.patch.096980bd879c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257062#pullrequestreview-1711266824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257062#discussion_r1380823816
 X-GitHub-Login: benneti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/tu/turtle/package.nix b/pkgs/by-name/tu/turtle/package.nix
+> @@ -0,0 +1,93 @@
+> [...]
+> +    turtlevcs
+> +  ];
+> +
+> +  dontWrapGApps = true;
+> +  preFixup = ''
+> +    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
+> +    # pass on python with the turtlevcs module
+> +    makeWrapperArgs+=( --set PYTHON ${python3.withPackages (_: [turtlevcs])}/bin/python)
 
-Is there a reason you choose the by name category? A similar program (gitkraken) is in `pkgs/applications/version-management/` so this might be better suited there as well?
-Additionally,  I think you should also put a call to the program in `pkgs/top-level/all-packages.nix`.
-After this it would also be much easier for me to test the PR
+did you try (instead of using the approach of splitting the package in two) to set `$out` as suffix or prefix to the makeWrapper, for example `--prefix PYTHONPATH : $out/${python3.sitePackages}`
