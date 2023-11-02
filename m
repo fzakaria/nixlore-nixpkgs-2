@@ -1,27 +1,15 @@
-From: "zeuner" <zeuner@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tensorflow: 2.11.1 -> 2.13.0
-Date: Wed, 01 Nov 2023 12:16:06 +0000
-Message-ID: <255998.rc1378723317@nixpkgs.nixlore.dev>
-In-Reply-To: <255998.rc1369322176@nixpkgs.nixlore.dev>
-References: <255998@nixpkgs.nixlore.dev> <255998.rc1369322176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.libclang: init at 16.0.6
+Date: Thu, 02 Nov 2023 12:33:49 +0000
+Message-ID: <255974.c1790644694@nixpkgs.nixlore.dev>
+In-Reply-To: <255974@nixpkgs.nixlore.dev>
+References: <255974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255998#discussion_r1378723317
-X-GitHub-Login: zeuner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255974#issuecomment-1790644694
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tensorflow/default.nix b/pkgs/development/python-modules/tensorflow/default.nix
-> @@ -53,7 +53,16 @@ let
->      if cudaSupport then cudaPackages.backendStdenv
->      else if originalStdenv.isDarwin then llvmPackages_11.stdenv
->      else originalStdenv;
-> -  inherit (cudaPackages) cudatoolkit cudnn nccl;
-> +  inherit (cudaPackages) cudatoolkit nccl;
-> +  # use compatible cuDNN (https://www.tensorflow.org/install/source#gpu)
-> +  cudnn = cudaPackages.cudnn_8_6;
-
-> This would allow end-users to override if they so desire.
-
-I opened a separate PR for this (https://github.com/NixOS/nixpkgs/pull/264710) after verifying it works as intended.
+I hadn't seen this PR when I made mine, but there is a derivation for `python3Packages.libclang` that uses our own `llvmPackages.libclang` in #261113
