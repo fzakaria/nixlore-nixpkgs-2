@@ -1,21 +1,29 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] llvmPackages_*.clang: bind linker on compiling clang
-Date: Tue, 31 Oct 2023 17:14:58 +0000
-Message-ID: <220595.c1787644055@nixpkgs.nixlore.dev>
-In-Reply-To: <220595@nixpkgs.nixlore.dev>
-References: <220595@nixpkgs.nixlore.dev>
+Date: Thu, 02 Nov 2023 09:30:04 +0000
+Message-ID: <220595.rc1379817373@nixpkgs.nixlore.dev>
+In-Reply-To: <220595.patch.b89ce8b48b1b@nixpkgs.nixlore.dev>
+References: <220595@nixpkgs.nixlore.dev> <220595.patch.b89ce8b48b1b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220595#issuecomment-1787644055
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220595#discussion_r1379817373
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Now the circle occurs in darwin. Yet another odyssey to figure out why.
+> diff --git a/pkgs/development/compilers/llvm/10/clang/default.nix b/pkgs/development/compilers/llvm/10/clang/default.nix
+> @@ -37,6 +38,8 @@ let
+>      ] ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
+>        "-DLLVM_TABLEGEN_EXE=${buildLlvmTools.llvm}/bin/llvm-tblgen"
+>        "-DCLANG_TABLEGEN=${buildLlvmTools.libclang.dev}/bin/clang-tblgen"
+> +    ] ++ lib.optionals (stdenv.hostPlatform != stdenv.targetPlatform) [
+> +      "-DCLANG_DEFAULT_LINKER=${targetPackages.stdenv.cc.bintools}/bin/${stdenv.targetPlatform.config}-ld"
 
-You may want to look at #256590. Darwin cross is messy because the source-based SDK is prone infinite recursions if you’re not careful. The stdenv bootstrap is able to do that, but cross-compilation doesn’t allow that level of control.
+Are you sure `targetPackages` is the right thing to use here?
 
-#260543 is another PR that fixes cross-compilation of LLVM itself, which I found was necessary for building some things after I got x86_64-darwin cross-compilation working. The merge conflict is probably due to #260963, which made curl build like a normal package on Darwin, but it required stdenv bootstrap changes to break more infinite recursions.
+`targetPackages` means `pkgsTargetTarget`, which is the packages which **run on** the `targetPlatform` and emit binaries for the `targetPlatform`.
 
-I was planning to fix #256590 after this staging-next (where my focus is on getting the default LLVM update through), but I can fix the merge conflict and re-push the PR if that would be helpful or there’s interest in getting it into staging for the next staging-next cycle.
+When you're building a `(build==host)!=target` compiler, its linker will **run on** the `hostPlatform`
+
+But I don't know clang very well so maybe I am misreading the meaning of `-DCLANG_DEFAULT_LINKER`.  @Ericson2314 would know for sure.
