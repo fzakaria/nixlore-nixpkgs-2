@@ -1,19 +1,29 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/boot: add postResumeCommands option
-Date: Fri, 03 Nov 2023 02:48:37 +0000
-Message-ID: <240651.r1711763575@nixpkgs.nixlore.dev>
-In-Reply-To: <240651@nixpkgs.nixlore.dev>
-References: <240651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clilol: init at 1.0.4
+Date: Fri, 03 Nov 2023 14:41:15 +0000
+Message-ID: <240994.rc1381796969@nixpkgs.nixlore.dev>
+In-Reply-To: <240994.patch.c97ddafbb279@nixpkgs.nixlore.dev>
+References: <240994@nixpkgs.nixlore.dev> <240994.patch.c97ddafbb279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240651#pullrequestreview-1711763575
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240994#discussion_r1381796969
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/networking/clilol/default.nix b/pkgs/applications/networking/clilol/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +
+> +  vendorHash = "sha256-i4UG52Z1zTM4VHBaNf5IYfQKnpC5iZTkK6L5hyQ6f4s=";
+> +
+> +  # attempts to make calls to api.omg.lol
+> +  doCheck = false;
+> +
+> +  meta = with lib; {
+> +    description = "a CLI for omg.lol";
 
-This should be added to the list of options that are asserted to be unset for systemd-initrd:
-
-https://github.com/NixOS/nixpkgs/blob/4285a2a67daf39e63d9564a47773a1c2081c36a8/nixos/modules/system/boot/systemd/initrd.nix#L347-L366
+```suggestion
+    description = "CLI for omg.lol";
+```
