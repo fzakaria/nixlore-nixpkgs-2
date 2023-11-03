@@ -1,18 +1,19 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: "Option definition" is confusing
-Date: Wed, 01 Nov 2023 22:02:46 +0000
-Message-ID: <185234.c1789752786@nixpkgs.nixlore.dev>
+Date: Fri, 03 Nov 2023 13:22:04 +0000
+Message-ID: <185234.c1792428314@nixpkgs.nixlore.dev>
 In-Reply-To: <185234@nixpkgs.nixlore.dev>
 References: <185234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185234#issuecomment-1789752786
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185234#issuecomment-1792428314
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just some brief notes:
-- Let's not bother introducing terms for things we didn't have or need a term before. E.g. we don't have one for "config value wrapper", and I don't think I ever needed it
-- We should definitely have terms for the things we needed terms for before. Notably missing from the proposal here is "option declaration"
-- We should be able to look at a NixOS module and comment the name each of the individuals parts. I'd like to see a proposal formulated in that way, which should make it much more understandable.
+Not sure if anyone still needs convincing that the current naming is unintuitive, but anyway, [here](https://github.com/NixOS/nixpkgs/tree/eedc941361fb1ac1f7c3d240f38b933c41958a59/pkgs/tools/nix/nixos-option/nixos-option.cc#L468)'s an example that has tripped me up since forever: "The option $x is used but not defined".
+
+For me, defined in this context means the same as declared, **unless** I've somehow discovered the specific naming scheme the module system uses, which is highly unlikely.
+
+So this is just another data-point in favor of a rename that doesn't use common use terms in a slightly different way.
