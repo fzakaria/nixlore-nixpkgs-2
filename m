@@ -1,13 +1,13 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] kssd: 1.1 -> 2.21; enable aarch64-linux support
-Date: Fri, 03 Nov 2023 03:21:59 +0000
-Message-ID: <243431.rc1381126010@nixpkgs.nixlore.dev>
+Date: Fri, 03 Nov 2023 06:33:03 +0000
+Message-ID: <243431.rc1381201469@nixpkgs.nixlore.dev>
 In-Reply-To: <243431.rc1378598383@nixpkgs.nixlore.dev>
 References: <243431@nixpkgs.nixlore.dev> <243431.rc1378598383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243431#discussion_r1381126010
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243431#discussion_r1381201469
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  passthru.tests = {
 > +    simple = runCommand "${finalAttrs.pname}-test" { } ''
 
-I have tried changing the parameters and truncating the test data, but I cannot reduce the memory usage below 2 GB.
-CI is grayed out, but would such a test be acceptable?
+this fixes segfault https://github.com/yhg926/public_kssd/pull/11
