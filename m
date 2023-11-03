@@ -1,27 +1,22 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] treewide: expunge functions from platforms
-Date: Fri, 03 Nov 2023 09:42:07 +0000
-Message-ID: <238331.rc1381403634@nixpkgs.nixlore.dev>
+Date: Fri, 03 Nov 2023 09:42:29 +0000
+Message-ID: <238331.rc1381404172@nixpkgs.nixlore.dev>
 In-Reply-To: <238331.patch.e9423565388e@nixpkgs.nixlore.dev>
 References: <238331@nixpkgs.nixlore.dev> <238331.patch.e9423565388e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238331#discussion_r1381403634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238331#discussion_r1381404172
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/lib/systems/default.nix b/lib/systems/default.nix
-> @@ -1,9 +1,59 @@
-> [...]
-> +  emulator = platform: pkgs:
-> +    if (emulatorAvailable platform pkgs)
-> +    then selectEmulator platform pkgs
-> +    else throw "Don't know how to run ${platform.config} executables.";
-> +
-> + canExecutePlaceholder        = self: plat: canExecute self plat;
-> + emulatorAvailablePlaceholder = self: pkgs: emulatorAvailable self pkgs;
-> + emulatorPlaceholder          = self: pkgs: emulator self pkgs;
+> @@ -34,6 +84,8 @@ rec {
+>    */
+>    flakeExposed = import ./flake-systems.nix { };
+>  
+> +  inherit canExecute emulatorAvailable emulator;
 
-And this is now unused.
+Why not just have the definitions here, instead of defining them above and then inheriting them into a recursive attrset?
