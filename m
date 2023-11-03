@@ -1,21 +1,19 @@
-From: "numkem" <numkem@users.noreply.github.com>
+From: "nazarewk" <nazarewk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Using ZFS on desktop with stock kernel is bad experience
-Date: Fri, 03 Nov 2023 14:13:43 +0000
-Message-ID: <169457.c1792512721@nixpkgs.nixlore.dev>
+Date: Fri, 03 Nov 2023 16:11:12 +0000
+Message-ID: <169457.c1792723798@nixpkgs.nixlore.dev>
 In-Reply-To: <169457@nixpkgs.nixlore.dev>
 References: <169457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169457#issuecomment-1792512721
-X-GitHub-Login: numkem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169457#issuecomment-1792723798
+X-GitHub-Login: nazarewk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @poelzi Have you tried the proposed solution? Can we close the issue?
+This is actually ZFS bug causing [ftruncate](https://www.man7.org/linux/man-pages/man3/ftruncate.3p.html) hangups (affecting everything using sqlite as a database, not just `atuin`) as noted in https://github.com/atuinsh/atuin/issues/952#issuecomment-1537884120 which links to https://github.com/openzfs/zfs/issues/14290
 
-I've tried it before it was merged and even after and it didn't make a difference for me.
-
-My principal problem is using atuin with a zfs root where the shell would hang while atuin does an insert in SQLite. It's been already referenced above.
-
-The real-time patch at the top made the most difference but still I see it from time to time.
+there are 2 "fixes" so far:
+1. put the sqlite database files on `tmpfs` and synchronize them (with `litestream`?) to persistent storage as described in https://github.com/atuinsh/atuin/issues/952#issuecomment-1645436046
+2. disable `sync` on the dataset holding sqlite database https://github.com/atuinsh/atuin/issues/952#issuecomment-1783676117
