@@ -1,23 +1,19 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] blackbox-terminal: support sixel
-Date: Fri, 03 Nov 2023 11:11:53 +0000
-Message-ID: <248682.rc1381515958@nixpkgs.nixlore.dev>
-In-Reply-To: <248682.rc1381353208@nixpkgs.nixlore.dev>
-References: <248682@nixpkgs.nixlore.dev> <248682.rc1381353208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.google-auth: 2.21.0 -> 2.22.0
+Date: Fri, 03 Nov 2023 13:24:28 +0000
+Message-ID: <248888.r1712671282@nixpkgs.nixlore.dev>
+In-Reply-To: <248888@nixpkgs.nixlore.dev>
+References: <248888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248682#discussion_r1381515958
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248888#pullrequestreview-1712671282
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/terminal-emulators/blackbox-terminal/default.nix b/pkgs/applications/terminal-emulators/blackbox-terminal/default.nix
-> @@ -62,7 +63,17 @@ stdenv.mkDerivation rec {
->    ];
->    buildInputs = [
->      gtk4
-> -    vte-gtk4
-> +    (vte-gtk4.overrideAttrs (old: {
+Changes requested.
 
-https://github.com/NixOS/nixpkgs/issues/252845
+This PR should target staging.
+
+Besides that, https://github.com/googleapis/google-auth-library-python/releases/tag/v2.23.4 has been released.
