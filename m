@@ -1,15 +1,17 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ringing-lib: init at 0-unstable-2024-05-31
-Date: Fri, 03 Nov 2023 12:58:44 +0000
-Message-ID: <210560.r1712619217@nixpkgs.nixlore.dev>
-In-Reply-To: <210560@nixpkgs.nixlore.dev>
-References: <210560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keepassrpc: use dontUnpack instead of placeholder unpackCmd/sourceRoot
+Date: Fri, 03 Nov 2023 13:00:13 +0000
+Message-ID: <210596.r1712628751@nixpkgs.nixlore.dev>
+In-Reply-To: <210596@nixpkgs.nixlore.dev>
+References: <210596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210560#pullrequestreview-1712619217
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210596#pullrequestreview-1712628751
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
