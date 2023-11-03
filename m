@@ -1,15 +1,29 @@
-From: "BurNiinTRee" <BurNiinTRee@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] turtlevcs: init at 0.6
-Date: Fri, 03 Nov 2023 09:00:44 +0000
-Message-ID: <257062.c1792076670@nixpkgs.nixlore.dev>
-In-Reply-To: <257062@nixpkgs.nixlore.dev>
-References: <257062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hackneyed: 0.8.2 -> 0.9.1
+Date: Fri, 03 Nov 2023 13:45:02 +0000
+Message-ID: <257545.rc1381703645@nixpkgs.nixlore.dev>
+In-Reply-To: <257545.patch.562376398d41@nixpkgs.nixlore.dev>
+References: <257545@nixpkgs.nixlore.dev> <257545.patch.562376398d41@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257062#issuecomment-1792076670
-X-GitHub-Login: BurNiinTRee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257545#discussion_r1381703645
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done
+> diff --git a/pkgs/data/icons/hackneyed/default.nix b/pkgs/data/icons/hackneyed/default.nix
+> @@ -1,27 +1,30 @@
+> [...]
+>    '';
+>  
+>    enableParallelBuilding = true;
+>  
+> -  makeFlags = [ "PREFIX=$(out)" ];
+> +  makeFlags = [
+> +    "PREFIX=$(out)"
+> +    "INKSCAPE=${inkscape}/bin/inkscape"
+
+```suggestion
+    "INKSCAPE=inkscape"
+```
