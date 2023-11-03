@@ -1,18 +1,22 @@
-From: "EsAu79p" <EsAu79p@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unsilence: init at 1.0.9
-Date: Fri, 03 Nov 2023 11:44:54 +0000
-Message-ID: <258179.c1792295552@nixpkgs.nixlore.dev>
-In-Reply-To: <258179@nixpkgs.nixlore.dev>
-References: <258179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler.ghc9{6,8}: work around output cycles on aarch64-darwin
+Date: Fri, 03 Nov 2023 13:33:03 +0000
+Message-ID: <258280.c1792444513@nixpkgs.nixlore.dev>
+In-Reply-To: <258280@nixpkgs.nixlore.dev>
+References: <258280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258179#issuecomment-1792295552
-X-GitHub-Login: EsAu79p
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258280#issuecomment-1792444513
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you need something more from me before this is able to be merged? 
-I have tested that the program still works with the new changes.  
+> I think this issue here will still happen unless the PR is merged
 
-After looking at your changes and doing some searching it is pretty clear that I had misunderstood what the different kinds of inputs did and also the difference between makeWrapper and buildInputs.
+Ah, so just so I understand, in order to fix the issue you're running into, both of the following things need to happen:
+
+- GHC needs to be patched
+- this PR needs to be merged
+
+That is to say, if either GHC is patched without merging this PR, or this PR is merged without GHC being patched, it won't fix the issue, correct?
