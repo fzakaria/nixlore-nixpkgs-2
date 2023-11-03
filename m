@@ -1,16 +1,20 @@
-From: "BurNiinTRee" <BurNiinTRee@users.noreply.github.com>
+From: "benneti" <benneti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] turtlevcs: init at 0.6
-Date: Thu, 02 Nov 2023 23:25:24 +0000
-Message-ID: <257062.c1791697743@nixpkgs.nixlore.dev>
+Date: Fri, 03 Nov 2023 06:11:36 +0000
+Message-ID: <257062.r1711877786@nixpkgs.nixlore.dev>
 In-Reply-To: <257062@nixpkgs.nixlore.dev>
 References: <257062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257062#issuecomment-1791697743
-X-GitHub-Login: BurNiinTRee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257062#pullrequestreview-1711877786
+X-GitHub-Login: benneti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I removed the trailing comma and set `$PYTHONPATH` in the wrapper to get rid of the extra derivation.
-Thanks for the suggetsion
+Approved.
+
+Great, thank you I think it looks much nicer now!
+I think before someone merges this you should sqush to two commits, one adding you as the maintainer and one for the init of the package.
+
+Reviewed-by: benneti <benneti@users.noreply.github.com>
