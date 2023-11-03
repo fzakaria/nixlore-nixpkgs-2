@@ -1,30 +1,19 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/gns3-server: init
-Date: Wed, 01 Nov 2023 20:39:35 +0000
-Message-ID: <252790.rc1379309755@nixpkgs.nixlore.dev>
-In-Reply-To: <252790.patch.0db5959bd714@nixpkgs.nixlore.dev>
-References: <252790@nixpkgs.nixlore.dev> <252790.patch.0db5959bd714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.bcrypt: remove dependency on cffi
+Date: Fri, 03 Nov 2023 12:47:12 +0000
+Message-ID: <252833.r1712598814@nixpkgs.nixlore.dev>
+In-Reply-To: <252833@nixpkgs.nixlore.dev>
+References: <252833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252790#discussion_r1379309755
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252833#pullrequestreview-1712598814
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/gns3-server.nix b/nixos/modules/services/networking/gns3-server.nix
-> @@ -0,0 +1,278 @@
-> [...]
-> +          default = null;
-> +          example = "gns3";
-> +          description = lib.mdDoc ''Username used to access the GNS3 server.'';
-> +        };
-> +
-> +        passwordFile = lib.mkOption {
-> +          type = lib.types.nullOr lib.types.path;
-> +          default = null;
+Approved.
 
-```suggestion
-          default = null;
-          example = "/etc/gns3-server/secret.txt";
-```
+LGTM. Tested using: `import bcrypt`
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
