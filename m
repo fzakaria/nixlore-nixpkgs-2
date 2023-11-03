@@ -1,12 +1,12 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] eiwd: init at 2.8-1
-Date: Fri, 03 Nov 2023 07:12:59 +0000
-Message-ID: <208844.rc1381222159@nixpkgs.nixlore.dev>
+Date: Fri, 03 Nov 2023 07:14:45 +0000
+Message-ID: <208844.rc1381223057@nixpkgs.nixlore.dev>
 In-Reply-To: <208844.rc1381145460@nixpkgs.nixlore.dev>
 References: <208844@nixpkgs.nixlore.dev> <208844.rc1381145460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208844#discussion_r1381222159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208844#discussion_r1381223057
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,8 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    "man"
 > +  ] ++ lib.optionals finalAttrs.doCheck [
 
-I think `outputs` is extra-strict because technically you could have insane things like
+In other words, `finalAttrs.finalPackage` is strict in `outputs`, because the attrnames of `outputs` become attrnames of `finalPackage`, and Nix attrsets are strict in their attrnames (lazy only in their attrvalues).
 
-```
-outputs = [ "doCheck" ];
-```
+So `outputs` can't depend on `finalAttrs`.
