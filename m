@@ -1,17 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "qbit" <qbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailcap: 2.1.53 -> 2.1.54
-Date: Fri, 03 Nov 2023 14:43:33 +0000
-Message-ID: <240851.r1712872508@nixpkgs.nixlore.dev>
-In-Reply-To: <240851@nixpkgs.nixlore.dev>
-References: <240851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clilol: init at 1.0.4
+Date: Fri, 03 Nov 2023 18:05:27 +0000
+Message-ID: <240994.rc1382050688@nixpkgs.nixlore.dev>
+In-Reply-To: <240994.rc1381796969@nixpkgs.nixlore.dev>
+References: <240994@nixpkgs.nixlore.dev> <240994.rc1381796969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240851#pullrequestreview-1712872508
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240994#discussion_r1382050688
+X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/networking/clilol/default.nix b/pkgs/applications/networking/clilol/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +
+> +  vendorHash = "sha256-i4UG52Z1zTM4VHBaNf5IYfQKnpC5iZTkK6L5hyQ6f4s=";
+> +
+> +  # attempts to make calls to api.omg.lol
+> +  doCheck = false;
+> +
+> +  meta = with lib; {
+> +    description = "a CLI for omg.lol";
 
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+fixed.
