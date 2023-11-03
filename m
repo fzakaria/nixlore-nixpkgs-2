@@ -1,28 +1,24 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages: Add HP-Vendor kernel module
-Date: Thu, 21 Sep 2023 19:52:03 +0000
-Message-ID: <210615.rc1333535792@nixpkgs.nixlore.dev>
-In-Reply-To: <210615.patch.e4b9ea54d1b3@nixpkgs.nixlore.dev>
-References: <210615@nixpkgs.nixlore.dev> <210615.patch.e4b9ea54d1b3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ringing-lib: init at 0-unstable-2024-05-31
+Date: Fri, 03 Nov 2023 12:54:21 +0000
+Message-ID: <210560.rc1381643963@nixpkgs.nixlore.dev>
+In-Reply-To: <210560.r1712619217@nixpkgs.nixlore.dev>
+References: <210560@nixpkgs.nixlore.dev> <210560.r1712619217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210615#discussion_r1333535792
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210560#discussion_r1381643963
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/hp-vendor/default.nix b/pkgs/os-specific/linux/hp-vendor/default.nix
-> @@ -0,0 +1,38 @@
-> +{ lib, stdenv, fetchFromGitHub, kernel }:
+> diff --git a/pkgs/applications/misc/ringing-lib/default.nix b/pkgs/applications/misc/ringing-lib/default.nix
+> @@ -0,0 +1,22 @@
+> +{ stdenv, fetchFromGitHub, lib, autoreconfHook, pkg-config, readline, xercesc }:
 > +stdenv.mkDerivation rec {
-> +  name = "hp-vendor-${version}-${kernel.version}";
-> +  version = "master_jammy";
+> +  pname = "ringing-lib";
+> +  version = "0.4.0-pre";
 
 ```suggestion
-  pname = "pop-hp-vendor";
-  version = "unstable-REPLACE";
+  version = "unstable-2022-12-15";
 ```
-
-Would be good if the pname and attr would include pop `pop-hp-vendor
-or if this is something for system76 then that instead of popo
