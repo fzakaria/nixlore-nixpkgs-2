@@ -1,27 +1,17 @@
-From: "GTrunSec" <GTrunSec@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xeus-cling: init at 0.15.3
-Date: Fri, 03 Nov 2023 07:35:10 +0000
-Message-ID: <244777.rc1381236764@nixpkgs.nixlore.dev>
-In-Reply-To: <244777.patch.ddd668a4249c@nixpkgs.nixlore.dev>
-References: <244777@nixpkgs.nixlore.dev> <244777.patch.ddd668a4249c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ansicolors: init at 1.0.2
+Date: Fri, 03 Nov 2023 13:47:44 +0000
+Message-ID: <244830.r1712724035@nixpkgs.nixlore.dev>
+In-Reply-To: <244830@nixpkgs.nixlore.dev>
+References: <244830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244777#discussion_r1381236764
-X-GitHub-Login: GTrunSec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244830#pullrequestreview-1712724035
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/jupyter-kernels/xeus-cling/xeus-cling.nix b/pkgs/applications/editors/jupyter-kernels/xeus-cling/xeus-cling.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +, cmake
-> +, fetchFromGitHub
-> +, gcc
-> +, git
-> +
-> +, clangStdenv
-> +, llvmPackages_9
-> +
+Changes requested.
 
-Could you remove the unnecessary whitespace from the code? We need to maintain the same style as other packages, like https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/pp/ppsspp/package.nix#L20
+I think you need to run `./maintainers/scripts/update-luarocks-packages update` ? ([docs](https://ryantm.github.io/nixpkgs/languages-frameworks/lua/#packaging-a-library-on-luarocks))
