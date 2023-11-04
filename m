@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: runInLinuxVM: permission deny when trying to copy files from /nix/store to $out
-Date: Wed, 01 Nov 2023 16:40:44 +0000
-Message-ID: <224889.c1789288975@nixpkgs.nixlore.dev>
-In-Reply-To: <224889@nixpkgs.nixlore.dev>
-References: <224889@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: linux (powerpc)
+Date: Sat, 04 Nov 2023 06:06:50 +0000
+Message-ID: <224694.c1793355517@nixpkgs.nixlore.dev>
+In-Reply-To: <224694@nixpkgs.nixlore.dev>
+References: <224694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224889#issuecomment-1789288975
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224694#issuecomment-1793355517
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Fixed by
 
-https://discourse.nixos.org/t/populatefirmwarecommands-usage-in-a-cross-compilation-context/34727/5
+- https://github.com/NixOS/nixpkgs/pull/245449
