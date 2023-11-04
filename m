@@ -1,19 +1,29 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.bcrypt: remove dependency on cffi
-Date: Fri, 03 Nov 2023 12:47:12 +0000
-Message-ID: <252833.r1712598814@nixpkgs.nixlore.dev>
-In-Reply-To: <252833@nixpkgs.nixlore.dev>
-References: <252833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] desktop-postflop: init at 0.2.7
+Date: Sat, 04 Nov 2023 11:57:50 +0000
+Message-ID: <252951.rc1382379692@nixpkgs.nixlore.dev>
+In-Reply-To: <252951.patch.de488190ae36@nixpkgs.nixlore.dev>
+References: <252951@nixpkgs.nixlore.dev> <252951.patch.de488190ae36@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252833#pullrequestreview-1712598814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252951#discussion_r1382379692
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/de/desktop-postflop/package.nix b/pkgs/by-name/de/desktop-postflop/package.nix
+> @@ -0,0 +1,90 @@
+> [...]
+> +
+> +    installPhase = ''
+> +      mkdir -p $out
+> +      cp -r dist/* $out
+> +    '';
+> +  };
+> +
+> +  description = "A free, open-source GTO solver for Texas hold'em poker";
 
-LGTM. Tested using: `import bcrypt`
-
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+```suggestion
+  description = "Free, open-source GTO solver for Texas hold'em poker";
+```
