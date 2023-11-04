@@ -1,13 +1,13 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/prosody: rewrite module
-Date: Sat, 04 Nov 2023 20:07:54 +0000
-Message-ID: <260006.rc1382452051@nixpkgs.nixlore.dev>
-In-Reply-To: <260006.patch.e6de61b2fbc3@nixpkgs.nixlore.dev>
-References: <260006@nixpkgs.nixlore.dev> <260006.patch.e6de61b2fbc3@nixpkgs.nixlore.dev>
+Date: Sat, 04 Nov 2023 20:12:57 +0000
+Message-ID: <260006.rc1382453343@nixpkgs.nixlore.dev>
+In-Reply-To: <260006.rc1382452051@nixpkgs.nixlore.dev>
+References: <260006@nixpkgs.nixlore.dev> <260006.rc1382452051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260006#discussion_r1382452051
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260006#discussion_r1382453343
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    warnings =
 > +      optionals (cfg.modules != { }) [ "The option `services.prosody.modules' has been and split into two separate options: `services.prosody.settings.modules_enabled' and `services.prosody.settings.modules_enabled'." ] ++
 
-There is a typo here, I guess the latter should be `modules_disabled`.
+good catch! thank you, will fix on next push.
