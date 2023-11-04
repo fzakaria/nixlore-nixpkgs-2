@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "jpds" <jpds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slack: 4.34.120 -> 4.34.121
-Date: Sat, 04 Nov 2023 13:58:41 +0000
-Message-ID: <259410.c1793451308@nixpkgs.nixlore.dev>
-In-Reply-To: <259410@nixpkgs.nixlore.dev>
-References: <259410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] caddy: Allow adding external plugins
+Date: Sat, 04 Nov 2023 14:28:52 +0000
+Message-ID: <259275.c1793458446@nixpkgs.nixlore.dev>
+In-Reply-To: <259275@nixpkgs.nixlore.dev>
+References: <259275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259410#issuecomment-1793451308
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259275#issuecomment-1793458446
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #265460
+> Is it possible to resolve this by creating fixed-output derivations for the external plugins, and "injecting" them into the buildGoModule-based derivation?
+
+I feel that this is what the `caddy-go-modules` derivation already does(?).
