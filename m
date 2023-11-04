@@ -1,15 +1,15 @@
-From: "jmendels" <jmendels@users.noreply.github.com>
+From: "Majiir" <Majiir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: photoprism: thinks assests location is read-only filesystem
-Date: Fri, 27 Oct 2023 18:49:40 +0000
-Message-ID: <218061.c1783362548@nixpkgs.nixlore.dev>
-In-Reply-To: <218061@nixpkgs.nixlore.dev>
-References: <218061@nixpkgs.nixlore.dev>
+Subject: Re: prismlauncher fails to launch Minecraft due to java not finding GLIBC
+Date: Sat, 04 Nov 2023 20:13:40 +0000
+Message-ID: <218221.c1793544334@nixpkgs.nixlore.dev>
+In-Reply-To: <218221@nixpkgs.nixlore.dev>
+References: <218221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218061#issuecomment-1783362548
-X-GitHub-Login: jmendels
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218221#issuecomment-1793544334
+X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've run into this bug too. I'll add that DynamicUsers=true also stops the photoprism-manage script created by the module in the storagePath directory from doing anything useful, even when run by the photoprism user, since only the transient user created by systemd is able to access any of the directories this script is meant to operate on. So, for instance, "./photoprism-manage index [path]" fails because everything under the storage path is read-only for the photoprism user. Even when executed as root the script fails (I don't fully understand why). Feel free to let me know if I should open a separate issue for this.
+This issue bit me again when updating from 23.05 to unstable. Is there a way to patch `prismlauncher` to use a specific JDK path from the Nix store? @minion3665 @Scrumplex @getchoo
