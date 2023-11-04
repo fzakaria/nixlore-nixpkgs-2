@@ -1,32 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] blackbox-terminal: support sixel
-Date: Fri, 03 Nov 2023 19:46:10 +0000
-Message-ID: <248682.rc1382136604@nixpkgs.nixlore.dev>
-In-Reply-To: <248682.rc1381353208@nixpkgs.nixlore.dev>
-References: <248682@nixpkgs.nixlore.dev> <248682.rc1381353208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aravis: 0.8.28 -> 0.8.30
+Date: Sat, 04 Nov 2023 02:50:29 +0000
+Message-ID: <248644.c1793314445@nixpkgs.nixlore.dev>
+In-Reply-To: <248644@nixpkgs.nixlore.dev>
+References: <248644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248682#discussion_r1382136604
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248644#issuecomment-1793314445
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/terminal-emulators/blackbox-terminal/default.nix b/pkgs/applications/terminal-emulators/blackbox-terminal/default.nix
-> @@ -62,7 +63,17 @@ stdenv.mkDerivation rec {
->    ];
->    buildInputs = [
->      gtk4
-> -    vte-gtk4
-> +    (vte-gtk4.overrideAttrs (old: {
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-thank you for the link, after reading more about
-
-- blackbox still consider sixel experimental
-- blackbox doesn't require unstable vte https://gitlab.gnome.org/raggesilver/blackbox/-/blob/main/src/meson.build?ref_type=heads#L45
-
-I feel like blackbox should keep using stable vte.
-
-usually it would be ok for have an optional feature, but the fact that it requires different version of vte sound like bad idea.
-
-maybe someone is willing to maintain patches against stable version of vte ?
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2869
