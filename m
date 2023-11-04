@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] openxray: 1144-december-2021-rc1 -> 2188-november-2023-rc1
-Date: Sat, 04 Nov 2023 10:31:01 +0000
-Message-ID: <244426.c1793406555@nixpkgs.nixlore.dev>
-In-Reply-To: <244426@nixpkgs.nixlore.dev>
-References: <244426@nixpkgs.nixlore.dev>
+Date: Sat, 04 Nov 2023 13:09:52 +0000
+Message-ID: <244426.rc1382390338@nixpkgs.nixlore.dev>
+In-Reply-To: <244426.patch.362aba4b17a3@nixpkgs.nixlore.dev>
+References: <244426@nixpkgs.nixlore.dev> <244426.patch.362aba4b17a3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244426#issuecomment-1793406555
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244426#discussion_r1382390338
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/games/openxray/default.nix b/pkgs/games/openxray/default.nix
+> @@ -49,20 +52,30 @@ stdenv.mkDerivation rec {
+>    cmakeBuildType = "RelWithDebInfo";
+>    dontStrip = true;
+>  
+> +  makeWrapperArgs = lib.optionals stdenv.hostPlatform.isLinux [
+> +    # Needed because of dlopen module loading code
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2870
+Can't we patch the code instead?
