@@ -1,13 +1,13 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "crschnick" <crschnick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] xpipe: init at 1.7.3
-Date: Sat, 04 Nov 2023 16:34:54 +0000
-Message-ID: <259855.rc1382426833@nixpkgs.nixlore.dev>
-In-Reply-To: <259855.patch.5b38e9fe1310@nixpkgs.nixlore.dev>
-References: <259855@nixpkgs.nixlore.dev> <259855.patch.5b38e9fe1310@nixpkgs.nixlore.dev>
+Date: Sat, 04 Nov 2023 16:38:04 +0000
+Message-ID: <259855.rc1382427128@nixpkgs.nixlore.dev>
+In-Reply-To: <259855.rc1382426833@nixpkgs.nixlore.dev>
+References: <259855@nixpkgs.nixlore.dev> <259855.rc1382426833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259855#discussion_r1382426833
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259855#discussion_r1382427128
+X-GitHub-Login: crschnick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  meta = with lib; {
 > +    description = "Your entire server infrastructure at your fingertips";
 
-```suggestion
-    description = "Shell connection hub and remote file manager";
-```
+Where is that even displayed? I thought I could go for a more arbitrary description here. I made the desktop item genericName the more factual description of the package
