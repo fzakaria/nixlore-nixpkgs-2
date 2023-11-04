@@ -1,17 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mir: 2.14.1 -> 2.15.0
-Date: Sat, 04 Nov 2023 13:09:08 +0000
-Message-ID: <255029.r1713764712@nixpkgs.nixlore.dev>
-In-Reply-To: <255029@nixpkgs.nixlore.dev>
-References: <255029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tailscale-nginx-auth: init at 1.48.2
+Date: Sat, 04 Nov 2023 14:38:18 +0000
+Message-ID: <255023.rc1382407311@nixpkgs.nixlore.dev>
+In-Reply-To: <255023.patch.1f915de20803@nixpkgs.nixlore.dev>
+References: <255023@nixpkgs.nixlore.dev> <255023.patch.1f915de20803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255029#pullrequestreview-1713764712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255023#discussion_r1382407311
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/web-servers/nginx/tailscale-auth.nix b/nixos/modules/services/web-servers/nginx/tailscale-auth.nix
+> @@ -0,0 +1,173 @@
+> [...]
+> +with lib;
+> +
+> +let
+> +  cfg = config.services.nginx.tailscaleAuth;
+> +in
+> +{
+> +  options.services.nginx.tailscaleAuth = {
+> +    enable = mkEnableOption (lib.mdDoc "tailscale.nginx-auth");
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+This should be a human readable name.
