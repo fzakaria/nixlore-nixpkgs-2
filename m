@@ -1,13 +1,13 @@
-From: "crschnick" <crschnick@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] xpipe: init at 1.7.3
-Date: Sat, 04 Nov 2023 16:38:04 +0000
-Message-ID: <259855.rc1382427128@nixpkgs.nixlore.dev>
+Date: Sat, 04 Nov 2023 16:42:28 +0000
+Message-ID: <259855.rc1382427724@nixpkgs.nixlore.dev>
 In-Reply-To: <259855.rc1382426833@nixpkgs.nixlore.dev>
 References: <259855@nixpkgs.nixlore.dev> <259855.rc1382426833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259855#discussion_r1382427128
-X-GitHub-Login: crschnick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259855#discussion_r1382427724
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  meta = with lib; {
 > +    description = "Your entire server infrastructure at your fingertips";
 
-Where is that even displayed? I thought I could go for a more arbitrary description here. I made the desktop item genericName the more factual description of the package
+It shows up in https://search.nixos.org/, for example.
