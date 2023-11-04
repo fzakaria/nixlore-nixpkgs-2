@@ -1,27 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xpipe: init at 1.7.3
-Date: Sat, 04 Nov 2023 16:42:28 +0000
-Message-ID: <259855.rc1382427724@nixpkgs.nixlore.dev>
-In-Reply-To: <259855.rc1382426833@nixpkgs.nixlore.dev>
-References: <259855@nixpkgs.nixlore.dev> <259855.rc1382426833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pysigma-backend-elasticsearch: 1.0.7 -> 1.0.8
+Date: Sat, 04 Nov 2023 19:50:14 +0000
+Message-ID: <259920.closed.1699127414@nixpkgs.nixlore.dev>
+In-Reply-To: <259920@nixpkgs.nixlore.dev>
+References: <259920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259855#discussion_r1382427724
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259920
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/xpipe/default.nix b/pkgs/applications/networking/xpipe/default.nix
-> @@ -0,0 +1,132 @@
-> [...]
-> +    makeShellWrapper "$out/opt/xpipe/app/scripts/xpiped_debug_raw.sh" "$out/opt/xpipe/app/scripts/xpiped_debug.sh" \
-> +      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ fontconfig gtk3 udev ]}"
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Your entire server infrastructure at your fingertips";
-
-It shows up in https://search.nixos.org/, for example.
+Closed without merging.
