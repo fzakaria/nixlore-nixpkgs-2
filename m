@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "sergv" <sergv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Throttled daemon fails to start on boot
-Date: Sat, 04 Nov 2023 11:27:39 +0000
-Message-ID: <254553.closed.1699097259@nixpkgs.nixlore.dev>
-In-Reply-To: <254553@nixpkgs.nixlore.dev>
-References: <254553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Improve SDL setup hook
+Date: Sun, 05 Nov 2023 11:50:06 +0000
+Message-ID: <254465.c1793714623@nixpkgs.nixlore.dev>
+In-Reply-To: <254465@nixpkgs.nixlore.dev>
+References: <254465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254553
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254465#issuecomment-1793714623
+X-GitHub-Login: sergv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Renamed the commit and rebased on staging once more.
