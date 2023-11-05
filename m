@@ -1,13 +1,13 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] blackbox-terminal: support sixel
-Date: Sun, 05 Nov 2023 07:52:05 +0000
-Message-ID: <248682.rc1382525290@nixpkgs.nixlore.dev>
+Date: Sun, 05 Nov 2023 09:04:18 +0000
+Message-ID: <248682.rc1382535319@nixpkgs.nixlore.dev>
 In-Reply-To: <248682.rc1381353208@nixpkgs.nixlore.dev>
 References: <248682@nixpkgs.nixlore.dev> <248682.rc1381353208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248682#discussion_r1382525290
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248682#discussion_r1382535319
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,10 +20,8 @@ Content-Transfer-Encoding: 8bit
 > -    vte-gtk4
 > +    (vte-gtk4.overrideAttrs (old: {
 
-> stick with current approach in this PR, but make it optional so that default blackbox-terminal less likely to have broken build
+it's a balance to find community needs vs maintenance effort.
 
-You want me to flip the default value?
+but at this stage, if its experimental by upstream,  people that are interested can use it in  their own overlays ( I understand that official flatpac uses that vte version)
 
-> maintain separate unstable vte derivations that is different from stable vte, therefore also less likely to break
-
-You want me to vendor the whole nix file instead of overriding it?
+And if indeed majority of users want this, then it would be eventually available in stable upstream.
