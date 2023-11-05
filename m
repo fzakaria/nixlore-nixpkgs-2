@@ -1,15 +1,15 @@
-From: "aacebedo" <aacebedo@users.noreply.github.com>
+From: "MathiasSven" <MathiasSven@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] bambu-studio: init at 01.06.02.04
-Date: Sun, 05 Nov 2023 09:22:17 +0000
-Message-ID: <206495.c1793671086@nixpkgs.nixlore.dev>
+Date: Sun, 05 Nov 2023 09:52:05 +0000
+Message-ID: <206495.c1793676533@nixpkgs.nixlore.dev>
 In-Reply-To: <206495@nixpkgs.nixlore.dev>
 References: <206495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206495#issuecomment-1793671086
-X-GitHub-Login: aacebedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206495#issuecomment-1793676533
+X-GitHub-Login: MathiasSven
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I updated my system to unstable 2 days ago and I can't start bambu-studio anymore (it segfaults immediately). Is anyone having the same problem?
+I updated my system a couple of days ago, I hand't tried to start bambu-studio since, just tried it now, and I am also getting a segmentation fault. Although I am still on `BambuStudio-01.07.00.65`.
