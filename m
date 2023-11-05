@@ -1,19 +1,30 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jazz2: switch to finalAttrs, use runCommandLocal for content, migrate to by-name
-Date: Sun, 05 Nov 2023 21:02:53 +0000
-Message-ID: <259774.c1793844944@nixpkgs.nixlore.dev>
-In-Reply-To: <259774@nixpkgs.nixlore.dev>
-References: <259774@nixpkgs.nixlore.dev>
+Date: Sun, 05 Nov 2023 22:05:38 +0000
+Message-ID: <259774.rc1382658566@nixpkgs.nixlore.dev>
+In-Reply-To: <259774.patch.80aced8d5cb1@nixpkgs.nixlore.dev>
+References: <259774@nixpkgs.nixlore.dev> <259774.patch.80aced8d5cb1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259774#issuecomment-1793844944
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259774#discussion_r1382658566
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> (Also IMO this package should be named `jazz2-resurrection` instead, just `jazz2` sounds too… official? iunno)
+> diff --git a/pkgs/by-name/ja/jazz2-content/package.nix b/pkgs/by-name/ja/jazz2-content/package.nix
+> @@ -0,0 +1,16 @@
+> [...]
+> +, runCommandLocal
+> +}:
+> +
+> +runCommandLocal "jazz2-content"
+> +{
+> +  inherit (jazz2) version src;
+> +
+> +  meta = jazz2.meta // {
 
-I have actually talked to the upstream developer about this and he prefers all packages to be called just `jazz2`. It's already done this way in AUR, Gentoo, OpenSUSE and tracked under Repology by `jazz2`.
-
-Regarding other suggestions - I'll handle this in a moment
+Forgot that this now also propagates to over here, sorry.
+```suggestion
+  meta = (builtins.removeAttrs jazz2.meta ["mainProgram"]) // {
+```
