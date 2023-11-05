@@ -1,29 +1,29 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "quag" <quag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hackneyed: 0.8.2 -> 0.9.1
-Date: Sun, 05 Nov 2023 16:25:59 +0000
-Message-ID: <257545.rc1382605379@nixpkgs.nixlore.dev>
-In-Reply-To: <257545.patch.562376398d41@nixpkgs.nixlore.dev>
-References: <257545@nixpkgs.nixlore.dev> <257545.patch.562376398d41@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zutty: init at 0.14
+Date: Sun, 05 Nov 2023 19:40:28 +0000
+Message-ID: <257156.rc1382634566@nixpkgs.nixlore.dev>
+In-Reply-To: <257156.rc1380341764@nixpkgs.nixlore.dev>
+References: <257156@nixpkgs.nixlore.dev> <257156.rc1380341764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257545#discussion_r1382605379
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257156#discussion_r1382634566
+X-GitHub-Login: quag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/icons/hackneyed/default.nix b/pkgs/data/icons/hackneyed/default.nix
-> @@ -1,29 +1,41 @@
+> diff --git a/pkgs/by-name/zu/zutty/package.nix b/pkgs/by-name/zu/zutty/package.nix
+> @@ -0,0 +1,47 @@
 > [...]
-> +  version = "0.9.1";
->  
->    src = fetchFromGitLab {
->      owner = "Enthymeme";
->      repo = "hackneyed-x11-cursors";
->      rev = version;
-> -    sha256 = "sha256-Wtrw/EzxCj4cAyfdBp0OJE4+c6FouW7+b6nFTLxdXNY=";
-> +    hash = "sha256-HKX3r5vsrMnzKhV3MkjeRUB93W64orH2BZTtXX6FLTQ=";
+> +    rev = finalAttrs.version;
+> +    hash = "sha256-b/q7hIi/U/GkKo+MIFX2wWnHZAy5rQGXNul3I1pxo1Q=";
+> +  };
+> +
+> +  postPatch = ''
+> +    substituteInPlace src/options.h \
+> +      --replace /usr/share/fonts ${ucs-fonts}/share/fonts
+> +  '';
 
-```suggestion
-    hash = "sha256-+7QtHgBuhJtQejiHeZ+QoedJo24LqSY51XRVLv9Ho2g=";
-```
+If we set the font path to /run/current-system/sw/share/X11/fonts, isn't there a risk that the ucs-fonts won't be installed, and zutty will fail to start as it can't find it's default font (9x18)?
+
+I'm really not sure the right way to package zutty here. Perhaps make it so you can configure both the default font and the font path?
