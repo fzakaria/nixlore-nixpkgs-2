@@ -1,13 +1,13 @@
-From: "kaleocheng" <kaleocheng@users.noreply.github.com>
+From: "gwg313" <gwg313@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/clash: init
-Date: Sat, 04 Nov 2023 03:58:32 +0000
-Message-ID: <250301.closed.1699070312@nixpkgs.nixlore.dev>
-In-Reply-To: <250301@nixpkgs.nixlore.dev>
-References: <250301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] pythonPackages.aiometer
+Date: Sun, 05 Nov 2023 19:51:29 +0000
+Message-ID: <250486.closed.1699213889@nixpkgs.nixlore.dev>
+In-Reply-To: <250486@nixpkgs.nixlore.dev>
+References: <250486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250301
-X-GitHub-Login: kaleocheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250486
+X-GitHub-Login: gwg313
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
