@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/virtualisation: add hostname option to oci-containers.
-Date: Sun, 05 Nov 2023 16:10:57 +0000
-Message-ID: <258299.c1793779092@nixpkgs.nixlore.dev>
-In-Reply-To: <258299@nixpkgs.nixlore.dev>
-References: <258299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nodejs_14: drop
+Date: Sun, 05 Nov 2023 16:11:33 +0000
+Message-ID: <258427.c1793779237@nixpkgs.nixlore.dev>
+In-Reply-To: <258427@nixpkgs.nixlore.dev>
+References: <258427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258299#issuecomment-1793779092
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258427#issuecomment-1793779237
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Closing because it's the other pr from raito.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1200
+(On mobile so didn't have the link handy)
