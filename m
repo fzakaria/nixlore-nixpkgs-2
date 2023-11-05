@@ -1,15 +1,15 @@
-From: "pongo1231" <pongo1231@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dpp: init at 10.0.26
-Date: Sat, 04 Nov 2023 19:47:37 +0000
-Message-ID: <259251.c1793539474@nixpkgs.nixlore.dev>
-In-Reply-To: <259251@nixpkgs.nixlore.dev>
-References: <259251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pytest-datadir: 1.4.1 -> 1.5.0
+Date: Sun, 05 Nov 2023 19:37:18 +0000
+Message-ID: <259234.c1793826067@nixpkgs.nixlore.dev>
+In-Reply-To: <259234@nixpkgs.nixlore.dev>
+References: <259234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259251#issuecomment-1793539474
-X-GitHub-Login: pongo1231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259234#issuecomment-1793826067
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Moved derivation to pkgs/by-name/
+Oops! I almost forgot to get back to this. Just pushed the relevant changes!
