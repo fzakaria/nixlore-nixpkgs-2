@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "chivay" <chivay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.xlsxwriter: 3.0.3 -> 3.1.0
-Date: Tue, 31 Oct 2023 00:18:42 +0000
-Message-ID: <232387.closed.1698711522@nixpkgs.nixlore.dev>
-In-Reply-To: <232387@nixpkgs.nixlore.dev>
-References: <232387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lkrg: 0.9.5 -> 0.9.6
+Date: Mon, 06 Nov 2023 19:53:26 +0000
+Message-ID: <232099.c1796244609@nixpkgs.nixlore.dev>
+In-Reply-To: <232099@nixpkgs.nixlore.dev>
+References: <232099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232387
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232099#issuecomment-1796244609
+X-GitHub-Login: chivay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Obsoleted by #263950
