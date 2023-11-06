@@ -1,13 +1,13 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] blackbox-terminal: support sixel
-Date: Mon, 06 Nov 2023 06:37:37 +0000
-Message-ID: <248682.rc1382835417@nixpkgs.nixlore.dev>
+Date: Mon, 06 Nov 2023 07:00:04 +0000
+Message-ID: <248682.rc1382850970@nixpkgs.nixlore.dev>
 In-Reply-To: <248682.rc1381353208@nixpkgs.nixlore.dev>
 References: <248682@nixpkgs.nixlore.dev> <248682.rc1381353208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248682#discussion_r1382835417
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248682#discussion_r1382850970
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,6 +20,12 @@ Content-Transfer-Encoding: 8bit
 > -    vte-gtk4
 > +    (vte-gtk4.overrideAttrs (old: {
 
-> only Flatpack is built with that version
+ok. with this in mind
 
-IIUC, only Flatpak version is built with sixel support because the blackbox dev can only control that. And other distros can't use a different version of vte only for blackbox. In nixpkgs we don't need to ship it globally. We only ship it to blackbox users behind an experiment option. It's the choice of upstream.
+how about ?
+
+- make blackbox-terminal always use version of vte that's listed in Flatpack
+- make sixel support optional flag, that's disabled by default
+- need approval from blackbox-terminal maintainer
+
+EDIT: disclaimer this comes with higher chance of blackbox-terminal build fails when vte derivation changes
