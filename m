@@ -1,19 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "soupglasses" <soupglasses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: OpenLDAP: All SSL/TLS BINDs fail in nixos-unstable
-Date: Mon, 06 Nov 2023 11:03:03 +0000
-Message-ID: <258833.c1794569091@nixpkgs.nixlore.dev>
+Date: Mon, 06 Nov 2023 11:25:17 +0000
+Message-ID: <258833.c1794607352@nixpkgs.nixlore.dev>
 In-Reply-To: <258833@nixpkgs.nixlore.dev>
 References: <258833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258833#issuecomment-1794569091
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258833#issuecomment-1794607352
+X-GitHub-Login: soupglasses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I assume you're talking about https://github.com/NixOS/nixpkgs/pull/243242?
-
-I just checked and the revert does have a few conflicts but those look trivial to resolve.
-
-Anywho, you can also confirm it's the cause by testing using a3142916520491f6b0ad4377f162f32fadd82cd7 and its first parent 981538cca38685a5bb4b5794f33505bb64b520ba. The former should have the issue while the latter shouldn't.
+Another very interesting tidbit. Running the tests for `./nixos/tests/sssd-ldap.nix` which has some ldaps setup does seem to run fine in a VM.
