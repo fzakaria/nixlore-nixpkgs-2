@@ -1,30 +1,30 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bonsai: init at 1.0.2
-Date: Mon, 06 Nov 2023 18:05:39 +0000
-Message-ID: <233892.rc1383755210@nixpkgs.nixlore.dev>
-In-Reply-To: <233892.r1715864420@nixpkgs.nixlore.dev>
-References: <233892@nixpkgs.nixlore.dev> <233892.r1715864420@nixpkgs.nixlore.dev>
+Date: Mon, 06 Nov 2023 18:06:23 +0000
+Message-ID: <233892.rc1383756286@nixpkgs.nixlore.dev>
+In-Reply-To: <233892.patch.b4d847ed27ed@nixpkgs.nixlore.dev>
+References: <233892@nixpkgs.nixlore.dev> <233892.patch.b4d847ed27ed@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233892#discussion_r1383755210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233892#discussion_r1383756286
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/hare-ev/default.nix b/pkgs/development/libraries/hare-ev/default.nix
-> @@ -0,0 +1,40 @@
+> diff --git a/pkgs/tools/misc/bonsai/default.nix b/pkgs/tools/misc/bonsai/default.nix
+> @@ -0,0 +1,49 @@
 > [...]
-> +  installFlags = [ "PREFIX=$(out)" ];
-> +
 > +  doCheck = true;
 > +
-> +  passthru.updateScript = unstableGitUpdater { };
+> +  passthru.updateScript = gitUpdater {
+> +    rev-prefix = "v";
+> +  };
 > +
 > +  meta = with lib; {
-> +    description = "an event loop for Hare programs";
+> +    description = "Bonsai is a Finite State Machine structured as a tree";
 
 ```suggestion
-    description = "Event loop for Hare programs";
+    description = "Finite State Machine structured as a tree";
 ```
-`meta.description` should start with a capital letter.
+`meta.description` should not repeat the package name.
