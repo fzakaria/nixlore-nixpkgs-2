@@ -1,23 +1,25 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "donn" <donn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] desktop-postflop: init at 0.2.7
-Date: Sun, 05 Nov 2023 19:17:12 +0000
-Message-ID: <252951.r1714039895@nixpkgs.nixlore.dev>
-In-Reply-To: <252951@nixpkgs.nixlore.dev>
-References: <252951@nixpkgs.nixlore.dev>
+Subject: Re: lldb: unable to find support binaries directory on darwin
+Date: Mon, 06 Nov 2023 20:36:32 +0000
+Message-ID: <252838.c1796392904@nixpkgs.nixlore.dev>
+In-Reply-To: <252838@nixpkgs.nixlore.dev>
+References: <252838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252951#pullrequestreview-1714039895
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252838#issuecomment-1796392904
+X-GitHub-Login: donn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Problem perists:
 
-Result of `nixpkgs-review pr 252951` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- desktop-postflop
-
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+```
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 23.1.0, macOS 14.1`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+ ```
