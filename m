@@ -1,15 +1,15 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: OrcaSlicer
-Date: Wed, 01 Nov 2023 23:32:24 +0000
-Message-ID: <239390.c1789831922@nixpkgs.nixlore.dev>
-In-Reply-To: <239390@nixpkgs.nixlore.dev>
-References: <239390@nixpkgs.nixlore.dev>
+Subject: Re: Package request: devpod
+Date: Mon, 06 Nov 2023 15:20:09 +0000
+Message-ID: <239252.closed.1699284009@nixpkgs.nixlore.dev>
+In-Reply-To: <239252@nixpkgs.nixlore.dev>
+References: <239252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239390#issuecomment-1789831922
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239252
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ovlach would you consider opening a PR to nixpkgs adding orcaslicer, I would gladly review it.
+Closed.
