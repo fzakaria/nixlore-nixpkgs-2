@@ -1,17 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ansicolors: init at 1.0.2
-Date: Fri, 03 Nov 2023 13:47:44 +0000
-Message-ID: <244830.r1712724035@nixpkgs.nixlore.dev>
-In-Reply-To: <244830@nixpkgs.nixlore.dev>
-References: <244830@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_tippecanoe:_2.19.0_=E2=86=92_2.34.1?=
+Date: Mon, 06 Nov 2023 17:34:53 +0000
+Message-ID: <244824.c1795617200@nixpkgs.nixlore.dev>
+In-Reply-To: <244824@nixpkgs.nixlore.dev>
+References: <244824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244830#pullrequestreview-1712724035
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244824#issuecomment-1795617200
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-I think you need to run `./maintainers/scripts/update-luarocks-packages update` ? ([docs](https://ryantm.github.io/nixpkgs/languages-frameworks/lua/#packaging-a-library-on-luarocks))
+I suggest to disable tests until fixed in upstream. I use tippecanoe in my workflows and it works for me without issues.
