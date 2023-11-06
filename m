@@ -1,13 +1,13 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bonsai: init at 1.0.2
-Date: Mon, 06 Nov 2023 18:48:24 +0000
-Message-ID: <233892.rc1383809991@nixpkgs.nixlore.dev>
+Date: Mon, 06 Nov 2023 19:35:13 +0000
+Message-ID: <233892.rc1383871111@nixpkgs.nixlore.dev>
 In-Reply-To: <233892.rc1383757357@nixpkgs.nixlore.dev>
 References: <233892@nixpkgs.nixlore.dev> <233892.rc1383757357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233892#discussion_r1383809991
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233892#discussion_r1383871111
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  pname = "bonsai";
 > +  version = "1.0.0";
 
-1.0.0 is the latest version of bonsai which is compatible with the `harec` currently in nixpkgs. i can attempt a harec update in the future (i've updated the nixpkgs harec in the past), but i'm hoping that can be separate from this PR
+In that case it's fine to package 1.0.0.
