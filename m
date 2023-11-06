@@ -1,13 +1,13 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] blackbox-terminal: support sixel
-Date: Mon, 06 Nov 2023 05:41:03 +0000
-Message-ID: <248682.rc1382802865@nixpkgs.nixlore.dev>
+Date: Mon, 06 Nov 2023 05:57:34 +0000
+Message-ID: <248682.rc1382813179@nixpkgs.nixlore.dev>
 In-Reply-To: <248682.rc1381353208@nixpkgs.nixlore.dev>
 References: <248682@nixpkgs.nixlore.dev> <248682.rc1381353208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248682#discussion_r1382802865
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248682#discussion_r1382813179
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,6 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -    vte-gtk4
 > +    (vte-gtk4.overrideAttrs (old: {
 
-> it would be very confusing if changing one option bring/changes other behaviors.
-
-So I thought we shouldn't provide the option. If we just use the same vte as upstream, there is no confusion.
+after reading https://gitlab.gnome.org/raggesilver/blackbox/-/issues/273 I am **now** ( edit ) convinced that for nixpkgs we should wait until its in stable vte. Those that want can try it today, even this PR can be useful for people looking for sixel support
