@@ -1,13 +1,13 @@
-From: "Misterio77" <Misterio77@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] qutebrowser: vulkan support, et al.
-Date: Wed, 01 Nov 2023 13:57:27 +0000
-Message-ID: <229149.rc1378837488@nixpkgs.nixlore.dev>
+Date: Mon, 06 Nov 2023 02:10:00 +0000
+Message-ID: <229149.rc1382720137@nixpkgs.nixlore.dev>
 In-Reply-To: <229149.rc1353084706@nixpkgs.nixlore.dev>
 References: <229149@nixpkgs.nixlore.dev> <229149.rc1353084706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229149#discussion_r1378837488
-X-GitHub-Login: Misterio77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229149#discussion_r1382720137
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,6 @@ Content-Transfer-Encoding: 8bit
 > +      # exclusively use values from wrapper
 > +      --unset QT_PLUGIN_PATH
 
-AFAICS, this prevents qt plugins the user might be using (e.g. `libqt6gtk2`) from working, which is not very good.
+This also seem to break my fcitx5 IME for qutebrowser for me...
+
+I'm not experiencing the "app will not launch" issue when I remove this, so I'm not exactly sure what it is you're seeing, but perhaps we can come up with some other solution here that doesn't hinder people from being able to type in qutebrowser?
