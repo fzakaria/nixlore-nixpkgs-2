@@ -1,17 +1,42 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "CRTified" <CRTified@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_44_=E2=86=92_45?=
-Date: Mon, 06 Nov 2023 09:36:21 +0000
-Message-ID: <247766.c1794417450@nixpkgs.nixlore.dev>
-In-Reply-To: <247766@nixpkgs.nixlore.dev>
-References: <247766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/adguardhome: update config to match new schema, update package and fix update script
+Date: Mon, 06 Nov 2023 22:39:06 +0000
+Message-ID: <247828.rc1384122790@nixpkgs.nixlore.dev>
+In-Reply-To: <247828.rc1303215248@nixpkgs.nixlore.dev>
+References: <247828@nixpkgs.nixlore.dev> <247828.rc1303215248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247766#issuecomment-1794417450
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247828#discussion_r1384122790
+X-GitHub-Login: CRTified
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This branch is still [8928 commits behind](https://github.com/NixOS/nixpkgs/compare/gnome...master) master. I did not move to new base yet since I think `@jtojnar` is the main one pushing/reviewing at this point and randomly introducing mass rebuilds can lead to bad experience, the 3 cogl commits above are basically serve as a hint for whoever do the next rebase to handle that properly.
+> diff --git a/nixos/modules/services/networking/adguardhome.nix b/nixos/modules/services/networking/adguardhome.nix
+> @@ -12,23 +13,18 @@ let
+> [...]
+> -
+> -  imports =
+> -    let cfgPath = [ "services" "adguardhome" ];
+> -    in
+> -    [
+> -      (mkRenamedOptionModuleWith { sinceRelease = 2211; from = cfgPath ++ [ "host" ]; to = cfgPath ++ [ "settings" "bind_host" ]; })
+> -      (mkRenamedOptionModuleWith { sinceRelease = 2211; from = cfgPath ++ [ "port" ]; to = cfgPath ++ [ "settings" "bind_port" ]; })
+> -    ];
 
-I believe #257301 have covered all the fixes here and all libGL commits will be gone when [actual rebase happens](https://github.com/NixOS/nixpkgs/pull/247766#issuecomment-1793739510).
+That is likely due to the implementation of `mkRenamedOptionModuleWith`, which tries to create an option in the `nullOr` type of `settings`.
+
+Alternative might be to manually add `assertions` in line 120. My suggestion would be:
+```nix
+
+      {
+        assertion = cfg.settings != null -> !(hasAttrByPath [ "bind_host" ] cfg.settings);
+        message = "AdGuard option `settings.bind_host' has been superseded by `services.adguardhome.host'";
+      }
+      {
+        assertion = cfg.settings != null -> !(hasAttrByPath [ "bind_port" ] cfg.settings);
+        message = "AdGuard option `settings.bind_host' has been superseded by `services.adguardhome.port'";
+      }
+```
+
+That should catch misconfigurations early.
