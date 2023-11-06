@@ -1,17 +1,19 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libtickit: refactor derivation
-Date: Sun, 05 Nov 2023 23:44:25 +0000
-Message-ID: <259479.r1714093898@nixpkgs.nixlore.dev>
-In-Reply-To: <259479@nixpkgs.nixlore.dev>
-References: <259479@nixpkgs.nixlore.dev>
+Date: Mon, 06 Nov 2023 12:08:27 +0000
+Message-ID: <259479.rc1383233505@nixpkgs.nixlore.dev>
+In-Reply-To: <259479.rc1357039768@nixpkgs.nixlore.dev>
+References: <259479@nixpkgs.nixlore.dev> <259479.rc1357039768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259479#pullrequestreview-1714093898
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259479#discussion_r1383233505
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/libtickit/001-skip-test-18term-builder-on-macos.patch b/pkgs/development/libraries/libtickit/001-skip-test-18term-builder-on-macos.patch
+> @@ -1,27 +1,15 @@
+> -From 6179359c0b9247ae981b8b2a2897eabc921147fd Mon Sep 17 00:00:00 2001
 
-Reviewed-by: rhendric <rhendric@users.noreply.github.com>
+You marked this as resolved but it isn't actually
