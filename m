@@ -1,12 +1,12 @@
 From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] mesa: fix cross compilation to x86_64
-Date: Mon, 06 Nov 2023 21:25:18 +0000
-Message-ID: <233628.rc1384011637@nixpkgs.nixlore.dev>
-In-Reply-To: <233628.patch.9bc04e4eeb71@nixpkgs.nixlore.dev>
-References: <233628@nixpkgs.nixlore.dev> <233628.patch.9bc04e4eeb71@nixpkgs.nixlore.dev>
+Date: Mon, 06 Nov 2023 21:26:16 +0000
+Message-ID: <233628.rc1384012704@nixpkgs.nixlore.dev>
+In-Reply-To: <233628.rc1384011637@nixpkgs.nixlore.dev>
+References: <233628@nixpkgs.nixlore.dev> <233628.rc1384011637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233628#discussion_r1384011637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233628#discussion_r1384012704
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          arch =
 > +            /**/ if rust ? platform.arch then rust.platform.arch
 
-```suggestion
-            /**/ if rust ? platform then rust.platform.arch
-```
+It is a required field of `rust.platform`
