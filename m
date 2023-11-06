@@ -1,42 +1,30 @@
-From: "onemoresuza" <onemoresuza@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libtickit: refactor derivation
-Date: Mon, 06 Nov 2023 23:17:15 +0000
-Message-ID: <259479.c1797015122@nixpkgs.nixlore.dev>
-In-Reply-To: <259479@nixpkgs.nixlore.dev>
-References: <259479@nixpkgs.nixlore.dev>
+Date: Mon, 06 Nov 2023 23:19:06 +0000
+Message-ID: <259479.rc1384163033@nixpkgs.nixlore.dev>
+In-Reply-To: <259479.patch.f2938bf6ae5a@nixpkgs.nixlore.dev>
+References: <259479@nixpkgs.nixlore.dev> <259479.patch.f2938bf6ae5a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259479#issuecomment-1797015122
-X-GitHub-Login: onemoresuza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259479#discussion_r1384163033
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pbsds, just out of curiosity, I've realized that every I've came across one of your comment reviews, they were in the following style:
+> diff --git a/pkgs/development/libraries/libtickit/default.nix b/pkgs/development/libraries/libtickit/default.nix
+> @@ -18,25 +21,33 @@ stdenv.mkDerivation rec {
+>      hash = "sha256-QCrym8g5J1qwsFpU/PB8zZIWdM3YzOySknISSbQE4Sc=";
+>    };
+>  
+> -  makeFlags = [
+> -    "PREFIX=$(out)"
+> -    "LIBTOOL=${lib.getExe libtool}"
+> +  patches = [
+> +    # This test does not work on macos
 
-> Result of `nixpkgs-review pr <PR_NUMBER>` run on \<SYSTEM\> [1](https://github.com/Mic92/nixpkgs-review)
-> N packages built:
->
->     * foo
->
->     * bar
->
->
->     * [ ]  `nix-update -u libtickit` works
->
->     * [ ]  package name fits guidelines
->
->     * [ ]  package version fits guidelines
->
->     * [ ]  package build on x86_64-linux
->
->     * [ ]  executables tested on x86_64-linux
->
->     * [ ]  all depending packages build
->
->     * [ ]  patches have a comment describing either the upstream URL or a reason why the patch wasn't upstreamed
->
->
-> The last point is a nit, but since this is a refactor PR i consider it within scope. Please also document _why_ the test is disabled.
+I was hoping for a description of why it fails and thus why it is safe to ignore, sorry if i was not being clear. I skimmed the git logs and the test itself. Does this seem correct?
 
-The beginning I can recognize from `nixpkgs-review`, but not the checklist. Does It come from some sort of automation tool or do you manually summarize your findings?
+```suggestion
+    # disabled on darwin, since test assumes TERM=linux
+```
