@@ -1,21 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: haskellPackages.sdl2-gfx
-Date: Sun, 05 Nov 2023 16:06:34 +0000
-Message-ID: <260863.c1793778018@nixpkgs.nixlore.dev>
-In-Reply-To: <260863@nixpkgs.nixlore.dev>
-References: <260863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] python310Packages.opencv3: remove
+Date: Mon, 06 Nov 2023 04:18:38 +0000
+Message-ID: <260727.merged.1699244318@nixpkgs.nixlore.dev>
+In-Reply-To: <260727@nixpkgs.nixlore.dev>
+References: <260727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260863#issuecomment-1793778018
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260727
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using
-
-```
-nix-build -E 'with import ./. {}; with haskell.lib.compose; overrideCabal { __propagatePkgConfigDepends = true; configureFlags = [ "-v3" ]; } haskellPackages.sdl2-gfx'
-```
-
-the issue reveals itself: Cabal attempts a linker test using the found libraries via `pkg-config` which includes an `-lSDL2` directive (thus the uppercase SDL2 in the error message). Due to propagation, the argument list is too long and execve will fail somewhere. Consequently, we'll have to employ similar workarounds as for the `gi` packages as shown in #265678.
+Merged into master as 05d4a386d3cd445972f86307b417cf26a6b3944c.
