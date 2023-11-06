@@ -1,25 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "NasaGeek" <NasaGeek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] supercronic: init at 0.2.27
-Date: Sat, 04 Nov 2023 07:14:29 +0000
-Message-ID: <216746.r1713719312@nixpkgs.nixlore.dev>
-In-Reply-To: <216746@nixpkgs.nixlore.dev>
-References: <216746@nixpkgs.nixlore.dev>
+Date: Mon, 06 Nov 2023 21:55:49 +0000
+Message-ID: <216746.rc1384072234@nixpkgs.nixlore.dev>
+In-Reply-To: <216746.rc1364571945@nixpkgs.nixlore.dev>
+References: <216746@nixpkgs.nixlore.dev> <216746.rc1364571945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216746#pullrequestreview-1713719312
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216746#discussion_r1384072234
+X-GitHub-Login: NasaGeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/tools/system/supercronic/default.nix b/pkgs/tools/system/supercronic/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +    # There are tests that set the shell to various paths
+> +    substituteInPlace cron/cron_test.go --replace /bin/sh ${bash}/bin/sh
+> +    substituteInPlace cron/cron_test.go --replace /bin/false ${coreutils}/bin/false
+> +  '';
+> +
+> +  preCheck = ''
+> +    # There's a test that tries to run python
+> +    export PATH=${python3}/bin:$PATH
 
-Sorry for the late reply to your PR update, I'm a bit busy nowadays...
-
-The 2nd commit, should be:
-
-```
-supercronic: init at 0.2.27
-```
-
-Without the `v` prefix for the version.
+Yup that did the trick, thanks!
