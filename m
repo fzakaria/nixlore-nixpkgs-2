@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "onemoresuza" <onemoresuza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libtickit: refactor derivation
-Date: Mon, 06 Nov 2023 12:08:27 +0000
-Message-ID: <259479.rc1383233505@nixpkgs.nixlore.dev>
+Date: Mon, 06 Nov 2023 12:15:37 +0000
+Message-ID: <259479.rc1383241137@nixpkgs.nixlore.dev>
 In-Reply-To: <259479.rc1357039768@nixpkgs.nixlore.dev>
 References: <259479@nixpkgs.nixlore.dev> <259479.rc1357039768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259479#discussion_r1383233505
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259479#discussion_r1383241137
+X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,4 +16,4 @@ Content-Transfer-Encoding: 8bit
 > @@ -1,27 +1,15 @@
 > -From 6179359c0b9247ae981b8b2a2897eabc921147fd Mon Sep 17 00:00:00 2001
 
-You marked this as resolved but it isn't actually
+Sorry, @SuperSandro2000. There was a mixup while force pushing. Now its a proper patch.
