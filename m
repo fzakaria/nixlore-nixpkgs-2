@@ -1,15 +1,15 @@
-From: "luzpaz" <luzpaz@users.noreply.github.com>
+From: "LDprg" <LDprg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_krita_5.1.5_=E2=86=92_krita_5.2.0?=
-Date: Mon, 06 Nov 2023 12:49:44 +0000
-Message-ID: <261012.c1794746205@nixpkgs.nixlore.dev>
-In-Reply-To: <261012@nixpkgs.nixlore.dev>
-References: <261012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] preload: init at 0.6.4
+Date: Mon, 06 Nov 2023 14:15:38 +0000
+Message-ID: <260902.c1794924273@nixpkgs.nixlore.dev>
+In-Reply-To: <260902@nixpkgs.nixlore.dev>
+References: <260902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261012#issuecomment-1794746205
-X-GitHub-Login: luzpaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260902#issuecomment-1794924273
+X-GitHub-Login: LDprg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Krita 5.2.1 released: https://krita.org/en/item/krita-5-2-1-released/
+I fixed everything, hope I did not miss anything.
