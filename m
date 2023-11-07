@@ -1,15 +1,15 @@
-From: "scvalex" <scvalex@users.noreply.github.com>
+From: "lblasc" <lblasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] elixir_1_15: init at 1.15.0
-Date: Sun, 29 Oct 2023 21:19:02 +0000
-Message-ID: <238583.c1784227910@nixpkgs.nixlore.dev>
-In-Reply-To: <238583@nixpkgs.nixlore.dev>
-References: <238583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust/default-crate-overrides: fix libssh2-sys
+Date: Tue, 07 Nov 2023 04:40:43 +0000
+Message-ID: <238893.c1797813525@nixpkgs.nixlore.dev>
+In-Reply-To: <238893@nixpkgs.nixlore.dev>
+References: <238893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238583#issuecomment-1784227910
-X-GitHub-Login: scvalex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238893#issuecomment-1797813525
+X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've created #264236.  I'm waiting to see what ofborg does before adding reviewers.  Let's continue any discussion there.
+Your concerns are valid, having a local override will work just fine.
