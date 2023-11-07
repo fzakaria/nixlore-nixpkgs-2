@@ -1,27 +1,23 @@
-From: "tbaumann" <tbaumann@users.noreply.github.com>
+From: "charmoniumQ" <charmoniumQ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coolercontrol: init at 1.1.1
-Date: Tue, 07 Nov 2023 00:28:00 +0000
-Message-ID: <248972.c1797079111@nixpkgs.nixlore.dev>
-In-Reply-To: <248972@nixpkgs.nixlore.dev>
-References: <248972@nixpkgs.nixlore.dev>
+Subject: Re: Xonsh adds unwanted entries to PATH
+Date: Tue, 07 Nov 2023 19:18:37 +0000
+Message-ID: <248978.c1799669615@nixpkgs.nixlore.dev>
+In-Reply-To: <248978@nixpkgs.nixlore.dev>
+References: <248978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248972#issuecomment-1797079111
-X-GitHub-Login: tbaumann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248978#issuecomment-1799669615
+X-GitHub-Login: charmoniumQ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is potentially totally wrong and crazy. But this is how I got it to work
+I think the recommended way to do this is to add an override to xonsh.
 
-```nix
-  imports = [
-     (inputs.nixpkgs-coolercontrol + "/nixos/modules/programs/coolercontrol.nix")
-  ];
-  nixpkgs.overlays = [
-    (self: super: {
-      coolercontrol = lib.recurseIntoAttrs (super.callPackage ( inputs.nixpkgs-coolercontrol + /pkgs/applications/system/coolercontrol) { });
-    })
-  ];
-  programs.coolercontrol.enable = true;
 ```
+      (pkgs.xonsh.override {
+        extraPackages = pypkgs: ps: [ ps.requests ];
+      })
+```
+
+See https://github.com/NixOS/nixpkgs/pull/240246
