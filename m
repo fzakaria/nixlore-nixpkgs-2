@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gtkcord4: 0.0.12 -> 0.0.16-1
-Date: Tue, 07 Nov 2023 19:19:57 +0000
-Message-ID: <259394.rc1385444343@nixpkgs.nixlore.dev>
+Date: Tue, 07 Nov 2023 22:26:04 +0000
+Message-ID: <259394.rc1385666043@nixpkgs.nixlore.dev>
 In-Reply-To: <259394.rc1385226517@nixpkgs.nixlore.dev>
 References: <259394@nixpkgs.nixlore.dev> <259394.rc1385226517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259394#discussion_r1385444343
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259394#discussion_r1385666043
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,8 @@ Content-Transfer-Encoding: 8bit
 >    meta = with lib; {
 >      description = "GTK4 Discord client in Go, attempt #4.";
 
-> Would it be okay to also take that chance to move it to `pkgs/by-name`?
+> > Would it be okay to also take that chance to move it to `pkgs/by-name`?
+> 
+> No, you don't have to do that.
 
-No, you don't have to do that.
+As I understand it, that will be done automatically eventually: https://github.com/NixOS/nixpkgs/pull/211832
