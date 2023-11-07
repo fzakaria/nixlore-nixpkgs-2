@@ -1,15 +1,23 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] preload: init at 0.6.4
-Date: Tue, 07 Nov 2023 12:12:35 +0000
-Message-ID: <260902.c1798383302@nixpkgs.nixlore.dev>
-In-Reply-To: <260902@nixpkgs.nixlore.dev>
-References: <260902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnucash: build and include documentation
+Date: Tue, 07 Nov 2023 19:06:20 +0000
+Message-ID: <260887.rc1385422744@nixpkgs.nixlore.dev>
+In-Reply-To: <260887.patch.febe2cc288fc@nixpkgs.nixlore.dev>
+References: <260887@nixpkgs.nixlore.dev> <260887.patch.febe2cc288fc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260902#issuecomment-1798383302
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260887#discussion_r1385422744
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-default `callPackage` is used and package is at top-level and no explicit `callPackage` args -> use `pkgs/by-name`
+> diff --git a/pkgs/applications/office/gnucash/default.nix b/pkgs/applications/office/gnucash/default.nix
+> @@ -32,7 +33,7 @@ stdenv.mkDerivation rec {
+>    # raw source code doesn't work out of box; fetchFromGitHub not usable
+>    src = fetchurl {
+>      # Upstream uploaded a -1 tarball on the same release, remove on next release
+> -    url = "https://github.com/Gnucash/gnucash/releases/download/${version}/${pname}-${version}-1.tar.bz2";
+> +    url = "https://github.com/Gnucash/gnucash/releases/download/${version}/gnucash-${version}-1.tar.bz2";
+
+This pname hunk (and the one at the end serve no purpose in this patch.
