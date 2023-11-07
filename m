@@ -1,17 +1,24 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grc: add support for absolute store paths
-Date: Tue, 07 Nov 2023 09:52:54 +0000
-Message-ID: <256581.c1798166142@nixpkgs.nixlore.dev>
-In-Reply-To: <256581@nixpkgs.nixlore.dev>
-References: <256581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/python: use python3Packages instead of python3.pkgs
+Date: Tue, 07 Nov 2023 23:36:16 +0000
+Message-ID: <256816.c1800424389@nixpkgs.nixlore.dev>
+In-Reply-To: <256816@nixpkgs.nixlore.dev>
+References: <256816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256581#issuecomment-1798166142
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256816#issuecomment-1800424389
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Izorkin This PR is completely unrelated to your request. Please create a separate issue or a PR if you want to see this added. 
+ > Why not? How would you suggest to override the package set _and_ create an environment. `overrideScope` will need to work together with `withPackages`.
 
-It also seems like what you want is purely user-specific and depends entirely on the colourscheme, I'm not sure if we should patch something like this in Nixpkgs. I think the best solution here for you is to override the package locally just for yourself like in Peter's suggestion.
+Once `python` is moved inside the set then `pythonXPackages.overrideScope` will work
+
+```
+> (python3Packages.overrideScope (self: super: { atest = super.black; })).python.withPackages (p: [ p.atest ])
+error: attribute 'atest' missing
+```
+
+at the moment it does not work
