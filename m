@@ -1,15 +1,15 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/fastnetmon-advanced: init
-Date: Tue, 24 Oct 2023 19:43:26 +0000
-Message-ID: <231065.merged.1698176606@nixpkgs.nixlore.dev>
-In-Reply-To: <231065@nixpkgs.nixlore.dev>
-References: <231065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] subxt: init at 0.31.0
+Date: Tue, 07 Nov 2023 20:13:49 +0000
+Message-ID: <231226.c1799896655@nixpkgs.nixlore.dev>
+In-Reply-To: <231226@nixpkgs.nixlore.dev>
+References: <231226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231065
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231226#issuecomment-1799896655
+X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e46b352ac48b7c890c7b6effbc0719e18964696e.
+@doronbehar I remove subkey completly, as it was moved into the polkadot monorepo and the the Polkadot node already includes all the same functionalities under the `key` subcommand anyway. `subxt` was updated to the latest release.
