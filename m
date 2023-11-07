@@ -1,17 +1,19 @@
-From: "SohamG" <SohamG@users.noreply.github.com>
+From: "9ary" <9ary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] realmd: init
-Date: Thu, 02 Nov 2023 21:40:03 +0000
-Message-ID: <181145.c1791575590@nixpkgs.nixlore.dev>
-In-Reply-To: <181145@nixpkgs.nixlore.dev>
-References: <181145@nixpkgs.nixlore.dev>
+Subject: Re: Telegram on Wayland doesnt use system cursor theme.
+Date: Tue, 07 Nov 2023 00:53:56 +0000
+Message-ID: <181176.c1797100475@nixpkgs.nixlore.dev>
+In-Reply-To: <181176@nixpkgs.nixlore.dev>
+References: <181176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181145#issuecomment-1791575590
-X-GitHub-Login: SohamG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181176#issuecomment-1797100475
+X-GitHub-Login: 9ary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, from what I recall the only real testing method is to get a VM and to rebuild with my fork of nixpkgs as the source nixpkgs (probably much easier as a flake than standard) and then to attempt to use realmd to join a pre existing ActiveDirectory etc domain. 
+Dug into this a bit, I can't figure out what tries to load libXcursor yet, but:
+- running telegram with `LD_DEBUG=libs` shows libXcursor being loaded; it also seems like it is in RUNPATH, but I can't see it with chrpath (most likely it's in the rpath of a dependency or something loaded by dlopen)
+- telegram does not seem to call into libXcursor at all (according to ltrace), so it's probably the wrong place to look (unless it's being used as a fallback or something else)
 
-I'll try to rebase my fork to the latest to make it a bit easier, and I dont mind handing out write access if anyone wants to chip in.
+For what it's worth, I can't repro this bug (on sway).
