@@ -1,17 +1,32 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "becknik" <becknik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: Formally deprecate `boot.loader.raspberryPi`
-Date: Sun, 22 Oct 2023 12:15:03 +0000
-Message-ID: <241534.c1774078278@nixpkgs.nixlore.dev>
-In-Reply-To: <241534@nixpkgs.nixlore.dev>
-References: <241534@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: vscode-extensions.vadimcn.vscode-lldb
+Date: Tue, 07 Nov 2023 22:14:15 +0000
+Message-ID: <241235.c1800275323@nixpkgs.nixlore.dev>
+In-Reply-To: <241235@nixpkgs.nixlore.dev>
+References: <241235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241534#issuecomment-1774078278
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241235#issuecomment-1800275323
+X-GitHub-Login: becknik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All is well that ends well: I did not like having to do this migration (and I still think it would've been nice to get better documentation on a migration path as a part of this PR instead of just a "not like this" deprecation warning), but I really appreciate @sorki and @samueldr for their help.
+This seems to be a mac-only issue...
 
-Using #261857 to move to the new bootloader and the overlays in https://gist.github.com/SFrijters/206d2c09656affb04284f076c75a1969 to replace my `dtparams` I have now migrated succesfully while keeping my tweaks intact.
+Here a my build log following OPs example: [gist](https://gist.github.com/becknik/cee851ab390cf20eaf293b20c8b1da84)
+
+#### Metadata
+
+```bash
+$ nix-shell -p nix-info --run "nix-info -m" 
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 23.1.0, macOS 10.16`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.17.1`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/Users/jbecker/.nix-defexpr/channels/nixpkgs`
+```
+
+I worked around this by disabling the installation of all plugins atm...
