@@ -1,15 +1,15 @@
-From: "camelpunch" <camelpunch@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] elektroid: init at 2.1
-Date: Fri, 27 Oct 2023 15:51:54 +0000
-Message-ID: <194130.c1783144564@nixpkgs.nixlore.dev>
-In-Reply-To: <194130@nixpkgs.nixlore.dev>
-References: <194130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.flask-limiter: fix src non-reproducibility
+Date: Tue, 07 Nov 2023 02:58:27 +0000
+Message-ID: <194086.closed.1699325907@nixpkgs.nixlore.dev>
+In-Reply-To: <194086@nixpkgs.nixlore.dev>
+References: <194086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194130#issuecomment-1783144564
-X-GitHub-Login: camelpunch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194086
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This can now be closed as https://github.com/NixOS/nixpkgs/pull/260007 got merged.
+Closed without merging.
