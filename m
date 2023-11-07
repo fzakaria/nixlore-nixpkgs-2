@@ -1,15 +1,29 @@
-From: "raphaelr" <raphaelr@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mailcap: 2.1.53 -> 2.1.54
-Date: Tue, 07 Nov 2023 15:32:47 +0000
-Message-ID: <240851.closed.1699371167@nixpkgs.nixlore.dev>
-In-Reply-To: <240851@nixpkgs.nixlore.dev>
-References: <240851@nixpkgs.nixlore.dev>
+Date: Tue, 07 Nov 2023 16:33:03 +0000
+Message-ID: <240851.rc1385216835@nixpkgs.nixlore.dev>
+In-Reply-To: <240851.rc1384116849@nixpkgs.nixlore.dev>
+References: <240851@nixpkgs.nixlore.dev> <240851.rc1384116849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240851
-X-GitHub-Login: raphaelr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240851#discussion_r1385216835
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/nixos/modules/services/video/frigate.nix b/nixos/modules/services/video/frigate.nix
+> @@ -271,7 +271,7 @@ in
+>                sub_filter '"/BASE_PATH/monacoeditorwork/' '"$http_x_ingress_path/assets/';
+>                sub_filter 'return"/BASE_PATH/"' 'return window.baseUrl';
+>                sub_filter '<body>' '<body><script>window.baseUrl="$http_x_ingress_path/";</script>';
+> -              sub_filter_types text/css application/javascript;
+> +              sub_filter_types text/css text/javascript;
+
+> mailcap, **which is a dependency of nginx**
+
+I didn't know that :innocent:. The changes make more sense then.
+
+> However, I looked at this half a year ago. There may have been more usages added since then. I'd have to revisit this update, and I don't have time currently. Closing this for now.
+
+Understandable.
