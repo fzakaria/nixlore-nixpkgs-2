@@ -1,17 +1,21 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Add wireguard to boot kernel modules
-Date: Mon, 06 Nov 2023 22:43:11 +0000
-Message-ID: <254259.c1796973019@nixpkgs.nixlore.dev>
+Date: Tue, 07 Nov 2023 07:32:48 +0000
+Message-ID: <254259.c1797954483@nixpkgs.nixlore.dev>
 In-Reply-To: <254259@nixpkgs.nixlore.dev>
 References: <254259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254259#issuecomment-1796973019
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254259#issuecomment-1797954483
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm no authority on wireguard or boot.kernelModules, but based on the commit message, why not make the forced loading of wireguard conditional on security.lockKernelModules?
+>Is there a downside to always loading the kernel module?
 
-Is there a downside to always loading the kernel module? As I understand it, it will be loaded as the service starts anyways. The only conflicting usecase I can imagine would be putting wireguard in `boot.initrd.kernelModules`, since I'm not sure how that interacts with `boot.kernelModules`.
+The only thing I can think of is that from a system loading perspective, dynamically loading might be more optimal (less peak load). But I don't think that matters.
+
+But I think it's odd that the PR message and git commit message both says "[...] if security.lockKernelModules is true", whereas the patch does it conditionally.
+
+After reading `man configuration.nix` about `security.lockKernelModules`, it basically says to move modules to `boot.kernelModules.`, so I'm fine either way (conditional or not).
