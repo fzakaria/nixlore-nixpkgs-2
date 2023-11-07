@@ -1,13 +1,13 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lib.lists.allUnique: init
-Date: Mon, 06 Nov 2023 19:25:54 +0000
-Message-ID: <239722.rc1383860630@nixpkgs.nixlore.dev>
+Date: Tue, 07 Nov 2023 19:05:19 +0000
+Message-ID: <239722.rc1385421703@nixpkgs.nixlore.dev>
 In-Reply-To: <239722.rc1362890949@nixpkgs.nixlore.dev>
 References: <239722@nixpkgs.nixlore.dev> <239722.rc1362890949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239722#discussion_r1383860630
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239722#discussion_r1385421703
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  /* Check unique elements by sorting the list with a comparator and checking uniqueness with the previous element.
 > +     O(n) complexity on top of `sort`.
 
-(unmarked this as resolved since it's not done yet)
+done
