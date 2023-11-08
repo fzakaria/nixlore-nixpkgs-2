@@ -1,25 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "autrimpo" <autrimpo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnucash: build and include documentation
-Date: Wed, 08 Nov 2023 07:18:15 +0000
-Message-ID: <260887.rc1386112539@nixpkgs.nixlore.dev>
-In-Reply-To: <260887.rc1385422744@nixpkgs.nixlore.dev>
-References: <260887@nixpkgs.nixlore.dev> <260887.rc1385422744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] onnxruntime: add CUDA support
+Date: Wed, 08 Nov 2023 07:21:27 +0000
+Message-ID: <260745.c1801226922@nixpkgs.nixlore.dev>
+In-Reply-To: <260745@nixpkgs.nixlore.dev>
+References: <260745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260887#discussion_r1386112539
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260745#issuecomment-1801226922
+X-GitHub-Login: autrimpo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/gnucash/default.nix b/pkgs/applications/office/gnucash/default.nix
-> @@ -32,7 +33,7 @@ stdenv.mkDerivation rec {
->    # raw source code doesn't work out of box; fetchFromGitHub not usable
->    src = fetchurl {
->      # Upstream uploaded a -1 tarball on the same release, remove on next release
-> -    url = "https://github.com/Gnucash/gnucash/releases/download/${version}/${pname}-${version}-1.tar.bz2";
-> +    url = "https://github.com/Gnucash/gnucash/releases/download/${version}/gnucash-${version}-1.tar.bz2";
-
-Yes, I mean revert.
-
-If you want to make that change, please do it in a separate commit, because it has nothing to do with the documentation changes. (Multiple commits can be in same PR.)
+Thank you for the effort nonetheless. I've gained access to some CUDA-capable machines so I should be able to do a more thorough testing myself.
