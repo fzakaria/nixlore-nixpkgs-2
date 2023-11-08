@@ -1,13 +1,13 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] cudaPackages: support multiple platforms
-Date: Wed, 08 Nov 2023 18:01:39 +0000
-Message-ID: <256324.rc1387012952@nixpkgs.nixlore.dev>
-In-Reply-To: <256324.patch.bfaefd0873a9@nixpkgs.nixlore.dev>
-References: <256324@nixpkgs.nixlore.dev> <256324.patch.bfaefd0873a9@nixpkgs.nixlore.dev>
+Date: Wed, 08 Nov 2023 19:07:09 +0000
+Message-ID: <256324.rc1387082158@nixpkgs.nixlore.dev>
+In-Reply-To: <256324.rc1387012952@nixpkgs.nixlore.dev>
+References: <256324@nixpkgs.nixlore.dev> <256324.rc1387012952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256324#discussion_r1387012952
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256324#discussion_r1387082158
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +   ```bash
 > +   nix run github:connorbaker/cuda-redist-find-features -- \
 
-Not a blocker for this PR, but it would be nice for this to eventually reside under NixOS or nix-community organization. In case a person becomes unavailable for a period of time, we have ways to still correct issues in the long term.
+Yes, that was the idea. Originally, @ConnorBaker had implemented the tool in-tree in nixpkgs, but then it seemed like a good idea to move it out for faster/more flexible development
 
-Maybe a follow-up task post PR @Mic92 @zimbatm @NixOS/cuda-maintainers  for thoughts about long-term cuda supoport within Nixpkgs (I know nvidia isn't the most OSS friendly, but there's a lot of compelling ML and enterprise use cases for CUDA).
+No reason not to move it to nix-community already is there, @ConnorBaker?
