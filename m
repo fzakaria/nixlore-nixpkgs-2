@@ -1,15 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "MinerSebas" <MinerSebas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nextcloud: Move options into now freeForm extraOptions
-Date: Tue, 07 Nov 2023 21:20:53 +0000
-Message-ID: <212430.c1800160382@nixpkgs.nixlore.dev>
-In-Reply-To: <212430@nixpkgs.nixlore.dev>
-References: <212430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/backups/restic: handle cases when both dynamicFileFrom and paths are set
+Date: Wed, 08 Nov 2023 01:51:25 +0000
+Message-ID: <212087.c1800875958@nixpkgs.nixlore.dev>
+In-Reply-To: <212087@nixpkgs.nixlore.dev>
+References: <212087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212430#issuecomment-1800160382
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212087#issuecomment-1800875958
+X-GitHub-Login: MinerSebas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I need to set some expectations here: I'll be gone for the next two weeks (and with gone I mean that I plan to not do any Internet stuff in there) and it's becoming quite clear that I won't be able to get to it this week, sorry!
+> This is inserting `--files-from=/run/<job>/includes` which doesn't exist in my config (I specify a path to scan). Jobs are broken as a result.
+>
+> I think
+>
+> ```
+>  ExecStart = (optionals doBackup [ "${resticCmd} backup ${concatStringsSep " " (backup.extraBackupArgs ++ excludeFlags)} --files-from=${filesFromTmpFile}" ])
+> ```
+>
+> needs to only include `files-from` when it is defined.
+
+I think the actual correct fix is adding a `|| (backup.paths != null && backup.paths != [])` to the check of this Block:
+https://github.com/NixOS/nixpkgs/blob/85f1ba3e51676fa8cc604a3d863d729026a6b8eb/nixos/modules/services/backup/restic.nix#L348-L362
+so that the static paths are actually set.
