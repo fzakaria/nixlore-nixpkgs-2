@@ -1,15 +1,29 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "danjujan" <danjujan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bzip2, zstd: Add enableStatic option
-Date: Tue, 07 Nov 2023 01:49:21 +0000
-Message-ID: <243161.merged.1699321761@nixpkgs.nixlore.dev>
-In-Reply-To: <243161@nixpkgs.nixlore.dev>
-References: <243161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pineflash: init at 0.5.4
+Date: Wed, 08 Nov 2023 20:34:43 +0000
+Message-ID: <243312.rc1387170769@nixpkgs.nixlore.dev>
+In-Reply-To: <243312.r1721227821@nixpkgs.nixlore.dev>
+References: <243312@nixpkgs.nixlore.dev> <243312.r1721227821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243161
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243312#discussion_r1387170769
+X-GitHub-Login: danjujan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as fbb3ff5e1228d8d54c4cdf40302e4193a15e8648.
+> diff --git a/pkgs/tools/misc/pineflash/default.nix b/pkgs/tools/misc/pineflash/default.nix
+> @@ -0,0 +1,95 @@
+> [...]
+> +, stdenv
+> +, darwin
+> +, wayland
+> +}:
+> +
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "pineflash";
+> +  version = "0.5.1";
+
+```suggestion
+  version = "0.5.3";
+```
