@@ -1,15 +1,15 @@
-From: "JaviMerino" <JaviMerino@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] guilt: init at 0.37-rc1
-Date: Wed, 08 Nov 2023 07:01:49 +0000
-Message-ID: <250204.c1801205427@nixpkgs.nixlore.dev>
-In-Reply-To: <250204@nixpkgs.nixlore.dev>
-References: <250204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Update/fix several python packages
+Date: Wed, 08 Nov 2023 09:49:46 +0000
+Message-ID: <250349.c1801454068@nixpkgs.nixlore.dev>
+In-Reply-To: <250349@nixpkgs.nixlore.dev>
+References: <250349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250204#issuecomment-1801205427
-X-GitHub-Login: JaviMerino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250349#issuecomment-1801454068
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthiasbeyer What else do I have to do to get this merged?
+Not relevant anymore.
