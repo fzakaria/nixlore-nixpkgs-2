@@ -1,15 +1,17 @@
-From: "jpds" <jpds@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcamera: 0.0.5 -> 0.1.0
-Date: Wed, 08 Nov 2023 09:02:23 +0000
-Message-ID: <258094.c1801360842@nixpkgs.nixlore.dev>
-In-Reply-To: <258094@nixpkgs.nixlore.dev>
-References: <258094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildDotnetModule small improvements
+Date: Wed, 08 Nov 2023 21:36:41 +0000
+Message-ID: <258184.c1802718913@nixpkgs.nixlore.dev>
+In-Reply-To: <258184@nixpkgs.nixlore.dev>
+References: <258184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258094#issuecomment-1801360842
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258184#issuecomment-1802718913
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should be good to land.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1213
