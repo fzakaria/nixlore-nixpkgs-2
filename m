@@ -1,17 +1,20 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sway: generalize wrapper
-Date: Wed, 08 Nov 2023 09:07:49 +0000
-Message-ID: <259158.c1801372583@nixpkgs.nixlore.dev>
-In-Reply-To: <259158@nixpkgs.nixlore.dev>
-References: <259158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] godot_4: 4.1.1 -> 4.1.3-stable
+Date: Wed, 08 Nov 2023 12:18:06 +0000
+Message-ID: <259191.c1801777598@nixpkgs.nixlore.dev>
+In-Reply-To: <259191@nixpkgs.nixlore.dev>
+References: <259191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259158#issuecomment-1801372583
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259191#issuecomment-1801777598
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> while this looks ok to me, I prefer to let a sway maintainer have the final decision.
+Result of `nixpkgs-review pr 259191` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-While I agree with this sentiment in general, the sway maintainers seem pretty inactive (didn't participate in #259066/#263206 for example). If they don't show up in a week or so, I would like to propose to merge this anyway, as it doesn't seem very controversial?
+  2 packages built:
+
+- godot_4
+- godot_4.man
