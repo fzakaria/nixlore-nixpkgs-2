@@ -1,22 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "sjau" <sjau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] [RFC 140 2b] `pkgs/by-name`: Automated migration
-Date: Mon, 30 Oct 2023 11:02:15 +0000
-Message-ID: <211832.rc1376026943@nixpkgs.nixlore.dev>
-In-Reply-To: <211832.rc1376025075@nixpkgs.nixlore.dev>
-References: <211832@nixpkgs.nixlore.dev> <211832.rc1376025075@nixpkgs.nixlore.dev>
+Subject: Re: Build rustdesk with Flutter GUI
+Date: Wed, 08 Nov 2023 13:16:07 +0000
+Message-ID: <211751.c1801872160@nixpkgs.nixlore.dev>
+In-Reply-To: <211751@nixpkgs.nixlore.dev>
+References: <211751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211832#discussion_r1376026943
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211751#issuecomment-1801872160
+X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
-> @@ -17,7 +17,7 @@ jobs:
->        contents: write # for korthout/backport-action to create branch
->        pull-requests: write # for korthout/backport-action to create PR to backport
->      name: Backport Pull Request
-> -    if: github.repository_owner == 'NixOS' && github.event.pull_request.merged == true && (github.event_name != 'labeled' || startsWith('backport', github.event.label.name))
+> Rustdesk is now built with flutter in `nixos-unstable`.
 
-Oh yeah I only used this for testing. I'll have to completely update this PR once everything is ready.
+I can't find any options for Rustdesk server in the nixos options page https://search.nixos.org/options?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=rustdesk
