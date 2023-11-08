@@ -1,17 +1,29 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Use of $NIX_BUILD_TOP considered harmful
-Date: Wed, 01 Nov 2023 21:16:30 +0000
-Message-ID: <189691.c1789699518@nixpkgs.nixlore.dev>
-In-Reply-To: <189691@nixpkgs.nixlore.dev>
-References: <189691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] WIP: stdenv.mkDerivation: topologically sorted phases
+Date: Wed, 08 Nov 2023 01:02:37 +0000
+Message-ID: <189714.rc1385822096@nixpkgs.nixlore.dev>
+In-Reply-To: <189714.patch.2527a27eb214@nixpkgs.nixlore.dev>
+References: <189714@nixpkgs.nixlore.dev> <189714.patch.2527a27eb214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189691#issuecomment-1789699518
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189714#discussion_r1385822096
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
+> @@ -387,6 +389,19 @@ While inside an interactive `nix-shell`, if you wanted to run all phases in the
+> [...]
+> +
+> +##### `addPhase`
+> +
+> +The `addPhase` function allows one to define the order between two phases. It takes two arguments, each the name of a phase, where the first corresponds to the phase that needs to be run before the second.
+> +
+> +##### `addPhases`
+> +
+> +The `addPhase` function allows one to define the order between multiple phases. It takes an array of phase names as argument. Phases are to be executed in the given order with the first phase executed before all others.
 
-https://discourse.nixos.org/t/temporary-writable-directory-for-builds/34907/1
+```suggestion
+The `addPhases` function allows one to define the order between multiple phases. It takes an array of phase names as argument. Phases are to be executed in the given order with the first phase executed before all others.
+```
