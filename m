@@ -1,17 +1,20 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "PaulGrandperrin" <PaulGrandperrin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] thanos: 0.31.0 -> 0.32.5
-Date: Wed, 08 Nov 2023 10:29:11 +0000
-Message-ID: <260089.c1801567180@nixpkgs.nixlore.dev>
-In-Reply-To: <260089@nixpkgs.nixlore.dev>
-References: <260089@nixpkgs.nixlore.dev>
+Subject: Re: flutter android cannot build
+Date: Wed, 08 Nov 2023 14:06:04 +0000
+Message-ID: <260278.c1801958983@nixpkgs.nixlore.dev>
+In-Reply-To: <260278@nixpkgs.nixlore.dev>
+References: <260278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260089#issuecomment-1801567180
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260278#issuecomment-1801958983
+X-GitHub-Login: PaulGrandperrin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I basically know nothing about flutter and android dev but I wanted to start a project.
+I have the same error doing `flutter create..` `flutter build apk`.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2893
+After investigating, I'm pretty sure the issue comes from this PR: https://github.com/flutter/flutter/pull/123511
+
+I don't really know how to move forward with that, but I'm hoping that might save some investigation time.
