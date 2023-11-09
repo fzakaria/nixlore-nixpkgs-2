@@ -1,17 +1,24 @@
-From: "PaulGrandperrin" <PaulGrandperrin@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: flutter android cannot build
-Date: Wed, 08 Nov 2023 18:08:19 +0000
-Message-ID: <260278.c1802400069@nixpkgs.nixlore.dev>
-In-Reply-To: <260278@nixpkgs.nixlore.dev>
-References: <260278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] thanos: 0.31.0 -> 0.32.5
+Date: Thu, 09 Nov 2023 01:23:08 +0000
+Message-ID: <260089.c1803016120@nixpkgs.nixlore.dev>
+In-Reply-To: <260089@nixpkgs.nixlore.dev>
+References: <260089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260278#issuecomment-1802400069
-X-GitHub-Login: PaulGrandperrin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260089#issuecomment-1803016120
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm still unable to find any workaround to use flutter on either 23.05 or unstable. Is there any?
+Result of `nixpkgs-review pr 260089` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Is going back to https://github.com/NixOS/nixpkgs/commit/03e12d1c86caab8d415f37308dd42d90dc208785 the only solution yet?
+  2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  1 package built:
+
+- thanos
