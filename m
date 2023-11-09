@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "tu-maurice" <tu-maurice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] source combinators: extend, trace, cutAt, focusAt and more
-Date: Thu, 09 Nov 2023 00:10:34 +0000
-Message-ID: <112083.closed.1699488634@nixpkgs.nixlore.dev>
-In-Reply-To: <112083@nixpkgs.nixlore.dev>
-References: <112083@nixpkgs.nixlore.dev>
+Subject: Re: [20.09] linux >= 5.4.94: No USB devices after suspend
+Date: Thu, 09 Nov 2023 21:29:36 +0000
+Message-ID: <112060.closed.1699565376@nixpkgs.nixlore.dev>
+In-Reply-To: <112060@nixpkgs.nixlore.dev>
+References: <112060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112083
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112060
+X-GitHub-Login: tu-maurice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
