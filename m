@@ -1,15 +1,15 @@
-From: "tnias" <tnias@users.noreply.github.com>
+From: "edef1c" <edef1c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/postfix: add systemd hardening directives
-Date: Tue, 07 Nov 2023 22:10:43 +0000
-Message-ID: <255227.c1800270888@nixpkgs.nixlore.dev>
-In-Reply-To: <255227@nixpkgs.nixlore.dev>
-References: <255227@nixpkgs.nixlore.dev>
+Subject: Re: Package request: llm (the Simon Willison one)
+Date: Thu, 09 Nov 2023 15:28:16 +0000
+Message-ID: <255320.c1804047938@nixpkgs.nixlore.dev>
+In-Reply-To: <255320@nixpkgs.nixlore.dev>
+References: <255320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255227#issuecomment-1800270888
-X-GitHub-Login: tnias
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255320#issuecomment-1804047938
+X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I deployed it on my server and everything still seems to be working. :+1:
+For issue visibility/linking: this originates from simonw/llm#159.
