@@ -1,17 +1,18 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] preload: init at 0.6.4
-Date: Thu, 09 Nov 2023 08:26:09 +0000
-Message-ID: <260902.r1721955308@nixpkgs.nixlore.dev>
-In-Reply-To: <260902@nixpkgs.nixlore.dev>
-References: <260902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libossp-uuid: Fix build error on pkgsCross.mingw32
+Date: Thu, 09 Nov 2023 14:20:56 +0000
+Message-ID: <260806.r1722659006@nixpkgs.nixlore.dev>
+In-Reply-To: <260806@nixpkgs.nixlore.dev>
+References: <260806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260902#pullrequestreview-1721955308
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260806#pullrequestreview-1722659006
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+- [x] `pkgsCross.mingw32.libossp_uuid` builds successfully on x86_64-linux
+- [x] patch looks sensible
 
-Reviewed-by: jian-lin <jian-lin@users.noreply.github.com>
+I think this PR should target staging, since it rebuilds a lot of packages ([howto switch](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging)).
