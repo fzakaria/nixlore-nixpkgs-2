@@ -1,27 +1,29 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/28] GPU access in the sandbox
-Date: Thu, 09 Nov 2023 12:41:19 +0000
-Message-ID: <256230.rc1387946517@nixpkgs.nixlore.dev>
-In-Reply-To: <256230.rc1387818952@nixpkgs.nixlore.dev>
-References: <256230@nixpkgs.nixlore.dev> <256230.rc1387818952@nixpkgs.nixlore.dev>
+Date: Thu, 09 Nov 2023 13:12:52 +0000
+Message-ID: <256230.rc1387983148@nixpkgs.nixlore.dev>
+In-Reply-To: <256230.rc1387804986@nixpkgs.nixlore.dev>
+References: <256230@nixpkgs.nixlore.dev> <256230.rc1387804986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256230#discussion_r1387946517
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256230#discussion_r1387983148
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
-> @@ -225,6 +225,16 @@ stdenv.mkDerivation (finalAttrs: rec {
+> diff --git a/nixos/modules/programs/nix-required-mounts.nix b/nixos/modules/programs/nix-required-mounts.nix
+> @@ -0,0 +1,89 @@
 > [...]
->          done
->        '';
+> +    config.hardware.opengl.package
+> +  ] ++ config.hardware.opengl.extraPackages;
 > +
-> +      cudaAvailable = runCommand
-> +      "blender-cuda-available"
-> +      {
-> +        nativeBuildInputs = [ finalAttrs.finalPackage ];
-> +        requiredSystemFeatures = [ "cuda" ];
+> +  defaults = {
+> +    opengl.onFeatures = package.allowedPatterns.opengl.onFeatures;
+> +    opengl.paths = package.allowedPatterns.opengl.paths ++ driverPaths;
+> +    cuda.onFeatures = package.allowedPatterns.cuda.onFeatures;
+> +    cuda.paths = package.allowedPatterns.cuda.paths ++ driverPaths;
 
-But how does splicing treat passthru? I've no idea
+First time I saw this. Are there any instructions on how to run such a test? (I suppose I need more than just `nix-build -A nixosTests.<pkg>.tests`?)
+
+If this works as advertised, it sounds like we should get rid of the impureTests. Thanks for cc’ing me!
