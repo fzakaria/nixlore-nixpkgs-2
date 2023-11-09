@@ -1,28 +1,17 @@
-From: "Miepee" <Miepee@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] am2rlauncher: init at 2.3.0
-Date: Wed, 08 Nov 2023 19:05:25 +0000
-Message-ID: <253203.rc1387079744@nixpkgs.nixlore.dev>
-In-Reply-To: <253203.rc1387054836@nixpkgs.nixlore.dev>
-References: <253203@nixpkgs.nixlore.dev> <253203.rc1387054836@nixpkgs.nixlore.dev>
+Subject: Re: android-tools: adb: failed to check server version: protocol fault
+Date: Thu, 09 Nov 2023 09:53:14 +0000
+Message-ID: <253093.c1803505028@nixpkgs.nixlore.dev>
+In-Reply-To: <253093@nixpkgs.nixlore.dev>
+References: <253093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253203#discussion_r1387079744
-X-GitHub-Login: Miepee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253093#issuecomment-1803505028
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/am2r-launcher/default.nix b/pkgs/games/am2r-launcher/default.nix
-> @@ -0,0 +1,105 @@
-> [...]
-> +, busybox
-> +, openjdk
-> +, patchelf
-> +, fetchFromGitHub
-> +, glib-networking
-> +}:
-> +let
-> +  am2r-run = pkgsi686Linux.buildFHSEnv {
+@imincik I had the same issue with non-nix adb when I tried to connect to ADB inside a docker image remotely.
 
-Ah thanks for the explanation. 
-I did see the patch, and was wondering whether it makes sense to somehow get that into upstream. But considering that the nix-store is a very nix concept, it feels nicer having that as a patch.
+What fixed the issue (IIRC) was running `adb server -a` rather than `adb start-server -a`. Could you stop ADB and then run `ADB_TRACE=all adb server -a` and then `ADB_TRACE=all adb devices`?
