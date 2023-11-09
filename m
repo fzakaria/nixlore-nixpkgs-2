@@ -1,25 +1,27 @@
-From: "t4ccer" <t4ccer@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] coffeegrindsize: init at unstable-2021-04-20
-Date: Thu, 09 Nov 2023 00:31:02 +0000
-Message-ID: <257017.rc1387343161@nixpkgs.nixlore.dev>
-In-Reply-To: <257017.rc1378513547@nixpkgs.nixlore.dev>
-References: <257017@nixpkgs.nixlore.dev> <257017.rc1378513547@nixpkgs.nixlore.dev>
+Date: Thu, 09 Nov 2023 07:41:37 +0000
+Message-ID: <257017.rc1387598094@nixpkgs.nixlore.dev>
+In-Reply-To: <257017.r1721884436@nixpkgs.nixlore.dev>
+References: <257017@nixpkgs.nixlore.dev> <257017.r1721884436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257017#discussion_r1387343161
-X-GitHub-Login: t4ccer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257017#discussion_r1387598094
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/misc/coffeegrindsize/default.nix b/pkgs/applications/misc/coffeegrindsize/default.nix
-> @@ -0,0 +1,50 @@
-> +{ lib, python3, fetchFromGitHub }:
-> +let
-> +  python = python3.override {
-> +    # for tkinter support
-> +    x11Support = true;
-> +  };
-> +in
+> @@ -0,0 +1,45 @@
+> [...]
+> +
+> +  meta = with lib; {
+> +    description = "Detects the individual coffee grounds in a white-background picture to determine particle size distribution";
+> +    mainProgram = "coffeegrindsize";
+> +    homepage = "https://github.com/jgagneastro/coffeegrindsize";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ t4ccer ];
+> +    platforms = platforms.linux;
 
-Thanks for catching that! I was struggling a bit when packaging it to make the GUI work
+Does tkinter not run on Mac? Or is there some other reason for the platform limitation?
