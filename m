@@ -1,12 +1,12 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] mcontrolcenter: init at 0.4.1
-Date: Thu, 09 Nov 2023 14:44:56 +0000
-Message-ID: <251816.rc1388109772@nixpkgs.nixlore.dev>
+Date: Thu, 09 Nov 2023 14:45:04 +0000
+Message-ID: <251816.rc1388109947@nixpkgs.nixlore.dev>
 In-Reply-To: <251816.patch.78b494c6a154@nixpkgs.nixlore.dev>
 References: <251816@nixpkgs.nixlore.dev> <251816.patch.78b494c6a154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251816#discussion_r1388109772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251816#discussion_r1388109947
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,14 +15,16 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/os-specific/linux/mcontrolcenter/derivation.nix b/pkgs/os-specific/linux/mcontrolcenter/derivation.nix
 > @@ -0,0 +1,62 @@
 > [...]
-> +      comment = finalAttrs.meta.description;
-> +      desktopName = "MControlCenter";
-> +      categories = [ "System" ];
-> +    })
-> +  ];
 > +
 > +  buildInputs = [
 > +    pkgs.cmake
+> +    qtbase
+> +  ];
+> +
+> +  nativeBuildInputs = [
+> +    wrapQtAppsHook
 
 ```suggestion
+    cmake
+    wrapQtAppsHook
 ```
