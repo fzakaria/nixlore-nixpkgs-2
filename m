@@ -1,17 +1,29 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/28] GPU access in the sandbox
-Date: Thu, 09 Nov 2023 10:47:06 +0000
-Message-ID: <256230.c1803594313@nixpkgs.nixlore.dev>
-In-Reply-To: <256230@nixpkgs.nixlore.dev>
-References: <256230@nixpkgs.nixlore.dev>
+Date: Thu, 09 Nov 2023 10:49:09 +0000
+Message-ID: <256230.rc1387826488@nixpkgs.nixlore.dev>
+In-Reply-To: <256230.rc1387804986@nixpkgs.nixlore.dev>
+References: <256230@nixpkgs.nixlore.dev> <256230.rc1387804986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256230#issuecomment-1803594313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256230#discussion_r1387826488
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's definitely an overlap between this, `makeImpureTest`, and `__impureHostDeps` used on Darwin. All three are implemented in different layers: a pre-build-hook, a normal derivation + user interaction, and an actual special-case branch in Nix itself. There probably exists a solution that would address all three in a satisfying manner. Ideally, that solution would have to account for other possible implementations of Nix as well: so e.g. if we say pre-build-hooks are the way to go, then we need TVix to support pre-build-hooks and the extra-sandbox-paths command (well, whenever TVix implements builders). If we say that `__impureHostDeps` are to be treated by Nix specially, that also has to become a "standard" instead of an undocumented hack.
+> diff --git a/nixos/modules/programs/nix-required-mounts.nix b/nixos/modules/programs/nix-required-mounts.nix
+> @@ -0,0 +1,89 @@
+> [...]
+> +    config.hardware.opengl.package
+> +  ] ++ config.hardware.opengl.extraPackages;
+> +
+> +  defaults = {
+> +    opengl.onFeatures = package.allowedPatterns.opengl.onFeatures;
+> +    opengl.paths = package.allowedPatterns.opengl.paths ++ driverPaths;
+> +    cuda.onFeatures = package.allowedPatterns.cuda.onFeatures;
+> +    cuda.paths = package.allowedPatterns.cuda.paths ++ driverPaths;
 
-So let's keep it local for now and see how each works in the longer run. I think we can merge `__impureHostDeps` and `makeImpureTest` right away though (will require some patching either in Nix or in nixpkgs, to allow it outside darwin)
+CC @Flakebi as the maintainer of amdvlk test
+
+What do you think?
