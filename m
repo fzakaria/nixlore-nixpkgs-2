@@ -1,29 +1,15 @@
 From: "gracicot" <gracicot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] vcpkg: init at 2023.10.19
-Date: Thu, 09 Nov 2023 12:13:04 +0000
-Message-ID: <251465.rc1387916923@nixpkgs.nixlore.dev>
-In-Reply-To: <251465.rc1355378124@nixpkgs.nixlore.dev>
-References: <251465@nixpkgs.nixlore.dev> <251465.rc1355378124@nixpkgs.nixlore.dev>
+Date: Thu, 09 Nov 2023 22:12:25 +0000
+Message-ID: <251465.c1804763707@nixpkgs.nixlore.dev>
+In-Reply-To: <251465@nixpkgs.nixlore.dev>
+References: <251465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251465#discussion_r1387916923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251465#issuecomment-1804763707
 X-GitHub-Login: gracicot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/vcpkg/default.nix b/pkgs/development/tools/vcpkg/default.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +
-> +      VCPKG_ROOT="@out@/share/vcpkg" ${vcpkg-tool}/bin/vcpkg \
-> +        --x-downloads-root=$vcpkg_writable_path/downloads \
-> +        --x-buildtrees-root=$vcpkg_writable_path/buildtrees \
-> +        --x-packages-root=$vcpkg_writable_path/packages \
-> +        "$@"
-> +      '';
-> +    in ''
-
-Thanks for this one, I didn't know they had to be called explicitly. I don't see how to properly setup an install phase anywhere in the docs, the only thing I found in the manual is [this](https://nixos.org/manual/nixpkgs/stable/#ssec-install-phase), which tell very little information about how the install phase work and how to write one.
-
-I found the relevant information here: https://github.com/jtojnar/nixpkgs-hammering/blob/main/explanations/missing-phase-hooks.md
+It should be all good now. Note that vcpkg needs CMake 3.27 and only 3.26 is packaged as far as I can see. This will cause vcpkg to download a pre-compiled cmake. It works on macos, it works on Linux when nix packages are used outside of nixos, but I doubt it will work on nixos. I see that #261427 has been merged, but testing staging seems to be taking a lot of time (I'm 9 hours in getting it built)
