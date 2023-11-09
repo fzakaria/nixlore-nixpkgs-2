@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/modules/sway: Add cap_sys_nice by default
-Date: Wed, 08 Nov 2023 00:04:20 +0000
-Message-ID: <207842.closed.1699401860@nixpkgs.nixlore.dev>
-In-Reply-To: <207842@nixpkgs.nixlore.dev>
-References: <207842@nixpkgs.nixlore.dev>
+Subject: Re: debug symbols (`enableDebugging` and `separateDebugInfo`) broken on darwin
+Date: Thu, 09 Nov 2023 09:16:06 +0000
+Message-ID: <207816.c1803446666@nixpkgs.nixlore.dev>
+In-Reply-To: <207816@nixpkgs.nixlore.dev>
+References: <207816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207842
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207816#issuecomment-1803446666
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/single-cmakebuildtype-shared-between-derivation-and-dependency/35184/3
