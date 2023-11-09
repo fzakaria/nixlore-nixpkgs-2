@@ -1,13 +1,13 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/28] GPU access in the sandbox
-Date: Thu, 09 Nov 2023 11:10:54 +0000
-Message-ID: <256230.rc1387851449@nixpkgs.nixlore.dev>
+Date: Thu, 09 Nov 2023 11:13:57 +0000
+Message-ID: <256230.rc1387855131@nixpkgs.nixlore.dev>
 In-Reply-To: <256230.rc1387813316@nixpkgs.nixlore.dev>
 References: <256230@nixpkgs.nixlore.dev> <256230.rc1387813316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256230#discussion_r1387851449
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256230#discussion_r1387855131
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    (python.withPackages (_: [ torch ]))
 > +  ];
 
-> root
-
-Oh, there's a chance these could work. If we can expose devices to nix derivations, we could also try exposing them inside VMs inside Nix sandboxes using PCI passthrough, as Kiskae suggested. Then we could grant root inside the VM. It's unclear how bad the root access to /dev/nvidia* can be though
+That would be ideal, since we could just mock root in the VM and not actually have to give the nix builder real root access to the host.
