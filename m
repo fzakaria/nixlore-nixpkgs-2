@@ -1,17 +1,15 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/adguardhome: update config to match new schema, update package and fix update script
-Date: Thu, 09 Nov 2023 04:13:59 +0000
-Message-ID: <247828.r1721661614@nixpkgs.nixlore.dev>
-In-Reply-To: <247828@nixpkgs.nixlore.dev>
-References: <247828@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_jacktrip_1.5.3_=E2=86=92_1.10.1?=
+Date: Thu, 09 Nov 2023 17:15:04 +0000
+Message-ID: <247933.closed.1699550104@nixpkgs.nixlore.dev>
+In-Reply-To: <247933@nixpkgs.nixlore.dev>
+References: <247933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247828#pullrequestreview-1721661614
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247933
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>
+Closed.
