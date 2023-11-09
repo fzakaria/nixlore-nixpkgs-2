@@ -1,21 +1,17 @@
-From: "timgott" <timgott@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: New reproducibility NIX_CFLAGS_COMPILE breaks ccache caching
-Date: Mon, 03 Jul 2023 21:29:26 +0000
-Message-ID: <109033.c1619169666@nixpkgs.nixlore.dev>
-In-Reply-To: <109033@nixpkgs.nixlore.dev>
-References: <109033@nixpkgs.nixlore.dev>
+Subject: Re: Allowing NixOS VM's to be run on macOS
+Date: Thu, 09 Nov 2023 17:49:32 +0000
+Message-ID: <108984.c1804287776@nixpkgs.nixlore.dev>
+In-Reply-To: <108984@nixpkgs.nixlore.dev>
+References: <108984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109033#issuecomment-1619169666
-X-GitHub-Login: timgott
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108984#issuecomment-1804287776
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can also enable that flag with an environment variable similar to how you set `CCACHE_DIR` according to https://nixos.wiki/wiki/CCache, by adding
+Over in this podman issue, I see that virtiofs in MacOS doesn't bypass open file limits, which leads to unexpected behavoir in the guest OS: https://github.com/containers/podman/issues/16106
 
-```
-export CCACHE_SLOPPINESS=random_seed
-```
-
-in `extraConfig`
+I'm addressing the issue directly in podman, but I was hoping someone from this issue might have an opinion on if qemu should be bumping it's own ulimits up when it is acting as the virtiofs daemon?
