@@ -1,17 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "bew" <bew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] inkscape: 1.2.2 -> 1.3, lib2geom: 1.2.2 -> 1.3
-Date: Mon, 06 Nov 2023 13:58:18 +0000
-Message-ID: <245431.c1794884609@nixpkgs.nixlore.dev>
-In-Reply-To: <245431@nixpkgs.nixlore.dev>
-References: <245431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] stdenv: add `stdenv.isAvailable pkg`
+Date: Thu, 09 Nov 2023 06:54:27 +0000
+Message-ID: <245322.c1803258343@nixpkgs.nixlore.dev>
+In-Reply-To: <245322@nixpkgs.nixlore.dev>
+References: <245322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245431#issuecomment-1794884609
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245322#issuecomment-1803258343
+X-GitHub-Login: bew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Tested this build with `nix-shell -p "inkscape-with-extensions.override { inkscapeExtensions = [ inkscape-extensions.inkcut ]; }" --run inkscape`, creating a simple image and opening it in inkcut. Unfortunately there seems to be something broken with the way inkcut converts objects to paths, but that seems to be an inkscape/inkcut problem
-
-(created https://github.com/inkcut/inkcut/issues/374 for this problem)
+The PR is still in draft, what is missing before being ready for review?
