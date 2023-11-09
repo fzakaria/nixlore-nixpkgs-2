@@ -1,27 +1,17 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Build arbitrary Julia package environments in Nixpkgs
-Date: Thu, 09 Nov 2023 02:05:30 +0000
-Message-ID: <225513.rc1387398969@nixpkgs.nixlore.dev>
-In-Reply-To: <225513.patch.36bf6afd42e7@nixpkgs.nixlore.dev>
-References: <225513@nixpkgs.nixlore.dev> <225513.patch.36bf6afd42e7@nixpkgs.nixlore.dev>
+Date: Thu, 09 Nov 2023 02:29:55 +0000
+Message-ID: <225513.c1803066863@nixpkgs.nixlore.dev>
+In-Reply-To: <225513@nixpkgs.nixlore.dev>
+References: <225513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225513#discussion_r1387398969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225513#issuecomment-1803066863
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/julia-modules/python/extract_artifacts.py b/pkgs/development/julia-modules/python/extract_artifacts.py
-> @@ -0,0 +1,99 @@
-> [...]
-> +      other_libs = extra_libs.get(uuid, [])
-> +
-> +      fixup = f"""fixupPhase = let
-> +          libs = lib.concatMap (lib.mapAttrsToList (k: v: v.path))
-> +                               [{" ".join(["uuid-" + x for x in depends_on])}];
-> +          in ''
-> +            find $out -type f -executable -exec \
-> +              patchelf --set-rpath \$ORIGIN:\$ORIGIN/../lib:${{lib.makeLibraryPath (["$out" glibc] ++ libs ++ (with pkgs; [{" ".join(other_libs)}]))}} {{}} \;
+I'll try to submit a review soon, and I think this is a very interesting case! I must say though I don't think IFD has been allowed in nixpkgs before, so although this has already taken you a while, it might still take longer... Then there's also the matter of how much extra load is this on Hydra?
 
-Did you find it necessary for `$ORIGIN` and `$ORIGIN/../lib` to have take precedence over nixpkgs' glibc and libs? This, in particular, means that any vendored libraries potentially distributed with the package would be loaded first, even when there's one we've built from source
+One more thing about code-generation for now: do you think your `artifactsNix` could instead generate JSONs to be read read with `x: builtins.fromJSON (builtins.readFile x)`? Then you can have a single static .nix expression (=lsp and linting support) accepting an attrset with the name, and the hash, and information about the dependencies
