@@ -1,27 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "i-am-logger" <i-am-logger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] treewide: expunge functions from platforms
-Date: Tue, 07 Nov 2023 01:43:43 +0000
-Message-ID: <238331.rc1384244839@nixpkgs.nixlore.dev>
-In-Reply-To: <238331.rc1383173498@nixpkgs.nixlore.dev>
-References: <238331@nixpkgs.nixlore.dev> <238331.rc1383173498@nixpkgs.nixlore.dev>
+Subject: Re: element-desktop-1.11.33 crashes on startup with Wayland
+Date: Thu, 09 Nov 2023 06:45:35 +0000
+Message-ID: <238416.c1803250916@nixpkgs.nixlore.dev>
+In-Reply-To: <238416@nixpkgs.nixlore.dev>
+References: <238416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238331#discussion_r1384244839
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238416#issuecomment-1803250916
+X-GitHub-Login: i-am-logger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/default.nix b/lib/systems/default.nix
-> @@ -1,9 +1,87 @@
-> [...]
-> +     else null;
->  
-> -rec {
->    doubles = import ./doubles.nix { inherit lib; };
-> +
->    parse = import ./parse.nix { inherit lib; };
-> +
-> +  # uncomment after 23.11 branch-off
+> > I've changed my override to explicitly use `electron_26` for building `element-desktop` (version 1.11.40 currently) and it seems to work fine. Still on amdgpu and wayland (sway). It does consistently segfault when quitting but that's not exactly a big issue.
+> 
+> FWIW, same experience here except on Hyprland instead of Sway.
 
-Alright, let me know if 1f7f6d396241c54829df4209c383a1aa2062c35a captures this intent correctly.
+same here
