@@ -1,15 +1,20 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] guilt: init at 0.37-rc1
-Date: Wed, 08 Nov 2023 17:44:14 +0000
-Message-ID: <250204.merged.1699465454@nixpkgs.nixlore.dev>
-In-Reply-To: <250204@nixpkgs.nixlore.dev>
-References: <250204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Update/fix several python packages
+Date: Thu, 09 Nov 2023 09:28:46 +0000
+Message-ID: <250349.c1803465538@nixpkgs.nixlore.dev>
+In-Reply-To: <250349@nixpkgs.nixlore.dev>
+References: <250349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250204
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250349#issuecomment-1803465538
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 64b6e49275f6388284379624eff747b369469355.
+> @GaetanLepage python3Packages.dalle-mini is still broken on master, can you elaborate why this PR not relevant anymore ?
+
+Yes, the problem is that this PR was a mess (it included at first a lot of packages).
+
+I made a separate PR to address `dalle-mini`: #266430
+I am also investigating the problem with `distrax`.
