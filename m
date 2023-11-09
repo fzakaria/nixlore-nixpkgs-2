@@ -1,15 +1,18 @@
-From: "dr460nf1r3" <dr460nf1r3@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] appmenu-gtk-module: init at 0.7.6
-Date: Thu, 24 Aug 2023 11:51:03 +0000
-Message-ID: <95412.c1691531854@nixpkgs.nixlore.dev>
-In-Reply-To: <95412@nixpkgs.nixlore.dev>
-References: <95412@nixpkgs.nixlore.dev>
+Subject: Re: Packaging Request: Veloren
+Date: Thu, 09 Nov 2023 08:23:26 +0000
+Message-ID: <95226.c1803357801@nixpkgs.nixlore.dev>
+In-Reply-To: <95226@nixpkgs.nixlore.dev>
+References: <95226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95412#issuecomment-1691531854
-X-GitHub-Login: dr460nf1r3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95226#issuecomment-1803357801
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure, this one adds it. But it's on Chaotic Nyx and not Nixpkgs itself, therefore I don't understand why it "replaces" this PR.
+I'm not too keen on using a launcher that fetches random binaries from the internet.
+The flake provided by upstream is also broken (it has been for a [while](https://gitlab.com/veloren/veloren/-/issues/1418)).
+
+I would appreciate a proper package in Nixpkgs, maybe with the assets split out if that's a concern.
