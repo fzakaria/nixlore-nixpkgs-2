@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "renhiyama" <renhiyama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Darwin doesn't support separateDebugInfo (a fact which is also undocumented)
-Date: Thu, 09 Nov 2023 09:16:05 +0000
-Message-ID: <203380.c1803446638@nixpkgs.nixlore.dev>
-In-Reply-To: <203380@nixpkgs.nixlore.dev>
-References: <203380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bun-baseline: init at 0.7.0
+Date: Thu, 09 Nov 2023 14:02:05 +0000
+Message-ID: <203379.c1803889675@nixpkgs.nixlore.dev>
+In-Reply-To: <203379@nixpkgs.nixlore.dev>
+References: <203379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/203380#issuecomment-1803446638
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203379#issuecomment-1803889675
+X-GitHub-Login: renhiyama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/single-cmakebuildtype-shared-between-derivation-and-dependency/35184/3
+Any update on this? I really need bun natively on my old pc 😅
