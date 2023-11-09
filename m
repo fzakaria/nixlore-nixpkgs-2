@@ -1,17 +1,17 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] media-types: init at 10.1.0
-Date: Tue, 31 Oct 2023 14:25:02 +0000
-Message-ID: <203433.c1787324802@nixpkgs.nixlore.dev>
-In-Reply-To: <203433@nixpkgs.nixlore.dev>
-References: <203433@nixpkgs.nixlore.dev>
+Subject: Re: Darwin doesn't support separateDebugInfo (a fact which is also undocumented)
+Date: Thu, 09 Nov 2023 09:16:05 +0000
+Message-ID: <203380.c1803446638@nixpkgs.nixlore.dev>
+In-Reply-To: <203380@nixpkgs.nixlore.dev>
+References: <203380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203433#issuecomment-1787324802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/203380#issuecomment-1803446638
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2851
+https://discourse.nixos.org/t/single-cmakebuildtype-shared-between-derivation-and-dependency/35184/3
