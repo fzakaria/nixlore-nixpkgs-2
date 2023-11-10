@@ -1,15 +1,15 @@
-From: "Zahrun" <Zahrun@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systray-x: init at 0.9.2
-Date: Wed, 08 Nov 2023 02:46:45 +0000
-Message-ID: <224691.closed.1699411605@nixpkgs.nixlore.dev>
-In-Reply-To: <224691@nixpkgs.nixlore.dev>
-References: <224691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Kafka: Settings and KRaft support
+Date: Fri, 10 Nov 2023 07:02:57 +0000
+Message-ID: <224611.c1805205202@nixpkgs.nixlore.dev>
+In-Reply-To: <224611@nixpkgs.nixlore.dev>
+References: <224611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224691
-X-GitHub-Login: Zahrun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224611#issuecomment-1805205202
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Gente re-ping. Would love to get approval and get this in before the window closes. C:
