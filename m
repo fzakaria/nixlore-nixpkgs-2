@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitea: allow setuid/setgid syscalls
-Date: Thu, 13 Jul 2023 14:54:06 +0000
-Message-ID: <103910.closed.1689260046@nixpkgs.nixlore.dev>
-In-Reply-To: <103910@nixpkgs.nixlore.dev>
-References: <103910@nixpkgs.nixlore.dev>
+Subject: Re: cyclone-scheme: include binutils and libck
+Date: Fri, 10 Nov 2023 15:26:23 +0000
+Message-ID: <103700.c1805939345@nixpkgs.nixlore.dev>
+In-Reply-To: <103700@nixpkgs.nixlore.dev>
+References: <103700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103910
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103700#issuecomment-1805939345
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Re-commenting. Have not had the time or interest to look into this. May need to find another maintainer for the package.
