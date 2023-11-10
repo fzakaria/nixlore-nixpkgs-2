@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] update tree-sitter grammars and add tree-sitter-racket
-Date: Sun, 01 Oct 2023 21:24:51 +0000
-Message-ID: <193382.closed.1696195491@nixpkgs.nixlore.dev>
-In-Reply-To: <193382@nixpkgs.nixlore.dev>
-References: <193382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freefont_ttf: fix build
+Date: Fri, 10 Nov 2023 17:05:39 +0000
+Message-ID: <193420.c1806096683@nixpkgs.nixlore.dev>
+In-Reply-To: <193420@nixpkgs.nixlore.dev>
+References: <193420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193382
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193420#issuecomment-1806096683
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+has been fixed
