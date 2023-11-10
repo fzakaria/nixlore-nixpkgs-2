@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wasilibc: add flag for thread support; add extra test case
-Date: Wed, 08 Nov 2023 15:14:39 +0000
-Message-ID: <241739.c1802092830@nixpkgs.nixlore.dev>
-In-Reply-To: <241739@nixpkgs.nixlore.dev>
-References: <241739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] vscode-extensions.vadimcn.vscode-lldb: Fix python script pathname error
+Date: Fri, 10 Nov 2023 20:03:10 +0000
+Message-ID: <241599.merged.1699646590@nixpkgs.nixlore.dev>
+In-Reply-To: <241599@nixpkgs.nixlore.dev>
+References: <241599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241739#issuecomment-1802092830
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241599
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wasilibc 20 is currently on staging-next
+Merged into release-23.05 as 1d55765508b8316798429875712dc1ef5e62a2fa.
