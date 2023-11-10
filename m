@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gtimelog: unstable-2020-05-16 -> unstable-2023-10-05 & cleanup
-Date: Thu, 09 Nov 2023 13:59:13 +0000
-Message-ID: <259395.c1803884068@nixpkgs.nixlore.dev>
-In-Reply-To: <259395@nixpkgs.nixlore.dev>
-References: <259395@nixpkgs.nixlore.dev>
+Subject: Re: curl: 8.4.0 tracking issue (CVE-2023-38545, CVE-2023-38546)
+Date: Fri, 10 Nov 2023 23:50:03 +0000
+Message-ID: <259385.c1806571289@nixpkgs.nixlore.dev>
+In-Reply-To: <259385@nixpkgs.nixlore.dev>
+References: <259385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259395#issuecomment-1803884068
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259385#issuecomment-1806571289
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1215
+The fix has landed in all released.
