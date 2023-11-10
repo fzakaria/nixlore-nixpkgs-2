@@ -1,27 +1,47 @@
 From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] wordlists: init
-Date: Fri, 10 Nov 2023 22:44:20 +0000
-Message-ID: <260240.rc1389992451@nixpkgs.nixlore.dev>
-In-Reply-To: <260240.rc1375483566@nixpkgs.nixlore.dev>
-References: <260240@nixpkgs.nixlore.dev> <260240.rc1375483566@nixpkgs.nixlore.dev>
+Date: Fri, 10 Nov 2023 23:14:35 +0000
+Message-ID: <260240.c1806549915@nixpkgs.nixlore.dev>
+In-Reply-To: <260240@nixpkgs.nixlore.dev>
+References: <260240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260240#discussion_r1389992451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260240#issuecomment-1806549915
 X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wo/wordlists/package.nix b/pkgs/by-name/wo/wordlists/package.nix
-> @@ -0,0 +1,70 @@
-> [...]
-> +    nmap
-> +    rockyou
-> +    seclists
-> +    wfuzz
-> +  ]
-> +}:
-> +
-> +symlinkJoin rec {
+Result of `nixpkgs-review pr 260240` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I think the current code is good enough and we can refactor/make it better at a later point. The binaries could be extracted to a let statement, but that would just be internal refactoring in the derivation. There would be no point in putting the scripts into the global package namespace anyway since their usecase would be very limited.
+  29 packages built:
+
+- asn
+- checkSSLCert
+- crowbar
+- crowbar.dist
+- das
+- das.dist
+- gnome.gnome-nettool
+- home-assistant-component-tests.nmap_tracker
+- librenms
+- nmap
+- nmapsi4
+- python310Packages.netmap
+- python310Packages.netmap.dist
+- python310Packages.python-nmap
+- python310Packages.python-nmap.dist
+- python310Packages.wfuzz
+- python310Packages.wfuzz.dist
+- python311Packages.netmap
+- python311Packages.netmap.dist
+- python311Packages.python-nmap
+- python311Packages.python-nmap.dist
+- wfuzz (python311Packages.wfuzz)
+- wfuzz.dist (python311Packages.wfuzz.dist)
+- rmount
+- rockyou
+- rustscan
+- seclists
+- unimap
+- wordlists
