@@ -1,15 +1,15 @@
-From: "hacker1024" <hacker1024@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] GitKraken: 9.5.1 -> 9.6.0
-Date: Fri, 10 Nov 2023 03:13:51 +0000
-Message-ID: <243247.closed.1699586031@nixpkgs.nixlore.dev>
-In-Reply-To: <243247@nixpkgs.nixlore.dev>
-References: <243247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pineflash: init at 0.5.4
+Date: Fri, 10 Nov 2023 14:23:22 +0000
+Message-ID: <243312.c1805830872@nixpkgs.nixlore.dev>
+In-Reply-To: <243312@nixpkgs.nixlore.dev>
+References: <243312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243247
-X-GitHub-Login: hacker1024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243312#issuecomment-1805830872
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Thanks for the review and the ping, I'll try to work on it this weekend :D
