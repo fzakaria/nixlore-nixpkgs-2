@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] houdini: improve packaging
-Date: Fri, 10 Nov 2023 13:09:31 +0000
-Message-ID: <256685.c1805701078@nixpkgs.nixlore.dev>
-In-Reply-To: <256685@nixpkgs.nixlore.dev>
-References: <256685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/python: use python3Packages instead of python3.pkgs
+Date: Fri, 10 Nov 2023 18:24:34 +0000
+Message-ID: <256816.c1806209840@nixpkgs.nixlore.dev>
+In-Reply-To: <256816@nixpkgs.nixlore.dev>
+References: <256816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256685#issuecomment-1805701078
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256816#issuecomment-1806209840
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2903
+Merging because it's an improvement.
