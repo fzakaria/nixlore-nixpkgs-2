@@ -1,17 +1,19 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Normalize python-modules attribute names and pnames
-Date: Fri, 10 Nov 2023 17:59:26 +0000
-Message-ID: <245383.c1806179453@nixpkgs.nixlore.dev>
+Date: Fri, 10 Nov 2023 18:38:31 +0000
+Message-ID: <245383.c1806238046@nixpkgs.nixlore.dev>
 In-Reply-To: <245383@nixpkgs.nixlore.dev>
 References: <245383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245383#issuecomment-1806179453
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245383#issuecomment-1806238046
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there more context available to the name normalization reasoning?
+We follow [PEP 503 normalization rules](https://peps.python.org/pep-0503/#normalized-names), according to our [python contributing guidelines](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#contributing-guidelines-contributing-guidelines).
 
-As a user, the 1:1 mapping between pypi packages and nixpkgs package name is quite convenient. It allows me to copy-paste things around.
+> Attribute names in python-packages.nix as well as pnames should match the library's name on PyPI, but be normalized according to [PEP 0503](https://www.python.org/dev/peps/pep-0503/#normalized-names). This means that characters should be converted to lowercase and . and _ should be replaced by a single - (foo-bar-baz instead of Foo__Bar.baz). If necessary, pname has to be given a different value within fetchPypi.
+
+Originated in https://github.com/NixOS/nixpkgs/pull/45822
