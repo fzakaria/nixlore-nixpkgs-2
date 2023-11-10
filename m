@@ -1,15 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: pass nixpkgs-revision instead of nixpkgs
-Date: Sun, 22 Oct 2023 07:38:51 +0000
-Message-ID: <226061.closed.1697960331@nixpkgs.nixlore.dev>
-In-Reply-To: <226061@nixpkgs.nixlore.dev>
-References: <226061@nixpkgs.nixlore.dev>
+Subject: Re: podman: container dns not resolving
+Date: Fri, 10 Nov 2023 13:18:41 +0000
+Message-ID: <226365.c1805713342@nixpkgs.nixlore.dev>
+In-Reply-To: <226365@nixpkgs.nixlore.dev>
+References: <226365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226061
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226365#issuecomment-1805713342
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> Is there anyway to pin it down or target interfaces that start with podman or something?
+
+```nix
+networking.firewall.interfaces."podman-+".allowedUDPPorts = [ 53 ];
+```
