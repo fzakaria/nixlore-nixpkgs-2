@@ -1,15 +1,15 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvirt: 9.7.0 -> 9.8.0
-Date: Thu, 09 Nov 2023 16:28:52 +0000
-Message-ID: <260313.closed.1699547332@nixpkgs.nixlore.dev>
-In-Reply-To: <260313@nixpkgs.nixlore.dev>
-References: <260313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fwupd: remove unused dependencies
+Date: Fri, 10 Nov 2023 12:48:47 +0000
+Message-ID: <260092.c1805674910@nixpkgs.nixlore.dev>
+In-Reply-To: <260092@nixpkgs.nixlore.dev>
+References: <260092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260313
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260092#issuecomment-1805674910
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Why hasn't this been merged yet? cc @AndersonTorres
