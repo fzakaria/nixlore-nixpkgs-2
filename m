@@ -1,20 +1,31 @@
-From: "RaySlash" <RaySlash@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] hid-tmff2: init at v0.81
-Date: Fri, 10 Nov 2023 07:40:32 +0000
-Message-ID: <257386.c1805240721@nixpkgs.nixlore.dev>
-In-Reply-To: <257386@nixpkgs.nixlore.dev>
-References: <257386@nixpkgs.nixlore.dev>
+Date: Fri, 10 Nov 2023 09:50:01 +0000
+Message-ID: <257386.rc1389174636@nixpkgs.nixlore.dev>
+In-Reply-To: <257386.patch.546fc20314e7@nixpkgs.nixlore.dev>
+References: <257386@nixpkgs.nixlore.dev> <257386.patch.546fc20314e7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257386#issuecomment-1805240721
-X-GitHub-Login: RaySlash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257386#discussion_r1389174636
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey,
+> diff --git a/pkgs/os-specific/linux/hid-tmff2/default.nix b/pkgs/os-specific/linux/hid-tmff2/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +  pname = "hid-tmff2";
+> +  version = "v0.81";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "Kimplul";
+> +    repo = "hid-tmff2";
+> +    rev = "ca168637fbfb085ebc9ade0c47fa0653dac5d25b";
+> +    hash = "sha256-7AlBxFUqw0nFl9f03WWDhUQsd1RCdtvcUeVWfcO9J8Q=";
 
-- The comment above `fetchSubmodules`[[hid-tmff2/default.nix#L12]](https://github.com/RaySlash/nixpkgs/blob/0fdce2de590b9bbf6bf079e5c76998f296dea7a2/pkgs/os-specific/linux/hid-tmff2/default.nix#L12) have been updated to reflect on `hid-tminit`
-- The driver version is now updated as the maintainer agreed on a versioning system as well. The version is updated to currently `v0.81` as per it reflects [here](https://github.com/Kimplul/hid-tmff2/blob/ca168637fbfb085ebc9ade0c47fa0653dac5d25b/dkms/dkms-install.sh#L12).
-
-Sorry for the force-pushes. I had messed up previously with merging from master which is now resolved. Let me know if you would like to see this as a new PR in case this doesn't meet the requirements.
+```
+error: hash mismatch in fixed-output derivation '/nix/store/l58rmv4nv7wd27fx1hnqaq42zkl3km6l-source.drv':
+         specified: sha256-7AlBxFUqw0nFl9f03WWDhUQsd1RCdtvcUeVWfcO9J8Q=
+            got:    sha256-Nm5m5xjwJGy+ia4nTkvPZynIxUj6MVGGbSNmIcIpziM=
+```
