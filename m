@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "de11n" <de11n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] sigrok and friends: Update to nightly
-Date: Thu, 09 Nov 2023 13:59:12 +0000
-Message-ID: <259629.c1803884039@nixpkgs.nixlore.dev>
-In-Reply-To: <259629@nixpkgs.nixlore.dev>
-References: <259629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchgit: use $NIX_BUILD_TOP instead of hardcoding /build/
+Date: Fri, 10 Nov 2023 17:39:38 +0000
+Message-ID: <259620.c1806152682@nixpkgs.nixlore.dev>
+In-Reply-To: <259620@nixpkgs.nixlore.dev>
+References: <259620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259629#issuecomment-1803884039
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259620#issuecomment-1806152682
+X-GitHub-Login: de11n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1215
+When running `nix-prefetch-git` as a script, `$NIX_BUILD_TOP` is (usually) unset, causing this to symlink `/.netrc` into the temporary HOME. We need a way for the stand-alone script version of `nix-prefetch-git` to work with standard netrc locations.
