@@ -1,17 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coffeegrindsize: init at unstable-2021-04-20
-Date: Thu, 09 Nov 2023 07:59:36 +0000
-Message-ID: <257017.r1721913459@nixpkgs.nixlore.dev>
-In-Reply-To: <257017@nixpkgs.nixlore.dev>
-References: <257017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] houdini: improve packaging
+Date: Fri, 10 Nov 2023 13:09:31 +0000
+Message-ID: <256685.c1805701078@nixpkgs.nixlore.dev>
+In-Reply-To: <256685@nixpkgs.nixlore.dev>
+References: <256685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257017#pullrequestreview-1721913459
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256685#issuecomment-1805701078
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2903
