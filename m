@@ -1,27 +1,20 @@
-From: "brittonr" <brittonr@users.noreply.github.com>
+From: "RaySlash" <RaySlash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pulumiPackages.pulumi-aws: init at 6.55.0
-Date: Fri, 10 Nov 2023 01:08:00 +0000
-Message-ID: <257329.c1804918171@nixpkgs.nixlore.dev>
-In-Reply-To: <257329@nixpkgs.nixlore.dev>
-References: <257329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hid-tmff2: init at v0.81
+Date: Fri, 10 Nov 2023 07:40:32 +0000
+Message-ID: <257386.c1805240721@nixpkgs.nixlore.dev>
+In-Reply-To: <257386@nixpkgs.nixlore.dev>
+References: <257386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257329#issuecomment-1804918171
-X-GitHub-Login: brittonr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257386#issuecomment-1805240721
+X-GitHub-Login: RaySlash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tie after I had this working initially,  I'm now running into this error. Any idea why I would be getting this? I looked into it and I can't find a change in that repo that would cause the change necessarily, but I'm not very familiar with Go.
-My repo that I'm pulling from is [here](https://github.com/BrittonR/nixpkgs)
-```       last 10 log lines:
-       > go: downloading github.com/hashicorp/go-secure-stdlib/mlock v0.1.2
-       > go: downloading github.com/armon/go-metrics v0.4.0
-       > go: downloading github.com/hashicorp/golang-lru v0.5.4
-       > go: downloading github.com/golang/snappy v0.0.4
-       > go: downloading github.com/pierrec/lz4 v2.6.1+incompatible
-       > go: downloading github.com/ryanuber/go-glob v1.0.0
-       > go: downloading github.com/hashicorp/go-immutable-radix v1.3.1
-       > go: github.com/pulumi/pulumi-aws/provider/v6 imports
-       >       github.com/hashicorp/terraform-provider-aws/shim: no required module provides package github.com/hashicorp/terraform-provider-aws/shim; to add it:
-       >     go get github.com/hashicorp/terraform-provider-aws/shim ```
+Hey,
+
+- The comment above `fetchSubmodules`[[hid-tmff2/default.nix#L12]](https://github.com/RaySlash/nixpkgs/blob/0fdce2de590b9bbf6bf079e5c76998f296dea7a2/pkgs/os-specific/linux/hid-tmff2/default.nix#L12) have been updated to reflect on `hid-tminit`
+- The driver version is now updated as the maintainer agreed on a versioning system as well. The version is updated to currently `v0.81` as per it reflects [here](https://github.com/Kimplul/hid-tmff2/blob/ca168637fbfb085ebc9ade0c47fa0653dac5d25b/dkms/dkms-install.sh#L12).
+
+Sorry for the force-pushes. I had messed up previously with merging from master which is now resolved. Let me know if you would like to see this as a new PR in case this doesn't meet the requirements.
