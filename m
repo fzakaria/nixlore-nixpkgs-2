@@ -1,19 +1,18 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "jceb" <jceb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pillow: clean up darwin-only patch
-Date: Thu, 09 Nov 2023 15:08:16 +0000
-Message-ID: <251699.r1722772344@nixpkgs.nixlore.dev>
-In-Reply-To: <251699@nixpkgs.nixlore.dev>
-References: <251699@nixpkgs.nixlore.dev>
+Subject: Re: streamLayeredImage fail with tar creation error in GitHub Action
+Date: Fri, 10 Nov 2023 07:42:57 +0000
+Message-ID: <251995.c1805243144@nixpkgs.nixlore.dev>
+In-Reply-To: <251995@nixpkgs.nixlore.dev>
+References: <251995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251699#pullrequestreview-1722772344
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251995#issuecomment-1805243144
+X-GitHub-Login: jceb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I also ran into the issue and found out two things:
 
-- [x] https://github.com/python-pillow/Pillow/blob/main/setup.py no longer contains `/Library/Frameworks`
-
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+1. When I switch to `github:nixos/nixpkgs/nixos-23.05` (from `github:nixos/nixpkgs/nixos-unstable` ) it works.
+2. The behavior is triggered by `enableFakechroot = true;`. When I set it to `false` the build works without issues.
