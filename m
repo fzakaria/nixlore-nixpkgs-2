@@ -1,15 +1,15 @@
 From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] gfal2: init at 2.22.2; gfal2-python: init at 1.12.2; gfal2-util: init at 1.8.1
-Date: Fri, 10 Nov 2023 19:18:04 +0000
-Message-ID: <200100.c1806305495@nixpkgs.nixlore.dev>
+Date: Fri, 10 Nov 2023 19:20:20 +0000
+Message-ID: <200100.c1806309331@nixpkgs.nixlore.dev>
 In-Reply-To: <200100@nixpkgs.nixlore.dev>
 References: <200100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200100#issuecomment-1806305495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200100#issuecomment-1806309331
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python310Packages.gfal2-python
+@ofborg build python311Packages.gfal2-python
