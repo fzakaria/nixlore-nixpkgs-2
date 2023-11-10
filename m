@@ -1,22 +1,15 @@
-From: "augustebaum" <augustebaum@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Problems running pip for python 3.10
-Date: Tue, 31 Oct 2023 11:07:03 +0000
-Message-ID: <222093.c1786997682@nixpkgs.nixlore.dev>
-In-Reply-To: <222093@nixpkgs.nixlore.dev>
-References: <222093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-haystack: fix build
+Date: Fri, 10 Nov 2023 15:20:15 +0000
+Message-ID: <222404.c1805926015@nixpkgs.nixlore.dev>
+In-Reply-To: <222404@nixpkgs.nixlore.dev>
+References: <222404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222093#issuecomment-1786997682
-X-GitHub-Login: augustebaum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222404#issuecomment-1805926015
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to https://github.com/NixOS/nixpkgs/issues/198059 this might be solved by using a newer version of `pip`, which can be achieved by using a more up-to-date version of nixpkgs:
-```ini
-# In .replit
-run = "python askit.py"
-
-[nix]
-channel = "stable-23_05"
-```
+Tests were disabled in https://github.com/nixos/nixpkgs/commit/7a56f3863fad43458141dbafff68679a056ad561, however the change to pytestCheckHook and re-enabling at least some tests would still be welcome.
