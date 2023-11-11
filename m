@@ -1,24 +1,19 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] input-remapper: 1.5.0 -> 2.0.1
-Date: Sat, 11 Nov 2023 08:39:57 +0000
-Message-ID: <249777.rc1390179002@nixpkgs.nixlore.dev>
-In-Reply-To: <249777.rc1390174254@nixpkgs.nixlore.dev>
-References: <249777@nixpkgs.nixlore.dev> <249777.rc1390174254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xapian, xapian-omega, python3Packages.xapian: 1.4.22 -> 1.4.24
+Date: Sat, 11 Nov 2023 10:33:22 +0000
+Message-ID: <249589.r1726033070@nixpkgs.nixlore.dev>
+In-Reply-To: <249589@nixpkgs.nixlore.dev>
+References: <249589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249777#discussion_r1390179002
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249589#pullrequestreview-1726033070
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -9428,7 +9428,8 @@ with pkgs;
->  
->    innoextract = callPackage ../tools/archivers/innoextract { };
->  
-> -  input-remapper = python3Packages.callPackage ../tools/inputmethods/input-remapper { };
-> +  #python310 as pydbus does not build on 3.11
-> +  input-remapper = python310Packages.callPackage ../tools/inputmethods/input-remapper { };
+Approved.
 
-oh nice
+Diff LGTM.
+
+Reviewed-by: alyssais <alyssais@users.noreply.github.com>
