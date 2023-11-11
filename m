@@ -1,19 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python-language-server packaging issues
-Date: Thu, 09 Nov 2023 10:35:30 +0000
-Message-ID: <229337.c1803576692@nixpkgs.nixlore.dev>
-In-Reply-To: <229337@nixpkgs.nixlore.dev>
-References: <229337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] qutebrowser: vulkan support, et al.
+Date: Sat, 11 Nov 2023 17:12:42 +0000
+Message-ID: <229149.c1806868492@nixpkgs.nixlore.dev>
+In-Reply-To: <229149@nixpkgs.nixlore.dev>
+References: <229149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229337#issuecomment-1803576692
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229149#issuecomment-1806868492
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Tangential question: has anyone managed to get nvim-lspconfig + `python3Packages.ruff-lsp` to work? I'm trying `signatureHelp` and it keeps saying it's not supported
-
-I remember making it work yes. However, I know use the `ruff` plugin of `python-lsp-server`.
-
-More generally, [here is what we have implemented](https://github.com/nix-community/nixvim/blob/6b93c8fa6db999320d53f13e0ebd555e33f86577/plugins/lsp/language-servers/pylsp.nix#L501-L636) in [nixvim](https://github.com/nix-community/nixvim) to get around this plugin problem.
+Perhaps we can create a wrapped derivation and an unwrapped derivation? Then the wrapped derivation could be configurable... Ping me for a review if you want to implement this.
