@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pam: bind Linux-PAM locales from pam-specific folder
-Date: Sat, 11 Nov 2023 09:58:46 +0000
-Message-ID: <249487.c1806769606@nixpkgs.nixlore.dev>
-In-Reply-To: <249487@nixpkgs.nixlore.dev>
-References: <249487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Seafile 10
+Date: Sat, 11 Nov 2023 15:05:32 +0000
+Message-ID: <249523.c1806839174@nixpkgs.nixlore.dev>
+In-Reply-To: <249523@nixpkgs.nixlore.dev>
+References: <249523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249487#issuecomment-1806769606
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249523#issuecomment-1806839174
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yu-re-ka reported that this change broke `swaylock` user validation. Reporoducible on real `NixOS` and on `nixosTests.sway` test. Caused by `autoreconfHook269` clobber of `suid-wrapper-path.patch` (patches generated `Makefile.in`). Proposed the fix as: https://github.com/NixOS/nixpkgs/pull/266828
+Doesn't this also fail with the `TypeError: Signal.__init__() got an unexpected keyword argument 'providing_args'` error? I don't know how useful this change is on it's own as long as either that issue is not fixed or it is updated to the (currently unreleased seafile 11)
