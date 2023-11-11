@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/hedgedoc: StateDirectory= path is absolute, ignoring
-Date: Mon, 06 Nov 2023 07:50:14 +0000
-Message-ID: <198250.closed.1699257014@nixpkgs.nixlore.dev>
-In-Reply-To: <198250@nixpkgs.nixlore.dev>
-References: <198250@nixpkgs.nixlore.dev>
+Subject: Re: Upgade request: portmod: 2.1.0 -> 2.4.2
+Date: Sat, 11 Nov 2023 15:52:35 +0000
+Message-ID: <198109.c1806850130@nixpkgs.nixlore.dev>
+In-Reply-To: <198109@nixpkgs.nixlore.dev>
+References: <198109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198250
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198109#issuecomment-1806850130
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+updated in https://github.com/NixOS/nixpkgs/commit/00ee658dfbcaac61a80a0b7ba1bb33d5b5caca44
