@@ -1,15 +1,16 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensnitch-ui: Add wayland support
-Date: Fri, 10 Nov 2023 09:40:43 +0000
-Message-ID: <242271.merged.1699609243@nixpkgs.nixlore.dev>
-In-Reply-To: <242271@nixpkgs.nixlore.dev>
-References: <242271@nixpkgs.nixlore.dev>
+Subject: Re: llvmPackages_rocm.llvm explore splitting the output
+Date: Sat, 11 Nov 2023 05:18:33 +0000
+Message-ID: <242401.c1806694121@nixpkgs.nixlore.dev>
+In-Reply-To: <242401@nixpkgs.nixlore.dev>
+References: <242401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242271
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242401#issuecomment-1806694121
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 483c8a1481d2bb1093b59d5a1542058008293a3c.
+I've been working on splitting outputs for ``rocm-llvm``, but overall it's buggy and frankly not worth the effort to me.
+I'm not against someone else working on a proper ``rocm-llvm`` split, but it's gonna be very difficult, as I've experienced.
