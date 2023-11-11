@@ -1,15 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_vlang_weekly.2022.20_=E2=86=92_0.3.3?=
-Date: Sat, 11 Nov 2023 16:07:46 +0000
-Message-ID: <216764.closed.1699718866@nixpkgs.nixlore.dev>
-In-Reply-To: <216764@nixpkgs.nixlore.dev>
-References: <216764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] supercronic: init at 0.2.27
+Date: Sat, 11 Nov 2023 17:21:37 +0000
+Message-ID: <216746.r1726090112@nixpkgs.nixlore.dev>
+In-Reply-To: <216746@nixpkgs.nixlore.dev>
+References: <216746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216764
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216746#pullrequestreview-1726090112
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
