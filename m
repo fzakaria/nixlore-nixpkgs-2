@@ -1,24 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Cryolitia" <Cryolitia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] {libsForQt5.qzxing,qt6Packages.qzxing}: init at 3.3.0
-Date: Thu, 09 Nov 2023 14:26:46 +0000
-Message-ID: <260886.r1722672273@nixpkgs.nixlore.dev>
-In-Reply-To: <260886@nixpkgs.nixlore.dev>
-References: <260886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] onnxruntime: add CUDA support
+Date: Sat, 11 Nov 2023 04:09:36 +0000
+Message-ID: <260745.rc1390117226@nixpkgs.nixlore.dev>
+In-Reply-To: <260745.rc1370913884@nixpkgs.nixlore.dev>
+References: <260745@nixpkgs.nixlore.dev> <260745.rc1370913884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260886#pullrequestreview-1722672273
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260745#discussion_r1390117226
+X-GitHub-Login: Cryolitia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/onnxruntime/nvcc-gsl.patch b/pkgs/development/libraries/onnxruntime/nvcc-gsl.patch
+> @@ -0,0 +1,32 @@
+> [...]
+> + endif()
+> +
+> +-if(onnxruntime_USE_CUDA)
+> +-  FetchContent_Declare(
+> +-    GSL
+> +-    URL ${DEP_URL_microsoft_gsl}
+> +-    URL_HASH SHA1=${DEP_SHA1_microsoft_gsl}
+> +-    PATCH_COMMAND ${Patch_EXECUTABLE} --binary --ignore-whitespace -p1 < ${PROJECT_SOURCE_DIR}/patches/gsl/1064.patch
 
-Result of `nixpkgs-review pr 260886` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- libsForQt5.qzxing (plasma5Packages.qzxing)
-- qt6Packages.qzxing
-
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+fixed in https://github.com/microsoft/onnxruntime/commit/87744e55faa8c7570d17f29f54f2ffdb8b702d04
