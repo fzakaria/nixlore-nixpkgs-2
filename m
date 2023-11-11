@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lomiri.lomiri-schemas: init at 0.1.3
-Date: Sat, 04 Nov 2023 10:35:54 +0000
-Message-ID: <245904.c1793407466@nixpkgs.nixlore.dev>
-In-Reply-To: <245904@nixpkgs.nixlore.dev>
-References: <245904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eza: init at 0.10.4
+Date: Sat, 11 Nov 2023 13:50:51 +0000
+Message-ID: <246050.c1806822689@nixpkgs.nixlore.dev>
+In-Reply-To: <246050@nixpkgs.nixlore.dev>
+References: <246050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245904#issuecomment-1793407466
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246050#issuecomment-1806822689
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1197
+Is there a possibility to back-port the replacement to nixpkgs-23.05?
