@@ -1,19 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nessdoor" <nessdoor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Normalize python-modules attribute names and pnames
-Date: Fri, 10 Nov 2023 18:38:31 +0000
-Message-ID: <245383.c1806238046@nixpkgs.nixlore.dev>
-In-Reply-To: <245383@nixpkgs.nixlore.dev>
-References: <245383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/29] sourcehut: update all component; lots of fixes
+Date: Sat, 11 Nov 2023 11:32:35 +0000
+Message-ID: <245394.c1806791729@nixpkgs.nixlore.dev>
+In-Reply-To: <245394@nixpkgs.nixlore.dev>
+References: <245394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245383#issuecomment-1806238046
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245394#issuecomment-1806791729
+X-GitHub-Login: nessdoor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We follow [PEP 503 normalization rules](https://peps.python.org/pep-0503/#normalized-names), according to our [python contributing guidelines](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#contributing-guidelines-contributing-guidelines).
+The branch-off for the new release is just 9 days away, it would be really nice to have these changes incorporated before then. 
 
-> Attribute names in python-packages.nix as well as pnames should match the library's name on PyPI, but be normalized according to [PEP 0503](https://www.python.org/dev/peps/pep-0503/#normalized-names). This means that characters should be converted to lowercase and . and _ should be replaced by a single - (foo-bar-baz instead of Foo__Bar.baz). If necessary, pname has to be given a different value within fetchPypi.
-
-Originated in https://github.com/NixOS/nixpkgs/pull/45822
+@christoph-heiss any news?
