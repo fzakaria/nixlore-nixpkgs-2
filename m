@@ -1,26 +1,15 @@
-From: "gabyx" <gabyx@users.noreply.github.com>
+From: "MtFBella109" <MtFBella109@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: signal-desktop on wayland: black screen when screen sharing
-Date: Sun, 12 Nov 2023 13:52:26 +0000
-Message-ID: <251371.c1807135317@nixpkgs.nixlore.dev>
-In-Reply-To: <251371@nixpkgs.nixlore.dev>
-References: <251371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cosmic-{comp,panel,applets}: init
+Date: Sun, 12 Nov 2023 16:13:31 +0000
+Message-ID: <251365.c1807171577@nixpkgs.nixlore.dev>
+In-Reply-To: <251365@nixpkgs.nixlore.dev>
+References: <251365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251371#issuecomment-1807135317
-X-GitHub-Login: gabyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251365#issuecomment-1807171577
+X-GitHub-Login: MtFBella109
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see the same issue under NixOs and sway (https://github.com/gabyx/dotfiles/blob/82b9b9a5a2ab8ae2cd8cc1db4218c91469b3f36f/nixos/modules/windowing.nix)
-
-with the following enabled. Chrome with Google Meets works so far.
-
-```nix
- xdg.portal = {
-    enable = true;
-    extraPortals = [pkgs.xdg-desktop-portal pkgs.xdg-desktop-portal-gtk ]
-  };
-```
-
-Hopefully #267050 fixes this.
+I tried it, I added all the cosmic-packages to environment.Systempackages, as I try to start cosmic-comp in a tty, I get a few Errors, that it can't read a few Configs, like something with xdg and input and doesn't start at all
