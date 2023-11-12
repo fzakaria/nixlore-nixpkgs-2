@@ -1,15 +1,29 @@
 From: "MtFBella109" <MtFBella109@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package request: (Pop!_OS) COSMIC Epoch Desktop Environment
-Date: Sun, 12 Nov 2023 16:17:07 +0000
-Message-ID: <199563.c1807172730@nixpkgs.nixlore.dev>
+Date: Sun, 12 Nov 2023 16:20:37 +0000
+Message-ID: <199563.c1807173756@nixpkgs.nixlore.dev>
 In-Reply-To: <199563@nixpkgs.nixlore.dev>
 References: <199563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199563#issuecomment-1807172730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199563#issuecomment-1807173756
 X-GitHub-Login: MtFBella109
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cosmic-comp doesn't start for me at all, If I try to run it from tty, It can't read a few Configs, it is "xbg-config", "input-default", "input-touchpad" & "input-device", it says for all 4 of them, no such file or directory
+Okay, forgot to execute it with sudo, but If I do that, I get the following Error: `2023-11-12T16:18:56.898673Z ERROR panic: thread 'main' panicked at 'called `Result::unwrap()` on an `Err` value: RuntimeDirNotSet': src/main.rs:96
+   0: <backtrace::capture::Backtrace as core::default::Default>::default
+   1: log_panics::Config::install_panic_hook::{{closure}}
+   2: std::panicking::rust_panic_with_hook
+   3: std::panicking::begin_panic_handler::{{closure}}
+   4: std::sys_common::backtrace::__rust_end_short_backtrace
+   5: rust_begin_unwind
+   6: core::panicking::panic_fmt
+   7: core::result::unwrap_failed
+   8: cosmic_comp::main
+   9: std::sys_common::backtrace::__rust_begin_short_backtrace
+  10: main
+  11: __libc_start_call_main
+  12: __libc_start_main_impl
+  13: _start`
