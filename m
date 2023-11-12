@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "roblabla" <roblabla@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mir: 2.14.1 -> 2.15.0
-Date: Fri, 10 Nov 2023 22:08:16 +0000
-Message-ID: <255029.merged.1699654096@nixpkgs.nixlore.dev>
-In-Reply-To: <255029@nixpkgs.nixlore.dev>
-References: <255029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orchard: init at 0.11.0
+Date: Sun, 12 Nov 2023 11:41:15 +0000
+Message-ID: <254729.c1807101325@nixpkgs.nixlore.dev>
+In-Reply-To: <254729@nixpkgs.nixlore.dev>
+References: <254729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255029
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254729#issuecomment-1807101325
+X-GitHub-Login: roblabla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4c5b8768f475e618e54ccafc8864bbae549a1567.
+This got packaged in another PR.
