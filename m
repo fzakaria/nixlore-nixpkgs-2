@@ -1,26 +1,17 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "squalus" <squalus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/systemd-boot: Add support for an XBOOTLDR partition
-Date: Sun, 12 Nov 2023 22:27:17 +0000
-Message-ID: <260241.rc1390495967@nixpkgs.nixlore.dev>
-In-Reply-To: <260241.rc1390495288@nixpkgs.nixlore.dev>
-References: <260241@nixpkgs.nixlore.dev> <260241.rc1390495288@nixpkgs.nixlore.dev>
+Subject: Re: LibreWolf can't install addons from Mozilla if ResistFingerprinting is disabled
+Date: Sun, 12 Nov 2023 23:55:59 +0000
+Message-ID: <260488.c1807287572@nixpkgs.nixlore.dev>
+In-Reply-To: <260488@nixpkgs.nixlore.dev>
+References: <260488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260241#discussion_r1390495967
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260488#issuecomment-1807287572
+X-GitHub-Login: squalus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-> @@ -1241,6 +1246,13 @@ in
->            noCheck = true; # fsck fails on a r/o filesystem
->          };
->        }
-> +      (lib.optionalAttrs setupXbootldr {
-> +        "/efi" = {
-> +          device = "/dev/disk/by-label/${espFilesystemLabel}";
-> +          fsType = "vfat";
-> +          noCheck = true; # fsck fails on a r/o filesystem
+Confirmed that this is a problem. I don't know what's causing it.
 
-Arguably, this could be set by the bootloader directly, not sure if this is something the test framework has to do itself?
+To work around this, you can set `general.useragent.compatMode.firefox` to true in `about:config`
