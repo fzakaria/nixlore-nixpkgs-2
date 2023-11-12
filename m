@@ -1,17 +1,19 @@
-From: "tejing1" <tejing1@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Activation script breaks bind mounted files
-Date: Sat, 11 Nov 2023 17:46:56 +0000
-Message-ID: <247065.c1806875993@nixpkgs.nixlore.dev>
-In-Reply-To: <247065@nixpkgs.nixlore.dev>
-References: <247065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ndi: 5.5.2 -> 5.6.0
+Date: Sun, 12 Nov 2023 22:06:29 +0000
+Message-ID: <247094.c1807255551@nixpkgs.nixlore.dev>
+In-Reply-To: <247094@nixpkgs.nixlore.dev>
+References: <247094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247065#issuecomment-1806875993
-X-GitHub-Login: tejing1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247094#issuecomment-1807255551
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It does seem like the kernel really shouldn't be preventing this, yes.
+Hi there! Do you think you'll have some time to update this PR soon?
 
-But it would still be preferable for changes to `/etc` to propagate to existing FHS environments, which they wouldn't even if the kernel allowed the bind mounts.
+The upstream version is still 5.6.0, but it seems I'm getting a different hash (`7e5c54693d6aee6b6f1d6d49f48d4effd7281abd216d9ff601be2d55af12f7f5`) when I download what is currently at <https://downloads.ndi.tv/SDK/NDI_SDK_Linux/Install_NDI_SDK_v5_Linux.tar.gz>
+
+Also it should be `nix-hash --flat --type sha256` since it needs the flat hash, not the (default) recursive hash
