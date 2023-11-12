@@ -1,13 +1,13 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "crschnick" <crschnick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] xpipe: init at 1.7.3
-Date: Sun, 12 Nov 2023 21:29:33 +0000
-Message-ID: <259855.rc1390486058@nixpkgs.nixlore.dev>
-In-Reply-To: <259855.patch.5b38e9fe1310@nixpkgs.nixlore.dev>
-References: <259855@nixpkgs.nixlore.dev> <259855.patch.5b38e9fe1310@nixpkgs.nixlore.dev>
+Date: Sun, 12 Nov 2023 21:31:01 +0000
+Message-ID: <259855.rc1390486205@nixpkgs.nixlore.dev>
+In-Reply-To: <259855.rc1390486058@nixpkgs.nixlore.dev>
+References: <259855@nixpkgs.nixlore.dev> <259855.rc1390486058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259855#discussion_r1390486058
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259855#discussion_r1390486205
+X-GitHub-Login: crschnick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  hash = {
 > +    x86_64-linux = "sha256-DM2ZCwbGlezoIH5kXisoqeku0832XIqV4WCA5Qxkviw=";
 
-```suggestion
-    x86_64-linux = "sha256-/cumOKaWPdAruMLZP2GMUdocIhsbo59dc4Q3ngc/JOc=";
-```
-Fails to build otherwise.
+Oh well, it might be possible that I messed up the checksums as the project versions have been bumped multiple times during this PR
