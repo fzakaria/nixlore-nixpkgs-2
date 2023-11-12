@@ -1,13 +1,13 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/prosody: rewrite module
-Date: Sun, 12 Nov 2023 15:25:47 +0000
-Message-ID: <260006.rc1390432359@nixpkgs.nixlore.dev>
+Date: Sun, 12 Nov 2023 15:46:48 +0000
+Message-ID: <260006.rc1390435566@nixpkgs.nixlore.dev>
 In-Reply-To: <260006.rc1382662090@nixpkgs.nixlore.dev>
 References: <260006@nixpkgs.nixlore.dev> <260006.rc1382662090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260006#discussion_r1390432359
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260006#discussion_r1390435566
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,12 +24,27 @@ Content-Transfer-Encoding: 8bit
 > +            })
 > +          ];
 
-> With this variant option, the Direct TLS connection does not work.
+> does that work in the current module? is this a regression or you're saying you want a new feature?
 
-does that work in the current module? is this a regression or you're saying you want a new feature?
+The Direct TLS feature works if a single host is used and ssl certificates are specified in the global configuration.
 
+> if you put certs in `/etc/prosody/certs` then you don't need to specify an absolute path - but since we specify an absolute path anyways we don't need to do this.
 
-> And developers generally recommend importing certificates into `/etc/prosody/certs`.
-> Creating symlinks to the certificates in `/etc/prosody/certs` will probably work.
-
-if you put certs in `/etc/prosody/certs` then you don't need to specify an absolute path - but since we specify an absolute path anyways we don't need to do this.
+If you specify full access to certificates in the ssl block for the host, Direct TLS will stop working. Already checked.
+To activate Direct TLS you will have to additionally specify parameters `c2s_direct_tls_ssl` and `s2s_direct_tls_ssl`.
+Example:
+```
+VirtualHost "example.com"
+  ssl = {
+    key = "/var/lib/acme/example.com/key.pem";
+    certificate = "/var/lib/acme/example.com/fullchain.pem";
+  }
+  c2s_direct_tls_ssl = {
+    key = "/var/lib/acme/example.com/key.pem";
+    certificate = "/var/lib/acme/example.com/fullchain.pem";
+  }
+  s2s_direct_tls_ssl = {
+    key = "/var/lib/acme/example.com/key.pem";
+    certificate = "/var/lib/acme/example.com/fullchain.pem";
+  }
+```
