@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lomiri.lomiri-schemas: init at 0.1.3
-Date: Sun, 12 Nov 2023 11:41:54 +0000
-Message-ID: <245904.merged.1699789314@nixpkgs.nixlore.dev>
-In-Reply-To: <245904@nixpkgs.nixlore.dev>
-References: <245904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libsForQt5.qmltermwidget: Adopt, cleanups, make Lomiri-compatible
+Date: Sun, 12 Nov 2023 23:19:57 +0000
+Message-ID: <245778.merged.1699831197@nixpkgs.nixlore.dev>
+In-Reply-To: <245778@nixpkgs.nixlore.dev>
+References: <245778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245904
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245778
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 555312ae73266a14cd9d34614d82d1bb37fc2fd7.
+Merged into master as 1d2698d85b392b515eeaa79b5024bc1b79a784e6.
