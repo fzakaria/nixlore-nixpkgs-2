@@ -1,13 +1,13 @@
-From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
+From: "mibmo" <mibmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] windows10-icons: init at 1.0
-Date: Thu, 09 Nov 2023 16:34:15 +0000
-Message-ID: <237972.rc1388263526@nixpkgs.nixlore.dev>
+Date: Sun, 12 Nov 2023 12:30:16 +0000
+Message-ID: <237972.rc1390399081@nixpkgs.nixlore.dev>
 In-Reply-To: <237972.rc1232371460@nixpkgs.nixlore.dev>
 References: <237972@nixpkgs.nixlore.dev> <237972.rc1232371460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237972#discussion_r1388263526
-X-GitHub-Login: Freed-Wu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237972#discussion_r1390399081
+X-GitHub-Login: mibmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    license = licenses.unfree;
 > +    maintainers = with maintainers; [ mib ];
 
-#237651 has been merged. So I believe this change has been solved. :smile:
+Totally right! I'll resolve and get the PR ready ^^
