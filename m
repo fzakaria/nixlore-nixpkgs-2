@@ -1,27 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "akirak" <akirak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lambda-lisp: init at 2022-08-18
-Date: Tue, 17 Oct 2023 05:16:28 +0000
-Message-ID: <242101.rc1361519232@nixpkgs.nixlore.dev>
-In-Reply-To: <242101.patch.52bdc84582b4@nixpkgs.nixlore.dev>
-References: <242101@nixpkgs.nixlore.dev> <242101.patch.52bdc84582b4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update tree-sitter grammars
+Date: Sun, 12 Nov 2023 08:22:19 +0000
+Message-ID: <242138.c1807053528@nixpkgs.nixlore.dev>
+In-Reply-To: <242138@nixpkgs.nixlore.dev>
+References: <242138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242101#discussion_r1361519232
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242138#issuecomment-1807053528
+X-GitHub-Login: akirak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/lambda-lisp/default.nix b/pkgs/development/interpreters/lambda-lisp/default.nix
-> @@ -0,0 +1,82 @@
-> [...]
-> +, fetchFromGitHub
-> +, fetchurl
-> +, runtimeShell
-> +}:
-> +
-> +let
-> +  stdenv = gccStdenv;
-> +  s = import ./sources.nix { inherit fetchurl fetchFromGitHub; };
+Any updates? The other PR (https://github.com/NixOS/nixpkgs/pull/244696) has been closed, and quite a few grammars seem to be a bit outdated now.
 
-https://github.com/Mic92/nix-update/pull/202 would make updating the `fetchFromGitHub` sources faster to update
+> there doesn't seem to be a consensus on whether this PR or https://github.com/NixOS/nixpkgs/pull/244696 is preferred
