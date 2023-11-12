@@ -1,15 +1,23 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "apraga" <apraga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] feather-wallet: init at 2.1.0
-Date: Sun, 05 Nov 2023 12:19:16 +0000
-Message-ID: <186382.c1793721179@nixpkgs.nixlore.dev>
-In-Reply-To: <186382@nixpkgs.nixlore.dev>
-References: <186382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bio-bigfile: init 1.07
+Date: Sun, 12 Nov 2023 20:54:12 +0000
+Message-ID: <186462.rc1390480670@nixpkgs.nixlore.dev>
+In-Reply-To: <186462.rc1350683832@nixpkgs.nixlore.dev>
+References: <186462@nixpkgs.nixlore.dev> <186462.rc1350683832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186382#issuecomment-1793721179
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186462#discussion_r1390480670
+X-GitHub-Login: apraga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-^looks like these issues are now resolved, @neverupdate are you still here or should I try making a new PR and possibly maintain it?
+> diff --git a/pkgs/applications/science/biology/kent/default.nix b/pkgs/applications/science/biology/kent/default.nix
+> @@ -24,16 +25,12 @@ stdenv.mkDerivation rec {
+>  
+>    buildInputs = [ libpng libuuid zlib bzip2 xz openssl curl libmysqlclient ];
+>  
+> -  patchPhase = ''
+> -    runHook prePatch
+
+Thanks for pointing that out. I've cleaned up unnecessary changes in kent in the new version.
