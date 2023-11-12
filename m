@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-haystack: fix build
-Date: Fri, 10 Nov 2023 15:20:15 +0000
-Message-ID: <222404.c1805926015@nixpkgs.nixlore.dev>
-In-Reply-To: <222404@nixpkgs.nixlore.dev>
-References: <222404@nixpkgs.nixlore.dev>
+Subject: Re: Package request: chef-workstation
+Date: Sun, 12 Nov 2023 00:40:01 +0000
+Message-ID: <222067.c1806960307@nixpkgs.nixlore.dev>
+In-Reply-To: <222067@nixpkgs.nixlore.dev>
+References: <222067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222404#issuecomment-1805926015
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222067#issuecomment-1806960307
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tests were disabled in https://github.com/nixos/nixpkgs/commit/7a56f3863fad43458141dbafff68679a056ad561, however the change to pytestCheckHook and re-enabling at least some tests would still be welcome.
+Thank you @rafaelsgirao. In the end, I saw you have it on your nixos-config repo, so I can simply pull it from there (`nix build`) in case I need it.
