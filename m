@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Infinidoge" <Infinidoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] buildMozillaMach: add options to disable signing requirement and to enable addon sideloading
-Date: Sun, 12 Nov 2023 22:09:33 +0000
-Message-ID: <244591.rc1390492810@nixpkgs.nixlore.dev>
-In-Reply-To: <244591.patch.db262d35698b@nixpkgs.nixlore.dev>
-References: <244591@nixpkgs.nixlore.dev> <244591.patch.db262d35698b@nixpkgs.nixlore.dev>
+Date: Sun, 12 Nov 2023 22:22:15 +0000
+Message-ID: <244591.rc1390495169@nixpkgs.nixlore.dev>
+In-Reply-To: <244591.rc1390492810@nixpkgs.nixlore.dev>
+References: <244591@nixpkgs.nixlore.dev> <244591.rc1390492810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244591#discussion_r1390492810
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244591#discussion_r1390495169
+X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      else if browser.requireSigning || !browser.allowAddonSideload then
 > +        throw "Nix addons are only supported with signature enforcement disabled and addon sideloading enabled (eg. LibreWolf)"
 
-Is `Nix addons` a quirky term for `Nixpkgs packaged Firefox extensions`?
+Probably more accurately a quirky term for "Addons given to Firefox through the wrapper", which by extension is "Firefox extensions packaged with Nix"
