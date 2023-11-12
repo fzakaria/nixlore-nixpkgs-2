@@ -1,15 +1,15 @@
-From: "sjau" <sjau@users.noreply.github.com>
+From: "AnhQuanTrl" <AnhQuanTrl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustdesk-server: init at 1.1.8
-Date: Wed, 08 Nov 2023 08:25:59 +0000
-Message-ID: <243556.c1801307090@nixpkgs.nixlore.dev>
-In-Reply-To: <243556@nixpkgs.nixlore.dev>
-References: <243556@nixpkgs.nixlore.dev>
+Subject: Re: VirtualBox Guest Additions screen resizing not working with VMSVGA since recent update
+Date: Sun, 12 Nov 2023 02:43:50 +0000
+Message-ID: <243671.c1806981996@nixpkgs.nixlore.dev>
+In-Reply-To: <243671@nixpkgs.nixlore.dev>
+References: <243671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243556#issuecomment-1801307090
-X-GitHub-Login: sjau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243671#issuecomment-1806981996
+X-GitHub-Login: AnhQuanTrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are no options for it e.g. port, data storage etc?
+Having the similar issue with VirtualBox. Is anyone still working on it?
