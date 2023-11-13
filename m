@@ -1,12 +1,12 @@
 From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] neothesia: init at unstable-2024-07-21
-Date: Mon, 13 Nov 2023 01:23:24 +0000
-Message-ID: <256882.rc1390544174@nixpkgs.nixlore.dev>
+Date: Mon, 13 Nov 2023 01:23:59 +0000
+Message-ID: <256882.rc1390545219@nixpkgs.nixlore.dev>
 In-Reply-To: <256882.patch.a01c4dabc9ef@nixpkgs.nixlore.dev>
 References: <256882@nixpkgs.nixlore.dev> <256882.patch.a01c4dabc9ef@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256882#discussion_r1390544174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256882#discussion_r1390545219
 X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,18 +15,17 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/audio/neothesia/default.nix b/pkgs/applications/audio/neothesia/default.nix
 > @@ -0,0 +1,93 @@
 > [...]
-> +  cargoBuildFlags = [ "--package" pname ];
+> +      Neothesia is a GUI program which can play MIDI files, visualising the notes on a piano it plays for you or which you play with MIDI input. Before the notes are played, they fly towars the piano.
 > +
-> +  #env.LIBCLANG_PATH = "${lib.makeLibraryPath [ libclang.lib ]}";
+> +      It plays the notes through the sound output too. The default instrument sound can be changed by loading SoundFont files.
 > +
-> +  postInstall = (if cli then "" else ''
-> +    install -D flatpak/com.github.polymeilex.neothesia.desktop -t $out/share/applications
-> +    install -D flatpak/com.github.polymeilex.neothesia.png -t $out/share/icons/hicolor/256x256/apps
-> +  '');
+> +      Neothesia may help you to learn how to play on the piano.
+> +    '');
+> +    homepage = "https://github.com/PolyMeilex/Neothesia";
+> +    license = licenses.gpl3;
 
 ```suggestion
-  postInstall = lib.optionalString (!cli) ''
-    install -D flatpak/com.github.polymeilex.neothesia.desktop -t $out/share/applications
-    install -D flatpak/com.github.polymeilex.neothesia.png -t $out/share/icons/hicolor/256x256/apps
-  '';
+    license = licenses.gpl3Only;
 ```
+
+We prefer either `gpl3Plus` if the project is explicit later versions of GPL can apply or `gpl3Only` when they do not. This case seems to be `gpl3Only`
