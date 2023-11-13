@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] viber: 16.1.0.37 -> 21.0.0.1
-Date: Mon, 13 Nov 2023 15:07:58 +0000
-Message-ID: <260580.c1808342226@nixpkgs.nixlore.dev>
-In-Reply-To: <260580@nixpkgs.nixlore.dev>
-References: <260580@nixpkgs.nixlore.dev>
+Date: Mon, 13 Nov 2023 16:11:13 +0000
+Message-ID: <260580.rc1391332727@nixpkgs.nixlore.dev>
+In-Reply-To: <260580.patch.5fcb710206d0@nixpkgs.nixlore.dev>
+References: <260580@nixpkgs.nixlore.dev> <260580.patch.5fcb710206d0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260580#issuecomment-1808342226
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260580#discussion_r1391332727
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/ts/tslib/package.nix b/pkgs/by-name/ts/tslib/package.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +    cmake
+> +  ];
+> +
+> +  meta = {
+> +    homepage = "http://www.tslib.org";
+> +    description = "C library for filtering touchscreen events";
+> +    license = lib.licenses.lgpl21;
+> +    platforms = [ "x86_64-linux" ];
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1225
+Why? The homepage shows no signs of this not being portable to platforms other than x86_64-linux.
