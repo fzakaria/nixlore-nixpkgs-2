@@ -1,18 +1,17 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "SrEstegosaurio" <SrEstegosaurio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nextcloud: add licensing information for plugins
-Date: Sun, 12 Nov 2023 20:39:06 +0000
-Message-ID: <238407.c1807232913@nixpkgs.nixlore.dev>
-In-Reply-To: <238407@nixpkgs.nixlore.dev>
-References: <238407@nixpkgs.nixlore.dev>
+Subject: Re: Steam fails to launch on unstable
+Date: Mon, 13 Nov 2023 22:15:53 +0000
+Message-ID: <238101.c1809222633@nixpkgs.nixlore.dev>
+In-Reply-To: <238101@nixpkgs.nixlore.dev>
+References: <238101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238407#issuecomment-1807232913
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238101#issuecomment-1809222633
+X-GitHub-Login: SrEstegosaurio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RaitoBezarius I have a question about the examples in:
-https://github.com/NixOS/nixpkgs/blob/df9376911996e3deab3db3e01b9cfe7399ade856/nixos/modules/services/web-apps/nextcloud.nix#L126-L141
+> Steam will work flawlessly with the mesaa-git
 
-I feel like this was forgotten? right?
+I might be mistaken but doesn't `mesa-git` not work when using nvidia on a laptop? Or at least I recall seeing something similar on the [chaotic-cx/nyx](https://github.com/chaotic-cx/nyx) options description.
