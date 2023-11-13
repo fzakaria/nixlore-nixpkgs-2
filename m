@@ -1,15 +1,15 @@
-From: "danjujan" <danjujan@users.noreply.github.com>
+From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pineflash: init at 0.5.4
-Date: Mon, 13 Nov 2023 19:53:02 +0000
-Message-ID: <243312.c1808941880@nixpkgs.nixlore.dev>
-In-Reply-To: <243312@nixpkgs.nixlore.dev>
-References: <243312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] isabelle: 2022 -> 2023
+Date: Mon, 13 Nov 2023 21:13:10 +0000
+Message-ID: <243497.c1809131845@nixpkgs.nixlore.dev>
+In-Reply-To: <243497@nixpkgs.nixlore.dev>
+References: <243497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243312#issuecomment-1808941880
-X-GitHub-Login: danjujan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243497#issuecomment-1809131845
+X-GitHub-Login: Chaostheorie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/emilk/egui/issues/3104 seems related to your sway problem. Pineflash 0.5.3 bumped egui from version 0.21 to 0.22.
+At least the server component of Isabelle 2023 (from this MR) had also been tested on arm64 (rp4).
