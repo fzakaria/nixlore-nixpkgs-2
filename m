@@ -1,17 +1,15 @@
-From: "squalus" <squalus@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: LibreWolf can't install addons from Mozilla if ResistFingerprinting is disabled
-Date: Sun, 12 Nov 2023 23:55:59 +0000
-Message-ID: <260488.c1807287572@nixpkgs.nixlore.dev>
-In-Reply-To: <260488@nixpkgs.nixlore.dev>
-References: <260488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/systemd-boot: Add support for an XBOOTLDR partition
+Date: Mon, 13 Nov 2023 00:06:04 +0000
+Message-ID: <260241.c1807291252@nixpkgs.nixlore.dev>
+In-Reply-To: <260241@nixpkgs.nixlore.dev>
+References: <260241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260488#issuecomment-1807287572
-X-GitHub-Login: squalus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260241#issuecomment-1807291252
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Confirmed that this is a problem. I don't know what's causing it.
-
-To work around this, you can set `general.useragent.compatMode.firefox` to true in `about:config`
+I will review this change shortly
