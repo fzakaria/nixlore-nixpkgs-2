@@ -1,29 +1,257 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab: use custom git
-Date: Mon, 13 Nov 2023 11:22:52 +0000
-Message-ID: <254217.rc1390982548@nixpkgs.nixlore.dev>
-In-Reply-To: <254217.patch.79a9ef3f2630@nixpkgs.nixlore.dev>
-References: <254217@nixpkgs.nixlore.dev> <254217.patch.79a9ef3f2630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] npmHooks.npmInstallHook: avoid script output in npm pack command
+Date: Mon, 13 Nov 2023 21:26:04 +0000
+Message-ID: <254420.c1809152252@nixpkgs.nixlore.dev>
+In-Reply-To: <254420@nixpkgs.nixlore.dev>
+References: <254420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254217#discussion_r1390982548
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254420#issuecomment-1809152252
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
-> @@ -176,16 +178,15 @@ let
->      MALLOC_ARENA_MAX = "2";
->    } // cfg.extraEnv;
->  
-> -  runtimeDeps = with pkgs; [
+Result of `nixpkgs-review pr 254420 --extra-nixpkgs-config '{ allowUnfree = false; }'` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-You can do this in the gitlab package:
-```
-  # This 11 should be more or less in sync with https://gitlab.com/gitlab-org/gitlab/-/blob/master/lib/gitlab.rb#L36
-  postPatch = ''
-    echo '${lib.substring 0 11 data.rev}' > REVISION
-  '';
-```
-and remove git from all runtime inputs except gitlab-config :smirk:
+  9 packages marked as broken and skipped:
+
+- geph.gui
+- github-copilot-cli
+- magnetophonDSP.ConstantDetuneChorus
+- odoo
+- odoo.dist
+- odoo15
+- odoo15.dist
+- redisinsight
+- webtorrent_desktop
+
+  2 packages failed to build:
+
+- photofield
+- zincsearch
+
+  222 packages built:
+
+- activitywatch
+- ansible-language-server
+- antennas
+- antora
+- ariang
+- assemblyscript
+- audiobookshelf
+- authelia
+- aw-server-rust
+- balanceofsatoshis
+- balena-cli
+- bibtex-tidy
+- bitwarden
+- bitwarden-cli
+- btc-rpc-explorer
+- carbon-now-cli
+- carto
+- castnow
+- cdxgen
+- cinny
+- cinny-desktop
+- clean-css-cli
+- clubhouse-cli
+- coffeescript
+- configurable-http-proxy
+- cordova
+- cz-cli
+- degit
+- deltachat-desktop
+- djot-js
+- dl-librescore
+- docker-compose-language-service
+- dockerfile-language-server-nodejs
+- documenso
+- dot-language-server
+- eask
+- ejs
+- elmPackages.elm-test
+- emmet-ls
+- emscripten
+- epgstation
+- eslint_d
+- faust (faust2)
+- faust2alqt
+- faust2alsa
+- faust2csound
+- faust2firefox
+- faust2jack
+- faust2jackrust
+- faust2jaqt
+- faust2ladspa
+- faust2lv2
+- faust2sc
+- faustPhysicalModeling
+- faustlive
+- filebrowser
+- firebase-tools
+- flood
+- forgejo
+- forgejo.data
+- fx-cast-bridge
+- gnomeExtensions.pop-shell
+- google-clasp
+- gqlint
+- graphqurl
+- gtop
+- guitarix
+- haskellPackages.aeson-typescript
+- haskellPackages.aeson-typescript.doc
+- homepage-dashboard
+- hred
+- hsd
+- html-minifier
+- htmlhint
+- hueadm
+- husky
+- hyperpotamus
+- imgbrd-grabber
+- immich-cli
+- iosevka
+- iosevka-comfy.comfy
+- iosevka-comfy.comfy-duo
+- iosevka-comfy.comfy-fixed
+- iosevka-comfy.comfy-motion
+- iosevka-comfy.comfy-motion-duo
+- iosevka-comfy.comfy-motion-fixed
+- iosevka-comfy.comfy-wide
+- iosevka-comfy.comfy-wide-duo
+- iosevka-comfy.comfy-wide-fixed
+- iosevka-comfy.comfy-wide-motion
+- iosevka-comfy.comfy-wide-motion-duo
+- iosevka-comfy.comfy-wide-motion-fixed
+- jake
+- javascript-typescript-langserver
+- jellyfin
+- jellyfin-media-player
+- jellyfin-web
+- kapitonov-plugins-pack
+- karma-runner
+- kaufkauflist
+- kavita
+- lineselect
+- lv_img_conv
+- magnetophonDSP.CharacterCompressor
+- magnetophonDSP.CompBus
+- magnetophonDSP.LazyLimiter
+- magnetophonDSP.MBdistortion
+- magnetophonDSP.RhythmDelay
+- magnetophonDSP.VoiceOfFaust
+- magnetophonDSP.faustCompressors
+- magnetophonDSP.pluginUtils
+- magnetophonDSP.shelfMultiBand
+- maizzle
+- markdownlint-cli
+- markdownlint-cli2
+- matrix-alertmanager
+- memos
+- mermaid-filter
+- mirakurun
+- mongosh
+- mooSpace
+- moonfire-nvr
+- mpvScripts.webtorrent-mpv-hook
+- mw
+- nest-cli
+- netlistsvg
+- newman
+- node-glob
+- node-manta
+- nodehun
+- npm-check
+- npm-check-updates
+- ntfy-sh
+- open-music-kontrollers.mephisto
+- open-stage-control
+- openmoji-black
+- openmoji-color
+- osmtogeojson
+- pairdrop
+- paperless-ngx
+- perlnavigator
+- photoprism
+- pnpm-lock-export
+- polaris
+- polaris-web
+- psitransfer
+- pufferpanel
+- puppeteer-cli
+- pyCA
+- pyCA.dist
+- python310Packages.batchspawner
+- python310Packages.batchspawner.dist
+- python310Packages.dockerspawner
+- python310Packages.dockerspawner.dist
+- python310Packages.jupyterhub
+- python310Packages.jupyterhub-ldapauthenticator
+- python310Packages.jupyterhub-ldapauthenticator.dist
+- python310Packages.jupyterhub-systemdspawner
+- python310Packages.jupyterhub-systemdspawner.dist
+- python310Packages.jupyterhub-tmpauthenticator
+- python310Packages.jupyterhub-tmpauthenticator.dist
+- python310Packages.jupyterhub.dist
+- python310Packages.oauthenticator
+- python310Packages.oauthenticator.dist
+- python311Packages.batchspawner
+- python311Packages.batchspawner.dist
+- python311Packages.dockerspawner
+- python311Packages.dockerspawner.dist
+- python311Packages.jupyterhub
+- python311Packages.jupyterhub-ldapauthenticator
+- python311Packages.jupyterhub-ldapauthenticator.dist
+- python311Packages.jupyterhub-systemdspawner
+- python311Packages.jupyterhub-systemdspawner.dist
+- python311Packages.jupyterhub-tmpauthenticator
+- python311Packages.jupyterhub-tmpauthenticator.dist
+- python311Packages.jupyterhub.dist
+- python311Packages.oauthenticator
+- python311Packages.oauthenticator.dist
+- readability-cli
+- resumed
+- reveal-md
+- rtlcss
+- semantic-release
+- sharing
+- sitespeed-io
+- slskd
+- snyk
+- sunshine
+- surge-cli
+- swagger-cli
+- tambura
+- terminal-stocks
+- thelounge
+- titanium
+- titanium-alloy
+- torq
+- triton
+- twspace-crawler
+- typescript
+- uivonim
+- ungit
+- uptime-kuma
+- vencord
+- vencord-web-extension
+- vieb
+- vimPlugins.YouCompleteMe
+- vsce
+- vscode-extensions.vadimcn.vscode-lldb
+- vscode-langservers-extracted
+- web-ext
+- webcord
+- webcord-vencord
+- weylus
+- windmill
+- write-good
+- yarn-lock-converter
+- ycmd
+- yo
+- zigbee2mqtt
+- zotero-translation-server
+- zrythm
+- zx
