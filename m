@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `opencv4` and `scipy` cause `glibc` version conflicts with `cudaSupport`
-Date: Mon, 13 Nov 2023 16:43:24 +0000
-Message-ID: <258327.closed.1699893804@nixpkgs.nixlore.dev>
-In-Reply-To: <258327@nixpkgs.nixlore.dev>
-References: <258327@nixpkgs.nixlore.dev>
+Subject: Re: Python: `overridePythonAttrs` should support `final: prev:` style overrides
+Date: Mon, 13 Nov 2023 19:40:04 +0000
+Message-ID: <258246.c1808912833@nixpkgs.nixlore.dev>
+In-Reply-To: <258246@nixpkgs.nixlore.dev>
+References: <258246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258327
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258246#issuecomment-1808912833
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+#234651 addresses this issue with new functions `lib.extendMkDerivation` and `lib.extendMkDerivationModified` to defined build helpers with fixed-point arguments based on existing ones. Please take a look!
