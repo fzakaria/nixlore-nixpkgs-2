@@ -1,17 +1,21 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "chayleaf" <chayleaf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bonsai: init at 1.0.2
-Date: Sun, 12 Nov 2023 10:27:54 +0000
-Message-ID: <233892.r1726220018@nixpkgs.nixlore.dev>
+Date: Mon, 13 Nov 2023 00:42:37 +0000
+Message-ID: <233892.c1807310484@nixpkgs.nixlore.dev>
 In-Reply-To: <233892@nixpkgs.nixlore.dev>
 References: <233892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233892#pullrequestreview-1726220018
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233892#issuecomment-1807310484
+X-GitHub-Login: chayleaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 233892` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+  3 packages built:
+
+- bonsai
+- hare-ev
+- hare-json
