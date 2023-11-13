@@ -1,13 +1,13 @@
-From: "JulienMalka" <JulienMalka@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/clevis: init & support for zfs, bcachefs and luks
-Date: Mon, 13 Nov 2023 20:49:28 +0000
-Message-ID: <257525.rc1391689401@nixpkgs.nixlore.dev>
+Date: Mon, 13 Nov 2023 21:10:21 +0000
+Message-ID: <257525.rc1391710060@nixpkgs.nixlore.dev>
 In-Reply-To: <257525.rc1391675878@nixpkgs.nixlore.dev>
 References: <257525@nixpkgs.nixlore.dev> <257525.rc1391675878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257525#discussion_r1391689401
-X-GitHub-Login: JulienMalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257525#discussion_r1391710060
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > -          virtualisation.vlans = [];
 > +          # We don't want to have any networking in the guest appart for the clevis tests.
 
-I can put the context back, but it feels that the comment is wrong because we were able to go around that issue for our test
+Oh I see. We want `vlans = []` just to avoid any unnecessary network interactions with the installer, but we *have* to have it for clevis. And the part about it not working after reboot appears to be no longer true. So the part of the comment that you left is still accurate and justifies setting `vlans = []`, but the other part is inaccurate? Is that right?
+
+In any case, `appart for` should probably say `apart from` :P
