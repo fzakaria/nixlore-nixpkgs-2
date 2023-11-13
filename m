@@ -1,19 +1,64 @@
-From: "andar1an" <andar1an@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unifi does not start in NixOS 23.05
-Date: Thu, 09 Nov 2023 15:08:08 +0000
-Message-ID: <236293.c1804011586@nixpkgs.nixlore.dev>
-In-Reply-To: <236293@nixpkgs.nixlore.dev>
-References: <236293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbus-glib add `getconf` into `nativeBuildInputs`
+Date: Mon, 13 Nov 2023 19:44:41 +0000
+Message-ID: <236470.c1808920728@nixpkgs.nixlore.dev>
+In-Reply-To: <236470@nixpkgs.nixlore.dev>
+References: <236470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236293#issuecomment-1804011586
-X-GitHub-Login: andar1an
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236470#issuecomment-1808920728
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> mongodb takes around 80 minutes to build on my rather elderly server. If you want to save yourself some time, or if you, like me, wound up unable to roll back after taking drastic measures to make enough room for mongo to build, this is what worked for me: grab the most recent autobackup and save it off, set your unifi package to unifi7, your mongodbPackage to mongodb-4_4, and blow away /var/lib/unifi/data/db. After the app comes up you should be able to restore from the backup.
-> 
-> This was a rough one.
+`pkgsCross.armv7l-hf-multiplatform.dbus-glib` builds fine on master, however getconf is used in the build if the system isn't detected
 
-I ended up leaving mine building and walked away for a while. I dk how long it took at end of day, but everything I read about building mongodb pointed at "A LONG TIME" HAHA.
+`    lt_cv_sys_max_cmd_len=`(getconf ARG_MAX) 2> /dev/null``
+
+The value of this would likely be wrong when cross-compiling.
+
+Your cross flake is wrong which could be the cause of the failure.
+
+This is correct
+
+```nix
+{
+  description = "Testing some armv7l cross compilation";
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+    flake-utils.url = "github:numtide/flake-utils";
+  };
+
+  outputs = { self, nixpkgs, flake-utils, ... }@inputs:
+    flake-utils.lib.eachDefaultSystem (system:
+      let
+        pkgs = nixpkgs.legacyPackages.${system};
+        inherit (inputs.nixpkgs) lib;
+        overlays = [
+          (final: prev: {
+            dbus-glib = prev.dbus-glib.overrideAttrs (finalAttrs: prevAttrs: {
+              nativeBuildInputs = prevAttrs.nativeBuildInputs ++ [
+                prev.getconf
+              ];
+            });
+          })
+        ];
+      in {
+        # Cross compile NixOS.
+        nixosConfigurations.method1 = lib.nixosSystem {
+          inherit system;
+          modules = [
+            {
+              nixpkgs.overlays = overlays;
+              nixpkgs = {
+                crossSystem = lib.systems.examples.armv7l-hf-multiplatform;
+              };
+            }
+          ];
+        };
+
+        packages.default = self.nixosConfigurations.${system}.method1.config.system.build.vm;
+      });
+}
+```
