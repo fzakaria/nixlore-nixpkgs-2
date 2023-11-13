@@ -1,13 +1,13 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/clevis: init & support for zfs, bcachefs and luks
-Date: Mon, 13 Nov 2023 22:52:50 +0000
-Message-ID: <257525.rc1391788204@nixpkgs.nixlore.dev>
+Date: Mon, 13 Nov 2023 22:56:27 +0000
+Message-ID: <257525.rc1391790746@nixpkgs.nixlore.dev>
 In-Reply-To: <257525.rc1391672659@nixpkgs.nixlore.dev>
 References: <257525@nixpkgs.nixlore.dev> <257525.rc1391672659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257525#discussion_r1391788204
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257525#discussion_r1391790746
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +      os.mkdir("/tmp/swtpm")
 
-I mean it's a python script. You can put a temporary directory path or the value of the `NIX_BUILD_TOP` env variable into a python variable and use that in strings. It's not a good idea to use hardcoded paths in `/tmp` because the sandbox may not necessarily be enabled.
+In the python script yes, but the same directory has to be provided here: https://github.com/NixOS/nixpkgs/blob/e422cd241f31b38c5613579388a0ec3b1a64c276/nixos/tests/installer.nix#L482
