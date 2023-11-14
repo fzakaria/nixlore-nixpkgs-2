@@ -1,15 +1,16 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Abdillah" <Abdillah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add filterFiles to lib and lib.sources
-Date: Thu, 09 Nov 2023 00:12:51 +0000
-Message-ID: <188301.closed.1699488771@nixpkgs.nixlore.dev>
-In-Reply-To: <188301@nixpkgs.nixlore.dev>
-References: <188301@nixpkgs.nixlore.dev>
+Subject: Re: GNOME Control Center dies on clicking "View and Customize Shortcuts"
+Date: Tue, 14 Nov 2023 02:52:20 +0000
+Message-ID: <188404.c1809463711@nixpkgs.nixlore.dev>
+In-Reply-To: <188404@nixpkgs.nixlore.dev>
+References: <188404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188301
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188404#issuecomment-1809463711
+X-GitHub-Login: Abdillah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Then, this is likely due to different shell other than bash issue, right?
+I use Nushell and encountered it as well.
