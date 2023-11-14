@@ -1,13 +1,13 @@
-From: "balsoft" <balsoft@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lib.lists.ifilter0: init
-Date: Tue, 14 Nov 2023 08:40:43 +0000
-Message-ID: <214021.rc1392194197@nixpkgs.nixlore.dev>
+Date: Tue, 14 Nov 2023 08:45:48 +0000
+Message-ID: <214021.rc1392202151@nixpkgs.nixlore.dev>
 In-Reply-To: <214021.rc1096179195@nixpkgs.nixlore.dev>
 References: <214021@nixpkgs.nixlore.dev> <214021.rc1096179195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214021#discussion_r1392194197
-X-GitHub-Login: balsoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214021#discussion_r1392202151
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        else count
 > +      ) 0 includeList;
 
-```
-      count = predicate: foldl' (count: el:
-        if predicate el
-        then count + 1
-        else count
-      ) 0;
-```
+Oh yeah, I think that's worthwhile
