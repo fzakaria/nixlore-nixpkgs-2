@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xivlauncher: include GStreamer in closure
-Date: Tue, 07 Nov 2023 22:21:07 +0000
-Message-ID: <214031.c1800283533@nixpkgs.nixlore.dev>
-In-Reply-To: <214031@nixpkgs.nixlore.dev>
-References: <214031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.lists.ifilter0: init
+Date: Tue, 14 Nov 2023 08:28:46 +0000
+Message-ID: <214021.c1809742769@nixpkgs.nixlore.dev>
+In-Reply-To: <214021@nixpkgs.nixlore.dev>
+References: <214021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214031#issuecomment-1800283533
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214021#issuecomment-1809742769
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+This is very nice, I don't think there's a reason we wouldn't want this, it allows a more efficient unique, see https://github.com/NixOS/nixpkgs/pull/119286 and https://github.com/NixOS/nixpkgs/pull/239722
 
-https://discourse.nixos.org/t/accessibility-and-obstacles-to-community-contribution/32845/15
+I'll merge this myself soon unless there's any substantial feedback
