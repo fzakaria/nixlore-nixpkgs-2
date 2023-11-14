@@ -1,27 +1,27 @@
 From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/clevis: init & support for zfs, bcachefs and luks
-Date: Tue, 14 Nov 2023 08:02:20 +0000
-Message-ID: <257525.rc1392140889@nixpkgs.nixlore.dev>
-In-Reply-To: <257525.rc1391675878@nixpkgs.nixlore.dev>
-References: <257525@nixpkgs.nixlore.dev> <257525.rc1391675878@nixpkgs.nixlore.dev>
+Date: Tue, 14 Nov 2023 10:20:14 +0000
+Message-ID: <257525.rc1392345622@nixpkgs.nixlore.dev>
+In-Reply-To: <257525.rc1391672659@nixpkgs.nixlore.dev>
+References: <257525@nixpkgs.nixlore.dev> <257525.rc1391672659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257525#discussion_r1392140889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257525#discussion_r1392345622
 X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
-> @@ -416,13 +481,14 @@ let
+> @@ -110,8 +126,45 @@ let
 > [...]
->  
-> -          # We don't want to have any networking in the guest whatsoever.
-> -          # Also, if any vlans are enabled, the guest will reboot
-> -          # (with a different configuration for legacy reasons),
-> -          # and spend 5 minutes waiting for the vlan interface to show up
-> -          # (which will never happen).
-> -          virtualisation.vlans = [];
-> +          # We don't want to have any networking in the guest appart for the clevis tests.
+> +            """Check whether the swtpm process exited due to an error"""
+> +            def check(self):
+> +                exit_code = self.proc.poll()
+> +                if exit_code is not None and exit_code != 0:
+> +                    raise Exception("swtpm process died")
+> +
+> +
+> +      os.mkdir("/tmp/swtpm")
 
-Yeah that's right :) Will correct!
+Oh yes you are right this is working :) Fixed
