@@ -1,12 +1,12 @@
 From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/systemd-boot: Add support for an XBOOTLDR partition
-Date: Tue, 14 Nov 2023 14:27:00 +0000
-Message-ID: <260241.rc1392671651@nixpkgs.nixlore.dev>
+Date: Tue, 14 Nov 2023 14:32:03 +0000
+Message-ID: <260241.rc1392679622@nixpkgs.nixlore.dev>
 In-Reply-To: <260241.rc1391770660@nixpkgs.nixlore.dev>
 References: <260241@nixpkgs.nixlore.dev> <260241.rc1391770660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260241#discussion_r1392671651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260241#discussion_r1392679622
 X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +            # automatically, as we don't have information about the mount point anymore.
 > +            cleanup_esp()
 
-For me the two problems were related, solving it either by catching the user mistake at the module level or in the bootloader backend is fine :)
+> So the partition I had in mind will first need to trigger a mount before it can check the partition id. Maybe you can think of a simpler test?
+
+Not sure that there is anything simplier than triggering the mount and checking for partition id.
