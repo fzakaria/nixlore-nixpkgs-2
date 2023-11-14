@@ -1,13 +1,13 @@
-From: "JulienMalka" <JulienMalka@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/clevis: init & support for zfs, bcachefs and luks
-Date: Mon, 13 Nov 2023 22:56:27 +0000
-Message-ID: <257525.rc1391790746@nixpkgs.nixlore.dev>
+Date: Tue, 14 Nov 2023 01:59:59 +0000
+Message-ID: <257525.rc1391890478@nixpkgs.nixlore.dev>
 In-Reply-To: <257525.rc1391672659@nixpkgs.nixlore.dev>
 References: <257525@nixpkgs.nixlore.dev> <257525.rc1391672659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257525#discussion_r1391790746
-X-GitHub-Login: JulienMalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257525#discussion_r1391890478
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +      os.mkdir("/tmp/swtpm")
 
-In the python script yes, but the same directory has to be provided here: https://github.com/NixOS/nixpkgs/blob/e422cd241f31b38c5613579388a0ec3b1a64c276/nixos/tests/installer.nix#L482
+Hm. Well, as a quick workaround, I'm pretty sure that `qemu.options` isn't shell-escaped, which lets you use environment variables there. It's not great but it's better than hard coding `/tmp`
