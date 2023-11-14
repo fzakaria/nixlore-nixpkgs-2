@@ -1,25 +1,17 @@
-From: "PaulGrandperrin" <PaulGrandperrin@users.noreply.github.com>
+From: "s1341" <s1341@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-option does not support flakes
-Date: Sat, 30 Sep 2023 17:21:21 +0000
-Message-ID: <97855.c1741818344@nixpkgs.nixlore.dev>
-In-Reply-To: <97855@nixpkgs.nixlore.dev>
-References: <97855@nixpkgs.nixlore.dev>
+Subject: Re: llvmPackages.compiler-rt missing many libs on i686
+Date: Tue, 14 Nov 2023 16:13:42 +0000
+Message-ID: <97688.c1810582529@nixpkgs.nixlore.dev>
+In-Reply-To: <97688@nixpkgs.nixlore.dev>
+References: <97688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97855#issuecomment-1741818344
-X-GitHub-Login: PaulGrandperrin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97688#issuecomment-1810582529
+X-GitHub-Login: s1341
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For those stumbling on this, I found a workaround:
-`nix eval /etc/nixos#nixosConfigurations.$(hostname).config.nix.nixPath`
+I think this is because of the `compiler-rt-libc`/`compiler-rt-no-libc` distinction, which exists if `useLLVM` is set.
 
-Also, it's possible to set your `NIX_PATH` to your flake with
-```nix
-nix.registry = lib.mapAttrs (_: value: { flake = value; }) inputs; # nix.generateRegistryFromInputs in flake-utils-plus
-
-nix.nixPath = lib.mapAttrsToList (key: value: "${key}=${value.to.path}") config.nix.registry; # nix.generateNixPathFromInputs in flake-utils-plus # nix.nixPath is not available in HM
-# or in HM
-home.sessionVariables.NIX_PATH = (lib.concatStringsSep ":" (lib.mapAttrsToList (name: path: "${name}=${path.to.path}") config.nix.registry));
-```
+I tested on a different target (`x86_64-unknown-linux-gnu`) and the behavior is the same.
