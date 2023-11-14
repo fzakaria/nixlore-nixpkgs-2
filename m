@@ -1,15 +1,19 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "SaltyKitkat" <SaltyKitkat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ferdium: add support of wayland
-Date: Mon, 30 Oct 2023 15:04:27 +0000
-Message-ID: <207076.c1785417371@nixpkgs.nixlore.dev>
-In-Reply-To: <207076@nixpkgs.nixlore.dev>
-References: <207076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] linux: simplify and document kernel customisation
+Date: Tue, 14 Nov 2023 14:22:26 +0000
+Message-ID: <207095.c1810308705@nixpkgs.nixlore.dev>
+In-Reply-To: <207095@nixpkgs.nixlore.dev>
+References: <207095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207076#issuecomment-1785417371
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207095#issuecomment-1810308705
+X-GitHub-Login: SaltyKitkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not sure why all these changes are needed. I have been running ferdium in wayland mode for a while and all I needed to do was add the flags `--ozone-platform-hint=auto` (as is the case with most electron apps). I have not been using ferdium for doing any calls though, is that why these changes are needed (to access microphone/webcam)?
+I'm so appreciate that you provide such a detailed document about building a customized kernel.
+
+Recently, I met some problem with building kernel with a different `stdenv`:
+
+I can set the stdenv for the kernel itself, but I dont know how to set the `stdenv` for packages in `kernelPackages` since it's built by `linuxPackagesFor`. Would you please provide some idea to solve that?
