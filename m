@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-c-io: 0.13.29 -> 0.13.32
-Date: Mon, 13 Nov 2023 18:11:34 +0000
-Message-ID: <253211.closed.1699899094@nixpkgs.nixlore.dev>
-In-Reply-To: <253211@nixpkgs.nixlore.dev>
-References: <253211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] salmon: init at 1.10.2
+Date: Tue, 14 Nov 2023 21:24:40 +0000
+Message-ID: <253179.c1811347927@nixpkgs.nixlore.dev>
+In-Reply-To: <253179@nixpkgs.nixlore.dev>
+References: <253179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253211
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253179#issuecomment-1811347927
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@FliegendeWurst looks like borg is stuck on something. I remember it took some time last time around, but not this long. Is this a problem?
