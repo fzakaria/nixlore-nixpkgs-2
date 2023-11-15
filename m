@@ -1,24 +1,67 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "Samuel-Martineau" <Samuel-Martineau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] qutebrowser: vulkan support, et al.
-Date: Sat, 11 Nov 2023 22:45:35 +0000
-Message-ID: <229149.rc1390296367@nixpkgs.nixlore.dev>
-In-Reply-To: <229149.rc1353084706@nixpkgs.nixlore.dev>
-References: <229149@nixpkgs.nixlore.dev> <229149.rc1353084706@nixpkgs.nixlore.dev>
+Subject: Re: darwin.builder: Example flake throws `both null and not null` error on `system.nixos.revision`
+Date: Wed, 15 Nov 2023 02:14:26 +0000
+Message-ID: <229542.c1811692699@nixpkgs.nixlore.dev>
+In-Reply-To: <229542@nixpkgs.nixlore.dev>
+References: <229542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229149#discussion_r1390296367
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229542#issuecomment-1811692699
+X-GitHub-Login: Samuel-Martineau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/qutebrowser/default.nix b/pkgs/applications/networking/browsers/qutebrowser/default.nix
-> @@ -101,7 +101,8 @@ python3.pkgs.buildPythonApplication {
->    in
->      ''
->      makeWrapperArgs+=(
-> -      "''${gappsWrapperArgs[@]}"
-> +      # exclusively use values from wrapper
-> +      --unset QT_PLUGIN_PATH
+> Still doesn't work for me: `error: a 'x86_64-linux' with features {} is required to build '/nix/store/pvbyf17zrrasf48wncdkgbfjd3pplbpv-append-initrd-secrets.drv', but I am a 'x86_64-darwin' with features {benchmark, big-parallel, nixos-test}`
 
-@nrdxp Do you think you could share your ambient `QT_PLUGIN_PATH` so I can try to debug the launch failure you get when this line is removed? Or perhaps I can try to replicate your config later if it's public on GitHub
+I was also running into this issue until I realized my (very dumb) mistake: the imperative commands shown in the [manual](https://nixos.org/manual/nixpkgs/stable/#sec-darwin-builder) are not an alternative to the declarative configuration, but required to bootstrap them (@sikmir, perhaps this is also your issue?). Thanks @DavSanchez  and @Gabriella439 for your explanations!
+
+In case it helps anyone, this is the module I use to load the virtual machine.
+```nix
+{
+  inputs,
+  system,
+  pkgs,
+  lib,
+  ...
+}: let
+  linuxSystem = builtins.replaceStrings ["darwin"] ["linux"] system;
+
+  darwin-builder = lib.nixosSystem {
+    system = linuxSystem;
+    modules = [
+      "${inputs.nixpkgs}/nixos/modules/profiles/macos-builder.nix"
+      {
+        virtualisation.host.pkgs = pkgs;
+        system.nixos.revision = lib.mkForce null;
+      }
+    ];
+  };
+in {
+  nix.distributedBuilds = true;
+  nix.buildMachines = [
+    {
+      hostName = "localhost";
+      sshUser = "builder";
+      publicHostKey = "c3NoLWVkMjU1MTkgQUFBQUMzTnphQzFsWkRJMU5URTVBQUFBSUpCV2N4Yi9CbGFxdDFhdU90RStGOFFVV3JVb3RpQzVxQkorVXVFV2RWQ2Igcm9vdEBuaXhvcwo=";
+      system = linuxSystem;
+      maxJobs = 4;
+      supportedFeatures = ["kvm" "benchmark" "big-parallel"];
+      protocol = "ssh-ng";
+    }
+  ];
+
+  launchd.daemons.darwin-builder = {
+    command = "${darwin-builder.config.system.build.macos-builder-installer}/bin/create-builder";
+    serviceConfig = {
+      KeepAlive = true;
+      RunAtLoad = true;
+      StandardOutPath = "/var/log/darwin-builder.log";
+      StandardErrorPath = "/var/log/darwin-builder.log";
+      WorkingDirectory = "/etc/nix/";
+    };
+  };
+}
+```
+
+Hopefully someone can learn from my mistakes :)
