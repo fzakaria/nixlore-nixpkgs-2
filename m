@@ -1,23 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "liarokapisv" <liarokapisv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] viber: 16.1.0.37 -> 21.0.0.1
-Date: Mon, 13 Nov 2023 17:06:39 +0000
-Message-ID: <260580.rc1391414312@nixpkgs.nixlore.dev>
-In-Reply-To: <260580.patch.5fcb710206d0@nixpkgs.nixlore.dev>
-References: <260580@nixpkgs.nixlore.dev> <260580.patch.5fcb710206d0@nixpkgs.nixlore.dev>
+Date: Wed, 15 Nov 2023 11:18:56 +0000
+Message-ID: <260580.rc1394064093@nixpkgs.nixlore.dev>
+In-Reply-To: <260580.rc1391332727@nixpkgs.nixlore.dev>
+References: <260580@nixpkgs.nixlore.dev> <260580.rc1391332727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260580#discussion_r1391414312
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260580#discussion_r1394064093
+X-GitHub-Login: liarokapisv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/ts/tslib/package.nix b/pkgs/by-name/ts/tslib/package.nix
 > @@ -0,0 +1,26 @@
-> +{ lib, fetchFromGitHub, stdenv, cmake }:
+> [...]
+> +    cmake
+> +  ];
 > +
-> +stdenv.mkDerivation rec {
-> +
+> +  meta = {
+> +    homepage = "http://www.tslib.org";
+> +    description = "C library for filtering touchscreen events";
+> +    license = lib.licenses.lgpl21;
+> +    platforms = [ "x86_64-linux" ];
 
-```suggestion
-```
+Fair enough. It's just that I could not test this in other platforms and wanted to be conservative.
