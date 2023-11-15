@@ -1,19 +1,29 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "bobrik" <bobrik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Build arbitrary Julia package environments in Nixpkgs
-Date: Thu, 09 Nov 2023 11:31:40 +0000
-Message-ID: <225513.c1803659745@nixpkgs.nixlore.dev>
-In-Reply-To: <225513@nixpkgs.nixlore.dev>
-References: <225513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] docker_24: init at 24.0.5
+Date: Wed, 15 Nov 2023 21:33:01 +0000
+Message-ID: <225309.rc1394830115@nixpkgs.nixlore.dev>
+In-Reply-To: <225309.patch.1c353c50ff6f@nixpkgs.nixlore.dev>
+References: <225309@nixpkgs.nixlore.dev> <225309.patch.1c353c50ff6f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225513#issuecomment-1803659745
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225309#discussion_r1394830115
+X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> But you could (unless I'm not seeing something) replace those chunks of Nix with a single `json.dump`
+> diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
+> @@ -181,14 +182,13 @@ rec {
+> [...]
+> -      ++ lib.optional withBtrfs btrfs-progs
+> -      ++ lib.optional withSystemd systemd
+> -      ++ lib.optional withSeccomp libseccomp
+> -      ++ plugins;
+> -
+> -    patches = [
+> +
+> +    buildInputs = plugins ++ lib.optionals (lib.versionAtLeast version "23") [
 
-FWIW what you describe sort of already exists for the Julia sources; see the `closureYaml` attr. In principle you could take what happens in `sources_nix.py` to produce `julia-sources.nix` and do all that processing in Nix--but I wouldn't particularly want to attempt it.
+This doesn't work on `aarch64-darwin`:
 
-The artifacts side of things is even more complex. I think the refactor you describe could be done, but most of the meat would have to stay in Python (for example, using `subprocess` to invoke Julia subprocesses). I think you'd end up with an extra step and not much extra clarity to show for it, because `generic.nix` would be fairly short.
+* https://github.com/NixOS/nixpkgs/pull/264461#issuecomment-1813291023
