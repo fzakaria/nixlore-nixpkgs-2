@@ -1,20 +1,17 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [Tracking] ROCm packages
-Date: Tue, 31 Oct 2023 17:35:18 +0000
-Message-ID: <197885.c1787676481@nixpkgs.nixlore.dev>
+Date: Wed, 15 Nov 2023 13:47:26 +0000
+Message-ID: <197885.c1812566675@nixpkgs.nixlore.dev>
 In-Reply-To: <197885@nixpkgs.nixlore.dev>
 References: <197885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197885#issuecomment-1787676481
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197885#issuecomment-1812566675
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice!
-I think we shouldn’t add anything to `<package>.tests` that is not also runnable as a (pure) nix test because these get parsed by scripts and bots.
-Why not set the `testScript = "${rocmPackages_5.rocm-smi-variants.shared}/bin/rocm-smi"`?
-That would be easier to build most tests :)
-
-I think the `rocminfo` test can check the output that it actually detected something (like `rocminfo | grep -E 'Device Type: +GPU'` and `rocm_agent_enumerator | grep -E 'gfx[^0]'`). That makes sure we don’t ship something that’s unable to find GPUs.
+I'm going to take a bit of a break from ROCm and work on another project.
+I'll try to work on the major updates/upgrades here and there, but until early-mid next year the other project is going to be my focus.
+If there's any major issues or if you just need something explained, don't hesitate to ping me.
