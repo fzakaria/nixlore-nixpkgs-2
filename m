@@ -1,17 +1,15 @@
-From: "SrEstegosaurio" <SrEstegosaurio@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam fails to launch on unstable
-Date: Mon, 13 Nov 2023 22:15:53 +0000
-Message-ID: <238101.c1809222633@nixpkgs.nixlore.dev>
-In-Reply-To: <238101@nixpkgs.nixlore.dev>
-References: <238101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swiProlog: 8.3.29 -> 9.1.10
+Date: Wed, 15 Nov 2023 00:44:00 +0000
+Message-ID: <238272.c1811621166@nixpkgs.nixlore.dev>
+In-Reply-To: <238272@nixpkgs.nixlore.dev>
+References: <238272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238101#issuecomment-1809222633
-X-GitHub-Login: SrEstegosaurio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238272#issuecomment-1811621166
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Steam will work flawlessly with the mesaa-git
-
-I might be mistaken but doesn't `mesa-git` not work when using nvidia on a laptop? Or at least I recall seeing something similar on the [chaotic-cx/nyx](https://github.com/chaotic-cx/nyx) options description.
+https://github.com/NixOS/nixpkgs/commit/93ba4194baf98ce95f2cbf8d4ea15bb38713ed0a
