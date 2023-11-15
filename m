@@ -1,13 +1,13 @@
-From: "Freakmiko" <Freakmiko@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jellyseerr: 1.4.1 -> 1.7.0
-Date: Wed, 15 Nov 2023 18:50:26 +0000
-Message-ID: <259076.rc1394645318@nixpkgs.nixlore.dev>
+Date: Wed, 15 Nov 2023 19:11:47 +0000
+Message-ID: <259076.rc1394665733@nixpkgs.nixlore.dev>
 In-Reply-To: <259076.rc1375265260@nixpkgs.nixlore.dev>
 References: <259076@nixpkgs.nixlore.dev> <259076.rc1375265260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259076#discussion_r1394645318
-X-GitHub-Login: Freakmiko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259076#discussion_r1394665733
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    "swr": "2.0.4",
 > +    "typeorm": "0.3.12",
 
-Right above that it says "Warning (For windows users)" so this shouldn't be of concern, right?
+sorry, you are right.
