@@ -1,17 +1,17 @@
-From: "stnert" <stnert@users.noreply.github.com>
+From: "c3lphie" <c3lphie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package request: wazuh-agent
-Date: Wed, 15 Nov 2023 16:44:07 +0000
-Message-ID: <230623.c1812890671@nixpkgs.nixlore.dev>
+Date: Wed, 15 Nov 2023 16:54:13 +0000
+Message-ID: <230623.c1812907391@nixpkgs.nixlore.dev>
 In-Reply-To: <230623@nixpkgs.nixlore.dev>
 References: <230623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230623#issuecomment-1812890671
-X-GitHub-Login: stnert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230623#issuecomment-1812907391
+X-GitHub-Login: c3lphie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@c3lphie 
 
-It would be interesting. Do you still intend to proceed with packaging?
+I can definetly try and give it a shot.
+I have like zero experience as i said so help would be more than apreciated
