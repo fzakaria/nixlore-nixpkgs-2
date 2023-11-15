@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Monophony
-Date: Tue, 31 Oct 2023 07:33:36 +0000
-Message-ID: <217848.closed.1698737616@nixpkgs.nixlore.dev>
-In-Reply-To: <217848@nixpkgs.nixlore.dev>
-References: <217848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/gitea: add nginx configuration
+Date: Wed, 15 Nov 2023 17:23:52 +0000
+Message-ID: <218020.c1812955648@nixpkgs.nixlore.dev>
+In-Reply-To: <218020@nixpkgs.nixlore.dev>
+References: <218020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217848
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218020#issuecomment-1812955648
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Rebased PR.
