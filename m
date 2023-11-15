@@ -1,13 +1,13 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "adrian-gierakowski" <adrian-gierakowski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] pkgs.dockertools.buildLayeredImage: customisable layering strategy
-Date: Wed, 15 Nov 2023 11:47:36 +0000
-Message-ID: <122608.rc1394092790@nixpkgs.nixlore.dev>
-In-Reply-To: <122608.patch.6cecfd8ad723@nixpkgs.nixlore.dev>
-References: <122608@nixpkgs.nixlore.dev> <122608.patch.6cecfd8ad723@nixpkgs.nixlore.dev>
+Date: Wed, 15 Nov 2023 15:16:42 +0000
+Message-ID: <122608.rc1394352334@nixpkgs.nixlore.dev>
+In-Reply-To: <122608.rc1394092790@nixpkgs.nixlore.dev>
+References: <122608@nixpkgs.nixlore.dev> <122608.rc1394092790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122608#discussion_r1394092790
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122608#discussion_r1394352334
+X-GitHub-Login: adrian-gierakowski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            else import
 > +              ./popularity-contest-layaring-pipeline.nix
 
-Is layaring instead of layering a typo here?
+Seems like. Thanks!
