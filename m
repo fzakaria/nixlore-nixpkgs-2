@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nodu" <nodu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] WIP: GCC with separated runtime libraries
-Date: Tue, 31 Oct 2023 18:01:23 +0000
-Message-ID: <132343.c1787720032@nixpkgs.nixlore.dev>
-In-Reply-To: <132343@nixpkgs.nixlore.dev>
-References: <132343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] Add NordVPN Package and Module
+Date: Wed, 15 Nov 2023 20:41:41 +0000
+Message-ID: <132082.c1813232100@nixpkgs.nixlore.dev>
+In-Reply-To: <132082@nixpkgs.nixlore.dev>
+References: <132082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132343#issuecomment-1787720032
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132082#issuecomment-1813232100
+X-GitHub-Login: nodu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/2023-10-31-nixpkgs-architecture-team-meeting-45/34846/1
++1
