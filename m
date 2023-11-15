@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/stdenv: normalize attributes where setup.sh makes no distinction
-Date: Sun, 22 Oct 2023 07:36:45 +0000
-Message-ID: <201131.closed.1697960205@nixpkgs.nixlore.dev>
-In-Reply-To: <201131@nixpkgs.nixlore.dev>
-References: <201131@nixpkgs.nixlore.dev>
+Subject: Re: sourcehut: many missing /query-locations for nginx config
+Date: Wed, 15 Nov 2023 21:42:43 +0000
+Message-ID: <201424.c1813306064@nixpkgs.nixlore.dev>
+In-Reply-To: <201424@nixpkgs.nixlore.dev>
+References: <201424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201131
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201424#issuecomment-1813306064
+X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This was fixed with #245394.
