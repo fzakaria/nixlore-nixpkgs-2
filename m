@@ -1,8 +1,8 @@
 From: "GTrunSec" <GTrunSec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] coq_kernel: init at 1.6.0
-Date: Thu, 16 Nov 2023 04:47:36 +0000
-Message-ID: <171202.closed.1700110056@nixpkgs.nixlore.dev>
+Date: Thu, 16 Nov 2023 04:47:40 +0000
+Message-ID: <171202.reopened.1700110060@nixpkgs.nixlore.dev>
 In-Reply-To: <171202@nixpkgs.nixlore.dev>
 References: <171202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
