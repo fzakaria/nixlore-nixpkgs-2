@@ -1,12 +1,12 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Python3Packages.glueviz: init at 1.14.1
-Date: Thu, 16 Nov 2023 12:09:09 +0000
-Message-ID: <208665.rc1395599723@nixpkgs.nixlore.dev>
+Date: Thu, 16 Nov 2023 12:09:17 +0000
+Message-ID: <208665.rc1395599870@nixpkgs.nixlore.dev>
 In-Reply-To: <208665.patch.88b2484e76ff@nixpkgs.nixlore.dev>
 References: <208665@nixpkgs.nixlore.dev> <208665.patch.88b2484e76ff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208665#discussion_r1395599723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208665#discussion_r1395599870
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,6 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,65 @@
 > +{ lib
 > +, python
-> +, buildPythonPackage
-> +, fetchFromGitHub
-> +, pythonOlder
-> +, setuptools
-> +, setuptools-scm
-> +, sphinx
 
 ```suggestion
 ```
