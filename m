@@ -1,31 +1,51 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "sg-qwt" <sg-qwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: babashka (GraalVM) have broken UTF-8 support
-Date: Wed, 15 Nov 2023 22:36:12 +0000
-Message-ID: <260161.c1813374737@nixpkgs.nixlore.dev>
+Date: Thu, 16 Nov 2023 06:49:30 +0000
+Message-ID: <260161.c1813879361@nixpkgs.nixlore.dev>
 In-Reply-To: <260161@nixpkgs.nixlore.dev>
 References: <260161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260161#issuecomment-1813374737
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260161#issuecomment-1813879361
+X-GitHub-Login: sg-qwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So I got this warning:
-> 
-> ```
-> /nix/store/lf0wpjrj8yx4gsmw2s3xfl58ixmqk8qa-bash-5.2-p15/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
-> Warning: Option 'EnableAllSecurityServices' is deprecated and might be removed in a future release. Please refer to the GraalVM release notes.
-> ```
-> 
-> But this was after `native-image` already started to build, so I assume this is the same issue as [oracle/graal#7502](https://github.com/oracle/graal/issues/7502) and need to be fixed upstream.
+While I'm not familiar with graalvm, I do find a hack for this issue, maybe @thiagokokada can weigh in to test whether this hack is valid:
 
-To explain in more details why I think this is an upstream issue: I don't get the same `warning: setlocal` in the initial part of the build, only when the build starts that I get this warning.
+Some inspiration from a random reddit post and those issues: 
+https://www.reddit.com/r/javahelp/comments/17vtjbk/printing_unicode_characters/
+https://github.com/oracle/graal/issues/2492
+https://github.com/oracle/graal/issues/2398
 
-So what I assume `native-image` is doing:
-- Running the CC (C Compiler) inside a shell with clean environment
-- We see the `bash: warning: setlocale`, because this shell couldn't set the proper locale thanks to missing environment variables (e.g.: `LOCALE_ARCHIVE = "${pkgs.glibcLocales}/lib/locale/locale-archive"`)
-- Since this shell environment has no environment variables (at least, not the environment variables that we need), this ends up breaking macOS compilation and locale (Unicode) support in Linux
+And I do find https://github.com/oracle/graal/blob/master/substratevm/src/com.oracle.svm.core/src/com/oracle/svm/core/jdk/SystemInOutErrSupport.java it's using `System.getProperty("sun.stdout.encoding")`, so I thought if I added those two into build args, maybe it'd work. And indeed it seems to work..
 
-Not sure why it works in GraalVM itself though yet. This is all really strange.
+```
+    extraNativeImageBuildArgs = [
+      "-H:+ReportExceptionStackTraces"
+      "-J-Dsun.stdout.encoding=UTF-8"
+      "-J-Dsun.stderr.encoding=UTF-8"
+      "--no-fallback"
+      "--native-image-info"
+      "--enable-preview"
+    ];
+```
+
+After I built bb with above args, 
+```
+> ./result/bin/bb -e '(System/getProperty "stdout.encoding")'
+"UTF-8"
+
+# unicode displayed correctly 
+> ./result/bin/bb -e "(println \"你们\")" 
+你们
+
+# before it reported this
+> nix run github:NixOS/nixpkgs/nixos-unstable#babashka-unwrapped -- -e '(System/getProperty "stdout.encoding")'
+"ANSI_X3.4-1968"
+
+# unicode not showing ??
+> nix run github:NixOS/nixpkgs/nixos-unstable#babashka-unwrapped -- -e "(println \"你们\")"
+??
+```
