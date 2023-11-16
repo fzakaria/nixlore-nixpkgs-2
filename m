@@ -1,28 +1,19 @@
-From: "nodu" <nodu@users.noreply.github.com>
+From: "ardishko" <ardishko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nordvpn: init at 3.15.5
-Date: Thu, 16 Nov 2023 15:46:22 +0000
-Message-ID: <220616.c1814719311@nixpkgs.nixlore.dev>
-In-Reply-To: <220616@nixpkgs.nixlore.dev>
-References: <220616@nixpkgs.nixlore.dev>
+Subject: Re: Package request: SGDBoop
+Date: Thu, 16 Nov 2023 21:12:17 +0000
+Message-ID: <220937.c1815322308@nixpkgs.nixlore.dev>
+In-Reply-To: <220937@nixpkgs.nixlore.dev>
+References: <220937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220616#issuecomment-1814719311
-X-GitHub-Login: nodu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220937#issuecomment-1815322308
+X-GitHub-Login: ardishko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi all! @LuisChDev Thanks for the effort getting this far! Any thing I can help to get this PR over the line?
+> Was going to request this as well, until I saw there's already two Issues opened.
+> 
+> I read through the [install.sh](https://github.com/SteamGridDB/SGDBoop/blob/main/linux-release/install.sh) file, and it seems not too complicated? Unless of course nixpkgs want to make this from source, which is fair.
 
-I'm able to set this up locally, VPN connection seems to be working.
-
-However, when trying to enable mesh I get the following in journalctl:
-```
-nordvpnd[5723]: 2023/11/16 08:39:54 [Info] adding mesh route
-nordvpnd[5723]: 2023/11/16 08:39:54 [Warning] opening hosts file: open /etc/hosts: read-only file system
-
-nordvpnd[5723]: 2023/11/16 08:39:54 [Warning] iptables modifying rule: exit status 1: iptables: Bad rule (does a matching rule exist in that chain?).
-
-nordvpnd[5723]: 2023/11/16 08:39:54 [Info] updating mesh dns
-nordvpnd[5723]: 2023/11/16 08:39:54 [Defer] opening hosts file: open /etc/hosts: read-only file system
-```
+I am trying to package this aswell and it doesn't seem too complicated, yeah.
