@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-c-mqtt: 0.8.14 -> 0.9.8
-Date: Mon, 13 Nov 2023 18:11:52 +0000
-Message-ID: <250107.closed.1699899112@nixpkgs.nixlore.dev>
-In-Reply-To: <250107@nixpkgs.nixlore.dev>
-References: <250107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lcab: init at 1.0b12
+Date: Thu, 16 Nov 2023 17:18:43 +0000
+Message-ID: <250536.r1735011850@nixpkgs.nixlore.dev>
+In-Reply-To: <250536@nixpkgs.nixlore.dev>
+References: <250536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250107
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250536#pullrequestreview-1735011850
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
