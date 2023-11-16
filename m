@@ -1,17 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "davisrichard437" <davisrichard437@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/flake: set up NIX_PATH and system flake registry automatically
-Date: Thu, 16 Nov 2023 02:34:23 +0000
-Message-ID: <254405.r1733390216@nixpkgs.nixlore.dev>
-In-Reply-To: <254405@nixpkgs.nixlore.dev>
-References: <254405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.abjad: init at 3.19
+Date: Thu, 16 Nov 2023 09:21:18 +0000
+Message-ID: <254114.c1814067424@nixpkgs.nixlore.dev>
+In-Reply-To: <254114@nixpkgs.nixlore.dev>
+References: <254114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254405#pullrequestreview-1733390216
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254114#issuecomment-1814067424
+X-GitHub-Login: davisrichard437
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wanted to review this, but it's hard to know what's going on if it's all in a single commit. Could you split this up into some smaller ones?
-
-Edit: Oh I just saw https://github.com/NixOS/nixpkgs/pull/254405#issuecomment-1744360242. Still I feel like having this be in two commits or even more would be beneficial for future readers, especially for such a non-trivial change.
+My bad, figured it out: one test failed on 3.11 that I forgot to remove. I don't know if this is an idiomatic way to disable tests for a specific version of python, so I would appreciate some feedback on that front. I have also now (I think?) successfully managed to patch the code to point directly to the binary. Other than that, pending `ofborg-eval`, I think everything is ready to go.
