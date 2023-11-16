@@ -1,17 +1,17 @@
-From: "mdarocha" <mdarocha@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] azure-functions-core-tools: build from source + update to 4.0.5413
-Date: Wed, 15 Nov 2023 21:22:12 +0000
-Message-ID: <258202.r1733011187@nixpkgs.nixlore.dev>
-In-Reply-To: <258202@nixpkgs.nixlore.dev>
-References: <258202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/soju: add admin socket option and sojuctl wrapper
+Date: Thu, 16 Nov 2023 20:19:36 +0000
+Message-ID: <258520.c1815253010@nixpkgs.nixlore.dev>
+In-Reply-To: <258520@nixpkgs.nixlore.dev>
+References: <258520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258202#pullrequestreview-1733011187
-X-GitHub-Login: mdarocha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258520#issuecomment-1815253010
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: mdarocha <mdarocha@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/1016/76
