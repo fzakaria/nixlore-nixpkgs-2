@@ -1,15 +1,19 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] joomscan: init at unstable-2021-06-08
-Date: Mon, 13 Nov 2023 03:48:12 +0000
-Message-ID: <184948.merged.1699847292@nixpkgs.nixlore.dev>
-In-Reply-To: <184948@nixpkgs.nixlore.dev>
-References: <184948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apache-users: init at 2.1
+Date: Fri, 17 Nov 2023 11:39:01 +0000
+Message-ID: <184803.r1736722471@nixpkgs.nixlore.dev>
+In-Reply-To: <184803@nixpkgs.nixlore.dev>
+References: <184803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184948
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184803#pullrequestreview-1736722471
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bcd19c5881747a4f24561fb7d58d0d068192d639.
+Approved.
+
+It would have been nice if the script would have responded to `--help`, or `--version`.. I'm not sure the script is functional, but it builds and the expression looks good.
+
+Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
