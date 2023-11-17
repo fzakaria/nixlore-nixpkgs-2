@@ -1,16 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "zyansheep" <zyansheep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `python310Packages.apache-beam` build failure on x86_64-linux as of `cf73a86c`
-Date: Thu, 16 Nov 2023 04:23:24 +0000
-Message-ID: <248445.c1813768370@nixpkgs.nixlore.dev>
-In-Reply-To: <248445@nixpkgs.nixlore.dev>
-References: <248445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] glibc: implement `LD_FALLBACK_PATH` environment variable
+Date: Fri, 17 Nov 2023 00:40:34 +0000
+Message-ID: <248547.c1815554224@nixpkgs.nixlore.dev>
+In-Reply-To: <248547@nixpkgs.nixlore.dev>
+References: <248547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248445#issuecomment-1813768370
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248547#issuecomment-1815554224
+X-GitHub-Login: zyansheep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great progress on pandas2 support. https://github.com/apache/beam/pull/28636
-We will be able to fix this in the near future.
+Any progress on this? (Anything I could help with?)
+
+I'm running into the glibc not found bug trying to compile a tauri app, which I think this would help with :)
