@@ -1,15 +1,15 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "12471220" <12471220@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] documentation: fix the nix-env metadata query example
-Date: Sun, 27 Aug 2023 18:20:28 +0000
-Message-ID: <164228.closed.1693160428@nixpkgs.nixlore.dev>
-In-Reply-To: <164228@nixpkgs.nixlore.dev>
-References: <164228@nixpkgs.nixlore.dev>
+Subject: Re: libvirt: openGL does not work with Nvidia GPUs
+Date: Fri, 17 Nov 2023 14:13:34 +0000
+Message-ID: <164436.c1816503748@nixpkgs.nixlore.dev>
+In-Reply-To: <164436@nixpkgs.nixlore.dev>
+References: <164436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164228
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/164436#issuecomment-1816503748
+X-GitHub-Login: 12471220
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+fuck you nvidia
