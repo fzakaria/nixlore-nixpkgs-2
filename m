@@ -1,17 +1,17 @@
-From: "zyansheep" <zyansheep@users.noreply.github.com>
+From: "jeff-hykin" <jeff-hykin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] glibc: implement `LD_FALLBACK_PATH` environment variable
-Date: Fri, 17 Nov 2023 00:40:34 +0000
-Message-ID: <248547.c1815554224@nixpkgs.nixlore.dev>
+Date: Fri, 17 Nov 2023 04:21:56 +0000
+Message-ID: <248547.c1815726772@nixpkgs.nixlore.dev>
 In-Reply-To: <248547@nixpkgs.nixlore.dev>
 References: <248547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248547#issuecomment-1815554224
-X-GitHub-Login: zyansheep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248547#issuecomment-1815726772
+X-GitHub-Login: jeff-hykin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any progress on this? (Anything I could help with?)
+> compile a tauri app
 
-I'm running into the glibc not found bug trying to compile a tauri app, which I think this would help with :)
+if you get that working, ping me! That's one of the projects that brought me here as well
