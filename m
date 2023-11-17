@@ -1,20 +1,36 @@
-From: "io12" <io12@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fw-ectool: init at unstable-2022-12-03
-Date: Tue, 14 Nov 2023 18:49:43 +0000
-Message-ID: <252167.c1810940466@nixpkgs.nixlore.dev>
-In-Reply-To: <252167@nixpkgs.nixlore.dev>
-References: <252167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pixiecore: fix port 4011 from tcp to udp
+Date: Fri, 17 Nov 2023 21:39:34 +0000
+Message-ID: <252117.r1737974811@nixpkgs.nixlore.dev>
+In-Reply-To: <252117@nixpkgs.nixlore.dev>
+References: <252117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252167#issuecomment-1810940466
-X-GitHub-Login: io12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252117#pullrequestreview-1737974811
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The repo https://github.com/DHowett/framework-ec was last updated Dec 3, 2022 and on the [creator's website](https://www.howett.net/projects/framework-ec-suite/) he says
+Approved.
 
-> - A fork of the Chromium project’s `ectool` ([ DHowett/fw-ectool](https://github.com/DHowett/fw-ectool) ), which implements the MEC LPC protocol. It only works on Linux. Discontinued.
-> - An upstream [pull request](https://github.com/FrameworkComputer/EmbeddedController/pull/5) to Framework that adds that same support to their build of `ectool`
+Sorry for the late reply.
 
-This sounds to me like the repo used in this package is discontinued and all the forked changes were merged upstream, but I'm not 100% sure.
+It's weird that I'm using pixecore at work with the port open as TCP. 
+
+It seems that port is sometimes used in both:
+```sh
+❯ grep 4011 /etc/services
+altserviceboot   4011/tcp   # Alternate Service Boot
+altserviceboot   4011/udp   # Alternate Service Boot
+```
+
+but it looks like pixiecore is only listening on UDP:
+```sh
+❯ sudo ss -lnp | grep 4011
+udp   UNCONN 0      0                                                                                 0.0.0.0:4011             0.0.0.0:*    users:(("pixiecore",pid=1010,fd=8))
+```
+
+Thank you very much for the PR.
+
+Reviewed-by: bbigras <bbigras@users.noreply.github.com>
