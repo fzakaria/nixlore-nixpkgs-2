@@ -1,27 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tidgi: init at 0.9.6
-Date: Fri, 17 Nov 2023 13:25:57 +0000
-Message-ID: <247713.rc1397304397@nixpkgs.nixlore.dev>
-In-Reply-To: <247713.rc1395868845@nixpkgs.nixlore.dev>
-References: <247713@nixpkgs.nixlore.dev> <247713.rc1395868845@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_44_=E2=86=92_45?=
+Date: Fri, 17 Nov 2023 19:36:21 +0000
+Message-ID: <247766.c1816979523@nixpkgs.nixlore.dev>
+In-Reply-To: <247766@nixpkgs.nixlore.dev>
+References: <247766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247713#discussion_r1397304397
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247766#issuecomment-1816979523
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ti/tidgi/package.nix b/pkgs/by-name/ti/tidgi/package.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +    mkdir -p $out/Applications
-> +    cp -r *.app $out/Applications
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Customizable personal knowledge-base with git as backup manager and blogging platform.";
+Looking at `man $(nix-build -A xdg-desktop-portal)/share/man/man5/`, the `sysconfdir` was pointing to `$out/etc` so our configs would not actually be used. 
 
-Probably a translation mistake. In the same readme, it later says "It used to named TiddlyGit, means TiddlyWiki with easy Git backup, short for TidGi now."
+**Edit:** Fixed.
