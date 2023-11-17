@@ -1,23 +1,22 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xpipe: init at 1.7.3
-Date: Thu, 16 Nov 2023 08:53:48 +0000
-Message-ID: <259855.r1733837634@nixpkgs.nixlore.dev>
-In-Reply-To: <259855@nixpkgs.nixlore.dev>
-References: <259855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fastcdr: 1.1.1 -> 2.1.0
+Date: Fri, 17 Nov 2023 17:29:50 +0000
+Message-ID: <260019.c1816819058@nixpkgs.nixlore.dev>
+In-Reply-To: <260019@nixpkgs.nixlore.dev>
+References: <260019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259855#pullrequestreview-1733837634
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260019#issuecomment-1816819058
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Rebased to latest HEAD, add bump 2.0.0 -> 2.1.0.
 
-Result of `nixpkgs-review pr 259855` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built:
+  2 packages built:
 
-- xpipe
-
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+- fastcdr
+- fastcdr.doc
