@@ -1,13 +1,13 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "ifurther" <ifurther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Python3Packages.glueviz: init at 1.14.1
-Date: Thu, 16 Nov 2023 20:40:23 +0000
-Message-ID: <208665.rc1396307074@nixpkgs.nixlore.dev>
-In-Reply-To: <208665.patch.c7a324364e7d@nixpkgs.nixlore.dev>
-References: <208665@nixpkgs.nixlore.dev> <208665.patch.c7a324364e7d@nixpkgs.nixlore.dev>
+Date: Fri, 17 Nov 2023 14:26:18 +0000
+Message-ID: <208665.rc1397398026@nixpkgs.nixlore.dev>
+In-Reply-To: <208665.rc1396307074@nixpkgs.nixlore.dev>
+References: <208665@nixpkgs.nixlore.dev> <208665.rc1396307074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208665#discussion_r1396307074
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208665#discussion_r1397398026
+X-GitHub-Login: ifurther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,9 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +, fetchFromGitHub
 > +, pythonOlder
 
-```suggestion
-, pythonOlder
-, python
-```
-
-Sorry, `nixpkgs-hammer` erroneously flagged this as unused
+Ok, I added.
