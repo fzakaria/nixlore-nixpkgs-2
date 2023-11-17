@@ -1,19 +1,27 @@
-From: "apraga" <apraga@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] bio-bigfile: init 1.07
-Date: Sun, 12 Nov 2023 20:58:44 +0000
-Message-ID: <186462.c1807237517@nixpkgs.nixlore.dev>
-In-Reply-To: <186462@nixpkgs.nixlore.dev>
-References: <186462@nixpkgs.nixlore.dev>
+Date: Fri, 17 Nov 2023 11:13:38 +0000
+Message-ID: <186462.rc1397107529@nixpkgs.nixlore.dev>
+In-Reply-To: <186462.patch.75fc8ae0f438@nixpkgs.nixlore.dev>
+References: <186462@nixpkgs.nixlore.dev> <186462.patch.75fc8ae0f438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186462#issuecomment-1807237517
-X-GitHub-Login: apraga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186462#discussion_r1397107529
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @doronbehar for your review. The code should be cleaner taking into account latest change in kent :
-- only the possibility to add patches has been added
-Your changes have been merged with a separate commit for kent.
+> diff --git a/pkgs/development/perl-modules/Bio-BigFile/default.nix b/pkgs/development/perl-modules/Bio-BigFile/default.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +      rev = "v${version}_base";
+> +      sha256 = "1455dwzpaq4hyhcqj3fpwgq5a39kp46qarfbr6ms6l2lz583r083";
+> +    };
+> +
+> +    # The first patch is a custom fix  for linking error with zlib.
+> +    patches = [
+> +      ./kent-utils.patch
+> +      (fetchpatch {
 
-I'm unsure why github is blocking the process as everything looks addressed to me.
+I meant in [my previous comment](https://github.com/NixOS/nixpkgs/pull/186462/files#r1350704526), that a comment for this patch is missing.
