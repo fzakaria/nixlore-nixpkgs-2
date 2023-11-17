@@ -1,15 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sway: generalize wrapper
-Date: Fri, 17 Nov 2023 14:36:36 +0000
-Message-ID: <259158.merged.1700231796@nixpkgs.nixlore.dev>
-In-Reply-To: <259158@nixpkgs.nixlore.dev>
-References: <259158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.mypy-boto3-*: 1.2x.x -> 1.33.0, python311Packages.botocore-stubs: 1.33.0 -> 1.33.8
+Date: Fri, 17 Nov 2023 19:24:26 +0000
+Message-ID: <259342.c1816966400@nixpkgs.nixlore.dev>
+In-Reply-To: <259342@nixpkgs.nixlore.dev>
+References: <259342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259158
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259342#issuecomment-1816966400
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ffff2026657219fed14483944a565d27341a75c.
+With `types-aiobotocore-*` we will run into the same issue.
