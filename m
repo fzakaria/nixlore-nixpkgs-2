@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "name-snrl" <name-snrl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.cry: 0.6.7 -> 1.0.1
-Date: Fri, 17 Nov 2023 07:44:39 +0000
-Message-ID: <242391.closed.1700207079@nixpkgs.nixlore.dev>
-In-Reply-To: <242391@nixpkgs.nixlore.dev>
-References: <242391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/openvpn3: Add support for systemd-resolved
+Date: Sat, 18 Nov 2023 15:37:57 +0000
+Message-ID: <242371.c1817540115@nixpkgs.nixlore.dev>
+In-Reply-To: <242371@nixpkgs.nixlore.dev>
+References: <242371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242391
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242371#issuecomment-1817540115
+X-GitHub-Login: name-snrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@Janik-Haag hey, is there any way to add a package with `enableSystemdResolved = true` to the binary cache? Do we need to add it to all-packages or how? I don't want to build it every time I upgrade
