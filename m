@@ -1,17 +1,28 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "dbarrosop" <dbarrosop@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] flood-for-transmission: init at 2023-11-17T12-46-13
-Date: Fri, 17 Nov 2023 13:11:17 +0000
-Message-ID: <241247.r1736943741@nixpkgs.nixlore.dev>
-In-Reply-To: <241247@nixpkgs.nixlore.dev>
-References: <241247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: Formally deprecate `boot.loader.raspberryPi`
+Date: Sat, 18 Nov 2023 11:27:18 +0000
+Message-ID: <241534.c1817483000@nixpkgs.nixlore.dev>
+In-Reply-To: <241534@nixpkgs.nixlore.dev>
+References: <241534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241247#pullrequestreview-1736943741
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241534#issuecomment-1817483000
+X-GitHub-Login: dbarrosop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I just landed here due to the deprecation notice:
 
-Reviewed-by: ambroisie <ambroisie@users.noreply.github.com>
+```
+trace: warning: The option set for `boot.loader.raspberrypi` has been recommended against
+for years, and is now formally deprecated.
+```
+
+If I am understanding the comments around here the solution isn't as simple as just as replacing the raspberry-related settings with:
+
+```
+boot.loader.generic-extlinux-compatible.enable = true;
+```
+
+What are the steps to migrate? @SFrijters I am also booting from SSD and I also remember a painful experience making it work, which steps did you follow to migrate? I don't have a need for device tree overlays though.
