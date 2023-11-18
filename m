@@ -1,16 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "drakon64" <drakon64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxKernel.packages.linux_4_4: drop
-Date: Thu, 26 Oct 2023 19:14:23 +0000
-Message-ID: <159237.c1781753636@nixpkgs.nixlore.dev>
-In-Reply-To: <159237@nixpkgs.nixlore.dev>
-References: <159237@nixpkgs.nixlore.dev>
+Subject: Re: Discord renders a black window on Wayland
+Date: Sat, 18 Nov 2023 11:49:00 +0000
+Message-ID: <159267.c1817487180@nixpkgs.nixlore.dev>
+In-Reply-To: <159267@nixpkgs.nixlore.dev>
+References: <159267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159237#issuecomment-1781753636
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/159267#issuecomment-1817487180
+X-GitHub-Login: drakon64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For reference, 4.4 apparently still will be somewhat maintained within a project in The Linux Foundation: https://wiki.linuxfoundation.org/civilinfrastructureplatform/start
-... but I don't expect people here are really missing it.
+I've found that
+`discord --enable-features=UseOzonePlatform --ozone-platform=wayland --enable-features=WaylandWindowDecorations`
+also works on Wayland
