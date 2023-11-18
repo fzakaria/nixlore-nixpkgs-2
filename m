@@ -1,19 +1,27 @@
 From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/doas: add options for sudo shim
-Date: Sat, 18 Nov 2023 20:35:04 +0000
-Message-ID: <228387.c1817628721@nixpkgs.nixlore.dev>
-In-Reply-To: <228387@nixpkgs.nixlore.dev>
-References: <228387@nixpkgs.nixlore.dev>
+Date: Sat, 18 Nov 2023 20:56:19 +0000
+Message-ID: <228387.rc1398271056@nixpkgs.nixlore.dev>
+In-Reply-To: <228387.patch.eb2b42aea55f@nixpkgs.nixlore.dev>
+References: <228387@nixpkgs.nixlore.dev> <228387.patch.eb2b42aea55f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228387#issuecomment-1817628721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228387#discussion_r1398271056
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for not being explicit about this:
+> diff --git a/nixos/modules/security/doas.nix b/nixos/modules/security/doas.nix
+> @@ -262,31 +268,30 @@ in
+> [...]
+> +        '';
+> +        nativeBuildInputs = [ cfg.package ];
+> +        preferLocalBuild = true;
+> +      } ''
+>          # Make sure that the doas.conf file is syntactically valid.
+> -        "${pkgs.buildPackages.doas}/bin/doas -C $src && cp $src $out";
+> +        doas -C $src
+> +        cp $src $out
 
-I don't really want to support this (if you want sudo semantics, use sudo, IMHO; you can enable both at the same time just fine).
-
-That said, I won't prevent it from being merged if somebody else comes along and approves it. ~~However, if that does happen, I'd strongly request that you (or someone else who wants to maintain this part of the module) add themselves to the `meta.maintainers` list at the bottom.~~ (I missed that already happened)
+This script doesn't have `-e` set, so this will say that a config file "validated" even if it didn't. Please go back to the `&& cp`, which is easier to reason about.
