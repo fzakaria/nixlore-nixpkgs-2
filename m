@@ -1,17 +1,24 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "rbjorklin" <rbjorklin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vagrant: 2.3.4 -> 2.3.7, vagrant-libvirt-provider: 0.8.2 -> 0.12.2
-Date: Fri, 10 Nov 2023 19:06:51 +0000
-Message-ID: <240996.c1806290326@nixpkgs.nixlore.dev>
-In-Reply-To: <240996@nixpkgs.nixlore.dev>
-References: <240996@nixpkgs.nixlore.dev>
+Subject: Re: 1password-gui doesn't support PAM
+Date: Sat, 18 Nov 2023 04:03:06 +0000
+Message-ID: <240810.c1817363146@nixpkgs.nixlore.dev>
+In-Reply-To: <240810@nixpkgs.nixlore.dev>
+References: <240810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240996#issuecomment-1806290326
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/240810#issuecomment-1817363146
+X-GitHub-Login: rbjorklin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> Please use the module, not the package. This is expected behaviour.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2904
+It's not obvious to me what this means. Should I be doing this?
+```nix
+programs = {
+    _1password.enable = true;
+    _1password-gui.enable = true;
+    _1password-gui.polkitPolicyOwners = [ "rbjorklin" ];
+};
+```
