@@ -1,15 +1,15 @@
-From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix Julia packages with binary blobs failures and add `withPackages` attribute
-Date: Thu, 16 Nov 2023 16:54:10 +0000
-Message-ID: <210685.closed.1700153650@nixpkgs.nixlore.dev>
-In-Reply-To: <210685@nixpkgs.nixlore.dev>
-References: <210685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keepassrpc: use dontUnpack instead of placeholder unpackCmd/sourceRoot
+Date: Sat, 18 Nov 2023 16:44:16 +0000
+Message-ID: <210596.merged.1700325856@nixpkgs.nixlore.dev>
+In-Reply-To: <210596@nixpkgs.nixlore.dev>
+References: <210596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210685
-X-GitHub-Login: fedeinthemix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210596
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 54fbb395981824764734afe93512f1601bd43c7d.
