@@ -1,15 +1,24 @@
 From: "thenbe" <thenbe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zsa-udev-rules: new rule for voyager keyboard
-Date: Sat, 18 Nov 2023 21:17:19 +0000
-Message-ID: <258292.c1817645004@nixpkgs.nixlore.dev>
-In-Reply-To: <258292@nixpkgs.nixlore.dev>
-References: <258292@nixpkgs.nixlore.dev>
+Date: Sat, 18 Nov 2023 21:25:31 +0000
+Message-ID: <258292.rc1398273917@nixpkgs.nixlore.dev>
+In-Reply-To: <258292.rc1398264620@nixpkgs.nixlore.dev>
+References: <258292@nixpkgs.nixlore.dev> <258292.rc1398264620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258292#issuecomment-1817645004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258292#discussion_r1398273917
 X-GitHub-Login: thenbe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding it upstream does make more sense. I've opened a PR in the ZSA repo: https://github.com/zsa/wally/pull/135
+> diff --git a/pkgs/os-specific/linux/zsa-udev-rules/default.nix b/pkgs/os-specific/linux/zsa-udev-rules/default.nix
+> @@ -20,6 +20,8 @@ stdenv.mkDerivation rec {
+>      mkdir -p $out/lib/udev/rules.d
+>      cp dist/linux64/50-oryx.rules $out/lib/udev/rules.d/
+>      cp dist/linux64/50-wally.rules $out/lib/udev/rules.d/
+> +    echo '# Voyager' >> $out/lib/udev/rules.d/50-wally.rules
+
+> drop a 50-keymapp.rules in there or so
+
+@Shawn8901 I'd love to incorporate your suggestion since you seem to know much more about this than I do (I just copied the rule from ZSA's wiki). However, I don't know how. I've opened an identical [PR](https://github.com/zsa/wally/pull/135) in ZSA's repo and if you wish to `add a suggestion` I'll gladly accept it.
