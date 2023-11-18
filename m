@@ -1,17 +1,27 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "sdht0" <sdht0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bisq-desktop: 1.9.12 -> 1.9.14
-Date: Sat, 18 Nov 2023 13:21:38 +0000
-Message-ID: <260499.c1817508438@nixpkgs.nixlore.dev>
-In-Reply-To: <260499@nixpkgs.nixlore.dev>
-References: <260499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/systemd-boot: Add support for an XBOOTLDR partition
+Date: Sat, 18 Nov 2023 15:13:57 +0000
+Message-ID: <260241.rc1398225205@nixpkgs.nixlore.dev>
+In-Reply-To: <260241.rc1391770660@nixpkgs.nixlore.dev>
+References: <260241@nixpkgs.nixlore.dev> <260241.rc1391770660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260499#issuecomment-1817508438
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260241#discussion_r1398225205
+X-GitHub-Login: sdht0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was ready to merge, but I may need to rebase it since it's now rather old. I'm waiting to clear the 23.11 release, because there's a lot of activity happening on the master branch.
+> diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
+> @@ -325,9 +337,18 @@ def main() -> None:
+> [...]
+> -            print("could not sync @efiSysMountPoint@: {}".format(os.strerror(rc)), file=sys.stderr)
+> +            print("could not sync @bootMountPoint@: {}".format(os.strerror(rc)), file=sys.stderr)
+> +
+> +        if "@bootMountPoint@" != "@efiSysMountPoint@":
+> +            # Cleanup any entries in ESP if xbootldrMountPoint is set.
+> +            # If the user later unsets xbootldrMountPoint, entries in XBOOTLDR will not be cleaned up
+> +            # automatically, as we don't have information about the mount point anymore.
+> +            cleanup_esp()
 
-If you want, you can copy the package and add it to your flake, in the mean time.
+@JulienMalka Did you get a chance to look at this?
