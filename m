@@ -1,19 +1,30 @@
-From: "ardishko" <ardishko@users.noreply.github.com>
+From: "forgondolin" <forgondolin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: SGDBoop
-Date: Thu, 16 Nov 2023 21:12:17 +0000
-Message-ID: <220937.c1815322308@nixpkgs.nixlore.dev>
-In-Reply-To: <220937@nixpkgs.nixlore.dev>
-References: <220937@nixpkgs.nixlore.dev>
+Subject: Re: cardinal: Communication error with the JACK server
+Date: Sat, 18 Nov 2023 18:18:05 +0000
+Message-ID: <220890.c1817588267@nixpkgs.nixlore.dev>
+In-Reply-To: <220890@nixpkgs.nixlore.dev>
+References: <220890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220937#issuecomment-1815322308
-X-GitHub-Login: ardishko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220890#issuecomment-1817588267
+X-GitHub-Login: forgondolin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Was going to request this as well, until I saw there's already two Issues opened.
+> For me, Cardinal works with real jack but I get the same error with pipewire. The workaround by @ThibaultLemaire doesn't work for me, neither in zsh nor bash:
 > 
-> I read through the [install.sh](https://github.com/SteamGridDB/SGDBoop/blob/main/linux-release/install.sh) file, and it seems not too complicated? Unless of course nixpkgs want to make this from source, which is fair.
+> ```
+> zsh: no matches found: (cat (which Cardinal) | grep exec | awk {print } | tr -d ")
+> bash: syntax error near unexpected token `cat'
+> ```
+> 
+> This function works for me, both in bash and zsh:
+> 
+> ```shell
+> function unwrap { "$(dirname $(realpath "$(which $1)"))/.$1-wrapped"; }
+> ```
+> 
+> Use it by running: `unwrap Cardinal`.
 
-I am trying to package this aswell and it doesn't seem too complicated, yeah.
+Now with Cardinal 23.10, this works fine for me
