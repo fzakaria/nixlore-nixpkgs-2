@@ -1,15 +1,15 @@
-From: "sjamaan" <sjamaan@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: element-desktop 1.11.35 broken due to shader compilation issues
-Date: Fri, 17 Nov 2023 07:31:35 +0000
-Message-ID: <244486.c1815870583@nixpkgs.nixlore.dev>
-In-Reply-To: <244486@nixpkgs.nixlore.dev>
-References: <244486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-watcom-v2-unwrapped: unstable-2023-05-17 -> unstable-2023-11-24, fix on Darwin
+Date: Sat, 18 Nov 2023 18:52:51 +0000
+Message-ID: <244138.c1817595590@nixpkgs.nixlore.dev>
+In-Reply-To: <244138@nixpkgs.nixlore.dev>
+References: <244138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244486#issuecomment-1815870583
-X-GitHub-Login: sjamaan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244138#issuecomment-1817595590
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: the cache was in `~/.config/Riot/GPUCache` in my case. That's probably when you have been using Element from the earlier days
+Current Darwin/Clang failures also happen on master (great…), see [Hydra](https://hydra.nixos.org/build/241259362), so not a regression caused by this PR.
