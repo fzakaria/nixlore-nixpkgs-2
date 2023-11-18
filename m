@@ -1,15 +1,16 @@
-From: "tobiasBora" <tobiasBora@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libmtp 1.1.19 upgrade breaks GVFS mounting (MTP, Android Devices, etc)
-Date: Sun, 23 Jul 2023 18:40:05 +0000
-Message-ID: <145824.c1646927424@nixpkgs.nixlore.dev>
-In-Reply-To: <145824@nixpkgs.nixlore.dev>
-References: <145824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] checksec: add sed to PATH
+Date: Sat, 18 Nov 2023 13:51:24 +0000
+Message-ID: <145773.c1817515092@nixpkgs.nixlore.dev>
+In-Reply-To: <145773@nixpkgs.nixlore.dev>
+References: <145773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145824#issuecomment-1646927424
-X-GitHub-Login: tobiasBora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145773#issuecomment-1817515092
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that I recently tried again MTP from 2caf4ef5005ecc68141ecb4aac271079f7371c44, and it's still really unstable (first copy/paste fails, and then I just can't access my device anymore). Details are in https://github.com/NixOS/nixpkgs/issues/186158
+Done via
+ * #267304
