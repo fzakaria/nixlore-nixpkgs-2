@@ -1,20 +1,15 @@
-From: "chivay" <chivay@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tracking issue: by default packages aren't built with -fpie/ASLR support
-Date: Wed, 25 Oct 2023 16:54:43 +0000
-Message-ID: <205031.c1779684501@nixpkgs.nixlore.dev>
-In-Reply-To: <205031@nixpkgs.nixlore.dev>
-References: <205031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onionshare: add missing dependencies
+Date: Sat, 18 Nov 2023 14:14:02 +0000
+Message-ID: <204631.merged.1700316842@nixpkgs.nixlore.dev>
+In-Reply-To: <204631@nixpkgs.nixlore.dev>
+References: <204631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205031#issuecomment-1779684501
-X-GitHub-Login: chivay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204631
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW, I've attempted to combine all PIE-related patches into a single branch, which can be found here:
- https://github.com/NixOS/nixpkgs/compare/master...chivay:nixpkgs:pie-hardening-work
-
-The only problem I've encountered is with Golang -  when compiled with PIE against glibc, binaries end up linked with ld.so from at a standard path i..e "/lib" instead of "/nix/store", thus they're unusable.
-
-Apart from that, I'm happy to report that everything seems to work without any issues (at least in my configuration).
+Merged into master as 3469b0798c99ebb23b0b1e93be54d762ebe341be.
