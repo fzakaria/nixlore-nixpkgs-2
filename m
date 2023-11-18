@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] win-dll-links: also copy dll from dependencies
-Date: Tue, 14 Nov 2023 17:07:18 +0000
-Message-ID: <252459.c1810709799@nixpkgs.nixlore.dev>
-In-Reply-To: <252459@nixpkgs.nixlore.dev>
-References: <252459@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: itch
+Date: Sat, 18 Nov 2023 21:36:02 +0000
+Message-ID: <252457.closed.1700343362@nixpkgs.nixlore.dev>
+In-Reply-To: <252457@nixpkgs.nixlore.dev>
+References: <252457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252459#issuecomment-1810709799
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252457
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #267487
+Closed.
