@@ -1,15 +1,22 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_23.11_=E2=80=94_Release_Schedule?=
-Date: Sat, 18 Nov 2023 16:06:41 +0000
-Message-ID: <258640.c1817546920@nixpkgs.nixlore.dev>
-In-Reply-To: <258640@nixpkgs.nixlore.dev>
-References: <258640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.imgtool: init at 1.10.0
+Date: Sat, 18 Nov 2023 22:37:09 +0000
+Message-ID: <258858.c1817666828@nixpkgs.nixlore.dev>
+In-Reply-To: <258858@nixpkgs.nixlore.dev>
+References: <258858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258640#issuecomment-1817546920
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258858#issuecomment-1817666828
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No but you can watch #263713 for progress.
+Result of `nixpkgs-review pr 258858` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python310Packages.imgtool
+- python310Packages.imgtool.dist
+- python311Packages.imgtool
+- python311Packages.imgtool.dist
