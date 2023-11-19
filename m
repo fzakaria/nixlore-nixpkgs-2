@@ -1,31 +1,17 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/32] nixified-ai
-Date: Sun, 19 Nov 2023 15:44:06 +0000
-Message-ID: <260968.rc1398423805@nixpkgs.nixlore.dev>
-In-Reply-To: <260968.patch.1b14a4ccfdeb@nixpkgs.nixlore.dev>
-References: <260968@nixpkgs.nixlore.dev> <260968.patch.1b14a4ccfdeb@nixpkgs.nixlore.dev>
+Date: Sun, 19 Nov 2023 15:51:38 +0000
+Message-ID: <260968.c1817894419@nixpkgs.nixlore.dev>
+In-Reply-To: <260968@nixpkgs.nixlore.dev>
+References: <260968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260968#discussion_r1398423805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260968#issuecomment-1817894419
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/blip/default.nix b/pkgs/development/python-modules/blip/default.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +    rev = "48211a1594f1321b00f14c9f7a5b4813144b2fb9";
-> +    sha256 = "sha256-0IO+3M/Gy4VrNBFYYgZB2CzWhT3PTGBXNKPad61px5k=";
-> +  };
-> +
-> +
-> +  buildPhase = ''
-> +    mkdir -p $out/lib/python3.10/site-packages
-> +    cp -R ./ $out/lib/python3.10/site-packages/blip/
+I like the idea of having these pretty common dependencies in Nixpkgs. Unlike the "stable-diffusion-webui" repo itself, they do not get updated that often, so it shouldn't be too hard to keep them alive either.
 
-`lib/python3.10/site-packages` -> `${python.sitePackages}`, but can I suggest that instead of custom `buildPhase`s we just add our own [`pyproject.toml`](https://github.com/SomeoneSerge/pkgs/blob/df599c26db7404aafb95e9bf2182c87360463f0d/python-packages/by-name/sa/salesforce-blip/pyproject.toml) file in postPatch: https://github.com/SomeoneSerge/pkgs/blob/df599c26db7404aafb95e9bf2182c87360463f0d/python-packages/by-name/sa/salesforce-blip/package.nix#L34.
-
-This way we can just set [`pyproject = true`](https://github.com/SomeoneSerge/pkgs/blob/df599c26db7404aafb95e9bf2182c87360463f0d/python-packages/by-name/sa/salesforce-blip/package.nix#L21) and avoid having any custom phases, and we'd also generate the `.dist-info` for our package.
-
-We could also open the respective PRs to at least try to upstream the `pyproject.toml`s
+One concern I have about this PR and about https://github.com/NixOS/nixpkgs/pull/268015#issuecomment-1817890596 is that most of these packages are not composable: I'm pretty sure we're going to very soon require `catchConflicts = false` because of top-level names such as `models`. As I mention in the other comment, I think we would be better off deviating from the upstream interfaces and using tools like https://github.com/nix-community/nixpkgs-pytools/, but this clearly requires a discussion
