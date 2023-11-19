@@ -1,15 +1,18 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gcc: fix c++ headers when same triplet cross compiling
-Date: Thu, 09 Nov 2023 17:21:43 +0000
-Message-ID: <240435.c1804247339@nixpkgs.nixlore.dev>
-In-Reply-To: <240435@nixpkgs.nixlore.dev>
-References: <240435@nixpkgs.nixlore.dev>
+Subject: Re: Docker image scanning issue
+Date: Sun, 19 Nov 2023 08:53:09 +0000
+Message-ID: <240509.c1817791022@nixpkgs.nixlore.dev>
+In-Reply-To: <240509@nixpkgs.nixlore.dev>
+References: <240509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240435#issuecomment-1804247339
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/240509#issuecomment-1817791022
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, I will merge this as soon as `staging` has branched off post-23.11.
+This isn't a Nixpkgs issue, please take it to whoever maintains (or not) that docker image.
+
+They should be locking the nixpkgs version they use inside the image rather than using the newest Nixpkgs.
+We sometimes have incompatible changes and you must manually adjust for those.
