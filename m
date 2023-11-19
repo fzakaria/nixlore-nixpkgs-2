@@ -1,15 +1,15 @@
-From: "xvello" <xvello@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clickhouse: errors while starting up on aarch64
-Date: Sun, 19 Nov 2023 12:00:15 +0000
-Message-ID: <245024.c1817833014@nixpkgs.nixlore.dev>
-In-Reply-To: <245024@nixpkgs.nixlore.dev>
-References: <245024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] buildMozillaMach: add options to disable signing requirement and to enable addon sideloading
+Date: Sun, 19 Nov 2023 20:13:16 +0000
+Message-ID: <244591.merged.1700424796@nixpkgs.nixlore.dev>
+In-Reply-To: <244591@nixpkgs.nixlore.dev>
+References: <244591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245024#issuecomment-1817833014
-X-GitHub-Login: xvello
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244591
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@juliusrickert it's worth re-trying on nixpkgs-unstable, as the next release is coming soon. I just installed plausible on an aarch64 linux server running nixpkgs-unstable, and CH started OK.
+Merged into master as c423e3dda75c4256081ffa04ab293f32ce2a7df9.
