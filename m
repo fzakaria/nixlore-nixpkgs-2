@@ -1,19 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "zeuner" <zeuner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Neo4j launch failure: Read-only file system
-Date: Sat, 18 Nov 2023 21:23:23 +0000
-Message-ID: <259542.c1817646233@nixpkgs.nixlore.dev>
-In-Reply-To: <259542@nixpkgs.nixlore.dev>
-References: <259542@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: retroarchFull (various packages, unstable,23.05)
+Date: Sun, 19 Nov 2023 22:57:06 +0000
+Message-ID: <259488.c1818005338@nixpkgs.nixlore.dev>
+In-Reply-To: <259488@nixpkgs.nixlore.dev>
+References: <259488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259542#issuecomment-1817646233
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259488#issuecomment-1818005338
+X-GitHub-Login: zeuner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The run dir is changed in the module
-https://github.com/NixOS/nixpkgs/blob/965f3a22ad779fd2b7ceb48d742ba24491fc9bce/nixos/modules/services/databases/neo4j.nix#L56
+I don't know. Just noticing that in presence of such GitHub HTTPS URL content weirdness, using `fetchgit` like this (https://github.com/zeuner/nixpkgs/commit/b4da7790568bb8b3847367fe1a9133cbc794e7f5) allowed me to retrieve the source code of some cores in a way so it matched the hashes in `hashes.json`. Which makes kind of sense considering that git was designed to have an immutable and hash-protected history, while HTTPS URLs on some web server provide no such guarantee.
 
-The config isn't used when running outside the systemd service
-https://github.com/NixOS/nixpkgs/blob/965f3a22ad779fd2b7ceb48d742ba24491fc9bce/nixos/modules/services/databases/neo4j.nix#L593-L625
+Of course, if there is a better way to solve this, I'm also happy.
