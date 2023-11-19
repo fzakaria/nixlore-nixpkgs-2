@@ -1,15 +1,15 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rio: update version and hashes
-Date: Sun, 19 Nov 2023 00:22:16 +0000
-Message-ID: <260413.closed.1700353336@nixpkgs.nixlore.dev>
-In-Reply-To: <260413@nixpkgs.nixlore.dev>
-References: <260413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] thanos: 0.31.0 -> 0.32.5
+Date: Sun, 19 Nov 2023 02:04:56 +0000
+Message-ID: <260089.c1817718718@nixpkgs.nixlore.dev>
+In-Reply-To: <260089@nixpkgs.nixlore.dev>
+References: <260089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260413
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260089#issuecomment-1817718718
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@ofborg build thanos thanos.tests
