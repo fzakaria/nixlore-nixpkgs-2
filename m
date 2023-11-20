@@ -1,15 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Docker image scanning issue
-Date: Sun, 19 Nov 2023 08:53:09 +0000
-Message-ID: <240509.closed.1700383989@nixpkgs.nixlore.dev>
-In-Reply-To: <240509@nixpkgs.nixlore.dev>
-References: <240509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pypy: cleanup install layout, fix sysconfig paths
+Date: Mon, 20 Nov 2023 10:58:29 +0000
+Message-ID: <240301.r1739522607@nixpkgs.nixlore.dev>
+In-Reply-To: <240301@nixpkgs.nixlore.dev>
+References: <240301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/240509
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240301#pullrequestreview-1739522607
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
