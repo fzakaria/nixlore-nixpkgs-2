@@ -1,25 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] home-assistant: custom components and lovelace modules
-Date: Sun, 12 Nov 2023 18:46:27 +0000
-Message-ID: <160346.rc1390461816@nixpkgs.nixlore.dev>
-In-Reply-To: <160346.rc1390460672@nixpkgs.nixlore.dev>
-References: <160346@nixpkgs.nixlore.dev> <160346.rc1390460672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modules/postgresql: correct manual
+Date: Mon, 20 Nov 2023 13:42:11 +0000
+Message-ID: <160380.c1819087749@nixpkgs.nixlore.dev>
+In-Reply-To: <160380@nixpkgs.nixlore.dev>
+References: <160380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160346#discussion_r1390461816
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160380#issuecomment-1819087749
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/build-custom-component/check_manifest.py b/pkgs/servers/home-assistant/build-custom-component/check_manifest.py
-> @@ -0,0 +1,46 @@
-> +#!/usr/bin/env python3
-> +
-> +import json
-> +import importlib_metadata
-> +import sys
-> +
-> +from packaging.requirements import Requirement
-
-646c23a2f7711690cce032233be54dcb1a037965
+Closed in favor of #257504
