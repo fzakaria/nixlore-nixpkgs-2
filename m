@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/module-system: Introduce concepts
-Date: Mon, 20 Nov 2023 11:48:57 +0000
-Message-ID: <240531.c1818903109@nixpkgs.nixlore.dev>
-In-Reply-To: <240531@nixpkgs.nixlore.dev>
-References: <240531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pypy: cleanup install layout, fix sysconfig paths
+Date: Mon, 20 Nov 2023 14:06:17 +0000
+Message-ID: <240301.c1819126629@nixpkgs.nixlore.dev>
+In-Reply-To: <240301@nixpkgs.nixlore.dev>
+References: <240301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240531#issuecomment-1818903109
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240301#issuecomment-1819126629
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/community-calendar/18589/99
+@ofborg build pypy27 pypy39 pypy310
