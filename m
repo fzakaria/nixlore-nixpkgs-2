@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wgnord: Dynamic configuration path
-Date: Sat, 18 Nov 2023 22:14:56 +0000
-Message-ID: <246942.r1738490672@nixpkgs.nixlore.dev>
-In-Reply-To: <246942@nixpkgs.nixlore.dev>
-References: <246942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/systemd-boot: Add mirroredBoots
+Date: Mon, 20 Nov 2023 23:12:06 +0000
+Message-ID: <246897.c1819953031@nixpkgs.nixlore.dev>
+In-Reply-To: <246897@nixpkgs.nixlore.dev>
+References: <246897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246942#pullrequestreview-1738490672
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246897#issuecomment-1819953031
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/zfs-systemd-boot/29956/11
