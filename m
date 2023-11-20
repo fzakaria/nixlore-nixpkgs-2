@@ -1,30 +1,30 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libation: init at 11.1.0
-Date: Mon, 20 Nov 2023 00:37:16 +0000
-Message-ID: <252999.rc1398534824@nixpkgs.nixlore.dev>
-In-Reply-To: <252999.patch.a7543a03bbe4@nixpkgs.nixlore.dev>
-References: <252999@nixpkgs.nixlore.dev> <252999.patch.a7543a03bbe4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] chia: 1.7.0 -> 2.0.1
+Date: Mon, 20 Nov 2023 14:39:09 +0000
+Message-ID: <252913.rc1399298784@nixpkgs.nixlore.dev>
+In-Reply-To: <252913.patch.2de90cd98e34@nixpkgs.nixlore.dev>
+References: <252913@nixpkgs.nixlore.dev> <252913.patch.2de90cd98e34@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252999#discussion_r1398534824
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252913#discussion_r1399298784
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libation/package.nix b/pkgs/by-name/li/libation/package.nix
-> @@ -0,0 +1,94 @@
+> diff --git a/pkgs/applications/blockchains/bladebit/default.nix b/pkgs/applications/blockchains/bladebit/default.nix
+> @@ -0,0 +1,49 @@
 > [...]
 > +
-> +  # wrap manually, because we need lower case excutables
-> +  dontDotnetFixup = true;
+> +    runHook postInstall
+> +  '';
 > +
-> +  preFixup = ''
-> +    pushd $out/lib/${pname}
 > +
-> +    rm -f *.x86.dll *.x64.dll
+> +  meta = with lib; {
+> +    homepage = "https://github.com/Chia-Network/bladebit";
+> +    description = "BladeBit - Fast Chia (XCH) k32-only Plotter";
 
 ```suggestion
-    # remove binaries for other platform, like upstream does
-    rm -f *.x86.dll *.x64.dll
+    description = "Fast Chia (XCH) k32-only Plotter";
 ```
+https://nixos.org/manual/nixpkgs/unstable/#var-meta-description
