@@ -1,15 +1,15 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: spacedrive: Packaging request
-Date: Thu, 12 Oct 2023 23:02:56 +0000
-Message-ID: <170254.c1760487327@nixpkgs.nixlore.dev>
-In-Reply-To: <170254@nixpkgs.nixlore.dev>
-References: <170254@nixpkgs.nixlore.dev>
+Subject: Re: Nodejs inside docker image using dockerTools.buildImage cannot start in NixOS (but starts in Ubuntu)
+Date: Tue, 21 Nov 2023 21:52:00 +0000
+Message-ID: <170279.c1821756650@nixpkgs.nixlore.dev>
+In-Reply-To: <170279@nixpkgs.nixlore.dev>
+References: <170279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170254#issuecomment-1760487327
-X-GitHub-Login: MikaelFangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170279#issuecomment-1821756650
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've added the binary version to my [NUR](https://github.com/MikaelFangel/NUR/blob/master/pkgs/sp/spacedrive/default.nix) ❤️
+Doesn't appear to happen anymore.
