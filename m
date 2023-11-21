@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "bb010g" <bb010g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Encourage :+1:'s for prioritisation
-Date: Tue, 21 Nov 2023 06:02:33 +0000
-Message-ID: <203969.merged.1700546553@nixpkgs.nixlore.dev>
-In-Reply-To: <203969@nixpkgs.nixlore.dev>
-References: <203969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] module system: internalise prefix-stripping logic
+Date: Tue, 21 Nov 2023 13:17:40 +0000
+Message-ID: <203994.c1820909977@nixpkgs.nixlore.dev>
+In-Reply-To: <203994@nixpkgs.nixlore.dev>
+References: <203994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203969
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203994#issuecomment-1820909977
+X-GitHub-Login: bb010g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f08291943b8a4ea3c61c1c3a191432eaa0c27e93.
+@ncfavier Why did you close this?
