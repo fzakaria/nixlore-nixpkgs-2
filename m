@@ -1,15 +1,19 @@
-From: "gracicot" <gracicot@users.noreply.github.com>
+From: "huantianad" <huantianad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package Request: Add vcpkg
-Date: Mon, 16 Oct 2023 17:02:47 +0000
-Message-ID: <151096.c1764904910@nixpkgs.nixlore.dev>
-In-Reply-To: <151096@nixpkgs.nixlore.dev>
-References: <151096@nixpkgs.nixlore.dev>
+Subject: Re: Package request: GDLauncher
+Date: Tue, 21 Nov 2023 00:48:57 +0000
+Message-ID: <151244.c1820038970@nixpkgs.nixlore.dev>
+In-Reply-To: <151244@nixpkgs.nixlore.dev>
+References: <151244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151096#issuecomment-1764904910
-X-GitHub-Login: gracicot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151244#issuecomment-1820038970
+X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@multivac61  Work is ongoing here: https://github.com/NixOS/nixpkgs/pull/251465
+The launcher has now risen up from the ashes as [GDLauncher Carbon](https://github.com/gorilla-devs/GDLauncher-Carbon), new repo and now under an unfree (BSL) license. 
+
+Should this new version be in its own issue?
+
+Also worth discussing if this should be packaged as a binary wrapper or from source. Quoting from the discord, if compiled from source the app "wont connect to our server / no curseforge support and you have to get your own mc auth stuff".
