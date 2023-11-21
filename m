@@ -1,17 +1,25 @@
-From: "jhol" <jhol@users.noreply.github.com>
+From: "naturallaw777" <naturallaw777@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dockerTools: add extraPackages to streamNixShellImage
-Date: Tue, 21 Nov 2023 17:26:16 +0000
-Message-ID: <260064.c1821353111@nixpkgs.nixlore.dev>
-In-Reply-To: <260064@nixpkgs.nixlore.dev>
-References: <260064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bisq-desktop: 1.9.12 -> 1.9.14
+Date: Tue, 21 Nov 2023 22:14:49 +0000
+Message-ID: <260499.c1821787663@nixpkgs.nixlore.dev>
+In-Reply-To: <260499@nixpkgs.nixlore.dev>
+References: <260499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260064#issuecomment-1821353111
-X-GitHub-Login: jhol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260499#issuecomment-1821787663
+X-GitHub-Login: naturallaw777
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This would take us in a direction where slowly all of OCI creeps into this function, in a messy and inconsistent way. OTOH if you'd factor out a shell launcher script or something like that from this, you would decouple the "nix-shell" logic from the container logic, and you'd be much more free to launch things the way you want, create a custom entrypoint, etc.
+> You can download https://github.com/NixOS/nixpkgs/blob/5aeffc48db71fac1f3e7f379bea09e3353108c22/pkgs/applications/blockchains/bisq-desktop/default.nix
+> 
+> And then add an entry to flake.nix:
+> 
+> ```
+>   bisq-desktop = callPackage .pkgs/bisq-desktop.nix {
+>     openjdk11 = pkgs.openjdk11.override { enableJavaFX = true; };
+>   };
+> ```
 
-That seems reasonable. Do you envisage this script as being part of `dockerTools`? Or would it go somewhere else?
+Thank You! I will give it a try
