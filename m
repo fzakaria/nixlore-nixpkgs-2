@@ -1,15 +1,23 @@
-From: "chasevasic" <chasevasic@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ruby: documentation is missing
-Date: Mon, 09 Oct 2023 06:38:40 +0000
-Message-ID: <154283.c1752421029@nixpkgs.nixlore.dev>
-In-Reply-To: <154283@nixpkgs.nixlore.dev>
-References: <154283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_git.*: Bump to newer commit
+Date: Tue, 21 Nov 2023 00:10:13 +0000
+Message-ID: <154465.rc1399884847@nixpkgs.nixlore.dev>
+In-Reply-To: <154465.rc781963796@nixpkgs.nixlore.dev>
+References: <154465@nixpkgs.nixlore.dev> <154465.rc781963796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154283#issuecomment-1752421029
-X-GitHub-Login: chasevasic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154465#discussion_r1399884847
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, any reason why this has not been fixed? If I have enabled development docs in my system flake, I should not need to enter a nix shell for system-wide applications to access them without modifying environment vars or using my own shims. For example, using neovim with a ruby LSP, I cannot see yard docs even though they are in my system closure, unless I modify environment variables or run it inside a nix shell.
+> diff --git a/pkgs/development/compilers/llvm/git/llvm/default.nix b/pkgs/development/compilers/llvm/git/llvm/default.nix
+> @@ -22,7 +23,7 @@
+>    || stdenv.isAarch32 # broken for the armv7l builder
+>  )
+>  , enablePolly ? false
+> -}:
+> +} @args:
+
+Removing it in https://github.com/NixOS/nixpkgs/pull/268812
