@@ -1,13 +1,13 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "bb010g" <bb010g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lib.lists.ifilter0: init
-Date: Thu, 16 Nov 2023 12:32:07 +0000
-Message-ID: <214021.rc1395625621@nixpkgs.nixlore.dev>
+Date: Tue, 21 Nov 2023 12:50:03 +0000
+Message-ID: <214021.rc1400554062@nixpkgs.nixlore.dev>
 In-Reply-To: <214021.rc1394796478@nixpkgs.nixlore.dev>
 References: <214021@nixpkgs.nixlore.dev> <214021.rc1394796478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214021#discussion_r1395625621
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214021#discussion_r1400554062
+X-GitHub-Login: bb010g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        if elemAt includeList i then i
 > +        else nextIncludedInputIndex (i + 1);
 
-Overflow should be fixed by https://github.com/NixOS/nix/pull/7348
+If `map ({ v, ... }: v) (filter ({ i, v }: ipred i v) (imap0 (i: v: { inherit i v; }) input))` benches better with huge lists and can handle larger lists (yay that the VLA problem is resolved!), I'm all for using that. What's the change in speed for a microbenchmark between that and the old `ifilter0`, given lists at the maximum supported sizes for both functions (100_000 elements and 8_000_000 elements)?
