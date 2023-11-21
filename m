@@ -1,17 +1,21 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "juliusrickert" <juliusrickert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/immich: init at 1.79.1
-Date: Tue, 21 Nov 2023 09:38:55 +0000
-Message-ID: <244803.c1820558695@nixpkgs.nixlore.dev>
-In-Reply-To: <244803@nixpkgs.nixlore.dev>
-References: <244803@nixpkgs.nixlore.dev>
+Subject: Re: clickhouse: errors while starting up on aarch64
+Date: Tue, 21 Nov 2023 13:09:33 +0000
+Message-ID: <245024.c1820896535@nixpkgs.nixlore.dev>
+In-Reply-To: <245024@nixpkgs.nixlore.dev>
+References: <245024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244803#issuecomment-1820558695
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245024#issuecomment-1820896535
+X-GitHub-Login: juliusrickert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The recent release of immich 1.88.x merged the -web component into the backend service. So this module can probably be simplified now.
+> Thanks for checking in. I'll try it.
 
-See https://github.com/immich-app/immich/discussions/5086
+@xvello it seems to be working just fine on the unstable branch. Didn't re-check with the 23.05 branch.
+
+> Related to plausible, CH's default configuration has a pretty high CPU baseline churning self-reporting data
+
+Even without your configuration changes, it's working just fine.
