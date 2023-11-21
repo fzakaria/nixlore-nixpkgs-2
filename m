@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Hunspell dictionaries require per-user installation.
-Date: Tue, 14 Nov 2023 16:54:47 +0000
-Message-ID: <95455.c1810687907@nixpkgs.nixlore.dev>
-In-Reply-To: <95455@nixpkgs.nixlore.dev>
-References: <95455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-subtitles: init at 1.7.2
+Date: Tue, 21 Nov 2023 03:47:30 +0000
+Message-ID: <95098.c1820171647@nixpkgs.nixlore.dev>
+In-Reply-To: <95098@nixpkgs.nixlore.dev>
+References: <95098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95455#issuecomment-1810687907
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95098#issuecomment-1820171647
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ah! perhaps its different on macos, yeah.
+Closing as dead
