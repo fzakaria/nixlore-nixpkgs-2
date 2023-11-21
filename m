@@ -1,16 +1,17 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_23.11_=E2=80=94_Feature_Freeze_&_Release_Blockers?=
-Date: Tue, 21 Nov 2023 12:24:51 +0000
-Message-ID: <259040.c1820827338@nixpkgs.nixlore.dev>
-In-Reply-To: <259040@nixpkgs.nixlore.dev>
-References: <259040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] newsflash: 2.3.1 -> 3.0.2
+Date: Tue, 21 Nov 2023 21:58:00 +0000
+Message-ID: <258567.c1821763669@nixpkgs.nixlore.dev>
+In-Reply-To: <258567@nixpkgs.nixlore.dev>
+References: <258567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259040#issuecomment-1820827338
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258567#issuecomment-1821763669
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should probably get https://github.com/NixOS/nixpkgs/pull/268746 in when it's approved if branch-off still hasn't happened.
-Strict fix/improvement.
+@kira-bruneau : I added the `blueprint-compiler` and rebased, because the GNOME PR is merged.
+
+All untested, simply targeted compilation.
