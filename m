@@ -1,15 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] windows10-icons: init at 1.0
-Date: Sun, 12 Nov 2023 14:29:07 +0000
-Message-ID: <237972.r1726270637@nixpkgs.nixlore.dev>
-In-Reply-To: <237972@nixpkgs.nixlore.dev>
-References: <237972@nixpkgs.nixlore.dev>
+Subject: Re: opendrop: missing openssl
+Date: Tue, 21 Nov 2023 13:02:09 +0000
+Message-ID: <237748.c1820884832@nixpkgs.nixlore.dev>
+In-Reply-To: <237748@nixpkgs.nixlore.dev>
+References: <237748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237972#pullrequestreview-1726270637
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237748#issuecomment-1820884832
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This should be now solved as openssl is now added to the path of the application. Closing.
