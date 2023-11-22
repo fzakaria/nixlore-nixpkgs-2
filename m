@@ -1,15 +1,15 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "puffnfresh" <puffnfresh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: opendrop: missing openssl
-Date: Tue, 21 Nov 2023 13:02:09 +0000
-Message-ID: <237748.closed.1700571729@nixpkgs.nixlore.dev>
-In-Reply-To: <237748@nixpkgs.nixlore.dev>
-References: <237748@nixpkgs.nixlore.dev>
+Subject: Re: Package request: SGDBoop
+Date: Wed, 22 Nov 2023 11:38:32 +0000
+Message-ID: <237833.c1822608637@nixpkgs.nixlore.dev>
+In-Reply-To: <237833@nixpkgs.nixlore.dev>
+References: <237833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237748
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237833#issuecomment-1822608637
+X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Yeah, closing as duplicate.
