@@ -1,13 +1,13 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] WIP nixos/opengl: move to hardware.drivers
-Date: Wed, 22 Nov 2023 17:38:16 +0000
-Message-ID: <158079.rc1402464566@nixpkgs.nixlore.dev>
-In-Reply-To: <158079.patch.de4a4922bece@nixpkgs.nixlore.dev>
-References: <158079@nixpkgs.nixlore.dev> <158079.patch.de4a4922bece@nixpkgs.nixlore.dev>
+Date: Wed, 22 Nov 2023 18:14:59 +0000
+Message-ID: <158079.rc1402503385@nixpkgs.nixlore.dev>
+In-Reply-To: <158079.rc1402464566@nixpkgs.nixlore.dev>
+References: <158079@nixpkgs.nixlore.dev> <158079.rc1402464566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158079#discussion_r1402464566
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158079#discussion_r1402503385
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,37 +21,9 @@ Content-Transfer-Encoding: 8bit
 > +        "Use hardware.gpu.drivers instead")
 > +      (mkRenamedOptionModule [ "services" "xserver" "videoDrivers" ] [ "hardware" "gpu" "drivers" ])
 
-I think this option should either stay under xorg or be removed entirely. What's in this list are the xorg DDX drivers, not OGL/VK/whatever drivers. Deriving the latter from the former has always been a bad pattern IMHO.
+Your design looks like it resolves my concern over hardware.drivers.packages making mesa hard to override.
 
-Instead, we should have an option where you can enable specific drivers directly and ideally also pass driver packages as overrides.
+What's the benefit of splitting up enabling opengl and vulkan? Bundling everything in mesa together is somewhat expected so the default shouldn't be to split that up or it will add a new confusing way to have games break.
 
-Something like
-```
-hardware.drivers.<driver> = {
-  enable = true;
-  package = ...;
-  driverSpecificOption = ...;
-};
-```
-for `mesa`, `amdvlk`, `nvidia`, `amdgpu-pro` and whatever other significant driver packages exist.
-
-I also think we might want to have a per-API interface. APIs would include obvious ones like OGL and VK but also OpenCL, VAAPI, oneAPI, CUDA, rocm and various other acceleration APIs for TPUs and the like; anything that facilitates talking to specialised hardware and requires a central userspace component basically.
-
-Each API would have the option to enable/disable (a headless media server might not need OGL/VK but might want VAAPI for instance), declaring available drivers (many APIs allow multiple drivers to co-exist) and perhaps the option to set a preferred/primary driver where applicable.
-
-Something like:
-```Nix
-hardware.acceleration.<api> = {
-  enable = ...;
-  packages = { ... };
-  preferredPackage = config.hardware.acceleration.packages.<driver>;
-  apiSpecificOption = ...;
-};
-```
-The `<driver>.enable` option would place its package into every API the driver implements, allowing the user to override a certain driver's package "globally".
-
-When the desktop is enabled (that setting should also be moved out of xorg), we would enable the `mesa` driver and the OGL and VAAPI APIs.
-If a user requires the nvidia driver, they would set `hardware.drivers.nvidia.enable = true` which would in-turn also enable the kernel module. Should they need an older driver, they'd set `hardware.drivers.nvidia.package = nvidia_xyz;`.
-Enabling steam (or some other gaming related thing) would enable the VK driver.
-
-What do you think of this design?
+Similarly, mesa should probably default to on if any graphics drivers are in use to match current behavior and behavior of other distros.  
+Enabling only nvidia libs should be possible but it's unusual and wouldn't be a good thing to have happen by default or accident.
