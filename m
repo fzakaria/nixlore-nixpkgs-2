@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apt-offline: 1.8.4 -> 1.8.5
-Date: Wed, 22 Nov 2023 13:13:58 +0000
-Message-ID: <186375.closed.1700658838@nixpkgs.nixlore.dev>
-In-Reply-To: <186375@nixpkgs.nixlore.dev>
-References: <186375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feather-wallet: init at 2.1.0
+Date: Wed, 22 Nov 2023 16:09:51 +0000
+Message-ID: <186382.c1823063281@nixpkgs.nixlore.dev>
+In-Reply-To: <186382@nixpkgs.nixlore.dev>
+References: <186382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186375
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186382#issuecomment-1823063281
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Package was added in #265694
