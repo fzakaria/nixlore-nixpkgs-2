@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dovecot: enable PrivateTmp
-Date: Sun, 05 Nov 2023 12:23:16 +0000
-Message-ID: <141350.c1793722156@nixpkgs.nixlore.dev>
-In-Reply-To: <141350@nixpkgs.nixlore.dev>
-References: <141350@nixpkgs.nixlore.dev>
+Subject: Re: Packaging Request: feather-wallet
+Date: Wed, 22 Nov 2023 16:10:37 +0000
+Message-ID: <141410.c1823064927@nixpkgs.nixlore.dev>
+In-Reply-To: <141410@nixpkgs.nixlore.dev>
+References: <141410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141350#issuecomment-1793722156
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141410#issuecomment-1823064927
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for letting us know !
+Added in #265694
