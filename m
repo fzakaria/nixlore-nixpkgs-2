@@ -1,15 +1,15 @@
-From: "mtalexan" <mtalexan@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `podman` package run-time requires `catatonit`, but isn't including it
-Date: Sat, 18 Nov 2023 23:43:33 +0000
-Message-ID: <243350.closed.1700351013@nixpkgs.nixlore.dev>
-In-Reply-To: <243350@nixpkgs.nixlore.dev>
-References: <243350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] prefetch-npm-deps: detect and error out when generating an empty cache
+Date: Wed, 22 Nov 2023 17:58:50 +0000
+Message-ID: <243458.c1823235265@nixpkgs.nixlore.dev>
+In-Reply-To: <243458@nixpkgs.nixlore.dev>
+References: <243458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243350
-X-GitHub-Login: mtalexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243458#issuecomment-1823235265
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Rebased to fix merge conflict from #266497
