@@ -1,15 +1,15 @@
-From: "lennartmueh" <lennartmueh@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc/rl-2305: add highlight for Budgie DE
-Date: Mon, 20 Nov 2023 17:28:42 +0000
-Message-ID: <225061.closed.1700501322@nixpkgs.nixlore.dev>
-In-Reply-To: <225061@nixpkgs.nixlore.dev>
-References: <225061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Build arbitrary Julia package environments in Nixpkgs
+Date: Wed, 22 Nov 2023 19:02:15 +0000
+Message-ID: <225513.c1823326510@nixpkgs.nixlore.dev>
+In-Reply-To: <225513@nixpkgs.nixlore.dev>
+References: <225513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225061
-X-GitHub-Login: lennartmueh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225513#issuecomment-1823326510
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+May you add release note entries and some documentation? Then this would be good to merge.
