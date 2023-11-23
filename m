@@ -1,13 +1,13 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] WIP nixos/opengl: move to hardware.drivers
-Date: Wed, 22 Nov 2023 18:14:59 +0000
-Message-ID: <158079.rc1402503385@nixpkgs.nixlore.dev>
+Date: Thu, 23 Nov 2023 09:05:29 +0000
+Message-ID: <158079.rc1403092154@nixpkgs.nixlore.dev>
 In-Reply-To: <158079.rc1402464566@nixpkgs.nixlore.dev>
 References: <158079@nixpkgs.nixlore.dev> <158079.rc1402464566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158079#discussion_r1402503385
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158079#discussion_r1403092154
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,9 +21,12 @@ Content-Transfer-Encoding: 8bit
 > +        "Use hardware.gpu.drivers instead")
 > +      (mkRenamedOptionModule [ "services" "xserver" "videoDrivers" ] [ "hardware" "gpu" "drivers" ])
 
-Your design looks like it resolves my concern over hardware.drivers.packages making mesa hard to override.
+> What's the benefit of splitting up enabling opengl and vulkan?
 
-What's the benefit of splitting up enabling opengl and vulkan? Bundling everything in mesa together is somewhat expected so the default shouldn't be to split that up or it will add a new confusing way to have games break.
+The reasoning is that these can be en-/disabled separately is that these are entirely separate acceleration APIs. A regular desktop user does not require Vulkan drivers, oneAPI or CUDA.
 
-Similarly, mesa should probably default to on if any graphics drivers are in use to match current behavior and behavior of other distros.  
-Enabling only nvidia libs should be possible but it's unusual and wouldn't be a good thing to have happen by default or accident.
+It also simplifies enabling less usual APIs as all you'd need to do is set `hardware.acceleration.obscureAPI.enable = true` and if there is a "mesa situation" where its the most sensible driver to use, we might opt to enable that driver when the API gets enabled.
+
+> mesa should probably default to on if any graphics drivers are in use to match current behavior and behavior of other distros.
+
+This is what I meant with enabling mesa when the desktop is enabled.
