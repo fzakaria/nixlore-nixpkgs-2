@@ -1,13 +1,13 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] WIP nixos/opengl: move to hardware.drivers
-Date: Thu, 23 Nov 2023 09:05:29 +0000
-Message-ID: <158079.rc1403092154@nixpkgs.nixlore.dev>
+Date: Thu, 23 Nov 2023 09:19:29 +0000
+Message-ID: <158079.rc1403107807@nixpkgs.nixlore.dev>
 In-Reply-To: <158079.rc1402464566@nixpkgs.nixlore.dev>
 References: <158079@nixpkgs.nixlore.dev> <158079.rc1402464566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158079#discussion_r1403092154
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158079#discussion_r1403107807
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,12 +21,8 @@ Content-Transfer-Encoding: 8bit
 > +        "Use hardware.gpu.drivers instead")
 > +      (mkRenamedOptionModule [ "services" "xserver" "videoDrivers" ] [ "hardware" "gpu" "drivers" ])
 
-> What's the benefit of splitting up enabling opengl and vulkan?
+> A regular desktop user does not require Vulkan drivers
 
-The reasoning is that these can be en-/disabled separately is that these are entirely separate acceleration APIs. A regular desktop user does not require Vulkan drivers, oneAPI or CUDA.
+I think this will change soon - wayland compositors are in various stages (eg kwin https://invent.kde.org/plasma/kwin/-/issues/169 ) of investigating or supporting vulkan and I would be surprised if this doesn't eventually become the default.
 
-It also simplifies enabling less usual APIs as all you'd need to do is set `hardware.acceleration.obscureAPI.enable = true` and if there is a "mesa situation" where its the most sensible driver to use, we might opt to enable that driver when the API gets enabled.
-
-> mesa should probably default to on if any graphics drivers are in use to match current behavior and behavior of other distros.
-
-This is what I meant with enabling mesa when the desktop is enabled.
+As long as the defaults are good / the behavior for someone who installs NixOS and wants to have their graphics card work as expected is good then I support your proposal for making very granular options available.
