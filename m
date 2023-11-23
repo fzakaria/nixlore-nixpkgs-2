@@ -1,29 +1,19 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] sigrok and friends: Update to nightly
-Date: Mon, 20 Nov 2023 15:57:52 +0000
-Message-ID: <259629.c1819339374@nixpkgs.nixlore.dev>
-In-Reply-To: <259629@nixpkgs.nixlore.dev>
-References: <259629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] veracrypt: 1.25.9 -> 1.26.7
+Date: Thu, 23 Nov 2023 06:47:43 +0000
+Message-ID: <259574.c1823885115@nixpkgs.nixlore.dev>
+In-Reply-To: <259574@nixpkgs.nixlore.dev>
+References: <259574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259629#issuecomment-1819339374
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259574#issuecomment-1823885115
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-collectd recovered.
-
-Result of `nixpkgs-review pr 259629` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  9 packages built:
-
-- collectd
-- libsigrok
-- libsigrokdecode
-- pulseview
-- python310Packages.sigrok
-- python311Packages.sigrok
-- sigrok-cli
-- sigrok-firmware-fx2lafw
-- smuview
+notable change: 
+```
+Remove TrueCrypt Mode support. Version 1.25.9 can be used to mount or convert TrueCrypt volumes.
+``` 
+from https://launchpadlibrarian.net/689937121/README.TXT
