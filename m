@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsigcxx, libsigcxx30: add "dev" output
-Date: Wed, 22 Nov 2023 13:30:30 +0000
-Message-ID: <260125.merged.1700659830@nixpkgs.nixlore.dev>
-In-Reply-To: <260125@nixpkgs.nixlore.dev>
-References: <260125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open62541: 1.3.7 -> 1.3.8
+Date: Thu, 23 Nov 2023 22:07:39 +0000
+Message-ID: <260383.c1824959138@nixpkgs.nixlore.dev>
+In-Reply-To: <260383@nixpkgs.nixlore.dev>
+References: <260383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260125
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260383#issuecomment-1824959138
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 093443ab69e1dea03efb4bfb24346d32dab736be.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1249
