@@ -1,15 +1,19 @@
-From: "MagicRB" <MagicRB@users.noreply.github.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Apache HTTPD module - structrured configuration
-Date: Sun, 27 Aug 2023 20:44:51 +0000
-Message-ID: <118437.c1694758243@nixpkgs.nixlore.dev>
-In-Reply-To: <118437@nixpkgs.nixlore.dev>
-References: <118437@nixpkgs.nixlore.dev>
+Subject: Re: python: fix checkInputs leakage into runtime dependencies
+Date: Thu, 23 Nov 2023 14:13:26 +0000
+Message-ID: <118452.c1824505987@nixpkgs.nixlore.dev>
+In-Reply-To: <118452@nixpkgs.nixlore.dev>
+References: <118452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118437#issuecomment-1694758243
-X-GitHub-Login: MagicRB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118452#issuecomment-1824505987
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hello! I will get back to this in the coming months, it would still be a nice thing to have imo. lets keep this open for now
+Hello @DavHau :wave: 
+
+If I'm looking through the issue mentions then it looks like this issue has been fixed by now? If it has been resolved, would you be able to close this issue?
+
+(I'm going through issues marked as stale to see what can be triaged. If this issue still exists then don't mind me)
