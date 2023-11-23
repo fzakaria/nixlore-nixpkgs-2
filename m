@@ -1,17 +1,17 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nvidia GPU Firefox Wayland [GFX1-]: No GPUs detected via PCI [GFX1-]: glxtest: process failed (received signal 11)
-Date: Sat, 18 Nov 2023 21:51:28 +0000
-Message-ID: <202454.c1817658208@nixpkgs.nixlore.dev>
-In-Reply-To: <202454@nixpkgs.nixlore.dev>
-References: <202454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] systems/architecture: bump default architecture to x86-64-v2
+Date: Thu, 23 Nov 2023 18:03:11 +0000
+Message-ID: <202526.c1824786886@nixpkgs.nixlore.dev>
+In-Reply-To: <202526@nixpkgs.nixlore.dev>
+References: <202526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202454#issuecomment-1817658208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202526#issuecomment-1824786886
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-https://discourse.nixos.org/t/nvidia-gpu-video-acceleration-with-firefox/20098/6
+https://discourse.nixos.org/t/pre-rfc-moving-nixos-x86-64-baseline-to-x86-64-v3/35924/2
