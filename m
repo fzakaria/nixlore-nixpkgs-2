@@ -1,20 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qutebrowser-qt5: replace qt5.qutebrowser
-Date: Tue, 21 Nov 2023 10:57:23 +0000
-Message-ID: <251671.c1820689678@nixpkgs.nixlore.dev>
-In-Reply-To: <251671@nixpkgs.nixlore.dev>
-References: <251671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] mozc: init at unstable-2024-02-09, fcitx5-mozc: 2.26.4220.102 -> unstable-2024-02-09
+Date: Thu, 23 Nov 2023 07:31:21 +0000
+Message-ID: <251706.c1823918009@nixpkgs.nixlore.dev>
+In-Reply-To: <251706@nixpkgs.nixlore.dev>
+References: <251706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251671#issuecomment-1820689678
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251706#issuecomment-1823918009
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems to be working normally, though I noticed this warning:
-```
-WARNING: QtWebEngine version mismatch - unexpected behavior might occur, please open a bug about this.
-  Early version: QtWebEngine 5.15.4, based on Chromium 87.0.4280.144 (from PyQt)
-  Real version:  QtWebEngine 5.15.14, based on Chromium 87.0.4280.144
-```
+> Ah, so that other libraries can sync with this derivation's version right? But it looks like that you can already obtain both src{s} and version by simply accessing the derivation attributes. Is there anything that passthru would add here?
+
+src/version can be fetched from the derivation, but not cargoLock, which is the only thing I added to passthru in #261166 (just poped in as I noticed this linked to that PR; not actually following)
