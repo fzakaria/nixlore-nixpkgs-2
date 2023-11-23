@@ -1,17 +1,18 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] build-support/release: deprecate phases
-Date: Wed, 22 Nov 2023 19:14:06 +0000
-Message-ID: <216060.c1823352583@nixpkgs.nixlore.dev>
+Date: Thu, 23 Nov 2023 09:52:30 +0000
+Message-ID: <216060.c1824092737@nixpkgs.nixlore.dev>
 In-Reply-To: <216060@nixpkgs.nixlore.dev>
 References: <216060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216060#issuecomment-1823352583
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216060#issuecomment-1824092737
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-first of all thanks for responding @markuskowa . Is the latest commit the right direction?
+@Stunkymonkey It seems that run command ignores the `src` input. I.e. the channel is empty now.
+You can test this like this `nix-build -A releaseTools.channel --arg src ./. --argstr name test`.
 
-I still do not know how to test this. Can you give an example? I am also fine if you can test it yourself.
+Maybe it is better to revert to `mkDerivation` and disable the unneeded phases with `dontConfigure` and `dontBuild` instead.
