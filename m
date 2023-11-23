@@ -1,19 +1,29 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/soju: add admin socket option and sojuctl wrapper
-Date: Tue, 21 Nov 2023 21:20:05 +0000
-Message-ID: <258520.r1743137230@nixpkgs.nixlore.dev>
-In-Reply-To: <258520@nixpkgs.nixlore.dev>
-References: <258520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add network library with IPv4 conversion functions.
+Date: Thu, 23 Nov 2023 00:52:17 +0000
+Message-ID: <258250.rc1402830051@nixpkgs.nixlore.dev>
+In-Reply-To: <258250.patch.adb22cf69f2a@nixpkgs.nixlore.dev>
+References: <258250@nixpkgs.nixlore.dev> <258250.patch.adb22cf69f2a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258520#pullrequestreview-1743137230
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258250#discussion_r1402830051
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/lib/network.nix b/lib/network.nix
+> @@ -0,0 +1,317 @@
+> [...]
+> +
+> +  Type: cidrToBitMask :: String -> Int
+> +
+> +  Examples:
+> +    cidrToBitMask "192.168.70.9/15"
+> +    => 15
+> +  */
+> +  cidrToBitMask = cidr: let
 
-Looks good. I didn't test it on my deployment because I use a custom module for soju, but your tests pass. I think we should wait for 23.11 to release and we can merge it after that.
+How certain are you about the term *bitmask*? I would expect `"11111111111111110000000000000000"`.
 
-Reviewed-by: azahi <azahi@users.noreply.github.com>
+In IPv6 lingo that number after the slash is named *prefix length*.
