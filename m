@@ -1,63 +1,19 @@
-From: "EzekielEnns" <EzekielEnns@users.noreply.github.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Graphic Tablet VEIKK Linux Driver
-Date: Mon, 13 Nov 2023 18:21:47 +0000
-Message-ID: <90581.c1808749155@nixpkgs.nixlore.dev>
-In-Reply-To: <90581@nixpkgs.nixlore.dev>
-References: <90581@nixpkgs.nixlore.dev>
+Subject: Re: buildRustCrate does not support features with spaces
+Date: Thu, 23 Nov 2023 15:25:31 +0000
+Message-ID: <90605.c1824612197@nixpkgs.nixlore.dev>
+In-Reply-To: <90605@nixpkgs.nixlore.dev>
+References: <90605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90581#issuecomment-1808749155
-X-GitHub-Login: EzekielEnns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90605#issuecomment-1824612197
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!!!!
-Please merge this someone
+Hello @danieldk :wave: 
 
-> So as you say the url/hash needs to be updated, and because the driver is now compressed into a zip file, you need to change `fetchurl` to `fetchzip` (this way the zip is automatically uncompressed) and the dpkg command should now be changed into `dpkg -x $src/*.deb .` in order to decompress the deb file contained into the zip file. The rest seems to work as before so the new file becomes:
-> 
-> ```
-> # WARNING: if you want to install this driver for the Veikk, make sure to either run it as root (to avoid issues with udev rules)
-> # or (to get udev rule loaded) to add it in `services.udev.packages. For now, all models seems to use the same file, but in case of doubt double check here
-> # https://www.veikk.com/support/download.html
-> # Make sure to run a single instance.
-> { stdenv, lib, fetchzip, dpkg, libusb, autoPatchelfHook, libGL, glib, fontconfig, libXi, libX11, dbus, makeWrapper, xkeyboard_config }:
-> stdenv.mkDerivation rec {
->   name = "-${version}";
->   version = "";
-> 
->   # This is like 20M, so it can take some time
->   src = fetchzip {
->     url = "https://veikk.com/image/catalog/Software/new/Linux%EF%BC%88elementary%20OS%E3%80%81Pop%EF%BC%81_OS%E3%80%81Ubuntu%E3%80%81ezgo%E3%80%81debian%E3%80%81mint%E3%80%81mangaro%E3%80%81centOS%E3%80%81Arch%EF%BC%89.zip";
->     sha256 = "sha256-5w7xUYe8GeTxY1CA9URmjDwLQWhPBkXNzHovf1BTH38=";
->   };
-> 
->   buildInputs = [ dpkg libusb autoPatchelfHook libGL stdenv.cc.cc.lib glib libX11 libXi dbus fontconfig makeWrapper xkeyboard_config];
-> 
->   unpackPhase = ''
->     echo "Unpacking";
->     dpkg -x $src/*.deb .
->   '';
-> 
->   installPhase = ''
->     mkdir -p $out
->     mv usr/lib $out/opt # contains the main executable
->     mv usr/share $out/share # Contains the desktop file
->     mv lib $out/lib # Contains udev rules
->     substituteInPlace $out/share/applications/vktablet.desktop \
->       --replace "Exec=/usr/lib/vktablet/vktablet" "Exec=$out/opt/vktablet/vktablet" \
->       --replace "Icon=/usr/lib/vktablet/vktablet.png" "Icon=$out/opt/vktablet/vktablet.png"
->     makeWrapper $out/opt/vktablet/vktablet $out/bin/vktablet \
->       --set QT_XKB_CONFIG_ROOT ${xkeyboard_config}/share/X11/xkb
->   '';
->   
->   meta = {
->     description = "Official drivers for Veikk tablets (provides pen configuration, pressure map, key mapping, screen mapping...)";
->     homepage = https://www.veikk.com/support/download.html;
->     license = lib.licenses.unfree; # Supposed to be open source (GPL), but source can't be found online even when requested by users.
->     maintainers = [ lib.maintainers.tobiasBora ];
->     platforms = lib.platforms.linux;
->   };
-> }
-> ```
+If I read the comment thread here correctly then features with spaces aren't valid. Does this mean that this issue is "resolved"? If so, would you be able to close this issue?
+
+(I'm going through issues marked as stale to see what can be resolved. If this is still an issue then don't mind me).
