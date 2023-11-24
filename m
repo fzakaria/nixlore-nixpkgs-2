@@ -1,17 +1,15 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/64] deepin desktop environment: v20 -> v23Beta
-Date: Thu, 23 Nov 2023 09:38:26 +0000
-Message-ID: <257400.c1824073160@nixpkgs.nixlore.dev>
-In-Reply-To: <257400@nixpkgs.nixlore.dev>
-References: <257400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nftables: fix python module lookup for libnftables
+Date: Fri, 24 Nov 2023 00:33:59 +0000
+Message-ID: <257499.c1825022149@nixpkgs.nixlore.dev>
+In-Reply-To: <257499@nixpkgs.nixlore.dev>
+References: <257499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257400#issuecomment-1824073160
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257499#issuecomment-1825022149
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After NixOS-23.11 branch-off,   this pr is ready for review now
-
-![image](https://github.com/NixOS/nixpkgs/assets/22803888/0566a0a9-87ef-4916-bb89-4ee7161a5543)
+updated the patch to work on latest nftables
