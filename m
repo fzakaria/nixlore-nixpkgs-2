@@ -1,19 +1,19 @@
-From: "AE1020" <AE1020@users.noreply.github.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: VBoxClient --vmsvga fails
-Date: Sat, 28 Oct 2023 02:50:58 +0000
-Message-ID: <147971.c1783674660@nixpkgs.nixlore.dev>
-In-Reply-To: <147971@nixpkgs.nixlore.dev>
-References: <147971@nixpkgs.nixlore.dev>
+Subject: Re: kdenlive can't capture sound
+Date: Fri, 24 Nov 2023 18:27:09 +0000
+Message-ID: <148007.c1825982348@nixpkgs.nixlore.dev>
+In-Reply-To: <148007@nixpkgs.nixlore.dev>
+References: <148007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147971#issuecomment-1783674660
-X-GitHub-Login: AE1020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148007#issuecomment-1825982348
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found [#243671](https://github.com/NixOS/nixpkgs/issues/243671) which seems to delve into the source of the problem more deeply... should this be marked a duplicate of that?
+Hello @smpl & @twhitehead :wave: 
 
-> `services.xserver.displayManager.gdm.enable = false` also fix it for me
+I'm wondering if you still experience this issue? If not, would you be able to close this issue @smpl ?
 
-This caused my display to just be black when I rebooted.  :-(
+(I'm going through issues marked as stale to see what can be resolved. If this issue still exists then don't mind me)
