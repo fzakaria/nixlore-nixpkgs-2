@@ -1,15 +1,19 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodiPackages: make the package set extensible
-Date: Mon, 23 Oct 2023 12:24:48 +0000
-Message-ID: <126675.c1775077309@nixpkgs.nixlore.dev>
-In-Reply-To: <126675@nixpkgs.nixlore.dev>
-References: <126675@nixpkgs.nixlore.dev>
+Subject: Re: fetchgit can no longer fetch tags for dumb remotes
+Date: Fri, 24 Nov 2023 10:42:58 +0000
+Message-ID: <126848.c1825478331@nixpkgs.nixlore.dev>
+In-Reply-To: <126848@nixpkgs.nixlore.dev>
+References: <126848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126675#issuecomment-1775077309
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126848#issuecomment-1825478331
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@M-Gregoire you should feel free to go ahead and work on that.
+Hello @sternenseemann :wave: 
+
+I am wondering if you are still experiencing this issue. If not, would you be able to close this issue?
+
+(I'm going through issues marked as stale to see what can be resolved. If this is still an issue, then don't mind me.)
