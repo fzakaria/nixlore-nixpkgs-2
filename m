@@ -1,12 +1,12 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] heroku: 7.66.4 -> 8.4.3 (and then 8.7.1)
-Date: Fri, 24 Nov 2023 22:59:20 +0000
-Message-ID: <256471.rc1404668560@nixpkgs.nixlore.dev>
-In-Reply-To: <256471.patch.cafee671937d@nixpkgs.nixlore.dev>
-References: <256471@nixpkgs.nixlore.dev> <256471.patch.cafee671937d@nixpkgs.nixlore.dev>
+Date: Fri, 24 Nov 2023 22:59:47 +0000
+Message-ID: <256471.rc1404668639@nixpkgs.nixlore.dev>
+In-Reply-To: <256471.rc1404668560@nixpkgs.nixlore.dev>
+References: <256471@nixpkgs.nixlore.dev> <256471.rc1404668560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256471#discussion_r1404668560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256471#discussion_r1404668639
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  
 >    src = fetchurl {
 
-```suggestion
-  src = fetchzip {
-```
-
-I believe this supports `.xz`
+remember to update the hash
