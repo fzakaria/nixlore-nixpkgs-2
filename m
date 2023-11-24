@@ -1,13 +1,13 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] lomiri.lomiri-ui-toolkit: init at 1.3.5011
-Date: Fri, 24 Nov 2023 16:09:43 +0000
-Message-ID: <241717.rc1404500449@nixpkgs.nixlore.dev>
+Date: Fri, 24 Nov 2023 18:31:16 +0000
+Message-ID: <241717.rc1404584245@nixpkgs.nixlore.dev>
 In-Reply-To: <241717.rc1404394740@nixpkgs.nixlore.dev>
 References: <241717@nixpkgs.nixlore.dev> <241717.rc1404394740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241717#discussion_r1404500449
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241717#discussion_r1404584245
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    qtsvg
 > +    qtwayland
 
-wrapQtAppsHook will propagate qtwayland in linux
-https://github.com/NixOS/nixpkgs/blob/b2063364e120e14ea5a120bd144ab75a1a3b83f5/pkgs/development/libraries/qt-5/5.15/default.nix#L355-L357
+I think it *may* have fixed usage of `lomiri.propagatedBuildInputs` for pre-check setup in some reverse dependencies actually… ehh. Building `lomiri-terminal-app` without re-propagated `qtwayland` produces wrapping that looks identical so you're right. I'm sure if whatever that was fixing comes up again, I'll notice it again. :slightly_smiling_face:
