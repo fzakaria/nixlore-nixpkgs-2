@@ -1,19 +1,19 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "carlosneves0" <carlosneves0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Raspberry Pi 4B secondary monitor not working
-Date: Fri, 24 Nov 2023 10:51:13 +0000
-Message-ID: <125714.c1825492751@nixpkgs.nixlore.dev>
+Date: Fri, 24 Nov 2023 15:37:23 +0000
+Message-ID: <125714.c1825833064@nixpkgs.nixlore.dev>
 In-Reply-To: <125714@nixpkgs.nixlore.dev>
 References: <125714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125714#issuecomment-1825492751
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125714#issuecomment-1825833064
+X-GitHub-Login: carlosneves0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello @carlosneves0 :wave: 
+I can't validate whether it has been solved for good as I went with alpine for the raspberry-pi.
 
-It seems to me like your issue is solved. If so, would you be able to close this issue?
+If I come back to try nixos again I'll check, and if I find any issues I'll come back here.
 
-(I'm going through issues marked as stale to see what can be resolved. If this issue still exists then don't mind me)
+Let's close this issue.
