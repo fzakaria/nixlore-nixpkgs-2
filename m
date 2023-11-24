@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Chromium: installed app won't launch
-Date: Sun, 19 Nov 2023 15:13:38 +0000
-Message-ID: <150826.c1817883981@nixpkgs.nixlore.dev>
-In-Reply-To: <150826@nixpkgs.nixlore.dev>
-References: <150826@nixpkgs.nixlore.dev>
+Subject: Re: postgresql tests fail in pkgsMusl
+Date: Fri, 24 Nov 2023 17:39:31 +0000
+Message-ID: <150930.c1825951827@nixpkgs.nixlore.dev>
+In-Reply-To: <150930@nixpkgs.nixlore.dev>
+References: <150930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150826#issuecomment-1817883981
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150930#issuecomment-1825951827
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Hello @cdepillabout & @angerman 
 
-https://discourse.nixos.org/t/chromium-based-installed-apps-pwa-sometimes-accidentally-garbage-collected/35700/8
+I just tried to reproduce this and it seems to work. Does this mean that the issue is now resolved? If so, would you be able to close this issue @cdepillabout ?
+
+(I'm going through older issues to try to see what can be resolved. If you still experience this issue, then don't mind me).
