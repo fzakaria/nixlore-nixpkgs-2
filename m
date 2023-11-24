@@ -1,12 +1,12 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] trinitycore_{335,434,rolling}: init
-Date: Fri, 24 Nov 2023 21:53:53 +0000
-Message-ID: <247779.c1826103985@nixpkgs.nixlore.dev>
+Date: Fri, 24 Nov 2023 22:02:47 +0000
+Message-ID: <247779.c1826107351@nixpkgs.nixlore.dev>
 In-Reply-To: <247779@nixpkgs.nixlore.dev>
 References: <247779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247779#issuecomment-1826103985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247779#issuecomment-1826107351
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -67,4 +67,4 @@ Content-Transfer-Encoding: 8bit
 >     raise CalledProcessError(retcode, process.args,
 > subprocess.CalledProcessError: Command '['nix-prefetch-url', '--type', 'sha256', '--unpack', 'https://api.github.com/repos/TrinityCore/TrinityCore/tarball/TDB1017.23101']' returned non-zero exit status 1.
 > ```
-Looking into that.
+I cannot reproduce annoyingly… This seems transient?
