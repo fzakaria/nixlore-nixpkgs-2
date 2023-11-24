@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Case-sensitive SSH settings in NixOS unstable can create misleading sshd config
-Date: Thu, 16 Nov 2023 02:26:53 +0000
-Message-ID: <232386.closed.1700101613@nixpkgs.nixlore.dev>
-In-Reply-To: <232386@nixpkgs.nixlore.dev>
-References: <232386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darling: unstable-2023-05-02 -> unstable-2023-05-14
+Date: Fri, 24 Nov 2023 00:35:40 +0000
+Message-ID: <232147.closed.1700786140@nixpkgs.nixlore.dev>
+In-Reply-To: <232147@nixpkgs.nixlore.dev>
+References: <232147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232386
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232147
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
