@@ -1,33 +1,19 @@
-From: "jotapesse" <jotapesse@users.noreply.github.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Autologin on sddm plasmawayland crashes on start
-Date: Sun, 22 Oct 2023 14:11:25 +0000
-Message-ID: <152726.c1774105888@nixpkgs.nixlore.dev>
-In-Reply-To: <152726@nixpkgs.nixlore.dev>
-References: <152726@nixpkgs.nixlore.dev>
+Subject: Re: Cannot enable bluetooth from KDE settings
+Date: Fri, 24 Nov 2023 17:19:55 +0000
+Message-ID: <152622.c1825937859@nixpkgs.nixlore.dev>
+In-Reply-To: <152622@nixpkgs.nixlore.dev>
+References: <152622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152726#issuecomment-1774105888
-X-GitHub-Login: jotapesse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152622#issuecomment-1825937859
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello! This still seems to be an issue for me currently. Enabling the required settings on the `configuration.nix` file and a subsequent NixOS rebuild and reboot leads to the SDDM display manager failure to start and a blank/stuck screen. I have to change VT, manually login to shell and stop/start the display manager.
+Hello @niknetniko :wave: 
 
-```
-# Enable the KDE Plasma Desktop Environment.
- services.xserver.displayManager.sddm.enable = true;
- services.xserver.desktopManager.plasma5.enable = true;
- services.xserver.displayManager.defaultSession = "plasmawayland";
+I just tried to reproduce this issue with the reproduction steps you provided above, but failed to do so. Does this mean this issue has been fixed by now? If so, would you be able to close this issue?
 
-# Enable automatic login for the user.
-services.xserver.displayManager.autoLogin.enable = true;
-services.xserver.displayManager.autoLogin.user = "myusername";
-```
-
-OS: `NixOS 23.11 (unstable)` (upgraded from default NixOS 23.05 KDE Plasma Live ISO install)
-SDDM: `0.20.0`
-SDDM Greater: `0.20.0`
-KDE Plasma: `5.27.8`
-KDE Frameworks: `5.110.0`
-Qt: `5.15.10`
+(I'm going through issues marked as stale to see what can be resolved. If you still experience this issue then don't mind me).
