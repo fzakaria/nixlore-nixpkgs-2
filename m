@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "Option definition" is confusing
-Date: Wed, 22 Nov 2023 14:01:56 +0000
-Message-ID: <185234.c1822831624@nixpkgs.nixlore.dev>
-In-Reply-To: <185234@nixpkgs.nixlore.dev>
-References: <185234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xosview2: 2.3.2 -> 2.3.3
+Date: Fri, 24 Nov 2023 14:39:36 +0000
+Message-ID: <185392.c1825765230@nixpkgs.nixlore.dev>
+In-Reply-To: <185392@nixpkgs.nixlore.dev>
+References: <185392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185234#issuecomment-1822831624
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185392#issuecomment-1825765230
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/community-calendar/18589/99
+Closing as completed!
