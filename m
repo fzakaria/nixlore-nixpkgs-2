@@ -1,19 +1,365 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] lomiri.lomiri-ui-toolkit: init at 1.3.5011
-Date: Sat, 25 Nov 2023 19:08:57 +0000
-Message-ID: <241717.r1749228204@nixpkgs.nixlore.dev>
-In-Reply-To: <241717@nixpkgs.nixlore.dev>
-References: <241717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.diskcache: 5.4.0 -> 5.6.1
+Date: Sat, 25 Nov 2023 19:48:59 +0000
+Message-ID: <241644.c1826407576@nixpkgs.nixlore.dev>
+In-Reply-To: <241644@nixpkgs.nixlore.dev>
+References: <241644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241717#pullrequestreview-1749228204
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241644#issuecomment-1826407576
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 241644` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM
+  29 packages marked as broken and skipped:
 
-Reviewed-by: wineee <wineee@users.noreply.github.com>
+- python310Packages.apache-beam
+- python310Packages.apache-beam.dist
+- python310Packages.caffe
+- python310Packages.caffe.bin
+- python310Packages.caffeWithCuda
+- python310Packages.caffeWithCuda.bin
+- python310Packages.dm-sonnet
+- python310Packages.dm-sonnet.dist
+- python310Packages.paddleocr
+- python310Packages.paddleocr.dist
+- python310Packages.stytra
+- python310Packages.stytra.dist
+- python310Packages.subunit2sql
+- python310Packages.subunit2sql.dist
+- python310Packages.sunpy
+- python310Packages.sunpy.dist
+- python310Packages.tensorflow-datasets
+- python310Packages.tensorflow-datasets.dist
+- python310Packages.unstructured-inference
+- python310Packages.unstructured-inference.dist
+- python311Packages.apache-beam
+- python311Packages.apache-beam.dist
+- python311Packages.caffeWithCuda
+- python311Packages.caffeWithCuda.bin
+- python311Packages.subunit2sql
+- python311Packages.subunit2sql.dist
+- python311Packages.sunpy
+- python311Packages.sunpy.dist
+- unstructured-api
+
+  19 packages failed to build:
+
+- chia
+- chia-dev-tools
+- chia-dev-tools.dist
+- chia.dist
+- echidna
+- python310Packages.bsuite
+- python310Packages.bsuite.dist
+- python310Packages.glean-sdk
+- python310Packages.glean-sdk.dist
+- python310Packages.rlax
+- python310Packages.rlax.dist
+- python310Packages.scancode-toolkit
+- python310Packages.scancode-toolkit.dist
+- python311Packages.bsuite
+- python311Packages.bsuite.dist
+- python311Packages.rlax
+- python311Packages.rlax.dist
+- python311Packages.scancode-toolkit
+- python311Packages.scancode-toolkit.dist
+
+  293 packages built:
+
+- conan
+- conan.dist
+- crackmapexec
+- crackmapexec.dist
+- datalad
+- datalad.dist
+- deface
+- deface.dist
+- deja-dup
+- duplicity
+- duplicity.dist
+- duply
+- dvc (python311Packages.dvc)
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- dvc.dist (python311Packages.dvc.dist)
+- easyocr (python311Packages.easyocr)
+- easyocr.dist (python311Packages.easyocr.dist)
+- executor (python311Packages.executor)
+- executor.dist (python311Packages.executor.dist)
+- home-assistant-component-tests.dremel_3d_printer
+- home-assistant-component-tests.environment_canada
+- hydrus
+- hydrus.doc
+- intensity-normalization (python311Packages.intensity-normalization)
+- intensity-normalization.dist (python311Packages.intensity-normalization.dist)
+- jenkins-job-builder (python311Packages.jenkins-job-builder)
+- jenkins-job-builder.dist (python311Packages.jenkins-job-builder.dist)
+- maestral (python311Packages.maestral)
+- maestral-gui
+- maestral-gui.dist
+- maestral.dist (python311Packages.maestral.dist)
+- mozillavpn
+- mozphab
+- mozphab.dist
+- napari
+- napari.dist
+- ome_zarr (python311Packages.ome-zarr)
+- ome_zarr.dist (python311Packages.ome-zarr.dist)
+- picard
+- picard.dist
+- portmod
+- portmod.dist
+- python310Packages.aardwolf
+- python310Packages.aardwolf.dist
+- python310Packages.albumentations
+- python310Packages.albumentations.dist
+- python310Packages.aplpy
+- python310Packages.aplpy.dist
+- python310Packages.arviz
+- python310Packages.arviz.dist
+- python310Packages.asn1tools
+- python310Packages.asn1tools.dist
+- python310Packages.bambi
+- python310Packages.bambi.dist
+- python310Packages.batchgenerators
+- python310Packages.batchgenerators.dist
+- python310Packages.boxx
+- python310Packages.boxx.dist
+- python310Packages.bpycv
+- python310Packages.bpycv.dist
+- python310Packages.dask-image
+- python310Packages.dask-image.dist
+- python310Packages.diskcache
+- python310Packages.diskcache.dist
+- python310Packages.dremel3dpy
+- python310Packages.dremel3dpy.dist
+- python310Packages.dvc
+- python310Packages.dvc-data
+- python310Packages.dvc-data.dist
+- python310Packages.dvc.dist
+- python310Packages.dvclive
+- python310Packages.dvclive.dist
+- python310Packages.easyocr
+- python310Packages.easyocr.dist
+- python310Packages.env-canada
+- python310Packages.env-canada.dist
+- python310Packages.eth-account
+- python310Packages.eth-account.dist
+- python310Packages.eth-keyfile
+- python310Packages.eth-keyfile.dist
+- python310Packages.eth-keys
+- python310Packages.eth-keys.dist
+- python310Packages.executor
+- python310Packages.executor.dist
+- python310Packages.experiment-utilities
+- python310Packages.experiment-utilities.dist
+- python310Packages.fasteners
+- python310Packages.fasteners.dist
+- python310Packages.glean-parser
+- python310Packages.glean-parser.dist
+- python310Packages.glymur
+- python310Packages.glymur.dist
+- python310Packages.gradio
+- python310Packages.gradio.dist
+- python310Packages.guidance
+- python310Packages.guidance.dist
+- python310Packages.gymnasium
+- python310Packages.gymnasium.dist
+- python310Packages.handout
+- python310Packages.handout.dist
+- python310Packages.heudiconv
+- python310Packages.heudiconv.dist
+- python310Packages.imagecorruptions
+- python310Packages.imagecorruptions.dist
+- python310Packages.imageio
+- python310Packages.imageio.dist
+- python310Packages.insightface
+- python310Packages.insightface.dist
+- python310Packages.intensity-normalization
+- python310Packages.intensity-normalization.dist
+- python310Packages.jenkins-job-builder
+- python310Packages.jenkins-job-builder.dist
+- python310Packages.k-diffusion
+- python310Packages.k-diffusion.dist
+- python310Packages.lime
+- python310Packages.lime.dist
+- python310Packages.maestral
+- python310Packages.maestral.dist
+- python310Packages.mmcv
+- python310Packages.mmcv.dist
+- python310Packages.moviepy
+- python310Packages.moviepy.dist
+- python310Packages.mung
+- python310Packages.mung.dist
+- python310Packages.muscima
+- python310Packages.muscima.dist
+- python310Packages.napari
+- python310Packages.napari-console
+- python310Packages.napari-console.dist
+- python310Packages.napari-svg
+- python310Packages.napari-svg.dist
+- python310Packages.napari.dist
+- python310Packages.ome-zarr
+- python310Packages.ome-zarr.dist
+- python310Packages.omrdatasettools
+- python310Packages.omrdatasettools.dist
+- python310Packages.oslo-concurrency
+- python310Packages.oslo-concurrency.dist
+- python310Packages.pims
+- python310Packages.pims.dist
+- python310Packages.psd-tools
+- python310Packages.psd-tools.dist
+- python310Packages.pymc
+- python310Packages.pymc.dist
+- python310Packages.pyrender
+- python310Packages.pyrender.dist
+- python310Packages.pyvista
+- python310Packages.pyvista.dist
+- python310Packages.scikit-image
+- python310Packages.scikit-image.dist
+- python310Packages.sfepy
+- python310Packages.sfepy.dist
+- python310Packages.skrl
+- python310Packages.skrl.dist
+- python310Packages.slicedimage
+- python310Packages.slicedimage.dist
+- python310Packages.slither-analyzer
+- python310Packages.slither-analyzer.dist
+- python310Packages.spectral-cube
+- python310Packages.spectral-cube.dist
+- python310Packages.tempest
+- python310Packages.tempest.dist
+- python310Packages.test-tube
+- python310Packages.test-tube.dist
+- python310Packages.tifffile
+- python310Packages.tifffile.dist
+- python310Packages.update-dotdee
+- python310Packages.update-dotdee.dist
+- python310Packages.web3
+- python310Packages.web3.dist
+- python310Packages.zarr
+- python310Packages.zarr.dist
+- python310Packages.zcs
+- python310Packages.zcs.dist
+- python311Packages.aardwolf
+- python311Packages.aardwolf.dist
+- python311Packages.albumentations
+- python311Packages.albumentations.dist
+- python311Packages.aplpy
+- python311Packages.aplpy.dist
+- python311Packages.asn1tools
+- python311Packages.asn1tools.dist
+- python311Packages.batchgenerators
+- python311Packages.batchgenerators.dist
+- python311Packages.caffe
+- python311Packages.caffe.bin
+- python311Packages.dask-image
+- python311Packages.dask-image.dist
+- python311Packages.diskcache
+- python311Packages.diskcache.dist
+- python311Packages.dremel3dpy
+- python311Packages.dremel3dpy.dist
+- python311Packages.dvc-data
+- python311Packages.dvc-data.dist
+- python311Packages.dvclive
+- python311Packages.dvclive.dist
+- python311Packages.env-canada
+- python311Packages.env-canada.dist
+- python311Packages.eth-account
+- python311Packages.eth-account.dist
+- python311Packages.eth-keyfile
+- python311Packages.eth-keyfile.dist
+- python311Packages.eth-keys
+- python311Packages.eth-keys.dist
+- python311Packages.experiment-utilities
+- python311Packages.experiment-utilities.dist
+- python311Packages.fasteners
+- python311Packages.fasteners.dist
+- python311Packages.glean-parser
+- python311Packages.glean-parser.dist
+- python311Packages.glean-sdk
+- python311Packages.glean-sdk.dist
+- python311Packages.glymur
+- python311Packages.glymur.dist
+- python311Packages.gradio
+- python311Packages.gradio.dist
+- python311Packages.guidance
+- python311Packages.guidance.dist
+- python311Packages.gymnasium
+- python311Packages.gymnasium.dist
+- python311Packages.handout
+- python311Packages.handout.dist
+- python311Packages.heudiconv
+- python311Packages.heudiconv.dist
+- python311Packages.imagecorruptions
+- python311Packages.imagecorruptions.dist
+- python311Packages.imageio
+- python311Packages.imageio.dist
+- python311Packages.insightface
+- python311Packages.insightface.dist
+- python311Packages.k-diffusion
+- python311Packages.k-diffusion.dist
+- python311Packages.lime
+- python311Packages.lime.dist
+- python311Packages.mmcv
+- python311Packages.mmcv.dist
+- python311Packages.moviepy
+- python311Packages.moviepy.dist
+- python311Packages.mung
+- python311Packages.mung.dist
+- python311Packages.muscima
+- python311Packages.muscima.dist
+- python311Packages.napari-console
+- python311Packages.napari-console.dist
+- python311Packages.napari-svg
+- python311Packages.napari-svg.dist
+- python311Packages.omrdatasettools
+- python311Packages.omrdatasettools.dist
+- python311Packages.oslo-concurrency
+- python311Packages.oslo-concurrency.dist
+- python311Packages.pims
+- python311Packages.pims.dist
+- python311Packages.psd-tools
+- python311Packages.psd-tools.dist
+- python311Packages.pyrender
+- python311Packages.pyrender.dist
+- python311Packages.pyvista
+- python311Packages.pyvista.dist
+- python311Packages.scikit-image
+- python311Packages.scikit-image.dist
+- python311Packages.sfepy
+- python311Packages.sfepy.dist
+- python311Packages.skrl
+- python311Packages.skrl.dist
+- python311Packages.slicedimage
+- python311Packages.slicedimage.dist
+- slither-analyzer (python311Packages.slither-analyzer)
+- slither-analyzer.dist (python311Packages.slither-analyzer.dist)
+- python311Packages.spectral-cube
+- python311Packages.spectral-cube.dist
+- python311Packages.tempest
+- python311Packages.tempest.dist
+- python311Packages.test-tube
+- python311Packages.test-tube.dist
+- python311Packages.tifffile
+- python311Packages.tifffile.dist
+- update-dotdee (python311Packages.update-dotdee)
+- update-dotdee.dist (python311Packages.update-dotdee.dist)
+- python311Packages.web3
+- python311Packages.web3.dist
+- python311Packages.zarr
+- python311Packages.zarr.dist
+- rotate-backups
+- rotate-backups.dist
+- tartube
+- tartube-yt-dlp
+- tartube-yt-dlp.dist
+- tartube.dist
+- terraform-compliance
+- terraform-compliance.dist
+- tts
+- tts.dist
