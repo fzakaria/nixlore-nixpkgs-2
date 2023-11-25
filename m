@@ -1,12 +1,12 @@
 From: "Atry" <Atry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] waagent: update to 2.8.0.11
-Date: Sat, 25 Nov 2023 21:35:40 +0000
-Message-ID: <206974.rc1405237849@nixpkgs.nixlore.dev>
-In-Reply-To: <206974.patch.e3a248ac9f97@nixpkgs.nixlore.dev>
-References: <206974@nixpkgs.nixlore.dev> <206974.patch.e3a248ac9f97@nixpkgs.nixlore.dev>
+Date: Sat, 25 Nov 2023 21:37:22 +0000
+Message-ID: <206974.rc1405238212@nixpkgs.nixlore.dev>
+In-Reply-To: <206974.rc1405237849@nixpkgs.nixlore.dev>
+References: <206974@nixpkgs.nixlore.dev> <206974.rc1405237849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206974#discussion_r1405237849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206974#discussion_r1405238212
 X-GitHub-Login: Atry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -      mkdir -p $out/lib/udev/rules.d
 > -      cp config/*.rules $out/lib/udev/rules.d
 
-Why did you remove these code?
+@asmundo I believe currently the `udev` rules do not take effect because of this PR. See https://github.com/NixOS/nixpkgs/pull/266310#issuecomment-1826419505
