@@ -1,18 +1,17 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_steam-tui:_0.1.0_=E2=86=92_unstable-2022-08-29?=
-Date: Thu, 09 Nov 2023 06:40:04 +0000
-Message-ID: <199532.c1803244980@nixpkgs.nixlore.dev>
-In-Reply-To: <199532@nixpkgs.nixlore.dev>
-References: <199532@nixpkgs.nixlore.dev>
+Subject: Re: packaging request: Memento Video Player
+Date: Sat, 25 Nov 2023 23:17:34 +0000
+Message-ID: <199453.c1826440281@nixpkgs.nixlore.dev>
+In-Reply-To: <199453@nixpkgs.nixlore.dev>
+References: <199453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199532#issuecomment-1803244980
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199453#issuecomment-1826440281
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You wanna review it? Maintainer is MIA.
--- 
-toastal ไข่ดาว | https://toast.al
-PGP: 7944 74b7 d236 dab9 c9ef  e7f9 5cce 6f14 66d4 7c9e
+Hello @zoro11031 :wave: 
+
+This has now been packaged. Would you be able to close this issue?
