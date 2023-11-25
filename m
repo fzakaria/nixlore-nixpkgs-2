@@ -1,19 +1,29 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "ius" <ius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] veracrypt: 1.25.9 -> 1.26.7
-Date: Thu, 23 Nov 2023 07:04:46 +0000
-Message-ID: <259574.c1823896944@nixpkgs.nixlore.dev>
-In-Reply-To: <259574@nixpkgs.nixlore.dev>
-References: <259574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] sigrok and friends: Update to nightly
+Date: Sat, 25 Nov 2023 13:48:19 +0000
+Message-ID: <259629.rc1405001717@nixpkgs.nixlore.dev>
+In-Reply-To: <259629.patch.8b712406e6e7@nixpkgs.nixlore.dev>
+References: <259629@nixpkgs.nixlore.dev> <259629.patch.8b712406e6e7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259574#issuecomment-1823896944
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259629#discussion_r1405001717
+X-GitHub-Login: ius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 259574` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/science/electronics/pulseview/default.nix b/pkgs/applications/science/electronics/pulseview/default.nix
+> @@ -1,45 +1,33 @@
+> [...]
+> +, pcre, python3, qtsvg, qttools, bluez
+> +, wrapQtAppsHook, desktopToDarwinBundle
+>  }:
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "pulseview";
+> -  version = "0.4.2";
+> +  version = "nightly-2023-10-21";
 
-  1 package built:
+`unstable-2023-10-21` ([package naming](https://nixos.org/manual/nixpkgs/stable/#sec-package-naming))
 
-- veracrypt
+(same for all other versions)
