@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kicad-testing: init at 7.0-2024-01-07
+Subject: Re: [PATCH 0/1] rasdaemon: 0.7.0 -> 0.8.0
 Date: Sat, 25 Nov 2023 09:27:18 +0000
-Message-ID: <255271.c1826263705@nixpkgs.nixlore.dev>
-In-Reply-To: <255271@nixpkgs.nixlore.dev>
-References: <255271@nixpkgs.nixlore.dev>
+Message-ID: <255511.c1826263703@nixpkgs.nixlore.dev>
+In-Reply-To: <255511@nixpkgs.nixlore.dev>
+References: <255511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255271#issuecomment-1826263705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255511#issuecomment-1826263703
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
