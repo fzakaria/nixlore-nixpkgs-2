@@ -1,15 +1,31 @@
-From: "brakenium" <brakenium@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] realmd: init
-Date: Sat, 25 Nov 2023 17:46:36 +0000
-Message-ID: <181145.c1826385716@nixpkgs.nixlore.dev>
-In-Reply-To: <181145@nixpkgs.nixlore.dev>
-References: <181145@nixpkgs.nixlore.dev>
+Date: Sat, 25 Nov 2023 17:47:31 +0000
+Message-ID: <181145.rc1405185449@nixpkgs.nixlore.dev>
+In-Reply-To: <181145.patch.36cdbc2ce36c@nixpkgs.nixlore.dev>
+References: <181145@nixpkgs.nixlore.dev> <181145.patch.36cdbc2ce36c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181145#issuecomment-1826385716
-X-GitHub-Login: brakenium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181145#discussion_r1405185449
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounds good. Please let me know when this is ready to test
+> diff --git a/pkgs/os-specific/linux/realmd/default.nix b/pkgs/os-specific/linux/realmd/default.nix
+> @@ -0,0 +1,80 @@
+> [...]
+> +  version = "0.17.0";
+> +
+> +  srcs = fetchFromGitLab {
+> +    domain = "gitlab.freedesktop.org";
+> +    owner = pname;
+> +    repo = pname;
+> +    rev = version;
+> +    sha256 = "1c6q2a86kk2f1akzc36nh52hfwsmmc0mbp6ayyjxj4zsyk9zx5bf";
+
+```suggestion
+    hash = "sha256-bpX+0/T6E9ml98rcVQGrVXMHRYHWDPanCk7MaZAS2LA=";
+```
+
+sha256 has been deprecated in favor of hash
