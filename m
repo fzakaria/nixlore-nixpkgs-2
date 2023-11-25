@@ -1,16 +1,17 @@
-From: "d4ilyrun" <d4ilyrun@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] miru: init at 4.5.10
-Date: Fri, 24 Nov 2023 23:13:54 +0000
-Message-ID: <172872.c1826132413@nixpkgs.nixlore.dev>
+Date: Sat, 25 Nov 2023 03:32:48 +0000
+Message-ID: <172872.c1826202664@nixpkgs.nixlore.dev>
 In-Reply-To: <172872@nixpkgs.nixlore.dev>
 References: <172872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172872#issuecomment-1826132413
-X-GitHub-Login: d4ilyrun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172872#issuecomment-1826202664
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello @abathur ! 
-Sorry I took so long, I just rebased my branch and followed your advice, it should be good for another review now 😄
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2966
