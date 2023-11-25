@@ -1,15 +1,23 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_23.11_=E2=80=94_Feature_Freeze_&_Release_Blockers?=
-Date: Wed, 22 Nov 2023 05:56:06 +0000
-Message-ID: <259040.c1822158709@nixpkgs.nixlore.dev>
-In-Reply-To: <259040@nixpkgs.nixlore.dev>
-References: <259040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] newsflash: 2.3.1 -> 3.0.2
+Date: Sat, 25 Nov 2023 10:39:14 +0000
+Message-ID: <258567.c1826277369@nixpkgs.nixlore.dev>
+In-Reply-To: <258567@nixpkgs.nixlore.dev>
+References: <258567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259040#issuecomment-1822158709
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258567#issuecomment-1826277369
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-23.11 was branched off several hours ago (for reference), so adding more features seems quite unlikely anymore and focus should be on bufixing/stabilization.
+> it starts and seems to work fine, but it prints:
+> 
+> ```
+> 23:20:55 - ERROR - Failed to set background message: Portal request failed: org.freedesktop.portal.Error.NotAllowed: Only sandboxed applications can set background status (news_flash_gtk::app:2501)
+> ```
+> 
+> no idea about it.
+
+My guess is that's coming from support for that [GNOME 44 feature](https://linuxiac.com/gnome-background-apps/) which well... works ONLY (idk who and why decided that) with Flatpak and maybe snap(?). We can probably ignore it or patch it out so it doesn't attempt to use that api.
