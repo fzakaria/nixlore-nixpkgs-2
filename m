@@ -1,15 +1,15 @@
-From: "junjihashimoto" <junjihashimoto@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] aws-sam-cli: 1.53.0 -> 1.78.0
-Date: Tue, 14 Nov 2023 18:33:02 +0000
-Message-ID: <224039.c1810898692@nixpkgs.nixlore.dev>
-In-Reply-To: <224039@nixpkgs.nixlore.dev>
-References: <224039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfce4-panel: Allow embedding plugins in derivation.
+Date: Sat, 25 Nov 2023 03:13:20 +0000
+Message-ID: <223611.closed.1700882000@nixpkgs.nixlore.dev>
+In-Reply-To: <223611@nixpkgs.nixlore.dev>
+References: <223611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224039#issuecomment-1810898692
-X-GitHub-Login: junjihashimoto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223611
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Artturin Thx!
+Closed without merging.
