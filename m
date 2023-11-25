@@ -1,17 +1,25 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rasdaemon: 0.7.0 -> 0.8.0
-Date: Sat, 25 Nov 2023 09:27:18 +0000
-Message-ID: <255511.c1826263703@nixpkgs.nixlore.dev>
-In-Reply-To: <255511@nixpkgs.nixlore.dev>
-References: <255511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kicad-testing: init at 7.0-2024-01-07
+Date: Sat, 25 Nov 2023 15:33:46 +0000
+Message-ID: <255271.rc1405142125@nixpkgs.nixlore.dev>
+In-Reply-To: <255271.patch.3aaab6bc2a3d@nixpkgs.nixlore.dev>
+References: <255271@nixpkgs.nixlore.dev> <255271.patch.3aaab6bc2a3d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255511#issuecomment-1826263703
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255271#discussion_r1405142125
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/applications/science/electronics/kicad/default.nix b/pkgs/applications/science/electronics/kicad/default.nix
+> @@ -75,7 +78,9 @@
+>  # }
+>  
+>  let
+> -  baseName = if (stable) then "kicad" else "kicad-unstable";
+> +  baseName = if (testing) then "kicad-testing"
+> +    else if (stable) then "kicad"
+> +    else "kicad-unstable";
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2967
+Could you add a check to ensure testing and stable are mutually exclusive?
