@@ -1,15 +1,19 @@
-From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sourcehut: gitsrht-api no write permissions for repos directory
-Date: Wed, 15 Nov 2023 21:43:06 +0000
-Message-ID: <201425.closed.1700084586@nixpkgs.nixlore.dev>
-In-Reply-To: <201425@nixpkgs.nixlore.dev>
-References: <201425@nixpkgs.nixlore.dev>
+Subject: Re: krita crashing with "No GSettings schemas are installed on the system"
+Date: Sat, 25 Nov 2023 22:51:44 +0000
+Message-ID: <201498.c1826436675@nixpkgs.nixlore.dev>
+In-Reply-To: <201498@nixpkgs.nixlore.dev>
+References: <201498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201425
-X-GitHub-Login: christoph-heiss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201498#issuecomment-1826436675
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Hello @muni-corn :wave: 
+
+Are you still able to reproduce this issue? If not, would you be able to close this issue?
+
+(I'm going through stale issues to see what can be resolved. If you still experience this issue then don't mind me).
