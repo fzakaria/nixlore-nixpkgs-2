@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "kylehendricks" <kylehendricks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darling: unstable-2023-05-02 -> unstable-2023-05-14
-Date: Fri, 24 Nov 2023 00:35:40 +0000
-Message-ID: <232147.closed.1700786140@nixpkgs.nixlore.dev>
-In-Reply-To: <232147@nixpkgs.nixlore.dev>
-References: <232147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gasket: moved to linux-kernels.nix
+Date: Sun, 26 Nov 2023 03:24:56 +0000
+Message-ID: <232136.c1826478106@nixpkgs.nixlore.dev>
+In-Reply-To: <232136@nixpkgs.nixlore.dev>
+References: <232136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232147
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232136#issuecomment-1826478106
+X-GitHub-Login: kylehendricks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@ofborg eval
