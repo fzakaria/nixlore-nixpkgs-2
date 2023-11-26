@@ -1,17 +1,17 @@
-From: "qbit" <qbit@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hiprompt-gtk-py: init at unstable-2022-06-17
-Date: Mon, 20 Nov 2023 20:30:48 +0000
-Message-ID: <179022.r1740637718@nixpkgs.nixlore.dev>
-In-Reply-To: <179022@nixpkgs.nixlore.dev>
-References: <179022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] trivial-builders: replace writeReferencesToFile with writeClosure
+Date: Sun, 26 Nov 2023 12:24:07 +0000
+Message-ID: <178717.c1826769967@nixpkgs.nixlore.dev>
+In-Reply-To: <178717@nixpkgs.nixlore.dev>
+References: <178717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179022#pullrequestreview-1740637718
-X-GitHub-Login: qbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178717#issuecomment-1826769967
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: qbit <qbit@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2978
