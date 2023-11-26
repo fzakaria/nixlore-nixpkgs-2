@@ -1,23 +1,24 @@
-From: "thenbe" <thenbe@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsa-udev-rules: new rule for voyager keyboard
-Date: Sat, 25 Nov 2023 22:48:41 +0000
-Message-ID: <258292.rc1405252432@nixpkgs.nixlore.dev>
-In-Reply-To: <258292.rc1398211914@nixpkgs.nixlore.dev>
-References: <258292@nixpkgs.nixlore.dev> <258292.rc1398211914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kicad: 7.0.7 -> 7.0.9
+Date: Sun, 26 Nov 2023 00:12:57 +0000
+Message-ID: <258205.c1826448924@nixpkgs.nixlore.dev>
+In-Reply-To: <258205@nixpkgs.nixlore.dev>
+References: <258205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258292#discussion_r1405252432
-X-GitHub-Login: thenbe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258205#issuecomment-1826448924
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/zsa-udev-rules/default.nix b/pkgs/os-specific/linux/zsa-udev-rules/default.nix
-> @@ -20,6 +20,8 @@ stdenv.mkDerivation rec {
->      mkdir -p $out/lib/udev/rules.d
->      cp dist/linux64/50-oryx.rules $out/lib/udev/rules.d/
->      cp dist/linux64/50-wally.rules $out/lib/udev/rules.d/
-> +    echo '# Voyager' >> $out/lib/udev/rules.d/50-wally.rules
-> +    echo 'SUBSYSTEMS=="usb", ATTRS{idVendor}=="3297", MODE:="0666", SYMLINK+="ignition_dfu"' >> $out/lib/udev/rules.d/50-wally.rules
+Result of `nixpkgs-review pr 258205` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-@gerpiet When I use `TAG+="uaccess"` training works but flashing does not not. When using `MODE...` both training and flashing work. Tested using google chrome.
+  4 packages built:
+
+- kicad
+- kicad-small
+- python310Packages.kicad
+- python311Packages.kicad
+
+Runs fine, LGTM. Thanks
