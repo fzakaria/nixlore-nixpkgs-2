@@ -1,22 +1,16 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazecor: init at 1.3.2
-Date: Tue, 21 Nov 2023 14:01:13 +0000
-Message-ID: <254716.c1820982235@nixpkgs.nixlore.dev>
-In-Reply-To: <254716@nixpkgs.nixlore.dev>
-References: <254716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.ipykernel: 6.25.2 -> 6.27.1
+Date: Sun, 26 Nov 2023 03:29:32 +0000
+Message-ID: <254751.c1826478670@nixpkgs.nixlore.dev>
+In-Reply-To: <254751@nixpkgs.nixlore.dev>
+References: <254751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254716#issuecomment-1820982235
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254751#issuecomment-1826478670
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-all-packages.nix
-347:  bazecor = callPackage ../applications/misc/bazecor { };
-```
-
-We already had bazecor, even in a newer version than this.
-
-Now this merge broke the pkgs/by-name test.
+I honestly don't know how to make the test work.
+However, a number of downstream jupyter packages will work, so it won't be a blocker for now.
