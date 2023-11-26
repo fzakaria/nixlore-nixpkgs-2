@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] khronos: 3.7.0 -> 4.0.1
-Date: Sat, 25 Nov 2023 13:25:23 +0000
-Message-ID: <256995.merged.1700918723@nixpkgs.nixlore.dev>
-In-Reply-To: <256995@nixpkgs.nixlore.dev>
-References: <256995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/telegraf: include procps if procstat input is configured
+Date: Sun, 26 Nov 2023 19:26:49 +0000
+Message-ID: <256928.merged.1701026809@nixpkgs.nixlore.dev>
+In-Reply-To: <256928@nixpkgs.nixlore.dev>
+References: <256928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256995
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256928
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3ccf35fa5339d4d21f649db625305f1886d12cb9.
+Merged into master as 501680a656e23465a379ad0732a0aec0d434db5c.
