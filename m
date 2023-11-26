@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/33] lib/tests/triples.nix: add test suite and fix our parser so it passes
-Date: Fri, 17 Nov 2023 11:09:31 +0000
-Message-ID: <235230.c1816175208@nixpkgs.nixlore.dev>
-In-Reply-To: <235230@nixpkgs.nixlore.dev>
-References: <235230@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: rPackages.XLConnect
+Date: Sun, 26 Nov 2023 04:48:20 +0000
+Message-ID: <235297.closed.1700974100@nixpkgs.nixlore.dev>
+In-Reply-To: <235297@nixpkgs.nixlore.dev>
+References: <235297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235230#issuecomment-1816175208
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235297
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed merge conflict.
+Closed.
