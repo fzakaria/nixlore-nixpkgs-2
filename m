@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "asifakonjee" <asifakonjee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kicad: 7.0.7 -> 7.0.9
-Date: Sun, 26 Nov 2023 06:38:58 +0000
-Message-ID: <258205.c1826658627@nixpkgs.nixlore.dev>
-In-Reply-To: <258205@nixpkgs.nixlore.dev>
-References: <258205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openbangla-keyboard: 2.0.0 -> unstable-2023-07-21; add fcitx5 support
+Date: Sun, 26 Nov 2023 15:10:44 +0000
+Message-ID: <258314.c1826809398@nixpkgs.nixlore.dev>
+In-Reply-To: <258314@nixpkgs.nixlore.dev>
+References: <258314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258205#issuecomment-1826658627
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258314#issuecomment-1826809398
+X-GitHub-Login: asifakonjee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #270054
+@eclairevoyant... fcitx5 will not work with OpenBangla Keyboard 2.0. It will work with OpenBangla Keyboard built from the develop branch of OpenBangla Keyboard's github repository till now.
