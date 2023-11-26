@@ -1,15 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Preload
-Date: Sun, 26 Nov 2023 05:29:42 +0000
-Message-ID: <246106.closed.1700976582@nixpkgs.nixlore.dev>
-In-Reply-To: <246106@nixpkgs.nixlore.dev>
-References: <246106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tpm2-tss: allow disabling of tests
+Date: Sun, 26 Nov 2023 09:15:04 +0000
+Message-ID: <246408.closed.1700990104@nixpkgs.nixlore.dev>
+In-Reply-To: <246408@nixpkgs.nixlore.dev>
+References: <246408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246106
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246408
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
