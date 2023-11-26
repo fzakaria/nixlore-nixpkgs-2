@@ -1,23 +1,24 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/clevis: init & support for zfs, bcachefs and luks
-Date: Sun, 26 Nov 2023 16:42:56 +0000
-Message-ID: <257525.rc1405432110@nixpkgs.nixlore.dev>
-In-Reply-To: <257525.patch.3aa4ed098504@nixpkgs.nixlore.dev>
-References: <257525@nixpkgs.nixlore.dev> <257525.patch.3aa4ed098504@nixpkgs.nixlore.dev>
+Date: Sun, 26 Nov 2023 16:44:03 +0000
+Message-ID: <257525.rc1405432287@nixpkgs.nixlore.dev>
+In-Reply-To: <257525.patch.27493b4d49b6@nixpkgs.nixlore.dev>
+References: <257525@nixpkgs.nixlore.dev> <257525.patch.27493b4d49b6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257525#discussion_r1405432110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257525#discussion_r1405432287
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
-> @@ -471,7 +534,7 @@ let
->            in [
->              (pkgs.grub2.override { inherit zfsSupport; })
->              (pkgs.grub2_efi.override { inherit zfsSupport; })
-> -          ]);
-> +          ]) ++ optionals clevisTest [ pkgs.klibc ];
+> diff --git a/pkgs/tools/security/clevis/default.nix b/pkgs/tools/security/clevis/default.nix
+> @@ -29,6 +30,11 @@ stdenv.mkDerivation rec {
+>      hash = "sha256-3J3ti/jRiv+p3eVvJD7u0ko28rPd8Gte0mCJaVaqyOs=";
+>    };
+>  
+> +  patches = [
+> +    # Replaces the clevis-decrypt 300s timeout to a 10s timeout
+> +    ./tang-timeout.patch
 
-nit: klibc vs klibcShrunk?
+**not a nit**: Ideally, this should be configurable, did you send it upstream?
