@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "jakubgs" <jakubgs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Kafka: Settings and KRaft support
-Date: Thu, 23 Nov 2023 16:36:09 +0000
-Message-ID: <224611.c1824704449@nixpkgs.nixlore.dev>
-In-Reply-To: <224611@nixpkgs.nixlore.dev>
-References: <224611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] invidious: allow for easy overriding of versions
+Date: Sun, 26 Nov 2023 10:20:52 +0000
+Message-ID: <224731.c1826744159@nixpkgs.nixlore.dev>
+In-Reply-To: <224731@nixpkgs.nixlore.dev>
+References: <224731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224611#issuecomment-1824704449
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224731#issuecomment-1826744159
+X-GitHub-Login: jakubgs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-23.11 with exitcode 1
+Finally found some time and remembered I left this unattended. @schnusch what do you think? Looks good?
+
+I'm not 100% sure if `versions` should be in the same set as dependencies or if maybe there should be a second argument set.
