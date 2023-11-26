@@ -1,15 +1,28 @@
-From: "diamondburned" <diamondburned@users.noreply.github.com>
+From: "jakubgs" <jakubgs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gtkcord4: 0.0.12 -> 0.0.16-1
-Date: Sat, 25 Nov 2023 09:12:20 +0000
-Message-ID: <259394.c1826261335@nixpkgs.nixlore.dev>
-In-Reply-To: <259394@nixpkgs.nixlore.dev>
-References: <259394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] soundconverter: 4.0.3 -> 4.0.4
+Date: Sun, 26 Nov 2023 10:01:03 +0000
+Message-ID: <259343.rc1405367421@nixpkgs.nixlore.dev>
+In-Reply-To: <259343.rc1357522989@nixpkgs.nixlore.dev>
+References: <259343@nixpkgs.nixlore.dev> <259343.rc1357522989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259394#issuecomment-1826261335
-X-GitHub-Login: diamondburned
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259343#discussion_r1405367421
+X-GitHub-Login: jakubgs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Whoops. This should be fixed in v0.0.16-1. (It was `ningen`. I was able to recognize that filename.)
+> diff --git a/pkgs/applications/audio/soundconverter/default.nix b/pkgs/applications/audio/soundconverter/default.nix
+> @@ -67,6 +67,11 @@ python3Packages.buildPythonApplication rec {
+>      runHook postCheck
+>    '';
+>  
+> +  postInstall = ''
+> +    wrapProgram $out/bin/soundconverter \
+> +      --prefix PYTHONPATH : "$PYTHONPATH:$out/lib:"
+
+I found out just doing:
+```sh
+wrapProgram $out/bin/soundconverter --prefix PYTHONPATH : "$PYTHONPATH"
+```
+Fixes this too.
