@@ -1,13 +1,13 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/mastodon: use unix socket for redis
-Date: Sat, 25 Nov 2023 10:47:41 +0000
-Message-ID: <117501.rc1404842797@nixpkgs.nixlore.dev>
+Date: Sun, 26 Nov 2023 13:51:34 +0000
+Message-ID: <117501.rc1405404076@nixpkgs.nixlore.dev>
 In-Reply-To: <117501.rc1404841666@nixpkgs.nixlore.dev>
 References: <117501@nixpkgs.nixlore.dev> <117501.rc1404841666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117501#discussion_r1404842797
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117501#discussion_r1405404076
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +        nameSpace = lib.mkOption {
 
-Before changes redis service, I used a custom database name. After the change, I would not want to reset the redis database for mastodon.
+So this is a change that only makes sense for you for your specific personal setup? That's not how this works...
