@@ -1,27 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "D4ndellion" <D4ndellion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rancid: init at 3.13
-Date: Tue, 21 Nov 2023 10:00:19 +0000
-Message-ID: <196722.rc1400320181@nixpkgs.nixlore.dev>
-In-Reply-To: <196722.rc1397149706@nixpkgs.nixlore.dev>
-References: <196722@nixpkgs.nixlore.dev> <196722.rc1397149706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/attrsets: Add more ways to map over/to attrsets
+Date: Sun, 26 Nov 2023 14:30:57 +0000
+Message-ID: <197004.c1826799600@nixpkgs.nixlore.dev>
+In-Reply-To: <197004@nixpkgs.nixlore.dev>
+References: <197004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196722#discussion_r1400320181
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197004#issuecomment-1826799600
+X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ra/rancid/package.nix b/pkgs/by-name/ra/rancid/package.nix
-> @@ -0,0 +1,110 @@
-> [...]
-> +  # correct.
-> +  wrappedPing = writeShellScriptBin "ping" ''
-> +    test -x /run/wrappers/bin/ping || exit 0
-> +
-> +    exec /run/wrappers/bin/ping "$@"
-> +  '';
-> +
-> +  # these are binaries, not scripts
-
-What exactly isn't clear? They are binaries, not scripts. ;-)
+Replaced by #270049 and #270127
