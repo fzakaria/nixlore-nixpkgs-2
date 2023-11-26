@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] `haskellPackages.basement`: fix build on `i686-linux`
-Date: Fri, 24 Nov 2023 08:15:30 +0000
-Message-ID: <234433.closed.1700813730@nixpkgs.nixlore.dev>
-In-Reply-To: <234433@nixpkgs.nixlore.dev>
-References: <234433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swayfx: Add swayfx-wrapped
+Date: Sun, 26 Nov 2023 00:27:33 +0000
+Message-ID: <234243.c1826452212@nixpkgs.nixlore.dev>
+In-Reply-To: <234243@nixpkgs.nixlore.dev>
+References: <234243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234433
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234243#issuecomment-1826452212
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Superseded by #270013
