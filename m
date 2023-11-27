@@ -1,15 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/mandoc: manpath and makewhatis fixes
-Date: Mon, 27 Nov 2023 07:40:40 +0000
-Message-ID: <246923.c1827278677@nixpkgs.nixlore.dev>
-In-Reply-To: <246923@nixpkgs.nixlore.dev>
-References: <246923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fahclient: 7.6.21 -> 8.1.18
+Date: Mon, 27 Nov 2023 13:19:22 +0000
+Message-ID: <246832.r1750408328@nixpkgs.nixlore.dev>
+In-Reply-To: <246832@nixpkgs.nixlore.dev>
+References: <246832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246923#issuecomment-1827278677
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246832#pullrequestreview-1750408328
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sternenseemann Could you please review this🥺
+Approved.
+
+LGTM now! Thanks for fixing the remaining things
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>
