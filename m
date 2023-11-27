@@ -1,15 +1,15 @@
-From: "penalty1083" <penalty1083@users.noreply.github.com>
+From: "kacperwyczawski" <kacperwyczawski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geph.{cli,gui}: 4.7.8 -> 4.10.1
-Date: Sun, 12 Nov 2023 08:17:51 +0000
-Message-ID: <221156.c1807052558@nixpkgs.nixlore.dev>
-In-Reply-To: <221156@nixpkgs.nixlore.dev>
-References: <221156@nixpkgs.nixlore.dev>
+Subject: Re: Packaging request: @astrojs/language-server
+Date: Mon, 27 Nov 2023 13:41:30 +0000
+Message-ID: <221330.c1827855601@nixpkgs.nixlore.dev>
+In-Reply-To: <221330@nixpkgs.nixlore.dev>
+References: <221330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221156#issuecomment-1807052558
-X-GitHub-Login: penalty1083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221330#issuecomment-1827855601
+X-GitHub-Login: kacperwyczawski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+I still can't find it on search.nixos.org. Can you please share package name?
