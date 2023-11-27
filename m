@@ -1,12 +1,12 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] ayatana-indicators: init messaging indicator, module, test
-Date: Mon, 27 Nov 2023 12:07:29 +0000
-Message-ID: <243476.rc1406065722@nixpkgs.nixlore.dev>
+Date: Mon, 27 Nov 2023 12:08:26 +0000
+Message-ID: <243476.rc1406066730@nixpkgs.nixlore.dev>
 In-Reply-To: <243476.patch.84605b10088d@nixpkgs.nixlore.dev>
 References: <243476@nixpkgs.nixlore.dev> <243476.patch.84605b10088d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243476#discussion_r1406065722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243476#discussion_r1406066730
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,71 @@
 > [...]
 > +
-> +    # MATE relies on XDG autostart to bring up the indicators.
-> +    # Not sure *when* XDG autostart fires them up, and awaiting pgrep success seems to misbehave?
+> +    # Let all indicator services do their startups, potential post-launch crash & restart cycles so we can properly check for failures
+> +    # Not sure if there's a better way of awaiting this without false-positive potential
 > +    machine.sleep(10)
 > +
-> +    # Now check if all indicators were brought up successfully, and kill them for later
-> +  '' + (runCommandPerIndicatorService (service: let serviceExec = builtins.replaceStrings [ "." ] [ "-" ] service; in ''
-> +    machine.succeed("pgrep -f ${serviceExec}")
+> +    # Now check if all indicator services were brought up successfully
+> +  '' + runCommandPerIndicatorService (service: ''
+> +    machine.wait_for_unit("${service}", "${user}")
 
-Is it possible to await this with timeout or retry n times? If so then the `sleep(10)` above is sufficient.
+is it possible for this to hang indefinitely? Failure to start should fail the test, not cause a infra maintainer to have to cancel the hydra job
