@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] persistent-cache-cpp: init at 1.0.5
-Date: Mon, 27 Nov 2023 13:23:50 +0000
-Message-ID: <259393.c1827827138@nixpkgs.nixlore.dev>
-In-Reply-To: <259393@nixpkgs.nixlore.dev>
-References: <259393@nixpkgs.nixlore.dev>
+Date: Mon, 27 Nov 2023 13:30:20 +0000
+Message-ID: <259393.rc1406161557@nixpkgs.nixlore.dev>
+In-Reply-To: <259393.rc1406132638@nixpkgs.nixlore.dev>
+References: <259393@nixpkgs.nixlore.dev> <259393.rc1406132638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259393#issuecomment-1827827138
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259393#discussion_r1406161557
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-static is fine
+> diff --git a/pkgs/by-name/pe/persistent-cache-cpp/package.nix b/pkgs/by-name/pe/persistent-cache-cpp/package.nix
+> @@ -0,0 +1,112 @@
+> [...]
+> +      url = "https://gitlab.com/ubports/development/core/lib-cpp/persistent-cache-cpp/-/commit/a590ffcccec252caa7b19a2922c678502069b057.patch";
+> +      hash = "sha256-OhlsnUVhclt17brkncYkJ0+lXrJO671mtwopaAGPrtY=";
+> +    })
+> +
+> +    # PersistentStringCacheImpl.exceptions test fails on LLVM's libcxx, it depends on std::system_error producing a very specific exception text
+> +    # Expects "Unknown error 666", gets "unspecified generic_category error"
+> +    # https://gitlab.com/ubports/development/core/lib-cpp/persistent-cache-cpp/-/blob/1.0.5/tests/core/internal/persistent_string_cache_impl/persistent_string_cache_impl_test.cpp?ref_type=tags#L1298
+> +    ./0001-persistent-cache-cpp-Lenient-exception-test-matching.patch
+
+Can do.
