@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tesseract: update dependencies
-Date: Sun, 19 Nov 2023 01:25:13 +0000
-Message-ID: <226660.merged.1700357113@nixpkgs.nixlore.dev>
-In-Reply-To: <226660@nixpkgs.nixlore.dev>
-References: <226660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dub: 1.30.0 -> 1.32.1
+Date: Mon, 27 Nov 2023 15:11:26 +0000
+Message-ID: <226813.closed.1701097886@nixpkgs.nixlore.dev>
+In-Reply-To: <226813@nixpkgs.nixlore.dev>
+References: <226813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226660
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226813
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 24d534960d419c4f14ea42c36483dc3cb7ffc8e0.
+Closed without merging.
