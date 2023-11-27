@@ -1,15 +1,15 @@
-From: "Shados" <Shados@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] system/boot/initrd-network: Add explicit enable option for UDHCPC
-Date: Sun, 13 Aug 2023 01:31:11 +0000
-Message-ID: <147088.closed.1691890271@nixpkgs.nixlore.dev>
-In-Reply-To: <147088@nixpkgs.nixlore.dev>
-References: <147088@nixpkgs.nixlore.dev>
+Subject: Re: Vortex mod manager
+Date: Mon, 27 Nov 2023 06:43:11 +0000
+Message-ID: <147228.c1827211504@nixpkgs.nixlore.dev>
+In-Reply-To: <147228@nixpkgs.nixlore.dev>
+References: <147228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147088
-X-GitHub-Login: Shados
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147228#issuecomment-1827211504
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Cancelling this since there's now [NexusMods.App](https://github.com/NixOS/nixpkgs/issues/270358), [which already supports Linux](https://github.com/Nexus-Mods/NexusMods.App/issues/148).
