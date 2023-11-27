@@ -1,15 +1,15 @@
-From: "bmillwood" <bmillwood@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boinc: Make xss optional
-Date: Sun, 26 Nov 2023 16:49:37 +0000
-Message-ID: <203272.closed.1701017377@nixpkgs.nixlore.dev>
-In-Reply-To: <203272@nixpkgs.nixlore.dev>
-References: <203272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vortex: init at 1.6.14
+Date: Mon, 27 Nov 2023 06:52:23 +0000
+Message-ID: <203404.c1827222414@nixpkgs.nixlore.dev>
+In-Reply-To: <203404@nixpkgs.nixlore.dev>
+References: <203404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203272
-X-GitHub-Login: bmillwood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203404#issuecomment-1827222414
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Cancelling this since there's now [NexusMods.App](https://github.com/NixOS/nixpkgs/issues/270358), [which already supports Linux](https://github.com/Nexus-Mods/NexusMods.App/issues/148).
