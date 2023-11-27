@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsecret: 0.20.5 -> 0.21.1
-Date: Mon, 27 Nov 2023 15:18:11 +0000
-Message-ID: <258606.closed.1701098291@nixpkgs.nixlore.dev>
-In-Reply-To: <258606@nixpkgs.nixlore.dev>
-References: <258606@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_23.11_=E2=80=94_Feature_Freeze_&_Release_Blockers?=
+Date: Mon, 27 Nov 2023 16:27:32 +0000
+Message-ID: <259040.c1828177087@nixpkgs.nixlore.dev>
+In-Reply-To: <259040@nixpkgs.nixlore.dev>
+References: <259040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258606
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259040#issuecomment-1828177087
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> #244742 is a blocker and the workarounds from Ubuntu/Debian will not work for us since we can't predict rebuilds of mesa.
+
+I want to highlight this. After updating today I just ran into this problem with slack (though there [an update](https://github.com/NixOS/nixpkgs/pull/270440) seems to resolve it) and Elements (this exact issue: https://github.com/NixOS/nixpkgs/issues/261997). This is pretty terrible because it breaks the main application people are using to chat in the Nix community for maybe almost everyone.
