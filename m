@@ -1,15 +1,15 @@
-From: "Janov911" <Janov911@users.noreply.github.com>
+From: "marte26" <marte26@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GNOME and Hyprland Incompatible on NixOS
-Date: Mon, 13 Nov 2023 20:56:52 +0000
-Message-ID: <239886.c1809100298@nixpkgs.nixlore.dev>
-In-Reply-To: <239886@nixpkgs.nixlore.dev>
-References: <239886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deepfilter-ladspa,nixos/deepfilter,nixos/rnnoise: init
+Date: Mon, 27 Nov 2023 20:56:25 +0000
+Message-ID: <240048.c1828591729@nixpkgs.nixlore.dev>
+In-Reply-To: <240048@nixpkgs.nixlore.dev>
+References: <240048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239886#issuecomment-1809100298
-X-GitHub-Login: Janov911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240048#issuecomment-1828591729
+X-GitHub-Login: marte26
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-same here, switched back to a sway/gnome combo because hyprland just does not work on nixos for me atm
+Sorry to bother everyone, is there something blocking this from being merged? Would really love to use this module
