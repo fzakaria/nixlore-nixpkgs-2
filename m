@@ -1,17 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/emacs: Remove some confusing absolute paths from the documentation
-Date: Thu, 23 Nov 2023 13:08:02 +0000
-Message-ID: <192019.c1824411928@nixpkgs.nixlore.dev>
-In-Reply-To: <192019@nixpkgs.nixlore.dev>
-References: <192019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] clang-tools: move into llvmPackages
+Date: Mon, 27 Nov 2023 10:14:59 +0000
+Message-ID: <191698.c1827538577@nixpkgs.nixlore.dev>
+In-Reply-To: <191698@nixpkgs.nixlore.dev>
+References: <191698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192019#issuecomment-1824411928
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191698#issuecomment-1827538577
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  Do I just open another PR and reference this one?
-
-Yes.
+Issues solved!
