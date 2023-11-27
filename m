@@ -1,19 +1,19 @@
 From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clang 11 with libc++ does not work
-Date: Mon, 27 Nov 2023 14:20:56 +0000
-Message-ID: <120727.c1827928169@nixpkgs.nixlore.dev>
-In-Reply-To: <120727@nixpkgs.nixlore.dev>
-References: <120727@nixpkgs.nixlore.dev>
+Subject: Re: gpt2tc: open source code released
+Date: Mon, 27 Nov 2023 14:24:39 +0000
+Message-ID: <120634.c1827935588@nixpkgs.nixlore.dev>
+In-Reply-To: <120634@nixpkgs.nixlore.dev>
+References: <120634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120727#issuecomment-1827928169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120634#issuecomment-1827935588
 X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello @ivan-tkatchev :wave: 
+Hello @anna328p :wave: 
 
-Are you still experiencing this issue? I tried to reproduce it with `nix-shell -p llvmPackages_11.libcxxStdenv` and then seems to build fine for me. If you think the problem has been solved by now, would you mind closing this issue?
+I do not understand what this issue is for. Would you be able to close this issue, or provide it with a better description?
 
-(I'm going through older issues to see what can be triaged. If you still experience this issue then don't mind me).
+(I'm going through older issues to see what can be triaged.)
