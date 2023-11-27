@@ -1,13 +1,13 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] net-cpp: init at 3.1.0
-Date: Mon, 27 Nov 2023 13:14:07 +0000
-Message-ID: <260869.rc1406141000@nixpkgs.nixlore.dev>
+Date: Mon, 27 Nov 2023 13:25:50 +0000
+Message-ID: <260869.rc1406156239@nixpkgs.nixlore.dev>
 In-Reply-To: <260869.rc1406085043@nixpkgs.nixlore.dev>
 References: <260869@nixpkgs.nixlore.dev> <260869.rc1406085043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260869#discussion_r1406141000
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260869#discussion_r1406156239
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  '' else ''
 > +    sed -i CMakeLists.txt -e '/add_subdirectory(tests)/d'
 
-Personal preference is `substituteInPlace` when I actually want to just make a change, and `sed` with `/d` or `/a new thing here` for deletions & additions respectively.
-
-Either way, I'll prolly just upstream an option to make the tests optional and `fetchpatch` it instead, i.e. https://gitlab.com/ubports/development/core/lomiri-download-manager/-/merge_requests/23. Just need to find the time to actually do it.
+my motivation: https://github.com/NixOS/nixpkgs/pull/260776
