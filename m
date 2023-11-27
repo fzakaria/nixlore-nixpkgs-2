@@ -1,13 +1,13 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "RyanGibb" <RyanGibb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/zfs: introduce option to control hibernation
-Date: Mon, 27 Nov 2023 22:23:20 +0000
-Message-ID: <171680.rc1406833883@nixpkgs.nixlore.dev>
+Date: Mon, 27 Nov 2023 22:30:46 +0000
+Message-ID: <171680.rc1406841882@nixpkgs.nixlore.dev>
 In-Reply-To: <171680.rc1012119837@nixpkgs.nixlore.dev>
 References: <171680@nixpkgs.nixlore.dev> <171680.rc1012119837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171680#discussion_r1406833883
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171680#discussion_r1406841882
+X-GitHub-Login: RyanGibb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,6 +22,13 @@ Content-Transfer-Encoding: 8bit
 > +        # https://github.com/NixOS/nixpkgs/issues/106093
 > +        kernelParams = lib.optionals (!config.boot.zfs.allowHibernation) [ "nohibernate" ];
 
-infinisil's suggestion would disable swap entirely with ZFS, which is certainly *not* desirable. We don't really have a way to know at eval-time whether a user intends to use hibernation, so it's difficult to warn about.
+> infinisil's suggestion would disable swap entirely with ZFS, which is certainly not desirable. We don't really have a way to know at eval-time whether a user intends to use hibernation, so it's difficult to warn about.
 
-Actually, we *should* probably have an assertion that `boot.resumeDevice` cannot be set while `allowHibernation` is false, and that would cover *some* use cases. But NixOS has auto-detection of resume devices in stage 1 (if you're using EFI and scripted initrd exactly because... reasons), so this is very often not set.
+Hmm, how about:
+```
+{
+  assertions = [{
+    assertion = (config.boot.zfs.enable && ! (builtins.elem "nohibernate" config.boot.kernelParams)) -> config.config.boot.zfs.allowHibernation;
+    message = "Using hibernation with ZFS can corrupt data. Either disable hibernation with `boot.kernelParams = [ "nohibernate" ]` or if you know what you're doing, ignore this assertion by enabling `boot.zfs.allowHibernation`";
+  }];
+```
