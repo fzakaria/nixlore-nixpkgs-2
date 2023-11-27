@@ -1,27 +1,27 @@
-From: "Atry" <Atry@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waagent: update to 2.8.0.11
-Date: Sat, 25 Nov 2023 21:37:22 +0000
-Message-ID: <206974.rc1405238212@nixpkgs.nixlore.dev>
-In-Reply-To: <206974.rc1405237849@nixpkgs.nixlore.dev>
-References: <206974@nixpkgs.nixlore.dev> <206974.rc1405237849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] POC: devShell interface
+Date: Mon, 27 Nov 2023 16:37:22 +0000
+Message-ID: <206728.rc1406441511@nixpkgs.nixlore.dev>
+In-Reply-To: <206728.patch.628563aa5763@nixpkgs.nixlore.dev>
+References: <206728@nixpkgs.nixlore.dev> <206728.patch.628563aa5763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206974#discussion_r1405238212
-X-GitHub-Login: Atry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206728#discussion_r1406441511
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/azure-agent.nix b/nixos/modules/virtualisation/azure-agent.nix
-> @@ -1,51 +1,10 @@
+> diff --git a/pkgs/stdenv/devShell.nix b/pkgs/stdenv/devShell.nix
+> @@ -0,0 +1,30 @@
 > [...]
-> -    configurePhase = false;
-> -    buildPhase = false;
-> -
-> -    installPhase = ''
-> -      substituteInPlace config/99-azure-product-uuid.rules \
-> -          --replace /bin/chmod "${coreutils}/bin/chmod"
-> -      mkdir -p $out/lib/udev/rules.d
-> -      cp config/*.rules $out/lib/udev/rules.d
+> +assert drv?drvPath && drv.type or null == "derivation";
+> +
+> +# TODO: fork and improve nix-shell logic
+> +(pkgs.buildPackages.writeScriptBin "devShell" ''
+> +  #!${pkgs.buildPackages.runtimeShell}
+> +
+> +  # TODO replicate in bash
+> +  exec ${pkgs.buildPackages.nix}/bin/nix-shell ${builtins.unsafeDiscardOutputDependency drv.drvPath}
 
-@asmundo I believe currently the `udev` rules do not take effect because of this PR. See https://github.com/NixOS/nixpkgs/pull/266310#issuecomment-1826419505
+See `streamNixShellImage` for how to do this kind of thing.
