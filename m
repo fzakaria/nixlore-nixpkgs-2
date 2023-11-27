@@ -1,27 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "quinn-dougherty" <quinn-dougherty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mediawiki: add nginx option
-Date: Thu, 23 Nov 2023 10:36:27 +0000
-Message-ID: <255776.rc1403197255@nixpkgs.nixlore.dev>
-In-Reply-To: <255776.rc1402782087@nixpkgs.nixlore.dev>
-References: <255776@nixpkgs.nixlore.dev> <255776.rc1402782087@nixpkgs.nixlore.dev>
+Subject: Re: Seafile: Cannot set background image
+Date: Mon, 27 Nov 2023 17:34:20 +0000
+Message-ID: <255686.c1828309692@nixpkgs.nixlore.dev>
+In-Reply-To: <255686@nixpkgs.nixlore.dev>
+References: <255686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255776#discussion_r1403197255
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255686#issuecomment-1828309692
+X-GitHub-Login: quinn-dougherty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/mediawiki.nix b/nixos/modules/services/web-apps/mediawiki.nix
-> @@ -209,8 +220,14 @@ in
-> [...]
-> +          else if cfg.webserver == "nginx" then
-> +            let
-> +              hasSSL = host: host.forceSSL || host.addSSL;
-> +            in
-> +            "${if hasSSL config.services.nginx.virtualHosts.${cfg.nginx.hostName} then "https" else "http"}://${cfg.nginx.hostName}"
->            else
->              "http://localhost";
->          defaultText = literalExpression ''
+Can you share your config? 
 
-#269423
+It looks like background image is not in the `seafile.conf` that's configurable in the options https://manual.seafile.com/config/seafile-conf/
+
+I'm currently stuck on [`Signal.__init__() got an unexpected keyword argument`](https://github.com/NixOS/nixpkgs/pull/249523#issuecomment-1806839174) when systemd tries to start the server.
