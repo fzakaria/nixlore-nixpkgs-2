@@ -1,27 +1,52 @@
-From: "djacu" <djacu@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add network library with IPv4 conversion functions.
-Date: Mon, 27 Nov 2023 12:58:53 +0000
-Message-ID: <258250.rc1406123768@nixpkgs.nixlore.dev>
-In-Reply-To: <258250.rc1402830051@nixpkgs.nixlore.dev>
-References: <258250@nixpkgs.nixlore.dev> <258250.rc1402830051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.tensorflow-bin: 2.13.0 -> 2.15.0
+Date: Mon, 27 Nov 2023 15:09:33 +0000
+Message-ID: <258546.c1828020635@nixpkgs.nixlore.dev>
+In-Reply-To: <258546@nixpkgs.nixlore.dev>
+References: <258546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258250#discussion_r1406123768
-X-GitHub-Login: djacu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258546#issuecomment-1828020635
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/network.nix b/lib/network.nix
-> @@ -0,0 +1,317 @@
-> [...]
-> +
-> +  Type: cidrToBitMask :: String -> Int
-> +
-> +  Examples:
-> +    cidrToBitMask "192.168.70.9/15"
-> +    => 15
-> +  */
-> +  cidrToBitMask = cidr: let
+Result of `nixpkgs-review pr 258546` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Not very. Prefix length is better. I think it's same in both ipv4 and ipv6, no?
+  34 packages built:
+
+- libretranslate (python311Packages.libretranslate)
+- libretranslate.dist (python311Packages.libretranslate.dist)
+- python310Packages.argos-translate-files
+- python310Packages.argos-translate-files.dist
+- python310Packages.argostranslate
+- python310Packages.argostranslate.dist
+- python310Packages.ctranslate2
+- python310Packages.ctranslate2.dist
+- python310Packages.faster-whisper
+- python310Packages.faster-whisper.dist
+- python310Packages.libretranslate
+- python310Packages.libretranslate.dist
+- python310Packages.tensorflow-bin
+- python310Packages.tensorflow-bin.dist
+- python310Packages.translatehtml
+- python310Packages.translatehtml.dist
+- python311Packages.argos-translate-files
+- python311Packages.argos-translate-files.dist
+- python311Packages.argostranslate
+- python311Packages.argostranslate.dist
+- python311Packages.ctranslate2
+- python311Packages.ctranslate2.dist
+- python311Packages.faster-whisper
+- python311Packages.faster-whisper.dist
+- python311Packages.tensorflow-bin
+- python311Packages.tensorflow-bin.dist
+- python311Packages.translatehtml
+- python311Packages.translatehtml.dist
+- tts
+- tts.dist
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
+- wyoming-faster-whisper
+- wyoming-faster-whisper.dist
