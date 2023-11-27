@@ -1,13 +1,13 @@
-From: "RyanGibb" <RyanGibb@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/zfs: introduce option to control hibernation
-Date: Mon, 27 Nov 2023 22:30:46 +0000
-Message-ID: <171680.rc1406841882@nixpkgs.nixlore.dev>
+Date: Mon, 27 Nov 2023 22:31:08 +0000
+Message-ID: <171680.rc1406842146@nixpkgs.nixlore.dev>
 In-Reply-To: <171680.rc1012119837@nixpkgs.nixlore.dev>
 References: <171680@nixpkgs.nixlore.dev> <171680.rc1012119837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171680#discussion_r1406841882
-X-GitHub-Login: RyanGibb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171680#discussion_r1406842146
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,13 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +        # https://github.com/NixOS/nixpkgs/issues/106093
 > +        kernelParams = lib.optionals (!config.boot.zfs.allowHibernation) [ "nohibernate" ];
 
-> infinisil's suggestion would disable swap entirely with ZFS, which is certainly not desirable. We don't really have a way to know at eval-time whether a user intends to use hibernation, so it's difficult to warn about.
-
-Hmm, how about:
-```
-{
-  assertions = [{
-    assertion = (config.boot.zfs.enable && ! (builtins.elem "nohibernate" config.boot.kernelParams)) -> config.config.boot.zfs.allowHibernation;
-    message = "Using hibernation with ZFS can corrupt data. Either disable hibernation with `boot.kernelParams = [ "nohibernate" ]` or if you know what you're doing, ignore this assertion by enabling `boot.zfs.allowHibernation`";
-  }];
-```
+As also hinted at in https://github.com/NixOS/nixpkgs/pull/171680#issuecomment-1301009811, I've been using ZFS with swap (on a separate partition) with hibernation for a while now and nothing has corrupted :shrug:. I am using a patch on top of Nixpkgs though: https://github.com/infinisil/nixpkgs/commit/448fe5db58cddfcc9258a71ca0c4c11d19ca1ecb. This makes swap restore before ZFS imports.
