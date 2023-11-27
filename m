@@ -1,15 +1,15 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_gvisor_20221102.1_=E2=86=92_20231003.0?=
-Date: Sun, 26 Nov 2023 14:09:24 +0000
-Message-ID: <258682.closed.1701007764@nixpkgs.nixlore.dev>
-In-Reply-To: <258682@nixpkgs.nixlore.dev>
-References: <258682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsecret: 0.20.5 -> 0.21.1
+Date: Mon, 27 Nov 2023 15:18:11 +0000
+Message-ID: <258606.closed.1701098291@nixpkgs.nixlore.dev>
+In-Reply-To: <258606@nixpkgs.nixlore.dev>
+References: <258606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258682
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258606
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
