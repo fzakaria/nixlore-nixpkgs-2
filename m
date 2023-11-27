@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] arrayfire: 3.7.3 -> 3.9.0
-Date: Sun, 26 Nov 2023 12:42:12 +0000
-Message-ID: <250753.merged.1701002532@nixpkgs.nixlore.dev>
-In-Reply-To: <250753@nixpkgs.nixlore.dev>
-References: <250753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coredns: 1.11.0 -> 1.11.1
+Date: Mon, 27 Nov 2023 15:15:57 +0000
+Message-ID: <250749.closed.1701098157@nixpkgs.nixlore.dev>
+In-Reply-To: <250749@nixpkgs.nixlore.dev>
+References: <250749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250753
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250749
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 16c9ed6b3c2b4a157679b2a9741d0dfe755a1637.
+Closed without merging.
