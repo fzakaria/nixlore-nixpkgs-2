@@ -1,19 +1,15 @@
-From: "paulhersch" <paulhersch@users.noreply.github.com>
+From: "lucperkins" <lucperkins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: (22.11) openrazer module doesn't make user service available
-Date: Tue, 21 Nov 2023 08:25:57 +0000
-Message-ID: <224371.c1820444216@nixpkgs.nixlore.dev>
-In-Reply-To: <224371@nixpkgs.nixlore.dev>
-References: <224371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin.builder: provide NixOS module options for macos-builder.nix
+Date: Tue, 28 Nov 2023 18:05:42 +0000
+Message-ID: <224479.c1830407025@nixpkgs.nixlore.dev>
+In-Reply-To: <224479@nixpkgs.nixlore.dev>
+References: <224479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224371#issuecomment-1820444216
-X-GitHub-Login: paulhersch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224479#issuecomment-1830407025
+X-GitHub-Login: lucperkins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, i am using the name from `users.users.<name>`
-```
-hardware.openrazer.users = [ "paul" "luise" ];
-```
-(forgot to include that in the question, sorry)
+Unfortunately my work the last few months has taken me very far afield from the initial concerns behind this PR, so I'm going to close.
