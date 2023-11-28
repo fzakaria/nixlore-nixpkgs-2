@@ -1,19 +1,15 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Dolphin KIO Fish doesn't work anymore
-Date: Mon, 27 Nov 2023 15:00:05 +0000
-Message-ID: <105410.c1828002594@nixpkgs.nixlore.dev>
-In-Reply-To: <105410@nixpkgs.nixlore.dev>
-References: <105410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] GH Action: merge staging(-next) periodically
+Date: Tue, 28 Nov 2023 06:01:55 +0000
+Message-ID: <105153.c1829172180@nixpkgs.nixlore.dev>
+In-Reply-To: <105153@nixpkgs.nixlore.dev>
+References: <105153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105410#issuecomment-1828002594
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105153#issuecomment-1829172180
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello @pinage404 :wave: 
-
-I tried to reproduce this issue but it seems to work now. Does it also work for you? If so, would you be able to close this issue?
-
-(I'm going through issues marked as stale to see what can be resolved. If this is still an issue that you have then don't mind me)
+Periodic merge from `staging-next` into `staging` has [failed](https://github.com/NixOS/nixpkgs/actions/runs/7014824808).
