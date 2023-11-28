@@ -1,19 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trashy: Generate and install man page
-Date: Mon, 27 Nov 2023 16:41:54 +0000
-Message-ID: <260782.r1750889933@nixpkgs.nixlore.dev>
-In-Reply-To: <260782@nixpkgs.nixlore.dev>
-References: <260782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] net-cpp: init at 3.1.0
+Date: Tue, 28 Nov 2023 19:10:00 +0000
+Message-ID: <260869.rc1408268300@nixpkgs.nixlore.dev>
+In-Reply-To: <260869.rc1406085043@nixpkgs.nixlore.dev>
+References: <260869@nixpkgs.nixlore.dev> <260869.rc1406085043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260782#pullrequestreview-1750889933
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260869#discussion_r1408268300
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 260782` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/ne/net-cpp/package.nix b/pkgs/by-name/ne/net-cpp/package.nix
+> @@ -0,0 +1,118 @@
+> [...]
+> +  ];
+> +
+> +  postPatch = if finalAttrs.doCheck then ''
+> +    # Use wrapped python. Removing just the /usr/bin doesn't seem to work?
+> +    substituteInPlace tests/httpbin.h.in \
+> +      --replace '/usr/bin/python3' '${lib.getExe pythonEnv}'
+> +  '' else ''
+> +    sed -i CMakeLists.txt -e '/add_subdirectory(tests)/d'
 
-  1 package built:
-
-- trashy
+I've submitted the patch & `fetchpatch` it now. Reason for `substituteInPlace` has been noted, I'll try to keep it in mind.
