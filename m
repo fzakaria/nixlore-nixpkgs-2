@@ -1,15 +1,21 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "alinnow" <alinnow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] maid: init at 0.10
-Date: Tue, 28 Nov 2023 16:01:26 +0000
-Message-ID: <254337.r1753257495@nixpkgs.nixlore.dev>
-In-Reply-To: <254337@nixpkgs.nixlore.dev>
-References: <254337@nixpkgs.nixlore.dev>
+Date: Tue, 28 Nov 2023 17:06:05 +0000
+Message-ID: <254337.rc1408102510@nixpkgs.nixlore.dev>
+In-Reply-To: <254337.rc1407993133@nixpkgs.nixlore.dev>
+References: <254337@nixpkgs.nixlore.dev> <254337.rc1407993133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254337#pullrequestreview-1753257495
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254337#discussion_r1408102510
+X-GitHub-Login: alinnow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for writing the test case!
+> diff --git a/pkgs/by-name/ma/maid/test.nix b/pkgs/by-name/ma/maid/test.nix
+> @@ -0,0 +1,29 @@
+> +{ stdenv, maid }:
+> +
+> +stdenv.mkDerivation {
+
+Mmm, I had a read-only filesystem in that case. Is there some way around that?
