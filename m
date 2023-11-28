@@ -1,17 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] clang-tools: move into llvmPackages
-Date: Mon, 27 Nov 2023 15:41:18 +0000
-Message-ID: <191698.c1828079222@nixpkgs.nixlore.dev>
-In-Reply-To: <191698@nixpkgs.nixlore.dev>
-References: <191698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/emacs: Remove some confusing absolute paths from the documentation
+Date: Tue, 28 Nov 2023 09:06:40 +0000
+Message-ID: <192019.closed.1701162400@nixpkgs.nixlore.dev>
+In-Reply-To: <192019@nixpkgs.nixlore.dev>
+References: <192019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191698#issuecomment-1828079222
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192019
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~Refine the package test.~~
-
-Update: reverted back to `git-clang-format --help` since `git clang-format --help` complains `No manual entry for git-clang-format`.
+Closed without merging.
