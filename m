@@ -1,15 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dcap: Mark as non-broken on Darwin
-Date: Tue, 07 Nov 2023 23:05:23 +0000
-Message-ID: <201620.c1800342382@nixpkgs.nixlore.dev>
-In-Reply-To: <201620@nixpkgs.nixlore.dev>
-References: <201620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shotcut: 21.09.20 -> 22.10.25
+Date: Tue, 28 Nov 2023 22:53:08 +0000
+Message-ID: <201905.c1830885806@nixpkgs.nixlore.dev>
+In-Reply-To: <201905@nixpkgs.nixlore.dev>
+References: <201905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201620#issuecomment-1800342382
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201905#issuecomment-1830885806
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like something breaks the Darwin build again during last 12 months. Sorry for bothering. 😥
+Superseded by #269444
