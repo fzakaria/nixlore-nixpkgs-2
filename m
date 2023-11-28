@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lblasc" <lblasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_23.11_=E2=80=94_Feature_Freeze_&_Release_Blockers?=
-Date: Mon, 27 Nov 2023 21:41:06 +0000
-Message-ID: <259040.c1828662717@nixpkgs.nixlore.dev>
-In-Reply-To: <259040@nixpkgs.nixlore.dev>
-References: <259040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_17: init
+Date: Tue, 28 Nov 2023 13:07:20 +0000
+Message-ID: <258614.c1829807002@nixpkgs.nixlore.dev>
+In-Reply-To: <258614@nixpkgs.nixlore.dev>
+References: <258614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259040#issuecomment-1828662717
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258614#issuecomment-1829807002
+X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was fixed for chromium and electron releases. I am not sure which version exactly but programs that vendor electron are maybe still affected. The ones using electron 25+ are in my experience no longer affected.
+Is there any progress on merging this PR ? Sorry for the noise, but this on is quite important to me.
