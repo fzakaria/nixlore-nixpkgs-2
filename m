@@ -1,21 +1,22 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bonsai: init at 1.0.2
-Date: Mon, 27 Nov 2023 01:59:11 +0000
-Message-ID: <233892.c1827013747@nixpkgs.nixlore.dev>
-In-Reply-To: <233892@nixpkgs.nixlore.dev>
-References: <233892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos: Support fileSystems.<name>.depends with fstab-generator
+Date: Tue, 28 Nov 2023 17:22:28 +0000
+Message-ID: <233707.rc1408125372@nixpkgs.nixlore.dev>
+In-Reply-To: <233707.rc1203179007@nixpkgs.nixlore.dev>
+References: <233707@nixpkgs.nixlore.dev> <233707.rc1203179007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233892#issuecomment-1827013747
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233707#discussion_r1408125372
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 233892` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
+> @@ -1098,20 +1098,23 @@ in
+>            noCheck = true; # fsck fails on a r/o filesystem
+>          };
+>        }
+> +      (lib.mkIf (config.boot.initrd.systemd.enable && cfg.writableStore) {
 
-  3 packages built:
-
-- bonsai
-- hare-ev
-- hare-json
+~~What is the diskless VM PR?~~ It got referenced below.
