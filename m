@@ -1,20 +1,17 @@
-From: "ShaddyDC" <ShaddyDC@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.openusd: init at 23.11
-Date: Tue, 28 Nov 2023 17:02:57 +0000
-Message-ID: <252218.c1830305840@nixpkgs.nixlore.dev>
-In-Reply-To: <252218@nixpkgs.nixlore.dev>
-References: <252218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Automatically updated nixos channel pins
+Date: Tue, 28 Nov 2023 21:15:36 +0000
+Message-ID: <252057.c1830759648@nixpkgs.nixlore.dev>
+In-Reply-To: <252057@nixpkgs.nixlore.dev>
+References: <252057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252218#issuecomment-1830305840
-X-GitHub-Login: ShaddyDC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252057#issuecomment-1830759648
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes
-- rebased on master with working osl version
-- removed commented-out materialx flags
-- Bump version to 23.11
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I tried again to move the plugins, with ` "-DPXR_INSTALL_LOCATION=${placeholder "out"}/share/openusd/plugin/*/"`, and it still doesn't work, although the same kind of path works with something like this, so I'm not sure how else I'd use those: `PXR_PLUGINPATH_NAME=/nix/store/zydyq1flcjsajv1ghw8dp1y01jby8dwc-python3.11-OpenUSD-23.11/share/usd/plugin/*/ ./result/bin/usdview ~/repos/openusd-experiments/simpleShading.usd`
+https://discourse.nixos.org/t/2023-11-28-nixpkgs-architecture-team-meeting-46/36171/1
