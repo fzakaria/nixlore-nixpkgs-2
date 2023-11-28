@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "soupglasses" <soupglasses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Systemd Stage 1 ISO Boot
-Date: Sun, 19 Nov 2023 16:25:18 +0000
-Message-ID: <217173.c1817904622@nixpkgs.nixlore.dev>
-In-Reply-To: <217173@nixpkgs.nixlore.dev>
-References: <217173@nixpkgs.nixlore.dev>
+Subject: Re: buildFHSEnv: binaries with capabilities cannot make use of them
+Date: Tue, 28 Nov 2023 16:05:52 +0000
+Message-ID: <217119.c1830162628@nixpkgs.nixlore.dev>
+In-Reply-To: <217119@nixpkgs.nixlore.dev>
+References: <217119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217173#issuecomment-1817904622
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217119#issuecomment-1830162628
+X-GitHub-Login: soupglasses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd like to try to aim this for 24.05 with us defaulting to systemd stage 1 for 24.05 while deprecating the scripted initrd.
+Is this still a problem in NixOS 23.11?
