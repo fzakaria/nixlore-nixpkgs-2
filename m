@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] contour: 0.3.1.200 -> 0.3.12.262
-Date: Sun, 26 Nov 2023 07:43:57 +0000
-Message-ID: <238711.c1826713205@nixpkgs.nixlore.dev>
-In-Reply-To: <238711@nixpkgs.nixlore.dev>
-References: <238711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miniupnpd-nftables: init at 2.3.3
+Date: Tue, 28 Nov 2023 17:45:32 +0000
+Message-ID: <239028.r1753519867@nixpkgs.nixlore.dev>
+In-Reply-To: <239028@nixpkgs.nixlore.dev>
+References: <239028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238711#issuecomment-1826713205
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239028#pullrequestreview-1753519867
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2977
+the module change lgtm, and pr review built ok on x86 and aarch64.
+
+Reviewed-by: marcusramberg <marcusramberg@users.noreply.github.com>
