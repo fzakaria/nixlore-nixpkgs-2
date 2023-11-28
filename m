@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/restic: add wrapper scripts that set parameters for backup
-Date: Mon, 27 Nov 2023 21:42:32 +0000
-Message-ID: <251062.c1828664764@nixpkgs.nixlore.dev>
-In-Reply-To: <251062@nixpkgs.nixlore.dev>
-References: <251062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vcpkg: init at 2023.10.19
+Date: Tue, 28 Nov 2023 03:15:21 +0000
+Message-ID: <251465.r1751860636@nixpkgs.nixlore.dev>
+In-Reply-To: <251465@nixpkgs.nixlore.dev>
+References: <251465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251062#issuecomment-1828664764
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251465#pullrequestreview-1751860636
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Experiences the same but in my case because the wrapper sets PATH and does not append it.
+Approved.
+
+Ping me after 24h to merge
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
