@@ -1,15 +1,15 @@
-From: "lblasc" <lblasc@users.noreply.github.com>
+From: "atopuzov" <atopuzov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_17: init
-Date: Tue, 28 Nov 2023 13:07:20 +0000
-Message-ID: <258614.c1829807002@nixpkgs.nixlore.dev>
-In-Reply-To: <258614@nixpkgs.nixlore.dev>
-References: <258614@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_23.11_=E2=80=94_Feature_Freeze_&_Release_Blockers?=
+Date: Tue, 28 Nov 2023 13:55:39 +0000
+Message-ID: <259040.c1829895549@nixpkgs.nixlore.dev>
+In-Reply-To: <259040@nixpkgs.nixlore.dev>
+References: <259040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258614#issuecomment-1829807002
-X-GitHub-Login: lblasc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259040#issuecomment-1829895549
+X-GitHub-Login: atopuzov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there any progress on merging this PR ? Sorry for the noise, but this on is quite important to me.
+Hey not sure where to bring this up. ttyd service needs a fix for 23.11 https://github.com/NixOS/nixpkgs/pull/268504 due to changes in ttyd 1.7.4 that make it read only by default. Thanks.
