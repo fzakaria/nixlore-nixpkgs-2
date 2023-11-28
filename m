@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add documentation for emulators feature in cross infra
-Date: Mon, 13 Nov 2023 02:00:34 +0000
-Message-ID: <106375.c1807365942@nixpkgs.nixlore.dev>
-In-Reply-To: <106375@nixpkgs.nixlore.dev>
-References: <106375@nixpkgs.nixlore.dev>
+Subject: Re: Steam Witcher 2 fails because of gdk-pixbuf for wrong architecture.
+Date: Tue, 28 Nov 2023 11:45:28 +0000
+Message-ID: <106119.c1829670922@nixpkgs.nixlore.dev>
+In-Reply-To: <106119@nixpkgs.nixlore.dev>
+References: <106119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106375#issuecomment-1807365942
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106119#issuecomment-1829670922
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Hello @kevincox :wave: 
 
-https://discourse.nixos.org/t/stdenv-hostplatform-emulator-use-case/35367/1
+Is this still an issue that you are experiencing. If this problem has been resolved by now, would you be able to close this issue?
+
+(I'm going through issues marked as stale to see what can be triaged. If this is still an issue then don't mind me).
