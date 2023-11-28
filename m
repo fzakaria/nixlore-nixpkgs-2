@@ -1,17 +1,25 @@
-From: "Cglezf" <Cglezf@users.noreply.github.com>
+From: "YtvwlD" <YtvwlD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: quarto does not work with vscode visual editor mode
-Date: Tue, 28 Nov 2023 06:11:50 +0000
-Message-ID: <256074.c1829182170@nixpkgs.nixlore.dev>
-In-Reply-To: <256074@nixpkgs.nixlore.dev>
-References: <256074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sysctl: Stop disabling yama by default
+Date: Tue, 28 Nov 2023 18:16:56 +0000
+Message-ID: <256159.rc1408186921@nixpkgs.nixlore.dev>
+In-Reply-To: <256159.rc1405461517@nixpkgs.nixlore.dev>
+References: <256159@nixpkgs.nixlore.dev> <256159.rc1405461517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256074#issuecomment-1829182170
-X-GitHub-Login: Cglezf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256159#discussion_r1408186921
+X-GitHub-Login: YtvwlD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The same problem on Mac Sonoma 14.1.1 M2 pro. 
-Visual Studio Code can't run the visual editor mode.
-Quarto 1.3.450
+> diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+> @@ -285,6 +285,10 @@
+>  
+>  - Package `cloud-sql-proxy` was renamed to `google-cloud-sql-proxy` as it cannot be used with other cloud providers.;
+>  
+> +- The Yama LSM is now enabled by default in the kernel, which prevents ptracing non-child processes.
+> +  This means you will not be able to attach gdb to an existing process, but will need to start that process from gdb (so it is a child).
+> +  Or you can set `boot.kernel.sysctl."kernel.yama.ptrace_scope"` to 0.
+> +
+
+Is there anything I can do about this?
