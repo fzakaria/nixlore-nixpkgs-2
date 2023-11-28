@@ -1,13 +1,13 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] trivial-builders: replace writeReferencesToFile with writeClosure
-Date: Tue, 28 Nov 2023 09:01:55 +0000
-Message-ID: <178717.rc1407429966@nixpkgs.nixlore.dev>
-In-Reply-To: <178717.patch.e9fd4389d2cc@nixpkgs.nixlore.dev>
-References: <178717@nixpkgs.nixlore.dev> <178717.patch.e9fd4389d2cc@nixpkgs.nixlore.dev>
+Date: Tue, 28 Nov 2023 09:32:00 +0000
+Message-ID: <178717.rc1407468559@nixpkgs.nixlore.dev>
+In-Reply-To: <178717.rc1407429966@nixpkgs.nixlore.dev>
+References: <178717@nixpkgs.nixlore.dev> <178717.rc1407429966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178717#discussion_r1407429966
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178717#discussion_r1407468559
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +        substituteInPlace "$out" --replace ${lib.escapeShellArg pathListFile}"
 > +        " ""
 
-Was this linefeed at the end intentional?
+Yes. These is meant to remove the line (without leaving a blank line).
+
+I assume that there is always a line feed at the end of each line (the UNIX way).
