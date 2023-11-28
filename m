@@ -1,17 +1,15 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "chi-xigua" <chi-xigua@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] setuptools-scm: add setup hook for version and sources inclusion
-Date: Tue, 28 Nov 2023 15:34:23 +0000
-Message-ID: <229460.r1753217560@nixpkgs.nixlore.dev>
-In-Reply-To: <229460@nixpkgs.nixlore.dev>
-References: <229460@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_mopidy-soundcloud_3.0.1_=E2=86=92_3.0.2?=
+Date: Tue, 28 Nov 2023 23:12:56 +0000
+Message-ID: <229523.closed.1701213176@nixpkgs.nixlore.dev>
+In-Reply-To: <229523@nixpkgs.nixlore.dev>
+References: <229523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229460#pullrequestreview-1753217560
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229523
+X-GitHub-Login: chi-xigua
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: phaer <phaer@users.noreply.github.com>
+Closed.
