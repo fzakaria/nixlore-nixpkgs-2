@@ -1,13 +1,13 @@
-From: "YtvwlD" <YtvwlD@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/sysctl: Stop disabling yama by default
-Date: Tue, 28 Nov 2023 18:16:56 +0000
-Message-ID: <256159.rc1408186921@nixpkgs.nixlore.dev>
+Date: Tue, 28 Nov 2023 18:28:15 +0000
+Message-ID: <256159.rc1408216236@nixpkgs.nixlore.dev>
 In-Reply-To: <256159.rc1405461517@nixpkgs.nixlore.dev>
 References: <256159@nixpkgs.nixlore.dev> <256159.rc1405461517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256159#discussion_r1408186921
-X-GitHub-Login: YtvwlD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256159#discussion_r1408216236
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +  Or you can set `boot.kernel.sysctl."kernel.yama.ptrace_scope"` to 0.
 > +
 
-Is there anything I can do about this?
+Please send a follow up PR to move the rl-2311 to rl-2405 and a backport PR to remove it from 23.11.
