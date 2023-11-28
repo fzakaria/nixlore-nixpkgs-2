@@ -1,15 +1,15 @@
-From: "chuangzhu" <chuangzhu@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_komikku_1.23.0_=E2=86=92_1.26.0?=
-Date: Tue, 28 Nov 2023 16:07:57 +0000
-Message-ID: <258671.c1830166697@nixpkgs.nixlore.dev>
-In-Reply-To: <258671@nixpkgs.nixlore.dev>
-References: <258671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushell: as login shell via module
+Date: Tue, 28 Nov 2023 17:41:35 +0000
+Message-ID: <258957.c1830370473@nixpkgs.nixlore.dev>
+In-Reply-To: <258957@nixpkgs.nixlore.dev>
+References: <258957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258671#issuecomment-1830166697
-X-GitHub-Login: chuangzhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258957#issuecomment-1830370473
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#270683
+This wouldn't work correctly as is according to K900, since it ignores stuff like environment.variables, it needs a full on module.
