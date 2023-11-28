@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Tchekda" <Tchekda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] toml-f: 0.3.1 -> 0.4.1
-Date: Mon, 27 Nov 2023 15:11:25 +0000
-Message-ID: <225682.closed.1701097885@nixpkgs.nixlore.dev>
-In-Reply-To: <225682@nixpkgs.nixlore.dev>
-References: <225682@nixpkgs.nixlore.dev>
+Subject: Re: upgrading 22.11 -> 23.05 removes everything from `/sys/class/backlight`
+Date: Tue, 28 Nov 2023 23:57:25 +0000
+Message-ID: <225902.c1830965026@nixpkgs.nixlore.dev>
+In-Reply-To: <225902@nixpkgs.nixlore.dev>
+References: <225902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225682
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225902#issuecomment-1830965026
+X-GitHub-Login: Tchekda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I can confirm the faulty option was `acpi_backlight=none`. Either replace it with `acpi_backlight=native` or remove it from the `boot.kernelParams` list
