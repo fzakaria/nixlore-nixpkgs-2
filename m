@@ -1,17 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] vcpkg: init at 2023.10.19
-Date: Wed, 29 Nov 2023 12:38:28 +0000
-Message-ID: <251465.c1831819279@nixpkgs.nixlore.dev>
-In-Reply-To: <251465@nixpkgs.nixlore.dev>
-References: <251465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/restic: add wrapper scripts that set parameters for backup
+Date: Wed, 29 Nov 2023 14:18:01 +0000
+Message-ID: <251062.c1831982505@nixpkgs.nixlore.dev>
+In-Reply-To: <251062@nixpkgs.nixlore.dev>
+References: <251062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251465#issuecomment-1831819279
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251062#issuecomment-1831982505
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have no commit rights now. I will put this on the list:
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/
+https://discourse.nixos.org/t/restic-backups-on-b2-with-nixos-agenix/36196/3
