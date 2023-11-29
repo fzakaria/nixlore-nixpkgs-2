@@ -1,21 +1,28 @@
 From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] maid: init at 0.10
-Date: Wed, 29 Nov 2023 09:29:31 +0000
-Message-ID: <254337.rc1408999041@nixpkgs.nixlore.dev>
-In-Reply-To: <254337.rc1407993133@nixpkgs.nixlore.dev>
-References: <254337@nixpkgs.nixlore.dev> <254337.rc1407993133@nixpkgs.nixlore.dev>
+Date: Wed, 29 Nov 2023 09:59:49 +0000
+Message-ID: <254337.rc1409039761@nixpkgs.nixlore.dev>
+In-Reply-To: <254337@nixpkgs.nixlore.dev>
+References: <254337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254337#discussion_r1408999041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254337#discussion_r1409039761
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/ma/maid/test.nix b/pkgs/by-name/ma/maid/test.nix
-> @@ -0,0 +1,29 @@
-> +{ stdenv, maid }:
+> @@ -0,0 +1,18 @@
+> +{ runCommandLocal, maid }:
 > +
-> +stdenv.mkDerivation {
+> +runCommandLocal { nativeBuildInputs = [ maid ]; }
+> +  ''
 
-`HOME` is intentionally set to a non-existing path `/homeless-shelter` inside the Nix build sandbox. It makes sense to give it a temporary home for testing.
+```suggestion
+runCommandLocal "test-maid-run" {
+  nativeBuildInputs = [ maid ];
+} ''
+```
+
+The positional argument for package name is required when calling `runCommandLocal`.
