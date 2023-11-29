@@ -1,13 +1,13 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "alinnow" <alinnow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] maid: init at 0.10
-Date: Wed, 29 Nov 2023 09:21:31 +0000
-Message-ID: <254337.rc1408987673@nixpkgs.nixlore.dev>
+Date: Wed, 29 Nov 2023 09:26:41 +0000
+Message-ID: <254337.rc1408994933@nixpkgs.nixlore.dev>
 In-Reply-To: <254337.rc1407993133@nixpkgs.nixlore.dev>
 References: <254337@nixpkgs.nixlore.dev> <254337.rc1407993133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254337#discussion_r1408987673
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254337#discussion_r1408994933
+X-GitHub-Login: alinnow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -18,6 +18,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +stdenv.mkDerivation {
 
-`runCommandLocal` internally calls `stdenvNoCC.mkDerivation` and specifies all the build commands with `buildCommand`.
-
-What's wrong with it on a "read-only file system"? After all, you need a writable store to build packages.
+Mmm, I think it was something to do with `$HOME`, but I got around that by setting that to under `$out` in the meantime
