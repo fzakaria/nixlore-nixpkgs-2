@@ -1,20 +1,21 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: buildFHSEnv: binaries with capabilities cannot make use of them
-Date: Wed, 29 Nov 2023 13:02:37 +0000
-Message-ID: <217119.c1831856742@nixpkgs.nixlore.dev>
+Date: Wed, 29 Nov 2023 13:47:21 +0000
+Message-ID: <217119.c1831928608@nixpkgs.nixlore.dev>
 In-Reply-To: <217119@nixpkgs.nixlore.dev>
 References: <217119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217119#issuecomment-1831856742
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217119#issuecomment-1831928608
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> it seems possible to add capabilities with bwrap, we could add a caps parameter to buildFHSUserEnv
 
-https://jvns.ca/blog/2022/06/28/some-notes-on-bubblewrap/
+While that is true, these are ambient capabilities that'll apply to all processes inside the FHS environment. In the case of Steam, this would mean that all games would have `CAP_SYS_NICE`, not just SteamVR.
 
-> $ bwrap --ro-bind / / --unshare-all --uid 0 --cap-add cap_net_bind_service nc -l 80 (no output, success!!!)
+I also remember that Steam does not like ambient capabilities at all. But that might have been bwrap itself. Not sure
 
-it seems possible to add capabilities with bwrap, we could add a caps parameter to buildFHSUserEnv
+Edit: I am also pretty sure that `--cap-add` itself will require root privileges. Having to run wrappers for apps like Steam with root permissions, is obviously not ideal
