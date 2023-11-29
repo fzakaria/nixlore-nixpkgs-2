@@ -1,15 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cudaPackages: bump cudaPackages_11 -> cudaPackages_12
-Date: Tue, 28 Nov 2023 11:20:20 +0000
-Message-ID: <222778.c1829622450@nixpkgs.nixlore.dev>
-In-Reply-To: <222778@nixpkgs.nixlore.dev>
-References: <222778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdfsam-basic: 5.0.3 -> 5.2.0
+Date: Wed, 29 Nov 2023 03:41:56 +0000
+Message-ID: <222992.closed.1701229316@nixpkgs.nixlore.dev>
+In-Reply-To: <222992@nixpkgs.nixlore.dev>
+References: <222992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222778#issuecomment-1829622450
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222992
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Turakar note the linked PR too: I had a few evaluation errors when I changed the default
+Closed without merging.
