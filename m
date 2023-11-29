@@ -1,25 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sysctl: Stop disabling yama by default
-Date: Tue, 28 Nov 2023 18:46:14 +0000
-Message-ID: <256159.rc1408239003@nixpkgs.nixlore.dev>
-In-Reply-To: <256159.rc1405461517@nixpkgs.nixlore.dev>
-References: <256159@nixpkgs.nixlore.dev> <256159.rc1405461517@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pkgsStatic.poco
+Date: Wed, 29 Nov 2023 05:48:36 +0000
+Message-ID: <256077.closed.1701236916@nixpkgs.nixlore.dev>
+In-Reply-To: <256077@nixpkgs.nixlore.dev>
+References: <256077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256159#discussion_r1408239003
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256077
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
-> @@ -285,6 +285,10 @@
->  
->  - Package `cloud-sql-proxy` was renamed to `google-cloud-sql-proxy` as it cannot be used with other cloud providers.;
->  
-> +- The Yama LSM is now enabled by default in the kernel, which prevents ptracing non-child processes.
-> +  This means you will not be able to attach gdb to an existing process, but will need to start that process from gdb (so it is a child).
-> +  Or you can set `boot.kernel.sysctl."kernel.yama.ptrace_scope"` to 0.
-> +
-
-True, indeed!
+Closed.
