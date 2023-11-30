@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fts: set to musl-fts on musl
-Date: Thu, 30 Nov 2023 10:58:21 +0000
-Message-ID: <260673.merged.1701341901@nixpkgs.nixlore.dev>
-In-Reply-To: <260673@nixpkgs.nixlore.dev>
-References: <260673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: substituteStream: deprecate `--replace` in favor of `--replace-{fail,warn,quiet}`
+Date: Thu, 30 Nov 2023 17:38:18 +0000
+Message-ID: <260776.c1834253771@nixpkgs.nixlore.dev>
+In-Reply-To: <260776@nixpkgs.nixlore.dev>
+References: <260776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260673
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260776#issuecomment-1834253771
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4739e28eb1ad7e474ebbe051850f7d2b9340d377.
+@ofborg eval
