@@ -1,21 +1,31 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.{torch,torch-bin}: 2.0.1 -> 2.1.1
-Date: Thu, 30 Nov 2023 23:35:57 +0000
-Message-ID: <259068.r1758678690@nixpkgs.nixlore.dev>
-In-Reply-To: <259068@nixpkgs.nixlore.dev>
-References: <259068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchurl: use certificate from NIX_SSL_CERT_FILE
+Date: Thu, 30 Nov 2023 23:41:19 +0000
+Message-ID: <259179.rc1411418575@nixpkgs.nixlore.dev>
+In-Reply-To: <259179.patch.7210daf05a7c@nixpkgs.nixlore.dev>
+References: <259179@nixpkgs.nixlore.dev> <259179.patch.7210daf05a7c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259068#pullrequestreview-1758678690
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259179#discussion_r1411418575
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/build-support/fetchurl/builder.sh b/pkgs/build-support/fetchurl/builder.sh
+> @@ -19,8 +19,12 @@ curl=(
+> [...]
+> -    curl+=(--insecure)
+> +if [ -n "$NIX_SSL_CERT_FILE" ]; then
+> +    curl+=(--cacert $NIX_SSL_CERT_FILE)
+> +else
+> +    if ! [ -f "$SSL_CERT_FILE" ]; then
+> +        curl+=(--insecure)
+> +    fi
+>  fi
 
-Built ``python311Packages.torchWithRocm`` locally.
-No idea why the ``nixpkgs-review`` build failed, but works on my machine.
-LGTM.
-
-Reviewed-by: Madouura <Madouura@users.noreply.github.com>
+```suggestion
+elif ! [ -f "$SSL_CERT_FILE" ]; then
+    curl+=(--insecure)
+fi
+```
