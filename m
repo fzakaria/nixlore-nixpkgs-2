@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Automatically updated nixos channel pins
-Date: Tue, 28 Nov 2023 21:15:36 +0000
-Message-ID: <252057.c1830759648@nixpkgs.nixlore.dev>
-In-Reply-To: <252057@nixpkgs.nixlore.dev>
-References: <252057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.openusd: init at 23.11
+Date: Thu, 30 Nov 2023 20:58:33 +0000
+Message-ID: <252218.c1834550818@nixpkgs.nixlore.dev>
+In-Reply-To: <252218@nixpkgs.nixlore.dev>
+References: <252218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252057#issuecomment-1830759648
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252218#issuecomment-1834550818
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/2023-11-28-nixpkgs-architecture-team-meeting-46/36171/1
+@ofborg build python310Packages.openusd python311Packages.openusd python310Packages.openusd.passthru.tests python311Packages.openusd.passthru.tests
