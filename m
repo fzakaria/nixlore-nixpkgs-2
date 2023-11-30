@@ -1,17 +1,16 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "MangoIV" <MangoIV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/openvpn3: Add support for systemd-resolved
-Date: Sat, 18 Nov 2023 15:49:12 +0000
-Message-ID: <242371.c1817542603@nixpkgs.nixlore.dev>
-In-Reply-To: <242371@nixpkgs.nixlore.dev>
-References: <242371@nixpkgs.nixlore.dev>
+Subject: Re: bluetooth low energy devices stopped working on newer linux kernels (6.4)
+Date: Thu, 30 Nov 2023 18:05:10 +0000
+Message-ID: <242313.c1834294460@nixpkgs.nixlore.dev>
+In-Reply-To: <242313@nixpkgs.nixlore.dev>
+References: <242313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242371#issuecomment-1817542603
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242313#issuecomment-1834294460
+X-GitHub-Login: MangoIV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As far as I'm aware the only way would be to split it up into multiple packages because only the default flags get build and pushed by hydra. :(
-
-You can try asking in the `#dev:nixos.org` matrix-room if some one there has another idea to get it in the cache since doing a second package is somewhat meh.
+this is not present for all bluetooth LE devices apparently, I have a pointing device that is working just fine, whereas my keyboard with ZMK firmware doesn't 
+I'm starting to think this might be an issue with the clients bluetooth stack, perhaps zephyros
