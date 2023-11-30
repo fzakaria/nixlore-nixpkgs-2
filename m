@@ -1,17 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.tensorflow-bin: 2.13.0 -> 2.15.0
-Date: Thu, 30 Nov 2023 01:59:20 +0000
-Message-ID: <258546.r1756506837@nixpkgs.nixlore.dev>
-In-Reply-To: <258546@nixpkgs.nixlore.dev>
-References: <258546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsa-udev-rules: new rule for voyager keyboard
+Date: Thu, 30 Nov 2023 13:57:15 +0000
+Message-ID: <258292.c1833832245@nixpkgs.nixlore.dev>
+In-Reply-To: <258292@nixpkgs.nixlore.dev>
+References: <258292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258546#pullrequestreview-1756506837
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258292#issuecomment-1833832245
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SomeoneSerge <SomeoneSerge@users.noreply.github.com>
+Upstream did merge the PR, so we can now just bump the commit :)
