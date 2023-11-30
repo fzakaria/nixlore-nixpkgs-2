@@ -1,13 +1,13 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/anki-sync-server: init
-Date: Thu, 30 Nov 2023 16:33:17 +0000
-Message-ID: <257692.rc1410935853@nixpkgs.nixlore.dev>
+Date: Thu, 30 Nov 2023 18:18:11 +0000
+Message-ID: <257692.rc1411097608@nixpkgs.nixlore.dev>
 In-Reply-To: <257692.rc1407577254@nixpkgs.nixlore.dev>
 References: <257692@nixpkgs.nixlore.dev> <257692.rc1407577254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257692#discussion_r1410935853
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257692#discussion_r1411097608
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  This replaces the [`ankisyncd` NixOS module](#opt-services.ankisyncd.enable), but `ankisyncd` is still useful for older Anki clients.
 
-This should probably be done in a PR deprecating the module, I think.
+Sure, I see you removed the mention about older clients -- this is fine with me
