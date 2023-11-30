@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: RFC 140 migration plan
-Date: Tue, 28 Nov 2023 21:15:39 +0000
-Message-ID: <258650.c1830759707@nixpkgs.nixlore.dev>
-In-Reply-To: <258650@nixpkgs.nixlore.dev>
-References: <258650@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_komikku_1.23.0_=E2=86=92_1.26.0?=
+Date: Thu, 30 Nov 2023 02:14:34 +0000
+Message-ID: <258671.closed.1701310474@nixpkgs.nixlore.dev>
+In-Reply-To: <258671@nixpkgs.nixlore.dev>
+References: <258671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258650#issuecomment-1830759707
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258671
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/2023-11-28-nixpkgs-architecture-team-meeting-46/36171/1
+Closed.
