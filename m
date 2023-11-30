@@ -1,19 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "alinnow" <alinnow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] http-parser: fix copying outputs for static build
-Date: Thu, 30 Nov 2023 05:08:40 +0000
-Message-ID: <254516.r1756640675@nixpkgs.nixlore.dev>
-In-Reply-To: <254516@nixpkgs.nixlore.dev>
-References: <254516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maid: init at 0.10
+Date: Thu, 30 Nov 2023 11:38:25 +0000
+Message-ID: <254337.c1833598818@nixpkgs.nixlore.dev>
+In-Reply-To: <254337@nixpkgs.nixlore.dev>
+References: <254337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254516#pullrequestreview-1756640675
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254337#issuecomment-1833598818
+X-GitHub-Login: alinnow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> LGTM!
 
-I coincidentally did this locally --- I combined with my version to fix conflicts but still give you credit
-
-Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
+Thanks for all your help!
