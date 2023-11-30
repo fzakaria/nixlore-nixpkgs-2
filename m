@@ -1,12 +1,12 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] trashy: Generate and install man page
-Date: Thu, 30 Nov 2023 18:03:12 +0000
-Message-ID: <260782.rc1411080977@nixpkgs.nixlore.dev>
+Date: Thu, 30 Nov 2023 18:04:04 +0000
+Message-ID: <260782.rc1411081827@nixpkgs.nixlore.dev>
 In-Reply-To: <260782.rc1406444442@nixpkgs.nixlore.dev>
 References: <260782@nixpkgs.nixlore.dev> <260782.rc1406444442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260782#discussion_r1411080977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260782#discussion_r1411081827
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,4 +23,9 @@ Content-Transfer-Encoding: 8bit
 > +    cp trash.1 trashy.1
 > +    installManPage trash.1 trashy.1
 
-It's discouraged, and cherry picking a backward incompatible change as a patch without indicating so in the version is also disingenuous.
+If the release will take too long, then consider this in the meanwhile 
+
+```suggestion
+    $out/bin/trash manpage > trash.1
+    installManPage trash.1
+```
