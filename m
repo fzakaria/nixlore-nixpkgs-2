@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] vimiv-qt: 0.8.0 -> 0.9.0
-Date: Tue, 28 Nov 2023 15:09:06 +0000
-Message-ID: <256232.merged.1701184146@nixpkgs.nixlore.dev>
-In-Reply-To: <256232@nixpkgs.nixlore.dev>
-References: <256232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] cudaPackages: support multiple platforms
+Date: Thu, 30 Nov 2023 01:55:02 +0000
+Message-ID: <256324.c1832980963@nixpkgs.nixlore.dev>
+In-Reply-To: <256324@nixpkgs.nixlore.dev>
+References: <256324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256232
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256324#issuecomment-1832980963
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 5d02177507643f5607ab04be087286d97ffe286f.
+Rebased on `master`.
