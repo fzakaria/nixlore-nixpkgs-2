@@ -1,17 +1,21 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mkDerivation, bintools-wrapper: move `defaultHardeningFlags` determination to `bintools-wrapper`
-Date: Thu, 30 Nov 2023 23:02:26 +0000
-Message-ID: <259070.c1834693835@nixpkgs.nixlore.dev>
-In-Reply-To: <259070@nixpkgs.nixlore.dev>
-References: <259070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.{torch,torch-bin}: 2.0.1 -> 2.1.1
+Date: Thu, 30 Nov 2023 23:35:57 +0000
+Message-ID: <259068.r1758678690@nixpkgs.nixlore.dev>
+In-Reply-To: <259068@nixpkgs.nixlore.dev>
+References: <259068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259070#issuecomment-1834693835
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259068#pullrequestreview-1758678690
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now that staging is branched off we should merge this.
+Approved.
 
-Are there any objections?
+Built ``python311Packages.torchWithRocm`` locally.
+No idea why the ``nixpkgs-review`` build failed, but works on my machine.
+LGTM.
+
+Reviewed-by: Madouura <Madouura@users.noreply.github.com>
