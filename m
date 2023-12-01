@@ -1,15 +1,23 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pdf-sign install failure
-Date: Sun, 26 Nov 2023 15:31:02 +0000
-Message-ID: <250046.closed.1701012662@nixpkgs.nixlore.dev>
-In-Reply-To: <250046@nixpkgs.nixlore.dev>
-References: <250046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprpicker: switch to wlroots_0_16
+Date: Fri, 01 Dec 2023 11:27:45 +0000
+Message-ID: <249928.r1759601046@nixpkgs.nixlore.dev>
+In-Reply-To: <249928@nixpkgs.nixlore.dev>
+References: <249928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250046
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249928#pullrequestreview-1759601046
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Result of `nixpkgs-review pr 249928` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- hyprpicker
+
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
