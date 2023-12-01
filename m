@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgs.python310Packages.ifcopenshell: Out-of-date 210410 -> Latest Version.
-Date: Sat, 11 Nov 2023 15:54:17 +0000
-Message-ID: <188049.closed.1699718057@nixpkgs.nixlore.dev>
-In-Reply-To: <188049@nixpkgs.nixlore.dev>
-References: <188049@nixpkgs.nixlore.dev>
+Subject: Re: SurrealDB package and service
+Date: Fri, 01 Dec 2023 01:26:52 +0000
+Message-ID: <187973.c1835255804@nixpkgs.nixlore.dev>
+In-Reply-To: <187973@nixpkgs.nixlore.dev>
+References: <187973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188049
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187973#issuecomment-1835255804
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+closed in #201976
