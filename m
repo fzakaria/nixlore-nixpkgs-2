@@ -1,27 +1,27 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] syncterm: Cherry-pick upstream fixes for `pthread_yield` errors
-Date: Sat, 02 Dec 2023 13:10:48 +0000
-Message-ID: <254739.rc1412797884@nixpkgs.nixlore.dev>
-In-Reply-To: <254739.patch.98312f525b38@nixpkgs.nixlore.dev>
-References: <254739@nixpkgs.nixlore.dev> <254739.patch.98312f525b38@nixpkgs.nixlore.dev>
+Date: Sat, 02 Dec 2023 13:12:06 +0000
+Message-ID: <254739.rc1412798436@nixpkgs.nixlore.dev>
+In-Reply-To: <254739@nixpkgs.nixlore.dev>
+References: <254739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254739#discussion_r1412797884
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254739#discussion_r1412798436
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/terminal-emulators/syncterm/default.nix b/pkgs/applications/terminal-emulators/syncterm/default.nix
-> @@ -8,7 +8,15 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/applications/terminal-emulators/syncterm/0002-use-sched-yield-53264f2b.patch b/pkgs/applications/terminal-emulators/syncterm/0002-use-sched-yield-53264f2b.patch
+> @@ -0,0 +1,38 @@
 > [...]
-> +
-> +  patches = [
-> +    # Cherry-picks from the upstream Synchronet tree, removing calls to `pthread_yield`.
-> +    # See upstream issue: https://gitlab.synchro.net/main/sbbs/-/issues/299
-> +    ./0001-deprecate-pthread-yield-851627df.patch
-> +    ./0002-use-sched-yield-53264f2b.patch
-> +  ];
-> +  # We can't use sourceRoot, as the cherry-picked patches apply to files outside of it.
+> +index 0000000000000000000000000000000000000000..8cdfc8eafd3fd85f39bf0f8b519f25a31078fee4
+> +--- /dev/null
+> ++++ b/3rdp/build/cl-linux-yield.patch
+> +@@ -0,0 +1,11 @@
+> ++--- old/thread.h	2021-10-19 12:34:08.766649958 -0700
+> +++++ kernel/thread.h	2021-10-19 12:34:43.794072316 -0700
+> ++@@ -3005,7 +3005,7 @@
+> ++   #endif /* Slowaris 5.7 / 7.x or newer */
 
-Can't it be solved via patchFlags?
+Oh that old joke
