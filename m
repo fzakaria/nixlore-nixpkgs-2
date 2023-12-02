@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluidsynth: include libpipewire for pipewire audio driver
-Date: Fri, 01 Dec 2023 11:19:16 +0000
-Message-ID: <225076.c1835916871@nixpkgs.nixlore.dev>
-In-Reply-To: <225076@nixpkgs.nixlore.dev>
-References: <225076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sleek: init at 1.3.1
+Date: Sat, 02 Dec 2023 14:16:38 +0000
+Message-ID: <225175.c1837158832@nixpkgs.nixlore.dev>
+In-Reply-To: <225175@nixpkgs.nixlore.dev>
+References: <225175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225076#issuecomment-1835916871
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225175#issuecomment-1837158832
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pipewire 1.0 was merged in https://github.com/NixOS/nixpkgs/pull/270111 . Please retest @romatthe .
+superseded by #271676
