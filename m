@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] open-vm-tools: 12.2.5 -> 12.3.0
-Date: Wed, 29 Nov 2023 20:10:46 +0000
-Message-ID: <255914.merged.1701288646@nixpkgs.nixlore.dev>
-In-Reply-To: <255914@nixpkgs.nixlore.dev>
-References: <255914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimix-cursor-theme: init at 2020-02-24
+Date: Sat, 02 Dec 2023 02:11:50 +0000
+Message-ID: <255963.merged.1701483110@nixpkgs.nixlore.dev>
+In-Reply-To: <255963@nixpkgs.nixlore.dev>
+References: <255963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255914
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255963
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 8a69f14dca4a633733777f5745027db352bfc6e4.
+Merged into master as e89f1d2e5c402a726c1833721b6b7e2fbaa8e1ea.
