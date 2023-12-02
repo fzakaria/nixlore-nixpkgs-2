@@ -1,13 +1,13 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lib.extendMkDerivation: init
-Date: Sat, 02 Dec 2023 20:30:09 +0000
-Message-ID: <234651.rc1412866426@nixpkgs.nixlore.dev>
+Date: Sat, 02 Dec 2023 20:34:35 +0000
+Message-ID: <234651.rc1412867082@nixpkgs.nixlore.dev>
 In-Reply-To: <234651.rc1412849041@nixpkgs.nixlore.dev>
 References: <234651@nixpkgs.nixlore.dev> <234651.rc1412849041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234651#discussion_r1412866426
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234651#discussion_r1412867082
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,6 +19,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  See https://nixos.org/manual/nixpkgs/unstable#sec-build-helper-extendMkDerivation for detail.
 
-Ideally, `https://nixos.org/manual/nixpkgs/24.05` should redirects to `https://nixos.org/manual/nixpkgs/unstable` before the branch-off, and the manual URLs inside the release note should all be versioned. This way, we'll always get relevant links before and after a release.
-
-Currently, https://nixos.org/manual/nixpkgs/24.05 simply complains "Not Found".
+oh, definitely. versioned manuals would be much better than the current stable/unstable split, but that's probably going to take a lot longer to get done than this PR :(
