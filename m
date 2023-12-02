@@ -1,29 +1,29 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/23] fontbakery: init at 0.10.40
-Date: Sat, 02 Dec 2023 22:04:14 +0000
-Message-ID: <228099.rc1412885150@nixpkgs.nixlore.dev>
-In-Reply-To: <228099.patch.0678bf439291@nixpkgs.nixlore.dev>
-References: <228099@nixpkgs.nixlore.dev> <228099.patch.0678bf439291@nixpkgs.nixlore.dev>
+Date: Sat, 02 Dec 2023 22:07:27 +0000
+Message-ID: <228099.rc1412885421@nixpkgs.nixlore.dev>
+In-Reply-To: <228099.patch.a65c860ec5df@nixpkgs.nixlore.dev>
+References: <228099@nixpkgs.nixlore.dev> <228099.patch.a65c860ec5df@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228099#discussion_r1412885150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228099#discussion_r1412885421
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/glyphsets/default.nix b/pkgs/development/python-modules/glyphsets/default.nix
-> @@ -0,0 +1,53 @@
+> diff --git a/pkgs/development/python-modules/babelfont/default.nix b/pkgs/development/python-modules/babelfont/default.nix
+> @@ -0,0 +1,55 @@
 > [...]
-> +    inherit pname version;
-> +    hash = "sha256-Zp4VLJ9h6lkz7KOM7LWKAj7UX1KziLobzeT9Dosv5UU=";
+> +  src = fetchFromGitHub {
+> +    owner = "simoncozens";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    hash = "sha256-1DHcJDVaCgIAODyf5UUrXej8x3ySD4+6/KtxuF2yFV4=";
 > +  };
 > +
-> +  patches = [
-> +    # Upstream has a needlessly strict version range for setuptools_scm,
-> +    # our setuptools-scm is newer.
-> +    ./0001-relax-setuptools-scm-dep.patch
+> +  format = "pyproject";
 
-Didn't `pythonRelaxDepsHook` work? If so, explain why or at least mention this in the comment as well. See also this:
+Nowadays people use `pyproject = true;` instead. See:
 
-https://discourse.nixos.org/t/breaking-changes-announcement-for-unstable/17574/40
+https://nixos.org/manual/nixpkgs/unstable/#buildpythonpackage-parameters
