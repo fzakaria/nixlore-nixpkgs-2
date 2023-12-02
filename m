@@ -1,13 +1,13 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "p-rintz" <p-rintz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pocket-updater-utility: 2.31.0 -> 2.37.0
-Date: Sat, 02 Dec 2023 15:20:53 +0000
-Message-ID: <253899.rc1412820915@nixpkgs.nixlore.dev>
-In-Reply-To: <253899.patch.50948fda77c7@nixpkgs.nixlore.dev>
-References: <253899@nixpkgs.nixlore.dev> <253899.patch.50948fda77c7@nixpkgs.nixlore.dev>
+Date: Sat, 02 Dec 2023 15:58:51 +0000
+Message-ID: <253899.rc1412831668@nixpkgs.nixlore.dev>
+In-Reply-To: <253899.rc1412820915@nixpkgs.nixlore.dev>
+References: <253899@nixpkgs.nixlore.dev> <253899.rc1412820915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253899#discussion_r1412820915
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253899#discussion_r1412831668
+X-GitHub-Login: p-rintz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,6 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  passthru = {
 > +    updateScript = ./update.sh;
 
-```suggestion
-    updateScript = nix-update-script { };
-```
+Has been changed. Thanks.
