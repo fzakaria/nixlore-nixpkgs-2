@@ -1,24 +1,25 @@
-From: "colino17" <colino17@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libedgetpu: package and provide nixos module
-Date: Tue, 14 Nov 2023 15:38:17 +0000
-Message-ID: <188719.c1810476433@nixpkgs.nixlore.dev>
-In-Reply-To: <188719@nixpkgs.nixlore.dev>
-References: <188719@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_libcdr:_0.1.6_=E2=86=92_0.1.7,_fix_cross-compil?= =?utf-8?q?ation?=
+Date: Sat, 02 Dec 2023 19:07:58 +0000
+Message-ID: <188954.rc1412855214@nixpkgs.nixlore.dev>
+In-Reply-To: <188954.patch.79944c7aff43@nixpkgs.nixlore.dev>
+References: <188954@nixpkgs.nixlore.dev> <188954.patch.79944c7aff43@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188719#issuecomment-1810476433
-X-GitHub-Login: colino17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188954#discussion_r1412855214
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @graham33 How did you deal with the gasket dependency? AFAICT this just builds the library but the gasket kernel driver is still needed. There's a gasket package nixpkgs but it seems to be having severe kernel compatibility issues.
+> diff --git a/pkgs/development/libraries/libgsf/default.nix b/pkgs/development/libraries/libgsf/default.nix
+> @@ -21,12 +23,26 @@ stdenv.mkDerivation rec {
+>  
+>    outputs = [ "out" "dev" ];
+>  
+> -  src = fetchurl {
+> -    url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+> -    sha256 = "bmwg0HeDOQadWDwNY3WdKX6BfqENDYl+u+ll8W4ujlI=";
+> +  src = fetchFromGitLab {
 
-I seem to have it working with a mini-PCIe Coral, using package tweaks from this issue as well as a separate Github issue for gasket.
-
-My config is here:
-[Coral Config](https://github.com/colino17/nixdots/blob/6291ecdccc3670c8e823b8e5f1fd5c0bb1a2993c/services/coral.nix)
-[Gasket Package](https://github.com/colino17/nixdots/blob/main/packages/gasket.nix)
-[LibEdgeTPU Package](https://github.com/colino17/nixdots/blob/main/packages/libedgetpu.nix)
-
-Hope that helps.
+Why switch the source?
