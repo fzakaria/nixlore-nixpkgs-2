@@ -1,17 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "KFearsoff" <KFearsoff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] srm: 1.2.15 -> 1.2.15-unstable-2017-12-18
-Date: Thu, 02 Nov 2023 19:17:38 +0000
-Message-ID: <236001.r1711075556@nixpkgs.nixlore.dev>
-In-Reply-To: <236001@nixpkgs.nixlore.dev>
-References: <236001@nixpkgs.nixlore.dev>
+Subject: Re: openvpn3 won't work with glib:2-2.76 or superior
+Date: Sat, 02 Dec 2023 14:45:04 +0000
+Message-ID: <235986.c1837164723@nixpkgs.nixlore.dev>
+In-Reply-To: <235986@nixpkgs.nixlore.dev>
+References: <235986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236001#pullrequestreview-1711075556
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235986#issuecomment-1837164723
+X-GitHub-Login: KFearsoff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Oh. Uhh. Sorry, I haven't noticed this issue in time, and nobody pinged me.
 
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+I'm currently working on a fix, which will probably just be a boring glib pinning.
