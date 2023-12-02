@@ -1,15 +1,18 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "will" <will@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vrc-get: 1.1.3 -> 1.3.0
-Date: Sat, 02 Dec 2023 15:30:10 +0000
-Message-ID: <256450.merged.1701531010@nixpkgs.nixlore.dev>
-In-Reply-To: <256450@nixpkgs.nixlore.dev>
-References: <256450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] heroku: 7.66.4 -> 8.4.3 (and then 8.7.1)
+Date: Sat, 02 Dec 2023 18:35:19 +0000
+Message-ID: <256471.c1837224174@nixpkgs.nixlore.dev>
+In-Reply-To: <256471@nixpkgs.nixlore.dev>
+References: <256471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256450
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256471#issuecomment-1837224174
+X-GitHub-Login: will
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 27e69cc008d0d274eb37c443abac4e2888782e9d.
+Thanks for merging this!
+
+
+@pkoch go for it!
