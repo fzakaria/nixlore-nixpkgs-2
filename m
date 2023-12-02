@@ -1,17 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "pkoch" <pkoch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] cudaPackages: support multiple platforms
-Date: Fri, 01 Dec 2023 15:04:37 +0000
-Message-ID: <256324.c1836271885@nixpkgs.nixlore.dev>
-In-Reply-To: <256324@nixpkgs.nixlore.dev>
-References: <256324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] heroku: 7.66.4 -> 8.4.3 (and then 8.7.1)
+Date: Sat, 02 Dec 2023 04:44:23 +0000
+Message-ID: <256471.c1837038322@nixpkgs.nixlore.dev>
+In-Reply-To: <256471@nixpkgs.nixlore.dev>
+References: <256471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256324#issuecomment-1836271885
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256471#issuecomment-1837038322
+X-GitHub-Login: pkoch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @ConnorBaker do you want me to test that on the Jetson, or does your log of `nix-cuda-test` is already run there?
-
-I'm running `nixpkgs-review` for these, which doesn't include `nix-cuda-test`. Would you mind verifying and posting here whether `nix-cuda-test` works on the Jetson when based on this PR?
+Since this is a semver-major bump, can we maybe we can split the `updateScript` to its own PR, and get this in? Not trying to be brash, just trying to unblock folks.
