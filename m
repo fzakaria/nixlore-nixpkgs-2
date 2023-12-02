@@ -1,33 +1,17 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "n8henrie" <n8henrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh: enable function subdirs
-Date: Thu, 30 Nov 2023 19:15:41 +0000
-Message-ID: <242678.c1834401256@nixpkgs.nixlore.dev>
-In-Reply-To: <242678@nixpkgs.nixlore.dev>
-References: <242678@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_doesn=E2=80=99t_boot:_symbol_grub=5Fis=5Fshim=5Flock?= =?utf-8?q?=5Fenabled_not_found?=
+Date: Sat, 02 Dec 2023 17:34:03 +0000
+Message-ID: <243026.c1837210443@nixpkgs.nixlore.dev>
+In-Reply-To: <243026@nixpkgs.nixlore.dev>
+References: <243026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242678#issuecomment-1834401256
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243026#issuecomment-1837210443
+X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm by manually reverting the change, the hot startup time is down to ~1 sec:
+Just upgraded my RPi 4 to 23.11 and ended up with a non-bootable system with this error. Prior NixOS generations don't help obviously.
 
-```nix
-  nixpkgs.overlays = [
-    (final: prev: {
-      zsh = prev.zsh.overrideAttrs (old: {
-        configureFlags = [
-          "--enable-maildir-support"
-          "--enable-multibyte"
-          "--with-tcsetpgrp"
-          "--enable-pcre"
-          "--enable-zshenv=/1rz4g4znpzjwh1xymhjpm42vipw92pr73vdgl6xs1hycac8kf2n9/etc/zshenv"
-          "--disable-site-fndir"
-          # "--enable-function-subdirs"
-        ];
-      });
-    })
-  ];
-```
+I sure end up with a non-bootable NixOS system a lot more frequently than I would have expected.
