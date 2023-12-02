@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lib.extendMkDerivation: init
-Date: Sat, 02 Dec 2023 18:15:57 +0000
-Message-ID: <234651.rc1412849041@nixpkgs.nixlore.dev>
-In-Reply-To: <234651@nixpkgs.nixlore.dev>
-References: <234651@nixpkgs.nixlore.dev>
+Date: Sat, 02 Dec 2023 18:24:33 +0000
+Message-ID: <234651.rc1412849972@nixpkgs.nixlore.dev>
+In-Reply-To: <234651.rc1412849041@nixpkgs.nixlore.dev>
+References: <234651@nixpkgs.nixlore.dev> <234651.rc1412849041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234651#discussion_r1412849041
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234651#discussion_r1412849972
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  See https://nixos.org/manual/nixpkgs/unstable#sec-build-helper-extendMkDerivation for detail.
 
-Can't we use local links here? Otherwise the stable docs always refers to unstable which is suboptimal.
+unfortunately the nixpkgs manual is not part of the nixos manual, so no. for now having these point to the unstable manual seems fine, but perhaps we should add a note to the release editor to repoint these to the stable manual in preparation for a release.
