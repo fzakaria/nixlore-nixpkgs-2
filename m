@@ -1,17 +1,29 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] fmtoy: Update, init split-off projects
-Date: Sun, 03 Dec 2023 12:33:49 +0000
-Message-ID: <246771.c1837467351@nixpkgs.nixlore.dev>
-In-Reply-To: <246771@nixpkgs.nixlore.dev>
-References: <246771@nixpkgs.nixlore.dev>
+Date: Sun, 03 Dec 2023 18:39:33 +0000
+Message-ID: <246771.rc1413179251@nixpkgs.nixlore.dev>
+In-Reply-To: <246771.patch.08038ebd5450@nixpkgs.nixlore.dev>
+References: <246771@nixpkgs.nixlore.dev> <246771.patch.08038ebd5450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246771#issuecomment-1837467351
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246771#discussion_r1413179251
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/vg/vgm2x/package.nix b/pkgs/by-name/vg/vgm2x/package.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +  passthru = {
+> +    updateScript = unstableGitUpdater { };
+> +  };
+> +
+> +  meta = with lib; {
+> +    description = "VGM file extraction tools";
+> +    homepage = "https://github.com/vampirefrog/vgm2x";
+> +    # Not clarified of GPL3-Only or GPL3-Plus, assuming the former
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3034
+```suggestion
+```
+This is standard procedure
