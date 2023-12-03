@@ -1,12 +1,12 @@
 From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sunvox: Refactor, add myself as maintainer
-Date: Sun, 03 Dec 2023 20:01:57 +0000
-Message-ID: <246544.rc1413197327@nixpkgs.nixlore.dev>
+Date: Sun, 03 Dec 2023 20:10:18 +0000
+Message-ID: <246544.rc1413198485@nixpkgs.nixlore.dev>
 In-Reply-To: <246544.rc1413182291@nixpkgs.nixlore.dev>
 References: <246544@nixpkgs.nixlore.dev> <246544.rc1413182291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246544#discussion_r1413197327
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246544#discussion_r1413198485
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      ln -s $binary $out/bin/$(basename $binary)
 > +    done
 
-I don't see why we *must*, especially since we can't do it on Darwin, and properly cleaning everything up post-move is more cumbersome, but if you insist.
+Done.
