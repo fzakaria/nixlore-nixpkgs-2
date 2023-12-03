@@ -1,17 +1,19 @@
-From: "keysmashes" <keysmashes@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mesa broke rendering in Chromium/Chrome/Electron
-Date: Sun, 03 Dec 2023 17:46:33 +0000
-Message-ID: <244742.c1837549660@nixpkgs.nixlore.dev>
-In-Reply-To: <244742@nixpkgs.nixlore.dev>
-References: <244742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/hedgedoc: refactor to reduce option count
+Date: Sun, 03 Dec 2023 20:27:43 +0000
+Message-ID: <244941.c1837590698@nixpkgs.nixlore.dev>
+In-Reply-To: <244941@nixpkgs.nixlore.dev>
+References: <244941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244742#issuecomment-1837549660
-X-GitHub-Login: keysmashes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244941#issuecomment-1837590698
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not sure when the commit that fixes the issue - https://chromium.googlesource.com/chromium/src/+/3290d6aee7a53a6b1a811c8b50ff0a3bf84fb6a6%5E%21/#F1 will included in a new chromium and electron release.
+> I might suggest that upstream do the same to prevent others being put in this situation.
 
-judging by https://storage.googleapis.com/chromium-find-releases-static/329.html#3290d6aee7a53a6b1a811c8b50ff0a3bf84fb6a6, it should be available in Chrome 121, scheduled for release towards the end of January 2024.
+We don't need to hastily revert everything, just that portion.
+
+Is you sqlite in the default location? hedgedoc should then be able to read that. Also we can probably get the path from the settings, too.
