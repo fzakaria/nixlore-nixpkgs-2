@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ayatana-indicators: init messaging indicator, module, test
-Date: Sat, 02 Dec 2023 11:56:21 +0000
-Message-ID: <243476.merged.1701518181@nixpkgs.nixlore.dev>
-In-Reply-To: <243476@nixpkgs.nixlore.dev>
-References: <243476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] famistudio: init source-built version
+Date: Sun, 03 Dec 2023 12:33:46 +0000
+Message-ID: <243238.c1837467336@nixpkgs.nixlore.dev>
+In-Reply-To: <243238@nixpkgs.nixlore.dev>
+References: <243238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243476
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243238#issuecomment-1837467336
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 598129ea00d7144b5c36a1312454958e1949f224.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3034
