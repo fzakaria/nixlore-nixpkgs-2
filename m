@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: msbuild fails in custom derivation with fontconfig and CSC errors
-Date: Mon, 27 Nov 2023 14:56:22 +0000
-Message-ID: <211666.c1827995489@nixpkgs.nixlore.dev>
-In-Reply-To: <211666@nixpkgs.nixlore.dev>
-References: <211666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytikz-allefeld: init at unstable-2022-11-01
+Date: Sun, 03 Dec 2023 17:16:18 +0000
+Message-ID: <211815.c1837542904@nixpkgs.nixlore.dev>
+In-Reply-To: <211815@nixpkgs.nixlore.dev>
+References: <211815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211666#issuecomment-1827995489
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211815#issuecomment-1837542904
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/msbuild-fails-in-custom-derivation/36103/1
+@ofborg eval
