@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] addHardwareRunpath: init, alias addOpenGLRunpath
-Date: Thu, 23 Nov 2023 19:12:54 +0000
-Message-ID: <196174.c1824835093@nixpkgs.nixlore.dev>
-In-Reply-To: <196174@nixpkgs.nixlore.dev>
-References: <196174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] goperf: init at unstable-2023-11-08
+Date: Sun, 03 Dec 2023 17:55:43 +0000
+Message-ID: <196196.merged.1701626143@nixpkgs.nixlore.dev>
+In-Reply-To: <196196@nixpkgs.nixlore.dev>
+References: <196196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196174#issuecomment-1824835093
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196196
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-closing in favor of #269475
+Merged into master as 4141279b13d7a458a68caa832a491302c54d5ecb.
