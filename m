@@ -1,15 +1,15 @@
-From: "nalves599" <nalves599@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/moodle: add missing plugin types
-Date: Wed, 22 Nov 2023 17:53:11 +0000
-Message-ID: <248696.c1823228508@nixpkgs.nixlore.dev>
-In-Reply-To: <248696@nixpkgs.nixlore.dev>
-References: <248696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coolercontrol: init at 1.1.1
+Date: Sun, 03 Dec 2023 11:47:21 +0000
+Message-ID: <248972.c1837455129@nixpkgs.nixlore.dev>
+In-Reply-To: <248972@nixpkgs.nixlore.dev>
+References: <248972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248696#issuecomment-1823228508
-X-GitHub-Login: nalves599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248972#issuecomment-1837455129
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@freezeboy Review pls
+[0.17.2 released](https://gitlab.com/coolercontrol/coolercontrol/-/tags/0.17.2), can we bump again?
