@@ -1,12 +1,12 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_libpqxx:_7.7.0_=E2=86=92_7.7.5?=
-Date: Sun, 03 Dec 2023 18:41:10 +0000
-Message-ID: <242107.c1837564160@nixpkgs.nixlore.dev>
+Date: Sun, 03 Dec 2023 23:40:40 +0000
+Message-ID: <242107.c1837640671@nixpkgs.nixlore.dev>
 In-Reply-To: <242107@nixpkgs.nixlore.dev>
 References: <242107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242107#issuecomment-1837564160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242107#issuecomment-1837640671
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -31,20 +31,45 @@ Result of `nixpkgs-review pr 242107` run on x86_64-linux [1](https://github.com/
 - worldengine-cli
 - worldengine-cli.dist
 
-  92 packages failed to build:
+  14 packages failed to build:
+
+- python310Packages.bsuite
+- python310Packages.bsuite.dist
+- python310Packages.plotnine
+- python310Packages.plotnine.dist
+- python310Packages.python-mapnik
+- python310Packages.python-mapnik.dist
+- python310Packages.rlax
+- python310Packages.rlax.dist
+- python311Packages.bsuite
+- python311Packages.bsuite.dist
+- python311Packages.plotnine
+- python311Packages.plotnine.dist
+- python311Packages.python-mapnik
+- python311Packages.python-mapnik.dist
+
+  88 packages built:
 
 - apacheHttpdPackages.mod_tile (apacheHttpdPackages_2_4.mod_tile)
 - cloudcompare
 - entwine
+- gdal (python311Packages.gdal)
 - gmt
 - gplates
 - grass
 - haskellPackages.hgdal
 - haskellPackages.hgdal.doc
+- hydra_unstable
+- libLAS
+- libpqxx
+- mapcache
 - mapnik
+- mapproxy
+- mapproxy.dist
 - mapserver
 - merkaartor
 - mysql-workbench
+- octavePackages.mapping
 - openorienteering-mapper
 - paraview
 - pdal
@@ -66,8 +91,6 @@ Result of `nixpkgs-review pr 242107` run on x86_64-linux [1](https://github.com/
 - postgresqlJitPackages.postgis.doc (postgresql15JitPackages.postgis.doc)
 - postgresqlPackages.postgis (postgresql15Packages.postgis)
 - postgresqlPackages.postgis.doc (postgresql15Packages.postgis.doc)
-- python310Packages.bsuite
-- python310Packages.bsuite.dist
 - python310Packages.cartopy
 - python310Packages.cartopy.dist
 - python310Packages.django-bootstrap4
@@ -76,24 +99,17 @@ Result of `nixpkgs-review pr 242107` run on x86_64-linux [1](https://github.com/
 - python310Packages.fiona.dist
 - python310Packages.folium
 - python310Packages.folium.dist
+- python310Packages.gdal
 - python310Packages.geopandas
 - python310Packages.geopandas.dist
 - python310Packages.osmnx
 - python310Packages.osmnx.dist
-- python310Packages.plotnine
-- python310Packages.plotnine.dist
 - python310Packages.pygmt
 - python310Packages.pygmt.dist
-- python310Packages.python-mapnik
-- python310Packages.python-mapnik.dist
 - python310Packages.rasterio
 - python310Packages.rasterio.dist
-- python310Packages.rlax
-- python310Packages.rlax.dist
 - python310Packages.wktutils
 - python310Packages.wktutils.dist
-- python311Packages.bsuite
-- python311Packages.bsuite.dist
 - python311Packages.cartopy
 - python311Packages.cartopy.dist
 - python311Packages.django-bootstrap4
@@ -106,12 +122,8 @@ Result of `nixpkgs-review pr 242107` run on x86_64-linux [1](https://github.com/
 - python311Packages.geopandas.dist
 - python311Packages.osmnx
 - python311Packages.osmnx.dist
-- python311Packages.plotnine
-- python311Packages.plotnine.dist
 - python311Packages.pygmt
 - python311Packages.pygmt.dist
-- python311Packages.python-mapnik
-- python311Packages.python-mapnik.dist
 - python311Packages.rasterio
 - python311Packages.rasterio.dist
 - python311Packages.wktutils
@@ -123,22 +135,8 @@ Result of `nixpkgs-review pr 242107` run on x86_64-linux [1](https://github.com/
 - qmapshack
 - saga
 - sumo
+- tiledb
 - udig
 - vpv
 
-  10 packages built:
-
-- gdal (python311Packages.gdal)
-- hydra_unstable
-- libLAS
-- libpqxx
-- mapcache
-- mapproxy
-- mapproxy.dist
-- octavePackages.mapping
-- python310Packages.gdal
-- tiledb
-
-logs: https://gist.github.com/pbsds/a6b595e25bfa87922d408280783542ea
-
-EDIT: this may actually be a OOM thing, let me retest
+All breakages are present on master
