@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "kingarrrt" <kingarrrt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_doesn=E2=80=99t_boot:_symbol_grub=5Fis=5Fshim=5Flock?= =?utf-8?q?=5Fenabled_not_found?=
-Date: Sun, 03 Dec 2023 16:31:01 +0000
-Message-ID: <243026.c1837531919@nixpkgs.nixlore.dev>
-In-Reply-To: <243026@nixpkgs.nixlore.dev>
-References: <243026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh: enable function subdirs
+Date: Sun, 03 Dec 2023 22:00:17 +0000
+Message-ID: <242678.c1837613033@nixpkgs.nixlore.dev>
+In-Reply-To: <242678@nixpkgs.nixlore.dev>
+References: <242678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243026#issuecomment-1837531919
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242678#issuecomment-1837613033
+X-GitHub-Login: kingarrrt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I also have a problem with this after upgrading to 23.11 - completion is broken.
 
-https://discourse.nixos.org/t/pi4-broken-on-23-11-uefi-zfs-root/36375/5
+An simpler overlay:
+
+```nix
+nixpkgs.overlays = [
+  (final: prev: {
+     zsh = prev.zsh.overrideAttrs (old: {
+       configureFlags = builtins.filter (flag: flag != "--enable-function-subdirs") old.configureFlags;
+     });
+  })
+];
+```
