@@ -1,21 +1,25 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] auto-cpufreq: 1.9.9 -> 2.2.0
-Date: Sun, 03 Dec 2023 11:55:31 +0000
-Message-ID: <258684.r1761197144@nixpkgs.nixlore.dev>
-In-Reply-To: <258684@nixpkgs.nixlore.dev>
-References: <258684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_17: init
+Date: Sun, 03 Dec 2023 13:37:26 +0000
+Message-ID: <258614.rc1413081336@nixpkgs.nixlore.dev>
+In-Reply-To: <258614.patch.d6d5c8a14e32@nixpkgs.nixlore.dev>
+References: <258614@nixpkgs.nixlore.dev> <258614.patch.d6d5c8a14e32@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258684#pullrequestreview-1761197144
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258614#discussion_r1413081336
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/compilers/llvm/common/lldb.nix b/pkgs/development/compilers/llvm/common/lldb.nix
+> @@ -23,7 +23,8 @@
+>  , monorepoSrc ? null
+>  , patches ? [ ]
+>  , enableManpages ? false
+> -}:
+> +...
 
-Hi !
-
-Thanks for your first contribution! Welcome to the Nix family.
-
-I've left some comments, let me know if this is clear enough.
+```suggestion
+, ...
+```
