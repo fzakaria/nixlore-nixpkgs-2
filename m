@@ -1,13 +1,13 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `vifm` help page is broken
-Date: Fri, 24 Nov 2023 18:25:11 +0000
-Message-ID: <151841.closed.1700850311@nixpkgs.nixlore.dev>
-In-Reply-To: <151841@nixpkgs.nixlore.dev>
-References: <151841@nixpkgs.nixlore.dev>
+Subject: Re: package-request: oomox
+Date: Sun, 03 Dec 2023 23:43:58 +0000
+Message-ID: <151564.closed.1701647038@nixpkgs.nixlore.dev>
+In-Reply-To: <151564@nixpkgs.nixlore.dev>
+References: <151564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151841
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151564
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
