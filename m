@@ -1,24 +1,21 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] auto-cpufreq: 1.9.9 -> 2.2.0
-Date: Sun, 03 Dec 2023 11:54:36 +0000
-Message-ID: <258684.rc1413063588@nixpkgs.nixlore.dev>
-In-Reply-To: <258684.patch.c5751ac9bfe3@nixpkgs.nixlore.dev>
-References: <258684@nixpkgs.nixlore.dev> <258684.patch.c5751ac9bfe3@nixpkgs.nixlore.dev>
+Date: Sun, 03 Dec 2023 11:55:31 +0000
+Message-ID: <258684.r1761197144@nixpkgs.nixlore.dev>
+In-Reply-To: <258684@nixpkgs.nixlore.dev>
+References: <258684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258684#discussion_r1413063588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258684#pullrequestreview-1761197144
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/auto-cpufreq/default.nix b/pkgs/tools/system/auto-cpufreq/default.nix
-> @@ -23,19 +27,44 @@ python3Packages.buildPythonPackage rec {
->        inherit version;
->      })
->  
-> +     # patch to prevent update
-> +    ./prevent-update.patch
-> +
+Changes requested.
 
-This change was not necessary since the patch was already there, please revert.
+Hi !
+
+Thanks for your first contribution! Welcome to the Nix family.
+
+I've left some comments, let me know if this is clear enough.
