@@ -1,19 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "PetarKirov" <PetarKirov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/hedgedoc: refactor to reduce option count
-Date: Sun, 03 Dec 2023 20:27:43 +0000
-Message-ID: <244941.c1837590698@nixpkgs.nixlore.dev>
-In-Reply-To: <244941@nixpkgs.nixlore.dev>
-References: <244941@nixpkgs.nixlore.dev>
+Subject: Re: Mesa broke rendering in Chromium/Chrome/Electron
+Date: Mon, 04 Dec 2023 10:46:06 +0000
+Message-ID: <244742.c1838322865@nixpkgs.nixlore.dev>
+In-Reply-To: <244742@nixpkgs.nixlore.dev>
+References: <244742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244941#issuecomment-1837590698
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244742#issuecomment-1838322865
+X-GitHub-Login: PetarKirov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I might suggest that upstream do the same to prevent others being put in this situation.
+Yeah, I think 121.0.6100.0 is the first version that includes the fix:
+https://chromium.googlesource.com/chromium/src/+/refs/tags/121.0.6100.0/gpu/command_buffer/service/shared_context_state.cc#106
 
-We don't need to hastily revert everything, just that portion.
-
-Is you sqlite in the default location? hedgedoc should then be able to read that. Also we can probably get the path from the settings, too.
+According to https://chromiumdash.appspot.com/releases?platform=Linux (not sure if this a canonical or at least reliable source) the dev channel already includes the fix as of Nov 6 2023 (and there are 3 new releases since then).
