@@ -1,15 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "oati" <oati@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] revup: init at 0.1.4
-Date: Fri, 01 Dec 2023 03:10:15 +0000
-Message-ID: <214411.closed.1701400215@nixpkgs.nixlore.dev>
-In-Reply-To: <214411@nixpkgs.nixlore.dev>
-References: <214411@nixpkgs.nixlore.dev>
+Subject: Re: Packaging request: `idris2-lsp` - Idris 2 Language Server
+Date: Mon, 04 Dec 2023 02:29:14 +0000
+Message-ID: <214412.c1837741104@nixpkgs.nixlore.dev>
+In-Reply-To: <214412@nixpkgs.nixlore.dev>
+References: <214412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214411
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214412#issuecomment-1837741104
+X-GitHub-Login: oati
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I wrote this a while back:
+
+https://github.com/CS-222-Idris2/nix-idris
