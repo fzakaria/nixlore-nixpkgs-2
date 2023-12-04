@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "miallo" <miallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos:nixos-rebuild: allow switching to a specific generation number
-Date: Mon, 04 Dec 2023 22:31:45 +0000
-Message-ID: <105910.rc1414586478@nixpkgs.nixlore.dev>
-In-Reply-To: <105910.patch.487a3e98a06e@nixpkgs.nixlore.dev>
-References: <105910@nixpkgs.nixlore.dev> <105910.patch.487a3e98a06e@nixpkgs.nixlore.dev>
+Date: Mon, 04 Dec 2023 23:32:31 +0000
+Message-ID: <105910.rc1414633461@nixpkgs.nixlore.dev>
+In-Reply-To: <105910.rc1414586478@nixpkgs.nixlore.dev>
+References: <105910@nixpkgs.nixlore.dev> <105910.rc1414586478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105910#discussion_r1414586478
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105910#discussion_r1414633461
+X-GitHub-Login: miallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +            log "Must provide a generation number"
 > +            log "Usage: \`$(basename "$0") ${action:-switch} --generation <NUMBER>'"
 
-Why do I need to give an action when I just want to switch to a generation?
+We don't know if you want to switch, boot or test said generation, so you have to tell us what you want to do with it...
