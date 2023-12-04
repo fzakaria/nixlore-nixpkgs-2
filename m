@@ -1,13 +1,13 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] openxray: 1144-december-2021-rc1 -> 2188-november-2023-rc1
-Date: Sun, 03 Dec 2023 20:27:34 +0000
-Message-ID: <244426.rc1413201354@nixpkgs.nixlore.dev>
+Date: Mon, 04 Dec 2023 01:16:19 +0000
+Message-ID: <244426.rc1413278592@nixpkgs.nixlore.dev>
 In-Reply-To: <244426.rc1413200930@nixpkgs.nixlore.dev>
 References: <244426@nixpkgs.nixlore.dev> <244426.rc1413200930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244426#discussion_r1413201354
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244426#discussion_r1413278592
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    platforms = [ "x86_64-linux" "i686-linux" ];
 > +    platforms = [ "x86_64-linux" "i686-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
 
-Why? Includes too many known-unsupported platforms.
+Because for our usage x86_64 and aarch64 is basically linux because the other platforms are all so low in tier that they don't really mater. This field mostly used for hydra that it doesn't continuously build things that are known to not work. So micro managing this is not worth the effort especially if the list is already that long.
