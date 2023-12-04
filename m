@@ -1,15 +1,39 @@
-From: "smkuehnhold" <smkuehnhold@users.noreply.github.com>
+From: "tomgray" <tomgray@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Swift package error
-Date: Sat, 02 Dec 2023 17:42:20 +0000
-Message-ID: <243681.c1837212272@nixpkgs.nixlore.dev>
-In-Reply-To: <243681@nixpkgs.nixlore.dev>
-References: <243681@nixpkgs.nixlore.dev>
+Subject: Re: linux gasket kernel module for google coral tpu devices
+Date: Mon, 04 Dec 2023 08:12:07 +0000
+Message-ID: <244009.c1838033732@nixpkgs.nixlore.dev>
+In-Reply-To: <244009@nixpkgs.nixlore.dev>
+References: <244009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243681#issuecomment-1837212272
-X-GitHub-Login: smkuehnhold
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244009#issuecomment-1838033732
+X-GitHub-Login: tomgray
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably something some of you have already done, but I've created [a small flake](https://github.com/smkuehnhold/swift-docker-nixos/tree/main) to setup a docker-based development environment as a workaround until this is fixed.
+A quick workaround to get this to build on `nixos-23.11`.
+
+This includes the kernel override discussed above, and uses a later version of the `gasket` upstream that includes support for kernels >= 6.4. Upstream does not seem to add version numbers very frequently, so this uses the first 6 charaters of the git revision as version.
+
+```
+{ pkgs, ... }:
+
+let
+  gasketRev = "09385d485812088e04a98a6e1227bf92663e0b59";
+  gasketPkg = (pkgs.gasket.overrideAttrs (final: prev: {
+    version = builtins.substring 0 6 gasketRev;
+    src = pkgs.fetchFromGitHub {
+      owner = "google";
+      repo = "gasket-driver";
+      rev = gasketRev;
+      hash = "sha256-fcnqCBh04e+w8g079JyuyY2RPu34M+/X+Q8ObE+42i4=";
+    };
+  })).override {
+    kernel = config.boot.kernelPackages.kernel;
+  };
+in
+{
+  boot.extraModulePackages = [ gasketPkg ];
+}
+```
