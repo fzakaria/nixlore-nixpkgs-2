@@ -1,25 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_17: init
-Date: Sun, 03 Dec 2023 13:37:26 +0000
-Message-ID: <258614.rc1413081336@nixpkgs.nixlore.dev>
-In-Reply-To: <258614.patch.d6d5c8a14e32@nixpkgs.nixlore.dev>
-References: <258614@nixpkgs.nixlore.dev> <258614.patch.d6d5c8a14e32@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_mozillavpn:_2.16.1_=E2=86=92_2.19.0?=
+Date: Mon, 04 Dec 2023 22:40:49 +0000
+Message-ID: <258960.c1839639523@nixpkgs.nixlore.dev>
+In-Reply-To: <258960@nixpkgs.nixlore.dev>
+References: <258960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258614#discussion_r1413081336
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258960#issuecomment-1839639523
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/common/lldb.nix b/pkgs/development/compilers/llvm/common/lldb.nix
-> @@ -23,7 +23,8 @@
->  , monorepoSrc ? null
->  , patches ? [ ]
->  , enableManpages ? false
-> -}:
-> +...
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```suggestion
-, ...
-```
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3041
