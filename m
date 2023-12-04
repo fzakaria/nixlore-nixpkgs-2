@@ -1,23 +1,27 @@
-From: "eddyb" <eddyb@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vscode/vscodium: Random crashes
-Date: Sat, 02 Dec 2023 16:00:59 +0000
-Message-ID: <237978.c1837189750@nixpkgs.nixlore.dev>
-In-Reply-To: <237978@nixpkgs.nixlore.dev>
-References: <237978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: fetchgit -> fetchzip (git.kernel.org)
+Date: Mon, 04 Dec 2023 21:18:26 +0000
+Message-ID: <237920.rc1414511631@nixpkgs.nixlore.dev>
+In-Reply-To: <237920.patch.3d6942c9a49e@nixpkgs.nixlore.dev>
+References: <237920@nixpkgs.nixlore.dev> <237920.patch.3d6942c9a49e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237978#issuecomment-1837189750
-X-GitHub-Login: eddyb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237920#discussion_r1414511631
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking at the upstream issue again, I see a lot of investigation I had missed, esp. in https://github.com/microsoft/vscode/issues/184124#issuecomment-1809401860:
-> - Crash due to invalid layer being passed with point focus in the application, refs
-https://github.com/electron/electron/issues/39449#issuecomment-1744016027
-> - Crash due to window title change
-> - Crash when initializing/rebuilding the application menu
-> - Crash on closing window with Electron >= 27
+> diff --git a/pkgs/os-specific/linux/trace-cmd/kernelshark.nix b/pkgs/os-specific/linux/trace-cmd/kernelshark.nix
+> @@ -7,10 +7,8 @@ mkDerivation rec {
+> [...]
+>    version = "2.2.1";
+>  
+> -  src = fetchgit {
+> -    url = "https://git.kernel.org/pub/scm/utils/trace-cmd/kernel-shark.git/";
+> -    rev = "kernelshark-v${version}";
+> -    hash = "sha256-V25IzPDOt6V03wgIa/AJ0T8mRaGmXYuMCcvbSOKleY0=";
+> +  src = fetchzip {
+> +    url = "https://git.kernel.org/pub/scm/utils/trace-cmd/kernel-shark.git/snapshot/kernelshark-v${version}.tar.gz";
 
-But more importantly, there's apparently an Electron issue nowadays tracking these bugs:
-- https://github.com/electron/electron/issues/39449
+We need to set a hash here 😅
