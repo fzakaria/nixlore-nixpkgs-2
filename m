@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vagrant: 2.3.4 -> 2.3.7, vagrant-libvirt-provider: 0.8.2 -> 0.12.2
-Date: Sun, 03 Dec 2023 11:53:00 +0000
-Message-ID: <240996.c1837457835@nixpkgs.nixlore.dev>
-In-Reply-To: <240996@nixpkgs.nixlore.dev>
-References: <240996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailcap: 2.1.53 -> 2.1.54
+Date: Mon, 04 Dec 2023 07:37:59 +0000
+Message-ID: <240851.c1837990831@nixpkgs.nixlore.dev>
+In-Reply-To: <240851@nixpkgs.nixlore.dev>
+References: <240851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240996#issuecomment-1837457835
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240851#issuecomment-1837990831
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #271848
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/updating-mime-types-in-nginx/36382/2
