@@ -1,19 +1,24 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/luksroot: ignore redundant fallbackToPassword (systemd-initrd)
-Date: Sun, 12 Nov 2023 04:43:52 +0000
-Message-ID: <195758.c1807001387@nixpkgs.nixlore.dev>
-In-Reply-To: <195758@nixpkgs.nixlore.dev>
-References: <195758@nixpkgs.nixlore.dev>
+Subject: Re: kaleido
+Date: Mon, 04 Dec 2023 22:57:37 +0000
+Message-ID: <195960.c1839675888@nixpkgs.nixlore.dev>
+In-Reply-To: <195960@nixpkgs.nixlore.dev>
+References: <195960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195758#issuecomment-1807001387
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195960#issuecomment-1839675888
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> can this even be done?
+If anyone needs to use kaleido now, the binary can be patched with patchelf (set interpreter and rpaths).
 
-@colemickens Do you mean is it possible to check whether an option is set at all? Yes; we did it for `reusePassphrases`: https://github.com/NixOS/nixpkgs/blob/b07a29c8fc41bed7e24c3092eb5c55b0e594f03c/nixos/modules/system/boot/luksroot.nix#L958-L960
-
-The only problem with implementing the option in terms of `headless` is that I don't know what the right default for that should be. If the default is to not enable `headless`, then that's the opposite of the current default for scripted initrd.
+I also had to change the following line in `kaleido/scopes/base.py`:
+```python
+proc_args = self._build_proc_args()
+```
+to
+```python
+proc_args = ["sh"] + self._build_proc_args()
+```
