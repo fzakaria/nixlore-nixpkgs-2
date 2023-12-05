@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] collision: 3.5.0 -> 3.6.0
-Date: Mon, 04 Dec 2023 11:47:47 +0000
-Message-ID: <257668.merged.1701690467@nixpkgs.nixlore.dev>
-In-Reply-To: <257668@nixpkgs.nixlore.dev>
-References: <257668@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: xgboost 2.0.0 fails on darwin
+Date: Tue, 05 Dec 2023 04:23:27 +0000
+Message-ID: <257752.closed.1701750207@nixpkgs.nixlore.dev>
+In-Reply-To: <257752@nixpkgs.nixlore.dev>
+References: <257752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257668
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257752
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 955aaaa91689161ad71a884d5ea201a1cc630f31.
+Closed.
