@@ -1,15 +1,20 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "Valpha80" <Valpha80@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] animdl: init at 1.7.27
-Date: Sun, 03 Dec 2023 13:11:28 +0000
-Message-ID: <240329.merged.1701609088@nixpkgs.nixlore.dev>
-In-Reply-To: <240329@nixpkgs.nixlore.dev>
-References: <240329@nixpkgs.nixlore.dev>
+Subject: Re: JetBrains applications/products installed using JetBrains Toolbox won't start
+Date: Tue, 05 Dec 2023 16:39:03 +0000
+Message-ID: <240444.c1841173146@nixpkgs.nixlore.dev>
+In-Reply-To: <240444@nixpkgs.nixlore.dev>
+References: <240444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240329
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/240444#issuecomment-1841173146
+X-GitHub-Login: Valpha80
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d35201a8939badc21f5cf2eb97539561e0e01645.
+New to NixOS here, and I have the same behaviour.
+
+Fresh install of "jetbrains-toolbox" through systemPackages in /etc/nixos/configuration.nix
+
+I installed RustRover from the ToolBox and whenever I try to start it with the "application shortcut" it doesn't start.
+I need to start it from Jetbrains Toolbox for it to start properly.
