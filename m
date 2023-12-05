@@ -1,17 +1,15 @@
-From: "vancluever" <vancluever@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] input-leap: update to edaa634
-Date: Tue, 05 Dec 2023 00:50:47 +0000
-Message-ID: <260026.c1839812973@nixpkgs.nixlore.dev>
-In-Reply-To: <260026@nixpkgs.nixlore.dev>
-References: <260026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perl-debug-adapter: init at 1.0.5
+Date: Tue, 05 Dec 2023 11:13:09 +0000
+Message-ID: <259741.merged.1701774789@nixpkgs.nixlore.dev>
+In-Reply-To: <259741@nixpkgs.nixlore.dev>
+References: <259741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260026#issuecomment-1839812973
-X-GitHub-Login: vancluever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259741
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> EDIT: Thought I could, but I can't. I've been added to Nixpkgs though... @vancluever have you allowed maintainer edits? My changes were a rebase against `master`, and bumping the commit.
-
-I wonder if it was due to the rebase (GH might not like it when you force-push against other forks). I just made the updates over here and tested the build, looks good!
+Merged into master as 6987358772ba13aecbcc347196c16c555ed6dabf.
