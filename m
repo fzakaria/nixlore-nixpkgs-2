@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] treewide: fetchgit -> fetchzip (git.kernel.org)
-Date: Tue, 05 Dec 2023 20:19:01 +0000
-Message-ID: <237920.merged.1701807541@nixpkgs.nixlore.dev>
-In-Reply-To: <237920@nixpkgs.nixlore.dev>
-References: <237920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/postgresql: add `upgradeFrom` option
+Date: Tue, 05 Dec 2023 20:25:33 +0000
+Message-ID: <237838.c1841560158@nixpkgs.nixlore.dev>
+In-Reply-To: <237838@nixpkgs.nixlore.dev>
+References: <237838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237920
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237838#issuecomment-1841560158
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 6e34087a32dae15a93cd38e1e820c6204f8099ac.
+To make upgrades with extensions possible we need #257503
