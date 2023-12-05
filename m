@@ -1,17 +1,28 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/4]_mozillavpn:_2.16.1_=E2=86=92_2.19.0?=
-Date: Mon, 04 Dec 2023 22:40:49 +0000
-Message-ID: <258960.c1839639523@nixpkgs.nixlore.dev>
-In-Reply-To: <258960@nixpkgs.nixlore.dev>
-References: <258960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_17: init
+Date: Tue, 05 Dec 2023 08:34:45 +0000
+Message-ID: <258614.rc1415136536@nixpkgs.nixlore.dev>
+In-Reply-To: <258614.patch.d6d5c8a14e32@nixpkgs.nixlore.dev>
+References: <258614@nixpkgs.nixlore.dev> <258614.patch.d6d5c8a14e32@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258960#issuecomment-1839639523
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258614#discussion_r1415136536
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -16707,6 +16715,15 @@ with pkgs;
+> [...]
+> +    inherit (stdenvAdapters) overrideCC;
+> +    buildLlvmTools = buildPackages.llvmPackages_17.tools;
+> +    targetLlvmLibraries = targetPackages.llvmPackages_17.libraries or llvmPackages_17.libraries;
+> +    targetLlvm = targetPackages.llvmPackages_17.llvm or llvmPackages_17.llvm;
+> +  }));
+> +
+> +  llvmPackages_rocm = recurseIntoAttrs (callPackage ../development/compilers/llvm/rocm { });
+> +
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3041
+```suggestion
+```
