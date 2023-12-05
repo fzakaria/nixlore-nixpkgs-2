@@ -1,15 +1,22 @@
-From: "jshcmpbll" <jshcmpbll@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] davinci-resolve.beta: init at 17.4.6
-Date: Mon, 04 Dec 2023 22:37:04 +0000
-Message-ID: <167113.closed.1701729424@nixpkgs.nixlore.dev>
-In-Reply-To: <167113@nixpkgs.nixlore.dev>
-References: <167113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] yottadb: init at r2.02, nixos/yottadb: init
+Date: Tue, 05 Dec 2023 01:47:17 +0000
+Message-ID: <167220.rc1414743926@nixpkgs.nixlore.dev>
+In-Reply-To: <167220.patch.b57d2f4f1ee1@nixpkgs.nixlore.dev>
+References: <167220@nixpkgs.nixlore.dev> <167220.patch.b57d2f4f1ee1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167113
-X-GitHub-Login: jshcmpbll
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167220#discussion_r1414743926
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -18858,6 +18858,15 @@
+>        fingerprint = "7AFB C595 0D3A 77BD B00F  947B 229E 63AE 5644 A96D";
+>      }];
+>    };
+> +  ztmr = {
+
+**Split**
