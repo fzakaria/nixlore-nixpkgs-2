@@ -1,15 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] lomiri.lomiri-ui-toolkit: init at 1.3.5011
-Date: Sun, 03 Dec 2023 00:04:36 +0000
-Message-ID: <241717.c1837285615@nixpkgs.nixlore.dev>
-In-Reply-To: <241717@nixpkgs.nixlore.dev>
-References: <241717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libnm: init, libproxy: use libnm instead of full networkmanager
+Date: Tue, 05 Dec 2023 21:20:12 +0000
+Message-ID: <241762.c1841629034@nixpkgs.nixlore.dev>
+In-Reply-To: <241762@nixpkgs.nixlore.dev>
+References: <241762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241717#issuecomment-1837285615
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241762#issuecomment-1841629034
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased to resolve merge conflict.
+did that in #272353
