@@ -1,17 +1,15 @@
-From: "GrabbenD" <GrabbenD@users.noreply.github.com>
+From: "lodi" <lodi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libvirt: openGL does not work with Nvidia GPUs
-Date: Fri, 17 Nov 2023 14:44:45 +0000
-Message-ID: <164436.c1816555076@nixpkgs.nixlore.dev>
-In-Reply-To: <164436@nixpkgs.nixlore.dev>
-References: <164436@nixpkgs.nixlore.dev>
+Subject: Re: regression: tianocore/edk2 (ovmf uefi) update breaks qemu/kvm vm's
+Date: Tue, 05 Dec 2023 18:38:42 +0000
+Message-ID: <164064.c1841395366@nixpkgs.nixlore.dev>
+In-Reply-To: <164064@nixpkgs.nixlore.dev>
+References: <164064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/164436#issuecomment-1816555076
-X-GitHub-Login: GrabbenD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/164064#issuecomment-1841395366
+X-GitHub-Login: lodi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I lost respect for NVIDIA and wont be buying their products for a long, long time. Replaced my 3080 Ti with 6800 XT and haven't been happier since. My next GPU will be AMD again or Intel if they catch up to AMD
-
-Funny how a multi billion dollar company can't afford to build proper drivers
+I tried this again with `pkgs.OVMFFull.fd` on a new system, with a new nvidia gpu, and I still have exactly the same problem as before; it only works if I override the attribute and disable the `csmSupport` attribute.  I'm going to try submitting a pull request to add an "OVMFSecure" entry to make it easier to config a windows 11 vm out of the box.
