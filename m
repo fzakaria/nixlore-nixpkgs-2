@@ -1,17 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sokai" <sokai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] miru: init at 4.5.10
-Date: Mon, 04 Dec 2023 22:01:52 +0000
-Message-ID: <172872.r1763523078@nixpkgs.nixlore.dev>
-In-Reply-To: <172872@nixpkgs.nixlore.dev>
-References: <172872@nixpkgs.nixlore.dev>
+Subject: Re: FR: oci-containers.nix should fetch latest version of a container when :latest tag is selected
+Date: Tue, 05 Dec 2023 19:17:00 +0000
+Message-ID: <172765.c1841468791@nixpkgs.nixlore.dev>
+In-Reply-To: <172765@nixpkgs.nixlore.dev>
+References: <172765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172872#pullrequestreview-1763523078
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172765#issuecomment-1841468791
+X-GitHub-Login: sokai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks for the hints with `extraOptions`! :-)
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+If I head a wish: I'd like to have the [`podman auto-update`](https://docs.podman.io/en/latest/markdown/podman-auto-update.1.html) feature implemented *#somehow*
+
+KR
