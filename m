@@ -1,15 +1,20 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "Felipecconde" <Felipecconde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shotcut: 21.09.20 -> 22.10.25
-Date: Tue, 28 Nov 2023 22:53:08 +0000
-Message-ID: <201905.closed.1701211988@nixpkgs.nixlore.dev>
-In-Reply-To: <201905@nixpkgs.nixlore.dev>
-References: <201905@nixpkgs.nixlore.dev>
+Subject: Re: Kdenlive: cannot set pitch compensation because "MLT must be compiled with the rubberband library"
+Date: Tue, 05 Dec 2023 12:13:51 +0000
+Message-ID: <201654.c1840677397@nixpkgs.nixlore.dev>
+In-Reply-To: <201654@nixpkgs.nixlore.dev>
+References: <201654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201905
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201654#issuecomment-1840677397
+X-GitHub-Login: Felipecconde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Just install `rubberband` and it will work.
+
+For Arch-based: `sudo pamac install rubberband` or `sudo pacman -S rubberband`
+For Debian-based: `sudo apt install librubberband-dev` or `sudo apt-get install librubberband-dev`
+
+Please, if it works, mark with solved.
