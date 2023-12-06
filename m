@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Write meta attribute as JSON into the derivation
-Date: Wed, 06 Dec 2023 17:22:33 +0000
-Message-ID: <256296.c1843334379@nixpkgs.nixlore.dev>
-In-Reply-To: <256296@nixpkgs.nixlore.dev>
-References: <256296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] cudaPackages: support multiple platforms
+Date: Wed, 06 Dec 2023 18:01:45 +0000
+Message-ID: <256324.c1843401437@nixpkgs.nixlore.dev>
+In-Reply-To: <256324@nixpkgs.nixlore.dev>
+References: <256324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256296#issuecomment-1843334379
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256324#issuecomment-1843401437
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can't we just have `mkDerivation` in Nixpkgs write another file with the metadata which refers to the derivation? No Nix changes needed then.
+Rebased from 708e7ccb37b9bd0631512d48398a1e82e3dc9b66 to 24682ced2e23fff4144b790c3a0d18382b713a8c and fixed merge conflicts.
