@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "onemoresuza" <onemoresuza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.mypy-boto3-*: 1.2x.x -> 1.33.0, python311Packages.botocore-stubs: 1.33.0 -> 1.33.8
-Date: Wed, 06 Dec 2023 17:53:10 +0000
-Message-ID: <259342.merged.1701885190@nixpkgs.nixlore.dev>
-In-Reply-To: <259342@nixpkgs.nixlore.dev>
-References: <259342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rblake3sum: init at 0.4.0
+Date: Wed, 06 Dec 2023 21:11:12 +0000
+Message-ID: <259337.rc1417982412@nixpkgs.nixlore.dev>
+In-Reply-To: <259337.rc1415776464@nixpkgs.nixlore.dev>
+References: <259337@nixpkgs.nixlore.dev> <259337.rc1415776464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259342
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259337#discussion_r1417982412
+X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 35e4c570a6da96e455107e789e7726a3ca542bf0.
+> diff --git a/pkgs/tools/security/rblake3sum/default.nix b/pkgs/tools/security/rblake3sum/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +
+> +  buildInputs = lib.optionals stdenv.isDarwin [ Security ];
+> +
+> +  meta = with lib; {
+> +    description = "A recursive blake3 digest (hash) of a file-system path";
+> +    homepage = "https://github.com/rustshop/rblake3sum";
+> +    license = [ licenses.mit ];
+> +    maintainers = with maintainers; [ dpc ];
+
+Do you mean this suggestion? If so, no: It was made before `meta.mainProgram` was added; it was just to add it.
