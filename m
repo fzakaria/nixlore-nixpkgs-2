@@ -1,37 +1,20 @@
-From: "quentinmit" <quentinmit@users.noreply.github.com>
+From: "tnytown" <tnytown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] emacs: use `llvmPackages_14` from `apple_sdk_11_0`
-Date: Wed, 06 Dec 2023 18:40:45 +0000
-Message-ID: <253892.c1843476897@nixpkgs.nixlore.dev>
+Date: Wed, 06 Dec 2023 22:56:26 +0000
+Message-ID: <253892.c1843821089@nixpkgs.nixlore.dev>
 In-Reply-To: <253892@nixpkgs.nixlore.dev>
 References: <253892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253892#issuecomment-1843476897
-X-GitHub-Login: quentinmit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253892#issuecomment-1843821089
+X-GitHub-Login: tnytown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe this commit broke emacs on macOS 10.14. The resulting binaries fail with
+@quentinmit that's odd -- is it this specific commit that broke `emacs-nox` on 10.14 or could it have been earlier related commits (https://github.com/NixOS/nixpkgs/commit/bdce9a2bc24462430553415ee6b00017a24059cb, https://github.com/NixOS/nixpkgs/commit/f607a7851619a6efda5f7c57f0345018a3ea403c)?
 
-```
-dyld: Symbol not found: _aligned_alloc
-  Referenced from: /nix/store/n6wnda0r2bi5wr0pr16rgd46l8pmgvvi-emacs-nox-28.2/bin/emacs
-  Expected in: /usr/lib/libSystem.B.dylib
-```
+i believe this change should have only affected the `emacs-macport` variant, as `llvmPackages_14` is only used there:
+https://github.com/NixOS/nixpkgs/blob/6be62203abd573b77472606e4848d29e2f1dd961/pkgs/applications/editors/emacs/make-emacs.nix#L138-L140
 
-I presume because they are now linking with a newer SDK that has the `aligned_alloc` symbol. See upstream bug: https://debbugs.gnu.org/cgi/bugreport.cgi?bug=36172 and macports bug: https://trac.macports.org/ticket/61406
-
-I was able to fix it with this overlay:
-
-```nix
-  emacs-nox = let
-    inherit (final) lib stdenv;
-  in prev.emacs-nox.overrideAttrs (old: {
-    configureFlags = old.configureFlags ++ lib.optionals stdenv.isDarwin [
-      "ac_cv_func_aligned_alloc=no"
-      "ac_cv_have_decl_aligned_alloc=no"
-      "ac_cv_func_posix_spawn_file_actions_addchdir_np=no"
-    ];
-  });
-```
+sorry for the breakage!
