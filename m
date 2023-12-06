@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] spark: init 3.5.0, 3.4.0->3.4.2, 3.3.2->3.3.3
-Date: Tue, 05 Dec 2023 08:27:03 +0000
-Message-ID: <256737.c1840250075@nixpkgs.nixlore.dev>
-In-Reply-To: <256737@nixpkgs.nixlore.dev>
-References: <256737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] houdini: improve packaging
+Date: Wed, 06 Dec 2023 01:57:50 +0000
+Message-ID: <256685.rc1416551872@nixpkgs.nixlore.dev>
+In-Reply-To: <256685.patch.fb1261bce44e@nixpkgs.nixlore.dev>
+References: <256685@nixpkgs.nixlore.dev> <256685.patch.fb1261bce44e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256737#issuecomment-1840250075
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256685#discussion_r1416551872
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/applications/misc/houdini/runtime-build.nix b/pkgs/applications/misc/houdini/runtime-build.nix
+> @@ -0,0 +1,35 @@
+> +{ lib, stdenv, requireFile, bc, version, src, eulaDate ? "2021-10-13"}:
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3048
+```suggestion
+{ lib, stdenv, requireFile, bc, version, src, eulaDate }:
+```
