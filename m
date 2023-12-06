@@ -1,18 +1,47 @@
-From: "aspauldingcode" <aspauldingcode@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yazi: init at 0.1.3
-Date: Sat, 02 Dec 2023 03:13:35 +0000
-Message-ID: <250697.c1837019980@nixpkgs.nixlore.dev>
-In-Reply-To: <250697@nixpkgs.nixlore.dev>
-References: <250697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] ark-pixel-font: init at 2023.08.15
+Date: Wed, 06 Dec 2023 22:34:19 +0000
+Message-ID: <250803.r1768747044@nixpkgs.nixlore.dev>
+In-Reply-To: <250803@nixpkgs.nixlore.dev>
+References: <250803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250697#issuecomment-1837019980
-X-GitHub-Login: aspauldingcode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250803#pullrequestreview-1768747044
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What do you mean with "gone"?
+Approved.
 
-Well it was gone that day. It's definitely back.. weird. Both devices couldn't install. Meaning, my mac, and also my pc wouldn't install it, and on the nixpkgs search there was only two tabs, the normal tab and the unstable tab, and now there are three so maybe it was an update or something with nixpkgs. I've been thinking about it and I came to the conclusion I have no idea what the problem was. 
-But I can install it today.
+Result of `nixpkgs-review pr 250803` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  9 packages built:
+
+- ark-pixel-font
+- python311Packages.bdffont
+- python311Packages.bdffont.dist
+- python311Packages.character-encoding-utils
+- python311Packages.character-encoding-utils.dist
+- python311Packages.pixel-font-builder
+- python311Packages.pixel-font-builder.dist
+- python311Packages.unidata-blocks
+- python311Packages.unidata-blocks.dist
+
+- [x] package path fits guidelines
+- [x] package name fits guidelines
+- [x] package version fits guidelines
+- [x] package builds on x86_64-linux
+- [x] executables tested on x86_64-linux
+- [x] `meta.description` is set and fits guidelines
+- [x] `meta.license` fits upstream license
+- [x] `meta.platforms` is set
+- [x] `meta.maintainers` is set
+- [x] build time only dependencies are declared in `nativeBuildInputs`
+- [x] source is fetched using the appropriate function
+- [x] the list of `phases` is not overridden
+- [x] when a phase (like `installPhase`) is overridden it starts with `runHook preInstall` and ends with `runHook postInstall`.
+- [x] patches have a comment describing either the upstream URL or a reason why the patch wasn't upstreamed
+- [x] patches that are remotely available are fetched rather than vendored
+
+Reviewed-by: pbsds <pbsds@users.noreply.github.com>
