@@ -1,15 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "x418" <x418@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `aseprite-unfree` breaks Gnome thumbnail generation for images
-Date: Sun, 03 Dec 2023 00:27:44 +0000
-Message-ID: <242540.c1837291640@nixpkgs.nixlore.dev>
-In-Reply-To: <242540@nixpkgs.nixlore.dev>
-References: <242540@nixpkgs.nixlore.dev>
+Subject: Re: bluetooth low energy devices stopped working on newer linux kernels (6.4)
+Date: Wed, 06 Dec 2023 10:35:17 +0000
+Message-ID: <242313.c1842610099@nixpkgs.nixlore.dev>
+In-Reply-To: <242313@nixpkgs.nixlore.dev>
+References: <242313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242540#issuecomment-1837291640
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242313#issuecomment-1842610099
+X-GitHub-Login: x418
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems that Nautilus support for thumbnailers is incompatible with NixOS choice of not providing binaries in `/usr`. I'm OK with removing Aseprite thumbnailer until there is a better fix for Nautilus (`rm -rf $out/share/thumbnailers` in aseprite's `postInstall`).
+Thanks for the tip @MangoIV. I also use a Keyboard with ZMK (Kinesis Adv360) on NixOS (kernel 6.6.3) and can chime in and say that the fix https://github.com/zmkfirmware/zmk/issues/1487#issuecomment-1836675169 worked for me. I can finally use the Adv360 via Bluetooth. (I also had to use bluetuith to actually pair the Keyboard if that  helps as bluetoothctl didn't work)
