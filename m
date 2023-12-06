@@ -1,15 +1,19 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "permahorse" <permahorse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: A strategy for evolving the `pkgs/by-name` CI checks
-Date: Wed, 06 Dec 2023 02:31:34 +0000
-Message-ID: <256788.c1841986604@nixpkgs.nixlore.dev>
-In-Reply-To: <256788@nixpkgs.nixlore.dev>
-References: <256788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] houdini: improve packaging
+Date: Wed, 06 Dec 2023 14:17:57 +0000
+Message-ID: <256685.rc1417399443@nixpkgs.nixlore.dev>
+In-Reply-To: <256685.rc1416551872@nixpkgs.nixlore.dev>
+References: <256685@nixpkgs.nixlore.dev> <256685.rc1416551872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256788#issuecomment-1841986604
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256685#discussion_r1417399443
+X-GitHub-Login: permahorse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I now opened https://github.com/NixOS/nixpkgs/pull/272395 where I use the approach from https://github.com/NixOS/nixpkgs/issues/256788#issuecomment-1762216902. The changes from https://github.com/NixOS/nixpkgs/pull/261939 made this fairly straightforward :)
+> diff --git a/pkgs/applications/misc/houdini/runtime-build.nix b/pkgs/applications/misc/houdini/runtime-build.nix
+> @@ -0,0 +1,35 @@
+> +{ lib, stdenv, requireFile, bc, version, src, eulaDate ? "2021-10-13"}:
+
+done
