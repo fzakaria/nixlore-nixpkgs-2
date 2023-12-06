@@ -1,17 +1,21 @@
-From: "Katherine1" <Katherine1@users.noreply.github.com>
+From: "fervulp" <fervulp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nixos 22.05 GUI installer's manual partition creation is ... broken
-Date: Thu, 13 Jul 2023 21:22:30 +0000
-Message-ID: <175608.c1634939754@nixpkgs.nixlore.dev>
-In-Reply-To: <175608@nixpkgs.nixlore.dev>
-References: <175608@nixpkgs.nixlore.dev>
+Subject: Re: vmware segmentation fault
+Date: Wed, 06 Dec 2023 18:24:24 +0000
+Message-ID: <175570.c1843443400@nixpkgs.nixlore.dev>
+In-Reply-To: <175570@nixpkgs.nixlore.dev>
+References: <175570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175608#issuecomment-1634939754
-X-GitHub-Login: Katherine1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175570#issuecomment-1843443400
+X-GitHub-Login: fervulp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update based on 23.05:
+> vmware-workstation не может быть установлен как отдельный пакет из-за жестко закодированных путей, попробуйте параметр [virtualisation.vmware.host.enable](https://search.nixos.org/options?channel=22.05&from=0&size=50&sort=relevance&type=packages&query=vmware)
+> 
+> lddtree отобразил 5 отсутствующих библиотек для меня тоже, ldd работал нормально и отображал все они правильно скомпонованными, что-то, вероятно, не так с lddtree
+> 
+> P.S. вылетает из-за проверки пути, можно проверить с помощью `vmware-zenity``/etc/vmware``strace`
 
-It appears this is still an issue, and it is not tied to LUKS. I have found that attempting to use the manual partition option to create an LVM partition and then set up a Volume Group on it causes a crash regardless of if the LVM partition is encrypted or not.
+I use Fedora 39, `virtualisation.vmware.host.enable` doen't help me.
