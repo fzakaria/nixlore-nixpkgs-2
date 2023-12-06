@@ -1,27 +1,18 @@
-From: "onemoresuza" <onemoresuza@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rblake3sum: init at 0.4.0
-Date: Wed, 06 Dec 2023 21:11:12 +0000
-Message-ID: <259337.rc1417982412@nixpkgs.nixlore.dev>
-In-Reply-To: <259337.rc1415776464@nixpkgs.nixlore.dev>
-References: <259337@nixpkgs.nixlore.dev> <259337.rc1415776464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Intellij overhaul
+Date: Wed, 06 Dec 2023 23:03:24 +0000
+Message-ID: <259373.c1843828101@nixpkgs.nixlore.dev>
+In-Reply-To: <259373@nixpkgs.nixlore.dev>
+References: <259373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259337#discussion_r1417982412
-X-GitHub-Login: onemoresuza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259373#issuecomment-1843828101
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/rblake3sum/default.nix b/pkgs/tools/security/rblake3sum/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +
-> +  buildInputs = lib.optionals stdenv.isDarwin [ Security ];
-> +
-> +  meta = with lib; {
-> +    description = "A recursive blake3 digest (hash) of a file-system path";
-> +    homepage = "https://github.com/rustshop/rblake3sum";
-> +    license = [ licenses.mit ];
-> +    maintainers = with maintainers; [ dpc ];
+> would you be able to check if this works on aarch64? If you're busy/don't want to, that's cool, just let me know so I can setup stuff with boot.binfmt and work on it myself.
 
-Do you mean this suggestion? If so, no: It was made before `meta.mainProgram` was added; it was just to add it.
+you can also open a pr adding your self to https://github.com/nix-community/infra/blob/master/docs/community-builder.md
+feel free to ping me in cc ^^
