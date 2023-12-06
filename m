@@ -1,17 +1,27 @@
 From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] flake: fix `lib.trivial.version` when used from a flake
-Date: Wed, 06 Dec 2023 16:50:25 +0000
-Message-ID: <257100.r1768110727@nixpkgs.nixlore.dev>
-In-Reply-To: <257100@nixpkgs.nixlore.dev>
-References: <257100@nixpkgs.nixlore.dev>
+Date: Wed, 06 Dec 2023 16:53:29 +0000
+Message-ID: <257100.rc1417661827@nixpkgs.nixlore.dev>
+In-Reply-To: <257100.rc1376768427@nixpkgs.nixlore.dev>
+References: <257100@nixpkgs.nixlore.dev> <257100.rc1376768427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257100#pullrequestreview-1768110727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257100#discussion_r1417661827
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/lib/__flake-version-info.nix b/lib/__flake-version-info.nix
+> @@ -0,0 +1,17 @@
+> [...]
+> +self: # from the flake
+> +
+> +finalLib: prevLib: # lib overlay
+> +
+> +{
+> +  trivial = prevLib.trivial // {
+> +    versionSuffix =
+> +      ".${finalLib.substring 0 8 (self.lastModifiedDate or self.lastModified or "19700101")}.${self.shortRev or "dirty"}";
 
-Reviewed-by: lheckemann <lheckemann@users.noreply.github.com>
+That already doesn't specify what the suffix contains, right? And this change doesn't remove that documentation, so I think it's fine as is?
