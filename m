@@ -1,39 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] fmtoy: Update, init split-off projects
-Date: Wed, 06 Dec 2023 23:48:39 +0000
-Message-ID: <246771.c1843870345@nixpkgs.nixlore.dev>
+Date: Wed, 06 Dec 2023 23:48:48 +0000
+Message-ID: <246771.merged.1701906528@nixpkgs.nixlore.dev>
 In-Reply-To: <246771@nixpkgs.nixlore.dev>
 References: <246771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246771#issuecomment-1843870345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246771
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 246771` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- fmtoy
-- libfmvoice
-- vgm2x
-
-- [x] package path fits guidelines
-- [x] package name fits guidelines
-- [x] package version fits guidelines
-- [x] package builds on x86_64-linux
-- [x] executables tested on x86_64-linux
-- [x] `meta.description` is set and fits guidelines
-- [x] `meta.license` fits upstream license
-- [x] `meta.platforms` is set
-- [x] `meta.maintainers` is set
-- [x] build time only dependencies are declared in `nativeBuildInputs`
-- [x] source is fetched using the appropriate function
-- [x] the list of `phases` is not overridden
-- [x] when a phase (like `installPhase`) is overridden it starts with `runHook preInstall` and ends with `runHook postInstall`.
-- [x] patches have a comment describing either the upstream URL or a reason why the patch wasn't upstreamed
-- [x] patches that are remotely available are fetched rather than vendored
-
-LGTM, thanks!
+Merged into master as 747224bf39576965deed4ec55b255e146815bcc2.
