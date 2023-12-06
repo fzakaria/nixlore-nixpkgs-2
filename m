@@ -1,27 +1,15 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maccy: init at 0.28.0
-Date: Mon, 20 Nov 2023 23:21:53 +0000
-Message-ID: <242038.rc1399859753@nixpkgs.nixlore.dev>
-In-Reply-To: <242038.rc1390788583@nixpkgs.nixlore.dev>
-References: <242038@nixpkgs.nixlore.dev> <242038.rc1390788583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cudaPackages: add jetson support
+Date: Wed, 06 Dec 2023 11:59:49 +0000
+Message-ID: <242050.c1842731856@nixpkgs.nixlore.dev>
+In-Reply-To: <242050@nixpkgs.nixlore.dev>
+References: <242050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242038#discussion_r1399859753
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242050#issuecomment-1842731856
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/maccy/package.nix b/pkgs/by-name/ma/maccy/package.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +    mkdir -p $out/Applications
-> +    unzip -d $out/Applications $src
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "macOS clipboard manager";
-
-:+1:
+Superseded by https://github.com/NixOS/nixpkgs/pull/256324/
