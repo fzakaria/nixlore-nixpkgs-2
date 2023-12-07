@@ -1,13 +1,13 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos:nixos-rebuild: allow switching to a specific generation number
-Date: Wed, 06 Dec 2023 06:59:34 +0000
-Message-ID: <105910.rc1416758581@nixpkgs.nixlore.dev>
+Date: Thu, 07 Dec 2023 14:57:49 +0000
+Message-ID: <105910.rc1419098334@nixpkgs.nixlore.dev>
 In-Reply-To: <105910.rc1414586478@nixpkgs.nixlore.dev>
 References: <105910@nixpkgs.nixlore.dev> <105910.rc1414586478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105910#discussion_r1416758581
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105910#discussion_r1419098334
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,14 @@ Content-Transfer-Encoding: 8bit
 > +            log "Must provide a generation number"
 > +            log "Usage: \`$(basename "$0") ${action:-switch} --generation <NUMBER>'"
 
-well the script (re)executes itself https://github.com/NixOS/nixpkgs/blob/1860f2ab371659d417f30e9f32e242c6ce5928a5/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh#L405C68-L405C75, so maybe that is why it starts building?
+> If we just wanted to activate the generation and don't care about the action I guess we could also just run `/nix/var/nix/profiles/system-$generation-link/activate`...
+
+Yes, this is basically what I wanted to do.
+
+> Did I misunderstand you or do you have a reproduction by any chance?
+
+I think this is what I did, yes.
+
+> well the script (re)executes itself
+
+I am usually passing --fast to it.
