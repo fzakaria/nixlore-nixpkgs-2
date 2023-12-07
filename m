@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] fmtoy: Update, init split-off projects
-Date: Wed, 06 Dec 2023 23:48:48 +0000
-Message-ID: <246771.merged.1701906528@nixpkgs.nixlore.dev>
-In-Reply-To: <246771@nixpkgs.nixlore.dev>
-References: <246771@nixpkgs.nixlore.dev>
+Subject: Re: maturinBuildHook assumes target path
+Date: Thu, 07 Dec 2023 15:18:14 +0000
+Message-ID: <246882.c1845535207@nixpkgs.nixlore.dev>
+In-Reply-To: <246882@nixpkgs.nixlore.dev>
+References: <246882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246771
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246882#issuecomment-1845535207
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 747224bf39576965deed4ec55b255e146815bcc2.
+With #272661 the `cargoRoot` will be taken into account, when moving the wheel into the dist directory.
