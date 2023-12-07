@@ -1,13 +1,13 @@
-From: "dblsaiko" <dblsaiko@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/krb5: cleanup, fix and RFC42-ify
-Date: Wed, 06 Dec 2023 15:30:12 +0000
-Message-ID: <243169.rc1417515055@nixpkgs.nixlore.dev>
-In-Reply-To: <243169.rc1417192907@nixpkgs.nixlore.dev>
-References: <243169@nixpkgs.nixlore.dev> <243169.rc1417192907@nixpkgs.nixlore.dev>
+Date: Thu, 07 Dec 2023 00:04:10 +0000
+Message-ID: <243169.rc1418143240@nixpkgs.nixlore.dev>
+In-Reply-To: <243169.rc1417187260@nixpkgs.nixlore.dev>
+References: <243169@nixpkgs.nixlore.dev> <243169.rc1417187260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243169#discussion_r1417515055
-X-GitHub-Login: dblsaiko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243169#discussion_r1418143240
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,153 @@
 > [...]
 > +
-> +            logging = {
-> +              kdc = "SYSLOG:NOTICE";
-> +              admin_server = "SYSLOG:NOTICE";
-> +              default = "SYSLOG:NOTICE";
-> +            };
-> +          }
+> +      extraConfig = mkOption {
+> +        type = lines;
+> +        default = "";
+> +        example = ''
+> +          includedir /etc/krb5.conf.d
 > +        '';
+> +        description = mdDoc ''
 
-Ah cool, I thought example couldn't be an attrset for some reason.
+Makes sense, I just confused myself seeing the `mkBefore`. Maybe you could add a comment there below the existing one, that describes the intention rather than the priority details? I don't think it's trivial to figure out at a first glance.
