@@ -1,27 +1,25 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "aij" <aij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] flake: fix `lib.trivial.version` when used from a flake
-Date: Wed, 06 Dec 2023 16:53:29 +0000
-Message-ID: <257100.rc1417661827@nixpkgs.nixlore.dev>
-In-Reply-To: <257100.rc1376768427@nixpkgs.nixlore.dev>
-References: <257100@nixpkgs.nixlore.dev> <257100.rc1376768427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/clevis: init & support for zfs, bcachefs and luks
+Date: Thu, 07 Dec 2023 00:29:05 +0000
+Message-ID: <257525.rc1418156665@nixpkgs.nixlore.dev>
+In-Reply-To: <257525.rc1413859933@nixpkgs.nixlore.dev>
+References: <257525@nixpkgs.nixlore.dev> <257525.rc1413859933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257100#discussion_r1417661827
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257525#discussion_r1418156665
+X-GitHub-Login: aij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/__flake-version-info.nix b/lib/__flake-version-info.nix
-> @@ -0,0 +1,17 @@
-> [...]
-> +self: # from the flake
+> diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
+> @@ -623,6 +629,9 @@ in
+>                fi
+>                poolImported "${pool}" || poolImport "${pool}"  # Try one last time, e.g. to import a degraded pool.
+>              fi
 > +
-> +finalLib: prevLib: # lib overlay
-> +
-> +{
-> +  trivial = prevLib.trivial // {
-> +    versionSuffix =
-> +      ".${finalLib.substring 0 8 (self.lastModifiedDate or self.lastModified or "19700101")}.${self.shortRev or "dirty"}";
+> +            ${concatMapStringsSep "\n" (elem: "clevis decrypt < /etc/clevis/${elem}.jwe | zfs load-key ${elem}") (filter (p: (elemAt (splitString "/" p) 0) == pool) clevisDatasets)}
 
-That already doesn't specify what the suffix contains, right? And this change doesn't remove that documentation, so I think it's fine as is?
+Sorry about the delay. FWIW, I had nothing clevis related in my configs.
+
+Fix looks good. Thanks!
