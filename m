@@ -1,31 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "anibali" <anibali@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jack-passthrough: init at 2021-9-25
-Date: Wed, 06 Dec 2023 23:06:29 +0000
-Message-ID: <250991.rc1418083997@nixpkgs.nixlore.dev>
-In-Reply-To: <250991.patch.576f53928018@nixpkgs.nixlore.dev>
-References: <250991@nixpkgs.nixlore.dev> <250991.patch.576f53928018@nixpkgs.nixlore.dev>
+Subject: Re: Intellij IDEA: broken git pull/push through ssh due to `GLIBC_ABI_DT_RELR' not found
+Date: Thu, 07 Dec 2023 00:42:35 +0000
+Message-ID: <250938.c1843947238@nixpkgs.nixlore.dev>
+In-Reply-To: <250938@nixpkgs.nixlore.dev>
+References: <250938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250991#discussion_r1418083997
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250938#issuecomment-1843947238
+X-GitHub-Login: anibali
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/jack-passthrough/default.nix b/pkgs/applications/audio/jack-passthrough/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +    longDescription = ''
-> +      Creates a JACK passthrough client with an arbitrary name and number of
-> +      ports. Common uses include tricking stubborn applications into creating
-> +      more ports than they normally would or to prevent them from
-> +      auto-connecting to certain things.
-> +    '';
-> +    # license unknown: https://github.com/guysherman/jack-passthrough/issues/2
-> +    license = licenses.gpl2;
-
-```suggestion
-    license = licenses.unfree;
-```
-
-Software is by default unfree, unless explicitly stated otherwise
+I'm experiencing the same issue with `jetbrains.pycharm-community` at version 2023.2.3. I'm a complete beginner when it comes to Nix, but it seems like `git` is breaking isolation by finding the system SSH client. I can see that `openssh` is not installed in `/nix/store`, so system `ssh` is the only option.
