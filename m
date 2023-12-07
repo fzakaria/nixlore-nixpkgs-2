@@ -1,30 +1,23 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] vcpkg: init at 2023.10.19
-Date: Thu, 07 Dec 2023 08:06:24 +0000
-Message-ID: <251465.rc1418534274@nixpkgs.nixlore.dev>
-In-Reply-To: <251465.patch.673432ef6ea1@nixpkgs.nixlore.dev>
-References: <251465@nixpkgs.nixlore.dev> <251465.patch.673432ef6ea1@nixpkgs.nixlore.dev>
+Date: Thu, 07 Dec 2023 08:12:05 +0000
+Message-ID: <251465.r1769439952@nixpkgs.nixlore.dev>
+In-Reply-To: <251465@nixpkgs.nixlore.dev>
+References: <251465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251465#discussion_r1418534274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251465#pullrequestreview-1769439952
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vc/vcpkg-tool/package.nix b/pkgs/by-name/vc/vcpkg-tool/package.nix
-> @@ -0,0 +1,72 @@
-> [...]
-> +, gzip
-> +, makeWrapper
-> +, meson
-> +, ninja
-> +, openssh
-> +, python3
-> +, zip
-> +, zstd
+Result of `nixpkgs-review pr 251465` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-, zstd
-, extraRuntimeDeps ? []
-```
+  3 packages built:
+
+- cmakerc
+- vcpkg
+- vcpkg-tool
+
+LGTM, just some nits
