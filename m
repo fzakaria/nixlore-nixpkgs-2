@@ -1,19 +1,15 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: krita crashing with "No GSettings schemas are installed on the system"
-Date: Sat, 25 Nov 2023 22:51:44 +0000
-Message-ID: <201498.c1826436675@nixpkgs.nixlore.dev>
-In-Reply-To: <201498@nixpkgs.nixlore.dev>
-References: <201498@nixpkgs.nixlore.dev>
+Subject: Re: compass fails when executed
+Date: Thu, 07 Dec 2023 09:07:36 +0000
+Message-ID: <201322.closed.1701940056@nixpkgs.nixlore.dev>
+In-Reply-To: <201322@nixpkgs.nixlore.dev>
+References: <201322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201498#issuecomment-1826436675
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201322
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello @muni-corn :wave: 
-
-Are you still able to reproduce this issue? If not, would you be able to close this issue?
-
-(I'm going through stale issues to see what can be resolved. If you still experience this issue then don't mind me).
+Closed.
