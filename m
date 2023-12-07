@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fonttools: remove interpolatable feature from tests
-Date: Tue, 05 Dec 2023 20:40:15 +0000
-Message-ID: <257876.c1841578713@nixpkgs.nixlore.dev>
-In-Reply-To: <257876@nixpkgs.nixlore.dev>
-References: <257876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.netaddr: 0.8.0 -> 0.9.0
+Date: Thu, 07 Dec 2023 05:59:01 +0000
+Message-ID: <257703.c1844635929@nixpkgs.nixlore.dev>
+In-Reply-To: <257703@nixpkgs.nixlore.dev>
+References: <257703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257876#issuecomment-1841578713
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257703#issuecomment-1844635929
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, correct :) just did that
+Part of #271586
