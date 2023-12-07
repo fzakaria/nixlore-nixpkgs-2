@@ -1,25 +1,15 @@
-From: "aij" <aij@users.noreply.github.com>
+From: "bryango" <bryango@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/clevis: init & support for zfs, bcachefs and luks
-Date: Thu, 07 Dec 2023 00:29:05 +0000
-Message-ID: <257525.rc1418156665@nixpkgs.nixlore.dev>
-In-Reply-To: <257525.rc1413859933@nixpkgs.nixlore.dev>
-References: <257525@nixpkgs.nixlore.dev> <257525.rc1413859933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/top-level: improve replaceRuntimeDependencies
+Date: Thu, 07 Dec 2023 14:48:23 +0000
+Message-ID: <257234.c1845476769@nixpkgs.nixlore.dev>
+In-Reply-To: <257234@nixpkgs.nixlore.dev>
+References: <257234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257525#discussion_r1418156665
-X-GitHub-Login: aij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257234#issuecomment-1845476769
+X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
-> @@ -623,6 +629,9 @@ in
->                fi
->                poolImported "${pool}" || poolImport "${pool}"  # Try one last time, e.g. to import a degraded pool.
->              fi
-> +
-> +            ${concatMapStringsSep "\n" (elem: "clevis decrypt < /etc/clevis/${elem}.jwe | zfs load-key ${elem}") (filter (p: (elemAt (splitString "/" p) 0) == pool) clevisDatasets)}
-
-Sorry about the delay. FWIW, I had nothing clevis related in my configs.
-
-Fix looks good. Thanks!
+This is awesome! I don't know whether it is impolite to ping people, but maybe @ncfavier would be interested in taking a look?
