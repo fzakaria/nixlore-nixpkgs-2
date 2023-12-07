@@ -1,12 +1,12 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lttoolbox: init at 3.7.1
-Date: Thu, 07 Dec 2023 06:32:54 +0000
-Message-ID: <203480.rc1418454776@nixpkgs.nixlore.dev>
-In-Reply-To: <203480.patch.eee42c636ed3@nixpkgs.nixlore.dev>
-References: <203480@nixpkgs.nixlore.dev> <203480.patch.eee42c636ed3@nixpkgs.nixlore.dev>
+Date: Thu, 07 Dec 2023 06:33:19 +0000
+Message-ID: <203480.rc1418455030@nixpkgs.nixlore.dev>
+In-Reply-To: <203480.rc1418454776@nixpkgs.nixlore.dev>
+References: <203480@nixpkgs.nixlore.dev> <203480.rc1418454776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203480#discussion_r1418454776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203480#discussion_r1418455030
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    pkgs.libxml2.dev
 > +    pkgs.icu
 
-```suggestion
-    libxml2
-    libxml2.dev
-    icu
-```
+`libxml2.dev` should get included automatically, try without it.
