@@ -1,15 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_17: init
-Date: Thu, 07 Dec 2023 02:21:05 +0000
-Message-ID: <258614.c1844098735@nixpkgs.nixlore.dev>
-In-Reply-To: <258614@nixpkgs.nixlore.dev>
-References: <258614@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_mozillavpn:_2.16.1_=E2=86=92_2.19.0?=
+Date: Thu, 07 Dec 2023 02:50:18 +0000
+Message-ID: <258960.c1844131714@nixpkgs.nixlore.dev>
+In-Reply-To: <258960@nixpkgs.nixlore.dev>
+References: <258960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258614#issuecomment-1844098735
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258960#issuecomment-1844131714
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wegank I can boot into macOS on my MBP instead of NixOS and test it on aarch64-darwin. I don't have x86_64-darwin though.
+Is the version bump required for the package to work with the upstream service?
