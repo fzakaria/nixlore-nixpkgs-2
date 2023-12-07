@@ -1,18 +1,25 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Intellij overhaul
-Date: Wed, 06 Dec 2023 23:03:24 +0000
-Message-ID: <259373.c1843828101@nixpkgs.nixlore.dev>
-In-Reply-To: <259373@nixpkgs.nixlore.dev>
-References: <259373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rblake3sum: init at 0.4.0
+Date: Thu, 07 Dec 2023 02:52:50 +0000
+Message-ID: <259337.r1769029686@nixpkgs.nixlore.dev>
+In-Reply-To: <259337@nixpkgs.nixlore.dev>
+References: <259337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259373#issuecomment-1843828101
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259337#pullrequestreview-1769029686
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> would you be able to check if this works on aarch64? If you're busy/don't want to, that's cool, just let me know so I can setup stuff with boot.binfmt and work on it myself.
+Approved.
 
-you can also open a pr adding your self to https://github.com/nix-community/infra/blob/master/docs/community-builder.md
-feel free to ping me in cc ^^
+Result of `nixpkgs-review pr 259337` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- rblake3sum
+
+Seems to work as intended, LGTM. Thanks!
+
+Reviewed-by: pbsds <pbsds@users.noreply.github.com>
