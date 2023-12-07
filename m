@@ -1,15 +1,21 @@
-From: "Cloudef" <Cloudef@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: localstack fails at runtime because of read-only filesystem (nix store)
-Date: Tue, 05 Dec 2023 08:26:51 +0000
-Message-ID: <245591.c1840249647@nixpkgs.nixlore.dev>
-In-Reply-To: <245591@nixpkgs.nixlore.dev>
-References: <245591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lomiri.lomiri-app-launch: init at 0.1.8
+Date: Thu, 07 Dec 2023 01:22:45 +0000
+Message-ID: <245803.c1843979770@nixpkgs.nixlore.dev>
+In-Reply-To: <245803@nixpkgs.nixlore.dev>
+References: <245803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245591#issuecomment-1840249647
-X-GitHub-Login: Cloudef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245803#issuecomment-1843979770
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It might make sense to package localstack with runtime instead of the light localstack that needs docker.
+Result of `nixpkgs-review pr 245803` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- lomiri.lomiri-app-launch
+- lomiri.lomiri-app-launch.dev
+- lomiri.lomiri-app-launch.doc
