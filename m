@@ -1,19 +1,17 @@
 From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] cudaPackages: support multiple platforms
-Date: Thu, 07 Dec 2023 20:06:36 +0000
-Message-ID: <256324.rc1419548443@nixpkgs.nixlore.dev>
-In-Reply-To: <256324.rc1419523855@nixpkgs.nixlore.dev>
-References: <256324@nixpkgs.nixlore.dev> <256324.rc1419523855@nixpkgs.nixlore.dev>
+Date: Thu, 07 Dec 2023 20:14:15 +0000
+Message-ID: <256324.c1846043384@nixpkgs.nixlore.dev>
+In-Reply-To: <256324@nixpkgs.nixlore.dev>
+References: <256324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256324#discussion_r1419548443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256324#issuecomment-1846043384
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/auto-patchelf.sh b/pkgs/build-support/setup-hooks/auto-patchelf.sh
+> cudnn_7_6
 
-I've decided to revert the change here to minimize work I need to do to get this merged.
-
-Tracking `autoPatchelf` in #272752.
+It's CAFFE -- it doesn't have any maintainers and hasn't been updated in about six years https://github.com/BVLC/caffe.
