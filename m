@@ -1,16 +1,19 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/tests/installer: test /boot on ZFS
-Date: Thu, 07 Dec 2023 13:24:05 +0000
-Message-ID: <223412.c1845338463@nixpkgs.nixlore.dev>
+Date: Thu, 07 Dec 2023 18:52:06 +0000
+Message-ID: <223412.r1770842594@nixpkgs.nixlore.dev>
 In-Reply-To: <223412@nixpkgs.nixlore.dev>
 References: <223412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223412#issuecomment-1845338463
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223412#pullrequestreview-1770842594
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @misuzu @ElvishJerricco and @RaitoBezarius
-cc @Mic92 since you wrote https://github.com/NixOS/nixpkgs/pull/262982#discussion_r1370012618.
+Approved.
+
+An interesting choice of FS combinations, but I suppose it's fine. Both tests passed for me.
+
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>
