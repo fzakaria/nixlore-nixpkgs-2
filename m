@@ -1,27 +1,19 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] cudaPackages: support multiple platforms
-Date: Thu, 07 Dec 2023 19:28:48 +0000
-Message-ID: <256324.rc1419510295@nixpkgs.nixlore.dev>
-In-Reply-To: <256324.rc1418050984@nixpkgs.nixlore.dev>
-References: <256324@nixpkgs.nixlore.dev> <256324.rc1418050984@nixpkgs.nixlore.dev>
+Date: Thu, 07 Dec 2023 19:41:05 +0000
+Message-ID: <256324.rc1419523855@nixpkgs.nixlore.dev>
+In-Reply-To: <256324@nixpkgs.nixlore.dev>
+References: <256324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256324#discussion_r1419510295
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256324#discussion_r1419523855
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/cuda-modules/generic-builders/manifest.nix b/pkgs/development/cuda-modules/generic-builders/manifest.nix
-> @@ -0,0 +1,249 @@
-> [...]
-> +      '';
-> +
-> +    # libcuda needs to be resolved during runtime
-> +    # NOTE: Due to the use of __structuredAttrs, we can't use a list for autoPatchelfIgnoreMissingDeps, since it
-> +    # will take only the first value. Instead, we produce a string with the values separated by spaces.
-> +    # Using the `env` attribute ensures that the value is representable as one of the primitives allowed by
-> +    # bash's environment variables.
-> +    env.autoPatchelfIgnoreMissingDeps = "libcuda.so libcuda.so.*";
+> diff --git a/pkgs/build-support/setup-hooks/auto-patchelf.sh b/pkgs/build-support/setup-hooks/auto-patchelf.sh
 
-Fixed autoPatchelf in 50edbc383837eed4d323d7cc0a9706072636ae1a
+As we've noticed in the matrix chat, an autopatchelf change very likely is something that has to go through staging. What we could do now is either revert the `env` hack, _or_ reimplement this very same logic in the generic-builders! Specifically, we can hook into preFixup, read the json, and populate the variables expected by the autoPatchelfHook.
+
+The actual autoPatchelfHook change would just go into its own PR and we'll still merge into master
