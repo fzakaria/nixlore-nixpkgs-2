@@ -1,17 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libsForQt5.qttools: Add option for building qdoc
-Date: Thu, 07 Dec 2023 01:30:39 +0000
-Message-ID: <245379.r1768941747@nixpkgs.nixlore.dev>
-In-Reply-To: <245379@nixpkgs.nixlore.dev>
-References: <245379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] keyd: 2.4.2 -> 2.4.3
+Date: Fri, 08 Dec 2023 07:56:38 +0000
+Message-ID: <245327.c1846722801@nixpkgs.nixlore.dev>
+In-Reply-To: <245327@nixpkgs.nixlore.dev>
+References: <245327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245379#pullrequestreview-1768941747
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245327#issuecomment-1846722801
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: pbsds <pbsds@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1291
