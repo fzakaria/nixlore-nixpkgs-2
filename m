@@ -1,15 +1,40 @@
-From: "nixdrin" <nixdrin@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gtimelog: unstable-2020-05-16 -> unstable-2023-10-05 & cleanup
-Date: Fri, 08 Dec 2023 14:27:45 +0000
-Message-ID: <259395.c1847276727@nixpkgs.nixlore.dev>
-In-Reply-To: <259395@nixpkgs.nixlore.dev>
-References: <259395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lomiri.lomiri-settings-components: init at 1.1.0
+Date: Fri, 08 Dec 2023 18:55:02 +0000
+Message-ID: <259238.r1772988971@nixpkgs.nixlore.dev>
+In-Reply-To: <259238@nixpkgs.nixlore.dev>
+References: <259238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259395#issuecomment-1847276727
-X-GitHub-Login: nixdrin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259238#pullrequestreview-1772988971
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed another trivial conflict, this time in `gtimelog/default.nix`. I kept the `format = "setuptools";` line that was added in 02dab4ab5ce6cc7a03736f3937650a161f5b3ae4. No other changes.
+Approved.
+
+Result of `nixpkgs-review pr 259238` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- lomiri.lomiri-settings-components
+
+- [x] package path fits guidelines
+- [x] package name fits guidelines
+- [x] package version fits guidelines
+- [x] package builds on x86_&4-linux
+- [ ] executables tested on x86_&4-linux
+  - libraries only, but ldd likes them
+- [x] `meta.description` is set and fits guidelines
+- [x] `meta.license` fits upstream license
+- [x] `meta.platforms` is set
+- [x] `meta.maintainers` is set
+- [x] build time only dependencies are declared in `nativeBuildInputs`
+- [x] source is fetched using the appropriate function
+- [x] the list of `phases` is not overridden
+- [x] when a phase (like `installPhase`) is overridden it starts with `runHook preInstall` and ends with `runHook postInstall`.
+- [x] patches have a comment describing either the upstream URL or a reason why the patch wasn't upstreamed
+- [x] patches that are remotely available are fetched rather than vendored
+
+Reviewed-by: pbsds <pbsds@users.noreply.github.com>
