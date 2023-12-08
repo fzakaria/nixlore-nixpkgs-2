@@ -1,15 +1,25 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "bb010g" <bb010g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Emacs lsp-mode broken on nixos-unstable
-Date: Tue, 05 Dec 2023 21:10:59 +0000
-Message-ID: <116354.closed.1701810659@nixpkgs.nixlore.dev>
-In-Reply-To: <116354@nixpkgs.nixlore.dev>
-References: <116354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Pop, object system with multiple-inheritance for nix
+Date: Fri, 08 Dec 2023 01:36:10 +0000
+Message-ID: <116275.c1846422122@nixpkgs.nixlore.dev>
+In-Reply-To: <116275@nixpkgs.nixlore.dev>
+References: <116275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116354
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116275#issuecomment-1846422122
+X-GitHub-Login: bb010g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+> Also, if I want to write a robust transformer function for package POPs that can be relied upon to transform the package object before the transformations of `stdenv.mkDerivation` but after any interface-affecting transformations, such as those by `mkPythonDerivation` (e.g. consider that `mkPythonDerivation` defaults `.doInstallCheck` to `true` and my transformations here want to act on that computed data, not see the raw undefaulted value of `.doInstallCheck`), i.e. can be relied upon to be sorted after interface-affecting protos but before `stdenv.mkDerivation`'s protos in computed inheritance lists, how would I go about that?
+
+Reading through [the “Prototypes: Object Orientation, Functionally” paper](<https://github.com/metareflection/poof>), it says that the C3 Linearization algorithm used for sorting the inheritance DAG into an inheritance list «ensures that the precedence list of an object always contains as ordered sub-lists (though not necessarily with consecutive elements) the precedence list of each of the object’s super-objects, as well as the list of direct supers» and that «It also favors direct supers appearing as early as possible in the precedence list». I believe my concern here is that, if a package POP object has a prototype of `mkPythonDerivation`, where the prototype `mkPythonDerivation` has the prototype in its `stdenv.mkDerivation` supers (i.e. as a direct super), and I extend that package POP object with a prototype *P* that has `stdenv.mkDerivation` as a direct super, I cannot guarantee that the resulting, extended POP object will use a computed precedence list in which `mkPythonDerivation` occurs after *P*.
+
+In a sense, I want to automatically introduce a new, possibly virtual node to the inheritance DAG, one that represents the interface provided by the proto `stdenv.mkDerivation` and not necessarily `stdenv.mkDerivation` itself. The proto *P* has `stdenv.mkDerivation` as a direct super, and the proto\(\?\) interface\(`stdenv.mkDerivation`\) has the proto *P* as an (implicit?) super. The proto `mkPythonDerivation` has at least interface\(`stdenv.mkDerivation`\) as a direct super, and it has `stdenv.mkDerivation` as at least an indirect super, because it transforms the interface. Alternatively, the proto *P* expresses that it maintains the interface of its direct super `stdenv.mkDerivation`, and this is used to generate the implicit interface\(`stdenv.mkDerivation`\) DAG node that has *P* as a direct super. The proto `mkPythonDerivation` could then not express that it maintains the interface of its direct super `stdenv.mkDerivation`, and consequently would implicitly also have interface\(`stdenv.mkDerivation`\) as a direct super.
+
+I think the idea of (virtual) "interface" protos / inheritance DAG nodes are important, as both the protos `stdenv.mkDerivation` and `mkPythonDerivation` implement some Nixpkgs package derivation interface, and this interface possibly could be associated with a real proto (e.g. a fundamental package proto is the one that converts the `pname` & `version` attr pair into `name`). Actually, thinking about \(`pname`×`version`→`name`\) as a proto, wouldn't that be one that occurs *late* in the computed precedence list? It's (effectively) one of the final transformations on a package object before it's consumed by the Nix derivation machinery, and something you don't necessarily want to provide publicly in new interfaces. If that transformation applied *after* the transformations of `stdenv.mkDerivation`, we'd have a bit more formal of a guarantee that packages are using `.pname` and `.version` instead of `.name`. We can think of earlier prototypes as providing interfaces, and later prototypes as consuming them. For backwards compatibility, you want want to provide attr `.name` as a consistently updated result computed from (i.e. consuming) `.pname` and `.version`, but after a deprecation period `.name` could be moved to something that's not provided alongside `.pname` and `.version`. A fundamental proto early in the precedence list "provides" `.pname` and `.version` (even if just conceptually), and a different fundamental proto late in the precedence list consumes `.pname` and `.version` and provides `.name`. That latter proto could explicitly be providing data for, could advertise as a sub-proto, an interface-style proto for a native Nix derivation attrset.
+
+Unfortunately, C3 linearization only natively supports supers, so something would need to be figured out to support nodes advertising subs. Either a DAG where nodes map to both subs and supers would need to be converted into an equivalent DAG where nodes map to only supers, or a different algorithm would be required.
+
+If the patterns described here can be sanely handled without equipping protos with sub lists (in addition to their existing super lists), please let me know. Otherwise, I'd consider the subs issue a blocker for robust use of POP throughout Nixpkgs.
