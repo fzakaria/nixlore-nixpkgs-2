@@ -1,17 +1,17 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "justinas" <justinas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] contour: 0.3.1.200 -> 0.3.12.262
-Date: Mon, 04 Dec 2023 18:53:58 +0000
-Message-ID: <238711.c1839271658@nixpkgs.nixlore.dev>
-In-Reply-To: <238711@nixpkgs.nixlore.dev>
-References: <238711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miniupnpd-nftables: init at 2.3.3
+Date: Fri, 08 Dec 2023 12:11:40 +0000
+Message-ID: <239028.r1772217416@nixpkgs.nixlore.dev>
+In-Reply-To: <239028@nixpkgs.nixlore.dev>
+References: <239028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238711#issuecomment-1839271658
-X-GitHub-Login: moni-dz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239028#pullrequestreview-1772217416
+X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is it you I should ping for upcoming releases of Contour, or do you get notified already by Github? (0.4.0 should be released this year finally, too)
+Approved.
 
-Pings would be fine, I don't usually watch repositories because it gets unruly in my inbox.
+Reviewed-by: justinas <justinas@users.noreply.github.com>
