@@ -1,15 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] cudaPackages: support multiple platforms
-Date: Thu, 07 Dec 2023 22:51:42 +0000
-Message-ID: <256324.c1846229480@nixpkgs.nixlore.dev>
-In-Reply-To: <256324@nixpkgs.nixlore.dev>
-References: <256324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/28] GPU access in the sandbox
+Date: Fri, 08 Dec 2023 18:39:14 +0000
+Message-ID: <256230.c1847653537@nixpkgs.nixlore.dev>
+In-Reply-To: <256230@nixpkgs.nixlore.dev>
+References: <256230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256324#issuecomment-1846229480
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256230#issuecomment-1847653537
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport is tracked in #272784.
+Rebased on master (after the jetson PR), but I guess I still should verify if Ofborg is OK. I missed it the last time it reported any status other than merge conflict
