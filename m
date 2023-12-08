@@ -1,41 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/postgresql: take extraPlugins packageset from package option
-Date: Fri, 08 Dec 2023 13:58:59 +0000
-Message-ID: <257503.rc1420479606@nixpkgs.nixlore.dev>
-In-Reply-To: <257503.rc1416256713@nixpkgs.nixlore.dev>
-References: <257503@nixpkgs.nixlore.dev> <257503.rc1416256713@nixpkgs.nixlore.dev>
+Date: Fri, 08 Dec 2023 20:49:18 +0000
+Message-ID: <257503.rc1421015154@nixpkgs.nixlore.dev>
+In-Reply-To: <257503.patch.5322e1313e3c@nixpkgs.nixlore.dev>
+References: <257503@nixpkgs.nixlore.dev> <257503.patch.5322e1313e3c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257503#discussion_r1420479606
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257503#discussion_r1421015154
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
-> @@ -391,12 +391,11 @@ in
->        };
+> diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+> @@ -38,6 +38,9 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
 >  
->        extraPlugins = mkOption {
-> -        type = types.listOf types.path;
-> -        default = [];
-> -        example = literalExpression "with pkgs.postgresql_15.pkgs; [ postgis pg_repack ]";
-> +        type = with types; functionTo (listOf path);
+>  - Cinnamon has been updated to 6.0. Please beware that the [Wayland session](https://blog.linuxmint.com/?p=4591) is still experimental in this release.
+>  
+> +- `services.postgresql.extraPlugins` changed its type from a list of packages to a function that returns the former.
+> +  For example a config line like ``services.postgresql.extraPlugins = with pkgs.postgresql_11.pkgs; [ postgis ];`` would need to be changed to ``services.postgresql.extraPlugins = ps: with ps; [ postgis ];``;
+> +
 
-I tested this with the following diff and ran `nix-build -A nixosTests.postgis` which worked. Thanks!
+```suggestion
+- `services.postgresql.extraPlugins` changed its type from just a list of packages to also a function that returns such a list.
+  For example a config line like ``services.postgresql.extraPlugins = with pkgs.postgresql_11.pkgs; [ postgis ];`` is recommended to be changed to ``services.postgresql.extraPlugins = ps: with ps; [ postgis ];``;
 
-```diff
-diff --git a/nixos/tests/postgis.nix b/nixos/tests/postgis.nix
-index 09c738b938ba..4a621061e72a 100644
---- a/nixos/tests/postgis.nix
-+++ b/nixos/tests/postgis.nix
-@@ -12,7 +12,7 @@
-         services.postgresql = {
-             enable = true;
-             package = pkgs.postgresql;
--            extraPlugins = ps: with ps; [
-+            extraPlugins = with pkgs.postgresql.pkgs; [
-               postgis
-             ];
-         };
 ```
