@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lomiri.u1db-qt: init at 0.1.7
-Date: Fri, 08 Dec 2023 11:18:59 +0000
-Message-ID: <260967.merged.1702034339@nixpkgs.nixlore.dev>
-In-Reply-To: <260967@nixpkgs.nixlore.dev>
-References: <260967@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_krita_5.1.5_=E2=86=92_krita_5.2.0?=
+Date: Fri, 08 Dec 2023 13:08:10 +0000
+Message-ID: <261012.c1847141753@nixpkgs.nixlore.dev>
+In-Reply-To: <261012@nixpkgs.nixlore.dev>
+References: <261012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260967
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261012#issuecomment-1847141753
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cea2709002b99ab4f8e0c736b463dcb24a1b8728.
+Krita 5.2.2 released: https://krita.org/en/item/krita-5-2-2-released/
