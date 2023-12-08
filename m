@@ -1,15 +1,15 @@
-From: "lucperkins" <lucperkins@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protoc-gen-rust-grpc: init at 0.8.3
-Date: Tue, 28 Nov 2023 18:06:07 +0000
-Message-ID: <184275.closed.1701194767@nixpkgs.nixlore.dev>
-In-Reply-To: <184275@nixpkgs.nixlore.dev>
-References: <184275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tribler: 7.11.0 -> 7.12.1
+Date: Fri, 08 Dec 2023 17:14:17 +0000
+Message-ID: <184096.c1847546692@nixpkgs.nixlore.dev>
+In-Reply-To: <184096@nixpkgs.nixlore.dev>
+References: <184096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184275
-X-GitHub-Login: lucperkins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184096#issuecomment-1847546692
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Superseeded by https://github.com/NixOS/nixpkgs/pull/270350
