@@ -1,15 +1,17 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/wireguard-networkd: init
-Date: Sat, 09 Dec 2023 21:57:22 +0000
-Message-ID: <259092.c1848725539@nixpkgs.nixlore.dev>
-In-Reply-To: <259092@nixpkgs.nixlore.dev>
-References: <259092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mkDerivation, bintools-wrapper: move `defaultHardeningFlags` determination to `bintools-wrapper`
+Date: Sat, 09 Dec 2023 22:28:46 +0000
+Message-ID: <259070.c1848766226@nixpkgs.nixlore.dev>
+In-Reply-To: <259070@nixpkgs.nixlore.dev>
+References: <259070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259092#issuecomment-1848725539
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259070#issuecomment-1848766226
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wow this is great, I'm really looking forward using this!
+Let's do this.
+
+Am currently re-testing on macos and linux.
