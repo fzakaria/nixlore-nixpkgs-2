@@ -1,15 +1,17 @@
-From: "kylehendricks" <kylehendricks@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gasket: moved to linux-kernels.nix
-Date: Thu, 07 Dec 2023 03:44:13 +0000
-Message-ID: <232136.c1844211905@nixpkgs.nixlore.dev>
-In-Reply-To: <232136@nixpkgs.nixlore.dev>
-References: <232136@nixpkgs.nixlore.dev>
+Subject: Re: CUDA-Team: reduce source build time and binary size significantly
+Date: Sat, 09 Dec 2023 22:07:40 +0000
+Message-ID: <232426.c1848730327@nixpkgs.nixlore.dev>
+In-Reply-To: <232426@nixpkgs.nixlore.dev>
+References: <232426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232136#issuecomment-1844211905
-X-GitHub-Login: kylehendricks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232426#issuecomment-1848730327
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Should be good to go!
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/community-calendar/18589/103
