@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "greizgh" <greizgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] spark: init 3.5.0, 3.4.0->3.4.2, 3.3.2->3.3.3
-Date: Thu, 07 Dec 2023 03:24:16 +0000
-Message-ID: <256737.merged.1701919456@nixpkgs.nixlore.dev>
-In-Reply-To: <256737@nixpkgs.nixlore.dev>
-References: <256737@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Paisa
+Date: Sat, 09 Dec 2023 15:32:27 +0000
+Message-ID: <256801.c1848441093@nixpkgs.nixlore.dev>
+In-Reply-To: <256801@nixpkgs.nixlore.dev>
+References: <256801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256737
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256801#issuecomment-1848441093
+X-GitHub-Login: greizgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d41449afb37485a15fcf21a9150c61727304feb8.
+Note that there is a flake available: https://paisa.fyi/getting-started/installation/#nix-flake
