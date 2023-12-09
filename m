@@ -1,17 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "tejing1" <tejing1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lomiri.lomiri-ui-extras: init at 0.6.2
-Date: Tue, 14 Nov 2023 21:27:59 +0000
-Message-ID: <247101.c1811352137@nixpkgs.nixlore.dev>
-In-Reply-To: <247101@nixpkgs.nixlore.dev>
-References: <247101@nixpkgs.nixlore.dev>
+Subject: Re: Activation script breaks bind mounted files
+Date: Sat, 09 Dec 2023 05:14:17 +0000
+Message-ID: <247065.c1848238357@nixpkgs.nixlore.dev>
+In-Reply-To: <247065@nixpkgs.nixlore.dev>
+References: <247065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247101#issuecomment-1811352137
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247065#issuecomment-1848238357
+X-GitHub-Login: tejing1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`tst_PhotoEditorPhoto` appears to be flaky, need to look into it (`lomiri-terminal-app` PR keeps FTB cus of it).
-
-Edit: Ah interesting. A local failure was `tst_PhotoEditorPhoto`, on OfBorg it's usually been `tst_PhotoEditorPhotoImageProvider`. Flakiness seems to affect multiple tests.
+Just had some time to work on this, and my first 2 ideas didn't go anywhere, but mounting the host's `/etc` elsewhere in the container, and symlinking things to it, seems to work great. Should have a PR soon, fixing this and a few other things.
