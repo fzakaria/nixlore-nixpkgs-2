@@ -1,15 +1,15 @@
-From: "revuwa" <revuwa@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Jazz=C2=B2_Resurrection_(run_Jazz_Jackrabbit_2)?=
-Date: Sat, 25 Nov 2023 19:37:00 +0000
-Message-ID: <189179.closed.1700941020@nixpkgs.nixlore.dev>
-In-Reply-To: <189179@nixpkgs.nixlore.dev>
-References: <189179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Systemd journal remote and related
+Date: Sat, 09 Dec 2023 00:48:44 +0000
+Message-ID: <189277.c1848018693@nixpkgs.nixlore.dev>
+In-Reply-To: <189277@nixpkgs.nixlore.dev>
+References: <189277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189179
-X-GitHub-Login: revuwa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189277#issuecomment-1848018693
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@minijackson Do you mind if I take this over and bring it to completion?
