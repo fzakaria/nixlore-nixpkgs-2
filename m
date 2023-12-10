@@ -1,15 +1,29 @@
-From: "ctheune" <ctheune@users.noreply.github.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: trace: warning: mdadm: Neither MAILADDR nor PROGRAM has been set. This will cause the `mdmon` service to crash.
-Date: Sat, 09 Dec 2023 23:57:46 +0000
-Message-ID: <254807.c1848785611@nixpkgs.nixlore.dev>
-In-Reply-To: <254807@nixpkgs.nixlore.dev>
-References: <254807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Revive FreeBSD stdenv
+Date: Sun, 10 Dec 2023 01:23:25 +0000
+Message-ID: <254801.rc1421631867@nixpkgs.nixlore.dev>
+In-Reply-To: <254801.patch.d6336fb09f54@nixpkgs.nixlore.dev>
+References: <254801@nixpkgs.nixlore.dev> <254801.patch.d6336fb09f54@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254807#issuecomment-1848785611
-X-GitHub-Login: ctheune
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254801#discussion_r1421631867
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure whether `/dev/null` will cause issues. Maybe `/usr/bin/true` would be more appropriate here.
+> diff --git a/pkgs/os-specific/bsd/freebsd/default.nix b/pkgs/os-specific/bsd/freebsd/default.nix
+> @@ -1,900 +1,68 @@
+> [...]
+> -    name = "xargs-j";
+> -    shell = runtimeShell;
+> -    src = ../xargs-j.sh;
+> -    dir = "bin";
+> -    isExecutable = true;
+> -  };
+> -
+> -  sys = mkDerivation (let
+
+Are you going to restore the kernel package eventually?
+
+I know it did not build before but it would be exciting to fix that some day.
