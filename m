@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "paulhersch" <paulhersch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lua: split manual into separate output
-Date: Fri, 08 Dec 2023 09:39:23 +0000
-Message-ID: <224295.r1771977002@nixpkgs.nixlore.dev>
-In-Reply-To: <224295@nixpkgs.nixlore.dev>
-References: <224295@nixpkgs.nixlore.dev>
+Subject: Re: (22.11) openrazer module doesn't make user service available
+Date: Sun, 10 Dec 2023 22:31:07 +0000
+Message-ID: <224371.c1849107800@nixpkgs.nixlore.dev>
+In-Reply-To: <224371@nixpkgs.nixlore.dev>
+References: <224371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224295#pullrequestreview-1771977002
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224371#issuecomment-1849107800
+X-GitHub-Login: paulhersch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+ok found the issue, for some reason i do not understand there was always a symlink to a previous generations' output in the .config/systemd directory, that way it looked legit to me but i just didn't know that it was actually pointing to nothing.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Solved now :)
