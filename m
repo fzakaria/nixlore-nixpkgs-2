@@ -1,28 +1,20 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos-rebuild: Add `nixos-rebuild repl`
-Date: Sun, 10 Dec 2023 05:19:49 +0000
-Message-ID: <242539.rc1421686314@nixpkgs.nixlore.dev>
-In-Reply-To: <242539.rc1257570846@nixpkgs.nixlore.dev>
-References: <242539@nixpkgs.nixlore.dev> <242539.rc1257570846@nixpkgs.nixlore.dev>
+Date: Sun, 10 Dec 2023 05:24:51 +0000
+Message-ID: <242539.c1848862922@nixpkgs.nixlore.dev>
+In-Reply-To: <242539@nixpkgs.nixlore.dev>
+References: <242539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242539#discussion_r1421686314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242539#issuecomment-1848862922
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/installation/changing-config.chapter.md b/nixos/doc/manual/installation/changing-config.chapter.md
-> @@ -55,6 +55,14 @@ which causes the new configuration (and previous ones created using
-> [...]
->  
-> +A repl, or read-eval-print loop, is also available. You can inspect your configuration and use the Nix language with
-> +
-> +```ShellSession
-> +# nixos-rebuild repl
-> +```
-> +
-> +Your configuration is loaded into the `config` variable. Use tab for autocompletion, use the `:r` command to reload the configuration files. See `:?` or [`nix repl` in the Nix manual](https://nixos.org/manual/nix/stable/command-ref/new-cli/nix3-repl.html) to learn more.
+> If no `--flake` argument is given, and in my case there is no `/etc/nixos` directory, and my system's flake is located in a non trivial path, I get into a repl, and no nice "message of the day" is presented. Would it be possible to fix that?
 
-`:lf` behaves different from `:l`, and taken together I consider it to be quite broken, yes.
-- https://github.com/NixOS/nix/issues/8753
+It may be.
+In non-flakes, the `nixos-rebuild` command and its expressions take input from `NIX_PATH` and such, so `-I nixos=config=~/nixos/foo.nix` should just work as usual.
+
+As for the motd, it's quite specific to how the flakes-based repl works. Perhaps things could be refactored a bit, but I can't do it now. I don't think this should be considered a blocker.
