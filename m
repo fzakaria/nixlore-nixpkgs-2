@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xonsh: Add wrapper
-Date: Sun, 03 Dec 2023 01:11:30 +0000
-Message-ID: <240246.c1837299194@nixpkgs.nixlore.dev>
-In-Reply-To: <240246@nixpkgs.nixlore.dev>
-References: <240246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pypy: add option to change optimization level, update homepage, cleanup
+Date: Sun, 10 Dec 2023 06:12:21 +0000
+Message-ID: <240216.r1773971785@nixpkgs.nixlore.dev>
+In-Reply-To: <240216@nixpkgs.nixlore.dev>
+References: <240216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240246#issuecomment-1837299194
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240216#pullrequestreview-1773971785
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/bundling-xontrib-packages-with-xonsh/36371/1
+Looks sane, have not tested.
+
+Reviewed-by: rhendric <rhendric@users.noreply.github.com>
