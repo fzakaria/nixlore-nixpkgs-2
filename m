@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python dependencies are no longer checked
-Date: Sun, 10 Dec 2023 12:43:37 +0000
-Message-ID: <253131.c1848954848@nixpkgs.nixlore.dev>
-In-Reply-To: <253131@nixpkgs.nixlore.dev>
-References: <253131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dhcpcd: 9.4.1 -> 10.0.3
+Date: Sun, 10 Dec 2023 14:12:44 +0000
+Message-ID: <253129.merged.1702217564@nixpkgs.nixlore.dev>
+In-Reply-To: <253129@nixpkgs.nixlore.dev>
+References: <253129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253131#issuecomment-1848954848
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253129
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The dependency check has now been introduced in [python-updates branch](https://github.com/NixOS/nixpkgs/pull/271586) as `pythonRuntimeDepsCheckHook`.
+Merged into staging as b09d027d83790556b4100b689db6712bffa672f2.
