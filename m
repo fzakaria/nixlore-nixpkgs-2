@@ -1,15 +1,15 @@
-From: "JulienMalka" <JulienMalka@users.noreply.github.com>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: emacs29-rc1 slow scroll + slow screen update on cursor hover
-Date: Thu, 07 Dec 2023 23:44:29 +0000
-Message-ID: <246589.c1846274011@nixpkgs.nixlore.dev>
-In-Reply-To: <246589@nixpkgs.nixlore.dev>
-References: <246589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/systemd-boot: Add mirroredBoots
+Date: Sun, 10 Dec 2023 22:12:15 +0000
+Message-ID: <246897.c1849102988@nixpkgs.nixlore.dev>
+In-Reply-To: <246897@nixpkgs.nixlore.dev>
+References: <246897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246589#issuecomment-1846274011
-X-GitHub-Login: JulienMalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246897#issuecomment-1849102988
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately I am having the same issue. I am using a highdpi device.
+nikstur is very clearly against this, so I'm just going to close this and keep using grub for now
