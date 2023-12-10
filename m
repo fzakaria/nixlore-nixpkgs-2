@@ -1,25 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gtimelog: unstable-2020-05-16 -> unstable-2023-10-05 & cleanup
-Date: Sun, 10 Dec 2023 18:09:11 +0000
-Message-ID: <259395.rc1421793398@nixpkgs.nixlore.dev>
-In-Reply-To: <259395.patch.916f15c469d7@nixpkgs.nixlore.dev>
-References: <259395@nixpkgs.nixlore.dev> <259395.patch.916f15c469d7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mkDerivation, bintools-wrapper: move `defaultHardeningFlags` determination to `bintools-wrapper`
+Date: Sun, 10 Dec 2023 19:04:57 +0000
+Message-ID: <259070.c1849052592@nixpkgs.nixlore.dev>
+In-Reply-To: <259070@nixpkgs.nixlore.dev>
+References: <259070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259395#discussion_r1421793398
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259070#issuecomment-1849052592
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-> @@ -178,6 +178,7 @@ mapAliases ({
->    graphite_beacon = throw "graphite_beacon was removed, because it is no longer maintained"; # added 2022-07-09
->    grappelli_safe = grappelli-safe; # added 2023-10-08
->    grpc_google_iam_v1 = grpc-google-iam-v1; # added 2021-08-21
-> +  gtimelog = throw "gtimelog has been promoted to a top-level attribute"; # added 2023-10-10
-
-```suggestion
-  inherit (pkgs) gtimelog;
-```
-this should work
+Cherry-picking #253186 (which could also do with review) to correct the tests, `tests.hardeningFlags` do the expected thing for me on nixos x86_64, `pkgsCross.aarch64-multiplatform`, `pkgsLLVM` and `pkgsi686Linux` variants (required packages for those tests appear broken on `pkgsMusl` & `pkgsStatic` for now). `tests.hardeningFlags` tests that are expected to work on darwin (`*ExecTest`) do on macos 12 x86_64.
