@@ -1,15 +1,15 @@
-From: "mikunimaru" <mikunimaru@users.noreply.github.com>
+From: "Wulfsta" <Wulfsta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] logseq: enable IME support under plasma wayland
-Date: Sun, 10 Dec 2023 09:48:32 +0000
-Message-ID: <239306.c1848912837@nixpkgs.nixlore.dev>
-In-Reply-To: <239306@nixpkgs.nixlore.dev>
-References: <239306@nixpkgs.nixlore.dev>
+Subject: Re: Package request: OrcaSlicer
+Date: Sun, 10 Dec 2023 20:46:07 +0000
+Message-ID: <239390.c1849079667@nixpkgs.nixlore.dev>
+In-Reply-To: <239390@nixpkgs.nixlore.dev>
+References: <239390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239306#issuecomment-1848912837
-X-GitHub-Login: mikunimaru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239390#issuecomment-1849079667
+X-GitHub-Login: Wulfsta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I feel like it would work in Hyprland as well. Perhaps DEs that don't support it are more non-standard. So it may not be necessary to change the title after all.
+@ovlach bambu-studio has been merged, you should be unblocked on creating a PR; let me know if you do.
