@@ -1,31 +1,25 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/postgresql: take extraPlugins packageset from package option
-Date: Sun, 10 Dec 2023 11:54:14 +0000
-Message-ID: <257503.rc1421736151@nixpkgs.nixlore.dev>
-In-Reply-To: <257503.rc1421413368@nixpkgs.nixlore.dev>
-References: <257503@nixpkgs.nixlore.dev> <257503.rc1421413368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] flake: fix `lib.trivial.version` when used from a flake
+Date: Sun, 10 Dec 2023 12:27:43 +0000
+Message-ID: <257100.rc1421741356@nixpkgs.nixlore.dev>
+In-Reply-To: <257100.rc1421683477@nixpkgs.nixlore.dev>
+References: <257100@nixpkgs.nixlore.dev> <257100.rc1421683477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257503#discussion_r1421736151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257100#discussion_r1421741356
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
-> @@ -391,12 +391,11 @@ in
->        };
->  
->        extraPlugins = mkOption {
-> -        type = types.listOf types.path;
-> -        default = [];
-> -        example = literalExpression "with pkgs.postgresql_15.pkgs; [ postgis pg_repack ]";
-> +        type = with types; coercedTo (listOf path) (path: _ignorePg: path) (functionTo (listOf path));
+> diff --git a/lib/trivial.nix b/lib/trivial.nix
+> @@ -446,7 +446,7 @@ rec {
+>       annotated with function args.
+>    */
+>    isFunction = f: builtins.isFunction f ||
+> -    (f ? __functor && isFunction (f.__functor f));
+> +    (f ? __functor && lib.trivial.isFunction (f.__functor f));
 
-> It really is only syntax though. Users can still write don'tCare: [ nixpkgs2205pinned.postgresqlPackages.bad ].
+Done.
 
-That's true, but by naming the argument `don'tCare` (it's kinda cool that we can do single quotes in identifiers for that btw ;-)), folks explicitly stated that they - well - don't care, but are aware of the risks (hopefully).
-
-If you use a list because you missed the part in the release-notes and are not aware of the issue, that's more of a problem IMHO.
-
-I'm fine with a warning as well, though.
+Btw I'm curious, is "dereferencing" an attribute-set really that more expensive? (not _that_ deep into the evaluator I must admit :sweat_smile: )
