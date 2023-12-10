@@ -1,15 +1,28 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Emacs 29 breaks many packages
-Date: Thu, 07 Dec 2023 13:15:18 +0000
-Message-ID: <247627.closed.1701954918@nixpkgs.nixlore.dev>
-In-Reply-To: <247627@nixpkgs.nixlore.dev>
-References: <247627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/adguardhome: update config to match new schema, update package and fix update script
+Date: Sun, 10 Dec 2023 18:06:05 +0000
+Message-ID: <247828.rc1421792978@nixpkgs.nixlore.dev>
+In-Reply-To: <247828.patch.c60dd90d1f04@nixpkgs.nixlore.dev>
+References: <247828@nixpkgs.nixlore.dev> <247828.patch.c60dd90d1f04@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247627
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247828#discussion_r1421792978
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/nixos/modules/services/networking/adguardhome.nix b/nixos/modules/services/networking/adguardhome.nix
+> @@ -43,8 +50,9 @@ in
+>      };
+>  
+>      allowDHCP = mkOption {
+> -      default = cfg.settings.dhcp.enabled or false;
+> -      defaultText = literalExpression ''config.services.adguardhome.settings.dhcp.enabled or false'';
+> +      default = settings.dhcp.enabled or false;
+> +      defaultText = literalExpression
+> +        "config.services.adguardhome.settings.dhcp.enabled or false";
+
+```suggestion
+      defaultText = literalExpression "config.services.adguardhome.settings.dhcp.enabled or false";
+```
