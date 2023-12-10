@@ -1,27 +1,26 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "BenceBakos" <BenceBakos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/postgresql: add `upgradeFrom` option
-Date: Sat, 09 Dec 2023 20:04:32 +0000
-Message-ID: <237838.c1848662302@nixpkgs.nixlore.dev>
-In-Reply-To: <237838@nixpkgs.nixlore.dev>
-References: <237838@nixpkgs.nixlore.dev>
+Subject: Re: Android SDK Tools broken: Cannot locate latest build tools
+Date: Sun, 10 Dec 2023 16:56:29 +0000
+Message-ID: <237721.c1849019885@nixpkgs.nixlore.dev>
+In-Reply-To: <237721@nixpkgs.nixlore.dev>
+References: <237721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237838#issuecomment-1848662302
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237721#issuecomment-1849019885
+X-GitHub-Login: BenceBakos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> state file
+I run into a problem regarding platform tools. 
+I trited to install packages necessary to develop flutter for android (with devbox), but when I run `flutter doctor`, I get this error:
+```
+    ✗ cmdline-tools component is missing
+      Run `path/to/sdkmanager --install "cmdline-tools;latest"`
+```
+just for reference, I installed these:
+```
+devbox global add openjdk11@latest android-tools@latest flutter@latest
+```
 
-Make that a directory so it can have an indirect gc root for the old pg server.
-
-> We may want to make this behavior optional though because it's possibly also fair to prefer starting over freshly.
-
-Wiping your data directory will have that effect.
-
-------
-
-
-Before doing anything else, maybe implement `services.postgresql.databaseDir` and add an assertion that `dataDir` is that, plus the version?
-That way users can comply with the new requirements for directory layout without having to think worry about automatic stuff yet.
+I found this issue when I researched this issue, maybe you know what is the problem.
