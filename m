@@ -1,12 +1,12 @@
 From: "StarGate01" <StarGate01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] segger-jlink: init at 794a, nrfconnect: init at 4.3.0, nrf-command-line-tools: init at 10.23.2
-Date: Sun, 10 Dec 2023 17:49:13 +0000
-Message-ID: <255185.rc1421790737@nixpkgs.nixlore.dev>
+Date: Mon, 11 Dec 2023 02:09:52 +0000
+Message-ID: <255185.rc1421880382@nixpkgs.nixlore.dev>
 In-Reply-To: <255185.rc1412724727@nixpkgs.nixlore.dev>
 References: <255185@nixpkgs.nixlore.dev> <255185.rc1412724727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255185#discussion_r1421790737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255185#discussion_r1421880382
 X-GitHub-Login: StarGate01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,8 +24,13 @@ Content-Transfer-Encoding: 8bit
 > +    for libr in $out/lib/*; do
 > +      ln -s $libr $out/bin
 
-The original implementation in the dropped package was written by me as well.
+Okay, It turns out that the J-Link tools do indeed load `libjlinkarm` late at runtime. Adding this dependency using `patchelf --add-needed libjlinkarm.so` did not work, and neitehr did adding `$ORIGIN/../lib` to `appendRunpaths`. strace show that the library is also being loaded from `opt/`:
 
-IIRC, the issue was that the JLink executable use dlopen() at runtime to load the library. Somehow, this did not work when the library was placed in the lib/ directory, maybe due to the executable using a relative path, or the lib/ directory not being added to the PATH of the the executable.
+```
+openat(AT_FDCWD, "/nix/store/p587y1wxllcys9xk8xpgydf4g2kal6ba-segger-jlink-794a/bin/../opt/libjlinkarm.so", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD, "/nix/store/p587y1wxllcys9xk8xpgydf4g2kal6ba-segger-jlink-794a/opt/libjlinkarm.so", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD, "/opt/SEGGER/JLink/libjlinkarm.so", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD, "/opt/SEGGER/JLink/libjlinkarm.so.5", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+```
 
-I will investigate and report back.
+I modified the code to link the libraries into `opt/`  instead of `bin/`, which I think is a cleaner solution as it wont pollute the PATH that way.
