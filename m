@@ -1,15 +1,17 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nix-template-rpm
-Date: Tue, 05 Dec 2023 11:25:25 +0000
-Message-ID: <225096.closed.1701775525@nixpkgs.nixlore.dev>
-In-Reply-To: <225096@nixpkgs.nixlore.dev>
-References: <225096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Build arbitrary Julia package environments in Nixpkgs
+Date: Mon, 11 Dec 2023 07:17:44 +0000
+Message-ID: <225513.c1849454421@nixpkgs.nixlore.dev>
+In-Reply-To: <225513@nixpkgs.nixlore.dev>
+References: <225513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225096
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225513#issuecomment-1849454421
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Okay @NickCao, I've added some documentation!
+
+Also added a release note but I'm not sure if it's good/in the right place, so please take a look.
