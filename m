@@ -1,19 +1,17 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "PhDyellow" <PhDyellow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gasket: moved to linux-kernels.nix
-Date: Mon, 11 Dec 2023 11:51:08 +0000
-Message-ID: <232136.r1774960579@nixpkgs.nixlore.dev>
-In-Reply-To: <232136@nixpkgs.nixlore.dev>
-References: <232136@nixpkgs.nixlore.dev>
+Subject: Re: CUDA-Team: increase Nixpkgs adoption within the scientific computing community
+Date: Mon, 11 Dec 2023 23:57:51 +0000
+Message-ID: <232433.c1851084839@nixpkgs.nixlore.dev>
+In-Reply-To: <232433@nixpkgs.nixlore.dev>
+References: <232433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232136#pullrequestreview-1774960579
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232433#issuecomment-1851084839
+X-GitHub-Login: PhDyellow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Are you aware of BioNix? https://academic.oup.com/gigascience/article/9/11/giaa121/5987272?login=false
 
-Well the package needs a version bump / newer rev to work with linux >= 6.4 but that is a separate concern. This change LGTM
-
-Reviewed-by: xaverdh <xaverdh@users.noreply.github.com>
+@jbedo is maintaining BioNix and the R modules here in nixpkgs.
