@@ -1,17 +1,15 @@
-From: "StarGate01" <StarGate01@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] segger-jlink: init at 794a, nrfconnect: init at 4.3.0, nrf-command-line-tools: init at 10.23.2
-Date: Mon, 11 Dec 2023 02:11:34 +0000
-Message-ID: <255185.c1849216222@nixpkgs.nixlore.dev>
-In-Reply-To: <255185@nixpkgs.nixlore.dev>
-References: <255185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alsa-lib: 1.2.9 -> 1.2.10
+Date: Mon, 11 Dec 2023 21:17:15 +0000
+Message-ID: <255392.closed.1702329435@nixpkgs.nixlore.dev>
+In-Reply-To: <255392@nixpkgs.nixlore.dev>
+References: <255392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255185#issuecomment-1849216222
-X-GitHub-Login: StarGate01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255392
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @h7x4 for your comments, I have implemented / commented your suggestions.
-
-Also, I updated the packages to their latest versions.
+Closed without merging.
