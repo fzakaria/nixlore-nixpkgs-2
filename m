@@ -1,15 +1,17 @@
-From: "AleXoundOS" <AleXoundOS@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] castopod: 1.6.4 -> 1.6.5, some fixes
-Date: Mon, 11 Dec 2023 05:08:00 +0000
-Message-ID: <260518.c1849336512@nixpkgs.nixlore.dev>
-In-Reply-To: <260518@nixpkgs.nixlore.dev>
-References: <260518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nfnl: init at 2023-09-08
+Date: Mon, 11 Dec 2023 10:36:26 +0000
+Message-ID: <260058.c1849776955@nixpkgs.nixlore.dev>
+In-Reply-To: <260058@nixpkgs.nixlore.dev>
+References: <260058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260518#issuecomment-1849336512
-X-GitHub-Login: AleXoundOS
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260058#issuecomment-1849776955
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @sinavir! You can fork nixpkgs and propose changes via a new PR. Or if the changes are small and you don't care about authorship, just post the diff here in comments and I will apply them.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3075
