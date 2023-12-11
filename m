@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/vte: use vte without any GUI dependencies; nixos/no-x-libs: add vte
-Date: Mon, 11 Dec 2023 10:14:31 +0000
-Message-ID: <213783.rc1422244699@nixpkgs.nixlore.dev>
+Date: Mon, 11 Dec 2023 10:52:32 +0000
+Message-ID: <213783.rc1422293880@nixpkgs.nixlore.dev>
 In-Reply-To: <213783.rc1421817919@nixpkgs.nixlore.dev>
 References: <213783@nixpkgs.nixlore.dev> <213783.rc1421817919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213783#discussion_r1422244699
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213783#discussion_r1422293880
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >      glib
 >      pango
 
-I've just added pangop to buildInputs.
+We would still want to add glib to not rely on propagation.
