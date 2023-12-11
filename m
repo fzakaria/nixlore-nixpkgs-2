@@ -1,15 +1,15 @@
-From: "filipdutescu" <filipdutescu@users.noreply.github.com>
+From: "theotheroracle" <theotheroracle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/libvirtd: rename libvirtd group to libvirt
-Date: Fri, 01 Dec 2023 10:49:08 +0000
-Message-ID: <127364.c1835876747@nixpkgs.nixlore.dev>
-In-Reply-To: <127364@nixpkgs.nixlore.dev>
-References: <127364@nixpkgs.nixlore.dev>
+Subject: Re: Xen does not build on EFI systems, deprecated checks being performed
+Date: Mon, 11 Dec 2023 12:31:46 +0000
+Message-ID: <127404.c1849988129@nixpkgs.nixlore.dev>
+In-Reply-To: <127404@nixpkgs.nixlore.dev>
+References: <127404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127364#issuecomment-1835876747
-X-GitHub-Login: filipdutescu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127404#issuecomment-1849988129
+X-GitHub-Login: theotheroracle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hey, sorry for bumping in, wondering if there is anything blocking this issue? it is relevant to me and was wondering if there is anything needed for it, which I might be able to help with. thanks!
+anything i can do to help with this ?
