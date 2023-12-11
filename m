@@ -1,17 +1,15 @@
-From: "Clockwork-Muse" <Clockwork-Muse@users.noreply.github.com>
+From: "ryansouza" <ryansouza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging request for vscode-extensions.ms-vscode-remote.remote-containers
-Date: Wed, 01 Nov 2023 15:41:55 +0000
-Message-ID: <182397.c1789184983@nixpkgs.nixlore.dev>
-In-Reply-To: <182397@nixpkgs.nixlore.dev>
-References: <182397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/minecraft-server: let server shutdown cleanly
+Date: Mon, 11 Dec 2023 19:58:13 +0000
+Message-ID: <182149.c1850789816@nixpkgs.nixlore.dev>
+In-Reply-To: <182149@nixpkgs.nixlore.dev>
+References: <182149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182397#issuecomment-1789184983
-X-GitHub-Login: Clockwork-Muse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182149#issuecomment-1850789816
+X-GitHub-Login: ryansouza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kenranunderscore - If you manually install the [`common-utils` extension](https://github.com/devcontainers/features/tree/main/src/common-utils) (and don't use a base image with it built-in), you can manually set the UID of the internal user.
-
-Keep in mind that if you persist the definition to a shared repo that this _might_ cause problems if the other users don't have the same UID and it doesn't automap.
+I’m seeing this not automatically restart the server when it goes down, I think because the socket config makes it a socket-activated service? Systemd seems to make no attempt to restart it, presumably waiting for something to come in on the fifo before activating the service. I’m thinking of trying to remove the systemd socket and ise systemd tmpfiles to manage the fifo, see if that works 🤔
