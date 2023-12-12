@@ -1,12 +1,12 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] incremental builds: add derivation override functions
-Date: Tue, 12 Dec 2023 11:16:28 +0000
-Message-ID: <167670.rc1423846572@nixpkgs.nixlore.dev>
-In-Reply-To: <167670.patch.5ebb78d9522c@nixpkgs.nixlore.dev>
-References: <167670@nixpkgs.nixlore.dev> <167670.patch.5ebb78d9522c@nixpkgs.nixlore.dev>
+Date: Tue, 12 Dec 2023 11:20:12 +0000
+Message-ID: <167670.rc1423850515@nixpkgs.nixlore.dev>
+In-Reply-To: <167670.rc1423846572@nixpkgs.nixlore.dev>
+References: <167670@nixpkgs.nixlore.dev> <167670.rc1423846572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167670#discussion_r1423846572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167670#discussion_r1423850515
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    *   e.G `checkpointArtifacts = (pkgs.checkpointBuildTools.prepareCheckpointBuild pkgs.virtualbox);`
 > +    * - change something you want in the sources of the package( e.G using source override)
 
-```suggestion
-  - change something you want in the sources of the package. (e.g. using a source override)
-```
+Also the `*` and indentation below.
+
+See "View file" in the GitHub UI for a usually ok preview, or https://github.com/NixOS/nixpkgs/blob/master/doc/README.md for the real thing.
