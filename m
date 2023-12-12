@@ -1,15 +1,15 @@
-From: "ciferkey" <ciferkey@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_adw-gtk3_4.5_=E2=86=92_4.9?=
-Date: Mon, 11 Dec 2023 14:34:37 +0000
-Message-ID: <258615.closed.1702305277@nixpkgs.nixlore.dev>
-In-Reply-To: <258615@nixpkgs.nixlore.dev>
-References: <258615@nixpkgs.nixlore.dev>
+Subject: Re: services.locate.enable = true; throws error in rebuild!
+Date: Tue, 12 Dec 2023 16:11:41 +0000
+Message-ID: <258984.c1852350405@nixpkgs.nixlore.dev>
+In-Reply-To: <258984@nixpkgs.nixlore.dev>
+References: <258984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258615
-X-GitHub-Login: ciferkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258984#issuecomment-1852350405
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+should be fixed by #258575
