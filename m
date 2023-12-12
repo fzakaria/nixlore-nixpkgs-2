@@ -1,27 +1,29 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] incremental builds: add derivation override functions
-Date: Tue, 12 Dec 2023 11:13:19 +0000
-Message-ID: <167670.rc1423843038@nixpkgs.nixlore.dev>
-In-Reply-To: <167670.rc1423808219@nixpkgs.nixlore.dev>
-References: <167670@nixpkgs.nixlore.dev> <167670.rc1423808219@nixpkgs.nixlore.dev>
+Date: Tue, 12 Dec 2023 11:15:25 +0000
+Message-ID: <167670.rc1423845329@nixpkgs.nixlore.dev>
+In-Reply-To: <167670.patch.5ebb78d9522c@nixpkgs.nixlore.dev>
+References: <167670@nixpkgs.nixlore.dev> <167670.patch.5ebb78d9522c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167670#discussion_r1423843038
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167670#discussion_r1423845329
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/checkpoint-build.nix b/pkgs/build-support/checkpoint-build.nix
-> @@ -0,0 +1,67 @@
+> diff --git a/doc/build-helpers/special/checkpoint-build.section.md b/doc/build-helpers/special/checkpoint-build.section.md
+> @@ -0,0 +1,26 @@
 > [...]
-> +    '';
+> +`pkgs.checkpointBuildTools` provides a way to build derivations incrementally. It consists of two functions to make checkpoint builds using nix possible.
 > +
-> +    # After the build the build directory is copied again
-> +    # to get the output files.
-> +    # We copy the complete build folder, to take care for
-> +    # Build tools, building in the source directory, instead of
-> +    # having a build root directory, e.G the Linux kernel.
-> +    installPhase = ''
+> +For hermeticity, Nix derivations do not allow any state to carry over between builds, making a transparent incremental build within a derivation impossible.
+> +
+> +However, we can tell Nix explicitly what the previous build state was, by representing that previous state as a derivation output. This allows the passed build state to be used for an incremental build.
+> +
+> +To build a derivation based on build checkpoints, the following steps needs to be fullfilled:
+> +    * - run prepareCheckpointBuild on the desired derivation
 
-This would be nice to have.
+```suggestion
+  * apply `prepareCheckpointBuild` on the desired derivation
+```
