@@ -1,29 +1,27 @@
-From: "parthy" <parthy@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] incremental builds: add derivation override functions
-Date: Tue, 12 Dec 2023 09:37:52 +0000
-Message-ID: <167670.rc1423723949@nixpkgs.nixlore.dev>
-In-Reply-To: <167670.patch.5ebb78d9522c@nixpkgs.nixlore.dev>
-References: <167670@nixpkgs.nixlore.dev> <167670.patch.5ebb78d9522c@nixpkgs.nixlore.dev>
+Date: Tue, 12 Dec 2023 10:42:27 +0000
+Message-ID: <167670.rc1423808219@nixpkgs.nixlore.dev>
+In-Reply-To: <167670.patch.a3e0a52de43d@nixpkgs.nixlore.dev>
+References: <167670@nixpkgs.nixlore.dev> <167670.patch.a3e0a52de43d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167670#discussion_r1423723949
-X-GitHub-Login: parthy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167670#discussion_r1423808219
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/build-helpers/special/checkpoint-build.section.md b/doc/build-helpers/special/checkpoint-build.section.md
-> @@ -0,0 +1,26 @@
+> diff --git a/pkgs/build-support/checkpoint-build.nix b/pkgs/build-support/checkpoint-build.nix
+> @@ -0,0 +1,67 @@
 > [...]
+> +    '';
 > +
-> +However, we can tell Nix explicitly what the previous build state was, by representing that previous state as a derivation output. This allows the passed build state to be used for an incremental build.
-> +
-> +To build a derivation based on build checkpoints, the following steps needs to be fullfilled:
-> +    * - run prepareCheckpointBuild on the desired derivation
-> +    *   e.G `checkpointArtifacts = (pkgs.checkpointBuildTools.prepareCheckpointBuild pkgs.virtualbox);`
-> +    * - change something you want in the sources of the package( e.G using source override)
-> +    *   changedVBox = pkgs.virtuabox.overrideAttrs (old: {
+> +    # After the build the build directory is copied again
+> +    # to get the output files.
+> +    # We copy the complete build folder, to take care for
+> +    # Build tools, building in the source directory, instead of
+> +    # having a build root directory, e.G the Linux kernel.
+> +    installPhase = ''
 
-```suggestion
-    *   changedVBox = pkgs.virtualbox.overrideAttrs (old: {
-```
+You could also run the preInstall and postInstall hooks here? Or maybe other hooks in case you don't want to re-use these names. Something like `preCheckpointInstall` to make this extensible.
