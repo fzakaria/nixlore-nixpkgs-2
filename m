@@ -1,27 +1,27 @@
 From: "messemar" <messemar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] incremental builds: add derivation override functions
-Date: Tue, 12 Dec 2023 12:21:43 +0000
-Message-ID: <167670.rc1423914715@nixpkgs.nixlore.dev>
-In-Reply-To: <167670.rc1423808219@nixpkgs.nixlore.dev>
-References: <167670@nixpkgs.nixlore.dev> <167670.rc1423808219@nixpkgs.nixlore.dev>
+Date: Tue, 12 Dec 2023 13:12:42 +0000
+Message-ID: <167670.rc1423973272@nixpkgs.nixlore.dev>
+In-Reply-To: <167670.rc1423863853@nixpkgs.nixlore.dev>
+References: <167670@nixpkgs.nixlore.dev> <167670.rc1423863853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167670#discussion_r1423914715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167670#discussion_r1423973272
 X-GitHub-Login: messemar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/checkpoint-build.nix b/pkgs/build-support/checkpoint-build.nix
-> @@ -0,0 +1,67 @@
+> diff --git a/doc/build-helpers/special/checkpoint-build.section.md b/doc/build-helpers/special/checkpoint-build.section.md
+> @@ -0,0 +1,26 @@
 > [...]
-> +    '';
+> +    *   changedVBox = pkgs.virtualbox.overrideAttrs (old: {
+> +    *      src = path/to/vbox/sources;
+> +    *   }
+> +    * - use `mkCheckpointedBuild changedVBox buildOutput`
+> +    * enjoy shorter build times
 > +
-> +    # After the build the build directory is copied again
-> +    # to get the output files.
-> +    # We copy the complete build folder, to take care for
-> +    # Build tools, building in the source directory, instead of
-> +    # having a build root directory, e.G the Linux kernel.
-> +    installPhase = ''
+> +As Nix has no builtin support for the detection of the previous built derivation, a base version needs to be declared.
+> +To create the outputs later used as base version for checkpoint builds, the function `pkgs.checkpointBuildTools.prepareCheckpointBuild` is used.
 
-fixed.
+I've added an integrated example.
