@@ -1,27 +1,19 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "NetaliDev" <NetaliDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] nixos/netmeta: init
-Date: Tue, 12 Dec 2023 13:56:22 +0000
-Message-ID: <232490.rc1424030016@nixpkgs.nixlore.dev>
-In-Reply-To: <232490.rc1369143996@nixpkgs.nixlore.dev>
-References: <232490@nixpkgs.nixlore.dev> <232490.rc1369143996@nixpkgs.nixlore.dev>
+Date: Tue, 12 Dec 2023 14:46:20 +0000
+Message-ID: <232490.rc1424104528@nixpkgs.nixlore.dev>
+In-Reply-To: <232490.patch.31fe2d41d586@nixpkgs.nixlore.dev>
+References: <232490@nixpkgs.nixlore.dev> <232490.patch.31fe2d41d586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232490#discussion_r1424030016
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232490#discussion_r1424104528
+X-GitHub-Login: NetaliDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/netmeta/default.nix b/pkgs/tools/networking/netmeta/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +
-> +  vendorHash = "sha256-sgv3WhtqMcZoUYmBBBKhgNtpRYdW9dMWbB+4L3Gyv5E=";
-> +
-> +  meta = with lib; {
-> +    description = "scalable network observability toolkit optimized for performance";
-> +    homepage = "https://github.com/monogon-dev/NetMeta";
-> +    license = licenses.asl20;
-> +    maintainers = with maintainers; [ yuka ];
+> diff --git a/pkgs/servers/monitoring/grafana/plugins/netsage-sankey-panel/default.nix b/pkgs/servers/monitoring/grafana/plugins/netsage-sankey-panel/default.nix
+> @@ -0,0 +1,15 @@
+> +{ grafanaPlugin }:
 
-sorry, I don't know what to set as the mainProgram here, it is not really applicable, since there is not _the_ netmeta server binary
+`lib` is missing here, which leads to a failing eval.
