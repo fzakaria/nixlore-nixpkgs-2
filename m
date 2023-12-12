@@ -1,19 +1,24 @@
 From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] translatelocally: update, fix aarch64, add model pkgs
-Date: Tue, 12 Dec 2023 10:46:51 +0000
-Message-ID: <258261.rc1423813396@nixpkgs.nixlore.dev>
-In-Reply-To: <258261.rc1423499076@nixpkgs.nixlore.dev>
-References: <258261@nixpkgs.nixlore.dev> <258261.rc1423499076@nixpkgs.nixlore.dev>
+Date: Tue, 12 Dec 2023 10:47:03 +0000
+Message-ID: <258261.rc1423813632@nixpkgs.nixlore.dev>
+In-Reply-To: <258261.rc1423500309@nixpkgs.nixlore.dev>
+References: <258261@nixpkgs.nixlore.dev> <258261.rc1423500309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258261#discussion_r1423813396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258261#discussion_r1423813632
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/translatelocally-models/default.nix b/pkgs/misc/translatelocally-models/default.nix
-> @@ -0,0 +1,40 @@
-> +{ lib, stdenv, fetchurl }:
+> diff --git a/pkgs/applications/misc/translatelocally/default.nix b/pkgs/applications/misc/translatelocally/default.nix
+> @@ -26,6 +27,11 @@ in stdenv.mkDerivation (finalAttrs: {
+>        3rd_party/bergamot-translator/3rd_party/marian-dev/src/common/git_revision.h
+>    '';
+>  
+> +  # https://github.com/XapaJIaMnu/translateLocally/blob/81ed8b9/.github/workflows/build.yml#L330
+> +  postConfigure = lib.optionalString stdenv.isAarch64 ''
+> +    bash /build/source/cmake/fix_ruy_build.sh /build/source /build/source/build
 
-Replaced and amended :+1:
+Applied and amended :+1:
