@@ -1,27 +1,19 @@
-From: "messemar" <messemar@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] incremental builds: add derivation override functions
-Date: Tue, 12 Dec 2023 13:12:42 +0000
-Message-ID: <167670.rc1423973272@nixpkgs.nixlore.dev>
-In-Reply-To: <167670.rc1423863853@nixpkgs.nixlore.dev>
-References: <167670@nixpkgs.nixlore.dev> <167670.rc1423863853@nixpkgs.nixlore.dev>
+Date: Tue, 12 Dec 2023 13:14:46 +0000
+Message-ID: <167670.r1777443527@nixpkgs.nixlore.dev>
+In-Reply-To: <167670@nixpkgs.nixlore.dev>
+References: <167670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167670#discussion_r1423973272
-X-GitHub-Login: messemar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167670#pullrequestreview-1777443527
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/build-helpers/special/checkpoint-build.section.md b/doc/build-helpers/special/checkpoint-build.section.md
-> @@ -0,0 +1,26 @@
-> [...]
-> +    *   changedVBox = pkgs.virtualbox.overrideAttrs (old: {
-> +    *      src = path/to/vbox/sources;
-> +    *   }
-> +    * - use `mkCheckpointedBuild changedVBox buildOutput`
-> +    * enjoy shorter build times
-> +
-> +As Nix has no builtin support for the detection of the previous built derivation, a base version needs to be declared.
-> +To create the outputs later used as base version for checkpoint builds, the function `pkgs.checkpointBuildTools.prepareCheckpointBuild` is used.
+Approved.
 
-I've added an integrated example.
+Code looks good and functionality is lovely to have (would have helped me bisecting the kernel a couple of days ago :)
+
+Reviewed-by: dasJ <dasJ@users.noreply.github.com>
