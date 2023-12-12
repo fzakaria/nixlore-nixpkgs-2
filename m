@@ -1,19 +1,15 @@
-From: "willcohen" <willcohen@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qgis: merge qgis and qgis-ltr packages definitions in to one
-Date: Mon, 11 Dec 2023 21:02:31 +0000
-Message-ID: <259445.r1776163987@nixpkgs.nixlore.dev>
-In-Reply-To: <259445@nixpkgs.nixlore.dev>
-References: <259445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mkDerivation, bintools-wrapper: move `defaultHardeningFlags` determination to `bintools-wrapper`
+Date: Tue, 12 Dec 2023 21:52:31 +0000
+Message-ID: <259070.c1852867348@nixpkgs.nixlore.dev>
+In-Reply-To: <259070@nixpkgs.nixlore.dev>
+References: <259070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259445#pullrequestreview-1776163987
-X-GitHub-Login: willcohen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259070#issuecomment-1852867348
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-This would be lovely.
-
-Reviewed-by: willcohen <willcohen@users.noreply.github.com>
+A release-notes entry for this: #273840
