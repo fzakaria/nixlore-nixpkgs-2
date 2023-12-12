@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "ardishko" <ardishko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] flake: fix `lib.trivial.version` when used from a flake
-Date: Mon, 11 Dec 2023 09:30:12 +0000
-Message-ID: <257100.merged.1702287012@nixpkgs.nixlore.dev>
-In-Reply-To: <257100@nixpkgs.nixlore.dev>
-References: <257100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goverlay: 0.7.1 -> 0.9.1
+Date: Tue, 12 Dec 2023 20:29:41 +0000
+Message-ID: <257264.c1852756472@nixpkgs.nixlore.dev>
+In-Reply-To: <257264@nixpkgs.nixlore.dev>
+References: <257264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257100
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257264#issuecomment-1852756472
+X-GitHub-Login: ardishko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 067ac028170f2fbc2f4f7644b2503f03a670e441.
+Hi, sorry I completely forgot about this PR. I changed the base to master, is there anything else I should do?
