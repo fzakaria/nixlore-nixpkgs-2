@@ -1,15 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] haskell.compiler.ghc9{6,8}: work around output cycles on aarch64-darwin
-Date: Tue, 12 Dec 2023 22:29:28 +0000
-Message-ID: <258280.c1852915053@nixpkgs.nixlore.dev>
+Date: Tue, 12 Dec 2023 23:16:18 +0000
+Message-ID: <258280.merged.1702422978@nixpkgs.nixlore.dev>
 In-Reply-To: <258280@nixpkgs.nixlore.dev>
 References: <258280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258280#issuecomment-1852915053
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258280
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice!
+Merged into haskell-updates as 54fc9f63561a5522161600bdbe392b67a698ce59.
