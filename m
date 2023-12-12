@@ -1,19 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "messemar" <messemar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] incremental builds: add derivation override functions
-Date: Tue, 12 Dec 2023 12:14:19 +0000
-Message-ID: <167670.r1777230230@nixpkgs.nixlore.dev>
-In-Reply-To: <167670@nixpkgs.nixlore.dev>
-References: <167670@nixpkgs.nixlore.dev>
+Date: Tue, 12 Dec 2023 12:21:43 +0000
+Message-ID: <167670.rc1423914715@nixpkgs.nixlore.dev>
+In-Reply-To: <167670.rc1423808219@nixpkgs.nixlore.dev>
+References: <167670@nixpkgs.nixlore.dev> <167670.rc1423808219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167670#pullrequestreview-1777230230
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167670#discussion_r1423914715
+X-GitHub-Login: messemar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/build-support/checkpoint-build.nix b/pkgs/build-support/checkpoint-build.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +    '';
+> +
+> +    # After the build the build directory is copied again
+> +    # to get the output files.
+> +    # We copy the complete build folder, to take care for
+> +    # Build tools, building in the source directory, instead of
+> +    # having a build root directory, e.G the Linux kernel.
+> +    installPhase = ''
 
-I don't want to block this on docs editing. Nonetheless, docs are an important area for the ecosystem to improve on, and hence the suggestions.
-
-Reviewed-by: roberth <roberth@users.noreply.github.com>
+fixed.
