@@ -1,21 +1,25 @@
-From: "leoluk" <leoluk@users.noreply.github.com>
+From: "fionera" <fionera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] nixos/netmeta: init
-Date: Tue, 12 Dec 2023 18:34:30 +0000
-Message-ID: <232490.c1852597748@nixpkgs.nixlore.dev>
+Date: Tue, 12 Dec 2023 18:34:42 +0000
+Message-ID: <232490.c1852598036@nixpkgs.nixlore.dev>
 In-Reply-To: <232490@nixpkgs.nixlore.dev>
 References: <232490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232490#issuecomment-1852597748
-X-GitHub-Login: leoluk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232490#issuecomment-1852598036
+X-GitHub-Login: fionera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The NetMeta team (mostly @fionera and I) is going to migrate NetMeta to Nix shortly, with pure-Nix dependencies and clean separation of concerns w.r.t. the Cue config for better control over security updates and supply chain. Our pinned nixpkgs version would track current nixpkgs stable and we would ideally be able to update dependencies in lockstep.
+> Of course we would be very happy to work together with the upstream maintainers (feel free to contact me on matrix about this any time)
 
-We would kindly request for this PR not be merged in the current state, or it be renamed to something like `netmeta-lite`, to avoid unnecessary work and migrations. We are already receiving support requests by people using this draft PR in production.
+Already done :smile: 
 
-No opposition at all to an in-tree module, but we'd much rather spend extra effort to do it cleanly.
+> to improve the interface between Nix(OS) and NetMeta, assist with building the container images using Nix, and building an improved single node deployment solution within the NetMeta repo. 
 
-We appreciate all the work here and are looking forward to collaborate with Wobcom on this!
+The current idea is to migrate NetMeta away from Bazel an build the containers with Nix. Additionally the application should be seperated from the deployment, e.g. a monorepo-ish setup with the application and then example deployments for nix, k3s, normal k8s, docker-compose or whatever floats your boat.
+
+> The in-tree NixOS module is a separate thing that is not in conflict with this, but we want it for the predictable security updates and not using a pinned nixpkgs, which is simply not possible with this much integration without an in-tree module.
+
+I see this issue, but I would also propose to wait for a refactor of NetMeta to have a proper interface. Currently there are lots of hacks that will break as soon as e.g. the Clickhouse deployment inside NetMeta changes.
