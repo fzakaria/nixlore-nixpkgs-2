@@ -1,15 +1,15 @@
-From: "AndrewKvalheim" <AndrewKvalheim@users.noreply.github.com>
+From: "adam248" <adam248@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: ALVR
-Date: Tue, 12 Dec 2023 22:14:18 +0000
-Message-ID: <238102.c1852897464@nixpkgs.nixlore.dev>
-In-Reply-To: <238102@nixpkgs.nixlore.dev>
-References: <238102@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Decent Sampler
+Date: Wed, 13 Dec 2023 03:42:00 +0000
+Message-ID: <238499.c1853218320@nixpkgs.nixlore.dev>
+In-Reply-To: <238499@nixpkgs.nixlore.dev>
+References: <238499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238102#issuecomment-1852897464
-X-GitHub-Login: AndrewKvalheim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238499#issuecomment-1853218320
+X-GitHub-Login: adam248
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related: alvr-org/ALVR#1738
+@PowerUser64 just letting you know that I have now made a pull request, please add a thumbs up to it to help get it merged.... thanks
