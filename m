@@ -1,17 +1,17 @@
-From: "justinas" <justinas@users.noreply.github.com>
+From: "SaltyKitkat" <SaltyKitkat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miniupnpd-nftables: init at 2.3.3
-Date: Fri, 08 Dec 2023 12:11:40 +0000
-Message-ID: <239028.r1772217416@nixpkgs.nixlore.dev>
-In-Reply-To: <239028@nixpkgs.nixlore.dev>
-References: <239028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] llvm 15, 16: add zstd support
+Date: Wed, 13 Dec 2023 15:23:38 +0000
+Message-ID: <238866.c1854136126@nixpkgs.nixlore.dev>
+In-Reply-To: <238866@nixpkgs.nixlore.dev>
+References: <238866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239028#pullrequestreview-1772217416
-X-GitHub-Login: justinas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238866#issuecomment-1854136126
+X-GitHub-Login: SaltyKitkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: justinas <justinas@users.noreply.github.com>
+ping @rrbutani
+Can this be merged now?
+Or need more improvements?
