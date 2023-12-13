@@ -1,17 +1,27 @@
-From: "dblsaiko" <dblsaiko@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/krb5: cleanup, fix and RFC42-ify
-Date: Tue, 12 Dec 2023 01:13:42 +0000
-Message-ID: <243169.c1851147896@nixpkgs.nixlore.dev>
-In-Reply-To: <243169@nixpkgs.nixlore.dev>
-References: <243169@nixpkgs.nixlore.dev>
+Date: Wed, 13 Dec 2023 06:55:53 +0000
+Message-ID: <243169.rc1424921116@nixpkgs.nixlore.dev>
+In-Reply-To: <243169.rc1420864129@nixpkgs.nixlore.dev>
+References: <243169@nixpkgs.nixlore.dev> <243169.rc1420864129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243169#issuecomment-1851147896
-X-GitHub-Login: dblsaiko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243169#discussion_r1424921116
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Personally usually I'd also put it there because it really doesn't hurt to have it and it's like 5 extra lines which does a great deal for external extensibility of the module. I've been hit by it missing a couple times already in other modules...
+> diff --git a/nixos/modules/security/krb5/krb5-conf-format.nix b/nixos/modules/security/krb5/krb5-conf-format.nix
+> @@ -0,0 +1,87 @@
+> [...]
+> +
+> +    formatAtom = name: atom: let
+> +      v = if isBool atom then boolToString atom else toString atom;
+> +    in "${name} = ${v}";
+> +  in
+> +    name: value: pkgs.writeText name ''
+> +      ${formatToplevel value}
+> +    '';
 
-But I feel like now with the addition of `include` being properly supported (thanks @h7x4!) that should cover all use cases of extraConfig while being way less sketchy (in terms of merge order potentially changing the meaning of the file contents).
+Update: I played a bit around with `verify_krb5_conf`, but unfortunately it way too strict to be reasonable for a checkPhase. It also tries to resolve the domain names of `kdc` and `admin_server`, which is a no go in the sandboxed environment. Let's drop the idea and go with what we have.
