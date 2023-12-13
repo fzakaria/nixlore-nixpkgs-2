@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler.ghc9{6,8}: work around output cycles on aarch64-darwin
-Date: Tue, 12 Dec 2023 23:16:18 +0000
-Message-ID: <258280.merged.1702422978@nixpkgs.nixlore.dev>
-In-Reply-To: <258280@nixpkgs.nixlore.dev>
-References: <258280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffsubsync: init at 0.4.25
+Date: Wed, 13 Dec 2023 08:46:16 +0000
+Message-ID: <258465.merged.1702457176@nixpkgs.nixlore.dev>
+In-Reply-To: <258465@nixpkgs.nixlore.dev>
+References: <258465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258280
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258465
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 54fc9f63561a5522161600bdbe392b67a698ce59.
+Merged into master as c01effdecaa63c4e09e45eee5543486f3f670b74.
