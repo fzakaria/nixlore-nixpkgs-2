@@ -1,13 +1,13 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xfsprogs: 6.4.0 -> 6.6.0
-Date: Thu, 14 Dec 2023 06:13:30 +0000
-Message-ID: <260867.rc1426218363@nixpkgs.nixlore.dev>
+Date: Thu, 14 Dec 2023 15:34:27 +0000
+Message-ID: <260867.rc1426884999@nixpkgs.nixlore.dev>
 In-Reply-To: <260867.rc1426003979@nixpkgs.nixlore.dev>
 References: <260867@nixpkgs.nixlore.dev> <260867.rc1426003979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260867#discussion_r1426218363
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260867#discussion_r1426884999
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,6 @@ Content-Transfer-Encoding: 8bit
 > +   Support for these features was added in kernel 4.9 and 5.19 and nrext64 was deemed stable in kernel 6.5.
 > +   **Current GRUB2 cannot boot from these filesystems**.
 
-I think it was fixed in GRUB master, but our revision doesn't have it yet.
+Right. So my suggestion would be to merge this as is and update this release-notes entry once (our) grub2 can read these filesystems.
+
+But I'm obviously open to other suggestions. IMO booting from XFS is quite a niche use-case.
