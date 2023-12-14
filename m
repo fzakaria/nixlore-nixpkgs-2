@@ -1,17 +1,19 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "tomgray" <tomgray@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/netmeta: init
-Date: Wed, 13 Dec 2023 17:24:45 +0000
-Message-ID: <232490.c1854409323@nixpkgs.nixlore.dev>
-In-Reply-To: <232490@nixpkgs.nixlore.dev>
-References: <232490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gasket: moved to linux-kernels.nix
+Date: Thu, 14 Dec 2023 19:24:31 +0000
+Message-ID: <232136.c1856449018@nixpkgs.nixlore.dev>
+In-Reply-To: <232136@nixpkgs.nixlore.dev>
+References: <232136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232490#issuecomment-1854409323
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232136#issuecomment-1856449018
+X-GitHub-Login: tomgray
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We would kindly request for this PR not be merged in the current state, or it be renamed to something like netmeta-lite, to avoid unnecessary work and migrations.
+Thanks a lot for making this fix.
 
-Gonna mark it as draft in order to prevent that.
+Kernels >= 6.4 need a later version of upstream that includes https://github.com/google/gasket-driver/pull/13.
+
+I worked around this on `nixos-23.11` with this: https://github.com/NixOS/nixpkgs/issues/244009#issuecomment-1838033732
