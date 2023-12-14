@@ -1,17 +1,16 @@
-From: "Endle" <Endle@users.noreply.github.com>
+From: "poelzi" <poelzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: XcodeGen
-Date: Wed, 13 Dec 2023 02:04:21 +0000
-Message-ID: <208816.c1853151605@nixpkgs.nixlore.dev>
-In-Reply-To: <208816@nixpkgs.nixlore.dev>
-References: <208816@nixpkgs.nixlore.dev>
+Subject: Re: spyglass - personal search engine in Rust
+Date: Thu, 14 Dec 2023 02:23:09 +0000
+Message-ID: <208977.c1855007527@nixpkgs.nixlore.dev>
+In-Reply-To: <208977@nixpkgs.nixlore.dev>
+References: <208977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208816#issuecomment-1853151605
-X-GitHub-Login: Endle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208977#issuecomment-1855007527
+X-GitHub-Login: poelzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Special thanks to samasaur! 
-
-https://matrix.to/#/!lheuhImcToQZYTQTuI:nixos.org/$axu7E4fIjjGho4uS9mwLlAIuhHJnfK2JgM5PnMv10nc?via=nixos.org&via=matrix.org&via=beeper.com
+I don't see having the time finishing this:
+Here is my current state: https://github.com/poelzi/nixpkgs/tree/spyglass
