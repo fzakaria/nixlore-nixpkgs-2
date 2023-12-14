@@ -1,13 +1,13 @@
-From: "amnore" <amnore@users.noreply.github.com>
+From: "raphaelr" <raphaelr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openresolv: add gnused and dbus to PATH
-Date: Thu, 14 Dec 2023 01:57:06 +0000
-Message-ID: <236255.closed.1702519026@nixpkgs.nixlore.dev>
-In-Reply-To: <236255@nixpkgs.nixlore.dev>
-References: <236255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] treewide: convert remaining rust packages with git dependencies to `importCargoLock`
+Date: Thu, 14 Dec 2023 12:03:58 +0000
+Message-ID: <236308.closed.1702555438@nixpkgs.nixlore.dev>
+In-Reply-To: <236308@nixpkgs.nixlore.dev>
+References: <236308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236255
-X-GitHub-Login: amnore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236308
+X-GitHub-Login: raphaelr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
