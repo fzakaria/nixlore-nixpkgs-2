@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.nfnl: init at 2023-09-08
-Date: Wed, 13 Dec 2023 21:03:17 +0000
-Message-ID: <260058.merged.1702501397@nixpkgs.nixlore.dev>
-In-Reply-To: <260058@nixpkgs.nixlore.dev>
-References: <260058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] haskell.compiler.ghc98: init at 9.8.1
+Date: Thu, 14 Dec 2023 17:01:06 +0000
+Message-ID: <260138.c1856217918@nixpkgs.nixlore.dev>
+In-Reply-To: <260138@nixpkgs.nixlore.dev>
+References: <260138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260058
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260138#issuecomment-1856217918
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8b1862f6c6f11e8a2696f65524d42f880c0c3ff6.
+#274245 for GHC 9.6.3 binary.
