@@ -1,15 +1,15 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "MangoIV" <MangoIV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] shipwright: 7.0.2 -> 7.1.0
-Date: Thu, 14 Dec 2023 04:27:49 +0000
-Message-ID: <242259.closed.1702528069@nixpkgs.nixlore.dev>
-In-Reply-To: <242259@nixpkgs.nixlore.dev>
-References: <242259@nixpkgs.nixlore.dev>
+Subject: Re: bluetooth low energy devices stopped working on newer linux kernels (6.4)
+Date: Thu, 14 Dec 2023 09:40:52 +0000
+Message-ID: <242313.c1855507606@nixpkgs.nixlore.dev>
+In-Reply-To: <242313@nixpkgs.nixlore.dev>
+References: <242313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242259
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242313#issuecomment-1855507606
+X-GitHub-Login: MangoIV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I think it's pretty clear by now that this issue is caused by ZMK. If you run into this issue, please refer to the discussion above which should solve your problems.
