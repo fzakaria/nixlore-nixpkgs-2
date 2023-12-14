@@ -1,25 +1,20 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/krb5: cleanup, fix and RFC42-ify
-Date: Wed, 13 Dec 2023 20:01:43 +0000
-Message-ID: <243169.c1854621802@nixpkgs.nixlore.dev>
-In-Reply-To: <243169@nixpkgs.nixlore.dev>
-References: <243169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pineflash: init at 0.5.4
+Date: Thu, 14 Dec 2023 12:55:30 +0000
+Message-ID: <243312.c1855801776@nixpkgs.nixlore.dev>
+In-Reply-To: <243312@nixpkgs.nixlore.dev>
+References: <243312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243169#issuecomment-1854621802
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243312#issuecomment-1855801776
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 273807` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+```
+❯ ./result/bin/pineflash
+A massive error occured, not sure whats goin on here.
+```
 
-  7 packages built:
-
-- citrix_workspace (citrix_workspace_23_09_0)
-- citrix_workspace_23_02_0
-- citrix_workspace_23_07_0
-- heimdal
-- heimdal.dev
-- heimdal.info
-- heimdal.man
+On sway, x86_64-linux.
