@@ -1,16 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "arnarg" <arnarg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netlify-cli: use buildNpmPackage
-Date: Tue, 12 Dec 2023 19:56:36 +0000
-Message-ID: <243664.c1852712489@nixpkgs.nixlore.dev>
-In-Reply-To: <243664@nixpkgs.nixlore.dev>
-References: <243664@nixpkgs.nixlore.dev>
+Subject: Re: Postgresql isn't built with PAM, LDAP, mDNS support
+Date: Thu, 14 Dec 2023 07:20:43 +0000
+Message-ID: <243755.c1855285323@nixpkgs.nixlore.dev>
+In-Reply-To: <243755@nixpkgs.nixlore.dev>
+References: <243755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243664#issuecomment-1852712489
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243755#issuecomment-1855285323
+X-GitHub-Login: arnarg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How's the progress on this?
-#273812 just pointed out that the current packaging is rather out of date. Wdyt?
+PAM support has been added in #267393
