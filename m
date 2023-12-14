@@ -1,13 +1,13 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xfsprogs: 6.4.0 -> 6.6.0
-Date: Wed, 13 Dec 2023 23:56:47 +0000
-Message-ID: <260867.rc1426003979@nixpkgs.nixlore.dev>
-In-Reply-To: <260867.patch.da6bfeee123d@nixpkgs.nixlore.dev>
-References: <260867@nixpkgs.nixlore.dev> <260867.patch.da6bfeee123d@nixpkgs.nixlore.dev>
+Date: Thu, 14 Dec 2023 06:13:30 +0000
+Message-ID: <260867.rc1426218363@nixpkgs.nixlore.dev>
+In-Reply-To: <260867.rc1426003979@nixpkgs.nixlore.dev>
+References: <260867@nixpkgs.nixlore.dev> <260867.rc1426003979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260867#discussion_r1426003979
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260867#discussion_r1426218363
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,6 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +   Support for these features was added in kernel 4.9 and 5.19 and nrext64 was deemed stable in kernel 6.5.
 > +   **Current GRUB2 cannot boot from these filesystems**.
 
-cc @K900, since you last updated the grub2 package.
-
-Can you either remove this if the next update supports this (or just ping me and I'll take a look)?
+I think it was fixed in GRUB master, but our revision doesn't have it yet.
