@@ -1,13 +1,13 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] packages-config.nix: ignore haskellPackages.hs-mesos
-Date: Wed, 06 Dec 2023 17:56:47 +0000
-Message-ID: <158656.rc1417760594@nixpkgs.nixlore.dev>
-In-Reply-To: <158656.patch.b8ec9cbbba86@nixpkgs.nixlore.dev>
-References: <158656@nixpkgs.nixlore.dev> <158656.patch.b8ec9cbbba86@nixpkgs.nixlore.dev>
+Date: Fri, 15 Dec 2023 10:21:06 +0000
+Message-ID: <158656.rc1427806641@nixpkgs.nixlore.dev>
+In-Reply-To: <158656.rc1417760594@nixpkgs.nixlore.dev>
+References: <158656@nixpkgs.nixlore.dev> <158656.rc1417760594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158656#discussion_r1417760594
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158656#discussion_r1427806641
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      # override in configuration-nix.nix
 > +      hs-mesos = null;
 
-Can this be dropped now?
+Yes.
