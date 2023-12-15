@@ -1,19 +1,15 @@
-From: "zeuner" <zeuner@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] substudy: init at 0.6.10
-Date: Wed, 13 Dec 2023 23:09:43 +0000
-Message-ID: <256309.r1780635895@nixpkgs.nixlore.dev>
-In-Reply-To: <256309@nixpkgs.nixlore.dev>
-References: <256309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "Revert "Merge pull request #253760 from chivay/bootstrap-scrt""
+Date: Fri, 15 Dec 2023 19:10:21 +0000
+Message-ID: <256439.c1858365657@nixpkgs.nixlore.dev>
+In-Reply-To: <256439@nixpkgs.nixlore.dev>
+References: <256439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256309#pullrequestreview-1780635895
-X-GitHub-Login: zeuner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256439#issuecomment-1858365657
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: zeuner <zeuner@users.noreply.github.com>
+What's the story with this? Did the bootstrap tools ever get updated after this change? Did it achieve @chivay 's goals?
