@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Sway does not start with Vulkan renderer on AMD GPU
-Date: Sat, 09 Dec 2023 09:54:47 +0000
-Message-ID: <229108.closed.1702115687@nixpkgs.nixlore.dev>
-In-Reply-To: <229108@nixpkgs.nixlore.dev>
-References: <229108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] platformio: Provide dependencies for esp-idf
+Date: Fri, 15 Dec 2023 19:20:40 +0000
+Message-ID: <229461.closed.1702668040@nixpkgs.nixlore.dev>
+In-Reply-To: <229461@nixpkgs.nixlore.dev>
+References: <229461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229108
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229461
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Closed without merging.
