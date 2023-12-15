@@ -1,15 +1,16 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.arrow: 1.2.3 -> 1.3.0
-Date: Thu, 14 Dec 2023 01:07:23 +0000
-Message-ID: <259847.closed.1702516043@nixpkgs.nixlore.dev>
-In-Reply-To: <259847@nixpkgs.nixlore.dev>
-References: <259847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/prosody: rewrite module
+Date: Fri, 15 Dec 2023 00:04:22 +0000
+Message-ID: <260006.c1857031816@nixpkgs.nixlore.dev>
+In-Reply-To: <260006@nixpkgs.nixlore.dev>
+References: <260006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259847
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260006#issuecomment-1857031816
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+i will try to find some motivation to rebase this over the break
+is anyone keen to test? write release notes? it would be nice to get this merged soon
