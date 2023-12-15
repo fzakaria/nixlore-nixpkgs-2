@@ -1,17 +1,15 @@
-From: "danielgafni" <danielgafni@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vscode.fhs: won't start first time
-Date: Thu, 14 Dec 2023 11:48:11 +0000
-Message-ID: <246509.c1855702079@nixpkgs.nixlore.dev>
-In-Reply-To: <246509@nixpkgs.nixlore.dev>
-References: <246509@nixpkgs.nixlore.dev>
+Subject: Re: Stage 2 System Failure with Syncthing and update-users-groups.pl with user home symlink
+Date: Fri, 15 Dec 2023 03:24:54 +0000
+Message-ID: <246235.c1857211722@nixpkgs.nixlore.dev>
+In-Reply-To: <246235@nixpkgs.nixlore.dev>
+References: <246235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246509#issuecomment-1855702079
-X-GitHub-Login: danielgafni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246235#issuecomment-1857211722
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @yorickvP ! 
-Where exactly do you place the electron upgrade work around? 
-Thanks :)
+may be relevant: https://github.com/NixOS/nixpkgs/issues/267982
