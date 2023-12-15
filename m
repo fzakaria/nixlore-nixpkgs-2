@@ -1,17 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cabal/Haskell: Importing generated path module leads to large closure
-Date: Wed, 15 Nov 2023 16:53:32 +0000
-Message-ID: <164630.c1812906294@nixpkgs.nixlore.dev>
-In-Reply-To: <164630@nixpkgs.nixlore.dev>
-References: <164630@nixpkgs.nixlore.dev>
+Subject: Re: Go-Ethereum CVE-2021-42219
+Date: Fri, 15 Dec 2023 00:08:05 +0000
+Message-ID: <164640.c1857040519@nixpkgs.nixlore.dev>
+In-Reply-To: <164640@nixpkgs.nixlore.dev>
+References: <164640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/164630#issuecomment-1812906294
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/164640#issuecomment-1857040519
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, after rereading your comment and my message, my message does not feel as clear, as it could be.
-
-You cannot detect whether a Haskell library triggers this bug by looking at its runtime closure. As I said, the closure is expected to be huge. A Haskell library triggers this bug, if it contains a store-path reference to itself in its compilation output. (A library might also contain self-references in other parts of its outputs, e.g., in the docs, but that’s not an issue because those don’t get linked into the final binary.) I assume you could try to figure that out with the `strings` utility, but I have never tried.
+Fixed in 2cb17fa48711714e0faa20f317f80d5edc6189ef.
