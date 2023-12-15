@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Apps launched by xdg-open can misbehave when called from FHS envs or wrapped programs
-Date: Mon, 11 Dec 2023 19:06:55 +0000
-Message-ID: <160923.c1850710902@nixpkgs.nixlore.dev>
-In-Reply-To: <160923@nixpkgs.nixlore.dev>
-References: <160923@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 111: unzip-6.0: 2 advisories [7.8]
+Date: Fri, 15 Dec 2023 00:36:54 +0000
+Message-ID: <160716.c1857086090@nixpkgs.nixlore.dev>
+In-Reply-To: <160716@nixpkgs.nixlore.dev>
+References: <160716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160923#issuecomment-1850710902
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160716#issuecomment-1857086090
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/cant-open-steam-links-from-proton-games/36734/4
+Fixed in 0a3e68ba844bf17891c8702604b6149f556b447c
