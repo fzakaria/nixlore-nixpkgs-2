@@ -1,27 +1,17 @@
-From: "mausch" <mausch@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xu4: init at 1.4.3
-Date: Tue, 31 Oct 2023 22:33:30 +0000
-Message-ID: <181866.rc1378223959@nixpkgs.nixlore.dev>
-In-Reply-To: <181866.rc1064406576@nixpkgs.nixlore.dev>
-References: <181866@nixpkgs.nixlore.dev> <181866.rc1064406576@nixpkgs.nixlore.dev>
+Subject: Re: abseil-cpp LTS is out of date
+Date: Sat, 16 Dec 2023 21:11:41 +0000
+Message-ID: <181672.c1858931177@nixpkgs.nixlore.dev>
+In-Reply-To: <181672@nixpkgs.nixlore.dev>
+References: <181672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181866#discussion_r1378223959
-X-GitHub-Login: mausch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181672#issuecomment-1858931177
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/xu4/default.nix b/pkgs/games/xu4/default.nix
-> @@ -0,0 +1,78 @@
-> [...]
-> +    icon = "xu4";
-> +    comment = "Ultima IV engine";
-> +    desktopName = "xu4";
-> +    categories = [ "Game" ];
-> +  })];
-> +
-> +  meta = with lib; {
-> +    homepage = "http://xu4.sourceforge.net/";
+Closing this, since the desired version is packaged
 
-oops, reapplied in https://github.com/NixOS/nixpkgs/pull/181866/commits/467e54a9d3a81db5f064aa834b44eead13124b59
+![image](https://github.com/NixOS/nixpkgs/assets/140964/c8135f0e-b276-4ef3-9961-45f88860897a)
