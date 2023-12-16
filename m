@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "LudovicoPiero" <LudovicoPiero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lua: split manual into separate output
-Date: Wed, 13 Dec 2023 09:42:25 +0000
-Message-ID: <224295.merged.1702460545@nixpkgs.nixlore.dev>
-In-Reply-To: <224295@nixpkgs.nixlore.dev>
-References: <224295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] NixOS Module: Emptty Display Manager
+Date: Sat, 16 Dec 2023 18:27:03 +0000
+Message-ID: <224378.r1785253329@nixpkgs.nixlore.dev>
+In-Reply-To: <224378@nixpkgs.nixlore.dev>
+References: <224378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224295
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224378#pullrequestreview-1785253329
+X-GitHub-Login: LudovicoPiero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as f5eed8de6a723c61ed1c40a967632bcf78f935b2.
+Approved.
+
+Reviewed-by: LudovicoPiero <LudovicoPiero@users.noreply.github.com>
