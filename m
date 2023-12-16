@@ -1,15 +1,15 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Permission denied on mastodon tootctl
-Date: Mon, 13 Nov 2023 17:01:41 +0000
-Message-ID: <139722.closed.1699894901@nixpkgs.nixlore.dev>
-In-Reply-To: <139722@nixpkgs.nixlore.dev>
-References: <139722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/vaultwarden: make state directory configurable
+Date: Sat, 16 Dec 2023 21:18:19 +0000
+Message-ID: <139645.c1858932218@nixpkgs.nixlore.dev>
+In-Reply-To: <139645@nixpkgs.nixlore.dev>
+References: <139645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139722
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139645#issuecomment-1858932218
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closing because of staleness despite that I am in favor of this change.
