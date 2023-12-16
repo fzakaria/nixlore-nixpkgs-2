@@ -1,15 +1,17 @@
-From: "ckiee" <ckiee@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] g2o: 20230223 -> 20230806
-Date: Mon, 11 Dec 2023 00:59:37 +0000
-Message-ID: <250016.merged.1702256377@nixpkgs.nixlore.dev>
-In-Reply-To: <250016@nixpkgs.nixlore.dev>
-References: <250016@nixpkgs.nixlore.dev>
+Subject: Re: systemd initrd decryption prompt times out after 90 seconds
+Date: Sat, 16 Dec 2023 04:24:02 +0000
+Message-ID: <250003.c1858714064@nixpkgs.nixlore.dev>
+In-Reply-To: <250003@nixpkgs.nixlore.dev>
+References: <250003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250016
-X-GitHub-Login: ckiee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250003#issuecomment-1858714064
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b571c88ad3f8c92da9a7641a7e76f02817a122e4.
+I've also implemented https://github.com/lopsided98/nixos-config/blob/master/machines/HP-Z420/default.nix#L121-L134 which I think we should be able to auto generate. If it is not generic solvable, then at least behind an option which may be by default on.
+
+Also we should treat this issue with a bit of priority because I ended up several times in emergency mode when the unlocking failed even after already entering the normal system.
