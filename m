@@ -1,17 +1,30 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] plugdata: init at 0.8.0
-Date: Sun, 17 Dec 2023 05:01:58 +0000
-Message-ID: <253056.c1859038967@nixpkgs.nixlore.dev>
-In-Reply-To: <253056@nixpkgs.nixlore.dev>
-References: <253056@nixpkgs.nixlore.dev>
+Date: Sun, 17 Dec 2023 14:17:52 +0000
+Message-ID: <253056.rc1429173353@nixpkgs.nixlore.dev>
+In-Reply-To: <253056.patch.be85c7707669@nixpkgs.nixlore.dev>
+References: <253056@nixpkgs.nixlore.dev> <253056.patch.be85c7707669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253056#issuecomment-1859038967
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253056#discussion_r1429173353
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/applications/audio/plugdata/default.nix b/pkgs/applications/audio/plugdata/default.nix
+> @@ -0,0 +1,125 @@
+> [...]
+> +in
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "plugdata";
+> +  version = "0.8.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "plugdata-team";
+> +    repo = finalAttrs.pname;
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3112
+```suggestion
+    repo = "plugdata";
+```
+This is always this value, no matter if we overwrite pname
