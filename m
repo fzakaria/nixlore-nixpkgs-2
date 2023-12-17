@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/vaultwarden: harden systemd units, add tests
-Date: Sat, 16 Dec 2023 21:16:08 +0000
-Message-ID: <245781.rc1428926934@nixpkgs.nixlore.dev>
-In-Reply-To: <245781.patch.f7b63db9f799@nixpkgs.nixlore.dev>
-References: <245781@nixpkgs.nixlore.dev> <245781.patch.f7b63db9f799@nixpkgs.nixlore.dev>
+Date: Sun, 17 Dec 2023 08:27:24 +0000
+Message-ID: <245781.rc1429066722@nixpkgs.nixlore.dev>
+In-Reply-To: <245781.rc1428926807@nixpkgs.nixlore.dev>
+References: <245781@nixpkgs.nixlore.dev> <245781.rc1428926807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245781#discussion_r1428926934
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245781#discussion_r1429066722
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,6 +19,7 @@ Content-Transfer-Encoding: 8bit
 >          ExecStart = "${pkgs.bash}/bin/bash ${./backup.sh}";
 > +
 > +        ReadOnlyDirectories = mkIf (!hasPrefix "/var/lib/bitwarden_rs" cfg.backupDir) [ "/var/lib/bitwarden_rs" ];
-> +        ReadWriteDirectories = [ "-${cfg.backupDir}" ];
 
-I think we can ditch the - here when #259849 is merged
+I don't remember my reason for doing this very clearly, but there's a small `!` in there. I think the idea was that the backup script should not be able to modify any of the data it's copying. But keeping backups in `/var/lib/bitwarden_rs/backup` and marking `/var/lib/bitwarden_rs` as `ReadOnly` caused issues, hence the `hasPrefix`.
+
+It might be overkill, maybe it should be removed.
