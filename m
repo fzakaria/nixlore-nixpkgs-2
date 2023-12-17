@@ -1,19 +1,19 @@
-From: "calacuda" <calacuda@users.noreply.github.com>
+From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package request: mojo
-Date: Sun, 17 Dec 2023 17:27:01 +0000
-Message-ID: <257274.c1859230531@nixpkgs.nixlore.dev>
+Date: Sun, 17 Dec 2023 21:51:03 +0000
+Message-ID: <257274.c1859294907@nixpkgs.nixlore.dev>
 In-Reply-To: <257274@nixpkgs.nixlore.dev>
 References: <257274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257274#issuecomment-1859230531
-X-GitHub-Login: calacuda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257274#issuecomment-1859294907
+X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The [Mojo GitHub repo license](https://github.com/modularml/mojo/blob/main/LICENSE) was updated. Previously, only the examples were under the Apache v2.0 license. However, it seems that as of [this commit](https://github.com/modularml/mojo/commit/eaa387a7ba6ab981b2681c312d181da52ddb07a1), the *entire* repo is under the Apache v2.0 License.
+Unfortunately this is not enough because the repo does not include the SDK download. 
 
-Is this change sufficient for Mojo to get a NixOS package?  
+Furthermore, you need an account to download it and this account must only be used by one person (written in their terms), thus making it infeasible to create a nix package in its current state. That is, of course, if I haven't missed something. Let me know if there is some important details I'm missing.
 
-NOTE:  the license update was made in response to a pull request from Dec 4th, 2023. (i.e. it is a fairly recent change)
+I would suggest creating a derivation for personal use outside nixpkgs until or if it becomes adoptable.
