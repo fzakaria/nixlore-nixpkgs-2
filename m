@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: wrap phase running actions of genericBuild
-Date: Tue, 28 Nov 2023 07:46:13 +0000
-Message-ID: <230874.c1829272950@nixpkgs.nixlore.dev>
-In-Reply-To: <230874@nixpkgs.nixlore.dev>
-References: <230874@nixpkgs.nixlore.dev>
+Subject: Re: Package request: PartKeepr
+Date: Sun, 17 Dec 2023 09:33:13 +0000
+Message-ID: <231025.c1859086429@nixpkgs.nixlore.dev>
+In-Reply-To: <231025@nixpkgs.nixlore.dev>
+References: <231025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230874#issuecomment-1829272950
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231025#issuecomment-1859086429
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/nix-build-phases-run-nix-build-phases-interactively/36090/4
+I started looking into it and found https://github.com/partkeepr/PartKeepr/issues/1059. (Not that we shouldn't package it, but I think it's useful info.)
