@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "arcayr" <arcayr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plugdata: init at 0.8.0
-Date: Sun, 17 Dec 2023 17:04:41 +0000
-Message-ID: <253056.rc1429213377@nixpkgs.nixlore.dev>
-In-Reply-To: <253056.rc1429173584@nixpkgs.nixlore.dev>
-References: <253056@nixpkgs.nixlore.dev> <253056.rc1429173584@nixpkgs.nixlore.dev>
+Subject: Re: burpsuite - Failed to load module "canberra-gtk-module" and bump version to 2023.10
+Date: Sun, 17 Dec 2023 23:36:53 +0000
+Message-ID: <253521.c1859324453@nixpkgs.nixlore.dev>
+In-Reply-To: <253521@nixpkgs.nixlore.dev>
+References: <253521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253056#discussion_r1429213377
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253521#issuecomment-1859324453
+X-GitHub-Login: arcayr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/plugdata/default.nix b/pkgs/applications/audio/plugdata/default.nix
-> @@ -0,0 +1,125 @@
-> [...]
-> +    xorg.libXinerama
-> +    xorg.libXext
-> +    xorg.libXcursor
-> +    xorg.libXrender
-> +  ])}";
-> +  dontPatchELF = true; # needed or nix will try to optimize the binary by removing "useless" rpath
-> +
-> +  patchPhase = ''
-
-If you overwrite patchPhase then patches breaks.
+@rbrewer123 @D3vil0p3r sorry for the delay, i wasn't in the maintainer list when this was created. can you try with `LD_LIBRARY_PATH` set to a directory that has `libgtk-x11`? this works fine on "native" nixos. if this works i can wrap it into the update. i'll be looking at pushing the update sometime this week - i already have the update packaged locally but i was preoccupied over the weekend.
