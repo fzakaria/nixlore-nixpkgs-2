@@ -1,18 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tor-browser: use system install & simplify wrapper
-Date: Sun, 17 Dec 2023 00:31:01 +0000
-Message-ID: <260871.c1858998173@nixpkgs.nixlore.dev>
-In-Reply-To: <260871@nixpkgs.nixlore.dev>
-References: <260871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lomiri.lomiri-action-api: init at 1.1.2
+Date: Sun, 17 Dec 2023 17:32:29 +0000
+Message-ID: <261014.rc1429219125@nixpkgs.nixlore.dev>
+In-Reply-To: <261014.patch.aa17e1989ee8@nixpkgs.nixlore.dev>
+References: <261014@nixpkgs.nixlore.dev> <261014.patch.aa17e1989ee8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260871#issuecomment-1858998173
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261014#discussion_r1429219125
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So, is the `~/.local/share/tor-browser/TorBrowser/Data/Browser/` -> `~/.tor project/firefox/` change fine like this?
-> Should we add a release notes entry?
+> diff --git a/pkgs/desktops/lomiri/qml/lomiri-action-api/default.nix b/pkgs/desktops/lomiri/qml/lomiri-action-api/default.nix
+> @@ -0,0 +1,87 @@
+> [...]
+> +
+> +  outputs = [
+> +    "out"
+> +    "dev"
+> +  ];
+> +
+> +  patches = [
+> +    ./0001-Drop-deprecated-qt5_use_modules.patch
 
-I didn't test it indepth but it seemed to work for me. 😅 I don't know if we break tor logins (forget how they are called) or custom settings
+Can this be upstreamed?
