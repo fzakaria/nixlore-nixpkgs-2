@@ -1,17 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ccoctl: init at 4.13.0
-Date: Wed, 13 Dec 2023 08:55:26 +0000
-Message-ID: <251499.r1779136619@nixpkgs.nixlore.dev>
-In-Reply-To: <251499@nixpkgs.nixlore.dev>
-References: <251499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cnquery: init at 9.11.0
+Date: Sun, 17 Dec 2023 01:12:13 +0000
+Message-ID: <251554.merged.1702775533@nixpkgs.nixlore.dev>
+In-Reply-To: <251554@nixpkgs.nixlore.dev>
+References: <251554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251499#pullrequestreview-1779136619
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251554
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
+Merged into master as f2aff727cf3942e4d8ec41a3a972b4d6bb7d97a4.
