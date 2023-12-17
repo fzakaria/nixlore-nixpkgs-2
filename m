@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Introduce `dockerTools.buildNixShellImage`
-Date: Thu, 14 Dec 2023 11:12:33 +0000
-Message-ID: <172736.c1855652596@nixpkgs.nixlore.dev>
-In-Reply-To: <172736@nixpkgs.nixlore.dev>
-References: <172736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cxxtools: 2.2.1 -> unstable-2021-12-23; tntnet: 2.2.1 -> unstable-2021-03-29
+Date: Sun, 17 Dec 2023 18:16:32 +0000
+Message-ID: <172976.closed.1702836992@nixpkgs.nixlore.dev>
+In-Reply-To: <172976@nixpkgs.nixlore.dev>
+References: <172976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172736#issuecomment-1855652596
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172976
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/create-docker-container-from-nix-shell/17441/6
+Closed without merging.
