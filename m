@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "luleyleo" <luleyleo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] OVMF: support RiscV64
-Date: Tue, 28 Nov 2023 20:03:56 +0000
-Message-ID: <226485.closed.1701201836@nixpkgs.nixlore.dev>
-In-Reply-To: <226485@nixpkgs.nixlore.dev>
-References: <226485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sqlboiler: init at 4.14.2
+Date: Sun, 17 Dec 2023 14:43:22 +0000
+Message-ID: <226268.c1859191618@nixpkgs.nixlore.dev>
+In-Reply-To: <226268@nixpkgs.nixlore.dev>
+References: <226268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226485
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226268#issuecomment-1859191618
+X-GitHub-Login: luleyleo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Can this be merged?
