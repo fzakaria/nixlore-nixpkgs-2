@@ -1,15 +1,17 @@
-From: "arnarg" <arnarg@users.noreply.github.com>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Postgresql isn't built with PAM, LDAP, mDNS support
-Date: Thu, 14 Dec 2023 07:20:43 +0000
-Message-ID: <243755.c1855285323@nixpkgs.nixlore.dev>
-In-Reply-To: <243755@nixpkgs.nixlore.dev>
-References: <243755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustdesk-server: init at 1.1.8
+Date: Sun, 17 Dec 2023 17:09:25 +0000
+Message-ID: <243556.c1859226399@nixpkgs.nixlore.dev>
+In-Reply-To: <243556@nixpkgs.nixlore.dev>
+References: <243556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243755#issuecomment-1855285323
-X-GitHub-Login: arnarg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243556#issuecomment-1859226399
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PAM support has been added in #267393
+> There are no options for it e.g. port, data storage etc?
+
+I was wondering the same thing. I would have thought this would be available as a service, like `services.jitsi-meet.*`, etc.
