@@ -1,23 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/vaultwarden: harden systemd units, add tests
-Date: Sun, 17 Dec 2023 17:07:31 +0000
-Message-ID: <245781.rc1429213966@nixpkgs.nixlore.dev>
-In-Reply-To: <245781.rc1428926807@nixpkgs.nixlore.dev>
-References: <245781@nixpkgs.nixlore.dev> <245781.rc1428926807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lomiri.lomiri-download-manager: init at 0.1.2
+Date: Sun, 17 Dec 2023 23:07:06 +0000
+Message-ID: <245900.c1859316157@nixpkgs.nixlore.dev>
+In-Reply-To: <245900@nixpkgs.nixlore.dev>
+References: <245900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245781#discussion_r1429213966
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245900#issuecomment-1859316157
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/vaultwarden/default.nix b/nixos/modules/services/security/vaultwarden/default.nix
-> @@ -221,6 +250,28 @@ in {
->          User = mkDefault user;
->          Group = mkDefault group;
->          ExecStart = "${pkgs.bash}/bin/bash ${./backup.sh}";
-> +
-> +        ReadOnlyDirectories = mkIf (!hasPrefix "/var/lib/bitwarden_rs" cfg.backupDir) [ "/var/lib/bitwarden_rs" ];
-
-I think it is alright if it can read and write all the data. It is a big improvement from the status quo regardless.
+Rebased to resolve merge conflict.
