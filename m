@@ -1,18 +1,27 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "clefru" <clefru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: lemmy
-Date: Mon, 26 Jun 2023 04:42:19 +0000
-Message-ID: <101777.c1606582676@nixpkgs.nixlore.dev>
-In-Reply-To: <101777@nixpkgs.nixlore.dev>
-References: <101777@nixpkgs.nixlore.dev>
+Subject: Re: [package request]: NordVPN
+Date: Sun, 17 Dec 2023 16:17:15 +0000
+Message-ID: <101864.c1859214194@nixpkgs.nixlore.dev>
+In-Reply-To: <101864@nixpkgs.nixlore.dev>
+References: <101864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101777#issuecomment-1606582676
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101864#issuecomment-1859214194
+X-GitHub-Login: clefru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Environment variables should ideally not be used for secret, any other process on the machine can see other environment variables from other processes.
-The ideal solution here is to make a PR upstream to enable reading secrets from files as well and using loadcredential to read those.
-
-Im travelling now, but should have time to review this soon
+OT but working alternative to packaging the non-free app: 
+```
+nix-shell -p wgnord
+mkdir -p /var/lib/wgnord
+curl https://raw.githubusercontent.com/phirecc/wgnord/master/template.conf > /var/lib/wgnord/template.conf
+wgnord l $YOUR_CREDS_SEE_GITHUB_REPO_HOW_TO_GET_IT
+wgnord c germany
+```
+wgnord writes a wg-quick target to /etc/wireguard, which can be added to 
+```
+networking.wg-quick.interfaces.wgnord = "/etc/wireguard/wgnord.conf"
+```
+See the GitHub repo for more information: https://github.com/phirecc/wgnord
