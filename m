@@ -1,22 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Wulfsta" <Wulfsta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: disable NSCD when DNSSEC validation is disabled in timesyncd
-Date: Sat, 16 Dec 2023 15:35:02 +0000
-Message-ID: <239201.r1785184939@nixpkgs.nixlore.dev>
-In-Reply-To: <239201@nixpkgs.nixlore.dev>
-References: <239201@nixpkgs.nixlore.dev>
+Subject: Re: Package request: OrcaSlicer
+Date: Sun, 17 Dec 2023 22:12:17 +0000
+Message-ID: <239390.c1859300474@nixpkgs.nixlore.dev>
+In-Reply-To: <239390@nixpkgs.nixlore.dev>
+References: <239390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239201#pullrequestreview-1785184939
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239390#issuecomment-1859300474
+X-GitHub-Login: Wulfsta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking good!
-
-I got the test to succeed with the patch applied, and verified it times out without the patch applied.
-
-I think the VM test could be made a bit easier to understand and some comments could be added.
-We also can move the LD_LIBRARY path env to a NixOS config to only apply when it's needed.
-
-I put some comments inline.
+Anyone looking to use the v1.8.1 OrcaSlicer release can simply use [this](https://github.com/Wulfsta/orca-slicer-flake) in the interim.
