@@ -1,16 +1,15 @@
-From: "poelzi" <poelzi@users.noreply.github.com>
+From: "Endle" <Endle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: spyglass - personal search engine in Rust
-Date: Thu, 14 Dec 2023 02:23:09 +0000
-Message-ID: <208977.c1855007527@nixpkgs.nixlore.dev>
-In-Reply-To: <208977@nixpkgs.nixlore.dev>
-References: <208977@nixpkgs.nixlore.dev>
+Subject: Re: XcodeGen
+Date: Mon, 18 Dec 2023 01:43:57 +0000
+Message-ID: <208816.c1859410449@nixpkgs.nixlore.dev>
+In-Reply-To: <208816@nixpkgs.nixlore.dev>
+References: <208816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208977#issuecomment-1855007527
-X-GitHub-Login: poelzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208816#issuecomment-1859410449
+X-GitHub-Login: Endle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't see having the time finishing this:
-Here is my current state: https://github.com/poelzi/nixpkgs/tree/spyglass
+I've pushed my nix build to NUR: https://github.com/Endle/nur-packages/tree/master/pkgs/xcodegen
