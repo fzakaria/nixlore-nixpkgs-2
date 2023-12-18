@@ -1,15 +1,17 @@
 From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lomiri.lomiri-url-dispatcher: init at 0.1.3
-Date: Sun, 17 Dec 2023 23:46:37 +0000
-Message-ID: <259377.c1859327784@nixpkgs.nixlore.dev>
-In-Reply-To: <259377@nixpkgs.nixlore.dev>
-References: <259377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] persistent-cache-cpp: init at 1.0.5
+Date: Mon, 18 Dec 2023 01:43:43 +0000
+Message-ID: <259393.c1859410309@nixpkgs.nixlore.dev>
+In-Reply-To: <259393@nixpkgs.nixlore.dev>
+References: <259393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259377#issuecomment-1859327784
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259393#issuecomment-1859410309
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased to resolve merge conflict, and squashed.
+Sorry, took me some time to get around to this. Bumped to new version, and submitted afew changes upstream which we now `fetchpatch`.
+
+(The `libdir` patching in the pkg-config file should also be upstreamable, but I didn't remember the correct way of approaching that OTTOMH)
