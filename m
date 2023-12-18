@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lomiri.lomiri-notifications: init at 1.3.0
-Date: Mon, 18 Dec 2023 13:25:20 +0000
-Message-ID: <261036.merged.1702905920@nixpkgs.nixlore.dev>
-In-Reply-To: <261036@nixpkgs.nixlore.dev>
-References: <261036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] lomiri.history-service: init at 0.4
+Date: Mon, 18 Dec 2023 13:34:17 +0000
+Message-ID: <261031.c1860515259@nixpkgs.nixlore.dev>
+In-Reply-To: <261031@nixpkgs.nixlore.dev>
+References: <261031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261031#issuecomment-1860515259
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f99e344c87be7b59ba09ed574e76c82b5f6a357.
+Your thorough work is exemplary. It is a joy reviewing these
