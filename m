@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pjones" <pjones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd initrd decryption prompt times out after 90 seconds
-Date: Mon, 18 Dec 2023 22:01:22 +0000
-Message-ID: <250003.c1861760241@nixpkgs.nixlore.dev>
-In-Reply-To: <250003@nixpkgs.nixlore.dev>
-References: <250003@nixpkgs.nixlore.dev>
+Subject: Re: Long boot with devices with ":" in path
+Date: Mon, 18 Dec 2023 22:18:18 +0000
+Message-ID: <249836.c1861780734@nixpkgs.nixlore.dev>
+In-Reply-To: <249836@nixpkgs.nixlore.dev>
+References: <249836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250003#issuecomment-1861760241
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249836#issuecomment-1861780734
+X-GitHub-Login: pjones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You mean like?
+@Madouura I don't use bcachefs so I don't know what the `UUID=` mechanism is.
 
-```nix
-boot.initrd.systemd.services."zfs-import-root" = let
-  zfsPools = [
-    "dev-mapper-machine\\x2deins.device"
-    "dev-mapper-machine\\x2dzwei.device"
-  ];
-  in {
-    wants = zfsPools;
-    after = zfsPools;
-  };
-```
+Is it safe to simply revert your patch to `waitDevice`?
