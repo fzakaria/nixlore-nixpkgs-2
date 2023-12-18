@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] persistent-cache-cpp: init at 1.0.5
-Date: Mon, 18 Dec 2023 13:07:25 +0000
-Message-ID: <259393.merged.1702904845@nixpkgs.nixlore.dev>
-In-Reply-To: <259393@nixpkgs.nixlore.dev>
-References: <259393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gtimelog: unstable-2020-05-16 -> unstable-2023-10-05 & cleanup
+Date: Mon, 18 Dec 2023 22:35:27 +0000
+Message-ID: <259395.r1787817602@nixpkgs.nixlore.dev>
+In-Reply-To: <259395@nixpkgs.nixlore.dev>
+References: <259395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259393
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259395#pullrequestreview-1787817602
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 70481d4f54ec7343bd4046dfb30c15536bf4278b.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
