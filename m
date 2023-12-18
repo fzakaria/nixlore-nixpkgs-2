@@ -1,15 +1,15 @@
-From: "jcmsj" <jcmsj@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Visual studio code (vscode) only show a blank window after a recent update
-Date: Sun, 17 Dec 2023 06:59:47 +0000
-Message-ID: <259929.c1859056139@nixpkgs.nixlore.dev>
-In-Reply-To: <259929@nixpkgs.nixlore.dev>
-References: <259929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lomiri.lomiri-thumbnailer: init at 3.0.2
+Date: Mon, 18 Dec 2023 15:32:28 +0000
+Message-ID: <259740.c1860825115@nixpkgs.nixlore.dev>
+In-Reply-To: <259740@nixpkgs.nixlore.dev>
+References: <259740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259929#issuecomment-1859056139
-X-GitHub-Login: jcmsj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259740#issuecomment-1860825115
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, deleting GPUCache works for me
+Unblocked now, but still need to upstream patches.
