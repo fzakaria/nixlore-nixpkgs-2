@@ -1,17 +1,21 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "pjones" <pjones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd initrd decryption prompt times out after 90 seconds
-Date: Mon, 18 Dec 2023 18:48:28 +0000
-Message-ID: <250003.c1861320757@nixpkgs.nixlore.dev>
-In-Reply-To: <250003@nixpkgs.nixlore.dev>
-References: <250003@nixpkgs.nixlore.dev>
+Subject: Re: Long boot with devices with ":" in path
+Date: Mon, 18 Dec 2023 20:16:41 +0000
+Message-ID: <249836.c1861530715@nixpkgs.nixlore.dev>
+In-Reply-To: <249836@nixpkgs.nixlore.dev>
+References: <249836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250003#issuecomment-1861320757
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249836#issuecomment-1861530715
+X-GitHub-Login: pjones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Don't create custom `.device` units like that. Just order the zfs service against the mapper names, as I described above, instead of `/dev/disk/by-uuid` names. The LUKS logic is already taking care of finding disks by UUID if that's what you care about.
+This should be considered a bug.
 
-There isn't an option that could be turned on by default, because the disks required differ from system to system. The only common thing that *could* be done by default is ordering after `cryptsetup.target`, but as I said before, this breaks other setups that have LUKS devices *on the zpool*.
+There are *a lot* of paths in `/dev/disk/*` that have colons in their name (including RAID UUID devices).  Requiring users to know that devices with colons in their name are treated special is unreasonable, especially if it's not documented.
+
+If bcachefs requires this then I think we need a new configuration option or the stage 1 `waitDevice` function needs to be extended so it considers the file system type before setting `IFS`.
+
+@Madouura @Mic92
