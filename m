@@ -1,15 +1,17 @@
-From: "diego898" <diego898@users.noreply.github.com>
+From: "PowerUser64" <PowerUser64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Freshly installed system takes too long to shutdown on virtualbox
-Date: Fri, 15 Dec 2023 17:34:27 +0000
-Message-ID: <253630.c1858240040@nixpkgs.nixlore.dev>
-In-Reply-To: <253630@nixpkgs.nixlore.dev>
-References: <253630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zrythm: 1.0.0-beta.4.9.1 -> 1.0.0-beta.4.12.5
+Date: Mon, 18 Dec 2023 11:11:20 +0000
+Message-ID: <253765.c1860181404@nixpkgs.nixlore.dev>
+In-Reply-To: <253765@nixpkgs.nixlore.dev>
+References: <253765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253630#issuecomment-1858240040
-X-GitHub-Login: diego898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253765#issuecomment-1860181404
+X-GitHub-Login: PowerUser64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I experienced this with just a fresh install of nixos 23.11 on vritualbox with kde plasta and systemd+efi options selected - with and without the `virtualisation.virtualbox.guest.enable=true;` line present.
+I have updated zrythm on my own branch: https://github.com/PowerUser64/nixpkgs/commit/2aeeeccae670d7f6fe9c88b8e8965b433f25c82b. This brings zrythm to its current version (1.0.0-beta.5.1.1). I used `overrideAttrs` to bring gtk to the required release, and updated carla to the latest commit.
+
+Should I submit a PR with these changes? I don't know whether using `overrideAttrs` inside `buildInputs` is allowed in nixpkgs.
