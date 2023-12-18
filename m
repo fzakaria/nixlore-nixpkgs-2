@@ -1,17 +1,24 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] sgx-sdk: 2.16 -> 2.21
-Date: Mon, 18 Dec 2023 10:58:33 +0000
-Message-ID: <254845.c1860152384@nixpkgs.nixlore.dev>
-In-Reply-To: <254845@nixpkgs.nixlore.dev>
-References: <254845@nixpkgs.nixlore.dev>
+Date: Mon, 18 Dec 2023 13:28:17 +0000
+Message-ID: <254845.rc1430144500@nixpkgs.nixlore.dev>
+In-Reply-To: <254845.patch.84ba69f030f4@nixpkgs.nixlore.dev>
+References: <254845@nixpkgs.nixlore.dev> <254845.patch.84ba69f030f4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254845#issuecomment-1860152384
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254845#discussion_r1430144500
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sbellem @phlip9 If you are happy with this PR, I'd suggest merging it directly and skipping/closing #236815 for simplicity.
+> diff --git a/pkgs/os-specific/linux/sgx/psw/default.nix b/pkgs/os-specific/linux/sgx/psw/default.nix
+> @@ -75,8 +76,7 @@ stdenv.mkDerivation rec {
+>  
+>    dontUseCmakeConfigure = true;
+>  
+> -  # Randomly fails if enabled
+> -  enableParallelBuilding = false;
+> +  enableParallelBuilding = true;
 
-Btw, @phlip9 I really love those comments that you added! It's really helpful, when you are not completely up-to-date on the SGX ecosystem.
+That's set by default by cmake, so it is redundant to set it to true here. Please remove
