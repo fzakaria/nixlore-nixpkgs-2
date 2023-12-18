@@ -1,17 +1,15 @@
-From: "pjones" <pjones@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Long boot with devices with ":" in path
-Date: Mon, 18 Dec 2023 22:18:18 +0000
-Message-ID: <249836.c1861780734@nixpkgs.nixlore.dev>
-In-Reply-To: <249836@nixpkgs.nixlore.dev>
-References: <249836@nixpkgs.nixlore.dev>
+Subject: Re: systemd initrd decryption prompt times out after 90 seconds
+Date: Mon, 18 Dec 2023 23:20:32 +0000
+Message-ID: <250003.c1861844411@nixpkgs.nixlore.dev>
+In-Reply-To: <250003@nixpkgs.nixlore.dev>
+References: <250003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249836#issuecomment-1861780734
-X-GitHub-Login: pjones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250003#issuecomment-1861844411
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Madouura I don't use bcachefs so I don't know what the `UUID=` mechanism is.
-
-Is it safe to simply revert your patch to `waitDevice`?
+Yep. That way you don't need the custom timeout in the `units = ...` stuff.
