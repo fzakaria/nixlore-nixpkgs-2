@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/maddy: Add `listeners` option
-Date: Mon, 18 Dec 2023 11:18:40 +0000
-Message-ID: <153372.c1860197320@nixpkgs.nixlore.dev>
-In-Reply-To: <153372@nixpkgs.nixlore.dev>
-References: <153372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rescrobbled: init at 0.4.0
+Date: Mon, 18 Dec 2023 15:37:09 +0000
+Message-ID: <153392.c1860836805@nixpkgs.nixlore.dev>
+In-Reply-To: <153392@nixpkgs.nixlore.dev>
+References: <153392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153372#issuecomment-1860197320
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153392#issuecomment-1860836805
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this is a difficult change, haven't managed to finish it yet :(
+Superseded by https://github.com/NixOS/nixpkgs/pull/274553
