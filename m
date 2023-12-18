@@ -1,12 +1,12 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] nixos/monado: init
-Date: Mon, 18 Dec 2023 19:40:02 +0000
-Message-ID: <245005.rc1430575007@nixpkgs.nixlore.dev>
+Date: Mon, 18 Dec 2023 19:40:47 +0000
+Message-ID: <245005.rc1430575722@nixpkgs.nixlore.dev>
 In-Reply-To: <245005.patch.8fc2690b73a3@nixpkgs.nixlore.dev>
 References: <245005@nixpkgs.nixlore.dev> <245005.patch.8fc2690b73a3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245005#discussion_r1430575007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245005#discussion_r1430575722
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +      machine.succeed("su -- alice -c env XDG_RUNTIME_DIR=${runtimePath} openxr_runtime_list")
 
-Could we test defaultRuntime here aswell?
-
-```suggestion
-      machine.succeed("su -- alice -c openxr_runtime_list")
-```
+Would it feasible to run i.e. `xrgears` inside a NixOS test?
