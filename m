@@ -1,26 +1,27 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] nixos/monado: init
-Date: Mon, 18 Dec 2023 19:46:32 +0000
-Message-ID: <245005.c1861455417@nixpkgs.nixlore.dev>
-In-Reply-To: <245005@nixpkgs.nixlore.dev>
-References: <245005@nixpkgs.nixlore.dev>
+Date: Mon, 18 Dec 2023 19:49:29 +0000
+Message-ID: <245005.rc1430582726@nixpkgs.nixlore.dev>
+In-Reply-To: <245005.rc1430577349@nixpkgs.nixlore.dev>
+References: <245005@nixpkgs.nixlore.dev> <245005.rc1430577349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245005#issuecomment-1861455417
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245005#discussion_r1430582726
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hold on, just hit this:
+> diff --git a/nixos/modules/services/hardware/monado.nix b/nixos/modules/services/hardware/monado.nix
+> @@ -0,0 +1,86 @@
+> [...]
+> +    };
+> +
+> +    environment.systemPackages = [ cfg.package ];
+> +    environment.pathsToLink = [ "/share/openxr" ];
+> +
+> +    environment.etc."xdg/openxr/1/active_runtime.json" = mkIf cfg.defaultRuntime {
+> +      source = "${cfg.package}/share/openxr/1/openxr_monado.json";
+> +    };
 
-```
-Dec 18 20:45:28 HEPHAISTOS systemd[2711]: monado.service: Main process exited, code=exited, status=255/EXCEPTION
-Dec 18 20:45:28 HEPHAISTOS systemd[2711]: monado.service: Failed with result 'exit-code'.
-Dec 18 20:45:28 HEPHAISTOS systemd[2711]: monado.service: Start request repeated too quickly.
-Dec 18 20:45:28 HEPHAISTOS systemd[2711]: monado.service: Failed with result 'exit-code'.
-Dec 18 20:45:28 HEPHAISTOS systemd[2711]: Failed to start Monado XR runtime service module.
-Dec 18 20:45:28 HEPHAISTOS systemd[2711]: monado.socket: Failed with result 'service-start-limit-hit'.
-```
-
-The socket should probably be configured to get back up in this case.
+SteamVR should have created an override at `~/.config/openxr/1/active_runtime.json`. Perhaps I could add a short warning about it in the option
