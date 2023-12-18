@@ -1,27 +1,27 @@
 From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] nixos/monado: init
-Date: Mon, 18 Dec 2023 19:49:29 +0000
-Message-ID: <245005.rc1430582726@nixpkgs.nixlore.dev>
-In-Reply-To: <245005.rc1430577349@nixpkgs.nixlore.dev>
-References: <245005@nixpkgs.nixlore.dev> <245005.rc1430577349@nixpkgs.nixlore.dev>
+Date: Mon, 18 Dec 2023 19:50:29 +0000
+Message-ID: <245005.rc1430583553@nixpkgs.nixlore.dev>
+In-Reply-To: <245005.rc1430575007@nixpkgs.nixlore.dev>
+References: <245005@nixpkgs.nixlore.dev> <245005.rc1430575007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245005#discussion_r1430582726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245005#discussion_r1430583553
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/monado.nix b/nixos/modules/services/hardware/monado.nix
-> @@ -0,0 +1,86 @@
+> diff --git a/nixos/tests/monado.nix b/nixos/tests/monado.nix
+> @@ -0,0 +1,39 @@
 > [...]
-> +    };
+> +      machine.succeed("loginctl enable-linger alice")
+> +      machine.wait_for_unit("user@${userId}.service")
 > +
-> +    environment.systemPackages = [ cfg.package ];
-> +    environment.pathsToLink = [ "/share/openxr" ];
+> +      machine.wait_for_unit("monado.socket", "alice")
+> +      machine.systemctl("start monado.service", "alice")
+> +      machine.wait_for_unit("monado.service", "alice")
 > +
-> +    environment.etc."xdg/openxr/1/active_runtime.json" = mkIf cfg.defaultRuntime {
-> +      source = "${cfg.package}/share/openxr/1/openxr_monado.json";
-> +    };
+> +      machine.succeed("su -- alice -c env XDG_RUNTIME_DIR=${runtimePath} openxr_runtime_list")
 
-SteamVR should have created an override at `~/.config/openxr/1/active_runtime.json`. Perhaps I could add a short warning about it in the option
+This didn't work without `env XDG_RUNTIME_DIR=${runtimePath}`. I think because this is not a proper (login) session, it didn't pick up these env vars from presumably `pam_systemd`.
