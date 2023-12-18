@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] sgx-sdk: 2.16 -> 2.21
-Date: Mon, 18 Dec 2023 13:29:05 +0000
-Message-ID: <254845.rc1430145292@nixpkgs.nixlore.dev>
-In-Reply-To: <254845.rc1429873067@nixpkgs.nixlore.dev>
-References: <254845@nixpkgs.nixlore.dev> <254845.rc1429873067@nixpkgs.nixlore.dev>
+Date: Mon, 18 Dec 2023 13:30:19 +0000
+Message-ID: <254845.rc1430146593@nixpkgs.nixlore.dev>
+In-Reply-To: <254845.patch.8d2a5753fd6d@nixpkgs.nixlore.dev>
+References: <254845@nixpkgs.nixlore.dev> <254845.patch.8d2a5753fd6d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254845#discussion_r1430145292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254845#discussion_r1430146593
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/sgx/psw/default.nix b/pkgs/os-specific/linux/sgx/psw/default.nix
-> @@ -131,6 +131,31 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/os-specific/linux/sgx/sdk/ipp-crypto.nix b/pkgs/os-specific/linux/sgx/sdk/ipp-crypto.nix
+> @@ -1,36 +1,30 @@
 > [...]
-> +    # Only strip the host libraries. If we don't strip, we accidentally pull in
-> +    # `gcc`...
-> +    #
-> +    # We need to avoid stripping the enclave ".signed.so" files, since that
-> +    # would modify the enclave measurement (hash).
-> +    #
-> +    # TODO(phlip9): put the enclave libraries in a separate directory or tell
-> +    # strip to ignore all "*.signed.so".
+>    };
+>  
+> -  # Fix typo: https://github.com/intel/ipp-crypto/pull/33
+> -  postPatch = ''
+> -    substituteInPlace sources/cmake/ippcp-gen-config.cmake \
+> -      --replace 'ippcpo-config.cmake' 'ippcp-config.cmake'
+> -  '';
+> +  enableParallelBuilding = true;
 
-Or alternatively: could we copy the files in after the stripping?
+Same here
