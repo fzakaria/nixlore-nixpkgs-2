@@ -1,72 +1,15 @@
-From: "marcin-sucharski" <marcin-sucharski@users.noreply.github.com>
+From: "samip5" <samip5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Request: JetBrains `remote-dev-server`
-Date: Sun, 17 Dec 2023 16:58:17 +0000
-Message-ID: <153335.c1859223732@nixpkgs.nixlore.dev>
-In-Reply-To: <153335@nixpkgs.nixlore.dev>
-References: <153335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/maddy: Add `listeners` option
+Date: Mon, 18 Dec 2023 10:32:38 +0000
+Message-ID: <153372.c1860060956@nixpkgs.nixlore.dev>
+In-Reply-To: <153372@nixpkgs.nixlore.dev>
+References: <153372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153335#issuecomment-1859223732
-X-GitHub-Login: marcin-sucharski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153372#issuecomment-1860060956
+X-GitHub-Login: samip5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had the same problem with idea-ultimate. Fixed it with the following patch:
-
-```patch
---- a/idea-ultimate/plugins/remote-dev-server/bin/launcher.sh
-+++ b/idea-ultimate/plugins/remote-dev-server/bin/launcher.sh
-@@ -213,35 +213,6 @@
-   exit 1
- fi
-
--# ---------------------------------------------------------------------
--# Configure fonts and fontconfig
--# ---------------------------------------------------------------------
--if [ $IS_DARWIN -ne 1 ]; then
--  FONTS_CONFIGURATION_SOURCE_PATH="$REMOTE_DEV_SERVER_DIR/selfcontained/fontconfig"
--  if [ ! -d "$FONTS_CONFIGURATION_SOURCE_PATH" ]; then
--    echo "ERROR! Unable to locate font configuration source directory in self-contained distribution: '$FONTS_CONFIGURATION_SOURCE_PATH'." 1>&2
--    exit 1
--  fi
--
--  export INTELLIJ_ORIGINAL_ENV_FONTCONFIG_PATH="${FONTCONFIG_PATH:-}"
--  if [ -z "${FONTCONFIG_PATH:-}" ]; then
--    export FONTCONFIG_PATH="$FONTS_CONFIGURATION_SOURCE_PATH"
--  else
--    export FONTCONFIG_PATH="$FONTCONFIG_PATH:$FONTS_CONFIGURATION_SOURCE_PATH"
--  fi
--
--  export INTELLIJ_ORIGINAL_ENV_XDG_DATA_DIRS="${XDG_DATA_DIRS:-}"
--  # fontconfig checks default fonts in "$XDG_DATA_HOME/fonts" path.
--  # Set this variable to use self-contained default fonts in case no others exist.
--  # Note: XDG_DATA_HOME specify a single path entry that could be re-used in IDEs.
--  #       Use XDG_DATA_DIRS variable to combine with existing paths.
--  if [ -z "${XDG_DATA_DIRS:-}" ]; then
--    export XDG_DATA_DIRS="$FONTS_CONFIGURATION_SOURCE_PATH"
--  else
--    export XDG_DATA_DIRS="$XDG_DATA_DIRS:$FONTS_CONFIGURATION_SOURCE_PATH"
--  fi
--fi
--
- # Handle old names of these vars
- REMOTE_DEV_NON_INTERACTIVE="${REMOTE_DEV_NON_INTERACTIVE:-${CWM_NON_INTERACTIVE:-}}"
- REMOTE_DEV_TRUST_PROJECTS="${REMOTE_DEV_TRUST_PROJECTS:-${CWM_TRUST_PROJECTS:-}}"
-@@ -573,11 +544,6 @@
- # Run the IDE.
- # ---------------------------------------------------------------------
-
--if [ $IS_DARWIN -ne 1 ]; then
--  # will get a crash otherwise due to fontconfig paths being relative
--  cd "$FONTS_CONFIGURATION_SOURCE_PATH" || exit 1
--fi
--
- if [ $IS_DARWIN -eq 1 ]; then
-   LAUNCHER="$IDE_BIN_DIR/../MacOS/$IDE_SCRIPT_NAME"
- else
-```
-
-I suspect this code is some attempt at fixing https://youtrack.jetbrains.com/issue/GTW-4905 or similar issue.
-
-It should be possible to start remote-dev-server in integration tests to verify if it starts and awaits connection. Might be useful for future updates.
+How come this is still a draft?
