@@ -1,15 +1,30 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lomiri.lomiri-download-manager: init at 0.1.2
-Date: Sun, 17 Dec 2023 23:07:06 +0000
-Message-ID: <245900.c1859316157@nixpkgs.nixlore.dev>
-In-Reply-To: <245900@nixpkgs.nixlore.dev>
-References: <245900@nixpkgs.nixlore.dev>
+Date: Mon, 18 Dec 2023 19:34:46 +0000
+Message-ID: <245900.rc1430570618@nixpkgs.nixlore.dev>
+In-Reply-To: <245900.patch.adfa9c95b2c0@nixpkgs.nixlore.dev>
+References: <245900@nixpkgs.nixlore.dev> <245900.patch.adfa9c95b2c0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245900#issuecomment-1859316157
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245900#discussion_r1430570618
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased to resolve merge conflict.
+> diff --git a/pkgs/desktops/lomiri/services/lomiri-download-manager/default.nix b/pkgs/desktops/lomiri/services/lomiri-download-manager/default.nix
+> @@ -0,0 +1,163 @@
+> [...]
+> +    # Remove when version > 0.1.2
+> +    (fetchpatch {
+> +      name = "0001-lomiri-download-manager-Make-documentation-build-optional.patch";
+> +      url = "https://gitlab.com/ubports/development/core/lomiri-download-manager/-/commit/32d7369714c01bd425af9c6de5bdc04399a12e0a.patch";
+> +      hash = "sha256-UztcBAAFXDX2j0X5D3kMp9q0vFm3/PblUAKPJ5nZyiY=";
+> +    })
+> +
+> +    # Make documentation building optional
+
+```suggestion
+```
+
+Looks like a copy-paste error, and `name` clearly explains what the patch does anyway.
