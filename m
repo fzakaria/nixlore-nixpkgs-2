@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "arapov" <arapov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enabling pyobjc on python3Packages
-Date: Fri, 24 Nov 2023 11:26:53 +0000
-Message-ID: <101360.c1825535456@nixpkgs.nixlore.dev>
-In-Reply-To: <101360@nixpkgs.nixlore.dev>
-References: <101360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] uboot: init (firmwareOdroidC2/C4, ubootOdroidC4) Hardkernel's Odroid C4 and Odroid C2 board support, drop Armbian dependency
+Date: Tue, 19 Dec 2023 08:41:53 +0000
+Message-ID: <101454.closed.1702975313@nixpkgs.nixlore.dev>
+In-Reply-To: <101454@nixpkgs.nixlore.dev>
+References: <101454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101360#issuecomment-1825535456
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101454
+X-GitHub-Login: arapov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is totally out of question that we can get that done until the end of November. This is a major task that requires some planning and probably adds ~50 packages.
+Closed without merging.
