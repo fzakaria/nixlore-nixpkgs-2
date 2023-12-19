@@ -1,13 +1,13 @@
-From: "nesteroff" <nesteroff@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] systemd: disable NSCD when DNSSEC validation is disabled in timesyncd
-Date: Tue, 19 Dec 2023 19:12:49 +0000
-Message-ID: <239201.rc1431838830@nixpkgs.nixlore.dev>
+Date: Tue, 19 Dec 2023 19:16:59 +0000
+Message-ID: <239201.rc1431843741@nixpkgs.nixlore.dev>
 In-Reply-To: <239201.rc1428832765@nixpkgs.nixlore.dev>
 References: <239201@nixpkgs.nixlore.dev> <239201.rc1428832765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239201#discussion_r1431838830
-X-GitHub-Login: nesteroff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239201#discussion_r1431843741
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > + Environment=SYSTEMD_NSS_RESOLVE_VALIDATE=0
 > ++Environment=LD_LIBRARY_PATH={{ROOTLIBDIR}}
 
-Actually, it looks like with the nssModules path added to systemd-timesyncd, everything works fine even without the patch because when NSCD fails to resolve the hostname, it falls back to modules from nsswitch.conf. In this case, systemd-resolved resolves the hostname fine because when loaded directly from timesyncd, it gets SYSTEMD_NSS_RESOLVE_VALIDATE=0. Disabling NSCD in systemd-timesyncd helps to save a few seconds, but now I'm not sure if it's worth it.
+The current approach is what I suggested, no? Keep the SYSTEMD_NSS_RESOLVE_VALIDATE=0 part in the patch, but configure the LD_LIBRARY_PATH env var through the module system.
