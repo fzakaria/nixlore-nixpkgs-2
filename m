@@ -1,13 +1,13 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "nesteroff" <nesteroff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] systemd: disable NSCD when DNSSEC validation is disabled in timesyncd
-Date: Tue, 19 Dec 2023 20:04:53 +0000
-Message-ID: <239201.rc1431888052@nixpkgs.nixlore.dev>
+Date: Tue, 19 Dec 2023 20:49:44 +0000
+Message-ID: <239201.rc1431925619@nixpkgs.nixlore.dev>
 In-Reply-To: <239201.rc1428832765@nixpkgs.nixlore.dev>
 References: <239201@nixpkgs.nixlore.dev> <239201.rc1428832765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239201#discussion_r1431888052
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239201#discussion_r1431925619
+X-GitHub-Login: nesteroff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > + Environment=SYSTEMD_NSS_RESOLVE_VALIDATE=0
 > ++Environment=LD_LIBRARY_PATH={{ROOTLIBDIR}}
 
-But nss-resolve is the only NSS module honoring `SYSTEMD_NSS_RESOLVE_VALIDATE=0` env var anyways, no?
+That's correct. I'm just saying that when nss-resolve is disabled we probably still want systemd-timesyncd to keep using other NSS modules that are configured in the system.
