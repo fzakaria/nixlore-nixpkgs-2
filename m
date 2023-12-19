@@ -1,13 +1,13 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "nesteroff" <nesteroff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] systemd: disable NSCD when DNSSEC validation is disabled in timesyncd
-Date: Tue, 19 Dec 2023 19:16:59 +0000
-Message-ID: <239201.rc1431843741@nixpkgs.nixlore.dev>
+Date: Tue, 19 Dec 2023 19:31:31 +0000
+Message-ID: <239201.rc1431857773@nixpkgs.nixlore.dev>
 In-Reply-To: <239201.rc1428832765@nixpkgs.nixlore.dev>
 References: <239201@nixpkgs.nixlore.dev> <239201.rc1428832765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239201#discussion_r1431843741
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239201#discussion_r1431857773
+X-GitHub-Login: nesteroff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > + Environment=SYSTEMD_NSS_RESOLVE_VALIDATE=0
 > ++Environment=LD_LIBRARY_PATH={{ROOTLIBDIR}}
 
-The current approach is what I suggested, no? Keep the SYSTEMD_NSS_RESOLVE_VALIDATE=0 part in the patch, but configure the LD_LIBRARY_PATH env var through the module system.
+Yes, but my point is that if we use "if config.services.resolved.enable" then when resolved is not enabled, systemd-timesyncd will not be able to use any other NSS modules because NSCD is disabled in the patch and NSS modules are not in LD_LIBRARY_PATH.
