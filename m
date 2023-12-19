@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lomiri.lomiri-ui-extras: init at 0.6.2
-Date: Mon, 18 Dec 2023 23:33:37 +0000
-Message-ID: <247101.merged.1702942417@nixpkgs.nixlore.dev>
-In-Reply-To: <247101@nixpkgs.nixlore.dev>
-References: <247101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lomiri.lomiri-terminal-app: init at 2.0.2
+Date: Tue, 19 Dec 2023 15:55:29 +0000
+Message-ID: <247112.c1863029284@nixpkgs.nixlore.dev>
+In-Reply-To: <247112@nixpkgs.nixlore.dev>
+References: <247112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247101
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247112#issuecomment-1863029284
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 105714e2f08e34337de66ceca6d500f8b5b26f81.
+Doesn't have any PR dependencies anymore, but I need to upstream some fixes.
