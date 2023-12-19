@@ -1,17 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Allow overriding Erlang package in Elixir
-Date: Tue, 05 Dec 2023 21:16:34 +0000
-Message-ID: <140888.c1841624768@nixpkgs.nixlore.dev>
-In-Reply-To: <140888@nixpkgs.nixlore.dev>
-References: <140888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] annotator: init at 1.0.0
+Date: Tue, 19 Dec 2023 13:12:23 +0000
+Message-ID: <140643.c1862735634@nixpkgs.nixlore.dev>
+In-Reply-To: <140643@nixpkgs.nixlore.dev>
+References: <140643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140888#issuecomment-1841624768
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140643#issuecomment-1862735634
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No worries, i realised it just slipped through the cracks!
-Feel free to bring to our attention stuff that we have missed !
-Thank you for finding this !
+I opened a new pull request: https://github.com/NixOS/nixpkgs/pull/275407
