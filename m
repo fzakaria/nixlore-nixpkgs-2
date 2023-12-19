@@ -1,19 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "hufman" <hufman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mopidy: make service wait until system is online
-Date: Tue, 24 Oct 2023 18:55:05 +0000
-Message-ID: <161650.r1695667922@nixpkgs.nixlore.dev>
+Date: Tue, 19 Dec 2023 04:05:11 +0000
+Message-ID: <161650.c1862082635@nixpkgs.nixlore.dev>
 In-Reply-To: <161650@nixpkgs.nixlore.dev>
 References: <161650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161650#pullrequestreview-1695667922
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161650#issuecomment-1862082635
+X-GitHub-Login: hufman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reasonable change. And it is always a good idea to match upstream service definitions.
-
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+Looks great to me
