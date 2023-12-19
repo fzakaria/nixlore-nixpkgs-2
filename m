@@ -1,15 +1,26 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mfc465cn[lpr,cupswrapper]: init at 1.0.1-1
-Date: Sat, 18 Nov 2023 18:47:03 +0000
-Message-ID: <200773.merged.1700333223@nixpkgs.nixlore.dev>
-In-Reply-To: <200773@nixpkgs.nixlore.dev>
-References: <200773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: fix succeedOnFailure
+Date: Tue, 19 Dec 2023 22:05:07 +0000
+Message-ID: <200917.rc1431981861@nixpkgs.nixlore.dev>
+In-Reply-To: <200917.patch.51518a5fd34c@nixpkgs.nixlore.dev>
+References: <200917@nixpkgs.nixlore.dev> <200917.patch.51518a5fd34c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200773
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200917#discussion_r1431981861
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 713b8c1531c98bf9c4bbbb491ada71b84a61759b.
+> diff --git a/pkgs/stdenv/generic/default.nix b/pkgs/stdenv/generic/default.nix
+> @@ -175,6 +175,11 @@ let
+>        # without running any commands. Because this will also skip `shopt -s extglob`
+>        # commands and extglob affects the Bash parser, we enable extglob always.
+>        shellDryRun = "${stdenv.shell} -n -O extglob";
+> +
+> +      tests = {
+> +        succeedOnFailure = import ../tests/succeedOnFailure.nix { inherit stdenv; };
+> +      };
+> +      passthru.tests = lib.warn "Use `stdenv.tests` instead. `passthru` is a `mkDerivation` detail." stdenv.tests;
+
+Should this be triggered by ``nix eval``? I have encountered this on my system and other peoples and I am unsure if the issue is here or in nix eval.
