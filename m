@@ -1,15 +1,19 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd initrd decryption prompt times out after 90 seconds
-Date: Mon, 18 Dec 2023 23:20:32 +0000
-Message-ID: <250003.c1861844411@nixpkgs.nixlore.dev>
-In-Reply-To: <250003@nixpkgs.nixlore.dev>
-References: <250003@nixpkgs.nixlore.dev>
+Subject: Re: Long boot with devices with ":" in path
+Date: Tue, 19 Dec 2023 00:22:54 +0000
+Message-ID: <249836.c1861903990@nixpkgs.nixlore.dev>
+In-Reply-To: <249836@nixpkgs.nixlore.dev>
+References: <249836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250003#issuecomment-1861844411
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249836#issuecomment-1861903990
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep. That way you don't need the custom timeout in the `units = ...` stuff.
+> Is it safe to simply revert your patch to `waitDevice`?
+
+Unfortunately no, because many people's auto-generated configs still use the ':' separator.
+It's something I think we'll have to do at some point though.
+I think the better option may be to omit a warning if it's being used (i.e: using bcachefs) until 24.05, backport that to 23.11, and remove it in 24.05.
