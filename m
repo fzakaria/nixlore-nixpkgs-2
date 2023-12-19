@@ -1,19 +1,29 @@
-From: "mibmo" <mibmo@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] windows10-icons: init at 1.0
-Date: Mon, 18 Dec 2023 22:10:20 +0000
-Message-ID: <237972.c1861771543@nixpkgs.nixlore.dev>
-In-Reply-To: <237972@nixpkgs.nixlore.dev>
-References: <237972@nixpkgs.nixlore.dev>
+Subject: Re: Kubeswitch pkg missing the script that makes it work
+Date: Tue, 19 Dec 2023 15:35:46 +0000
+Message-ID: <237886.c1862995528@nixpkgs.nixlore.dev>
+In-Reply-To: <237886@nixpkgs.nixlore.dev>
+References: <237886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237972#issuecomment-1861771543
-X-GitHub-Login: mibmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237886#issuecomment-1862995528
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hi @mibmo, are you still interested in working on this? 👀
+> ```nix
+>       flake.overlays.default = final: prev: with prev; {
+>         kubeswitch = kubeswitch.overrideAttrs (o: rec {
+>           postInstall = ''
+>             mv $out/bin/main $out/bin/switcher
+>           '';
+>         });
+>       };
+> ```
 > 
-> I marked your PR as draft for now.
+> This will help fix it.
 
-Yep, sorry! Been down with _the virus_ the past few weeks, barely been able to do anything. I'll pick it up once I have time again, thanks for checking in :)
+I did not test, but thanks.
+
+@sandangel are you willing to do fix it?
