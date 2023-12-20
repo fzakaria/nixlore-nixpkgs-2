@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] draft: per-dso .so resolution cache on glibc
-Date: Wed, 20 Dec 2023 02:42:40 +0000
-Message-ID: <207893.c1863764552@nixpkgs.nixlore.dev>
-In-Reply-To: <207893@nixpkgs.nixlore.dev>
-References: <207893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Allow IPv6LinkLocalAddressGenerationMode in networkConfig
+Date: Wed, 20 Dec 2023 12:52:04 +0000
+Message-ID: <207717.merged.1703076724@nixpkgs.nixlore.dev>
+In-Reply-To: <207717@nixpkgs.nixlore.dev>
+References: <207717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207893#issuecomment-1863764552
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207717
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/on-nixpkgs-and-the-ai-follow-up-to-2023-nix-developer-dialogues/37087/2
+Merged into master as ff680a4c39d9f284035806a21829e7b80420a662.
