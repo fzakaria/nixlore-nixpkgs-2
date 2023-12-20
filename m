@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gasket: moved to linux-kernels.nix
-Date: Sat, 16 Dec 2023 03:31:34 +0000
-Message-ID: <232136.merged.1702697494@nixpkgs.nixlore.dev>
-In-Reply-To: <232136@nixpkgs.nixlore.dev>
-References: <232136@nixpkgs.nixlore.dev>
+Subject: Re: CUDA-Team: migrate from `cudatoolkit` to `cudaPackages`
+Date: Wed, 20 Dec 2023 02:42:34 +0000
+Message-ID: <232501.c1863764482@nixpkgs.nixlore.dev>
+In-Reply-To: <232501@nixpkgs.nixlore.dev>
+References: <232501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232136
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232501#issuecomment-1863764482
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 08d6cec730e825d240ddf1df12808f502caf3b87.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/on-nixpkgs-and-the-ai-follow-up-to-2023-nix-developer-dialogues/37087/2
