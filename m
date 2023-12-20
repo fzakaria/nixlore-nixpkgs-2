@@ -1,13 +1,13 @@
-From: "nesteroff" <nesteroff@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] systemd: disable NSCD when DNSSEC validation is disabled in timesyncd
-Date: Wed, 20 Dec 2023 11:27:19 +0000
-Message-ID: <239201.rc1432597880@nixpkgs.nixlore.dev>
+Date: Wed, 20 Dec 2023 11:39:15 +0000
+Message-ID: <239201.rc1432608104@nixpkgs.nixlore.dev>
 In-Reply-To: <239201.rc1428832765@nixpkgs.nixlore.dev>
 References: <239201@nixpkgs.nixlore.dev> <239201.rc1428832765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239201#discussion_r1432597880
-X-GitHub-Login: nesteroff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239201#discussion_r1432608104
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > + Environment=SYSTEMD_NSS_RESOLVE_VALIDATE=0
 > ++Environment=LD_LIBRARY_PATH={{ROOTLIBDIR}}
 
-Sure, I tried to explain in the comment.
+LGTM!
