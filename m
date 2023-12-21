@@ -1,13 +1,13 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "michaelshmitty" <michaelshmitty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/cryptpad: init, cryptpad: init at 2024.6.0
-Date: Thu, 21 Dec 2023 21:16:37 +0000
-Message-ID: <251687.rc1434519980@nixpkgs.nixlore.dev>
+Date: Thu, 21 Dec 2023 21:18:46 +0000
+Message-ID: <251687.rc1434521250@nixpkgs.nixlore.dev>
 In-Reply-To: <251687.rc1434518142@nixpkgs.nixlore.dev>
 References: <251687@nixpkgs.nixlore.dev> <251687.rc1434518142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251687#discussion_r1434519980
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251687#discussion_r1434521250
+X-GitHub-Login: michaelshmitty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    mainProgram = "cryptpad";
 > +    maintainers = with lib.maintainers; [ martinetd ];
 
-It's already there ;)
+🤦
