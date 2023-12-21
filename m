@@ -1,15 +1,15 @@
-From: "StarGate01" <StarGate01@users.noreply.github.com>
+From: "joranvar" <joranvar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] segger-jlink: init at 794a, nrfconnect: init at 4.3.0, nrf-command-line-tools: init at 10.23.2
-Date: Wed, 20 Dec 2023 16:47:30 +0000
-Message-ID: <255185.c1864807845@nixpkgs.nixlore.dev>
-In-Reply-To: <255185@nixpkgs.nixlore.dev>
-References: <255185@nixpkgs.nixlore.dev>
+Subject: Re: Evil-WinRM OpenSSL: initialization error
+Date: Thu, 21 Dec 2023 07:40:59 +0000
+Message-ID: <255276.c1865783684@nixpkgs.nixlore.dev>
+In-Reply-To: <255276@nixpkgs.nixlore.dev>
+References: <255276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255185#issuecomment-1864807845
-X-GitHub-Login: StarGate01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255276#issuecomment-1865783684
+X-GitHub-Login: joranvar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@teburd I have a PR for SystemView which is rebased onto this one : #214195
+It seems that openssl has moved md4 to legacy.  I can enable md4 from the command line (`nix run nixpkgs#openssl -- -provider legacy md4`), but I have not yet found a way to enable it in the openssl.cnf or settings being used inside the evil-winrm derivation.
