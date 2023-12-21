@@ -1,16 +1,27 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/cryptpad: init, cryptpad: init at 2024.6.0
-Date: Wed, 20 Dec 2023 19:15:21 +0000
-Message-ID: <251687.c1865005589@nixpkgs.nixlore.dev>
-In-Reply-To: <251687@nixpkgs.nixlore.dev>
-References: <251687@nixpkgs.nixlore.dev>
+Date: Thu, 21 Dec 2023 08:19:14 +0000
+Message-ID: <251687.rc1433705613@nixpkgs.nixlore.dev>
+In-Reply-To: <251687.rc1433002930@nixpkgs.nixlore.dev>
+References: <251687@nixpkgs.nixlore.dev> <251687.rc1433002930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251687#issuecomment-1865005589
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251687#discussion_r1433705613
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not gonna get involved with reviewing since there is already some quite capable reviewer involved. 
-@michaelshmitty feel free to ping me on other prs in the future, or if this one goes stale.
+> diff --git a/pkgs/servers/web-apps/cryptpad/default.nix b/pkgs/servers/web-apps/cryptpad/default.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +
+> +buildNpmPackage rec {
+> +  pname = "cryptpad";
+> +  version = "5.4.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "cryptpad";
+> +    repo = pname;
+
+Fixed
