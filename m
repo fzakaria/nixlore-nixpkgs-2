@@ -1,13 +1,13 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "michaelshmitty" <michaelshmitty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/cryptpad: init, cryptpad: init at 2024.6.0
-Date: Thu, 21 Dec 2023 09:41:43 +0000
-Message-ID: <251687.rc1433818035@nixpkgs.nixlore.dev>
+Date: Thu, 21 Dec 2023 09:42:44 +0000
+Message-ID: <251687.rc1433819292@nixpkgs.nixlore.dev>
 In-Reply-To: <251687.rc1433816053@nixpkgs.nixlore.dev>
 References: <251687@nixpkgs.nixlore.dev> <251687.rc1433816053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251687#discussion_r1433818035
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251687#discussion_r1433819292
+X-GitHub-Login: michaelshmitty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    homepage = "https://cryptpad.org/";
 > +    license = lib.licenses.agpl3;
 
-Yeah I think that needs to be updated indeed. I might take care of this at the end of the day
+No rush. Thanks for helping out. I may add some more comments here and there, don't rush to react.
