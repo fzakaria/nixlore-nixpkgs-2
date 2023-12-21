@@ -1,17 +1,21 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ossia-score: init at 3.1.11
-Date: Thu, 21 Dec 2023 19:06:30 +0000
-Message-ID: <174802.c1866801984@nixpkgs.nixlore.dev>
+Date: Thu, 21 Dec 2023 22:46:20 +0000
+Message-ID: <174802.c1867021974@nixpkgs.nixlore.dev>
 In-Reply-To: <174802@nixpkgs.nixlore.dev>
 References: <174802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174802#issuecomment-1866801984
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174802#issuecomment-1867021974
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PR should be ready now.
+Result of `nixpkgs-review pr 174802` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-If anyone wants to co-maintain ossia-score, I'd be more than happy to add you to the maintainer list!
+  1 package built:
+
+- ossia-score
+
+It also runs.
