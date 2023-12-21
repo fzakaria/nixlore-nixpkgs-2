@@ -1,33 +1,31 @@
-From: "joranvar" <joranvar@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Evil-WinRM OpenSSL: initialization error
-Date: Thu, 21 Dec 2023 08:17:16 +0000
-Message-ID: <255276.c1865838291@nixpkgs.nixlore.dev>
-In-Reply-To: <255276@nixpkgs.nixlore.dev>
-References: <255276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] segger-jlink: init at 794a, nrfconnect: init at 4.3.0, nrf-command-line-tools: init at 10.23.2
+Date: Thu, 21 Dec 2023 11:00:34 +0000
+Message-ID: <255185.rc1433917560@nixpkgs.nixlore.dev>
+In-Reply-To: <255185@nixpkgs.nixlore.dev>
+References: <255185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255276#issuecomment-1865838291
-X-GitHub-Login: joranvar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255185#discussion_r1433917560
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Workaround found.  Create a file with the following contents (which enables automatically loading the legacy provider):
-```
-openssl_conf = openssl_init
+> diff --git a/pkgs/development/tools/misc/segger-jlink/default.nix b/pkgs/development/tools/misc/segger-jlink/default.nix
+> @@ -0,0 +1,207 @@
+> [...]
+> +
+> +    meta = with lib; {
+> +      description = "Bundled QT4 libraries for the J-Link Software and Documentation pack";
+> +      homepage = "https://www.segger.com/downloads/jlink/#J-LinkSoftwareAndDocumentationPack";
+> +      license = licenses.lgpl21;
+> +      maintainers = with maintainers; [ stargate01 ];
+> +      knownVulnerabilities = [
+> +        "This bundled version of Qt 4 has reached its end of life after 2015. See https://github.com/NixOS/nixpkgs/pull/174634."
 
-[openssl_init]
-providers = provider_sect
-
-[provider_sect]
-default = default_sect
-legacy = legacy_sect
-
-[default_sect]
-activate = 1
-
-[legacy_sect]
-activate = 1
+```suggestion
+        "This bundled version of Qt 4 has reached its end of life after 2015. See https://github.com/NixOS/nixpkgs/pull/174634"
 ```
 
-Now call evil-winrm with OPENSSL_CONF set to the name of the file just created, and the md4 hash can be used.
+I would also add all relevant CVEs in here: https://www.cvedetails.com/vulnerability-list/vendor_id-6363/product_id-10758/version_id-660427/QT-QT-4.8.0.html.
