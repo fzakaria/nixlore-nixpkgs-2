@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "sifmelcara" <sifmelcara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Stage 2 System Failure with Syncthing and update-users-groups.pl with user home symlink
-Date: Fri, 15 Dec 2023 03:24:54 +0000
-Message-ID: <246235.c1857211722@nixpkgs.nixlore.dev>
-In-Reply-To: <246235@nixpkgs.nixlore.dev>
-References: <246235@nixpkgs.nixlore.dev>
+Subject: Re: Package request: immer, lager and zug
+Date: Thu, 21 Dec 2023 09:44:58 +0000
+Message-ID: <246247.c1865954837@nixpkgs.nixlore.dev>
+In-Reply-To: <246247@nixpkgs.nixlore.dev>
+References: <246247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246235#issuecomment-1857211722
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246247#issuecomment-1865954837
+X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-may be relevant: https://github.com/NixOS/nixpkgs/issues/267982
+Done in #248470 and #261138
