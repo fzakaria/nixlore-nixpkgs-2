@@ -1,15 +1,23 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "hzeller" <hzeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 109: lapack-3: 1 advisory [9.1]
-Date: Fri, 15 Dec 2023 01:16:28 +0000
-Message-ID: <150685.c1857116432@nixpkgs.nixlore.dev>
-In-Reply-To: <150685@nixpkgs.nixlore.dev>
-References: <150685@nixpkgs.nixlore.dev>
+Subject: Re: building package with bazel and clang fails due to C++ headers not found
+Date: Thu, 21 Dec 2023 10:27:02 +0000
+Message-ID: <150655.c1866012431@nixpkgs.nixlore.dev>
+In-Reply-To: <150655@nixpkgs.nixlore.dev>
+References: <150655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150685#issuecomment-1857116432
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150655#issuecomment-1866012431
+X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to have been fixed by 5f11f5b0e0349bb9bc04c9d25c282cb4f20cc944 and 39f9fd70e44ee4e99035852fdc7fc825a67bed0f
+For easy testing, here is a one-liner to reproduce the issue at hand:
+```
+nix-shell  \
+    -E '{ pkgs ? import <nixpkgs> {} }: pkgs.clang13Stdenv.mkDerivation { name="foo";}' \
+    --run 'echo "#include <vector>" > /tmp/foo.cc ; clang -c /tmp/foo.cc -o /tmp/foo.o'
+```
+It will complain about not finding the c++ header.
+
+@toonn were you able to make progress ?
