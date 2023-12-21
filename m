@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "justinas" <justinas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: boto3-stubs
-Date: Wed, 13 Dec 2023 22:53:21 +0000
-Message-ID: <205083.closed.1702508001@nixpkgs.nixlore.dev>
-In-Reply-To: <205083@nixpkgs.nixlore.dev>
-References: <205083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prometheus-smartctl-exporter: fix nvme scanning
+Date: Thu, 21 Dec 2023 22:59:13 +0000
+Message-ID: <205165.c1867031027@nixpkgs.nixlore.dev>
+In-Reply-To: <205165@nixpkgs.nixlore.dev>
+References: <205165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205083
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205165#issuecomment-1867031027
+X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Still relevant in 23.11, any progress?
