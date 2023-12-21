@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "phlip9" <phlip9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: don't use python3Minimal where it is not required
-Date: Thu, 21 Dec 2023 01:18:52 +0000
-Message-ID: <254773.rc1433334845@nixpkgs.nixlore.dev>
-In-Reply-To: <254773.rc1432807956@nixpkgs.nixlore.dev>
-References: <254773@nixpkgs.nixlore.dev> <254773.rc1432807956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] sgx-sdk: 2.16 -> 2.21
+Date: Thu, 21 Dec 2023 12:27:23 +0000
+Message-ID: <254845.rc1434010315@nixpkgs.nixlore.dev>
+In-Reply-To: <254845.rc1429873067@nixpkgs.nixlore.dev>
+References: <254845@nixpkgs.nixlore.dev> <254845.rc1429873067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254773#discussion_r1433334845
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254845#discussion_r1434010315
+X-GitHub-Login: phlip9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/nix/nixos-render-docs/default.nix b/pkgs/tools/nix/nixos-render-docs/default.nix
-> @@ -1,15 +1,11 @@
+> diff --git a/pkgs/os-specific/linux/sgx/psw/default.nix b/pkgs/os-specific/linux/sgx/psw/default.nix
+> @@ -131,6 +131,31 @@ stdenv.mkDerivation rec {
 > [...]
->  }:
->  
->  let
-> -  # python3Minimal can't be overridden with packages on Darwin, due to a missing framework.
-> -  # Instead of modifying stdenv, we take the easy way out, since most people on Darwin will
-> -  # just be hacking on the Nixpkgs manual (which also uses make-options-doc).
-> -  python = ((if stdenv.isDarwin then python3 else python3Minimal).override {
-> +  python = (python3.override {
+> +    # Only strip the host libraries. If we don't strip, we accidentally pull in
+> +    # `gcc`...
+> +    #
+> +    # We need to avoid stripping the enclave ".signed.so" files, since that
+> +    # would modify the enclave measurement (hash).
+> +    #
+> +    # TODO(phlip9): put the enclave libraries in a separate directory or tell
+> +    # strip to ignore all "*.signed.so".
 
-Good catch, this is no longer needed.
+Went with the second approach here: move the enclaves to a $TMPDIR during fixup, then move them back afterwards. Should be significantly more robust.
