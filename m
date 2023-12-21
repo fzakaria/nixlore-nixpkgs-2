@@ -1,13 +1,13 @@
-From: "michaelshmitty" <michaelshmitty@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/cryptpad: init, cryptpad: init at 2024.6.0
-Date: Thu, 21 Dec 2023 09:40:16 +0000
-Message-ID: <251687.rc1433816053@nixpkgs.nixlore.dev>
-In-Reply-To: <251687@nixpkgs.nixlore.dev>
-References: <251687@nixpkgs.nixlore.dev>
+Date: Thu, 21 Dec 2023 09:41:43 +0000
+Message-ID: <251687.rc1433818035@nixpkgs.nixlore.dev>
+In-Reply-To: <251687.rc1433816053@nixpkgs.nixlore.dev>
+References: <251687@nixpkgs.nixlore.dev> <251687.rc1433816053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251687#discussion_r1433816053
-X-GitHub-Login: michaelshmitty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251687#discussion_r1433818035
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    homepage = "https://cryptpad.org/";
 > +    license = lib.licenses.agpl3;
 
-@drupol 
-Is this correct or should this be `agpl3Only` instead?
-See https://github.com/NixOS/nixpkgs/blob/master/lib/licenses.nix#L1216 https://github.com/NixOS/nixpkgs/blob/master/lib/licenses.nix#L63 and https://github.com/cryptpad/cryptpad/blob/main/LICENSE
+Yeah I think that needs to be updated indeed. I might take care of this at the end of the day
