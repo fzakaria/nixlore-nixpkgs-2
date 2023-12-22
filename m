@@ -1,13 +1,13 @@
-From: "michaelshmitty" <michaelshmitty@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/cryptpad: init, cryptpad: init at 2024.6.0
-Date: Fri, 22 Dec 2023 09:59:04 +0000
-Message-ID: <251687.rc1434908699@nixpkgs.nixlore.dev>
+Date: Fri, 22 Dec 2023 11:27:43 +0000
+Message-ID: <251687.rc1434978240@nixpkgs.nixlore.dev>
 In-Reply-To: <251687.rc1434837104@nixpkgs.nixlore.dev>
 References: <251687@nixpkgs.nixlore.dev> <251687.rc1434837104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251687#discussion_r1434908699
-X-GitHub-Login: michaelshmitty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251687#discussion_r1434978240
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +        serviceConfig = {
 > +          User = "cryptpad";
 
-@drupol for reference: https://github.com/cryptpad/cryptpad/blob/main/docs/cryptpad.service
+Ah sorry about this it probably warrants a comment -- dynamicuser is unfortunately not compatible with services.systemd.x.confinement
+
+I realize I didn't answer Michael the other day about this -- confinement is something nixos specific, it basically builds a tmpfs root filesystem that only has access to the nixos closures it needs -- so it's like protecthome/protectsystem/etc plus it also makes the service unable to access binaries from other nix store paths (so for example if someone manages RCE on cryptpad they won't get access to coreutils or other unrelated binaries)
+
+If we drop confinement from the module here I'll be happy to just revert to a fixed user in my system config, don't mind me.
