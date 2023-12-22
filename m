@@ -1,27 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "michaelshmitty" <michaelshmitty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/cryptpad: init, cryptpad: init at 2024.6.0
-Date: Fri, 22 Dec 2023 09:04:28 +0000
-Message-ID: <251687.rc1434864645@nixpkgs.nixlore.dev>
-In-Reply-To: <251687.rc1431382709@nixpkgs.nixlore.dev>
-References: <251687@nixpkgs.nixlore.dev> <251687.rc1431382709@nixpkgs.nixlore.dev>
+Date: Fri, 22 Dec 2023 09:14:34 +0000
+Message-ID: <251687.rc1434872816@nixpkgs.nixlore.dev>
+In-Reply-To: <251687.rc1434837104@nixpkgs.nixlore.dev>
+References: <251687@nixpkgs.nixlore.dev> <251687.rc1434837104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251687#discussion_r1434864645
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251687#discussion_r1434872816
+X-GitHub-Login: michaelshmitty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/web-apps/cryptpad.nix b/nixos/modules/services/web-apps/cryptpad.nix
-> @@ -0,0 +1,213 @@
+> @@ -0,0 +1,214 @@
 > [...]
-> +        #
-> +        # resolver = {};
+> +      users.groups.cryptpad = {};
 > +
-> +        virtualHosts = mkMerge [
-> +          {
-> +            "${mainDomain}" = {
-> +              serverAliases = if isNull cfg.config.httpSafeOrigin then [ ] else [ sandboxDomain ];
-> +              # NOTE: I see no reason not to enable ACME and forcing SSL if you enable Nginx for
+> +      systemd.services.cryptpad = {
+> +        description = "Cryptpad service";
+> +        wantedBy = [ "multi-user.target" ];
+> +        after = [ "networking.target" ];
+> +        serviceConfig = {
+> +          User = "cryptpad";
 
-IMHO, we shouldn't provide any reverse proxy configuration.
+I think I don't know about that yet, can you explain the use case with regard to the system users?
