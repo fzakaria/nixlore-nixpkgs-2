@@ -1,17 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix multiple issues with lldb 15-17
-Date: Thu, 21 Dec 2023 23:29:27 +0000
-Message-ID: <252015.c1867049270@nixpkgs.nixlore.dev>
-In-Reply-To: <252015@nixpkgs.nixlore.dev>
-References: <252015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/cryptpad: init, cryptpad: init at 2024.6.0
+Date: Fri, 22 Dec 2023 08:19:56 +0000
+Message-ID: <251687.rc1434829029@nixpkgs.nixlore.dev>
+In-Reply-To: <251687.rc1434501381@nixpkgs.nixlore.dev>
+References: <251687@nixpkgs.nixlore.dev> <251687.rc1434501381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252015#issuecomment-1867049270
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251687#discussion_r1434829029
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`_lldb.cpython-311-darwin.so -> ../../../liblldb.dylib` is a working relative symlink.
+> diff --git a/nixos/modules/services/web-apps/cryptpad.nix b/nixos/modules/services/web-apps/cryptpad.nix
+> @@ -0,0 +1,213 @@
+> [...]
+> +        # resolver 8.8.8.8 8.8.4.4 1.1.1.1 1.0.0.1 9.9.9.9 149.112.112.112 208.67.222.222 208.67.220.220;
+> +        #
+> +        # resolver = {};
+> +
+> +        virtualHosts = mkMerge [
+> +          {
+> +            "${mainDomain}" = {
+> +              serverAliases = if isNull cfg.settings.httpSafeOrigin then [ ] else [ sandboxDomain ];
 
-`lldb-argdumper -> ../../../../bin/lldb-argdumper` is not, however, but it is broken for all version of LLDB in nixpkgs...
+Fixed
