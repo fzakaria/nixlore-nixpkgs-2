@@ -1,27 +1,27 @@
 From: "michaelshmitty" <michaelshmitty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/cryptpad: init, cryptpad: init at 2024.6.0
-Date: Fri, 22 Dec 2023 11:34:42 +0000
-Message-ID: <251687.rc1434982671@nixpkgs.nixlore.dev>
-In-Reply-To: <251687@nixpkgs.nixlore.dev>
-References: <251687@nixpkgs.nixlore.dev>
+Date: Fri, 22 Dec 2023 11:41:00 +0000
+Message-ID: <251687.rc1434986591@nixpkgs.nixlore.dev>
+In-Reply-To: <251687.rc1434837104@nixpkgs.nixlore.dev>
+References: <251687@nixpkgs.nixlore.dev> <251687.rc1434837104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251687#discussion_r1434982671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251687#discussion_r1434986591
 X-GitHub-Login: michaelshmitty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cr/cryptpad/0002-don-t-ignore-config-s-httpAddress.patch b/pkgs/by-name/cr/cryptpad/0002-don-t-ignore-config-s-httpAddress.patch
-> @@ -0,0 +1,46 @@
+> diff --git a/nixos/modules/services/web-apps/cryptpad.nix b/nixos/modules/services/web-apps/cryptpad.nix
+> @@ -0,0 +1,214 @@
 > [...]
-> +--- a/lib/http-worker.js
-> ++++ b/lib/http-worker.js
-> +@@ -599,9 +599,9 @@ app.use(function (err, req, res /*, next*/) {
-> + var server = Http.createServer(app);
+> +      users.groups.cryptpad = {};
 > +
-> + nThen(function (w) {
-> +-    server.listen(Env.httpPort, w());
-> ++    server.listen(Env.httpPort, Env.httpAddress, w());
+> +      systemd.services.cryptpad = {
+> +        description = "Cryptpad service";
+> +        wantedBy = [ "multi-user.target" ];
+> +        after = [ "networking.target" ];
+> +        serviceConfig = {
+> +          User = "cryptpad";
 
-I believe this is fixed in Cryptpad 5.6.0. I think it's the other patch about `httpSafePort` in `env.js` that should be applied as per https://github.com/cryptpad/cryptpad/pull/1212
+Then I propose to use [the hardened list of systemd service settings](https://github.com/michaelshmitty/cryptpad-flake/blob/main/module.nix#L230) that Cryptpad has in their docs instead and additionally enable DynamicUser and drop the confinement option. Thanks for the explanation!
