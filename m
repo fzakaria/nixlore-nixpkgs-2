@@ -1,15 +1,15 @@
-From: "Endle" <Endle@users.noreply.github.com>
+From: "AnzenKodo" <AnzenKodo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: XcodeGen
-Date: Mon, 18 Dec 2023 01:43:57 +0000
-Message-ID: <208816.c1859410449@nixpkgs.nixlore.dev>
-In-Reply-To: <208816@nixpkgs.nixlore.dev>
-References: <208816@nixpkgs.nixlore.dev>
+Subject: Re: Boot freezes at Starting WPA supplicant
+Date: Fri, 22 Dec 2023 04:58:33 +0000
+Message-ID: <208881.closed.1703221113@nixpkgs.nixlore.dev>
+In-Reply-To: <208881@nixpkgs.nixlore.dev>
+References: <208881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208816#issuecomment-1859410449
-X-GitHub-Login: Endle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208881
+X-GitHub-Login: AnzenKodo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've pushed my nix build to NUR: https://github.com/Endle/nur-packages/tree/master/pkgs/xcodegen
+Closed.
