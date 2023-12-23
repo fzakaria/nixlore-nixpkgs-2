@@ -1,15 +1,15 @@
-From: "RMTT" <RMTT@users.noreply.github.com>
+From: "haizaar" <haizaar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Docker bypasses NixOS firewall exposing ports on the external interface
-Date: Thu, 23 Nov 2023 06:54:48 +0000
-Message-ID: <111852.c1823889829@nixpkgs.nixlore.dev>
-In-Reply-To: <111852@nixpkgs.nixlore.dev>
-References: <111852@nixpkgs.nixlore.dev>
+Subject: Re: RFP: Video DownloadHelper Companion App (vdhcoapp)
+Date: Sat, 23 Dec 2023 12:44:51 +0000
+Message-ID: <112046.c1868287237@nixpkgs.nixlore.dev>
+In-Reply-To: <112046@nixpkgs.nixlore.dev>
+References: <112046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111852#issuecomment-1823889829
-X-GitHub-Login: RMTT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112046#issuecomment-1868287237
+X-GitHub-Login: haizaar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Disable iptables in docker daemon setting is the simplest workaround i think.
+I curious how's the work on packaging version 2.x is going? Is there still intention to merge it into nixpkgs?
