@@ -1,22 +1,15 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "KiruyaMomochi" <KiruyaMomochi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtile: move to python-modules
-Date: Thu, 21 Dec 2023 16:41:36 +0000
-Message-ID: <231252.rc1434291531@nixpkgs.nixlore.dev>
-In-Reply-To: <231252.patch.f35a3d2dcc7d@nixpkgs.nixlore.dev>
-References: <231252@nixpkgs.nixlore.dev> <231252.patch.f35a3d2dcc7d@nixpkgs.nixlore.dev>
+Subject: Re: Rootless podman/slirp4netns sandbox blocks dns
+Date: Sun, 24 Dec 2023 15:22:38 +0000
+Message-ID: <231191.c1868540857@nixpkgs.nixlore.dev>
+In-Reply-To: <231191@nixpkgs.nixlore.dev>
+References: <231191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231252#discussion_r1434291531
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231191#issuecomment-1868540857
+X-GitHub-Login: KiruyaMomochi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -1405,6 +1405,7 @@ mapAliases ({
->    qt515 = qt5;  # Added 2022-11-24
->    qt5ct = libsForQt5.qt5ct; # Added 2021-12-27
->    qtcurve = libsForQt5.qtcurve; # Added 2020-11-07
-> +  qtile-unwrapped = python3.pkgs.qtile; # Added 2023-05-12
-
-The qtile module should also have been updated to use the unaliased name here, since now the option fails to eval when `pkgs` has aliases turned off: https://github.com/NixOS/nixpkgs/blob/59a6f908b551fadab11d7fb966475b8b6e5d0e58/nixos/modules/services/x11/window-managers/qtile.nix#L14
+There has been a merged PR in slirp4netns, which added support for escaping `resolv.conf` symlinks: https://github.com/rootless-containers/slirp4netns/pull/318. The problem is that they only checked the final resolved path of `/etc/resolv.conf`. However in our case it's more complicated. You can see my comment at https://github.com/rootless-containers/slirp4netns/issues/333 for a detailed explanation.
