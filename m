@@ -1,17 +1,15 @@
-From: "nonetrix" <nonetrix@users.noreply.github.com>
+From: "TheBrainScrambler" <TheBrainScrambler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Flatpak apps can't launch the default browser
-Date: Sat, 23 Dec 2023 04:17:20 +0000
-Message-ID: <189851.c1868198426@nixpkgs.nixlore.dev>
-In-Reply-To: <189851@nixpkgs.nixlore.dev>
-References: <189851@nixpkgs.nixlore.dev>
+Subject: Re: SeriousSamClassic-VK (run Serious Sam Classic game with Vulkan support)
+Date: Sun, 24 Dec 2023 13:06:56 +0000
+Message-ID: <189623.c1868513306@nixpkgs.nixlore.dev>
+In-Reply-To: <189623@nixpkgs.nixlore.dev>
+References: <189623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189851#issuecomment-1868198426
-X-GitHub-Login: nonetrix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189623#issuecomment-1868513306
+X-GitHub-Login: TheBrainScrambler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Having this issue as well, I also noticed in in Warframe which is not using Flatpak
-![image](https://github.com/NixOS/nixpkgs/assets/45698918/9c21814b-a205-4f6c-bab0-a68e21362a84)
-The suggested fix worked though
+As an update, the PR is now at https://github.com/NixOS/nixpkgs/pull/276467 because I messed up the old one. It uses OpenGL and not Vulkan, but works. I will perhaps add Vulkan support to it if I'm motivated enough (shouldn't be too complicated though)
