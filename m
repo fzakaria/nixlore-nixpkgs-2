@@ -1,13 +1,13 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_liquidsoap_2.1.4_=E2=86=92_2.2.0?=
-Date: Tue, 12 Dec 2023 20:08:24 +0000
-Message-ID: <250342.closed.1702411704@nixpkgs.nixlore.dev>
-In-Reply-To: <250342@nixpkgs.nixlore.dev>
-References: <250342@nixpkgs.nixlore.dev>
+Subject: Re: Waydroid module needs ashmem
+Date: Sun, 24 Dec 2023 18:52:38 +0000
+Message-ID: <250302.closed.1703443958@nixpkgs.nixlore.dev>
+In-Reply-To: <250302@nixpkgs.nixlore.dev>
+References: <250302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250342
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250302
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
