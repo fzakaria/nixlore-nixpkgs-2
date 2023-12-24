@@ -1,15 +1,15 @@
 From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/mandoc: manpath and makewhatis fixes
-Date: Sun, 24 Dec 2023 15:17:33 +0000
-Message-ID: <246923.c1868539962@nixpkgs.nixlore.dev>
+Date: Sun, 24 Dec 2023 15:32:00 +0000
+Message-ID: <246923.c1868542717@nixpkgs.nixlore.dev>
 In-Reply-To: <246923@nixpkgs.nixlore.dev>
 References: <246923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246923#issuecomment-1868539962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246923#issuecomment-1868542717
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test man
+Seems like `nix-build nixos/tests/man.nix` got broken by this change, not sure why exactly yet, seems like a man page is no longer found…
