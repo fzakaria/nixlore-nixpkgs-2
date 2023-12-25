@@ -1,15 +1,19 @@
-From: "0b11stan" <0b11stan@users.noreply.github.com>
+From: "gaykitty" <gaykitty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] exegol: init at 4.3.1
-Date: Sun, 24 Dec 2023 16:43:15 +0000
-Message-ID: <259785.r1795606060@nixpkgs.nixlore.dev>
-In-Reply-To: <259785@nixpkgs.nixlore.dev>
-References: <259785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audio-sharing: init at 0.2.2
+Date: Mon, 25 Dec 2023 00:31:48 +0000
+Message-ID: <259976.c1868625141@nixpkgs.nixlore.dev>
+In-Reply-To: <259976@nixpkgs.nixlore.dev>
+References: <259976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259785#pullrequestreview-1795606060
-X-GitHub-Login: 0b11stan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259976#issuecomment-1868625141
+X-GitHub-Login: gaykitty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Follow @fabaff suggestions
+Result of `nixpkgs-review pr 259976` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- audio-sharing
