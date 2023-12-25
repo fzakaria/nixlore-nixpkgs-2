@@ -1,31 +1,29 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lesspipe: validate and add script dependencies
-Date: Tue, 19 Dec 2023 04:00:28 +0000
-Message-ID: <254409.rc1430889385@nixpkgs.nixlore.dev>
-In-Reply-To: <254409.rc1428811007@nixpkgs.nixlore.dev>
-References: <254409@nixpkgs.nixlore.dev> <254409.rc1428811007@nixpkgs.nixlore.dev>
+Date: Mon, 25 Dec 2023 21:14:49 +0000
+Message-ID: <254409.r1795953313@nixpkgs.nixlore.dev>
+In-Reply-To: <254409@nixpkgs.nixlore.dev>
+References: <254409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254409#discussion_r1430889385
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254409#pullrequestreview-1795953313
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/lesspipe/default.nix b/pkgs/tools/misc/lesspipe/default.nix
-> @@ -28,9 +46,61 @@ stdenv.mkDerivation rec {
->    installFlags = [ "DESTDIR=$(out)" ];
->  
->    postInstall = ''
-> -    for f in lesspipe.sh lesscomplete; do
-> -      wrapProgram "$out/bin/$f" --prefix-each PATH : "${lib.makeBinPath [ file gnused procps ]}"
-> -    done
-> +    # resholve doesn't see strings in an array definition
+Changes requested.
 
-Speaking very broadly, this is out in the ~10% of dynamic behavior that is likely to remain outside of resholve's purview. 
+Can you take a look at the darwin failure?
 
-We can either either tell resholve the value of the variable at execution time, or it has to be capable of deriving it from the script. 
-
-In order to derive it from the script itself, it basically needs to a full shell execution model in order to figure out what the values should be. This can seem trivial in very narrow cases, but a general solution is actually pretty tricky--the package-time and run-time environments can differ in complex  ways. resholve would basically need to evaluate the script comprehensively enough to both know what the value should be, _and_ be 100% confident that the runtime environment couldn't affect it.
-
-In other words, it's only possible to peel off very thin slices of genuinely dynamic behavior within resholve. It might be able to address functions that execute `$N` or `$@` without any shifting or other variable-mutating shenanigans), but it gets tricky quickly beyond that point.
+```
+[resholve context] RESHOLVE_INPUTS=/nix/store/dsvdw81x1nzb0c2lr5shywmwffl8dw1s-coreutils-9.4/bin:/nix/store/g2qniscln5apisz3x1kc9cm3pfpsvk58-file-5.45/bin:/nix/store/i55qnx9sxzbgh9r10w8pwj7p5sxbxhzn-gnugrep-3.11/bin:/nix/store/hjkvi2f3vnvm2b7yvnk5vya0fwn0cfb1-gnused-4.9/bin:/nix/store/v3ghbbzjg8vxl3asgj5j5dxjmpbafbw8-gnutar-1.35/bin:/nix/store/jsd6ghbb4x1clbiz2nzbxlxf1whjnx5v-libiconv-50/bin:/nix/store/0kfwzwrp3hw8hdn9zijvrpc91rqsh5ic-procps-1003.1-2008/bin:/nix/store/ng2flfad5y4smcadfkmsiws9izb1f7gj-ncurses-6.4/bin
+[resholve context] RESHOLVE_INTERPRETER=/nix/store/d2khhk4xpwpk9khvhp8n6r3k9si03ax1-bash-5.2-p21/bin/bash
+[resholve context] RESHOLVE_KEEP='$prog $c1 $c2 $c3 $c4 $c5 $cmd $colorizer $HOME'
+[resholve context] /nix/store/yld6gqlkilq709i9njdzl054f4dvh09a-resholve-0.9.1/bin/resholve --overwrite bin/lesspipe.sh
+  locale=$(locale|grep LC_CTYPE|tr -d '"') || locale=utf-8
+           ^~~~~~
+'/nix/store/jyzdmbrkm2k5n8a4njcf8q2s8j3vz1fi-lesspipe-2.11/bin/lesspipe.sh':799: Couldn't resolve command 'locale'
+/nix/store/ch57cwfzm3q792wsllq4f05zr9nrfc69-stdenv-darwin/setup: line 140: pop_var_context: head of shell_variables not a function context
+error: builder for '/nix/store/1kyisswj1ghi7xk03iybsvv7gkjin547-lesspipe-2.11.drv' failed with exit code 3;
+```
