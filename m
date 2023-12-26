@@ -1,13 +1,13 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sauerbraten not saving settings
-Date: Fri, 24 Nov 2023 19:47:16 +0000
-Message-ID: <129364.closed.1700855236@nixpkgs.nixlore.dev>
-In-Reply-To: <129364@nixpkgs.nixlore.dev>
-References: <129364@nixpkgs.nixlore.dev>
+Subject: Re: home-assistant won't start
+Date: Tue, 26 Dec 2023 21:13:17 +0000
+Message-ID: <129425.closed.1703625197@nixpkgs.nixlore.dev>
+In-Reply-To: <129425@nixpkgs.nixlore.dev>
+References: <129425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129364
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129425
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
