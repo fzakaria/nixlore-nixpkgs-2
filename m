@@ -1,15 +1,15 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation: should nix.settings.trusted-users warn about root-equivalency?
-Date: Mon, 25 Dec 2023 01:48:06 +0000
-Message-ID: <231408.c1868655594@nixpkgs.nixlore.dev>
-In-Reply-To: <231408@nixpkgs.nixlore.dev>
-References: <231408@nixpkgs.nixlore.dev>
+Subject: Re: Move apache-airflow out of python package set
+Date: Tue, 26 Dec 2023 22:31:20 +0000
+Message-ID: <231187.c1869802623@nixpkgs.nixlore.dev>
+In-Reply-To: <231187@nixpkgs.nixlore.dev>
+References: <231187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231408#issuecomment-1868655594
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231187#issuecomment-1869802623
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If anything it's more obviously root equivalent on NixOS :)
+Resolved in 08126bf314038095936690896a81f0d6a7385b4e
