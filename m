@@ -1,15 +1,15 @@
-From: "maxhbr" <maxhbr@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freeplane: 1.9.14 -> 1.11.4
-Date: Wed, 20 Dec 2023 06:22:28 +0000
-Message-ID: <244937.c1863919085@nixpkgs.nixlore.dev>
-In-Reply-To: <244937@nixpkgs.nixlore.dev>
-References: <244937@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nanomq:_0.18.2_=E2=86=92_0.20.8?=
+Date: Tue, 26 Dec 2023 12:07:23 +0000
+Message-ID: <244685.c1869495495@nixpkgs.nixlore.dev>
+In-Reply-To: <244685@nixpkgs.nixlore.dev>
+References: <244685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244937#issuecomment-1863919085
-X-GitHub-Login: maxhbr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244685#issuecomment-1869495495
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hey @charles-dyfis-net, I took this PR and added another jump to 1.11.8 on top in https://github.com/NixOS/nixpkgs/pull/275479
+@ofborg build nanomq.tests
