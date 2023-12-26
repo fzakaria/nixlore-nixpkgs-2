@@ -1,16 +1,25 @@
-From: "JulienMalka" <JulienMalka@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/clevis: init & support for zfs, bcachefs and luks
-Date: Mon, 25 Dec 2023 21:46:20 +0000
-Message-ID: <257525.c1869126943@nixpkgs.nixlore.dev>
-In-Reply-To: <257525@nixpkgs.nixlore.dev>
-References: <257525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Cargo pretty test
+Date: Tue, 26 Dec 2023 08:47:18 +0000
+Message-ID: <257512.rc1436336427@nixpkgs.nixlore.dev>
+In-Reply-To: <257512.patch.07c06267bdd7@nixpkgs.nixlore.dev>
+References: <257512@nixpkgs.nixlore.dev> <257512.patch.07c06267bdd7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257525#issuecomment-1869126943
-X-GitHub-Login: JulienMalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257512#discussion_r1436336427
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gernotfeichter Hello, ideally not to ping all the people suscribed to this PR can we continue this on Matrix ? My username is JulienMalka:matrix.org 
-Otherwise you can contact me via email: julien@malka.sh
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -13072,6 +13072,11 @@
+>      githubId = 75299;
+>      name = "Malcolm Matalka";
+>    };
+> +  organomagnesiumhalide = {
+> +    github = "OrganomagnesiumHalide";
+> +    githubId = 99297401;
+> +    name = "Organomagnesium Halide";
+
+Do we have a clear-name policy in nixpkgs? :thinking:
