@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "mjm" <mjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/no-x-libs: fix build packages
-Date: Tue, 26 Dec 2023 05:37:49 +0000
-Message-ID: <258812.c1869271300@nixpkgs.nixlore.dev>
-In-Reply-To: <258812@nixpkgs.nixlore.dev>
-References: <258812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unison-fsmonitor: init at 0.3.3
+Date: Tue, 26 Dec 2023 17:02:10 +0000
+Message-ID: <258773.r1796484778@nixpkgs.nixlore.dev>
+In-Reply-To: <258773@nixpkgs.nixlore.dev>
+References: <258773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258812#issuecomment-1869271300
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258773#pullrequestreview-1796484778
+X-GitHub-Login: mjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The VM test does fail, it needs a real ALSA device.
+Approved.
+
+Reviewed-by: mjm <mjm@users.noreply.github.com>
