@@ -1,17 +1,15 @@
-From: "mjm" <mjm@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unison-fsmonitor: init at 0.3.3
-Date: Tue, 26 Dec 2023 17:02:10 +0000
-Message-ID: <258773.r1796484778@nixpkgs.nixlore.dev>
-In-Reply-To: <258773@nixpkgs.nixlore.dev>
-References: <258773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/no-x-libs: fix build packages
+Date: Tue, 26 Dec 2023 18:09:24 +0000
+Message-ID: <258812.merged.1703614164@nixpkgs.nixlore.dev>
+In-Reply-To: <258812@nixpkgs.nixlore.dev>
+References: <258812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258773#pullrequestreview-1796484778
-X-GitHub-Login: mjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258812
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mjm <mjm@users.noreply.github.com>
+Merged into master as 5cfba53fc6823e75d64c16fa7212656cf4898076.
