@@ -1,22 +1,18 @@
-From: "larsivi" <larsivi@users.noreply.github.com>
+From: "ez-pzz" <ez-pzz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Apps launched by xdg-open can misbehave when called from FHS envs or wrapped programs
-Date: Mon, 25 Dec 2023 12:39:04 +0000
-Message-ID: <160923.c1868967283@nixpkgs.nixlore.dev>
+Date: Tue, 26 Dec 2023 12:27:35 +0000
+Message-ID: <160923.c1869509964@nixpkgs.nixlore.dev>
 In-Reply-To: <160923@nixpkgs.nixlore.dev>
 References: <160923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160923#issuecomment-1868967283
-X-GitHub-Login: larsivi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160923#issuecomment-1869509964
+X-GitHub-Login: ez-pzz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue (I assume) is preventing me from logging into the JetBrains Toolbox.
-I have KDE Plasma and have vivaldi as my default browser. Nixos updated to latest stable.
+@larsivi 
+> I then took the url that was opened in Firefox, copied it over in Vivaldi, then approved it there. This then opened up an xdg-open dialog (the link is jetbrains://) which when clicked on does absolutely nothing.
 
-To login (I have a subscription that must be checked to give me access to the various applications), it redirects to the browser. First I get the "KIO-client" warning, not actually opening anything in Vivaldi. If I switch to Firefox, I am able to get to the app approval in the browser. However, Firefox appears to not be able to deal with this.
-
-I  then took the url that was opened in Firefox, copied it over in Vivaldi, then approved it there. This then opened up an xdg-open dialog (the link is jetbrains://<various stuff>) which when clicked on does absolutely nothing.
-
-I'm fairly new to nixos, so I'm not entirely sure where to look up the relevant logs etc
+As I can see, [Jetbrains Toolbox from nixpks](https://github.com/NixOS/nixpkgs/blob/0b3d618173114c64ab666f557504d6982665d328/pkgs/applications/misc/jetbrains-toolbox/default.nix#L35) doesn't handle `jetbrains://` links at all. You can check `.desktop` in the archive from the official site and copy `MimeType=x-scheme-handler` section from it.
