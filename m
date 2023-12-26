@@ -1,19 +1,19 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_nanomq:_0.18.2_=E2=86=92_0.20.8?=
-Date: Tue, 26 Dec 2023 12:48:15 +0000
-Message-ID: <244685.c1869524339@nixpkgs.nixlore.dev>
+Date: Tue, 26 Dec 2023 16:34:50 +0000
+Message-ID: <244685.r1796470944@nixpkgs.nixlore.dev>
 In-Reply-To: <244685@nixpkgs.nixlore.dev>
 References: <244685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244685#issuecomment-1869524339
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244685#pullrequestreview-1796470944
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 244685` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+`nixpkgs-review` happy, macos 12 x86_64 & nixos x86_64 (where `passthru.tests` passes too)
 
-- nanomq
+Reviewed-by: risicle <risicle@users.noreply.github.com>
