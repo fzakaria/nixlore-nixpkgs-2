@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lesspipe: validate and add script dependencies
-Date: Tue, 26 Dec 2023 22:34:59 +0000
-Message-ID: <254409.c1869803804@nixpkgs.nixlore.dev>
+Date: Tue, 26 Dec 2023 22:41:12 +0000
+Message-ID: <254409.c1869805695@nixpkgs.nixlore.dev>
 In-Reply-To: <254409@nixpkgs.nixlore.dev>
 References: <254409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254409#issuecomment-1869803804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254409#issuecomment-1869805695
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build lesspipe
+Can you rebase to fix the merge conflict? Thanks!
