@@ -1,15 +1,17 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/no-x-libs: fix build packages
-Date: Tue, 26 Dec 2023 18:11:29 +0000
-Message-ID: <258812.c1869698990@nixpkgs.nixlore.dev>
-In-Reply-To: <258812@nixpkgs.nixlore.dev>
-References: <258812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unison-fsmonitor: init at 0.3.3
+Date: Tue, 26 Dec 2023 22:26:01 +0000
+Message-ID: <258773.r1796615980@nixpkgs.nixlore.dev>
+In-Reply-To: <258773@nixpkgs.nixlore.dev>
+References: <258773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258812#issuecomment-1869698990
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258773#pullrequestreview-1796615980
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
