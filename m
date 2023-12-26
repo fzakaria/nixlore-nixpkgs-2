@@ -1,29 +1,51 @@
-From: "TuxCoder" <TuxCoder@users.noreply.github.com>
+From: "Nanotwerp" <Nanotwerp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/cryptpad: init, cryptpad: init at 2024.6.0
-Date: Mon, 25 Dec 2023 10:55:40 +0000
-Message-ID: <251687.c1868926632@nixpkgs.nixlore.dev>
-In-Reply-To: <251687@nixpkgs.nixlore.dev>
-References: <251687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix multiple issues with lldb 15-17
+Date: Tue, 26 Dec 2023 10:25:48 +0000
+Message-ID: <252015.c1869439851@nixpkgs.nixlore.dev>
+In-Reply-To: <252015@nixpkgs.nixlore.dev>
+References: <252015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251687#issuecomment-1868926632
-X-GitHub-Login: TuxCoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252015#issuecomment-1869439851
+X-GitHub-Login: Nanotwerp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks folks for repack such a "interesting" program!
+For the sake of all things good and sacred, we *HAVE* to get this merged!
 
-I tried the current PR.
-I needed to remove the patch `./0002-don-t-ignore-config-s-httpAddress.patch` mention by @michaelshmitty .
-Otherwise it didn't build with an error.
+In the meantime, this fixed LLDB can be applied by using a flake, although you'll have to compile LLDB during the first build:
 
-I rebased the branch to nixos-23.11 for having it up to date, but mostly irrelevant for this PR.
-here: https://git.o-g.at/nixpkg/nixpkgs/src/branch/cryptpad_tuxcoder
+```
+{
+  description = "Assembly development environment";
 
-tested on x86_64
+  inputs = {
+    nixpkgs.url = "nixpkgs/nixos-unstable";
+    lldb-fix.url = "github:Itaros/nixpkgs/sideport-lldb-1x";
+  };
 
-Edit:
-Ah oversaw that there is a flake package.
-will use that :)
-https://github.com/michaelshmitty/cryptpad-flake
+  outputs = { self, nixpkgs, lldb-fix }:
+    let
+      allSystems = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
+    
+      forAllSystems = f: nixpkgs.lib.genAttrs allSystems (system: f {
+        pkgs = import nixpkgs { inherit system; };
+        lldb-pkgs = import lldb-fix { inherit system; };
+      });
+    in { 
+      devShell = forAllSystems
+        ({ pkgs, lldb-pkgs }:
+          pkgs.mkShell {
+            packages = [
+              pkgs.yasm
+              pkgs.mold
+              lldb-pkgs.lldb_17 
+            ]; 
+        }); 
+    };
+}
+```
+
+
+This can then be used with the `nix develop` command, or the better alternative of [nix-direnv](https://github.com/nix-community/nix-direnv), to temporarily enter an environment where all things are well in the world.
