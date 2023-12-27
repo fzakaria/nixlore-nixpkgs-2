@@ -1,27 +1,24 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] flood-for-transmission: init at 2023-11-17T12-46-13
-Date: Wed, 27 Dec 2023 07:40:46 +0000
-Message-ID: <241247.rc1436814415@nixpkgs.nixlore.dev>
+Date: Wed, 27 Dec 2023 07:44:12 +0000
+Message-ID: <241247.rc1436816187@nixpkgs.nixlore.dev>
 In-Reply-To: <241247.patch.9f32ad8ff84e@nixpkgs.nixlore.dev>
 References: <241247@nixpkgs.nixlore.dev> <241247.patch.9f32ad8ff84e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241247#discussion_r1436814415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241247#discussion_r1436816187
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/torrent/transmission.nix b/nixos/modules/services/torrent/transmission.nix
-> @@ -492,6 +503,10 @@ in
->          # https://gitlab.com/apparmor/apparmor/-/wikis/AppArmorStacking#seccomp-and-no_new_privs
->          px ${cfg.settings.script-torrent-done-filename} -> &@{dirs},
->        ''}
-> +
-> +      ${optionalString (cfg.webHome != null) ''
-> +        r ${cfg.webHome}/**,
-> +      ''}
+> diff --git a/pkgs/applications/networking/p2p/flood-for-transmission/default.nix b/pkgs/applications/networking/p2p/flood-for-transmission/default.nix
+> @@ -0,0 +1,36 @@
+> +{ lib
 
-This is great. Regarding the `extraAppArmorPaths` option added in https://github.com/NixOS/nixpkgs/pull/259663 , I'm not familiar with using AppArmor, so I'll ask: In general with transmission, if these AppArmor paths are considered only when the daemon runs - in the NixOS service, perhaps we should add an `extraAppArmorPaths` option to the NixOS service instead of the package?
+In the 3rd commit, add this documentation please:
 
-The guiding principle is that overriding a package is more expensive in terms of building resources in comparison to changing options in the service. If the above suggestion would be acceptable for you, I'd also revert 71ab0b6c1c94fdc5d702bbe401bbf841f0d2257b in the same commit.
+```suggestion
+# To use this package, use: `services.transmission.webHome = ${pkgs.flood-for-transmission}/...`
+{ lib
+```
