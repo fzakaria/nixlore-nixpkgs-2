@@ -1,15 +1,30 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] procps4: Init at 4.0.4
-Date: Mon, 18 Dec 2023 20:20:15 +0000
-Message-ID: <256065.c1861539422@nixpkgs.nixlore.dev>
-In-Reply-To: <256065@nixpkgs.nixlore.dev>
-References: <256065@nixpkgs.nixlore.dev>
+Subject: Re: web-ext fails to start
+Date: Wed, 27 Dec 2023 23:43:53 +0000
+Message-ID: <256174.c1870695634@nixpkgs.nixlore.dev>
+In-Reply-To: <256174@nixpkgs.nixlore.dev>
+References: <256174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256065#issuecomment-1861539422
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256174#issuecomment-1870695634
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just tested basic functionality of some of the binaries and everything worked. Given that Arch also packages procps 4.0.4, I feel confident in having this in nixpkgs (and then starting the migration).
+@wingdeans I think this has been resolved
+
+using 022cbac13d34b6f839b2e2c30837923d8cdab336
+
+```
+[kirillvr@osaka:~/nixpkgs]$ nix-build -A web-ext
+/nix/store/v8brnsmhzcgiwxslzhmrkvyk9r42c6gm-web-ext-7.9.0
+
+[kirillvr@osaka:~/nixpkgs]$ ./result/bin/web-ext --help
+Usage: web-ext.js [options] command
+
+Option values can also be set by declaring an environment variable prefixed
+with $WEB_EXT_. For example: $WEB_EXT_SOURCE_DIR=/path is the same as
+--source-dir=/path.
+
+```
