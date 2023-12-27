@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "accelbread" <accelbread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] r8152-udev-rules: init at 2.16.3.20221209
-Date: Mon, 25 Dec 2023 21:52:11 +0000
-Message-ID: <240973.r1795956332@nixpkgs.nixlore.dev>
-In-Reply-To: <240973@nixpkgs.nixlore.dev>
-References: <240973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tpm2-pkcs11: add fapiSupport parameter
+Date: Wed, 27 Dec 2023 01:57:33 +0000
+Message-ID: <240803.c1869874954@nixpkgs.nixlore.dev>
+In-Reply-To: <240803@nixpkgs.nixlore.dev>
+References: <240803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240973#pullrequestreview-1795956332
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240803#issuecomment-1869874954
+X-GitHub-Login: accelbread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Seems some other PR got this change in. I'll close this PR.
 
-Please update the commit title accordingly
+A new PR or issue should probably be opened to update that flag.
