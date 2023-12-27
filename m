@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jzbor" <jzbor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trrntzip: init at 1.1
-Date: Tue, 26 Dec 2023 18:14:34 +0000
-Message-ID: <253132.c1869700389@nixpkgs.nixlore.dev>
-In-Reply-To: <253132@nixpkgs.nixlore.dev>
-References: <253132@nixpkgs.nixlore.dev>
+Subject: Re: nextcloud: Argument #2 ($key) cannot be empty in file...
+Date: Wed, 27 Dec 2023 21:57:50 +0000
+Message-ID: <253536.c1870652161@nixpkgs.nixlore.dev>
+In-Reply-To: <253536@nixpkgs.nixlore.dev>
+References: <253536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253132#issuecomment-1869700389
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253536#issuecomment-1870652161
+X-GitHub-Login: jzbor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> And you're nto affected by the following case? [nextcloud/server#34012 (comment)](https://github.com/nextcloud/server/issues/34012#issuecomment-1807093454)
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1342
+I though I was, but changing it didn't fix the issue. I would be fine with replacing it, discarding the old secret store altogether, but I can't figure out how to do this.
+
+> You however can like this:
+
+Thanks! I'll try it and report back...
