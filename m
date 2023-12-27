@@ -1,27 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "aidenmadaffri" <aidenmadaffri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] POC: devShell interface
-Date: Mon, 27 Nov 2023 16:37:22 +0000
-Message-ID: <206728.rc1406441511@nixpkgs.nixlore.dev>
-In-Reply-To: <206728.patch.628563aa5763@nixpkgs.nixlore.dev>
-References: <206728@nixpkgs.nixlore.dev> <206728.patch.628563aa5763@nixpkgs.nixlore.dev>
+Subject: Re: Packages using NIXOS_OZONE_WL need wayland dep.
+Date: Wed, 27 Dec 2023 02:41:37 +0000
+Message-ID: <206744.c1869894518@nixpkgs.nixlore.dev>
+In-Reply-To: <206744@nixpkgs.nixlore.dev>
+References: <206744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206728#discussion_r1406441511
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206744#issuecomment-1869894518
+X-GitHub-Login: aidenmadaffri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/devShell.nix b/pkgs/stdenv/devShell.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +assert drv?drvPath && drv.type or null == "derivation";
-> +
-> +# TODO: fork and improve nix-shell logic
-> +(pkgs.buildPackages.writeScriptBin "devShell" ''
-> +  #!${pkgs.buildPackages.runtimeShell}
-> +
-> +  # TODO replicate in bash
-> +  exec ${pkgs.buildPackages.nix}/bin/nix-shell ${builtins.unsafeDiscardOutputDependency drv.drvPath}
-
-See `streamNixShellImage` for how to do this kind of thing.
+This does not seem to have been resolved with 1Password. Also adding an overlay to rpath or runtimeDependencies for it does not allow the configuration to be created.
