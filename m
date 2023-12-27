@@ -1,23 +1,23 @@
-From: "dltacube" <dltacube@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ollama: 0.0.17 -> 0.1.7
-Date: Tue, 26 Dec 2023 20:34:11 +0000
-Message-ID: <257760.c1869760151@nixpkgs.nixlore.dev>
-In-Reply-To: <257760@nixpkgs.nixlore.dev>
-References: <257760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cockroachdb: remove
+Date: Wed, 27 Dec 2023 12:45:20 +0000
+Message-ID: <258039.rc1437019969@nixpkgs.nixlore.dev>
+In-Reply-To: <258039.patch.d50bb38f713e@nixpkgs.nixlore.dev>
+References: <258039@nixpkgs.nixlore.dev> <258039.patch.d50bb38f713e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257760#issuecomment-1869760151
-X-GitHub-Login: dltacube
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258039#discussion_r1437019969
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Does this still work for you guys? I'm getting the following error:
-> > > error: llama-cpp: exactly one  of openclSupport, openblasSupport and rocmSupport should be enabled
-> > 
-> > 
-> > And removing the disable cublas option then complains about running an unsupported compiler version.
-> 
-> It stopped working for me so I removed the check altogether. Not sure what's the proper fix.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -27879,7 +27879,7 @@ with pkgs;
+>  
+>    cpustat = callPackage ../os-specific/linux/cpustat { };
+>  
+> -  cockroachdb = callPackage ../servers/sql/cockroachdb { };
+> +  cockroachdb = cockroachdb-bin;
 
-So you're just using the CPU right? I removed the override and it installs just fine but holy hell is it slow lol. Must be some new configuration for llama-cpp I'm going to lookup if I have time later.
+I think this should be done in aliases.nix
