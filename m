@@ -1,25 +1,23 @@
-From: "al3xtjames" <al3xtjames@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] flood-for-transmission: init at 2023-11-17T12-46-13
-Date: Wed, 27 Dec 2023 09:56:16 +0000
-Message-ID: <241247.rc1436894577@nixpkgs.nixlore.dev>
-In-Reply-To: <241247.rc1436814415@nixpkgs.nixlore.dev>
-References: <241247@nixpkgs.nixlore.dev> <241247.rc1436814415@nixpkgs.nixlore.dev>
+Date: Wed, 27 Dec 2023 09:57:36 +0000
+Message-ID: <241247.rc1436895443@nixpkgs.nixlore.dev>
+In-Reply-To: <241247.patch.9f32ad8ff84e@nixpkgs.nixlore.dev>
+References: <241247@nixpkgs.nixlore.dev> <241247.patch.9f32ad8ff84e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241247#discussion_r1436894577
-X-GitHub-Login: al3xtjames
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241247#discussion_r1436895443
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/torrent/transmission.nix b/nixos/modules/services/torrent/transmission.nix
-> @@ -492,6 +503,10 @@ in
->          # https://gitlab.com/apparmor/apparmor/-/wikis/AppArmorStacking#seccomp-and-no_new_privs
->          px ${cfg.settings.script-torrent-done-filename} -> &@{dirs},
->        ''}
-> +
-> +      ${optionalString (cfg.webHome != null) ''
-> +        r ${cfg.webHome}/**,
-> +      ''}
+> diff --git a/pkgs/applications/networking/p2p/flood-for-transmission/default.nix b/pkgs/applications/networking/p2p/flood-for-transmission/default.nix
+> @@ -0,0 +1,37 @@
+> +# To use this package, use: `services.transmission.webHome = pkgs.flood-for-transmission};`
 
-Sounds reasonable, I reverted it in a separate commit.
+Nit:
+
+```suggestion
+# To use this package, use: `services.transmission.webHome = pkgs.flood-for-transmission;`
+```
