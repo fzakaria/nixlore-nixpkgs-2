@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "felixsanz" <felixsanz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_23.11_=E2=80=94_Release_Schedule?=
-Date: Thu, 28 Dec 2023 17:29:35 +0000
-Message-ID: <258640.closed.1703784575@nixpkgs.nixlore.dev>
-In-Reply-To: <258640@nixpkgs.nixlore.dev>
-References: <258640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update podman's containers.nix to include ghcr.io in registries.search
+Date: Thu, 28 Dec 2023 18:33:48 +0000
+Message-ID: <259037.closed.1703788428@nixpkgs.nixlore.dev>
+In-Reply-To: <259037@nixpkgs.nixlore.dev>
+References: <259037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258640
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259037
+X-GitHub-Login: felixsanz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
