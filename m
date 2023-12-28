@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "ImBearChild" <ImBearChild@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Apps launched by xdg-open can misbehave when called from FHS envs or wrapped programs
-Date: Tue, 26 Dec 2023 13:53:46 +0000
-Message-ID: <160923.c1869561761@nixpkgs.nixlore.dev>
-In-Reply-To: <160923@nixpkgs.nixlore.dev>
-References: <160923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/binfmt: Add support for using statically-linked QEMU
+Date: Thu, 28 Dec 2023 12:01:08 +0000
+Message-ID: <160802.c1871101001@nixpkgs.nixlore.dev>
+In-Reply-To: <160802@nixpkgs.nixlore.dev>
+References: <160802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160923#issuecomment-1869561761
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160802#issuecomment-1871101001
+X-GitHub-Login: ImBearChild
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That looks like a fairly trivial fix on the Nixpkgs side.
+This is a friendly ping. Since the allocation failure is intentional, would it be possible to merge the pull request now? I believe that this feature would be very useful for developers who work on embedded Linux products.
