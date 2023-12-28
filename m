@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unison-fsmonitor: init at 0.3.3
-Date: Tue, 26 Dec 2023 22:26:01 +0000
-Message-ID: <258773.r1796615980@nixpkgs.nixlore.dev>
-In-Reply-To: <258773@nixpkgs.nixlore.dev>
-References: <258773@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_23.11_=E2=80=94_Release_Schedule?=
+Date: Thu, 28 Dec 2023 17:29:35 +0000
+Message-ID: <258640.closed.1703784575@nixpkgs.nixlore.dev>
+In-Reply-To: <258640@nixpkgs.nixlore.dev>
+References: <258640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258773#pullrequestreview-1796615980
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258640
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Closed.
