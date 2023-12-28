@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ngkz" <ngkz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] glibc: implement `LD_FALLBACK_PATH` environment variable
-Date: Wed, 20 Dec 2023 02:42:39 +0000
-Message-ID: <248547.c1863764539@nixpkgs.nixlore.dev>
-In-Reply-To: <248547@nixpkgs.nixlore.dev>
-References: <248547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] softether: update (including multiple security fix), multple module bug fixes, optional regional-lockout removing patch
+Date: Thu, 28 Dec 2023 05:59:15 +0000
+Message-ID: <248287.c1870850998@nixpkgs.nixlore.dev>
+In-Reply-To: <248287@nixpkgs.nixlore.dev>
+References: <248287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248547#issuecomment-1863764539
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248287#issuecomment-1870850998
+X-GitHub-Login: ngkz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+rebased and marked darwin as broken because the build fails with multiple errors and i coulndn't fix this without macOS installation.
 
-https://discourse.nixos.org/t/on-nixpkgs-and-the-ai-follow-up-to-2023-nix-developer-dialogues/37087/2
+it looks like the darwin build needs cherry-picking multiple patches from the development version
