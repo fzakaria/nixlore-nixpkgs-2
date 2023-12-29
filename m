@@ -1,28 +1,33 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] nixos/monado: init
-Date: Fri, 29 Dec 2023 14:29:59 +0000
-Message-ID: <245005.c1872132319@nixpkgs.nixlore.dev>
-In-Reply-To: <245005@nixpkgs.nixlore.dev>
-References: <245005@nixpkgs.nixlore.dev>
+Date: Fri, 29 Dec 2023 15:59:24 +0000
+Message-ID: <245005.rc1438316120@nixpkgs.nixlore.dev>
+In-Reply-To: <245005.patch.3f7e9baeebab@nixpkgs.nixlore.dev>
+References: <245005@nixpkgs.nixlore.dev> <245005.patch.3f7e9baeebab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245005#issuecomment-1872132319
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245005#discussion_r1438316120
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hold on, just hit this:
-> 
-> ```
-> Dec 18 20:45:28 HEPHAISTOS systemd[2711]: monado.service: Main process exited, code=exited, status=255/EXCEPTION
-> Dec 18 20:45:28 HEPHAISTOS systemd[2711]: monado.service: Failed with result 'exit-code'.
-> Dec 18 20:45:28 HEPHAISTOS systemd[2711]: monado.service: Start request repeated too quickly.
-> Dec 18 20:45:28 HEPHAISTOS systemd[2711]: monado.service: Failed with result 'exit-code'.
-> Dec 18 20:45:28 HEPHAISTOS systemd[2711]: Failed to start Monado XR runtime service module.
-> Dec 18 20:45:28 HEPHAISTOS systemd[2711]: monado.socket: Failed with result 'service-start-limit-hit'.
-> ```
-> 
-> The socket should probably be configured to get back up in this case.
+> diff --git a/nixos/modules/services/hardware/monado.nix b/nixos/modules/services/hardware/monado.nix
+> @@ -0,0 +1,93 @@
+> [...]
+> +          XRT_COMPOSITOR_LOG = mkDefault "debug";
+> +          XRT_PRINT_OPTIONS = mkDefault "on";
+> +          IPC_EXIT_ON_DISCONNECT = mkDefault "off";
+> +        };
+> +
+> +        serviceConfig = {
+> +          ExecStart = "${config.security.wrapperDir}/monado-service";
+> +          Restart = "no";
 
-I am not sure how to reproduce this
+> I am not sure how to reproduce this
+
+I'm not sure how I even produced this anymore but this should fix the issue:
+
+```suggestion
+          Restart = "on-failure";
+```
