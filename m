@@ -1,15 +1,21 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "jon-peel" <jon-peel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lomiri.lomiri-terminal-app: init at 2.0.2
-Date: Tue, 19 Dec 2023 19:13:48 +0000
-Message-ID: <247112.c1863337752@nixpkgs.nixlore.dev>
-In-Reply-To: <247112@nixpkgs.nixlore.dev>
-References: <247112@nixpkgs.nixlore.dev>
+Subject: Re: Package request: AstrillVPN
+Date: Fri, 29 Dec 2023 13:04:30 +0000
+Message-ID: <247071.c1872069486@nixpkgs.nixlore.dev>
+In-Reply-To: <247071@nixpkgs.nixlore.dev>
+References: <247071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247112#issuecomment-1863337752
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247071#issuecomment-1872069486
+X-GitHub-Login: jon-peel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One of the fixes I have is to another package, so I guess we're back to this having dependencies haha :sweat_smile:.
+Hello everyone.
+Has anyone been able to get Astrill working in NixOS?
+
+I have been wanting to see if anyone knows how, because I have not been able to.
+
+Remember, to try as a fall back, The Astrill website will let you create and download WireGaurd profiles.
+This  might work if another way cannot be found.
