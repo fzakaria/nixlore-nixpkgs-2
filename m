@@ -1,13 +1,13 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/nextcloud: Move options into now freeForm extraOptions
-Date: Thu, 28 Dec 2023 23:52:13 +0000
-Message-ID: <212430.rc1437923954@nixpkgs.nixlore.dev>
+Date: Fri, 29 Dec 2023 08:31:32 +0000
+Message-ID: <212430.rc1438090195@nixpkgs.nixlore.dev>
 In-Reply-To: <212430.rc1437841174@nixpkgs.nixlore.dev>
 References: <212430@nixpkgs.nixlore.dev> <212430.rc1437841174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212430#discussion_r1437923954
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212430#discussion_r1438090195
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          default_phone_region = mkOption {
 > +            default = "";
 
-Somehow "null" will result in invalid config file, so I removed nullOr
+As it doesn't seem to have a default, this seems correct to me now.
