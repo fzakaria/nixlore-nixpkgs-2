@@ -1,17 +1,19 @@
-From: "ngkz" <ngkz@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] softether: update (including multiple security fix), multple module bug fixes, optional regional-lockout removing patch
-Date: Thu, 28 Dec 2023 05:59:15 +0000
-Message-ID: <248287.c1870850998@nixpkgs.nixlore.dev>
-In-Reply-To: <248287@nixpkgs.nixlore.dev>
-References: <248287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fflogs: init at 8.3.42
+Date: Fri, 29 Dec 2023 17:54:45 +0000
+Message-ID: <248403.r1799142309@nixpkgs.nixlore.dev>
+In-Reply-To: <248403@nixpkgs.nixlore.dev>
+References: <248403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248287#issuecomment-1870850998
-X-GitHub-Login: ngkz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248403#pullrequestreview-1799142309
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rebased and marked darwin as broken because the build fails with multiple errors and i coulndn't fix this without macOS installation.
+Approved.
 
-it looks like the darwin build needs cherry-picking multiple patches from the development version
+Builds successfully on x64 Linux.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
