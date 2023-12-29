@@ -1,15 +1,22 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "dansbandit" <dansbandit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Librum
-Date: Wed, 20 Dec 2023 18:36:28 +0000
-Message-ID: <256018.c1864958073@nixpkgs.nixlore.dev>
-In-Reply-To: <256018@nixpkgs.nixlore.dev>
-References: <256018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pynetbox: add "packaging" as dep
+Date: Fri, 29 Dec 2023 07:36:21 +0000
+Message-ID: <255951.c1871811807@nixpkgs.nixlore.dev>
+In-Reply-To: <255951@nixpkgs.nixlore.dev>
+References: <255951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256018#issuecomment-1864958073
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255951#issuecomment-1871811807
+X-GitHub-Login: dansbandit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm taking a stab at this.  Nothing to show for it yet, but I will share my draft later.  Need to learn some cmake stuff to figure out how to make it use a nixpkgs-provided mupdf build instead of doing an in-tree vendored build of it.
+Result of `nixpkgs-review pr 255951` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python310Packages.pynetbox
+- python310Packages.pynetbox.dist
+- python311Packages.pynetbox
+- python311Packages.pynetbox.dist
