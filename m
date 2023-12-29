@@ -1,15 +1,15 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fastcdr: 1.1.1 -> 2.1.0
-Date: Thu, 28 Dec 2023 10:26:35 +0000
-Message-ID: <260019.closed.1703759195@nixpkgs.nixlore.dev>
-In-Reply-To: <260019@nixpkgs.nixlore.dev>
-References: <260019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lomiri.qtmir: init at 0.7.2-unstable-2024-01-08
+Date: Fri, 29 Dec 2023 00:18:04 +0000
+Message-ID: <259804.c1871640128@nixpkgs.nixlore.dev>
+In-Reply-To: <259804@nixpkgs.nixlore.dev>
+References: <259804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260019
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259804#issuecomment-1871640128
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+No PR dependencies anymore, but need to cleanup & upstream patches.
