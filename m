@@ -1,13 +1,13 @@
-From: "dansbandit" <dansbandit@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.python-djvulibre: init at 0.9.0
-Date: Thu, 28 Dec 2023 16:44:24 +0000
-Message-ID: <220465.rc1437777017@nixpkgs.nixlore.dev>
+Date: Fri, 29 Dec 2023 01:18:28 +0000
+Message-ID: <220465.rc1437939319@nixpkgs.nixlore.dev>
 In-Reply-To: <220465.rc1437373546@nixpkgs.nixlore.dev>
 References: <220465@nixpkgs.nixlore.dev> <220465.rc1437373546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220465#discussion_r1437777017
-X-GitHub-Login: dansbandit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220465#discussion_r1437939319
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  postFixup = ''
 > +    rm -rf djvu
 
-The tests should not be run from the same directory as the Git checkout unless you delete the djvu directory beforehand. https://github.com/FriedrichFroebel/python-djvulibre/issues/8#issuecomment-1656126206
+I see. Then, please use `preCheck` instead as it is part of checkPhase.
