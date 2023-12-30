@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "sandangel" <sandangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/libinput: update horizontalScrolling description
-Date: Fri, 29 Dec 2023 19:44:31 +0000
-Message-ID: <237904.c1872303785@nixpkgs.nixlore.dev>
-In-Reply-To: <237904@nixpkgs.nixlore.dev>
-References: <237904@nixpkgs.nixlore.dev>
+Subject: Re: Kubeswitch pkg missing the script that makes it work
+Date: Sat, 30 Dec 2023 03:03:21 +0000
+Message-ID: <237886.c1872436386@nixpkgs.nixlore.dev>
+In-Reply-To: <237886@nixpkgs.nixlore.dev>
+References: <237886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237904#issuecomment-1872303785
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237886#issuecomment-1872436386
+X-GitHub-Login: sandangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3170
+Hi, sorry I want to but do not have much time recently.
