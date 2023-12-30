@@ -1,18 +1,34 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Bug] Steam Proton games default back to the old xcursor
-Date: Fri, 29 Dec 2023 16:25:55 +0000
-Message-ID: <245234.c1872202193@nixpkgs.nixlore.dev>
-In-Reply-To: <245234@nixpkgs.nixlore.dev>
-References: <245234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xcodes: build from source
+Date: Sat, 30 Dec 2023 14:46:15 +0000
+Message-ID: <245205.r1799563741@nixpkgs.nixlore.dev>
+In-Reply-To: <245205@nixpkgs.nixlore.dev>
+References: <245205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245234#issuecomment-1872202193
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245205#pullrequestreview-1799563741
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to be fixed.
-![image](https://github.com/NixOS/nixpkgs/assets/40663462/e24d9e16-6d6d-4096-8598-437e8032696b)
+Changes requested.
 
-(Taken on Plasma Wayland)
+Like @stephank, I get a build error:
+
+```
+$ nix build --nix-path nixpkgs=/Users/philip/.cache/nixpkgs-review/pr-245205/nixpkgs nixpkgs-overlays=/var/folders/2b/x9fgc9_s5bg24d7wm_5txz180000gn/T/tmpoefsy9ab --extra-experimental-features nix-command no-url-literals --no-link --keep-going --no-allow-import-from-derivation -f /Users/philip/.cache/nixpkgs-review/pr-245205/build.nix
+error: hash mismatch in fixed-output derivation '/nix/store/hxb2rv5rcfydw515hpyvmjmcr73j1pfw-PromiseKit-1c296a8.drv':
+         specified: sha256-iJvejh0bsYEZlixllcbNWjYti8Rh1lSJGF1xZr39ZgU=
+            got:    sha256-zRxA++Pz/d79i023duA5047wsCqxUaExaevJqhxpk24=
+error: 1 dependencies of derivation '/nix/store/5207dcpbwck245hr8rgnf4iqllm7zv16-xcodes-1.4.1.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/vq0yj72z1xw7hl265h1w5wkzf2kpxlag-review-shell.drv' failed to build
+
+Link to currently reviewing PR:
+https://github.com/NixOS/nixpkgs/pull/245205
+
+1 package failed to build:
+xcodes
+```
+
+I like this PR, though.
