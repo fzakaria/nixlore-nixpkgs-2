@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "mausch" <mausch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] platformio: Provide dependencies for esp-idf
-Date: Fri, 15 Dec 2023 19:20:40 +0000
-Message-ID: <229461.closed.1702668040@nixpkgs.nixlore.dev>
-In-Reply-To: <229461@nixpkgs.nixlore.dev>
-References: <229461@nixpkgs.nixlore.dev>
+Subject: Re: pianoteq: error fetching trial packages
+Date: Sat, 30 Dec 2023 18:15:37 +0000
+Message-ID: <229307.closed.1703960137@nixpkgs.nixlore.dev>
+In-Reply-To: <229307@nixpkgs.nixlore.dev>
+References: <229307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229461
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229307
+X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
