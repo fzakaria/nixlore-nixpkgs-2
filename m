@@ -1,15 +1,15 @@
-From: "auroraanna" <auroraanna@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neothesia: init at unstable-2024-07-21
-Date: Mon, 25 Dec 2023 11:56:55 +0000
-Message-ID: <256882.c1868950502@nixpkgs.nixlore.dev>
-In-Reply-To: <256882@nixpkgs.nixlore.dev>
-References: <256882@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python310Packages.hjson:_do_not_include_pythonI?= =?utf-8?q?mportsCheckHook_uncond=E2=80=A6?=
+Date: Sat, 30 Dec 2023 17:23:28 +0000
+Message-ID: <256732.c1872569219@nixpkgs.nixlore.dev>
+In-Reply-To: <256732@nixpkgs.nixlore.dev>
+References: <256732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256882#issuecomment-1868950502
-X-GitHub-Login: auroraanna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256732#issuecomment-1872569219
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, neothesia has the new cosmic-text version now but it still crashes for me. Even tried it on Xorg and found that libxkbcommon was missing there so I added that.
+While this does not fix cross compilation, the change itself is correct.
