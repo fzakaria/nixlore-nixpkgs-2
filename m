@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Requiring `hostname` to be a single domain label is fairly heavy handed for some networks
-Date: Wed, 06 Dec 2023 19:18:01 +0000
-Message-ID: <94011.c1843543389@nixpkgs.nixlore.dev>
-In-Reply-To: <94011@nixpkgs.nixlore.dev>
-References: <94011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networkd: Add support for networking.defaultGateway.interface with networking.useNetworkd
+Date: Sat, 30 Dec 2023 13:27:24 +0000
+Message-ID: <93598.c1872528167@nixpkgs.nixlore.dev>
+In-Reply-To: <93598@nixpkgs.nixlore.dev>
+References: <93598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94011#issuecomment-1843543389
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93598#issuecomment-1872528167
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good points, we should follow systemd's lead here.
+Already addressed by #258695 as already mentioned, so closing this.
