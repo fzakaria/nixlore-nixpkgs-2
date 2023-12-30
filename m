@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "dansbandit" <dansbandit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 114: amazon-ssm-agent-3.0.755.0: 1 advisory [7.0]
-Date: Fri, 15 Dec 2023 00:02:56 +0000
-Message-ID: <172471.closed.1702598576@nixpkgs.nixlore.dev>
-In-Reply-To: <172471@nixpkgs.nixlore.dev>
-References: <172471@nixpkgs.nixlore.dev>
+Subject: Re: packaging request: ocrodjvu
+Date: Sat, 30 Dec 2023 19:38:27 +0000
+Message-ID: <172298.c1872590721@nixpkgs.nixlore.dev>
+In-Reply-To: <172298@nixpkgs.nixlore.dev>
+References: <172298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172471
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172298#issuecomment-1872590721
+X-GitHub-Login: dansbandit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I've created a PR for this https://github.com/NixOS/nixpkgs/pull/277773 if you are still interested.
