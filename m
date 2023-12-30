@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 103: p7zip-17.04: 2 advisories [7.8]
-Date: Fri, 15 Dec 2023 01:26:40 +0000
-Message-ID: <128408.closed.1702603600@nixpkgs.nixlore.dev>
-In-Reply-To: <128408@nixpkgs.nixlore.dev>
-References: <128408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ricochet-refresh: init at 3.0.10
+Date: Sat, 30 Dec 2023 23:38:24 +0000
+Message-ID: <128440.c1872626771@nixpkgs.nixlore.dev>
+In-Reply-To: <128440@nixpkgs.nixlore.dev>
+References: <128440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128408
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128440#issuecomment-1872626771
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closing as dead and deprecated
