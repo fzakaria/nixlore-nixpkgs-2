@@ -1,19 +1,15 @@
-From: "dansbandit" <dansbandit@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt6Packages.qtspell: init at 1.0.1
-Date: Thu, 28 Dec 2023 18:06:07 +0000
-Message-ID: <258143.c1871388189@nixpkgs.nixlore.dev>
-In-Reply-To: <258143@nixpkgs.nixlore.dev>
-References: <258143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.tesla-powerwall: 0.3.19 -> 0.4.0
+Date: Sat, 30 Dec 2023 13:28:44 +0000
+Message-ID: <258248.c1872528366@nixpkgs.nixlore.dev>
+In-Reply-To: <258248@nixpkgs.nixlore.dev>
+References: <258248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258143#issuecomment-1871388189
-X-GitHub-Login: dansbandit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258248#issuecomment-1872528366
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 258143` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- libsForQt5.qtspell (plasma5Packages.qtspell)
+Superseded by fbde3530500192f542090fb3020eeb9f862e828e via python-updates.
