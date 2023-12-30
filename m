@@ -1,35 +1,24 @@
-From: "greizgh" <greizgh@users.noreply.github.com>
+From: "Elinvention" <Elinvention@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Seafile 10
-Date: Fri, 29 Dec 2023 17:58:42 +0000
-Message-ID: <249523.c1872248666@nixpkgs.nixlore.dev>
+Date: Sat, 30 Dec 2023 00:32:02 +0000
+Message-ID: <249523.c1872405935@nixpkgs.nixlore.dev>
 In-Reply-To: <249523@nixpkgs.nixlore.dev>
 References: <249523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249523#issuecomment-1872248666
-X-GitHub-Login: greizgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249523#issuecomment-1872405935
+X-GitHub-Login: Elinvention
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I attempted to test this pr, but I just got some errors. I added this to my config:
+Thanks, I was able to fix my issue and I am successfully running seafile again with this pr.
+It was indeed my overlay definition. I changed it like this:
 
-This is probably related to your overlay definition. Please move this discussion to the forum, let's keep this thread focused on the PR itself.
-
-FYI here is the module I use (flake based):
 ```nix
-              ({
-                disabledModules = [ "services/networking/seafile.nix" ];
-                imports = [
-                  "${seafpkgs}/nixos/modules/services/networking/seafile.nix"
-                ];
-                config = {
-                  nixpkgs.overlays = [
-                    (final: prev: {
-                      seafile-server = seafpkgs.legacyPackages.${system}.seafile-server;
-                      seahub = seafpkgs.legacyPackages.${system}.seahub;
-                    })
-                  ];
-                };
-              })
+  nixpkgs.overlays = [
+    (self: super: {
+      inherit (import pkgsReview {}) seafile-server seahub;
+    })
+  ];
 ```
