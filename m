@@ -1,17 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "pmiddend" <pmiddend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnucash needs dconf
-Date: Thu, 12 Oct 2023 01:19:09 +0000
-Message-ID: <168205.c1758767464@nixpkgs.nixlore.dev>
-In-Reply-To: <168205@nixpkgs.nixlore.dev>
-References: <168205@nixpkgs.nixlore.dev>
+Subject: Re: qutebrowser crashes on file dialog
+Date: Sun, 31 Dec 2023 12:07:00 +0000
+Message-ID: <168484.c1872932689@nixpkgs.nixlore.dev>
+In-Reply-To: <168484@nixpkgs.nixlore.dev>
+References: <168484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168205#issuecomment-1758767464
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168484#issuecomment-1872932689
+X-GitHub-Login: pmiddend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Would a module that exposes `service.gnucash.enable = true;` be all that is needed to close this bug?
-
-Summarizing in a single line, yes.
+I'm not using `qt.platformTheme`, still got the crash, and still the fix for `systemDirs.data` by @dschrempf works for me. Any update on this issue in general?
