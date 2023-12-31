@@ -1,19 +1,15 @@
-From: "paveloom" <paveloom@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picard: add dependencies of ReplayGain plugin
-Date: Mon, 25 Dec 2023 15:27:23 +0000
-Message-ID: <255222.r1795916057@nixpkgs.nixlore.dev>
-In-Reply-To: <255222@nixpkgs.nixlore.dev>
-References: <255222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/postfix: postalias should not use source file permissions
+Date: Sun, 31 Dec 2023 14:20:48 +0000
+Message-ID: <255464.merged.1704032448@nixpkgs.nixlore.dev>
+In-Reply-To: <255464@nixpkgs.nixlore.dev>
+References: <255464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255222#pullrequestreview-1795916057
-X-GitHub-Login: paveloom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255464
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Aight, seems to be working fine.
-
-Reviewed-by: paveloom <paveloom@users.noreply.github.com>
+Merged into master as 17fc67eb2e59567d3678d2a11b9d2448aa5c9a6b.
