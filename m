@@ -1,26 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] xcodes: build from source
-Date: Sun, 31 Dec 2023 03:51:14 +0000
-Message-ID: <245205.r1799606798@nixpkgs.nixlore.dev>
+Date: Sun, 31 Dec 2023 11:24:19 +0000
+Message-ID: <245205.merged.1704021859@nixpkgs.nixlore.dev>
 In-Reply-To: <245205@nixpkgs.nixlore.dev>
 References: <245205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245205#pullrequestreview-1799606798
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245205
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks for the diagnosis and bug fix!
-
-Result of `nixpkgs-review pr 245205` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- swiftpm2nix
-- xcodes
-
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+Merged into master as 90ea5d6f68adac863a37dad40fb2b039467f1fad.
