@@ -1,13 +1,13 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "vsoch" <vsoch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] caliper: init add 2.8.0
-Date: Sun, 31 Dec 2023 21:27:36 +0000
-Message-ID: <198721.rc1438931017@nixpkgs.nixlore.dev>
-In-Reply-To: <198721.patch.44c0a794b874@nixpkgs.nixlore.dev>
-References: <198721@nixpkgs.nixlore.dev> <198721.patch.44c0a794b874@nixpkgs.nixlore.dev>
+Date: Sun, 31 Dec 2023 21:32:07 +0000
+Message-ID: <198721.rc1438931424@nixpkgs.nixlore.dev>
+In-Reply-To: <198721.rc1438931017@nixpkgs.nixlore.dev>
+References: <198721@nixpkgs.nixlore.dev> <198721.rc1438931017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198721#discussion_r1438931017
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198721#discussion_r1438931424
+X-GitHub-Login: vsoch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    name = "Vanessa Sochat";
 > +  };
 
-This should be it's own commit called `maintainers: add vsoch`
+Done.
