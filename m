@@ -1,15 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "ciferkey" <ciferkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inkscape/silhouette: init at 1.28
-Date: Sun, 31 Dec 2023 12:17:28 +0000
-Message-ID: <239349.merged.1704025048@nixpkgs.nixlore.dev>
-In-Reply-To: <239349@nixpkgs.nixlore.dev>
-References: <239349@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Polonium
+Date: Mon, 01 Jan 2024 22:54:31 +0000
+Message-ID: <239369.c1873513843@nixpkgs.nixlore.dev>
+In-Reply-To: <239369@nixpkgs.nixlore.dev>
+References: <239369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239349
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239369#issuecomment-1873513843
+X-GitHub-Login: ciferkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 77e107f0d1cd9e15f5b8a703a2d4a57c921edcac.
+Really appreciate this getting in! Are there any plans to back port it to 23.11?
