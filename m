@@ -1,17 +1,17 @@
-From: "mimame" <mimame@users.noreply.github.com>
+From: "mausch" <mausch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qsv: init at 0.112.0
-Date: Mon, 01 Jan 2024 16:49:56 +0000
-Message-ID: <243808.c1873397627@nixpkgs.nixlore.dev>
-In-Reply-To: <243808@nixpkgs.nixlore.dev>
-References: <243808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mqttx: init at 1.9.8
+Date: Mon, 01 Jan 2024 18:12:21 +0000
+Message-ID: <243622.c1873424793@nixpkgs.nixlore.dev>
+In-Reply-To: <243622@nixpkgs.nixlore.dev>
+References: <243622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243808#issuecomment-1873397627
-X-GitHub-Login: mimame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243622#issuecomment-1873424793
+X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi all, I'm very interested to use qsv on NixOS
-I would like to help with the Linux build if needed
-Thanks so much in advance and happy new year!
+Works great on x86_64-linux , thanks!
+hash for the aarch64 source is different though https://github.com/NixOS/nixpkgs/pull/243622/checks?check_run_id=19461475158
+so please either fix that or disable aarch64-linux, hopefully someone will merge after that.
