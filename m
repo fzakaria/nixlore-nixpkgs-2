@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] nixos/pam: rework of the entire module
-Date: Sun, 31 Dec 2023 23:19:56 +0000
-Message-ID: <105319.c1873053751@nixpkgs.nixlore.dev>
-In-Reply-To: <105319@nixpkgs.nixlore.dev>
-References: <105319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] GH Action: merge staging(-next) periodically
+Date: Mon, 01 Jan 2024 06:01:25 +0000
+Message-ID: <105153.c1873174140@nixpkgs.nixlore.dev>
+In-Reply-To: <105153@nixpkgs.nixlore.dev>
+References: <105153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105319#issuecomment-1873053751
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105153#issuecomment-1873174140
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nyabinary Some work was done with https://github.com/NixOS/nixpkgs/pull/255547!
+Periodic merge from `master` into `staging-next` has [failed](https://github.com/NixOS/nixpkgs/actions/runs/7375322239).
