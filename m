@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/tachidesk-server: init at 0.7.0
-Date: Mon, 01 Jan 2024 20:21:58 +0000
-Message-ID: <257733.rc1439080378@nixpkgs.nixlore.dev>
+Date: Mon, 01 Jan 2024 20:22:25 +0000
+Message-ID: <257733.rc1439080409@nixpkgs.nixlore.dev>
 In-Reply-To: <257733.patch.bb52194e8eba@nixpkgs.nixlore.dev>
 References: <257733@nixpkgs.nixlore.dev> <257733.patch.bb52194e8eba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257733#discussion_r1439080378
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257733#discussion_r1439080409
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,17 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/ta/tachidesk-server/package.nix b/pkgs/by-name/ta/tachidesk-server/package.nix
 > @@ -0,0 +1,52 @@
 > [...]
+> +    tachidesk-server = nixosTests.tachidesk-server;
 > +  };
 > +
-> +  nativeBuildInputs = [
-> +    makeWrapper
-> +  ];
+> +  meta = with lib; {
+> +    description = "A free and open source manga reader server that runs extensions built for Tachiyomi.";
+> +    longDescription = ''
+> +      A free and open source manga reader server that runs extensions built for Tachiyomi.
 > +
-> +  buildCommand = ''
-> +    makeWrapper ${jdk}/bin/java $out/bin/tachidesk-server --add-flags "-Dsuwayomi.tachidesk.config.server.initialOpenInBrowserEnabled=false -jar $src"
 
 ```suggestion
-    makeWrapper ${jdk}/bin/java $out/bin/tachidesk-server \
-      --add-flags "-Dsuwayomi.tachidesk.config.server.initialOpenInBrowserEnabled=false -jar $src"
 ```
-we don't have a strict line length but doing a line break here is common to avoid long lines
+we don't need to repeat the description again, as it is usually right next to each other anyway.
