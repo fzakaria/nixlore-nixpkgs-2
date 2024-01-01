@@ -1,15 +1,23 @@
-From: "KFearsoff" <KFearsoff@users.noreply.github.com>
+From: "lafrenierejm" <lafrenierejm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openvpn3 won't work with glib:2-2.76 or superior
-Date: Mon, 04 Dec 2023 17:55:52 +0000
-Message-ID: <235986.c1839176148@nixpkgs.nixlore.dev>
-In-Reply-To: <235986@nixpkgs.nixlore.dev>
-References: <235986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] firefox-*: change binary name and desktop entry
+Date: Mon, 01 Jan 2024 03:00:03 +0000
+Message-ID: <235912.rc1438953469@nixpkgs.nixlore.dev>
+In-Reply-To: <235912.r1799711956@nixpkgs.nixlore.dev>
+References: <235912@nixpkgs.nixlore.dev> <235912.r1799711956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235986#issuecomment-1839176148
-X-GitHub-Login: KFearsoff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235912#discussion_r1438953469
+X-GitHub-Login: lafrenierejm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, I have spent time working on this, and I unfortunately couldn't figure out the intricacies of the build process of `glib` in Nixpkgs. No matter how much I tried, I just wasn't able to make `openvpn3` actually depend on the old `glib`: for some reason it always prefers the newer one, even if its dependencies use the old one correctly.
+> diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+> @@ -36,6 +36,8 @@
+> 
+>  - `fileSystems.<name>.autoResize` now uses `systemd-growfs` to resize the file system online in stage 2. This means that `f2fs` and `ext2` can no longer be auto resized, while `xfs` and `btrfs` now can be.
+> 
+> +- The executable file names for `firefox-devedition`, `firefox-beta`, `firefox-esr` now matches their package names, which is consistent with the `firefox-*-bin` packages. The desktop entries are also updated so that you can have mulitple editions of firefox in your app launcher.
+> +
+
+This note would need to be moved to a different release now that 23.11 is out.
