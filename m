@@ -1,15 +1,15 @@
-From: "alois31" <alois31@users.noreply.github.com>
+From: "GulinSS" <GulinSS@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/alsa: Save state before sleep
-Date: Sat, 30 Dec 2023 14:38:57 +0000
-Message-ID: <223072.closed.1703947137@nixpkgs.nixlore.dev>
-In-Reply-To: <223072@nixpkgs.nixlore.dev>
-References: <223072@nixpkgs.nixlore.dev>
+Subject: Re: Using both virtualisation.docker.rootless.enable and virtualisation.docker.enableNvidia fails
+Date: Mon, 01 Jan 2024 08:40:46 +0000
+Message-ID: <223538.c1873227091@nixpkgs.nixlore.dev>
+In-Reply-To: <223538@nixpkgs.nixlore.dev>
+References: <223538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223072
-X-GitHub-Login: alois31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223538#issuecomment-1873227091
+X-GitHub-Login: GulinSS
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@GTrunSec How to set `no-cgroup = true` option locally at nixos?
