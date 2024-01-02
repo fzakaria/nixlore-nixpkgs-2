@@ -1,17 +1,18 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "litchipi" <litchipi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/security/pam: add authorizedKeysFiles option for pam_ssh_agent_auth
-Date: Sat, 30 Dec 2023 22:15:40 +0000
-Message-ID: <254121.c1872616505@nixpkgs.nixlore.dev>
-In-Reply-To: <254121@nixpkgs.nixlore.dev>
-References: <254121@nixpkgs.nixlore.dev>
+Subject: Re: Package request: mealie
+Date: Tue, 02 Jan 2024 15:45:42 +0000
+Message-ID: <254260.c1874194889@nixpkgs.nixlore.dev>
+In-Reply-To: <254260@nixpkgs.nixlore.dev>
+References: <254260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254121#issuecomment-1872616505
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254260#issuecomment-1874194889
+X-GitHub-Login: litchipi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW, this is superseded by #277620 and #277626.
+I managed to get mealie working: https://github.com/litchipi/nixos-service-builder/tree/mealie
 
-@Majiir, I'd be quite happy to help with `pam_rssh` next year (i.e. in some days, I'm not *that* available currently, and focusing on the extant PRs)
+I never contributed to nixpkgs yet, so it may take a while before I can open a PR here (the frontend build feels like a dirty hack), but it works ! 
+If anyone reading this knows how it could be improved and made mergeable, I'd really like to get some help on this !
