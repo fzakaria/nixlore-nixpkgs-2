@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.bitsandbytes: init at 0.38.0
-Date: Wed, 20 Dec 2023 05:19:37 +0000
-Message-ID: <226082.c1863870020@nixpkgs.nixlore.dev>
-In-Reply-To: <226082@nixpkgs.nixlore.dev>
-References: <226082@nixpkgs.nixlore.dev>
+Subject: Re: Package request: ni
+Date: Tue, 02 Jan 2024 12:56:17 +0000
+Message-ID: <226535.c1873993762@nixpkgs.nixlore.dev>
+In-Reply-To: <226535@nixpkgs.nixlore.dev>
+References: <226535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226082#issuecomment-1863870020
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226535#issuecomment-1873993762
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bcdarwin bitsandbytes fails to build on master.Letting you know just in case you have some time.
+Duplicate of https://github.com/NixOS/nixpkgs/issues/155627
