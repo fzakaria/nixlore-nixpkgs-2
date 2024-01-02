@@ -1,12 +1,12 @@
 From: "RatCornu" <RatCornu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/tachidesk-server: init at 0.7.0
-Date: Tue, 02 Jan 2024 19:38:30 +0000
-Message-ID: <257733.rc1439757423@nixpkgs.nixlore.dev>
-In-Reply-To: <257733.rc1439080378@nixpkgs.nixlore.dev>
-References: <257733@nixpkgs.nixlore.dev> <257733.rc1439080378@nixpkgs.nixlore.dev>
+Date: Tue, 02 Jan 2024 19:38:34 +0000
+Message-ID: <257733.rc1439757491@nixpkgs.nixlore.dev>
+In-Reply-To: <257733.rc1439080409@nixpkgs.nixlore.dev>
+References: <257733@nixpkgs.nixlore.dev> <257733.rc1439080409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257733#discussion_r1439757423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257733#discussion_r1439757491
 X-GitHub-Login: RatCornu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/ta/tachidesk-server/package.nix b/pkgs/by-name/ta/tachidesk-server/package.nix
 > @@ -0,0 +1,52 @@
 > [...]
+> +    tachidesk-server = nixosTests.tachidesk-server;
 > +  };
 > +
-> +  nativeBuildInputs = [
-> +    makeWrapper
-> +  ];
+> +  meta = with lib; {
+> +    description = "A free and open source manga reader server that runs extensions built for Tachiyomi.";
+> +    longDescription = ''
+> +      A free and open source manga reader server that runs extensions built for Tachiyomi.
 > +
-> +  buildCommand = ''
-> +    makeWrapper ${jdk}/bin/java $out/bin/tachidesk-server --add-flags "-Dsuwayomi.tachidesk.config.server.initialOpenInBrowserEnabled=false -jar $src"
 
-I'll remember it for my future PRs, it's changed
+Done
