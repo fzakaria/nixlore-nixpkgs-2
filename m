@@ -1,15 +1,25 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: inkscape-silhouette
-Date: Sun, 31 Dec 2023 12:34:14 +0000
-Message-ID: <224852.closed.1704026054@nixpkgs.nixlore.dev>
-In-Reply-To: <224852@nixpkgs.nixlore.dev>
-References: <224852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] pihole: init at various
+Date: Tue, 02 Jan 2024 22:23:12 +0000
+Message-ID: <224881.rc1439913981@nixpkgs.nixlore.dev>
+In-Reply-To: <224881.patch.3329340b9c57@nixpkgs.nixlore.dev>
+References: <224881@nixpkgs.nixlore.dev> <224881.patch.3329340b9c57@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224852
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224881#discussion_r1439913981
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/nixos/modules/services/networking/pihole-ftl.md b/nixos/modules/services/networking/pihole-ftl.md
+> @@ -0,0 +1,53 @@
+> +# pihole-FTL {#module-services-networking-pihole-ftl}
+> +
+> +*Upstream documentation*: <https://docs.pi-hole.net/ftldns/>
+> +
+> +pihole-FTL is a fork of [Dnsmasq](#module-services-networking-dnsmasq),
+
+```suggestion
+pihole-FTL is a fork of {#module-services-networking-dnsmasq},
+```
