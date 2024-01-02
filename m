@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "voidzero" <voidzero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.mdx: Reduce closure size
-Date: Tue, 02 Jan 2024 10:48:00 +0000
-Message-ID: <241476.c1873869184@nixpkgs.nixlore.dev>
-In-Reply-To: <241476@nixpkgs.nixlore.dev>
-References: <241476@nixpkgs.nixlore.dev>
+Subject: Re: Add `actions` and `filters` options to Fail2ban module
+Date: Tue, 02 Jan 2024 11:42:08 +0000
+Message-ID: <241321.c1873923221@nixpkgs.nixlore.dev>
+In-Reply-To: <241321@nixpkgs.nixlore.dev>
+References: <241321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241476#issuecomment-1873869184
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241321#issuecomment-1873923221
+X-GitHub-Login: voidzero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’ve just rebased to clean the history and address merge conflicts. I shall merge soon.
+Would appreciate a reply from the maintainers on this issue.
