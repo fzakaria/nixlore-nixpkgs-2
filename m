@@ -1,15 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nextcloud: Argument #2 ($key) cannot be empty in file...
-Date: Tue, 02 Jan 2024 00:11:04 +0000
-Message-ID: <253536.closed.1704154264@nixpkgs.nixlore.dev>
-In-Reply-To: <253536@nixpkgs.nixlore.dev>
-References: <253536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] am2rlauncher: init at 2.3.0
+Date: Tue, 02 Jan 2024 21:05:21 +0000
+Message-ID: <253203.r1801092424@nixpkgs.nixlore.dev>
+In-Reply-To: <253203@nixpkgs.nixlore.dev>
+References: <253203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253203#pullrequestreview-1801092424
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
