@@ -1,12 +1,12 @@
 From: "RatCornu" <RatCornu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/tachidesk-server: init at 0.7.0
-Date: Tue, 02 Jan 2024 19:37:35 +0000
-Message-ID: <257733.rc1439756868@nixpkgs.nixlore.dev>
-In-Reply-To: <257733.rc1439080315@nixpkgs.nixlore.dev>
-References: <257733@nixpkgs.nixlore.dev> <257733.rc1439080315@nixpkgs.nixlore.dev>
+Date: Tue, 02 Jan 2024 19:38:04 +0000
+Message-ID: <257733.rc1439757159@nixpkgs.nixlore.dev>
+In-Reply-To: <257733.rc1439080333@nixpkgs.nixlore.dev>
+References: <257733@nixpkgs.nixlore.dev> <257733.rc1439080333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257733#discussion_r1439756868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257733#discussion_r1439757159
 X-GitHub-Login: RatCornu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,227 @@
 > [...]
 > +
-> +        serviceConfig = {
-> +          User = cfg.user;
-> +          Group = cfg.group;
-> +
 > +          Type = "simple";
 > +          Restart = "on-failure";
 > +          EnvironmentFile = "";
+> +          ExecStartPre = [
+> +            "${pkgs.envsubst}/bin/envsubst -i ${configFile} -o ${cfg.dataDir}/.local/share/Tachidesk/server.conf"
+> +          ];
+> +          ExecStart = "${cfg.package}/bin/tachidesk-server -Dsuwayomi.tachidesk.config.server.rootDir=${cfg.dataDir}";
 
-Indeed, it's removed
+I was not aware that this existed, it is changed
