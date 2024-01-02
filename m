@@ -1,15 +1,22 @@
-From: "pelme" <pelme@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python fails to build with enableOptimizations = true on aarch64-darwin
-Date: Tue, 19 Dec 2023 16:04:35 +0000
-Message-ID: <214040.closed.1703001875@nixpkgs.nixlore.dev>
-In-Reply-To: <214040@nixpkgs.nixlore.dev>
-References: <214040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ripunzip: init at 1.1.0
+Date: Tue, 02 Jan 2024 13:23:30 +0000
+Message-ID: <214029.rc1439445681@nixpkgs.nixlore.dev>
+In-Reply-To: <214029.patch.935d25c7e6ad@nixpkgs.nixlore.dev>
+References: <214029@nixpkgs.nixlore.dev> <214029.patch.935d25c7e6ad@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214040
-X-GitHub-Login: pelme
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214029#discussion_r1439445681
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/ri/ripunzip/package.nix b/pkgs/by-name/ri/ripunzip/package.nix
+> @@ -0,0 +1,49 @@
+> +
+> +{ lib
+
+```suggestion
+{ lib
+```
