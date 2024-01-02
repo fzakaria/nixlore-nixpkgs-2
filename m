@@ -1,17 +1,27 @@
-From: "zeuner" <zeuner@users.noreply.github.com>
+From: "ppenguin" <ppenguin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] PythonPackages.randomgen: init at 1.23.1
-Date: Wed, 13 Dec 2023 23:23:32 +0000
-Message-ID: <233173.r1780644045@nixpkgs.nixlore.dev>
-In-Reply-To: <233173@nixpkgs.nixlore.dev>
-References: <233173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] enkei: init at 0.9.3
+Date: Tue, 02 Jan 2024 12:32:03 +0000
+Message-ID: <233095.rc1439408289@nixpkgs.nixlore.dev>
+In-Reply-To: <233095.rc1263024040@nixpkgs.nixlore.dev>
+References: <233095@nixpkgs.nixlore.dev> <233095.rc1263024040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233173#pullrequestreview-1780644045
-X-GitHub-Login: zeuner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233095#discussion_r1439408289
+X-GitHub-Login: ppenguin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, according to PyPI, at least Python 3.8 is required, which should be reflected in the package (e.g. using `disabled = pythonOlder "3.8";`) somewhere.
+> diff --git a/pkgs/tools/wayland/enkei/default.nix b/pkgs/tools/wayland/enkei/default.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +
+> +  nativeBuildInputs = [
+> +    pkg-config
+> +  ] ++ libdeps;
+> +  buildInputs = [
+> +  ];
+> +
+> +  PKG_CONFIG_PATH = lib.strings.makeSearchPath "lib/pkgconfig" libdeps; # why is this necessary to do manually?! (thought it was automagic?)
 
-Other than these, LGTM
+@Artturin sorry, completely forgot about this PR...
