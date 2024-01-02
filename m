@@ -1,22 +1,24 @@
-From: "dansbandit" <dansbandit@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-aravis: init at 0.5
-Date: Fri, 29 Dec 2023 20:03:45 +0000
-Message-ID: <231866.c1872312119@nixpkgs.nixlore.dev>
-In-Reply-To: <231866@nixpkgs.nixlore.dev>
-References: <231866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libfilezilla: 0.41.0 -> 0.45.0; filezilla: 3.63.1 -> 3.66.4
+Date: Tue, 02 Jan 2024 11:09:54 +0000
+Message-ID: <231828.rc1439351387@nixpkgs.nixlore.dev>
+In-Reply-To: <231828.patch.56514d05b992@nixpkgs.nixlore.dev>
+References: <231828@nixpkgs.nixlore.dev> <231828.patch.56514d05b992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231866#issuecomment-1872312119
-X-GitHub-Login: dansbandit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231828#discussion_r1439351387
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 231866` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/libraries/libfilezilla/default.nix b/pkgs/development/libraries/libfilezilla/default.nix
+> @@ -31,6 +31,7 @@ stdenv.mkDerivation rec {
+>      description = "A modern C++ library, offering some basic functionality to build high-performing, platform-independent programs";
+>      license = licenses.gpl2Plus;
+>      maintainers = with maintainers; [ pSub ];
+> -    platforms = platforms.unix;
+> +    # darwin requires apple_sdk >= 10.13
+> +    platforms = lib.platforms.linux;
 
-  4 packages built:
-
-- python310Packages.python-aravis
-- python310Packages.python-aravis.dist
-- python311Packages.python-aravis
-- python311Packages.python-aravis.dist
+We have `apple_sdk_11_0` so it should be manageable.
