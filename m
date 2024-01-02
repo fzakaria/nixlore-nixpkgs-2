@@ -1,19 +1,20 @@
-From: "amalgame21" <amalgame21@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/prosody: rewrite module
-Date: Sun, 31 Dec 2023 19:41:38 +0000
-Message-ID: <260006.c1873024194@nixpkgs.nixlore.dev>
-In-Reply-To: <260006@nixpkgs.nixlore.dev>
-References: <260006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/vaultwarden: create backupDir using tmpfiles.d
+Date: Tue, 02 Jan 2024 22:25:54 +0000
+Message-ID: <259849.c1874638770@nixpkgs.nixlore.dev>
+In-Reply-To: <259849@nixpkgs.nixlore.dev>
+References: <259849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260006#issuecomment-1873024194
-X-GitHub-Login: amalgame21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259849#issuecomment-1874638770
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `environmentFile` can be changed to `environmentFiles` and `type` can be changed from `nullOf path` to `listOf path` to solve the conflict with `jitsi-meet.nix`
-
-https://github.com/amalgame21/jitsimeet-nixos-module/blob/main/prosody-environmentFiles.nix
-
-Sorry I don't know how to use github :-(
+The `backupDir` is already being created by https://github.com/NixOS/nixpkgs/blob/231237cf00b7a82500ba76aa5cfff7b2b1ef8fd7/nixos/modules/services/security/vaultwarden/backup.sh#L4, Shall we drop these lines? I see that a benefit of the new approach is now we can write to folders where we used to have no permissions to. Don't worry about the ownership:
+```
+       d
+           Create a directory. The mode and ownership will be adjusted if specified
+```
+Also please use the new structured tmpfiles.d options under `systemd.tmpfiles.settings`.
