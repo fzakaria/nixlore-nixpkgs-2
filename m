@@ -1,15 +1,15 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nsncd: 23.05 regression compared to 22.11
-Date: Mon, 06 Nov 2023 09:48:01 +0000
-Message-ID: <218813.c1794441273@nixpkgs.nixlore.dev>
-In-Reply-To: <218813@nixpkgs.nixlore.dev>
-References: <218813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-utils: allow lldb to be used as vscode extension again
+Date: Wed, 03 Jan 2024 23:42:26 +0000
+Message-ID: <218709.c1876116917@nixpkgs.nixlore.dev>
+In-Reply-To: <218709@nixpkgs.nixlore.dev>
+References: <218709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218813#issuecomment-1794441273
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218709#issuecomment-1876116917
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you check if https://github.com/NixOS/nixpkgs/pull/263634 fixes this issue as well?
+Superseded by #278597.
