@@ -1,12 +1,12 @@
 From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lib.extendMkDerivation: init
-Date: Wed, 03 Jan 2024 14:59:24 +0000
-Message-ID: <234651.rc1440551568@nixpkgs.nixlore.dev>
+Date: Wed, 03 Jan 2024 15:05:09 +0000
+Message-ID: <234651.rc1440558072@nixpkgs.nixlore.dev>
 In-Reply-To: <234651.patch.bbdf8601bcf2@nixpkgs.nixlore.dev>
 References: <234651@nixpkgs.nixlore.dev> <234651.patch.bbdf8601bcf2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234651#discussion_r1440551568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234651#discussion_r1440558072
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,18 +14,11 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/doc/build-helpers/fixed-point-arguments.chapter.md b/doc/build-helpers/fixed-point-arguments.chapter.md
 > @@ -0,0 +1,89 @@
-> [...]
-> +{
-> +  mkLocalDerivation = callPackage ../path/to/local-derivation { };
-> +}
-> +```
+> +# Fixed-point arguments of build helpers {#chap-build-helpers-finalAttrs}
 > +
-> +:::
-> +
-> +A wrapper of `lib.extendMkDerivation` around the original definition brings the magical `finalAttrs` to the builder:
+> +As mentioned in the beginning of this part, `stdenv.mkDerivation` could alternatively accept a fixed-point function. The input of such function, typically named `finalAttrs`, is expected to be the final state of the attribute set.
+> +A build helper like this is said to accept **fixed-point arguments**.
 
-Kind of a nit-pick, but I don't think the documentation should encourage treating fix-points as “magical.” 
+FWIW, the documentation currently calls those functions “explicitly recursive attribute sets” rather than “fixed-point functions/arguments.”  I believe it would be better to be consistent, whichever term is prefered.
 
-```suggestion
-Wrapping the original definition with `lib.extendMkDerivation` requires making the inner function also accept the attrset's fixed-point, called `finalAttrs` here:
-```
+Of course, the prefered wording should be uniformized across the documentation (or at least across the new text in this PR)
