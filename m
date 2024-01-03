@@ -1,13 +1,13 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/nextcloud: Move options into now freeForm extraOptions
-Date: Tue, 02 Jan 2024 10:40:17 +0000
-Message-ID: <212430.rc1439330104@nixpkgs.nixlore.dev>
+Date: Wed, 03 Jan 2024 13:11:08 +0000
+Message-ID: <212430.rc1440437032@nixpkgs.nixlore.dev>
 In-Reply-To: <212430.rc1439097519@nixpkgs.nixlore.dev>
 References: <212430@nixpkgs.nixlore.dev> <212430.rc1439097519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212430#discussion_r1439330104
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212430#discussion_r1440437032
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    (mkRenamedOptionModule
 > +      [ "services" "nextcloud" "config" "globalProfiles" ] [ "services" "nextcloud" "extraOptions" "profile.enabled" ])
 
-Oof good catch!
-Do you have some time to file a patch for that?
-Otherwise I'll try to do it soonish :)
+https://github.com/NixOS/nixpkgs/pull/278478
