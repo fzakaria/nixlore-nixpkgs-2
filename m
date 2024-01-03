@@ -1,19 +1,25 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [element-desktop] "Cannot reach homeserver"
-Date: Thu, 23 Nov 2023 18:22:38 +0000
-Message-ID: <142453.c1824801479@nixpkgs.nixlore.dev>
-In-Reply-To: <142453@nixpkgs.nixlore.dev>
-References: <142453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stage2: use atomic bind mounts
+Date: Wed, 03 Jan 2024 18:25:49 +0000
+Message-ID: <142412.c1875787660@nixpkgs.nixlore.dev>
+In-Reply-To: <142412@nixpkgs.nixlore.dev>
+References: <142412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142453#issuecomment-1824801479
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142412#issuecomment-1875787660
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello @a12l :wave:
+I'm trying to understand why we special case `--rbind` for containers only?  Why don't  we do
 
-I think this issue has been resolved by now. If it is also solved for you, would you be able to close this issue?
+```
+mount --rbind /nix/store /nix/store
+```
 
-(I'm going through issues marked as stale to see what can be resolved. If this is still an issue then don't mind me).
+in both container and non-container cases?
+
+It's confusing to me to have these special cases!
+
+Also I think what is meant is _recursive_  bind mounts? not _atomic_ ? What  part of this change make things atomic?
