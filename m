@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.aiohttp-socks: 0.8.1 -> 0.8.4
-Date: Wed, 03 Jan 2024 13:13:30 +0000
-Message-ID: <259006.closed.1704287610@nixpkgs.nixlore.dev>
-In-Reply-To: <259006@nixpkgs.nixlore.dev>
-References: <259006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phoc: add passthru.updateScript
+Date: Wed, 03 Jan 2024 17:14:56 +0000
+Message-ID: <258588.r1802750174@nixpkgs.nixlore.dev>
+In-Reply-To: <258588@nixpkgs.nixlore.dev>
+References: <258588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259006
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258588#pullrequestreview-1802750174
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
