@@ -1,21 +1,15 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] dotnetCorePackages.dotnet_8: build from source
-Date: Wed, 03 Jan 2024 14:35:59 +0000
-Message-ID: <190129.c1875470860@nixpkgs.nixlore.dev>
+Date: Wed, 03 Jan 2024 14:37:21 +0000
+Message-ID: <190129.c1875472922@nixpkgs.nixlore.dev>
 In-Reply-To: <190129@nixpkgs.nixlore.dev>
 References: <190129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190129#issuecomment-1875470860
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190129#issuecomment-1875472922
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GGG-KILLER funny you mention it, I've been working on that for the last week or so.  I actually forgot the branch was tied to this PR, and I've probably pushed to it 100 times or so.
-
-I have it building the sdk with `dotnetCorePackages.sdk`, and fetching deps with `dotnetCorePacakges.sdk.fetch-deps`.
-
-It bootstraps with the binary version of 8.0.100 (stage0), and can built itself (stage1) with the output, without fetching any packages from nuget.
-
-Feel free to take a look.  I'll update the description soon, with any TODOs I still have.
+Oh very nice! I'll take a look at it, thank you very much for doing this work, it's a really important job and will enable us to do a lot of good things (maybe even not need to patch nuget packages some day, although that might require us to maintain our own fork).
