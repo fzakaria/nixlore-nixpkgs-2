@@ -1,15 +1,21 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] dotnetCorePackages.dotnet_8: build from source
-Date: Wed, 03 Jan 2024 14:20:59 +0000
-Message-ID: <190129.c1875446594@nixpkgs.nixlore.dev>
+Date: Wed, 03 Jan 2024 14:35:59 +0000
+Message-ID: <190129.c1875470860@nixpkgs.nixlore.dev>
 In-Reply-To: <190129@nixpkgs.nixlore.dev>
 References: <190129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190129#issuecomment-1875446594
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190129#issuecomment-1875470860
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@corngood hey, sorry to pop up out of nowhere, but I'd like to suggest we use .NET 8 as the first source build since it has full source build support for every single release and it seems most linux distros will be using that (.NET 6's was mostly a beta and I'm not sure if we'll be able to reuse the infra you're creating for it for later .NETs)
+@GGG-KILLER funny you mention it, I've been working on that for the last week or so.  I actually forgot the branch was tied to this PR, and I've probably pushed to it 100 times or so.
+
+I have it building the sdk with `dotnetCorePackages.sdk`, and fetching deps with `dotnetCorePacakges.sdk.fetch-deps`.
+
+It bootstraps with the binary version of 8.0.100 (stage0), and can built itself (stage1) with the output, without fetching any packages from nuget.
+
+Feel free to take a look.  I'll update the description soon, with any TODOs I still have.
