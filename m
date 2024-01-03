@@ -1,20 +1,16 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "jadewilk" <jadewilk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/vaultwarden: create backupDir using tmpfiles.d
-Date: Tue, 02 Jan 2024 22:25:54 +0000
-Message-ID: <259849.c1874638770@nixpkgs.nixlore.dev>
-In-Reply-To: <259849@nixpkgs.nixlore.dev>
-References: <259849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustdesk: 1.2.2 -> 1.2.3
+Date: Wed, 03 Jan 2024 02:53:05 +0000
+Message-ID: <259776.c1874790091@nixpkgs.nixlore.dev>
+In-Reply-To: <259776@nixpkgs.nixlore.dev>
+References: <259776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259849#issuecomment-1874638770
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259776#issuecomment-1874790091
+X-GitHub-Login: jadewilk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `backupDir` is already being created by https://github.com/NixOS/nixpkgs/blob/231237cf00b7a82500ba76aa5cfff7b2b1ef8fd7/nixos/modules/services/security/vaultwarden/backup.sh#L4, Shall we drop these lines? I see that a benefit of the new approach is now we can write to folders where we used to have no permissions to. Don't worry about the ownership:
-```
-       d
-           Create a directory. The mode and ownership will be adjusted if specified
-```
-Also please use the new structured tmpfiles.d options under `systemd.tmpfiles.settings`.
+Doesn't work on gnome 45.2 with wayland and neither does the previous version, saying "failed to create capturer". 
+The flatpak works so I think it's some dependency issue, or the sciter build is broken. [They're using flutter in their ci for the flatpak now](https://github.com/rustdesk/rustdesk/blob/master/flatpak/rustdesk.json).
