@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Easyeffects gets forced sigkilled
-Date: Sun, 31 Dec 2023 09:46:13 +0000
-Message-ID: <244778.closed.1704015973@nixpkgs.nixlore.dev>
-In-Reply-To: <244778@nixpkgs.nixlore.dev>
-References: <244778@nixpkgs.nixlore.dev>
+Subject: Re: nextcloud-notify_push fails to start
+Date: Wed, 03 Jan 2024 00:55:41 +0000
+Message-ID: <244712.c1874735393@nixpkgs.nixlore.dev>
+In-Reply-To: <244712@nixpkgs.nixlore.dev>
+References: <244712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244778
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244712#issuecomment-1874735393
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This is likely an issue in your nginx configuration which maybe changes some headers or so. AFAIK I am using the standard module options for this part of nextcloud and it works for me.
