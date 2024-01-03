@@ -1,17 +1,17 @@
-From: "YoshiRulz" <YoshiRulz@users.noreply.github.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: dotnet: using nuget packages with native binaries in them
-Date: Wed, 03 Jan 2024 12:09:35 +0000
-Message-ID: <181373.c1875274770@nixpkgs.nixlore.dev>
+Date: Wed, 03 Jan 2024 12:11:20 +0000
+Message-ID: <181373.c1875276653@nixpkgs.nixlore.dev>
 In-Reply-To: <181373@nixpkgs.nixlore.dev>
 References: <181373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181373#issuecomment-1875274770
-X-GitHub-Login: YoshiRulz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181373#issuecomment-1875276653
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(...The note was removed in https://github.com/NixOS/nixpkgs/commit/ab466279f2f85293341206aa37b70ce541ce0f17.)
+I do not think it is @YoshiRulz because we'd have to patch the `dotnet` binary to once a nuget package is downloaded, its binary executables be patched to work with the current system.
 
-But point 2) of the OP (`dotnet` from profile or `mkShell`, no `buildDotnetModule`) doesn't seem to have been addressed. I'm still getting `[...] line 2: .../ilc: cannot execute: required file not found` when adding `<PublishAot/>`. Is it not feasible to implement it for that scenario?
+This would require us to build from source and also maintain our own fork of .NET, so the easiest method is to either use `steam-run` or a container. You can also manually patch those binaries yourself if you know how to using `patchelf`.
