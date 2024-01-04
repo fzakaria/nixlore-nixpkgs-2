@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] omnisharp-roslyn 1.39.8 (backport); update deps
-Date: Wed, 03 Jan 2024 03:46:31 +0000
-Message-ID: <245222.closed.1704253591@nixpkgs.nixlore.dev>
-In-Reply-To: <245222@nixpkgs.nixlore.dev>
-References: <245222@nixpkgs.nixlore.dev>
+Subject: Re: ricochet package doesn't launch
+Date: Thu, 04 Jan 2024 00:21:53 +0000
+Message-ID: <245239.c1876145732@nixpkgs.nixlore.dev>
+In-Reply-To: <245239@nixpkgs.nixlore.dev>
+References: <245239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245222
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245239#issuecomment-1876145732
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+would you have a sample snippet or PR for this?
