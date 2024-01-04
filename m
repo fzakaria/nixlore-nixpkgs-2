@@ -1,17 +1,15 @@
-From: "zeuner" <zeuner@users.noreply.github.com>
+From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Sage cannot start Jupyter notebook
-Date: Sun, 31 Dec 2023 12:52:21 +0000
-Message-ID: <258458.c1872941588@nixpkgs.nixlore.dev>
-In-Reply-To: <258458@nixpkgs.nixlore.dev>
-References: <258458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/avahi-daemon: resolve mdns over only over ipv4
+Date: Thu, 04 Jan 2024 00:02:44 +0000
+Message-ID: <258424.c1876130784@nixpkgs.nixlore.dev>
+In-Reply-To: <258424@nixpkgs.nixlore.dev>
+References: <258424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258458#issuecomment-1872941588
-X-GitHub-Login: zeuner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258424#issuecomment-1876130784
+X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This is a consequence of the `notebook` upgrade in [690e58e](https://github.com/NixOS/nixpkgs/commit/690e58e11de69953a1e76d0b9cc5f8caee63badd)
-
-Maybe a test can be added that fails when the notebook functionality gets broken. Ideally, this would help catch updates of dependencies that would break it again.
+Is there any reason why this influences only `mdns*_minimal` and not `mdns*`? If not, I'll send a PR to change that. For my printer to work correctly, I need to also change `mdns` to `mdns4`. This would be consistent with the [upstream example](https://github.com/avahi/nss-mdns#activation). See https://github.com/NixOS/nixpkgs/issues/118628#issuecomment-1876124491 for details.
