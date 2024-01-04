@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python310Packages.hjson:_do_not_include_pythonI?= =?utf-8?q?mportsCheckHook_uncond=E2=80=A6?=
-Date: Sat, 30 Dec 2023 17:23:28 +0000
-Message-ID: <256732.c1872569219@nixpkgs.nixlore.dev>
-In-Reply-To: <256732@nixpkgs.nixlore.dev>
-References: <256732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ubootTools: add fw_printenv/fw_setenv tool
+Date: Thu, 04 Jan 2024 08:06:46 +0000
+Message-ID: <256625.c1876675243@nixpkgs.nixlore.dev>
+In-Reply-To: <256625@nixpkgs.nixlore.dev>
+References: <256625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256732#issuecomment-1872569219
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256625#issuecomment-1876675243
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While this does not fix cross compilation, the change itself is correct.
+PR looks good, and might be useful to me. It has a conflict, though, could you rebase it?
+
+Thanks a lot!
