@@ -1,15 +1,15 @@
-From: "raspher" <raspher@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mesa broke rendering in Chromium/Chrome/Electron
-Date: Wed, 03 Jan 2024 09:00:22 +0000
-Message-ID: <244742.c1875034277@nixpkgs.nixlore.dev>
-In-Reply-To: <244742@nixpkgs.nixlore.dev>
-References: <244742@nixpkgs.nixlore.dev>
+Subject: Re: lldb 16.0.6 broken
+Date: Thu, 04 Jan 2024 10:00:27 +0000
+Message-ID: <244609.closed.1704362427@nixpkgs.nixlore.dev>
+In-Reply-To: <244609@nixpkgs.nixlore.dev>
+References: <244609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244742#issuecomment-1875034277
-X-GitHub-Login: raspher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244609
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Similar problem reappeared with brave. I've ran `brave --disable-gpu` and it launched, then in brave settings disabled hardware acceleration. After that brave is launching normally (but without acceleration).
+Closed.
