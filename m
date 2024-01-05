@@ -1,15 +1,17 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustdesk: 1.2.2 -> 1.2.3
-Date: Fri, 05 Jan 2024 15:40:32 +0000
-Message-ID: <259776.merged.1704469232@nixpkgs.nixlore.dev>
-In-Reply-To: <259776@nixpkgs.nixlore.dev>
-References: <259776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] input-leap: update to edaa634
+Date: Fri, 05 Jan 2024 18:15:56 +0000
+Message-ID: <260026.c1879080856@nixpkgs.nixlore.dev>
+In-Reply-To: <260026@nixpkgs.nixlore.dev>
+References: <260026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259776
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260026#issuecomment-1879080856
+X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe443a862a3112470e0794c4da033bcba68b8080.
+I think we should move our discussions over to #277183, as that PR now takes into account the XDG Desktop File change in the repository.
+
+Voting to close this issue in favour of #277183.
