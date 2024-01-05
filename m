@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mint: 0.15.1 -> 0.15.3
-Date: Fri, 05 Jan 2024 13:28:48 +0000
-Message-ID: <162040.merged.1704461328@nixpkgs.nixlore.dev>
-In-Reply-To: <162040@nixpkgs.nixlore.dev>
-References: <162040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goverlay: 0.7.1 -> 0.9.1
+Date: Fri, 05 Jan 2024 14:29:54 +0000
+Message-ID: <161926.c1878770277@nixpkgs.nixlore.dev>
+In-Reply-To: <161926@nixpkgs.nixlore.dev>
+References: <161926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161926#issuecomment-1878770277
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f797c38768f0d4553e5e2c0a787e004ac59ab97.
+Superseded by #257264.
