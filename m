@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Ashvith10" <Ashvith10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix multiple issues with lldb 15-17
-Date: Thu, 04 Jan 2024 11:26:58 +0000
-Message-ID: <252015.c1876938497@nixpkgs.nixlore.dev>
-In-Reply-To: <252015@nixpkgs.nixlore.dev>
-References: <252015@nixpkgs.nixlore.dev>
+Subject: Re: emacs-nox: some desktop files and missing and some do not work
+Date: Fri, 05 Jan 2024 13:41:02 +0000
+Message-ID: <251682.closed.1704462062@nixpkgs.nixlore.dev>
+In-Reply-To: <251682@nixpkgs.nixlore.dev>
+References: <251682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252015#issuecomment-1876938497
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251682
+X-GitHub-Login: Ashvith10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #278681
+Closed as not planned.
