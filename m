@@ -1,17 +1,16 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/go-camo: init
-Date: Wed, 20 Dec 2023 13:38:27 +0000
-Message-ID: <179034.r1790909336@nixpkgs.nixlore.dev>
+Date: Fri, 05 Jan 2024 11:58:21 +0000
+Message-ID: <179034.c1878554338@nixpkgs.nixlore.dev>
 In-Reply-To: <179034@nixpkgs.nixlore.dev>
 References: <179034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179034#pullrequestreview-1790909336
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179034#issuecomment-1878554338
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-I will refrain from commenting the formatting.
+Let's revive this. Does that look ok now?
+I'll add the docs updates soon.
