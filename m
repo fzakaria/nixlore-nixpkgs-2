@@ -1,15 +1,15 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_ejabberd_21.04_=E2=86=92_23.01?=
-Date: Mon, 25 Sep 2023 10:10:42 +0000
-Message-ID: <222049.closed.1695636642@nixpkgs.nixlore.dev>
-In-Reply-To: <222049@nixpkgs.nixlore.dev>
-References: <222049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eclipse-mat: 1.13.0.20220615 -> 1.14.0.20230315
+Date: Fri, 05 Jan 2024 21:24:11 +0000
+Message-ID: <222050.merged.1704489851@nixpkgs.nixlore.dev>
+In-Reply-To: <222050@nixpkgs.nixlore.dev>
+References: <222050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222049
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222050
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as dfaa7a33fcb16df9f97a9c347a1f78c150a0f6f9.
