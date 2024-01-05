@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bear: fix
-Date: Fri, 05 Jan 2024 21:38:46 +0000
-Message-ID: <238531.c1879285959@nixpkgs.nixlore.dev>
-In-Reply-To: <238531@nixpkgs.nixlore.dev>
-References: <238531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ngtcp2: 1.0.0 -> 1.0.1
+Date: Fri, 05 Jan 2024 22:02:52 +0000
+Message-ID: <238190.c1879307639@nixpkgs.nixlore.dev>
+In-Reply-To: <238190@nixpkgs.nixlore.dev>
+References: <238190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238531#issuecomment-1879285959
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238190#issuecomment-1879307639
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Go right ahead, I don't think @emilazy would mind.
+Already on master.
