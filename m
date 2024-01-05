@@ -1,13 +1,13 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/clevis: init & support for zfs, bcachefs and luks
-Date: Fri, 05 Jan 2024 10:14:40 +0000
-Message-ID: <257525.rc1442702970@nixpkgs.nixlore.dev>
-In-Reply-To: <257525.patch.27493b4d49b6@nixpkgs.nixlore.dev>
-References: <257525@nixpkgs.nixlore.dev> <257525.patch.27493b4d49b6@nixpkgs.nixlore.dev>
+Date: Fri, 05 Jan 2024 10:18:27 +0000
+Message-ID: <257525.rc1442706393@nixpkgs.nixlore.dev>
+In-Reply-To: <257525.rc1442702970@nixpkgs.nixlore.dev>
+References: <257525@nixpkgs.nixlore.dev> <257525.rc1442702970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257525#discussion_r1442702970
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257525#discussion_r1442706393
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            ];
 > +            wants = [ "systemd-udev-settle.service" ] ++ optional clevis.useTang "network-online.target";
 
-systemd-udev-settle is broken by design and should not be used, *ever*. See https://github.com/NixOS/nixpkgs/issues/73095#issuecomment-749464895.
-I don't know what you're trying to depend on, but this is most likely not the correct way.
+We use that to wait for TPM2 to be available. Do you know of another synchronization point for that ?
