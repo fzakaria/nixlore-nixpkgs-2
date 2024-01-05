@@ -1,30 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gramps: 5.1.4 -> 5.1.6
-Date: Thu, 04 Jan 2024 12:39:38 +0000
-Message-ID: <250953.rc1441702612@nixpkgs.nixlore.dev>
-In-Reply-To: <250953.patch.68a106ac1949@nixpkgs.nixlore.dev>
-References: <250953@nixpkgs.nixlore.dev> <250953.patch.68a106ac1949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] quark-goldleaf: init at 1.0.0
+Date: Fri, 05 Jan 2024 00:47:27 +0000
+Message-ID: <251015.c1877961828@nixpkgs.nixlore.dev>
+In-Reply-To: <251015@nixpkgs.nixlore.dev>
+References: <251015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250953#discussion_r1441702612
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251015#issuecomment-1877961828
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/gramps/default.nix b/pkgs/applications/misc/gramps/default.nix
-> @@ -1,18 +1,36 @@
-> [...]
-> -in buildPythonApplication rec {
-> -  version = "5.1.4";
-> +in
-> +buildPythonApplication rec {
-> +  version = "5.1.6";
->    pname = "gramps";
->  
->    nativeBuildInputs = [ wrapGAppsHook intltool gettext gobject-introspection ];
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```suggestion
-  nativeBuildInputs = [ wrapGAppsHook intltool gettext gobject-introspection pythonPackages.setuptools ];
-```
-add setuptools to `nativeBuildInputs` and pytestCheckHook to `nativeCheckInputs` to avoid a legacy setup.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3212
