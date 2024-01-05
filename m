@@ -1,15 +1,15 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fish shell autocomplete error for zfs
-Date: Tue, 02 Jan 2024 19:14:08 +0000
-Message-ID: <247290.c1874437856@nixpkgs.nixlore.dev>
-In-Reply-To: <247290@nixpkgs.nixlore.dev>
-References: <247290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlang-ls: 0.48.0 -> 0.48.1-test3
+Date: Fri, 05 Jan 2024 13:35:04 +0000
+Message-ID: <247273.c1878667781@nixpkgs.nixlore.dev>
+In-Reply-To: <247273@nixpkgs.nixlore.dev>
+References: <247273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247290#issuecomment-1874437856
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247273#issuecomment-1878667781
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-3.6.4 didn't fix it, I still have the same error.
+erlang-ls 0.49.0 is out, please open a new PR.
