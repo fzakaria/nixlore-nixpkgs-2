@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "tricktron" <tricktron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Build arbitrary Julia package environments in Nixpkgs
-Date: Mon, 18 Dec 2023 14:58:28 +0000
-Message-ID: <225513.merged.1702911508@nixpkgs.nixlore.dev>
-In-Reply-To: <225513@nixpkgs.nixlore.dev>
-References: <225513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] manifest-tool: 2.0.6 -> 2.1.5
+Date: Fri, 05 Jan 2024 20:56:05 +0000
+Message-ID: <225468.c1879247059@nixpkgs.nixlore.dev>
+In-Reply-To: <225468@nixpkgs.nixlore.dev>
+References: <225468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225513
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225468#issuecomment-1879247059
+X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fc5c9afd4d6374c92b4472c91dfa576301d7c295.
+@ofborg build pkgsStatic.manifest-tool
