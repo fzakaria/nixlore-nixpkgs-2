@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Spoonbaker" <Spoonbaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/jellyfin: add data dir options
-Date: Tue, 02 Jan 2024 22:16:06 +0000
-Message-ID: <233617.closed.1704233766@nixpkgs.nixlore.dev>
-In-Reply-To: <233617@nixpkgs.nixlore.dev>
-References: <233617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minecraft: 2.2.1441 -> 1.2.4
+Date: Fri, 05 Jan 2024 16:30:35 +0000
+Message-ID: <233909.closed.1704472235@nixpkgs.nixlore.dev>
+In-Reply-To: <233909@nixpkgs.nixlore.dev>
+References: <233909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233617
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233909
+X-GitHub-Login: Spoonbaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
