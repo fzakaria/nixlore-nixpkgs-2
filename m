@@ -1,15 +1,16 @@
-From: "il2020" <il2020@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ocs-url
-Date: Sat, 25 Nov 2023 14:14:06 +0000
-Message-ID: <136056.closed.1700921646@nixpkgs.nixlore.dev>
-In-Reply-To: <136056@nixpkgs.nixlore.dev>
-References: <136056@nixpkgs.nixlore.dev>
+Subject: Re: request: nvui " A modern frontend for Neovim. "
+Date: Fri, 05 Jan 2024 15:32:56 +0000
+Message-ID: <136229.c1878856828@nixpkgs.nixlore.dev>
+In-Reply-To: <136229@nixpkgs.nixlore.dev>
+References: <136229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136056
-X-GitHub-Login: il2020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136229#issuecomment-1878856828
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+sadly these UIs come and go, last commit is 2 years old.
+ I like neovide personally https://github.com/neovide/neovide/, alrady packaged. Shall we close this ?
