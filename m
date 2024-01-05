@@ -1,12 +1,12 @@
 From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/clevis: init & support for zfs, bcachefs and luks
-Date: Fri, 05 Jan 2024 10:29:26 +0000
-Message-ID: <257525.rc1442716197@nixpkgs.nixlore.dev>
+Date: Fri, 05 Jan 2024 10:38:30 +0000
+Message-ID: <257525.rc1442723732@nixpkgs.nixlore.dev>
 In-Reply-To: <257525.rc1442702970@nixpkgs.nixlore.dev>
 References: <257525@nixpkgs.nixlore.dev> <257525.rc1442702970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257525#discussion_r1442716197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257525#discussion_r1442723732
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +            ];
 > +            wants = [ "systemd-udev-settle.service" ] ++ optional clevis.useTang "network-online.target";
 
-If you know the exact device path (say under /dev/ or /sys) in advance you can add a dependency on a device unit (see `systemd.device(5)`). Otherwise you could listen for the specific udev events using `udevadm monitor -s <subsystem>/<devicetype>` in you script. There's an example [here](https://github.com/NixOS/nixpkgs/blob/1be0f6fd4d473783332b8ce7fd00188b25640343/nixos/modules/services/networking/wpa_supplicant.nix#L146).
+It [seems](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=fdc915f7f71939ad5a3dda3389b8d2d7a7c5ee66) TPM2 devices get linked to /dev/tpmrm<n>, so you should probably add a `Wants=dev-tpmrm0.device` dependency.
+
+I don't know if systemd handles TPMs devices by default, though. If not you'll also have to add a `TAG+=systemd` rule on those devices.
