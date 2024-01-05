@@ -1,15 +1,15 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "Ashvith10" <Ashvith10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_build2_0.15.0_=E2=86=92_0.16.0?=
-Date: Wed, 03 Jan 2024 05:51:48 +0000
-Message-ID: <252797.closed.1704261108@nixpkgs.nixlore.dev>
-In-Reply-To: <252797@nixpkgs.nixlore.dev>
-References: <252797@nixpkgs.nixlore.dev>
+Subject: Re: ORPort not set in torc, even when set explicitly in `configuration.nix`
+Date: Fri, 05 Jan 2024 13:40:31 +0000
+Message-ID: <253051.closed.1704462031@nixpkgs.nixlore.dev>
+In-Reply-To: <253051@nixpkgs.nixlore.dev>
+References: <253051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252797
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253051
+X-GitHub-Login: Ashvith10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed as not planned.
