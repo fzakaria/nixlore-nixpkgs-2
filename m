@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mopidy: make service wait until system is online
-Date: Tue, 19 Dec 2023 07:34:51 +0000
-Message-ID: <161650.merged.1702971291@nixpkgs.nixlore.dev>
-In-Reply-To: <161650@nixpkgs.nixlore.dev>
-References: <161650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mint: 0.15.1 -> 0.15.3
+Date: Fri, 05 Jan 2024 13:28:48 +0000
+Message-ID: <162040.merged.1704461328@nixpkgs.nixlore.dev>
+In-Reply-To: <162040@nixpkgs.nixlore.dev>
+References: <162040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161650
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162040
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 972626f1422fbdfa9be799c97a83fd30c5de5d90.
+Merged into master as 7f797c38768f0d4553e5e2c0a787e004ac59ab97.
