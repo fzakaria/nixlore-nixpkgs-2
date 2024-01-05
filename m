@@ -1,20 +1,15 @@
-From: "dansbandit" <dansbandit@users.noreply.github.com>
+From: "Ivsucram" <Ivsucram@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3_regc: init at 3.10.11
-Date: Fri, 05 Jan 2024 05:37:22 +0000
-Message-ID: <239436.c1878154086@nixpkgs.nixlore.dev>
-In-Reply-To: <239436@nixpkgs.nixlore.dev>
-References: <239436@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_'=C3=A7'_character_does_not_work_anymore_on_"US,_intl.,_wit?= =?utf-8?q?h_dead_keys"_keyboard_layout?=
+Date: Fri, 05 Jan 2024 17:35:13 +0000
+Message-ID: <239415.c1879030984@nixpkgs.nixlore.dev>
+In-Reply-To: <239415@nixpkgs.nixlore.dev>
+References: <239415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239436#issuecomment-1878154086
-X-GitHub-Login: dansbandit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239415#issuecomment-1879030984
+X-GitHub-Login: Ivsucram
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 239436` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- python3_regc (python310_regc)
-- python3_regc.debug (python310_regc.debug)
+Bump. Same issue here.
