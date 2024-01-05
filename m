@@ -1,23 +1,15 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "rtimush" <rtimush@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: building package with bazel and clang fails due to C++ headers not found
-Date: Thu, 21 Dec 2023 10:27:02 +0000
-Message-ID: <150655.c1866012431@nixpkgs.nixlore.dev>
-In-Reply-To: <150655@nixpkgs.nixlore.dev>
-References: <150655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wscat: init at 5.2.0
+Date: Fri, 05 Jan 2024 15:47:12 +0000
+Message-ID: <150943.closed.1704469632@nixpkgs.nixlore.dev>
+In-Reply-To: <150943@nixpkgs.nixlore.dev>
+References: <150943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150655#issuecomment-1866012431
-X-GitHub-Login: hzeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150943
+X-GitHub-Login: rtimush
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For easy testing, here is a one-liner to reproduce the issue at hand:
-```
-nix-shell  \
-    -E '{ pkgs ? import <nixpkgs> {} }: pkgs.clang13Stdenv.mkDerivation { name="foo";}' \
-    --run 'echo "#include <vector>" > /tmp/foo.cc ; clang -c /tmp/foo.cc -o /tmp/foo.o'
-```
-It will complain about not finding the c++ header.
-
-@toonn were you able to make progress ?
+Closed without merging.
