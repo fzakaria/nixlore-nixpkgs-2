@@ -2,14 +2,14 @@ From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libcint: 5.4.0 -> 6.0.0
 Date: Fri, 05 Jan 2024 14:28:11 +0000
-Message-ID: <149981.c1878767634@nixpkgs.nixlore.dev>
+Message-ID: <149981.closed.1704464891@nixpkgs.nixlore.dev>
 In-Reply-To: <149981@nixpkgs.nixlore.dev>
 References: <149981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149981#issuecomment-1878767634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149981
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-6.1.0 is out, please open a new PR.
+Closed without merging.
