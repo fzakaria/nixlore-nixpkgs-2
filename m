@@ -1,31 +1,18 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] r8152-udev-rules: init at 2.16.3.20221209
-Date: Sun, 31 Dec 2023 13:09:35 +0000
-Message-ID: <240973.rc1438881716@nixpkgs.nixlore.dev>
-In-Reply-To: <240973.patch.dfa0aa1a464b@nixpkgs.nixlore.dev>
-References: <240973@nixpkgs.nixlore.dev> <240973.patch.dfa0aa1a464b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] buildFHSEnv: disable multiArch by default
+Date: Fri, 05 Jan 2024 23:45:26 +0000
+Message-ID: <240860.c1879386906@nixpkgs.nixlore.dev>
+In-Reply-To: <240860@nixpkgs.nixlore.dev>
+References: <240860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240973#discussion_r1438881716
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240860#issuecomment-1879386906
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/r8152-udev-rules/default.nix b/pkgs/os-specific/linux/r8152-udev-rules/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +
-> +  # We don't want to build the kernel module
-> +  dontBuild = true;
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +    mkdir -p $out/lib/udev/rules.d
-> +    cp 50-usb-realtek-net.rules $out/lib/udev/rules.d/
+Is there a reason to keep `multiArch = false` in many packages? (14)
 
-```suggestion
-    mkdir -p $out/etc/udev/rules.d
-    cp 50-usb-realtek-net.rules $out/etc/udev/rules.d/
-```
-please change it to /etc/udev/rules.d so the `services.udev.packages` picks it up.
+Plus one that does this:
+https://github.com/NixOS/nixpkgs/blob/0fa5a936f203acc1b11ed20fe002320944a8363b/pkgs/applications/misc/notesnook/default.nix#L50-L51
