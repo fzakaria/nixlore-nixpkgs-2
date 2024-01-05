@@ -2,14 +2,14 @@ From: "vancluever" <vancluever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] input-leap: update to edaa634
 Date: Fri, 05 Jan 2024 18:38:21 +0000
-Message-ID: <260026.c1879106150@nixpkgs.nixlore.dev>
+Message-ID: <260026.closed.1704479901@nixpkgs.nixlore.dev>
 In-Reply-To: <260026@nixpkgs.nixlore.dev>
 References: <260026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260026#issuecomment-1879106150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260026
 X-GitHub-Login: vancluever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@shymega sounds good. I'll close this one and let yall take the lead!
+Closed without merging.
