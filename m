@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] watchexec: 1.23.0 -> 1.25.0
-Date: Mon, 25 Dec 2023 03:02:35 +0000
-Message-ID: <234341.c1868688327@nixpkgs.nixlore.dev>
+Date: Sat, 06 Jan 2024 02:10:56 +0000
+Message-ID: <234341.c1879498225@nixpkgs.nixlore.dev>
 In-Reply-To: <234341@nixpkgs.nixlore.dev>
 References: <234341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234341#issuecomment-1868688327
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234341#issuecomment-1879498225
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,9 +23,9 @@ meta.homepage for watchexec is: https://watchexec.github.io/
 
 ###### To inspect upstream changes
 
-- [Release on GitHub](https://github.com/watchexec/watchexec/releases/tag/v1.24.2)
+- [Release on GitHub](https://github.com/watchexec/watchexec/releases/tag/v1.25.0)
 
-- [Compare changes on GitHub](https://github.com/watchexec/watchexec/compare/v1.23.0...v1.24.2)
+- [Compare changes on GitHub](https://github.com/watchexec/watchexec/compare/v1.23.0...v1.25.0)
 
 ###### Impact
 
@@ -35,8 +35,8 @@ meta.homepage for watchexec is: https://watchexec.github.io/
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 1.24.2 with grep in /nix/store/5xpjyhwfy03n0ia3h0kpzydqngvqry2b-watchexec-1.24.2
-- found 1.24.2 in filename of file in /nix/store/5xpjyhwfy03n0ia3h0kpzydqngvqry2b-watchexec-1.24.2
+- found 1.25.0 with grep in /nix/store/3fypqadvqwqssbqwi2w98fvpdxchvkm1-watchexec-1.25.0
+- found 1.25.0 in filename of file in /nix/store/3fypqadvqwqssbqwi2w98fvpdxchvkm1-watchexec-1.25.0
 
 ---
 
@@ -54,7 +54,7 @@ watchexec
 
 Either **download from Cachix**:
 ```
-nix-store -r /nix/store/5xpjyhwfy03n0ia3h0kpzydqngvqry2b-watchexec-1.24.2 \
+nix-store -r /nix/store/3fypqadvqwqssbqwi2w98fvpdxchvkm1-watchexec-1.25.0 \
   --option binary-caches 'https://cache.nixos.org/ https://nix-community.cachix.org/' \
   --option trusted-public-keys '
   nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=
@@ -66,16 +66,16 @@ For the Cachix download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A watchexec https://github.com/r-ryantm/nixpkgs/archive/d187d8b8a5b5124e212d86979bcda6cd2685e9ae.tar.gz
+nix-build -A watchexec https://github.com/r-ryantm/nixpkgs/archive/c67499e8465cc4bb984f0aff27cd9bf01a7903ec.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/d187d8b8a5b5124e212d86979bcda6cd2685e9ae#watchexec
+nix build github:r-ryantm/nixpkgs/c67499e8465cc4bb984f0aff27cd9bf01a7903ec#watchexec
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/5xpjyhwfy03n0ia3h0kpzydqngvqry2b-watchexec-1.24.2
-ls -la /nix/store/5xpjyhwfy03n0ia3h0kpzydqngvqry2b-watchexec-1.24.2/bin
+ls -la /nix/store/3fypqadvqwqssbqwi2w98fvpdxchvkm1-watchexec-1.25.0
+ls -la /nix/store/3fypqadvqwqssbqwi2w98fvpdxchvkm1-watchexec-1.25.0/bin
 ```
 ---
 
