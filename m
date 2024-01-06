@@ -1,15 +1,15 @@
-From: "bohanubis" <bohanubis@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Flatpak can't access system fonts and icons
-Date: Tue, 26 Dec 2023 18:00:48 +0000
-Message-ID: <119433.c1869693485@nixpkgs.nixlore.dev>
-In-Reply-To: <119433@nixpkgs.nixlore.dev>
-References: <119433@nixpkgs.nixlore.dev>
+Subject: Re: gupnp-igd build flaky
+Date: Sat, 06 Jan 2024 12:56:22 +0000
+Message-ID: <119288.closed.1704545782@nixpkgs.nixlore.dev>
+In-Reply-To: <119288@nixpkgs.nixlore.dev>
+References: <119288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119433#issuecomment-1869693485
-X-GitHub-Login: bohanubis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119288
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hopefully this gets fixed soon
+Closed as not planned.
