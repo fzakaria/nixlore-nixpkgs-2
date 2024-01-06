@@ -1,18 +1,17 @@
-From: "marvix97" <marvix97@users.noreply.github.com>
+From: "virchau13" <virchau13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: pentablet: Unify packages?
-Date: Fri, 05 Jan 2024 20:30:14 +0000
-Message-ID: <213263.c1879223352@nixpkgs.nixlore.dev>
+Date: Sat, 06 Jan 2024 10:47:35 +0000
+Message-ID: <213263.c1879635079@nixpkgs.nixlore.dev>
 In-Reply-To: <213263@nixpkgs.nixlore.dev>
 References: <213263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213263#issuecomment-1879223352
-X-GitHub-Login: marvix97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213263#issuecomment-1879635079
+X-GitHub-Login: virchau13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@altsalt I can confirm that the work area problem on wayland is in the driver and has nothing to do with the packaging, because it has done the same to me on both arch and fedora. That's probably because the driver application runs on xwayland, but the thing I know for sure is that it has to be fixed by xp-pen directly. 
+@sochotnicky I'm testing your PR right now, and it appears that /usr/lib/pentablet is still modified when the user changes the settings in the driver GUI. Seems that we need to bind-mount `/usr` in the FHS env to a writable directory. Perhaps `/var/lib/xp-pentablet`?
 
-I'd like to test the PR too with my Deco 02, but I'm new to nixos, so I'll have to figure out how to add it to my flake. 
-I'll let you know if I'm able to
+We'll also need to make this into a NixOS module to support the udev rules.
