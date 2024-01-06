@@ -1,24 +1,15 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "aacebedo" <aacebedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gtimelog: unstable-2020-05-16 -> unstable-2023-10-05 & cleanup
-Date: Fri, 05 Jan 2024 20:47:18 +0000
-Message-ID: <259395.r1806812746@nixpkgs.nixlore.dev>
-In-Reply-To: <259395@nixpkgs.nixlore.dev>
-References: <259395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/systemd-lock-handler: init with corresponding package at 2.4.2
+Date: Sat, 06 Jan 2024 08:24:24 +0000
+Message-ID: <259196.c1879592891@nixpkgs.nixlore.dev>
+In-Reply-To: <259196@nixpkgs.nixlore.dev>
+References: <259196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259395#pullrequestreview-1806812746
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259196#issuecomment-1879592891
+X-GitHub-Login: aacebedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Result of `nixpkgs-review pr 259395` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- gtimelog
-- gtimelog.dist
-
-Reviewed-by: panicgh <panicgh@users.noreply.github.com>
+can we merge this ?
