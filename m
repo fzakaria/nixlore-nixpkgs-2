@@ -1,27 +1,31 @@
-From: "zebreus" <zebreus@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bambu: init at 2024.03
-Date: Sat, 06 Jan 2024 01:13:22 +0000
-Message-ID: <244062.rc1443551705@nixpkgs.nixlore.dev>
-In-Reply-To: <244062.rc1443517913@nixpkgs.nixlore.dev>
-References: <244062@nixpkgs.nixlore.dev> <244062.rc1443517913@nixpkgs.nixlore.dev>
+Subject: Re: cudaPackages_10_1.cudatoolkit: postFixup broken
+Date: Sat, 06 Jan 2024 02:20:19 +0000
+Message-ID: <244429.c1879501343@nixpkgs.nixlore.dev>
+In-Reply-To: <244429@nixpkgs.nixlore.dev>
+References: <244429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244062#discussion_r1443551705
-X-GitHub-Login: zebreus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244429#issuecomment-1879501343
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/bambu/default.nix b/pkgs/development/compilers/bambu/default.nix
-> @@ -0,0 +1,237 @@
-> [...]
-> +, graphviz
-> +, verilog
-> +, verilator
-> +, gmpxx
-> +, buddy
-> +, bash
-> +  # 32bit Clang with a supported major version
-> +, clangFrontends ? [ pkgsi686Linux.llvmPackages_7 pkgsi686Linux.llvmPackages_8 pkgsi686Linux.llvmPackages_10 pkgsi686Linux.llvmPackages_11 pkgsi686Linux.llvmPackages_12 pkgsi686Linux.llvmPackages_13 pkgsi686Linux.llvmPackages_16 ]
+> is there a reason to prefer this over an optionalString based on the major cuda version?
 
-Sorry, I rebased to the latest nixpkgs at the end and but failed to test that properly.
+I suppose it's ok for upstream to move files around between the releases and we don't really have to watch them all that closely.
+
+> The error in the terminal (while blender is still running) is of the same kind as SomeoneSerge described.
+
+Close but not exactly. The original issue was about `cudatoolkit`'s autopatchelf phase failing. Looks like in your case cudatoolkit is "built" without failures (I'll test and reopen the issue if that's not the case), but the blender plug-in fails at runtime.
+
+I think you should file a new issue and link your original comment. It would be helpful if you ran the same thing as `LD_DEBUG=libs blender ...` and posted the results, so we can see which library is trying (and failing) to load `libnvrtc-builtins.so`
+
+EDIT:
+
+Yup, no build-time errors
+```
+❯ nix-build --arg config '{ allowUnfree = true; }' '<nixpkgs>' -A cudaPackages_10_1.cudatoolkit
+/nix/store/ww87ghjrfr4s5x2kfyipn5l9xm3w7jns-cudatoolkit-10.1.243
+```
