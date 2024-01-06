@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "paulsmith" <paulsmith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sslh: fix default config
-Date: Sun, 31 Dec 2023 13:58:09 +0000
-Message-ID: <225602.closed.1704031089@nixpkgs.nixlore.dev>
-In-Reply-To: <225602@nixpkgs.nixlore.dev>
-References: <225602@nixpkgs.nixlore.dev>
+Subject: Re: nextDNS activate
+Date: Sat, 06 Jan 2024 22:59:13 +0000
+Message-ID: <225634.c1879868015@nixpkgs.nixlore.dev>
+In-Reply-To: <225634@nixpkgs.nixlore.dev>
+References: <225634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225602
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225634#issuecomment-1879868015
+X-GitHub-Login: paulsmith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I'd also be interested in making this a better experience. On macOS, [nix-darwin has it defined as a service](https://github.com/LnL7/nix-darwin/blob/master/modules/services/nextdns/default.nix), but it simply installs the nextdns binary and creates a launchctl config, but doesn't run the nextdns install step or activate the service.
