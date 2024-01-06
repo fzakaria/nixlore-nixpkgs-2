@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tt-rss-theme-feedly: 3.1.0 -> 4.1.0
-Date: Fri, 05 Jan 2024 22:54:06 +0000
-Message-ID: <220637.merged.1704495246@nixpkgs.nixlore.dev>
-In-Reply-To: <220637@nixpkgs.nixlore.dev>
-References: <220637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] factor: Fix "resource:work" pointing to store
+Date: Sat, 06 Jan 2024 17:53:25 +0000
+Message-ID: <220739.c1879767574@nixpkgs.nixlore.dev>
+In-Reply-To: <220739@nixpkgs.nixlore.dev>
+References: <220739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220637
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220739#issuecomment-1879767574
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c4bf72c17b886880de00ec809d215f26b4e1e3f3.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/factor-language-factor-lang-on-nixos/37246/4
