@@ -1,25 +1,71 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "nonetrix" <nonetrix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Spotube
-Date: Sat, 06 Jan 2024 10:38:00 +0000
-Message-ID: <200120.c1879633162@nixpkgs.nixlore.dev>
-In-Reply-To: <200120@nixpkgs.nixlore.dev>
-References: <200120@nixpkgs.nixlore.dev>
+Subject: Re: Unable to use HIP/ROCM with Blender on a 5600G
+Date: Sat, 06 Jan 2024 23:28:00 +0000
+Message-ID: <200467.c1879874662@nixpkgs.nixlore.dev>
+In-Reply-To: <200467@nixpkgs.nixlore.dev>
+References: <200467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200120#issuecomment-1879633162
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200467#issuecomment-1879874662
+X-GitHub-Login: nonetrix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also attempted to package this with the recently merged modification to `buildFlutterApplication`, which now reads the pubspec from a converted pubspec.lock.json file
+I added everything to my configs, despite this I still have no support with `blender-hip`  with my RX 6800
 
-This is how far I've got:
-https://github.com/TomaSajt/nixpkgs/blob/spotube/pkgs/by-name/sp/spotube/package.nix
+amd-gpu.nix
+```
+{
+  config,
+  pkgs,
+  ...
+}: {
+  # TODO: Figure out how to add pro drivers as well
+  boot.initrd.kernelModules = ["amdgpu"];
+  services.xserver.videoDrivers = ["amdgpu"];
 
-I got one of the upstream issues solved by manually downloading [a tarball dependency](https://github.com/media-kit/media-kit/blob/main/libs/linux/media_kit_libs_linux/linux/CMakeLists.txt) to a specific directory.
+  hardware.opengl.extraPackages = with pkgs; [
+    rocmPackages.clr.icd
+    rocm-opencl-icd
+    rocm-opencl-runtime
+    amdvlk
+  ];
 
-Sadly, I couldn't patch the next one, because that wastrying to  [download a file](https://github.com/KRTirtho/metadata_god/blob/main/packages/metadata_god/linux/CMakeLists.txt) into the efemeral directory of flutter, and it said that it wasn't a writable location (not that it could download anything)
-I tried to pre-create the directory, but it didn't seem to change anything
+  hardware.opengl.extraPackages32 = with pkgs; [
+    driversi686Linux.amdvlk
+  ];
 
-this dependency is published by the same GitHub user as spotube, maybe we could open an issue there related to this...
+  systemd.tmpfiles.rules = [
+    "L+    /opt/rocm/hip   -    -    -     -    ${pkgs.rocmPackages.clr}"
+  ];
+
+  hardware.opengl.driSupport = true;
+  hardware.opengl.driSupport32Bit = true;
+
+  environment.systemPackages = [
+    pkgs.rocmPackages.rocm-smi
+    pkgs.rocmPackages.rocminfo
+  ];
+}
+```
+unconfigured.nix
+```
+{
+  config,
+  pkgs,
+  ...
+}: {
+  environment.systemPackages = with pkgs; [
+    # ...
+    blender-hip
+     # ...
+  ];
+}
+```
+![image](https://github.com/NixOS/nixpkgs/assets/45698918/d5c000e6-989e-4263-9dc0-9fffbd18eee9)
+
+Running it in the terminal seems to reveal this:
+```
+HIP hipInit: Invalid device
+```
