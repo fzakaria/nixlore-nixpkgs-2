@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "johnvpr" <johnvpr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libhdhomerun: 20220303 -> 20231214
-Date: Fri, 05 Jan 2024 21:00:13 +0000
-Message-ID: <209288.closed.1704488413@nixpkgs.nixlore.dev>
-In-Reply-To: <209288@nixpkgs.nixlore.dev>
-References: <209288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cockpit: init at 284
+Date: Sat, 06 Jan 2024 04:07:12 +0000
+Message-ID: <209192.c1879529480@nixpkgs.nixlore.dev>
+In-Reply-To: <209192@nixpkgs.nixlore.dev>
+References: <209192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209288
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209192#issuecomment-1879529480
+X-GitHub-Login: johnvpr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Guys, I added "cockpit" in the list of packages on nix, then did a switch however when I go to X.X.X.X:9090 i get Unable to connect
+
+![image](https://github.com/NixOS/nixpkgs/assets/5040419/e7752586-234c-4f23-9253-610c4b2253f7)
