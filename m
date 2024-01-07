@@ -1,25 +1,15 @@
 From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] dotnetCorePackages.dotnet_8: build from source
-Date: Sun, 07 Jan 2024 22:38:00 +0000
-Message-ID: <190129.c1880200905@nixpkgs.nixlore.dev>
+Date: Sun, 07 Jan 2024 22:40:08 +0000
+Message-ID: <190129.c1880201499@nixpkgs.nixlore.dev>
 In-Reply-To: <190129@nixpkgs.nixlore.dev>
 References: <190129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190129#issuecomment-1880200905
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190129#issuecomment-1880201499
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 190129` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  7 packages built:
-
-- dotnet8Packages.aspnetcore
-- dotnet8Packages.runtime
-- dotnet8Packages.sdk
-- dotnet8Packages.sdk.artifacts
-- dotnet8Packages.sdk.packages
-- dotnet8Packages.vmr
-- nuget-to-nix
+I've removed all changes outside of these new packages, except for the `nuget-to-nix` change which I've tested with `update-dotnet-lockfiles.nix`.
