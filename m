@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "hellwolf" <hellwolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/avahi-daemon: resolve mdns over only over ipv4
-Date: Sat, 06 Jan 2024 15:25:59 +0000
-Message-ID: <258424.c1879728465@nixpkgs.nixlore.dev>
-In-Reply-To: <258424@nixpkgs.nixlore.dev>
-References: <258424@nixpkgs.nixlore.dev>
+Subject: Re: insync: sync does not work due to problem regarding /etc/mtab
+Date: Sun, 07 Jan 2024 18:11:50 +0000
+Message-ID: <258359.c1880130575@nixpkgs.nixlore.dev>
+In-Reply-To: <258359@nixpkgs.nixlore.dev>
+References: <258359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258424#issuecomment-1879728465
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258359#issuecomment-1880130575
+X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, that was forgotten
+I think I fixed it, if anyone wants to give it a try before I merge it to unstable and backport to 23.11: https://github.com/NixOS/nixpkgs/pull/279426
+
+Also, a thumbs-up to the pull request would be helpful to make the process faster!
