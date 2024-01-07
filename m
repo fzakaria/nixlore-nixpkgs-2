@@ -1,15 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] incremental builds: add derivation override functions
-Date: Sat, 30 Dec 2023 10:32:17 +0000
-Message-ID: <167670.c1872501084@nixpkgs.nixlore.dev>
+Date: Sun, 07 Jan 2024 06:44:45 +0000
+Message-ID: <167670.c1879972602@nixpkgs.nixlore.dev>
 In-Reply-To: <167670@nixpkgs.nixlore.dev>
 References: <167670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167670#issuecomment-1872501084
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167670#issuecomment-1879972602
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@asymmetric It needs an explicit starting state, and it only works for typical `mkDerivation` based builds. That should be made very clear. I would also like to see it used in practice somewhere.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/idea-mkderivation-auto-generate-unwrapped-package-right-after-build/37901/3
