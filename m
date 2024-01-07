@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "RasmusRendal" <RasmusRendal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goverlay: 0.7.1 -> 0.9.1
-Date: Fri, 05 Jan 2024 14:30:43 +0000
-Message-ID: <257264.c1878771369@nixpkgs.nixlore.dev>
-In-Reply-To: <257264@nixpkgs.nixlore.dev>
-References: <257264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vocabsieve: init at 0.11.0
+Date: Sun, 07 Jan 2024 16:45:35 +0000
+Message-ID: <257444.c1880109479@nixpkgs.nixlore.dev>
+In-Reply-To: <257444@nixpkgs.nixlore.dev>
+References: <257444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257264#issuecomment-1878771369
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257444#issuecomment-1880109479
+X-GitHub-Login: RasmusRendal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1.0 is out: https://github.com/benjamimgois/goverlay/releases/tag/1.0
+It's missing the QT audio plugins, so it can't play the pronunciation clips. Feel free to steal some nix code from #279361
