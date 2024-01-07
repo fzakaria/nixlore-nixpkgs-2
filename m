@@ -1,17 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ErrorNoInternet" <ErrorNoInternet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox: Mozilla Location Service Key is missing
-Date: Mon, 25 Sep 2023 19:20:27 +0000
-Message-ID: <92825.c1734329112@nixpkgs.nixlore.dev>
-In-Reply-To: <92825@nixpkgs.nixlore.dev>
-References: <92825@nixpkgs.nixlore.dev>
+Subject: Re: libvirtd.service is restarted when activating the system config?
+Date: Sun, 07 Jan 2024 14:38:44 +0000
+Message-ID: <92764.c1880077555@nixpkgs.nixlore.dev>
+In-Reply-To: <92764@nixpkgs.nixlore.dev>
+References: <92764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92825#issuecomment-1734329112
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92764#issuecomment-1880077555
+X-GitHub-Login: ErrorNoInternet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They are still shown as missing, but we do in fact configure them, and location via MLS works.
+Also seems to happen with snapper-cleanup.service and snapperd.service
 
-The Google API keys are not unlocked for anything useful at this time, see https://github.com/NixOS/nixpkgs/issues/173758.
+Edit: and since I have btrfs qgroups, every time snapper-cleanup or snapperd restarts, my disk and CPU usage goes to 100% for a few minutes.
