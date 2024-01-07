@@ -1,21 +1,27 @@
 From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] xrdp: add support for audio
-Date: Sun, 07 Jan 2024 20:49:12 +0000
-Message-ID: <247256.rc1444070268@nixpkgs.nixlore.dev>
-In-Reply-To: <247256.rc1444016173@nixpkgs.nixlore.dev>
-References: <247256@nixpkgs.nixlore.dev> <247256.rc1444016173@nixpkgs.nixlore.dev>
+Date: Sun, 07 Jan 2024 21:38:49 +0000
+Message-ID: <247256.rc1444077163@nixpkgs.nixlore.dev>
+In-Reply-To: <247256.rc1337876605@nixpkgs.nixlore.dev>
+References: <247256@nixpkgs.nixlore.dev> <247256.rc1337876605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247256#discussion_r1444070268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247256#discussion_r1444077163
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/xrdp-with-audio-pipewire.nix b/nixos/tests/xrdp-with-audio-pipewire.nix
-> @@ -0,0 +1,89 @@
-> +# This test is expected to fail at the end because Pipewire can't run
+> diff --git a/nixos/modules/services/networking/xrdp.nix b/nixos/modules/services/networking/xrdp.nix
+> @@ -101,85 +140,130 @@ in
+> [...]
+> +        '';
+> +      };
+> +
+> +      #        Implementation Notes
+> +      # this approach is needed because if the whole
+> +      # folder is passed through then it become immutable,
+> +      # and /etc/xrdp is also used to store the secrets
+> +      # generated at first run
 
-I removed the test
-
-Me, or someone else can add something like this when integrating pipewire-module-xrdp.
+I found a way to drop the workaround, thank you @thiagokokada.
