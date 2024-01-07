@@ -1,27 +1,19 @@
 From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] xrdp: add support for audio
-Date: Sun, 07 Jan 2024 22:42:09 +0000
-Message-ID: <247256.rc1444086113@nixpkgs.nixlore.dev>
-In-Reply-To: <247256.rc1444085131@nixpkgs.nixlore.dev>
-References: <247256@nixpkgs.nixlore.dev> <247256.rc1444085131@nixpkgs.nixlore.dev>
+Date: Sun, 07 Jan 2024 22:43:41 +0000
+Message-ID: <247256.c1880202492@nixpkgs.nixlore.dev>
+In-Reply-To: <247256@nixpkgs.nixlore.dev>
+References: <247256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247256#discussion_r1444086113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247256#issuecomment-1880202492
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/xrdp.nix b/nixos/modules/services/networking/xrdp.nix
-> @@ -90,89 +99,110 @@ in
-> [...]
-> -        description = lib.mdDoc "The location of the config files for xrdp.";
-> +      extraConfDirCommands = mkOption {
-> +        type = types.str;
-> +        default = "";
-> +        description = lib.mdDoc ''
-> +          Extra commands to run on the default confDir derivation.
-> +
-> +          New files need to be also added to `confDirExposeFiles` to appear in /etc/xrdp.
+Using the interactive test driver to actually check if the module is working.
 
-Because of your glob tip it became irrelevant.
+In the VM it's actually stuttering a lot but it works. The VM initially only have 1GB of ram allocated, no GPU acceleration and probably only one CPU core allocated so I guess it's understandable.
+
+![image](https://github.com/NixOS/nixpkgs/assets/15693688/c90d969a-7253-47b6-afbb-91a077d7b65c)
