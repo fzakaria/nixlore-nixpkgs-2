@@ -1,16 +1,19 @@
-From: "poelzi" <poelzi@users.noreply.github.com>
+From: "aneeshusa" <aneeshusa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: spyglass - personal search engine in Rust
-Date: Wed, 03 Jan 2024 23:53:47 +0000
-Message-ID: <208977.c1876124169@nixpkgs.nixlore.dev>
-In-Reply-To: <208977@nixpkgs.nixlore.dev>
-References: <208977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pam: add option to control how pam_unix hashes passwords
+Date: Sun, 07 Jan 2024 18:35:01 +0000
+Message-ID: <208603.r1807852485@nixpkgs.nixlore.dev>
+In-Reply-To: <208603@nixpkgs.nixlore.dev>
+References: <208603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208977#issuecomment-1876124169
-X-GitHub-Login: poelzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208603#pullrequestreview-1807852485
+X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 maybe you find some time to finish this ?
-Super cool software :)
+Approved.
+
+Been using this and it's great!
+
+Reviewed-by: aneeshusa <aneeshusa@users.noreply.github.com>
