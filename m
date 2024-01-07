@@ -1,15 +1,28 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "benoitdr" <benoitdr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] s6-linux-init: 1.1.1.0 -> 1.1.1.1
-Date: Thu, 04 Jan 2024 12:17:26 +0000
-Message-ID: <254703.c1877004341@nixpkgs.nixlore.dev>
-In-Reply-To: <254703@nixpkgs.nixlore.dev>
-References: <254703@nixpkgs.nixlore.dev>
+Subject: Re: hardware.nvidia.powerManagement.enable causing system suspend not to work
+Date: Sun, 07 Jan 2024 13:40:32 +0000
+Message-ID: <254614.c1880063147@nixpkgs.nixlore.dev>
+In-Reply-To: <254614@nixpkgs.nixlore.dev>
+References: <254614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254703#issuecomment-1877004341
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254614#issuecomment-1880063147
+X-GitHub-Login: benoitdr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kampka are you still planning to work on this, it seems there is a merge conflict by now
+Same here, but only when 2nd monitor (hdmi) is connected
+
+```
+nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.69, NixOS, 23.11 (Tapir), 23.11.2413.32f63574c85f`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"home-manager-23.11.tar.gz, nixos-23.11"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+with NVIDIA RTX A4000 Laptop GPU
