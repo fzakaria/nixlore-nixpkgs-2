@@ -1,22 +1,18 @@
-From: "redxtech" <redxtech@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: mercury-browser-bin
-Date: Sat, 06 Jan 2024 01:41:35 +0000
-Message-ID: <255399.c1879487616@nixpkgs.nixlore.dev>
-In-Reply-To: <255399@nixpkgs.nixlore.dev>
-References: <255399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/system-path: convert environment.systemPackages to an attrset
+Date: Sun, 07 Jan 2024 23:48:04 +0000
+Message-ID: <255086.c1880222908@nixpkgs.nixlore.dev>
+In-Reply-To: <255086@nixpkgs.nixlore.dev>
+References: <255086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255399#issuecomment-1879487616
-X-GitHub-Login: redxtech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255086#issuecomment-1880222908
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > > Any news related to this?
-> > 
-> > 
-> > It's been working fine for me all week, I'll make a PR after I'm off work
-> 
-> Hey, sounds great any progress?
+@roberth @infinisil it took me a bit of time to get back to this PR, but I think I have addressed all comments now.
+Would you mind giving this another look?
 
-Whoops, I kinda forgot about this. I have stopped using mercury in favour of just using firefox devedition, but I can change the package name and make a PR, but I'd rather not be the sole maintainer for it.
+Thanks!
