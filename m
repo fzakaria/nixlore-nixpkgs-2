@@ -1,27 +1,17 @@
-From: "vsoch" <vsoch@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] caliper: init add 2.8.0
-Date: Sun, 31 Dec 2023 21:32:07 +0000
-Message-ID: <198721.rc1438931424@nixpkgs.nixlore.dev>
-In-Reply-To: <198721.rc1438931017@nixpkgs.nixlore.dev>
-References: <198721@nixpkgs.nixlore.dev> <198721.rc1438931017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] linux_xanmod: update and drop obsolete
+Date: Mon, 08 Jan 2024 16:37:48 +0000
+Message-ID: <198818.c1881436367@nixpkgs.nixlore.dev>
+In-Reply-To: <198818@nixpkgs.nixlore.dev>
+References: <198818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198721#discussion_r1438931424
-X-GitHub-Login: vsoch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198818#issuecomment-1881436367
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -19554,6 +19554,12 @@
-> [...]
->      name = "Victor SENE";
->    };
-> +  vsoch = {
-> +    email = "contact@vsoch.com";
-> +    github = "vsoch";
-> +    githubId = 814322;
-> +    name = "Vanessa Sochat";
-> +  };
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Done.
+https://discourse.nixos.org/t/problems-when-rebooting-and-shutting-down/36756/19
