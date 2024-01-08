@@ -1,12 +1,12 @@
 From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] xrdp: add support for audio
-Date: Mon, 08 Jan 2024 19:48:07 +0000
-Message-ID: <247256.rc1445252801@nixpkgs.nixlore.dev>
+Date: Mon, 08 Jan 2024 19:48:50 +0000
+Message-ID: <247256.rc1445253461@nixpkgs.nixlore.dev>
 In-Reply-To: <247256.rc1444284057@nixpkgs.nixlore.dev>
 References: <247256@nixpkgs.nixlore.dev> <247256.rc1444284057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247256#discussion_r1445252801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247256#discussion_r1445253461
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +      environment.etc."xrdp".source = "${confDir}/*";
 
-I just realized this issue lol.
+I patched all config files I found to reference the absolute paths but still sesman was complaining about /etc/xrdp/sesman.ini is missing.
