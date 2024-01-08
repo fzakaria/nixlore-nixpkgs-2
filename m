@@ -1,13 +1,13 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flatcam: 8.5 -> unstable-2022-02-02
-Date: Sun, 07 Jan 2024 09:24:31 +0000
-Message-ID: <248004.closed.1704619471@nixpkgs.nixlore.dev>
-In-Reply-To: <248004@nixpkgs.nixlore.dev>
-References: <248004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tuxpaint: 0.9.28 -> 0.9.31
+Date: Mon, 08 Jan 2024 19:58:34 +0000
+Message-ID: <248007.closed.1704743914@nixpkgs.nixlore.dev>
+In-Reply-To: <248007@nixpkgs.nixlore.dev>
+References: <248007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248004
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248007
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
