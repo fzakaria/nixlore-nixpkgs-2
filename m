@@ -1,16 +1,15 @@
-From: "fadenb" <fadenb@users.noreply.github.com>
+From: "NguyenCuong17012021" <NguyenCuong17012021@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-unstable: console.font reset to default font at end of boot
-Date: Sat, 06 Jan 2024 08:36:30 +0000
-Message-ID: <219239.c1879595054@nixpkgs.nixlore.dev>
-In-Reply-To: <219239@nixpkgs.nixlore.dev>
-References: <219239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gamescope: 3.11.49 -> 3.11.52-beta6
+Date: Mon, 08 Jan 2024 00:55:37 +0000
+Message-ID: <219548.r1807924847@nixpkgs.nixlore.dev>
+In-Reply-To: <219548@nixpkgs.nixlore.dev>
+References: <219548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219239#issuecomment-1879595054
-X-GitHub-Login: fadenb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219548#pullrequestreview-1807924847
+X-GitHub-Login: NguyenCuong17012021
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For reference, I experienced the same issue on a Thinkpad T14s using the `amdgpu` driver.
-Adding `boot.initrd.kernelModules = [ "amdgpu" ];` to my config fixed the issue for me.
+Tess
