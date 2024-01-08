@@ -1,17 +1,15 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lirc: Remove socket activation
-Date: Mon, 08 Jan 2024 22:44:20 +0000
-Message-ID: <226500.c1881939004@nixpkgs.nixlore.dev>
-In-Reply-To: <226500@nixpkgs.nixlore.dev>
-References: <226500@nixpkgs.nixlore.dev>
+Subject: Re: lirc: socket activation breaks the first connection
+Date: Mon, 08 Jan 2024 22:59:04 +0000
+Message-ID: <226499.c1881954052@nixpkgs.nixlore.dev>
+In-Reply-To: <226499@nixpkgs.nixlore.dev>
+References: <226499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226500#issuecomment-1881939004
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226499#issuecomment-1881954052
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why do you want to remove the socket activation?
-The lirc project has also defined a socket activation:
-https://sourceforge.net/p/lirc/git/ci/master/tree/systemd/lircd.socket
+I guess this must be a problem with lircd, not systemd?
