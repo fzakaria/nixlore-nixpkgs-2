@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crc: add Microshift
-Date: Thu, 04 Jan 2024 18:18:49 +0000
-Message-ID: <228293.closed.1704392329@nixpkgs.nixlore.dev>
-In-Reply-To: <228293@nixpkgs.nixlore.dev>
-References: <228293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wakatime: 1.70.1 -> 1.73.0
+Date: Mon, 08 Jan 2024 14:12:37 +0000
+Message-ID: <228268.c1881088713@nixpkgs.nixlore.dev>
+In-Reply-To: <228268@nixpkgs.nixlore.dev>
+References: <228268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228293
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228268#issuecomment-1881088713
+X-GitHub-Login: Freed-Wu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+The latest version is 1.88.1. Can it be updated? :smile:
