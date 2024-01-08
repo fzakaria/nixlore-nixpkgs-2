@@ -1,26 +1,15 @@
-From: "chvp" <chvp@users.noreply.github.com>
+From: "573" <573@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] xrdp: add support for audio
-Date: Mon, 08 Jan 2024 08:33:31 +0000
-Message-ID: <247256.rc1444285946@nixpkgs.nixlore.dev>
-In-Reply-To: <247256.rc1444084890@nixpkgs.nixlore.dev>
-References: <247256@nixpkgs.nixlore.dev> <247256.rc1444084890@nixpkgs.nixlore.dev>
+Subject: Re: Kind of strange that autorandr is not configured to run on startup
+Date: Mon, 08 Jan 2024 13:32:36 +0000
+Message-ID: <247434.c1881014707@nixpkgs.nixlore.dev>
+In-Reply-To: <247434@nixpkgs.nixlore.dev>
+References: <247434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247256#discussion_r1444285946
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247434#issuecomment-1881014707
+X-GitHub-Login: 573
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/xrdp.nix b/nixos/modules/services/networking/xrdp.nix
-> @@ -90,89 +99,110 @@ in
->          '';
->        };
->  
-> -      confDir = mkOption {
-> -        type = types.path;
-> -        default = confDir;
-> -        defaultText = literalMD "generated from configuration";
-> -        description = lib.mdDoc "The location of the config files for xrdp.";
-
-I don't necessarily agree with putting all the files in `/etc` (see below).
+@colonelpanic8 can you provide additional context, you do use home-manager as a nixos module ?
