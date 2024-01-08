@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux: move deprecations to alias overlay
-Date: Mon, 01 Jan 2024 21:33:28 +0000
-Message-ID: <166111.c1873488806@nixpkgs.nixlore.dev>
-In-Reply-To: <166111@nixpkgs.nixlore.dev>
-References: <166111@nixpkgs.nixlore.dev>
+Subject: Re: pakcs: 2.2.1 -> 3.4.2
+Date: Mon, 08 Jan 2024 11:44:39 +0000
+Message-ID: <166108.closed.1704714279@nixpkgs.nixlore.dev>
+In-Reply-To: <166108@nixpkgs.nixlore.dev>
+References: <166108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166111#issuecomment-1873488806
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166108
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-not sure, but I assume this is no longer an issue
+Closed.
