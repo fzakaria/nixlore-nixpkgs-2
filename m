@@ -1,20 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "zaporter" <zaporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Normalize python-modules attribute names and pnames
-Date: Sun, 07 Jan 2024 15:40:00 +0000
-Message-ID: <245383.c1880093001@nixpkgs.nixlore.dev>
-In-Reply-To: <245383@nixpkgs.nixlore.dev>
-References: <245383@nixpkgs.nixlore.dev>
+Subject: Re: regression: installer ISO is no longer bootable using ventoy after grub update
+Date: Mon, 08 Jan 2024 05:09:57 +0000
+Message-ID: <245101.c1880393231@nixpkgs.nixlore.dev>
+In-Reply-To: <245101@nixpkgs.nixlore.dev>
+References: <245101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245383#issuecomment-1880093001
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245101#issuecomment-1880393231
+X-GitHub-Login: zaporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-for every entry there is now an PR ongoing, except for two package:
-
-- `pysideShiboken`
-- `pysideTools`
-
-any idea what to do with them? they seem perfectly fine.
+I am also experiencing this issue on 23.11 using a dell poweredge r720 using zfs + grub. iDRAC reports a page fault when starting the bootloader.
