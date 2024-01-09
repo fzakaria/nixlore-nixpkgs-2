@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] folly: 2023.02.27.00 -> 2023.12.25.00
-Date: Fri, 05 Jan 2024 23:04:31 +0000
-Message-ID: <223027.closed.1704495871@nixpkgs.nixlore.dev>
-In-Reply-To: <223027@nixpkgs.nixlore.dev>
-References: <223027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] neovim: generate init.lua by default
+Date: Tue, 09 Jan 2024 10:29:24 +0000
+Message-ID: <222907.c1882808588@nixpkgs.nixlore.dev>
+In-Reply-To: <222907@nixpkgs.nixlore.dev>
+References: <222907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223027
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222907#issuecomment-1882808588
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Looks like this can't be used in programs.neovim but just adds another layer?
