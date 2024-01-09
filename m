@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "RatCornu" <RatCornu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsForQt5.qca-qt5: 2.3.6 -> 2.3.7
-Date: Wed, 03 Jan 2024 12:47:23 +0000
-Message-ID: <258045.closed.1704286043@nixpkgs.nixlore.dev>
-In-Reply-To: <258045@nixpkgs.nixlore.dev>
-References: <258045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/tachidesk-server: init at 0.7.0
+Date: Tue, 09 Jan 2024 23:36:35 +0000
+Message-ID: <257733.c1883962864@nixpkgs.nixlore.dev>
+In-Reply-To: <257733@nixpkgs.nixlore.dev>
+References: <257733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258045
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257733#issuecomment-1883962864
+X-GitHub-Login: RatCornu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@SuperSandro2000 sorry to ping you: is it okay for you as well or should I make final changes ? \^\^
