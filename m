@@ -1,37 +1,25 @@
 From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] dotnetCorePackages.dotnet_8: build from source
-Date: Mon, 08 Jan 2024 23:39:34 +0000
-Message-ID: <190129.rc1445478724@nixpkgs.nixlore.dev>
-In-Reply-To: <190129.rc1445456205@nixpkgs.nixlore.dev>
-References: <190129@nixpkgs.nixlore.dev> <190129.rc1445456205@nixpkgs.nixlore.dev>
+Date: Tue, 09 Jan 2024 00:09:31 +0000
+Message-ID: <190129.c1882015581@nixpkgs.nixlore.dev>
+In-Reply-To: <190129@nixpkgs.nixlore.dev>
+References: <190129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190129#discussion_r1445478724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190129#issuecomment-1882015581
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/dotnet/sdk/stage0.nix b/pkgs/development/compilers/dotnet/sdk/stage0.nix
-> @@ -0,0 +1,104 @@
-> [...]
-> +        drv = builtins.unsafeDiscardOutputDependency pkg.drvPath;
-> +      in
-> +        writeShellScript "fetch-dotnet-sdk-deps" ''
-> +          set -euo pipefail
-> +          export PATH="${with pkgsBuildHost; lib.makeBinPath [ nix ]}":$PATH
-> +
-> +          # this needs > 16G
-> +          export TMPDIR=/var/tmp
+Result of `nixpkgs-review pr 190129` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-The common fetch-deps uses:
+  7 packages built:
 
-```
-        if [[ ''${TMPDIR:-} == /run/user/* ]]; then
-           # /run/user is usually a tmpfs in RAM, which may be too small
-           # to store all downloaded dotnet packages
-           unset TMPDIR
-        fi
-```
-
-I find that very hacky too.  I think I'd prefer if `fetch-deps` users just had to set TMPDIR to something large.
+- dotnet8Packages.aspnetcore
+- dotnet8Packages.runtime
+- dotnet8Packages.sdk
+- dotnet8Packages.sdk.artifacts
+- dotnet8Packages.sdk.packages
+- dotnet8Packages.vmr
+- nuget-to-nix
