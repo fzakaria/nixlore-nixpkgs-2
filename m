@@ -1,15 +1,23 @@
-From: "RasmusRendal" <RasmusRendal@users.noreply.github.com>
+From: "calacuda" <calacuda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vocabsieve: init at 0.11.0
-Date: Sun, 07 Jan 2024 16:45:35 +0000
-Message-ID: <257444.c1880109479@nixpkgs.nixlore.dev>
-In-Reply-To: <257444@nixpkgs.nixlore.dev>
-References: <257444@nixpkgs.nixlore.dev>
+Subject: Re: Package request: mojo
+Date: Tue, 09 Jan 2024 15:51:18 +0000
+Message-ID: <257274.c1883308331@nixpkgs.nixlore.dev>
+In-Reply-To: <257274@nixpkgs.nixlore.dev>
+References: <257274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257444#issuecomment-1880109479
-X-GitHub-Login: RasmusRendal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257274#issuecomment-1883308331
+X-GitHub-Login: calacuda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's missing the QT audio plugins, so it can't play the pronunciation clips. Feel free to steal some nix code from #279361
+Sorry for a late reply!
+
+> Unfortunately this is not enough because the repo does not include the SDK download.
+
+Oh, I hadn't realized that, whoops! 🥲
+
+> I would suggest creating a derivation for personal use outside nixpkgs until or if it becomes adoptable.
+
+Thanks for the advice, I'll try that! 😁
