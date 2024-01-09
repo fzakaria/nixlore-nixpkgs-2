@@ -1,15 +1,16 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "axelkar" <axelkar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frotz: 2.53 -> 2.54
-Date: Fri, 05 Jan 2024 14:33:52 +0000
-Message-ID: <169849.closed.1704465232@nixpkgs.nixlore.dev>
-In-Reply-To: <169849@nixpkgs.nixlore.dev>
-References: <169849@nixpkgs.nixlore.dev>
+Subject: Re: Android: SDK Tools is deprecated. Switch to cmdline-tools instead
+Date: Tue, 09 Jan 2024 17:19:39 +0000
+Message-ID: <169634.c1883471926@nixpkgs.nixlore.dev>
+In-Reply-To: <169634@nixpkgs.nixlore.dev>
+References: <169634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169849
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169634#issuecomment-1883471926
+X-GitHub-Login: axelkar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Is this still applicable? I can see references of `cmdline-tools` in `androidenv`.
+https://github.com/NixOS/nixpkgs/blob/f7be52b7fc55a487d406031cbd55218e69ea490e/doc/languages-frameworks/android.section.md?plain=1#L46-L49
