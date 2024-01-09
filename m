@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fetchYarnDeps doesn't support v2 (YAML) lockfiles
-Date: Tue, 09 Jan 2024 13:14:35 +0000
-Message-ID: <254369.c1883039647@nixpkgs.nixlore.dev>
-In-Reply-To: <254369@nixpkgs.nixlore.dev>
-References: <254369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] youtrack: 2022.3.65371 -> 2023.3.23390
+Date: Tue, 09 Jan 2024 18:45:36 +0000
+Message-ID: <254214.c1883595951@nixpkgs.nixlore.dev>
+In-Reply-To: <254214@nixpkgs.nixlore.dev>
+References: <254214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254369#issuecomment-1883039647
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254214#issuecomment-1883595951
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> i'm not entirely sure why we don't always just do that
-
-We need to use a format that's guaranteed to be stable across different versions of Yarn.
+Updated now to 2023.3
