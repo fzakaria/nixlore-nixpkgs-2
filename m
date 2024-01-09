@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: LunarVim
-Date: Mon, 06 Nov 2023 21:41:12 +0000
-Message-ID: <178488.closed.1699306872@nixpkgs.nixlore.dev>
-In-Reply-To: <178488@nixpkgs.nixlore.dev>
-References: <178488@nixpkgs.nixlore.dev>
+Subject: Re: Enable `config.strictDepsByDefault = true` by default
+Date: Tue, 09 Jan 2024 08:22:07 +0000
+Message-ID: <178468.c1882599508@nixpkgs.nixlore.dev>
+In-Reply-To: <178468@nixpkgs.nixlore.dev>
+References: <178468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/178488
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/178468#issuecomment-1882599508
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Ward because I need to learn this.
