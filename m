@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: add init.lua support to neovim
-Date: Wed, 27 Dec 2023 19:39:00 +0000
-Message-ID: <211998.closed.1703705940@nixpkgs.nixlore.dev>
-In-Reply-To: <211998@nixpkgs.nixlore.dev>
-References: <211998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] [RFC 140 2b] `pkgs/by-name`: Automated migration
+Date: Wed, 10 Jan 2024 22:29:25 +0000
+Message-ID: <211832.c1885844498@nixpkgs.nixlore.dev>
+In-Reply-To: <211832@nixpkgs.nixlore.dev>
+References: <211832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211998
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211832#issuecomment-1885844498
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/ci-will-soon-enforce-pkgs-by-name-for-new-packages/38098/1
