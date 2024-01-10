@@ -1,15 +1,20 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] newcomputermodern: init at 4.4
-Date: Wed, 10 Jan 2024 15:47:08 +0000
-Message-ID: <223417.c1885112198@nixpkgs.nixlore.dev>
-In-Reply-To: <223417@nixpkgs.nixlore.dev>
-References: <223417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/types: merge equal packages using `outPath` attribute
+Date: Wed, 10 Jan 2024 15:50:32 +0000
+Message-ID: <223064.c1885118515@nixpkgs.nixlore.dev>
+In-Reply-To: <223064@nixpkgs.nixlore.dev>
+References: <223064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223417#issuecomment-1885112198
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223064#issuecomment-1885118515
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Follow up in #280060
+Doesn't it already work this way out of the box?
+
+```nix
+nix-repl> { type = "derivation"; outPath = "hi"; foo = throw "foo"; } == { type = "derivation"; outPath = "hi"; bar = throw "bar"; } 
+true
+```
