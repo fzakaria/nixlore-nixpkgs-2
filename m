@@ -1,15 +1,15 @@
-From: "Ashvith10" <Ashvith10@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tau-helium: init at 1.5.8
-Date: Sat, 06 Jan 2024 13:00:38 +0000
-Message-ID: <251902.closed.1704546038@nixpkgs.nixlore.dev>
-In-Reply-To: <251902@nixpkgs.nixlore.dev>
-References: <251902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python3Packages.flet: fix out of the box experience
+Date: Wed, 10 Jan 2024 00:38:46 +0000
+Message-ID: <251877.c1884012032@nixpkgs.nixlore.dev>
+In-Reply-To: <251877@nixpkgs.nixlore.dev>
+References: <251877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251902
-X-GitHub-Login: Ashvith10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251877#issuecomment-1884012032
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Moved to #279936
