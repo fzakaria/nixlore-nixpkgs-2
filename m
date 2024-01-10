@@ -1,21 +1,17 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Spotify fails during start
-Date: Fri, 24 Nov 2023 08:13:00 +0000
-Message-ID: <137349.c1825290787@nixpkgs.nixlore.dev>
-In-Reply-To: <137349@nixpkgs.nixlore.dev>
-References: <137349@nixpkgs.nixlore.dev>
+Subject: Re: NixOS always imports all modules
+Date: Wed, 10 Jan 2024 23:36:49 +0000
+Message-ID: <137168.c1885927082@nixpkgs.nixlore.dev>
+In-Reply-To: <137168@nixpkgs.nixlore.dev>
+References: <137168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137349#issuecomment-1825290787
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137168#issuecomment-1885927082
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hello @kmein 👋
-> 
-> I tried to reproduce this issue, but failed to do so. Is this issue resolved by now? If so, would you be able to close this issue?
-> 
-> (I'm going through issues marked as stale to see what can be resolved. If this is still an issue then don't mind me).
+hi @roberth :wave:
 
-It is fixed for me in newer versions. I was previously experiencing the same issues but some update seems to have fixed it. +1 for closing this.
+until this issue is resolved what is my best course of action? specify a [baseModules](https://github.com/NixOS/nixpkgs/blob/46ec6ef07f11ffa2ef8d95cb7c9faadd35b917c9/nixos/lib/eval-config.nix#L22) argument to [eval-config.nix](https://github.com/NixOS/nixpkgs/blob/master/nixos/lib/eval-config.nix) which is a whittled down list of exactly what i need?
