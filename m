@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xpipe: init at 1.7.3
-Date: Tue, 09 Jan 2024 21:27:36 +0000
-Message-ID: <259855.merged.1704835656@nixpkgs.nixlore.dev>
-In-Reply-To: <259855@nixpkgs.nixlore.dev>
-References: <259855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lomiri.lomiri-thumbnailer: init at 3.0.2
+Date: Wed, 10 Jan 2024 01:59:04 +0000
+Message-ID: <259740.c1884070846@nixpkgs.nixlore.dev>
+In-Reply-To: <259740@nixpkgs.nixlore.dev>
+References: <259740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259855
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259740#issuecomment-1884070846
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ac2bea0b51a6aa55245b5311e8092e17c64e4be7.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3246
