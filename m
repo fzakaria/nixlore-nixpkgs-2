@@ -1,34 +1,17 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvdb: 10.0.1 -> 11.0.0
-Date: Sat, 06 Jan 2024 15:45:30 +0000
-Message-ID: <260786.r1807491662@nixpkgs.nixlore.dev>
-In-Reply-To: <260786@nixpkgs.nixlore.dev>
-References: <260786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lomiri.lomiri-sounds: init at 22.02
+Date: Wed, 10 Jan 2024 01:59:05 +0000
+Message-ID: <260947.c1884070853@nixpkgs.nixlore.dev>
+In-Reply-To: <260947@nixpkgs.nixlore.dev>
+References: <260947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260786#pullrequestreview-1807491662
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260947#issuecomment-1884070853
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Result of `nixpkgs-review pr 260786` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  12 packages built:
-
-- blender
-- blender-hip
-- openvdb
-- openvdb.dev
-- prusa-slicer
-- prusa-slicer.debug
-- super-slicer
-- super-slicer-beta
-- super-slicer-beta.debug
-- super-slicer-latest
-- super-slicer-latest.debug
-- super-slicer.debug
-
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3246
