@@ -1,32 +1,30 @@
-From: "nbdd0121" <nbdd0121@users.noreply.github.com>
+From: "hallowatcher" <hallowatcher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Remove end-of-life mongodb versions
-Date: Sat, 06 Jan 2024 17:55:56 +0000
-Message-ID: <195448.c1879768062@nixpkgs.nixlore.dev>
-In-Reply-To: <195448@nixpkgs.nixlore.dev>
-References: <195448@nixpkgs.nixlore.dev>
+Subject: Re: discord: krisp module doesn't load
+Date: Wed, 10 Jan 2024 10:06:24 +0000
+Message-ID: <195512.c1884544070@nixpkgs.nixlore.dev>
+In-Reply-To: <195512@nixpkgs.nixlore.dev>
+References: <195512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195448#issuecomment-1879768062
-X-GitHub-Login: nbdd0121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195512#issuecomment-1884544070
+X-GitHub-Login: hallowatcher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested Unifi Controller 7 and 8 with different MongoDB versions, and:
+I was also faced with this Krisp issue, as well as the issue where it's not possible to stream a window with audio on my NixOS system. For the audio problem, I saw there was a different build for discord, [discord-screenaudio](https://github.com/maltejur/discord-screenaudio). And for the Krisp problem, I found this thread with the python script solution.
 
-For Unifi 7:
-* Officially it supports up to MongoDB 4.4
-* It works with MongoDB 5, but not 6 or 7.
-* The limitation seems to be a very old MongoDB driver
-* There's a protocol change in MongoDB 6, so it'll not work with this old driver
-* MongoDB 5 doesn't have protocol change from 4, so it still work.
+However, I found no nice way of combining the two, until I read through the discord-screenaudio alternatives and found
+[Vesktop](https://github.com/Vencord/Vesktop). I also saw that it was already part of nixpkgs [here](https://mynixos.com/nixpkgs/package/vesktop).
 
-For Unifi 8:
-* Officially it still supports only up to MongoDB 4.4
-* It works with MongoDB 5, 6 and 7
-* They have updated their protocol driver to a 2022 version.
-* This driver is compatible with MongoDB 6, 7, 8
+So my solution to both problems was:
 
-This means that it should be possible for us to remove MongoDB 4.4. We probably also want to remove unifiLTS, unifi5, unifi6 as well.
+```
+{
+  home.packages = with pkgs; [ vesktop ];
+}
+```
 
-Disclaimer: When I say "it works", it means that I tested basic functionalities, I can't guarantee full compatibility.
+Now I can stream with audio, and Krisp is working nicely :) Keep in mind this might be against TOS, but Discord is not likely to ban you (read the disclaimers).
+
+Edit 03.07.2024: Krisp doesn't work anymore on vesktop
