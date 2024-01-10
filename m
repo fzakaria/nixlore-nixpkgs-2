@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "katyo" <katyo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphicsmagick: 1.3.39 -> 1.3.42
-Date: Fri, 05 Jan 2024 22:32:13 +0000
-Message-ID: <218163.merged.1704493933@nixpkgs.nixlore.dev>
-In-Reply-To: <218163@nixpkgs.nixlore.dev>
-References: <218163@nixpkgs.nixlore.dev>
+Subject: Re: photoprism: thinks assests location is read-only filesystem
+Date: Wed, 10 Jan 2024 11:48:24 +0000
+Message-ID: <218061.c1884700388@nixpkgs.nixlore.dev>
+In-Reply-To: <218061@nixpkgs.nixlore.dev>
+References: <218061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218163
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218061#issuecomment-1884700388
+X-GitHub-Login: katyo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 92023f209ae744f2d1cd69f535dfc70ad5a041cf.
+Is there any way to run cli?
+For example something like the following:
+```
+photoprism faces reset
+```
