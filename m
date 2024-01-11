@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.jinja2: build offline documentation in separate derivation
-Date: Thu, 07 Dec 2023 05:38:44 +0000
-Message-ID: <229569.merged.1701927524@nixpkgs.nixlore.dev>
-In-Reply-To: <229569@nixpkgs.nixlore.dev>
-References: <229569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcl_2_6_13_pre: 2.6.13pre124 -> 2.6.14
+Date: Thu, 11 Jan 2024 07:41:51 +0000
+Message-ID: <229641.closed.1704958911@nixpkgs.nixlore.dev>
+In-Reply-To: <229641@nixpkgs.nixlore.dev>
+References: <229641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229569
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229641
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 6201454d9549efead1b1b3939383696211c9a371.
+Closed without merging.
