@@ -1,28 +1,29 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/krb5: cleanup, fix and RFC42-ify
-Date: Thu, 11 Jan 2024 15:40:31 +0000
-Message-ID: <243169.rc1449046762@nixpkgs.nixlore.dev>
-In-Reply-To: <243169.rc1446668118@nixpkgs.nixlore.dev>
-References: <243169@nixpkgs.nixlore.dev> <243169.rc1446668118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] bitw: init at unstable-2023-04-08
+Date: Thu, 11 Jan 2024 16:48:14 +0000
+Message-ID: <243544.rc1449135079@nixpkgs.nixlore.dev>
+In-Reply-To: <243544.patch.96501ff13977@nixpkgs.nixlore.dev>
+References: <243544@nixpkgs.nixlore.dev> <243544.patch.96501ff13977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243169#discussion_r1449046762
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243544#discussion_r1449135079
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/krb5/default.nix b/nixos/modules/security/krb5/default.nix
-> @@ -0,0 +1,90 @@
+> diff --git a/pkgs/tools/security/bitw/default.nix b/pkgs/tools/security/bitw/default.nix
+> @@ -0,0 +1,25 @@
 > [...]
-> +      systemPackages = [ cfg.package ];
-> +      etc."krb5.conf".source = format.generate "krb5.conf" cfg.settings;
-> +    };
 > +  };
 > +
-> +  meta.maintainers = builtins.attrValues {
-> +    inherit (lib.maintainers) dblsaiko h7x4;
-> +  };
+> +  passthru.tests = [ nixosTests.vaultwarden ];
+> +  meta = with lib; {
+> +    homepage = "https://github.com/mvdan/bitw";
+> +    description = "Bitwarden client implementing the freedesktop secrets API";
+> +    license = licenses.bsd3;
+> +    maintainers = with maintainers; [ lheckemann ma27 hexa raitobezarius ];
 
-Until we pin down a clear and rigid style guide I believe allowing people to experiment is rather valuable. Different ecosystems in nixpkgs have (or at least used to have) differing styles after all.
-I'll raise at times a brow during review, but in this case the improved LSP support is rather nice.
+I signed up for this when I was actively considering to switch to bitwarden anyways soonish. Recently I decided against switching my entire setup for it, so I won't have a use for this software.
+
+Hence, I don't think it makes sense to keep me listed here.
