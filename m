@@ -1,33 +1,23 @@
-From: "pnelson" <pnelson@users.noreply.github.com>
+From: "bzizou" <bzizou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nextDNS activate
-Date: Mon, 08 Jan 2024 03:59:19 +0000
-Message-ID: <225634.c1880353935@nixpkgs.nixlore.dev>
-In-Reply-To: <225634@nixpkgs.nixlore.dev>
-References: <225634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] astrometry.net: init at 0.94
+Date: Thu, 11 Jan 2024 16:46:29 +0000
+Message-ID: <225856.rc1449133114@nixpkgs.nixlore.dev>
+In-Reply-To: <225856.rc1245894947@nixpkgs.nixlore.dev>
+References: <225856@nixpkgs.nixlore.dev> <225856.rc1245894947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225634#issuecomment-1880353935
-X-GitHub-Login: pnelson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225856#discussion_r1449133114
+X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Things changed some time ago and since I was busy I just followed the NextDNS "Setup Guide" instructions to go through `systemd-resolved` instead of the CLI which was at one time the recommended setup and what lead to the current implementation of `services.nextdns`.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -266,6 +266,8 @@ with pkgs;
+>  
+>    astrolog = callPackage ../applications/science/astronomy/astrolog { };
+>  
+> +  astrometry.net = callPackage ../applications/science/astronomy/astrometry.net { };
 
-Here's what I use now, instead of `services.nextdns`:
-
-```nix
-  services.resolved = {
-    enable = true;
-    extraConfig = ''
-      [Resolve]
-      DNS=45.90.28.0#xxxxxx.dns.nextdns.io
-      DNS=2a07:a8c0::#xxxxxx.dns.nextdns.io
-      DNS=45.90.30.0#xxxxxx.dns.nextdns.io
-      DNS=2a07:a8c1::#xxxxxx.dns.nextdns.io
-      DNSOverTLS=yes
-    '';
-  };
-```
-
-NextDNS now recommends (blue badge) using `systemd-resolved` under the setup guide for Linux so maybe we could simplify this by simply taking a profile identifier to configure as above.
+Done!
+Aslo moved to pkgs/by-name and using finalAttrs
