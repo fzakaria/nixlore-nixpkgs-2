@@ -1,8 +1,8 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] freeplane: 1.9.14 -> 1.11.4
-Date: Thu, 11 Jan 2024 23:40:57 +0000
-Message-ID: <244937.closed.1705016457@nixpkgs.nixlore.dev>
+Date: Thu, 11 Jan 2024 23:41:19 +0000
+Message-ID: <244937.merged.1705016479@nixpkgs.nixlore.dev>
 In-Reply-To: <244937@nixpkgs.nixlore.dev>
 References: <244937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as c2805bddc16492a516e2bc0c875adf1217d67164.
