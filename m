@@ -1,17 +1,18 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Zahrun" <Zahrun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lomiri.lomiri-sounds: init at 22.02
-Date: Wed, 10 Jan 2024 01:59:05 +0000
-Message-ID: <260947.c1884070853@nixpkgs.nixlore.dev>
-In-Reply-To: <260947@nixpkgs.nixlore.dev>
-References: <260947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] onnxruntime: add CUDA support
+Date: Thu, 11 Jan 2024 09:46:51 +0000
+Message-ID: <260745.rc1448575764@nixpkgs.nixlore.dev>
+In-Reply-To: <260745@nixpkgs.nixlore.dev>
+References: <260745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260947#issuecomment-1884070853
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260745#discussion_r1448575764
+X-GitHub-Login: Zahrun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3246
+If we let cudaSupport be an option to onnxruntime, will the user who wants to use onnxruntime-gpu need to compile the whole thing or a compiled version will exist in hydra?
+If the answer is the former, considering the ressources needed to compile, to have a separated top-level onnxruntime-gpu item would be preferable.
