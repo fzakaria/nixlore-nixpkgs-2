@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/krb5: cleanup, fix and RFC42-ify
-Date: Thu, 11 Jan 2024 09:28:05 +0000
-Message-ID: <243169.rc1448551624@nixpkgs.nixlore.dev>
+Date: Thu, 11 Jan 2024 15:40:31 +0000
+Message-ID: <243169.rc1449046762@nixpkgs.nixlore.dev>
 In-Reply-To: <243169.rc1446668118@nixpkgs.nixlore.dev>
 References: <243169@nixpkgs.nixlore.dev> <243169.rc1446668118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243169#discussion_r1448551624
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243169#discussion_r1449046762
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +    inherit (lib.maintainers) dblsaiko h7x4;
 > +  };
 
-The syntax you used is way bigger and complex then the simple with lib which is very commonly used. I bet many people do not understand it immediately.
+Until we pin down a clear and rigid style guide I believe allowing people to experiment is rather valuable. Different ecosystems in nixpkgs have (or at least used to have) differing styles after all.
+I'll raise at times a brow during review, but in this case the improved LSP support is rather nice.
