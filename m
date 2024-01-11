@@ -1,12 +1,12 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] onnxruntime: add CUDA support
-Date: Thu, 11 Jan 2024 17:42:49 +0000
-Message-ID: <260745.rc1449200766@nixpkgs.nixlore.dev>
+Date: Thu, 11 Jan 2024 17:44:38 +0000
+Message-ID: <260745.rc1449203406@nixpkgs.nixlore.dev>
 In-Reply-To: <260745.patch.5902d04c3890@nixpkgs.nixlore.dev>
 References: <260745@nixpkgs.nixlore.dev> <260745.patch.5902d04c3890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260745#discussion_r1449200766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260745#discussion_r1449203406
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,7 +19,8 @@ Content-Transfer-Encoding: 8bit
 >      "-Donnxruntime_ENABLE_PYTHON=ON"
 > +  ] ++ lib.optionals cudaSupport [
 > +    "-DFETCHCONTENT_SOURCE_DIR_CUTLASS=${cutlass}"
-> +    "-Donnxruntime_USE_CUDA=ON"
-> +    "-Donnxruntime_USE_NCCL=ON"
 
-Better pass the unconditional `(lib.cmakeBool "USE_CUDA" cudaSupport)` (same for nccl) outside `optionals`, so that `OFF` is also explicit when it's `OFF`
+Does their `FetchContent_MakeDeclare` include `FIND_PACKAGE_ARGS`? If not, it's probably a good idea to contact upstream and ask them to
+
+
+Meantime you could also try https://cmake.org/cmake/help/latest/module/FetchContent.html#variable:FETCHCONTENT_TRY_FIND_PACKAGE_MODE
