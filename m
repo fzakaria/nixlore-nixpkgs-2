@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] watchexec: 1.23.0 -> 1.25.0
-Date: Sat, 06 Jan 2024 12:49:08 +0000
-Message-ID: <234341.merged.1704545348@nixpkgs.nixlore.dev>
-In-Reply-To: <234341@nixpkgs.nixlore.dev>
-References: <234341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbus: rename "enableSystemd" to "withSystemd"
+Date: Thu, 11 Jan 2024 03:43:01 +0000
+Message-ID: <234463.c1886176053@nixpkgs.nixlore.dev>
+In-Reply-To: <234463@nixpkgs.nixlore.dev>
+References: <234463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234341
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234463#issuecomment-1886176053
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 13b484b5e37df3d3c1033e268c5933a2969e1e92.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/pre-rfc-standardization-of-feature-parameters/38104/1
