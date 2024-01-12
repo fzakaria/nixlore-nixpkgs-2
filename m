@@ -1,33 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/krb5: cleanup, fix and RFC42-ify
-Date: Thu, 11 Jan 2024 17:02:24 +0000
-Message-ID: <243169.rc1449151888@nixpkgs.nixlore.dev>
-In-Reply-To: <243169.rc1446668118@nixpkgs.nixlore.dev>
-References: <243169@nixpkgs.nixlore.dev> <243169.rc1446668118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] bitw: init at unstable-2023-04-08
+Date: Fri, 12 Jan 2024 16:47:47 +0000
+Message-ID: <243544.rc1450695430@nixpkgs.nixlore.dev>
+In-Reply-To: <243544.rc1449135079@nixpkgs.nixlore.dev>
+References: <243544@nixpkgs.nixlore.dev> <243544.rc1449135079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243169#discussion_r1449151888
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243544#discussion_r1450695430
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/krb5/default.nix b/nixos/modules/security/krb5/default.nix
-> @@ -0,0 +1,90 @@
+> diff --git a/pkgs/tools/security/bitw/default.nix b/pkgs/tools/security/bitw/default.nix
+> @@ -0,0 +1,25 @@
 > [...]
-> +      systemPackages = [ cfg.package ];
-> +      etc."krb5.conf".source = format.generate "krb5.conf" cfg.settings;
-> +    };
 > +  };
 > +
-> +  meta.maintainers = builtins.attrValues {
-> +    inherit (lib.maintainers) dblsaiko h7x4;
-> +  };
+> +  passthru.tests = [ nixosTests.vaultwarden ];
+> +  meta = with lib; {
+> +    homepage = "https://github.com/mvdan/bitw";
+> +    description = "Bitwarden client implementing the freedesktop secrets API";
+> +    license = licenses.bsd3;
+> +    maintainers = with maintainers; [ lheckemann ma27 hexa raitobezarius ];
 
-> RFC110 when
-
-Even if that lands, we cannot use it right away in nixpkgs and backporting language features to older releases does not really conform with semver.
-
----
-
-IMO I think we should prioritize human readable code over machine readable one especially for complex code unless there are major downsides like significant performance costs.
+The very short summary is passage/age-plugin-yubikey. But... it's complicated and I wouldn't recommend that as a bit/vaultwarden replacement. Anyways, we're getting off-topic here. If you're curious, feel free to ping me :D
