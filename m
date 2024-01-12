@@ -1,29 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "bgamari" <bgamari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/monado: init
-Date: Fri, 12 Jan 2024 10:30:31 +0000
-Message-ID: <245005.rc1450206812@nixpkgs.nixlore.dev>
-In-Reply-To: <245005.rc1438316120@nixpkgs.nixlore.dev>
-References: <245005@nixpkgs.nixlore.dev> <245005.rc1438316120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/hedgedoc: refactor to reduce option count
+Date: Fri, 12 Jan 2024 21:21:26 +0000
+Message-ID: <244941.c1889965245@nixpkgs.nixlore.dev>
+In-Reply-To: <244941@nixpkgs.nixlore.dev>
+References: <244941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245005#discussion_r1450206812
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244941#issuecomment-1889965245
+X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/monado.nix b/nixos/modules/services/hardware/monado.nix
-> @@ -0,0 +1,93 @@
-> [...]
-> +          XRT_COMPOSITOR_LOG = mkDefault "debug";
-> +          XRT_PRINT_OPTIONS = mkDefault "on";
-> +          IPC_EXIT_ON_DISCONNECT = mkDefault "off";
-> +        };
-> +
-> +        serviceConfig = {
-> +          ExecStart = "${config.security.wrapperDir}/monado-service";
-> +          Restart = "no";
-
-Okay I could reproduce this issue!
-
-It happens when Monado fails to start, while an OpenXR app tries to connect to the socket. I remember that there was some option for this in `systemd.socket` to prevent socket messages from rapidly issuing start requests
+Strangely I now seem unable to reproduce as well after having upgraded to the current state of `nixos-23.11` as of today.
