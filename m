@@ -1,17 +1,17 @@
-From: "hellwolf" <hellwolf@users.noreply.github.com>
+From: "vegaelle" <vegaelle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: insync: sync does not work due to problem regarding /etc/mtab
-Date: Sun, 07 Jan 2024 18:11:50 +0000
-Message-ID: <258359.c1880130575@nixpkgs.nixlore.dev>
-In-Reply-To: <258359@nixpkgs.nixlore.dev>
-References: <258359@nixpkgs.nixlore.dev>
+Subject: Re: pyside6: does not include pyside6-uic
+Date: Fri, 12 Jan 2024 16:40:19 +0000
+Message-ID: <258437.c1889622581@nixpkgs.nixlore.dev>
+In-Reply-To: <258437@nixpkgs.nixlore.dev>
+References: <258437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258359#issuecomment-1880130575
-X-GitHub-Login: hellwolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258437#issuecomment-1889622581
+X-GitHub-Login: vegaelle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I fixed it, if anyone wants to give it a try before I merge it to unstable and backport to 23.11: https://github.com/NixOS/nixpkgs/pull/279426
+Hi. I’m seeing the same issue, `pyside6` isn’t shipped with any binary that normally comes with the `PySide6` python package (when installed via `pip`). And of course, when installed via `pip`, those binaries aren’t working under NixOS.
 
-Also, a thumbs-up to the pull request would be helpful to make the process faster!
+However, `PySide6-Essentials` isn’t present in `nixpkgs`, so how did you actually manage to get these binaries running under NixOS?
