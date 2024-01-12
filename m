@@ -1,30 +1,19 @@
-From: "bzizou" <bzizou@users.noreply.github.com>
+From: "averyvigolo" <averyvigolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libusbp: init at 1.3.0 AND pololu-tic: init at 1.8.1
-Date: Thu, 11 Jan 2024 16:45:50 +0000
-Message-ID: <224796.rc1449132333@nixpkgs.nixlore.dev>
-In-Reply-To: <224796.rc1364561837@nixpkgs.nixlore.dev>
-References: <224796@nixpkgs.nixlore.dev> <224796.rc1364561837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] pihole: init at various
+Date: Fri, 12 Jan 2024 10:46:59 +0000
+Message-ID: <224881.c1888862801@nixpkgs.nixlore.dev>
+In-Reply-To: <224881@nixpkgs.nixlore.dev>
+References: <224881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224796#discussion_r1449132333
-X-GitHub-Login: bzizou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224881#issuecomment-1888862801
+X-GitHub-Login: averyvigolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libusbp/default.nix b/pkgs/development/libraries/libusbp/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +, stdenv
-> +, fetchFromGitHub
-> +, udev
-> +, cmake
-> +, pkg-config
-> +}:
-> +
-> +stdenv.mkDerivation rec {
+Docs should build now since the dnsmasq PR was merged.
 
-All done:
-- using pkgs/by-name
-- added the stepper motor package "pololu-tic" as a separate commit
-- using finalAttrs
+I attempted a NixOS test, but the service startup currently performs network requests regardless of configuration. Naturally those fail due to the test sandboxing.
+
+I'll look at patching that behaviour out and implementing a test after this PR.
