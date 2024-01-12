@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: electrum wayland foreign distro broken
-Date: Sun, 07 Jan 2024 00:24:25 +0000
-Message-ID: <220260.closed.1704587065@nixpkgs.nixlore.dev>
-In-Reply-To: <220260@nixpkgs.nixlore.dev>
-References: <220260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_*.clangUseLLVM: add libunwind to lib search path (#201591)
+Date: Fri, 12 Jan 2024 19:23:42 +0000
+Message-ID: <220520.c1889831894@nixpkgs.nixlore.dev>
+In-Reply-To: <220520@nixpkgs.nixlore.dev>
+References: <220520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220260
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220520#issuecomment-1889831894
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Apologies for the delay, @SharzyL can you rebase for the conflicts and after that we go for the merge IMHO.
