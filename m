@@ -1,15 +1,15 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "jerrita" <jerrita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] icloudpd: init at 1.15.1
-Date: Sun, 07 Jan 2024 23:02:02 +0000
-Message-ID: <246307.r1807897213@nixpkgs.nixlore.dev>
-In-Reply-To: <246307@nixpkgs.nixlore.dev>
-References: <246307@nixpkgs.nixlore.dev>
+Subject: Re: Package request: miniupnpd-nftables
+Date: Fri, 12 Jan 2024 13:37:57 +0000
+Message-ID: <246345.c1889230117@nixpkgs.nixlore.dev>
+In-Reply-To: <246345@nixpkgs.nixlore.dev>
+References: <246345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246307#pullrequestreview-1807897213
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246345#issuecomment-1889230117
+X-GitHub-Login: jerrita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Maybe add an option for `upnp_table_name` will be better?
