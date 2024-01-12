@@ -1,15 +1,15 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ttaenc: init at 3.4.1
-Date: Sun, 31 Dec 2023 13:20:57 +0000
-Message-ID: <238757.c1872947629@nixpkgs.nixlore.dev>
-In-Reply-To: <238757@nixpkgs.nixlore.dev>
-References: <238757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miniupnpd-nftables: init at 2.3.3
+Date: Fri, 12 Jan 2024 19:17:33 +0000
+Message-ID: <239028.merged.1705087053@nixpkgs.nixlore.dev>
+In-Reply-To: <239028@nixpkgs.nixlore.dev>
+References: <239028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238757#issuecomment-1872947629
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239028
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-oh and you should add `badPlatforms = lib.platforms.darwin;` or `broken = stdenv.isDarwin;` to meta depending on if the package has darwin support but is broken or if it is unsupported and thus a bad platform.
+Merged into master as 08d0afbbdf91192d8753bca6c0f492bd58070400.
