@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cppunit: enabling tests in libdnf leads to "Undefined symbols for architecture x86_64"
-Date: Tue, 05 Dec 2023 16:55:59 +0000
-Message-ID: <107428.closed.1701795359@nixpkgs.nixlore.dev>
-In-Reply-To: <107428@nixpkgs.nixlore.dev>
-References: <107428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnutar: make reproducible by default
+Date: Fri, 12 Jan 2024 19:22:13 +0000
+Message-ID: <107251.c1889830128@nixpkgs.nixlore.dev>
+In-Reply-To: <107251@nixpkgs.nixlore.dev>
+References: <107251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107428
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107251#issuecomment-1889830128
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@drupol can I let you adopt this PR?
