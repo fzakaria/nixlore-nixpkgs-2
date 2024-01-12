@@ -1,8 +1,8 @@
 From: "emilioziniades" <emilioziniades@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package request: cooklang-chef
-Date: Fri, 12 Jan 2024 21:26:02 +0000
-Message-ID: <260025.closed.1705094762@nixpkgs.nixlore.dev>
+Date: Fri, 12 Jan 2024 21:37:10 +0000
+Message-ID: <260025.closed.1705095430@nixpkgs.nixlore.dev>
 In-Reply-To: <260025@nixpkgs.nixlore.dev>
 References: <260025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed as not planned.
