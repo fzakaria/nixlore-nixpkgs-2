@@ -1,13 +1,13 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] onnxruntime: add CUDA support
-Date: Fri, 12 Jan 2024 12:06:36 +0000
-Message-ID: <260745.rc1450345644@nixpkgs.nixlore.dev>
-In-Reply-To: <260745.rc1449208545@nixpkgs.nixlore.dev>
-References: <260745@nixpkgs.nixlore.dev> <260745.rc1449208545@nixpkgs.nixlore.dev>
+Date: Fri, 12 Jan 2024 16:27:45 +0000
+Message-ID: <260745.rc1450674659@nixpkgs.nixlore.dev>
+In-Reply-To: <260745.rc1449195665@nixpkgs.nixlore.dev>
+References: <260745@nixpkgs.nixlore.dev> <260745.rc1449195665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260745#discussion_r1450345644
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260745#discussion_r1450674659
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -18,8 +18,5 @@ Content-Transfer-Encoding: 8bit
 >  , protobuf3_21
 >  , pythonSupport ? true
 > +, cudaSupport
-> +, cudaPackages
-> +, cudaCapabilities ? cudaPackages.cudaFlags.cudaCapabilities
 
-I'd just drop the `cudaCapabilities` argument.
-One more reason is that we're actually considering about extending the nvcc'c setup hooks to set the relevant variables (like `CMAKE_CUDA_ARCHITECTURES`) automatically
+I thought it was `enableCuda ? config.cudaSupport`
