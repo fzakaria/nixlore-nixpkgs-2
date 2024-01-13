@@ -1,13 +1,13 @@
-From: "chvp" <chvp@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] xrdp: add support for audio
-Date: Sat, 13 Jan 2024 11:54:39 +0000
-Message-ID: <247256.rc1451472218@nixpkgs.nixlore.dev>
+Date: Sat, 13 Jan 2024 11:58:23 +0000
+Message-ID: <247256.rc1451473576@nixpkgs.nixlore.dev>
 In-Reply-To: <247256.rc1444284057@nixpkgs.nixlore.dev>
 References: <247256@nixpkgs.nixlore.dev> <247256.rc1444284057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247256#discussion_r1451472218
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247256#discussion_r1451473576
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +      environment.etc."xrdp".source = "${confDir}/*";
 
-Did you get that with #278541 applied? If so, I can look into where else in the xrdp code it is referenced.
+No. No patch yet.
