@@ -1,19 +1,29 @@
-From: "wusticality" <wusticality@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] jetbrains: add plugin support
-Date: Wed, 10 Jan 2024 18:23:10 +0000
-Message-ID: <223593.c1885390393@nixpkgs.nixlore.dev>
-In-Reply-To: <223593@nixpkgs.nixlore.dev>
-References: <223593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libaal: 1.0.6 -> 1.0.7
+Date: Sat, 13 Jan 2024 22:34:49 +0000
+Message-ID: <223578.rc1451615766@nixpkgs.nixlore.dev>
+In-Reply-To: <223578.patch.35ee9a5b5beb@nixpkgs.nixlore.dev>
+References: <223578@nixpkgs.nixlore.dev> <223578.patch.35ee9a5b5beb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223593#issuecomment-1885390393
-X-GitHub-Login: wusticality
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223578#discussion_r1451615766
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ```nix
-> (jetbrains.plugins.addPlugins jetbrains.clion [ "github-copilot" ])
-> ```
+> diff --git a/pkgs/development/libraries/libaal/default.nix b/pkgs/development/libraries/libaal/default.nix
+> @@ -1,16 +1,14 @@
+> [...]
+> -  version = "1.0.6";
+> +  version = "1.0.7";
+>    pname = "libaal";
+>  
+>    src = fetchurl {
+>      url = "mirror://sourceforge/reiser4/${pname}-${version}.tar.gz";
+> -    sha256 = "176f2sns6iyxv3h9zyirdinjwi05gdak48zqarhib2s38rvm98di";
+> +    sha256 = "sha256-fIVohp2PVCaNaQRVJ4zfW8mukiiqM3BgF8Vwu9qrmJE=";
 
-This for this, much appreciated. :)
+```suggestion
+    hash = "sha256-fIVohp2PVCaNaQRVJ4zfW8mukiiqM3BgF8Vwu9qrmJE=";
+```
