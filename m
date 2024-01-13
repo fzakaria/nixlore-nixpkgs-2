@@ -1,12 +1,12 @@
 From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lib.extendMkDerivation: init
-Date: Sat, 13 Jan 2024 06:26:12 +0000
-Message-ID: <234651.rc1451287734@nixpkgs.nixlore.dev>
-In-Reply-To: <234651.rc1443686004@nixpkgs.nixlore.dev>
-References: <234651@nixpkgs.nixlore.dev> <234651.rc1443686004@nixpkgs.nixlore.dev>
+Date: Sat, 13 Jan 2024 07:53:39 +0000
+Message-ID: <234651.rc1451378897@nixpkgs.nixlore.dev>
+In-Reply-To: <234651.rc1443689141@nixpkgs.nixlore.dev>
+References: <234651@nixpkgs.nixlore.dev> <234651.rc1443689141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234651#discussion_r1451287734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234651#discussion_r1451378897
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,19 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/doc/build-helpers/fixed-point-arguments.chapter.md b/doc/build-helpers/fixed-point-arguments.chapter.md
 > @@ -0,0 +1,89 @@
 > [...]
-> +As mentioned in the beginning of this part, `stdenv.mkDerivation` could alternatively accept a fixed-point function. The input of such function, typically named `finalAttrs`, is expected to be the final state of the attribute set.
-> +A build helper like this is said to accept **fixed-point arguments**.
+> +    ;
+> +})
+> +```
+> +:::
 > +
-> +As [`stdenv.mkDerivation`'s support of fixed-point arguments](#mkderivation-recursive-attributes) was first included in the Nixpkgs release 22.05, `mkDerivation`-style build helpers don't always come with such support yet.
+> +Should there be a need to modify the result derivation, `lib.customisation.extendMkDerivationModified` additionally takes a derivation modification function as the first argument. See the definition of `buildPythonModule`/`buildPythonApplication` in `pkgs/development/interpreters/python/mk-python-derivation.nix` for practical use cases.
 > +
-> +## Defining a build helper with `lib.extendMkDerivation` {#sec-build-helper-extendMkDerivation}
-> +
-> +The Nixpkgs library function [`lib.customisation.extendMkDerivation`](#function-library-lib.customisation.extendMkDerivation) can be used to define a build helper supporting fixed-point arguments from an existing one with such support. It can also bring fixed-point argument support to existing builders as a wrapper around the original definition.
+> +Extending a build helper with `lib.extendMkDerivation` is different from extending the fixed-point arguments with `lib.extend` or [`<pkg>.overrideAttrs`](#sec-pkg-overrideAttrs), as the implementation can choose *not* to pass some input arguments (e.g. `impassablePredicate`) down the base build helper instead of having to pass everything like a conventional [override](#chap-overrides).
 
-`lib.extendMkDerivation` doesn't take a conventional build helper and modify it. We modify the Nix expression that defines the build helper to make it support fixed-point arguments.
+I'm trying to express that:
+1. `finalAttrs` is not the fixed point of the "unfixed arguments" (`finalAttrs: { ... }`) taken by the resulting build helper, but the plain arguments to pass to the underlying `mkDerivation`.
+2. Unlike an overlay, the "implementation" (`impl`) could choose *not* to pass certain attributes.
 
-However, we don't need to implement from scratch the logic to consume `finalAttrs: { ... }` as `stdenv.mkDerivation` does, nor do we need to pass all the arguments to the base build helper and ship the build-helper-specific implementation (as an overlay) through `.overrideAttrs` (what #194475 is doing). Instead, we pass the base build helper and an overlay-like implementation to `lib.extendMkDerivation`, and it will return the build helper we want.
+The following image contains some data diagrams. The two diagrams in the bottom half of the image represent the data flow for "package overlays passing to nested `<pkg>.overrideAttrs`" and "implementations passing to nested `lib.extendMkDerivation`. Sorry for the ugly handwriting.
+
+![IMG_20240113_153839_858.jpg](https://github.com/NixOS/nixpkgs/assets/44064051/81b05313-e00d-4fe4-8fbc-808c23c94244)
