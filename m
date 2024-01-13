@@ -1,15 +1,19 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libunwind: 1.6.2 -> 1.7.2
-Date: Thu, 11 Jan 2024 19:02:22 +0000
-Message-ID: <253133.merged.1704999742@nixpkgs.nixlore.dev>
-In-Reply-To: <253133@nixpkgs.nixlore.dev>
-References: <253133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plugdata: init at 0.8.0
+Date: Sat, 13 Jan 2024 22:15:36 +0000
+Message-ID: <253056.c1890781486@nixpkgs.nixlore.dev>
+In-Reply-To: <253056@nixpkgs.nixlore.dev>
+References: <253056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253056#issuecomment-1890781486
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 43d0e3ff336309ccc7d6f8eac0b5e4c5b885b78b.
+Result of `nixpkgs-review pr 253056` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- plugdata
