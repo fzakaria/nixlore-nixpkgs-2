@@ -1,15 +1,17 @@
-From: "jtbx" <jtbx@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] halloy: 2023.4 -> unstable-2023-09-21
-Date: Fri, 12 Jan 2024 21:59:05 +0000
-Message-ID: <257895.closed.1705096745@nixpkgs.nixlore.dev>
-In-Reply-To: <257895@nixpkgs.nixlore.dev>
-References: <257895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/tachidesk-server: init at 0.7.0
+Date: Sat, 13 Jan 2024 14:58:45 +0000
+Message-ID: <257733.c1890480225@nixpkgs.nixlore.dev>
+In-Reply-To: <257733@nixpkgs.nixlore.dev>
+References: <257733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257895
-X-GitHub-Login: jtbx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257733#issuecomment-1890480225
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1379
