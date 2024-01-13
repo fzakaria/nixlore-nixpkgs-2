@@ -1,15 +1,17 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] identity: 0.5.0 -> 0.6.0 + refactor
-Date: Fri, 12 Jan 2024 21:31:09 +0000
-Message-ID: <256648.merged.1705095069@nixpkgs.nixlore.dev>
-In-Reply-To: <256648@nixpkgs.nixlore.dev>
-References: <256648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lib/make-squashfs.nix: allow disabling compression
+Date: Sat, 13 Jan 2024 18:58:12 +0000
+Message-ID: <256709.c1890712253@nixpkgs.nixlore.dev>
+In-Reply-To: <256709@nixpkgs.nixlore.dev>
+References: <256709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256648
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256709#issuecomment-1890712253
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e2fe90b67468d733694ac558c87139e3512960c.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1381
