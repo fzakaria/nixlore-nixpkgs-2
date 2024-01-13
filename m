@@ -1,13 +1,13 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/libretranslate: init
-Date: Thu, 04 Jan 2024 00:19:18 +0000
-Message-ID: <243050.rc1441141202@nixpkgs.nixlore.dev>
-In-Reply-To: <243050.patch.cbec672b38a4@nixpkgs.nixlore.dev>
-References: <243050@nixpkgs.nixlore.dev> <243050.patch.cbec672b38a4@nixpkgs.nixlore.dev>
+Date: Sat, 13 Jan 2024 10:20:04 +0000
+Message-ID: <243050.rc1451437346@nixpkgs.nixlore.dev>
+In-Reply-To: <243050.rc1441128340@nixpkgs.nixlore.dev>
+References: <243050@nixpkgs.nixlore.dev> <243050.rc1441128340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243050#discussion_r1441141202
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243050#discussion_r1451437346
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,23 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/web-apps/libretranslate.nix b/nixos/modules/services/web-apps/libretranslate.nix
 > @@ -0,0 +1,197 @@
 > [...]
-> +        example = true;
-> +        description = lib.mdDoc "Enable API keys database.";
-> +      };
-> +      disableWebUI = lib.mkOption {
-> +        type = lib.types.bool;
-> +        default = false;
-> +        example = true;
-> +        description = lib.mdDoc "Disable web ui.";
+> +      }
+> +      (lib.mkIf (cfg.dataDir == "/var/lib/libretranslate") {
+> +        StateDirectory = "libretranslate";
+> +        StateDirectoryMode = "0750";
+> +      })
+> +      (lib.mkIf (cfg.dataDir != "/var/lib/libretranslate") {
+> +        ReadWritePaths = cfg.dataDir;
+> +      })];
 
-suggestion: just for consistency sake with so many other `enableXYZ`/`disableXYZ` options in nixpkgs.
-
-```suggestion
-        description = lib.mdDoc "Whether to enable the API keys database.";
-      };
-      disableWebUI = lib.mkOption {
-        type = lib.types.bool;
-        default = false;
-        example = true;
-        description = lib.mdDoc "Whether to disable the Web UI.";
-```
+No, models for translation are downloaded to this folder.
