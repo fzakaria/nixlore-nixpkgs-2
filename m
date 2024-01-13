@@ -1,13 +1,13 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] xrdp: add support for audio
-Date: Sat, 13 Jan 2024 11:58:23 +0000
-Message-ID: <247256.rc1451473576@nixpkgs.nixlore.dev>
+Date: Sat, 13 Jan 2024 12:02:20 +0000
+Message-ID: <247256.rc1451475045@nixpkgs.nixlore.dev>
 In-Reply-To: <247256.rc1444284057@nixpkgs.nixlore.dev>
 References: <247256@nixpkgs.nixlore.dev> <247256.rc1444284057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247256#discussion_r1451473576
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247256#discussion_r1451475045
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +      environment.etc."xrdp".source = "${confDir}/*";
 
-No. No patch yet.
+Then I would prefer checking if that makes it so we don't have to add the whole config to `/etc/`.
