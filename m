@@ -1,15 +1,25 @@
 From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] dotnetCorePackages.dotnet_8: build from source
-Date: Sun, 14 Jan 2024 13:59:39 +0000
-Message-ID: <190129.c1890960772@nixpkgs.nixlore.dev>
+Date: Sun, 14 Jan 2024 23:30:13 +0000
+Message-ID: <190129.c1891110383@nixpkgs.nixlore.dev>
 In-Reply-To: <190129@nixpkgs.nixlore.dev>
 References: <190129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190129#issuecomment-1890960772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190129#issuecomment-1891110383
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This now includes everything to get `aarch64-darwin` working.
+Result of `nixpkgs-review pr 190129` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  7 packages built:
+
+- dotnet8Packages.aspnetcore
+- dotnet8Packages.runtime
+- dotnet8Packages.sdk
+- dotnet8Packages.sdk.artifacts
+- dotnet8Packages.sdk.packages
+- dotnet8Packages.vmr
+- nuget-to-nix
