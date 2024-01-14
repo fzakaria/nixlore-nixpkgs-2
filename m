@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] neo4j: 4.4.11 -> 5.15.0
-Date: Fri, 05 Jan 2024 17:16:09 +0000
-Message-ID: <212855.closed.1704474969@nixpkgs.nixlore.dev>
-In-Reply-To: <212855@nixpkgs.nixlore.dev>
-References: <212855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] udev: point to systemdMinimal all the time
+Date: Sun, 14 Jan 2024 17:59:34 +0000
+Message-ID: <212975.c1891019059@nixpkgs.nixlore.dev>
+In-Reply-To: <212975@nixpkgs.nixlore.dev>
+References: <212975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212855
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212975#issuecomment-1891019059
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+already done in #261798
