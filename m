@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] SDL2_image_2_0: use finalAttrs, remove version,hash from inputs, remove patch version from attr
-Date: Sun, 14 Jan 2024 16:57:14 +0000
-Message-ID: <217164.rc1451768832@nixpkgs.nixlore.dev>
-In-Reply-To: <217164.patch.267373a696d4@nixpkgs.nixlore.dev>
-References: <217164@nixpkgs.nixlore.dev> <217164.patch.267373a696d4@nixpkgs.nixlore.dev>
+Date: Sun, 14 Jan 2024 16:58:13 +0000
+Message-ID: <217164.rc1451768972@nixpkgs.nixlore.dev>
+In-Reply-To: <217164.rc1451768832@nixpkgs.nixlore.dev>
+References: <217164@nixpkgs.nixlore.dev> <217164.rc1451768832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217164#discussion_r1451768832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217164#discussion_r1451768972
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +    SDL2_image = pkgs.SDL2_image_2_0_5;
 > +  };
 
-Please fix this part.
+This wrongfully replaces the `pick` attribute.
