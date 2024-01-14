@@ -1,15 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lldb_16 errors with ModuleNotFoundError: No module named 'lldb'
-Date: Thu, 04 Jan 2024 10:00:27 +0000
-Message-ID: <232689.closed.1704362427@nixpkgs.nixlore.dev>
-In-Reply-To: <232689@nixpkgs.nixlore.dev>
-References: <232689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gd: disable fontconfig when built without Xorg
+Date: Sun, 14 Jan 2024 19:33:21 +0000
+Message-ID: <232898.r1820289686@nixpkgs.nixlore.dev>
+In-Reply-To: <232898@nixpkgs.nixlore.dev>
+References: <232898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232689
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232898#pullrequestreview-1820289686
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Tested building without xorg.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
