@@ -1,38 +1,29 @@
-From: "schonfinkel" <schonfinkel@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Postman cannot be downloaded from nixpkgs.
-Date: Mon, 15 Jan 2024 13:17:16 +0000
-Message-ID: <259147.c1892160981@nixpkgs.nixlore.dev>
-In-Reply-To: <259147@nixpkgs.nixlore.dev>
-References: <259147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] candy-icons: init at unstable-2023-12-31
+Date: Mon, 15 Jan 2024 21:02:59 +0000
+Message-ID: <259294.rc1452742252@nixpkgs.nixlore.dev>
+In-Reply-To: <259294.patch.a6fb8814b193@nixpkgs.nixlore.dev>
+References: <259294@nixpkgs.nixlore.dev> <259294.patch.a6fb8814b193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259147#issuecomment-1892160981
-X-GitHub-Login: schonfinkel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259294#discussion_r1452742252
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately, I have to use postman at work.
+> diff --git a/pkgs/by-name/ca/candy-icons/package.nix b/pkgs/by-name/ca/candy-icons/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/EliverLara/candy-icons";
+> +    description = "Sweet gradient icons";
+> +    longDescription = "An icon theme colored with sweet gradients";
 
-If it serves to anyone, this overlay has been saving me for a while:
-
-```nix
-{ pkgs, inputs, system, ... }:
-
-{
-  nixpkgs.overlays = [
-    (final: prev: {
-      postman = prev.postman.overrideAttrs(old: rec {
-        version = "20231205182607";
-        src = final.fetchurl {
-          url = "https://web.archive.org/web/${version}/https://dl.pstmn.io/download/latest/linux_64";
-          sha256 = "sha256-PthETmSLehg6eWpdDihH1juwiyZdJvzr+qyG2YYuEZI=";
-          name = "${old.pname}-${version}.tar.gz";
-        };
-      });
-    })
-  ];
-}
+```suggestion
+    description = "An icon theme colored with sweet gradients";
 ```
-
-Update: Switching to a newer release (December), that's availiable on archive.org.
