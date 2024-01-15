@@ -1,15 +1,15 @@
-From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
+From: "nPrevail" <nPrevail@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wakatime: 1.70.1 -> 1.73.0
-Date: Mon, 08 Jan 2024 14:12:37 +0000
-Message-ID: <228268.c1881088713@nixpkgs.nixlore.dev>
-In-Reply-To: <228268@nixpkgs.nixlore.dev>
-References: <228268@nixpkgs.nixlore.dev>
+Subject: Re: Package request: QPrompt
+Date: Mon, 15 Jan 2024 16:08:51 +0000
+Message-ID: <228309.c1892446037@nixpkgs.nixlore.dev>
+In-Reply-To: <228309@nixpkgs.nixlore.dev>
+References: <228309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228268#issuecomment-1881088713
-X-GitHub-Login: Freed-Wu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228309#issuecomment-1892446037
+X-GitHub-Login: nPrevail
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The latest version is 1.88.1. Can it be updated? :smile:
+I would love to have this on nixpkgs as well. It'd save me time having to install it from flatpak all the time.
