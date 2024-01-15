@@ -1,15 +1,15 @@
-From: "Freax13" <Freax13@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/nebula: add DNS options
-Date: Sun, 14 Jan 2024 07:45:07 +0000
-Message-ID: <247300.c1890874549@nixpkgs.nixlore.dev>
+Date: Mon, 15 Jan 2024 02:55:57 +0000
+Message-ID: <247300.c1891226193@nixpkgs.nixlore.dev>
 In-Reply-To: <247300@nixpkgs.nixlore.dev>
 References: <247300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247300#issuecomment-1890874549
-X-GitHub-Login: Freax13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247300#issuecomment-1891226193
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Feel free to just copy my branch and start from there. You'll want to create a new PR, and I'll close this one.
+Yeah I can take it (with tests) after I get #280836 merged.
