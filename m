@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oath-toolkit: 2.6.7 -> 2.6.10
-Date: Fri, 12 Jan 2024 20:02:42 +0000
-Message-ID: <243606.merged.1705089762@nixpkgs.nixlore.dev>
-In-Reply-To: <243606@nixpkgs.nixlore.dev>
-References: <243606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mqttx: init at 1.9.8
+Date: Mon, 15 Jan 2024 07:34:29 +0000
+Message-ID: <243622.c1891467542@nixpkgs.nixlore.dev>
+In-Reply-To: <243622@nixpkgs.nixlore.dev>
+References: <243622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243606
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243622#issuecomment-1891467542
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 82e553a4af845a3e83226c1d822b559a4cdc0c7b.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/1016/91
