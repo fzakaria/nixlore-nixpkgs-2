@@ -1,17 +1,15 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "acuteaura" <acuteaura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation: better document nixos-render-docs
-Date: Sun, 14 Jan 2024 20:38:03 +0000
-Message-ID: <251185.c1891066062@nixpkgs.nixlore.dev>
-In-Reply-To: <251185@nixpkgs.nixlore.dev>
-References: <251185@nixpkgs.nixlore.dev>
+Subject: Re: `protontricks` refuses to open xorg windows: `nodrv_CreateWindow`
+Date: Mon, 15 Jan 2024 15:51:40 +0000
+Message-ID: <251056.c1892418950@nixpkgs.nixlore.dev>
+In-Reply-To: <251056@nixpkgs.nixlore.dev>
+References: <251056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251185#issuecomment-1891066062
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251056#issuecomment-1892418950
+X-GitHub-Login: acuteaura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just tried to look into changing small pieces of the rendering. But I couldn't figure out how to develop it. 
-I think @pennae knows most of it.
-I'll try to figure it out tomorrow again.
+It seems to be related to bwrap and the environment getting lost somewhere, `--no-bwrap` sort of fixes the issue, except if you try to run something in a wineprefix that already has a wineserver running, the processes wouldn't be aware of each other.
