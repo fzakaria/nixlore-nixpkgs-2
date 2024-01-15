@@ -1,15 +1,19 @@
-From: "Eisfunke" <Eisfunke@users.noreply.github.com>
+From: "henrik-ch" <henrik-ch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doc: add section about mkShellNoCC
-Date: Sun, 14 Jan 2024 09:58:48 +0000
-Message-ID: <259567.c1890904077@nixpkgs.nixlore.dev>
+Date: Mon, 15 Jan 2024 15:41:54 +0000
+Message-ID: <259567.r1821926809@nixpkgs.nixlore.dev>
 In-Reply-To: <259567@nixpkgs.nixlore.dev>
 References: <259567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259567#issuecomment-1890904077
-X-GitHub-Login: Eisfunke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259567#pullrequestreview-1821926809
+X-GitHub-Login: henrik-ch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi! Rebase done.
+Approved.
+
+LGTM.
+
+Reviewed-by: henrik-ch <henrik-ch@users.noreply.github.com>
