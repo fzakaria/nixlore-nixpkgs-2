@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-watcom-v2-unwrapped: unstable-2023-05-17 -> unstable-2023-11-24, fix on Darwin
-Date: Mon, 15 Jan 2024 17:14:47 +0000
-Message-ID: <244138.c1892540393@nixpkgs.nixlore.dev>
-In-Reply-To: <244138@nixpkgs.nixlore.dev>
-References: <244138@nixpkgs.nixlore.dev>
+Subject: Re: Package request: envoy darwin support
+Date: Mon, 15 Jan 2024 17:57:55 +0000
+Message-ID: <244183.c1892590519@nixpkgs.nixlore.dev>
+In-Reply-To: <244183@nixpkgs.nixlore.dev>
+References: <244183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244138#issuecomment-1892540393
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244183#issuecomment-1892590519
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #281177
+I don’t see this support being added without another contributor stepping up. This is a somewhat complex package with the bazel requirement, and ideally would be maintained by someone who will actually use envoy on Darwin.
