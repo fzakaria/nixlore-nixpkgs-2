@@ -1,17 +1,19 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/netbird-server: init module
-Date: Mon, 15 Jan 2024 17:14:39 +0000
-Message-ID: <247118.c1892540233@nixpkgs.nixlore.dev>
+Date: Mon, 15 Jan 2024 18:04:14 +0000
+Message-ID: <247118.c1892597106@nixpkgs.nixlore.dev>
 In-Reply-To: <247118@nixpkgs.nixlore.dev>
 References: <247118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247118#issuecomment-1892540233
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247118#issuecomment-1892597106
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @oddlama @misuzu do you have further comments on this PR or are you fine with it? It has been stuck for a while.
+Generally this looks good to me, too. :)
 
-Having an end-to-end NixOS test would be nice, though I'm not sure it'd be easy to implement. LGTM otherwise
+I agree that tests would be great but maybe hard to implement properly. I've noticed some minor details that we can address later if required, for example it is always opening firewall ports right now. I do intend to give this a try soon, so if I notice anything else I'll probably make a small fixup PR.
+
+This also currently modifies the 23.11 release notes, not sure whether that would be a problem for merging.
