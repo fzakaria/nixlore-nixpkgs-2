@@ -1,15 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "arcz" <arcz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] module system: internalise prefix-stripping logic
-Date: Tue, 21 Nov 2023 13:18:45 +0000
-Message-ID: <203994.c1820911794@nixpkgs.nixlore.dev>
-In-Reply-To: <203994@nixpkgs.nixlore.dev>
-References: <203994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages: unbreak text-builder-linear
+Date: Mon, 15 Jan 2024 13:40:10 +0000
+Message-ID: <203590.closed.1705326010@nixpkgs.nixlore.dev>
+In-Reply-To: <203590@nixpkgs.nixlore.dev>
+References: <203590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203994#issuecomment-1820911794
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203590
+X-GitHub-Login: arcz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I hardly remember what it was about and I have no interest any more, feel free to steal.
+Closed without merging.
