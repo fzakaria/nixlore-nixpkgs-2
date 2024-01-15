@@ -1,15 +1,17 @@
-From: "swflint" <swflint@users.noreply.github.com>
+From: "mattchrist" <mattchrist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] brscan5: 1.2.9-0 -> 1.3.0-0
-Date: Sun, 14 Jan 2024 22:33:49 +0000
-Message-ID: <254992.c1891093980@nixpkgs.nixlore.dev>
+Date: Mon, 15 Jan 2024 04:39:55 +0000
+Message-ID: <254992.r1820794643@nixpkgs.nixlore.dev>
 In-Reply-To: <254992@nixpkgs.nixlore.dev>
 References: <254992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254992#issuecomment-1891093980
-X-GitHub-Login: swflint
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254992#pullrequestreview-1820794643
+X-GitHub-Login: mattchrist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I work off of unstable as it is.  That being said, it should probably be backported for the sake of other users.
+Approved.
+
+Reviewed-by: mattchrist <mattchrist@users.noreply.github.com>
