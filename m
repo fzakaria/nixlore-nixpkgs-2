@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_'=C3=A7'_character_does_not_work_anymore_on_"US,_intl.,_wit?= =?utf-8?q?h_dead_keys"_keyboard_layout?=
-Date: Fri, 05 Jan 2024 18:35:24 +0000
-Message-ID: <239415.c1879102867@nixpkgs.nixlore.dev>
-In-Reply-To: <239415@nixpkgs.nixlore.dev>
-References: <239415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inkscape/silhouette: init at 1.28
+Date: Mon, 15 Jan 2024 01:01:24 +0000
+Message-ID: <239349.c1891147624@nixpkgs.nixlore.dev>
+In-Reply-To: <239349@nixpkgs.nixlore.dev>
+References: <239349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239415#issuecomment-1879102867
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239349#issuecomment-1891147624
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't really help with this, but maybe try [NixOS Portuguese](https://matrix.to/#/#pt:nixos.org) on matrix?
+Thanks, @raboof!
