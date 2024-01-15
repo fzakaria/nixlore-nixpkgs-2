@@ -1,23 +1,19 @@
-From: "bzizou" <bzizou@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] astrometry.net: init at 0.94
-Date: Thu, 11 Jan 2024 16:46:29 +0000
-Message-ID: <225856.rc1449133114@nixpkgs.nixlore.dev>
-In-Reply-To: <225856.rc1245894947@nixpkgs.nixlore.dev>
-References: <225856@nixpkgs.nixlore.dev> <225856.rc1245894947@nixpkgs.nixlore.dev>
+Subject: Re: Tracking Issue: Intel MIPI/IPU6 webcam-support
+Date: Mon, 15 Jan 2024 14:16:00 +0000
+Message-ID: <225743.c1892256809@nixpkgs.nixlore.dev>
+In-Reply-To: <225743@nixpkgs.nixlore.dev>
+References: <225743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225856#discussion_r1449133114
-X-GitHub-Login: bzizou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225743#issuecomment-1892256809
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -266,6 +266,8 @@ with pkgs;
->  
->    astrolog = callPackage ../applications/science/astronomy/astrolog { };
->  
-> +  astrometry.net = callPackage ../applications/science/astronomy/astrometry.net { };
+FWIW nixos-unstable now contains all the latest updates. For people that didn't have a working webcam that might be worth testing.
 
-Done!
-Aslo moved to pkgs/by-name and using finalAttrs
+~~edit: Seems to be broken for me now after merging into nixos-unstable, not obvious why :((~~
+
+This is broken for me on linux 6.7, everything works on 6.6. Would be nice if someone can replicate.
