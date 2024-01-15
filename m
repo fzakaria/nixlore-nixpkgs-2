@@ -1,17 +1,27 @@
-From: "anthr76" <anthr76@users.noreply.github.com>
+From: "cbourjau" <cbourjau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE wallet doesn't unlock on SDDM
-Date: Mon, 15 Jan 2024 15:15:23 +0000
-Message-ID: <258296.c1892359895@nixpkgs.nixlore.dev>
-In-Reply-To: <258296@nixpkgs.nixlore.dev>
-References: <258296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] onnxruntime: 1.15.1 -> 1.16.3
+Date: Mon, 15 Jan 2024 23:44:45 +0000
+Message-ID: <258392.rc1452805613@nixpkgs.nixlore.dev>
+In-Reply-To: <258392.rc1451934938@nixpkgs.nixlore.dev>
+References: <258392@nixpkgs.nixlore.dev> <258392.rc1451934938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258296#issuecomment-1892359895
-X-GitHub-Login: anthr76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258392#discussion_r1452805613
+X-GitHub-Login: cbourjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The above didn't work for me I wonder if it's in conflict with 
+> diff --git a/pkgs/development/libraries/onnxruntime/default.nix b/pkgs/development/libraries/onnxruntime/default.nix
+> @@ -66,25 +74,29 @@ let
+> [...]
+> +    rev = "v1.14.0";
+> +    hash = "sha256-t0RchAHTJbuI5YW4uyBPykTvcjy90JW9AOPNjIhwh6U=";
+> +  };
+> +
+> +  onnx = fetchFromGitHub {
+> +    owner = "onnx";
+> +    repo = "onnx";
+> +    rev = "refs/tags/v1.14.1";
 
-`security.pam.enableSSHAgentAuth = true;`
+The dependency is pinned upstream. 1.16.3 uses ONNX version 1.14.1.
