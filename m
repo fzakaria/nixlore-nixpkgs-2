@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hydrasect: init at unstable-2022-05-30
-Date: Sun, 14 Jan 2024 17:31:24 +0000
-Message-ID: <220380.c1891013075@nixpkgs.nixlore.dev>
+Date: Mon, 15 Jan 2024 23:04:59 +0000
+Message-ID: <220380.c1892855869@nixpkgs.nixlore.dev>
 In-Reply-To: <220380@nixpkgs.nixlore.dev>
 References: <220380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220380#issuecomment-1891013075
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220380#issuecomment-1892855869
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did not merge this because I figured there might be a reason @alyssais did not want to package this yet (the repo is marked wip).
+Does it even still work?  It uses channels.nix.gsc.io, which stopped updating mid last year.
