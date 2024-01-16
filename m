@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ocamlPackages.luv: 0.5.11 -> 0.5.12
-Date: Tue, 16 Jan 2024 14:31:53 +0000
-Message-ID: <226435.c1893866440@nixpkgs.nixlore.dev>
+Date: Tue, 16 Jan 2024 15:47:55 +0000
+Message-ID: <226435.c1894015380@nixpkgs.nixlore.dev>
 In-Reply-To: <226435@nixpkgs.nixlore.dev>
 References: <226435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226435#issuecomment-1893866440
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226435#issuecomment-1894015380
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> Hello. Any updates?
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3283
+Not really, seems like haxe is still not updated (in nixpkgs at least)
+
+9 packages failed to build:
+haxe haxePackages.format haxePackages.heaps haxePackages.hlopenal haxePackages.hlsdl hxcpp haxePackages.hxcs haxePackages.hxjava haxePackages.hxnodejs_4
+
+2 packages built:
+haxe_4_0 haxe_4_1
