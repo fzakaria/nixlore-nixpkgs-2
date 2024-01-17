@@ -1,17 +1,15 @@
-From: "jktjkt" <jktjkt@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zip: fix buffer overflow on Unicode path names
-Date: Tue, 16 Jan 2024 21:39:43 +0000
-Message-ID: <260710.c1894557880@nixpkgs.nixlore.dev>
-In-Reply-To: <260710@nixpkgs.nixlore.dev>
-References: <260710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tor-browser: use system install & simplify wrapper
+Date: Wed, 17 Jan 2024 12:13:38 +0000
+Message-ID: <260871.c1895686012@nixpkgs.nixlore.dev>
+In-Reply-To: <260871@nixpkgs.nixlore.dev>
+References: <260871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260710#issuecomment-1894557880
-X-GitHub-Login: jktjkt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260871#issuecomment-1895686012
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This PR should target the staging branch as it rebuilds >500 packages.
-
-done, I hope.
+Could we backport this one? This change vastly improves the UX for people who use input methods.
