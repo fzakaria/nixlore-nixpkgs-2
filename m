@@ -1,15 +1,15 @@
-From: "girlmaya" <girlmaya@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: maloja / malojaserver
-Date: Mon, 15 Jan 2024 16:35:52 +0000
-Message-ID: <217711.c1892486440@nixpkgs.nixlore.dev>
-In-Reply-To: <217711@nixpkgs.nixlore.dev>
-References: <217711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/gitea: add nginx configuration
+Date: Wed, 17 Jan 2024 12:55:49 +0000
+Message-ID: <218020.c1895756361@nixpkgs.nixlore.dev>
+In-Reply-To: <218020@nixpkgs.nixlore.dev>
+References: <218020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217711#issuecomment-1892486440
-X-GitHub-Login: girlmaya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218020#issuecomment-1895756361
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-related https://github.com/NixOS/nixpkgs/pull/260046
+Update PR.
