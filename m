@@ -1,33 +1,15 @@
-From: "TethysSvensson" <TethysSvensson@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: thunar-archive-plugin: no xarchiver.tap
-Date: Wed, 17 Jan 2024 08:18:57 +0000
-Message-ID: <248192.c1895306874@nixpkgs.nixlore.dev>
-In-Reply-To: <248192@nixpkgs.nixlore.dev>
-References: <248192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kickstart: init at 0.4.0
+Date: Wed, 17 Jan 2024 22:45:49 +0000
+Message-ID: <248160.merged.1705531549@nixpkgs.nixlore.dev>
+In-Reply-To: <248160@nixpkgs.nixlore.dev>
+References: <248160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248192#issuecomment-1895306874
-X-GitHub-Login: TethysSvensson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248160
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For others with the same problem, that workaround did not work for me, but after tweaking it a bit, it did:
-
-```nix
-(self: super: {
-  xarchiver = super.xarchiver.overrideAttrs (old: {
-    postInstall = ''
-      rm -rf $out/libexec
-    '';
-  });
-
-  xfce = super.xfce.overrideScope (xself: xsuper: {
-    thunar-archive-plugin = xsuper.thunar-archive-plugin.overrideAttrs (old: {
-      postInstall = ''
-        cp ${super.xarchiver}/libexec/thunar-archive-plugin/* $out/libexec/thunar-archive-plugin/
-      '';
-    });
-  });
-})
-```
+Merged into master as f5a9b6bb5f077c671c4f4cc68c644f6df0efa1c3.
