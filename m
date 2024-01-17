@@ -1,15 +1,40 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "zeorin" <zeorin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: freeplane: 1.9.14 > 1.10.2
-Date: Thu, 11 Jan 2024 23:41:09 +0000
-Message-ID: <177199.closed.1705016469@nixpkgs.nixlore.dev>
-In-Reply-To: <177199@nixpkgs.nixlore.dev>
-References: <177199@nixpkgs.nixlore.dev>
+Subject: Re: Cannot use `~/.xsession` unless some other session type is explicitly enabled in `configuration.nix`
+Date: Wed, 17 Jan 2024 07:35:55 +0000
+Message-ID: <177555.c1895240117@nixpkgs.nixlore.dev>
+In-Reply-To: <177555@nixpkgs.nixlore.dev>
+References: <177555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177199
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177555#issuecomment-1895240117
+X-GitHub-Login: zeorin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I use:
+
+```nix
+{ pkgs, lib, ... }:
+
+{
+  services.xserver.displayManager = {
+    autoLogin.user = "zeorin";
+    # https://github.com/NixOS/nixpkgs/issues/174099#issuecomment-1201697954
+    sessionCommands = ''
+        ${
+          lib.getBin pkgs.dbus
+        }/bin/dbus-update-activation-environment --systemd --all
+      '';
+    # We need to create at least one session for auto login to work
+    session = [{
+      name = "xsession";
+      manage = "desktop";
+      start = ''
+          ${pkgs.runtimeShell} $HOME/.xsession &
+          waitPID=$!
+        '';
+    }];
+  };
+}
+```
