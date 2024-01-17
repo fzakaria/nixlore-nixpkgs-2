@@ -1,15 +1,15 @@
-From: "michaelgrahamevans" <michaelgrahamevans@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Missing GNOME Circle apps
-Date: Tue, 16 Jan 2024 14:41:50 +0000
-Message-ID: <195280.c1893885707@nixpkgs.nixlore.dev>
+Date: Wed, 17 Jan 2024 10:11:00 +0000
+Message-ID: <195280.c1895492274@nixpkgs.nixlore.dev>
 In-Reply-To: <195280@nixpkgs.nixlore.dev>
 References: <195280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195280#issuecomment-1893885707
-X-GitHub-Login: michaelgrahamevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195280#issuecomment-1895492274
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Chess Clock: https://github.com/NixOS/nixpkgs/pull/281340
+Not sure if there's a point to adding apps to the list which have already been added…
