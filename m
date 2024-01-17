@@ -1,19 +1,17 @@
-From: "MaxwellDupre" <MaxwellDupre@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mariadb: 1.1.4 -> 1.1.7
-Date: Tue, 16 Jan 2024 21:02:54 +0000
-Message-ID: <259041.r1825035400@nixpkgs.nixlore.dev>
-In-Reply-To: <259041@nixpkgs.nixlore.dev>
-References: <259041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: 2.38-23 -> 2.38-27
+Date: Wed, 17 Jan 2024 08:42:51 +0000
+Message-ID: <258972.rc1454962456@nixpkgs.nixlore.dev>
+In-Reply-To: <258972.patch.caa3d9d75d10@nixpkgs.nixlore.dev>
+References: <258972@nixpkgs.nixlore.dev> <258972.patch.caa3d9d75d10@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259041#pullrequestreview-1825035400
-X-GitHub-Login: MaxwellDupre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258972#discussion_r1454962456
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/glibc/2.38-master.patch.gz b/pkgs/development/libraries/glibc/2.38-master.patch.gz
 
-Need to resolve conflicts and good idea to bump to 1.1.9.
-
-Reviewed-by: MaxwellDupre <MaxwellDupre@users.noreply.github.com>
+Why is this a binary checked into git?
