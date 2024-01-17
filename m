@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: envoy darwin support
-Date: Mon, 15 Jan 2024 17:57:55 +0000
-Message-ID: <244183.c1892590519@nixpkgs.nixlore.dev>
-In-Reply-To: <244183@nixpkgs.nixlore.dev>
-References: <244183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radicle-cli: 0.6.1 -> 0.8.0-unstable-2023-10-11
+Date: Wed, 17 Jan 2024 12:58:37 +0000
+Message-ID: <244417.c1895761417@nixpkgs.nixlore.dev>
+In-Reply-To: <244417@nixpkgs.nixlore.dev>
+References: <244417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244183#issuecomment-1892590519
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244417#issuecomment-1895761417
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don’t see this support being added without another contributor stepping up. This is a somewhat complex package with the bazel requirement, and ideally would be maintained by someone who will actually use envoy on Darwin.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/1016/94
