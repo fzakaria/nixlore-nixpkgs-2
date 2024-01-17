@@ -1,23 +1,15 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Kdenlive/mlt: enable glaxnimate to add vectorial animations
-Date: Wed, 17 Jan 2024 10:13:02 +0000
-Message-ID: <209941.rc1455156484@nixpkgs.nixlore.dev>
-In-Reply-To: <209941.patch.f8e3db9df1bb@nixpkgs.nixlore.dev>
-References: <209941@nixpkgs.nixlore.dev> <209941.patch.f8e3db9df1bb@nixpkgs.nixlore.dev>
+Date: Wed, 17 Jan 2024 10:53:12 +0000
+Message-ID: <209941.c1895564239@nixpkgs.nixlore.dev>
+In-Reply-To: <209941@nixpkgs.nixlore.dev>
+References: <209941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209941#discussion_r1455156484
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209941#issuecomment-1895564239
+X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/mlt/default.nix b/pkgs/development/libraries/mlt/default.nix
-> @@ -94,7 +100,7 @@ stdenv.mkDerivation rec {
->      SDL
->    ] ++ lib.optionals enableSDL2 [
->      SDL2
-> -  ];
-> +  ] ++ lib.optionals enableGlaxnimate glaxnimate.buildInputs;
-
-I think this doesn't quite work as intended anymore. Maybe the issue is that this unconditionally adds `qtbase` and other qt packages, but `mlt` can only deal with them when `qt != null` in the inputs. Maybe throw an error if `enableGlaxnimate = true && qt == null`?
+Oh interesting… I was also getting this error when compiling mlt alone, but I thought that it was expected since `qt` was not set, thinking that mlt was only compilable with a non-empty qt. Since kdenlive was able to compile `mlt` I thought that mlt was getting sent qt somehow. But now I'm very confused: why is `mlt` failing to build while `ffmpeg = mlt.override {ffmpeg-full}` is not?
