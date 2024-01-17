@@ -1,23 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake: remove fixCmakeFiles
-Date: Sun, 14 Jan 2024 17:19:02 +0000
-Message-ID: <232522.c1891010278@nixpkgs.nixlore.dev>
-In-Reply-To: <232522@nixpkgs.nixlore.dev>
-References: <232522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] poco: add apache support flag
+Date: Wed, 17 Jan 2024 12:16:31 +0000
+Message-ID: <232337.r1827168972@nixpkgs.nixlore.dev>
+In-Reply-To: <232337@nixpkgs.nixlore.dev>
+References: <232337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232522#issuecomment-1891010278
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232337#pullrequestreview-1827168972
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Actually, on `*-linux` I see risk for use cases like `nix-shell` on non-NixOS.
+Changes requested.
 
-I think this is acceptable as this was creating lots of subtle bugs and sometimes evening installing files into void.
+Building with `nix-shell -p 'poco.override { enableApacheSupport = true; }'` included in the logs:
 
-> The sandbox is not enabled by default on Darwin, so my concern would be that those things could get picked up accidentally without it.
-
-but that's also true for any other PATH and those lines of code caused probably more breakages than they fixed and didn't work like expected in the first place anyway.
-
-Also aren't the builds run under a different user even outside the sandbox? If that can't write to there, we should be safe, otherwise this seems like a big glaring issue that affects darwin in general.
+```
+-- Could NOT find APR (missing: APR_INCLUDE_DIR) 
+-- Could NOT find APRUTIL (missing: APRUTIL_INCLUDE_DIR APRUTIL_LIBRARY) 
+-- Could NOT find Apache2 (missing: APACHE2_INCLUDE_DIR) 
+```
