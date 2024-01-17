@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nextcloud configuration outdated
-Date: Sat, 06 Jan 2024 15:26:17 +0000
-Message-ID: <188654.closed.1704554777@nixpkgs.nixlore.dev>
-In-Reply-To: <188654@nixpkgs.nixlore.dev>
-References: <188654@nixpkgs.nixlore.dev>
+Subject: Re: Plasma Wayland does not find colord
+Date: Wed, 17 Jan 2024 21:57:05 +0000
+Message-ID: <188991.c1896987009@nixpkgs.nixlore.dev>
+In-Reply-To: <188991@nixpkgs.nixlore.dev>
+References: <188991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188654
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188991#issuecomment-1896987009
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Heads up: with Plasma 6 colord seems to no longer be needed, since you can simply set an ICC profile in Display Settings. Leaving this open until Plasma 6 is merged, just in case.
