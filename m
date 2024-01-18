@@ -1,15 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "maxhbr" <maxhbr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/system-path: convert environment.systemPackages to an attrset
-Date: Tue, 16 Jan 2024 23:39:58 +0000
-Message-ID: <255086.c1894692621@nixpkgs.nixlore.dev>
-In-Reply-To: <255086@nixpkgs.nixlore.dev>
-References: <255086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] segger-jlink: init at 794a, nrfconnect: init at 4.3.0, nrf-command-line-tools: init at 10.23.2
+Date: Thu, 18 Jan 2024 14:15:17 +0000
+Message-ID: <255185.rc1457502574@nixpkgs.nixlore.dev>
+In-Reply-To: <255185.r1829780245@nixpkgs.nixlore.dev>
+References: <255185@nixpkgs.nixlore.dev> <255185.r1829780245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255086#issuecomment-1894692621
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255185#discussion_r1457502574
+X-GitHub-Login: maxhbr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I first thought they would be using the package variable as a key which isn't unique but the drv path must be unique. 👍🏼
+> diff --git a/pkgs/tools/bluetooth/nrfconnect/default.nix b/pkgs/tools/bluetooth/nrfconnect/default.nix
+> @@ -0,0 +1,44 @@
+> +{ lib
+> +, fetchurl
+> +, appimageTools
+> +}:
+
+this is missing `segger-jlink` as an input.
