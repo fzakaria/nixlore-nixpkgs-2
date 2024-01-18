@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oreo-cursors-plus: init at unstable-2023-06-05
-Date: Thu, 18 Jan 2024 18:26:45 +0000
-Message-ID: <258995.c1898999054@nixpkgs.nixlore.dev>
-In-Reply-To: <258995@nixpkgs.nixlore.dev>
-References: <258995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/41] nixos/systemd: don't require network-online.target for multi-user.target
+Date: Thu, 18 Jan 2024 18:56:08 +0000
+Message-ID: <258680.c1899038875@nixpkgs.nixlore.dev>
+In-Reply-To: <258680@nixpkgs.nixlore.dev>
+References: <258680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258995#issuecomment-1898999054
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258680#issuecomment-1899038875
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #281838
+Needs one more rebase.
