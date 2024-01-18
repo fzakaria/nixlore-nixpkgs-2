@@ -1,15 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] avro-cpp: 1.11.0 -> 1.11.3
-Date: Thu, 18 Jan 2024 09:25:58 +0000
-Message-ID: <229229.merged.1705569958@nixpkgs.nixlore.dev>
-In-Reply-To: <229229@nixpkgs.nixlore.dev>
-References: <229229@nixpkgs.nixlore.dev>
+Subject: Re: cage: hangs on startup
+Date: Thu, 18 Jan 2024 16:27:10 +0000
+Message-ID: <229235.c1898812014@nixpkgs.nixlore.dev>
+In-Reply-To: <229235@nixpkgs.nixlore.dev>
+References: <229235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229229
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229235#issuecomment-1898812014
+X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8a6613d3ad82fa3dbe8420b31cd70951cabbe359.
+My previous solution didnt end up working for me long term :frowning_face: It seems like something in the environment/login process is intermittent and no longer allows cage to display the browser. I currently just get a black screen.
