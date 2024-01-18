@@ -1,15 +1,17 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/prosody: support mod_http_file_share
-Date: Wed, 03 Jan 2024 17:23:44 +0000
-Message-ID: <171855.c1875714496@nixpkgs.nixlore.dev>
-In-Reply-To: <171855@nixpkgs.nixlore.dev>
-References: <171855@nixpkgs.nixlore.dev>
+Subject: Re: Kitty leaks packages into system environment
+Date: Thu, 18 Jan 2024 21:48:04 +0000
+Message-ID: <171972.c1899259667@nixpkgs.nixlore.dev>
+In-Reply-To: <171972@nixpkgs.nixlore.dev>
+References: <171972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171855#issuecomment-1875714496
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171972#issuecomment-1899259667
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-needs a rebase.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/how-is-xdg-data-dirs-set-for-some-apps/38432/4
