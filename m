@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "koppor" <koppor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixpkgs manual: python section: interface reference coverage
-Date: Thu, 18 Jan 2024 12:27:59 +0000
-Message-ID: <250376.c1898388289@nixpkgs.nixlore.dev>
-In-Reply-To: <250376@nixpkgs.nixlore.dev>
-References: <250376@nixpkgs.nixlore.dev>
+Subject: Re: Budgie extras
+Date: Thu, 18 Jan 2024 16:01:42 +0000
+Message-ID: <250384.c1898765736@nixpkgs.nixlore.dev>
+In-Reply-To: <250384@nixpkgs.nixlore.dev>
+References: <250384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250376#issuecomment-1898388289
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250384#issuecomment-1898765736
+X-GitHub-Login: koppor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Note that the maintainers [recommend bundling each plugin separately](https://github.com/UbuntuBudgie/budgie-extras#distros): 
 
-https://discourse.nixos.org/t/making-packages-projects-available-to-nixos/38462/3
+> Budgie Extras should be packaged as individual applets - NOT as one "budgie-extras" package, so that end users can install one or more applets.
