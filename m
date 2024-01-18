@@ -1,22 +1,17 @@
 From: "maxhbr" <maxhbr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] segger-jlink: init at 794a, nrfconnect: init at 4.3.0, nrf-command-line-tools: init at 10.23.2
-Date: Thu, 18 Jan 2024 14:15:17 +0000
-Message-ID: <255185.rc1457502574@nixpkgs.nixlore.dev>
-In-Reply-To: <255185.r1829780245@nixpkgs.nixlore.dev>
-References: <255185@nixpkgs.nixlore.dev> <255185.r1829780245@nixpkgs.nixlore.dev>
+Date: Thu, 18 Jan 2024 14:15:48 +0000
+Message-ID: <255185.r1829780245@nixpkgs.nixlore.dev>
+In-Reply-To: <255185@nixpkgs.nixlore.dev>
+References: <255185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255185#discussion_r1457502574
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255185#pullrequestreview-1829780245
 X-GitHub-Login: maxhbr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/bluetooth/nrfconnect/default.nix b/pkgs/tools/bluetooth/nrfconnect/default.nix
-> @@ -0,0 +1,44 @@
-> +{ lib
-> +, fetchurl
-> +, appimageTools
-> +}:
+Changes requested.
 
-this is missing `segger-jlink` as an input.
+nrfconnect/default.nix is missing `segger-jlink` as an input
