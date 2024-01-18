@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gensio: 2.6.2 -> 2.7.7
-Date: Mon, 20 Nov 2023 14:00:27 +0000
-Message-ID: <227678.merged.1700488827@nixpkgs.nixlore.dev>
-In-Reply-To: <227678@nixpkgs.nixlore.dev>
-References: <227678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] install-grub.pl: Do stat() last to not hang on hanging network FS
+Date: Thu, 18 Jan 2024 21:03:39 +0000
+Message-ID: <227741.c1899200484@nixpkgs.nixlore.dev>
+In-Reply-To: <227741@nixpkgs.nixlore.dev>
+References: <227741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227678
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227741#issuecomment-1899200484
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ecad114d307eee05955ab097245cdcb220bc52d1.
+I accidentally duplicated this in #253488; closing this one and keeping the other one, as that has seen some review.
