@@ -1,13 +1,13 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/clevis: init & support for zfs, bcachefs and luks
-Date: Wed, 17 Jan 2024 18:09:23 +0000
-Message-ID: <257525.rc1456231877@nixpkgs.nixlore.dev>
+Date: Thu, 18 Jan 2024 15:03:32 +0000
+Message-ID: <257525.rc1457573311@nixpkgs.nixlore.dev>
 In-Reply-To: <257525.rc1442702970@nixpkgs.nixlore.dev>
 References: <257525@nixpkgs.nixlore.dev> <257525.rc1442702970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257525#discussion_r1456231877
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257525#discussion_r1457573311
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            ];
 > +            wants = [ "systemd-udev-settle.service" ] ++ optional clevis.useTang "network-online.target";
 
-@rnhmjoj But `tpm2.target` is not in the initial transaction by default. It only gets added by `systemd-tpm2-generator` *if* it detects that the TPM2 exists in `/dev` or according to the firmware (via efi variables). Units aren't supposed to have `Wants=tpm2.target`, only `After=tpm2.target` so that they're ordered properly *when a TPM exists*.
-
-> Early boot programs that intend to access the TPM2 device should hence order themselves after this target unit, but not pull it in.
+Ah, I see. Anyway, it seems that this service does require a TPM, so should it be if not a timeout?
