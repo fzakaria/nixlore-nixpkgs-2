@@ -1,15 +1,15 @@
-From: "YoshiRulz" <YoshiRulz@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: dotnet package fetching experience
-Date: Thu, 18 Jan 2024 14:33:48 +0000
-Message-ID: <179136.c1898595424@nixpkgs.nixlore.dev>
+Date: Thu, 18 Jan 2024 15:24:52 +0000
+Message-ID: <179136.c1898691834@nixpkgs.nixlore.dev>
 In-Reply-To: <179136@nixpkgs.nixlore.dev>
 References: <179136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179136#issuecomment-1898595424
-X-GitHub-Login: YoshiRulz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179136#issuecomment-1898691834
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You shouldn't need to run `nuget-to-nix` manually, but if you do you need to pass in the dir you've restored the packages to, which is hopefully not the CWD. For example: `dotnet restore --packages=packageDir proj.csproj && nuget-to-nix packageDir >deps.nix; rm -r packageDir`
+I only tried `nuget-to-nix` because the passthru wasn’t working and the script was mentioned in the manual. Thanks for clarifying.
