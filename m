@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/41] nixos/systemd: don't require network-online.target for multi-user.target
-Date: Fri, 19 Jan 2024 01:44:51 +0000
-Message-ID: <258680.rc1458182573@nixpkgs.nixlore.dev>
-In-Reply-To: <258680.patch.426d5046b586@nixpkgs.nixlore.dev>
-References: <258680@nixpkgs.nixlore.dev> <258680.patch.426d5046b586@nixpkgs.nixlore.dev>
+Date: Fri, 19 Jan 2024 08:11:52 +0000
+Message-ID: <258680.rc1458548886@nixpkgs.nixlore.dev>
+In-Reply-To: <258680.rc1458182573@nixpkgs.nixlore.dev>
+References: <258680@nixpkgs.nixlore.dev> <258680.rc1458182573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258680#discussion_r1458182573
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258680#discussion_r1458548886
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 >        local_router.wait_for_unit("network-online.target")
 >        remote_router.wait_for_unit("network-online.target")
 
-Waiting for `network-online.target` is entirely redundant here, since the test waits for routing to converge further down.
-
-```suggestion
-```
+applied and confirmed it runs
