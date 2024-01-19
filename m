@@ -1,15 +1,17 @@
-From: "DCsunset" <DCsunset@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/containers: add wants and after dependency for network interfaces
-Date: Sun, 14 Jan 2024 03:08:22 +0000
-Message-ID: <153234.c1890832234@nixpkgs.nixlore.dev>
+Date: Fri, 19 Jan 2024 04:11:19 +0000
+Message-ID: <153234.r1831413693@nixpkgs.nixlore.dev>
 In-Reply-To: <153234@nixpkgs.nixlore.dev>
 References: <153234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153234#issuecomment-1890832234
-X-GitHub-Login: DCsunset
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153234#pullrequestreview-1831413693
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This feature seems useful and important. Any update on this or reasons why this PR is not approved?
+Approved.
+
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
