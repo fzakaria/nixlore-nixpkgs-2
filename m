@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] autocorrect: 2.8.5 -> 2.9.0
-Date: Fri, 19 Jan 2024 04:12:35 +0000
-Message-ID: <259781.merged.1705637555@nixpkgs.nixlore.dev>
-In-Reply-To: <259781@nixpkgs.nixlore.dev>
-References: <259781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docs: Clarify how to provide technical details/metadata
+Date: Fri, 19 Jan 2024 16:49:38 +0000
+Message-ID: <259880.c1900753709@nixpkgs.nixlore.dev>
+In-Reply-To: <259880@nixpkgs.nixlore.dev>
+References: <259880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259781
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259880#issuecomment-1900753709
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f611d661b2b323cddf8e76da088968fb5523ab4.
+I'm not a fan of instructing the user to _replace_ the command with its output. Leaving the command there helps other passing-by users who are also affected to post their setup
