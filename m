@@ -1,30 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "FaustXVI" <FaustXVI@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zigmod: init at 90
-Date: Tue, 19 Dec 2023 00:29:59 +0000
-Message-ID: <217229.rc1430780126@nixpkgs.nixlore.dev>
-In-Reply-To: <217229@nixpkgs.nixlore.dev>
-References: <217229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] python310Packages.manim-voiceover 0.3.0
+Date: Fri, 19 Jan 2024 21:54:03 +0000
+Message-ID: <217532.rc1459843518@nixpkgs.nixlore.dev>
+In-Reply-To: <217532.patch.bf5d7f2cc497@nixpkgs.nixlore.dev>
+References: <217532@nixpkgs.nixlore.dev> <217532.patch.bf5d7f2cc497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217229#discussion_r1430780126
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217532#discussion_r1459843518
+X-GitHub-Login: FaustXVI
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/zigmod/tests/clap/default.nix b/pkgs/development/tools/zigmod/tests/clap/default.nix
-> @@ -0,0 +1,19 @@
+> diff --git a/pkgs/development/python-modules/python-dotenv-0_21/default.nix b/pkgs/development/python-modules/python-dotenv-0_21/default.nix
+> @@ -0,0 +1,43 @@
 > [...]
-> +    hash = "sha256-mvUqK3OuEI3wx+AG33iM3Isrpa0Vfa9zKDggDn0X7zQ=";
-> +  };
-> +  manifestFile = fetchurl {
-> +    url = "file:///" + ./zigmod.yml;
-> +    hash = "sha256-+d4CE01/B4JJ7rNvhbe5mefJu/+rSJ+AoB28mG4forw=";
-> +  };
+> +, pytestCheckHook
+> +, pythonOlder
+> +, sh
+> +}:
 > +
-> +  depsOutputHash = "sha256-3tb2/nqaWMXfx8FskhuqxNhmY/VSsn6ZIhlmCjfW238=";
+> +buildPythonPackage rec {
+> +  pname = "python-dotenv";
+> +  version = "0.21.0";
 
-```suggestion
-  depsOutputHash = "sha256-Hxi4bu97eeIx9E5uM7pF36oDe7Tgmk7t1dQiOi22BdQ=";
-```
-according to ofborg
+I really dislike doing this but manim-voiceover is expecting a version < 0.22 and >= 0.21 and I don't know how to do that properly.
+This file is taken from commit 000bf335745ae7af84e17ff6be401867e9180a5d of nixpkgs
+Help welcome :)
