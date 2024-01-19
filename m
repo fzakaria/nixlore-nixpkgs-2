@@ -1,15 +1,15 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildCargoPackage fails when a dependency uses `[workspace.dependencies]`
-Date: Sat, 23 Dec 2023 12:25:08 +0000
-Message-ID: <202762.closed.1703334308@nixpkgs.nixlore.dev>
-In-Reply-To: <202762@nixpkgs.nixlore.dev>
-References: <202762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haproxyHTTP3: add http/3 support
+Date: Fri, 19 Jan 2024 21:56:20 +0000
+Message-ID: <202922.c1901172184@nixpkgs.nixlore.dev>
+In-Reply-To: <202922@nixpkgs.nixlore.dev>
+References: <202922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202762
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202922#issuecomment-1901172184
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closing in favor of #262401
