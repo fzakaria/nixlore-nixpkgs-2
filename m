@@ -1,27 +1,15 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/41] nixos/systemd: don't require network-online.target for multi-user.target
-Date: Fri, 19 Jan 2024 08:11:52 +0000
-Message-ID: <258680.rc1458548886@nixpkgs.nixlore.dev>
-In-Reply-To: <258680.rc1458182573@nixpkgs.nixlore.dev>
-References: <258680@nixpkgs.nixlore.dev> <258680.rc1458182573@nixpkgs.nixlore.dev>
+Date: Fri, 19 Jan 2024 11:49:24 +0000
+Message-ID: <258680.merged.1705664964@nixpkgs.nixlore.dev>
+In-Reply-To: <258680@nixpkgs.nixlore.dev>
+References: <258680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258680#discussion_r1458548886
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258680
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/babeld.nix b/nixos/tests/babeld.nix
-> @@ -120,6 +120,9 @@ import ./make-test-python.nix ({ pkgs, lib, ...} : {
-> [...]
->        start_all()
->  
-> +      client.systemctl("start network-online.target")
-> +      local_router.systemctl("start network-online.target")
-> +      remote_router.systemctl("start network-online.target")
->        client.wait_for_unit("network-online.target")
->        local_router.wait_for_unit("network-online.target")
->        remote_router.wait_for_unit("network-online.target")
-
-applied and confirmed it runs
+Merged into master as c2853e2588b6f45279884740ef8bc4fe77a633f3.
