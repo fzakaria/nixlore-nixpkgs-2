@@ -1,15 +1,15 @@
-From: "jpds" <jpds@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libcamera: does not build reproducibly
-Date: Thu, 18 Jan 2024 11:36:58 +0000
-Message-ID: <230289.c1898313581@nixpkgs.nixlore.dev>
-In-Reply-To: <230289@nixpkgs.nixlore.dev>
-References: <230289@nixpkgs.nixlore.dev>
+Subject: Re: Not specifying ACME e-mail address produces vague error
+Date: Sat, 20 Jan 2024 02:27:16 +0000
+Message-ID: <230161.closed.1705717636@nixpkgs.nixlore.dev>
+In-Reply-To: <230161@nixpkgs.nixlore.dev>
+References: <230161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230289#issuecomment-1898313581
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230161
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-0.2.0 at #281755
+Closed.
