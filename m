@@ -1,12 +1,12 @@
 From: "autrimpo" <autrimpo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] onnxruntime: add CUDA support
-Date: Sat, 20 Jan 2024 11:08:29 +0000
-Message-ID: <260745.rc1460376000@nixpkgs.nixlore.dev>
-In-Reply-To: <260745.rc1449204198@nixpkgs.nixlore.dev>
-References: <260745@nixpkgs.nixlore.dev> <260745.rc1449204198@nixpkgs.nixlore.dev>
+Date: Sat, 20 Jan 2024 11:10:19 +0000
+Message-ID: <260745.rc1460376754@nixpkgs.nixlore.dev>
+In-Reply-To: <260745.rc1449208545@nixpkgs.nixlore.dev>
+References: <260745@nixpkgs.nixlore.dev> <260745.rc1449208545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260745#discussion_r1460376000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260745#discussion_r1460376754
 X-GitHub-Login: autrimpo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,6 +20,5 @@ Content-Transfer-Encoding: 8bit
 > +, cudaSupport
 > +, cudaPackages
 > +, cudaCapabilities ? cudaPackages.cudaFlags.cudaCapabilities
-> +, symlinkJoin
 
-Yes, at some point during the PR there was a symlinked environment  - removed this and other unused attributes.
+Dropped the parameter, debugging overlay issues like that is awful so best if we can just avoid it altogether.
