@@ -1,25 +1,25 @@
 From: "autrimpo" <autrimpo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] onnxruntime: add CUDA support
-Date: Sat, 20 Jan 2024 11:07:43 +0000
-Message-ID: <260745.rc1460375445@nixpkgs.nixlore.dev>
-In-Reply-To: <260745.rc1449200766@nixpkgs.nixlore.dev>
-References: <260745@nixpkgs.nixlore.dev> <260745.rc1449200766@nixpkgs.nixlore.dev>
+Date: Sat, 20 Jan 2024 11:08:29 +0000
+Message-ID: <260745.rc1460376000@nixpkgs.nixlore.dev>
+In-Reply-To: <260745.rc1449204198@nixpkgs.nixlore.dev>
+References: <260745@nixpkgs.nixlore.dev> <260745.rc1449204198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260745#discussion_r1460375445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260745#discussion_r1460376000
 X-GitHub-Login: autrimpo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/libraries/onnxruntime/default.nix b/pkgs/development/libraries/onnxruntime/default.nix
-> @@ -152,9 +189,20 @@ stdenv.mkDerivation rec {
->      "-Donnxruntime_USE_FULL_PROTOBUF=OFF"
->    ] ++ lib.optionals pythonSupport [
->      "-Donnxruntime_ENABLE_PYTHON=ON"
-> +  ] ++ lib.optionals cudaSupport [
-> +    "-DFETCHCONTENT_SOURCE_DIR_CUTLASS=${cutlass}"
-> +    "-Donnxruntime_USE_CUDA=ON"
-> +    "-Donnxruntime_USE_NCCL=ON"
+> @@ -19,10 +19,17 @@
+>  , gtest
+>  , protobuf3_21
+>  , pythonSupport ? true
+> +, cudaSupport
+> +, cudaPackages
+> +, cudaCapabilities ? cudaPackages.cudaFlags.cudaCapabilities
+> +, symlinkJoin
 
-Done, should this be done for the Python flag as well?
+Yes, at some point during the PR there was a symlinked environment  - removed this and other unused attributes.
