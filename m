@@ -1,17 +1,15 @@
-From: "koppor" <koppor@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Budgie extras
-Date: Thu, 18 Jan 2024 16:01:42 +0000
-Message-ID: <250384.c1898765736@nixpkgs.nixlore.dev>
-In-Reply-To: <250384@nixpkgs.nixlore.dev>
-References: <250384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] http-server: use buildNpmPackage
+Date: Sun, 21 Jan 2024 04:33:50 +0000
+Message-ID: <250265.merged.1705811630@nixpkgs.nixlore.dev>
+In-Reply-To: <250265@nixpkgs.nixlore.dev>
+References: <250265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250384#issuecomment-1898765736
-X-GitHub-Login: koppor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250265
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that the maintainers [recommend bundling each plugin separately](https://github.com/UbuntuBudgie/budgie-extras#distros): 
-
-> Budgie Extras should be packaged as individual applets - NOT as one "budgie-extras" package, so that end users can install one or more applets.
+Merged into master as 8648bdc9cb283b7a3df4f0bfd0d87409b7670ad6.
