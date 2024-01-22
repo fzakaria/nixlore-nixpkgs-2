@@ -1,15 +1,23 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docs: Clarify how to provide technical details/metadata
-Date: Fri, 19 Jan 2024 16:49:38 +0000
-Message-ID: <259880.c1900753709@nixpkgs.nixlore.dev>
-In-Reply-To: <259880@nixpkgs.nixlore.dev>
-References: <259880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lomiri.lomiri-thumbnailer: init at 3.0.2
+Date: Mon, 22 Jan 2024 22:05:13 +0000
+Message-ID: <259740.c1904905294@nixpkgs.nixlore.dev>
+In-Reply-To: <259740@nixpkgs.nixlore.dev>
+References: <259740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259880#issuecomment-1900753709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259740#issuecomment-1904905294
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not a fan of instructing the user to _replace_ the command with its output. Leaving the command there helps other passing-by users who are also affected to post their setup
+Result of `nixpkgs-review pr 259740` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- lomiri.lomiri-thumbnailer
+- lomiri.lomiri-thumbnailer.dev
+- lomiri.lomiri-thumbnailer.doc
+
+Runs fine and LGTM
