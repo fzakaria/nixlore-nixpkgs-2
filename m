@@ -1,13 +1,13 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ride: init at 4.5.4097
-Date: Mon, 22 Jan 2024 17:53:47 +0000
-Message-ID: <250627.rc1462213932@nixpkgs.nixlore.dev>
+Date: Mon, 22 Jan 2024 17:55:01 +0000
+Message-ID: <250627.rc1462215197@nixpkgs.nixlore.dev>
 In-Reply-To: <250627.rc1462204676@nixpkgs.nixlore.dev>
 References: <250627@nixpkgs.nixlore.dev> <250627.rc1462204676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250627#discussion_r1462213932
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250627#discussion_r1462215197
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +, zip
 > +, makeWrapper
 
-Does the normal shell-type `makeWrapper` just not work on Darwin? Or is there some more complicated reason behind it?
+It works, but on some particular case, it creates issues. I've already fixed some pull requests thanks to that, and now by default I use it. It's also faster since it's creating a C binary.
