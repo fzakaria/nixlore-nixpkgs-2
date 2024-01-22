@@ -1,28 +1,17 @@
-From: "fdietze" <fdietze@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix herbstluftwm session command with other desktop managers
-Date: Fri, 19 Jan 2024 09:11:29 +0000
-Message-ID: <237364.c1900028201@nixpkgs.nixlore.dev>
-In-Reply-To: <237364@nixpkgs.nixlore.dev>
-References: <237364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [RFC 140] Simple package paths, part 1b: Enabling the directory structure
+Date: Mon, 22 Jan 2024 23:18:42 +0000
+Message-ID: <237439.c1905003797@nixpkgs.nixlore.dev>
+In-Reply-To: <237439@nixpkgs.nixlore.dev>
+References: <237439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237364#issuecomment-1900028201
-X-GitHub-Login: fdietze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237439#issuecomment-1905003797
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@B4rc1 Thanks for your effort and sorry for my long silence! I just wanted to test your fix, but currently my internet connection is way too bad...
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-What I would test:
-
-```
-desktopManager.xfce.enable = true;
-windowManager.herbstluftwm.enable = true;
-```
-
-And then try to login with those sessions:
-- `none+herbstluftwm`
-- `xfce+herbstluftwm`
-
-If both just work, we have a fix.
+https://discourse.nixos.org/t/ci-will-soon-enforce-pkgs-by-name-for-new-packages/38098/1
