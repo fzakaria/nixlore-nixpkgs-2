@@ -1,13 +1,13 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/tachidesk-server: init at 0.7.0
-Date: Thu, 18 Jan 2024 21:04:31 +0000
-Message-ID: <257733.closed.1705611871@nixpkgs.nixlore.dev>
-In-Reply-To: <257733@nixpkgs.nixlore.dev>
-References: <257733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gallia: 1.1.4 -> 1.3.0
+Date: Mon, 22 Jan 2024 09:56:10 +0000
+Message-ID: <257633.closed.1705917370@nixpkgs.nixlore.dev>
+In-Reply-To: <257633@nixpkgs.nixlore.dev>
+References: <257633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257733
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257633
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
