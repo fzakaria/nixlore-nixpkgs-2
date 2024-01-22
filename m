@@ -1,13 +1,13 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos: add per-user groups by default
-Date: Sun, 21 Jan 2024 21:25:49 +0000
-Message-ID: <199705.rc1461138361@nixpkgs.nixlore.dev>
-In-Reply-To: <199705.patch.88d592952b23@nixpkgs.nixlore.dev>
-References: <199705@nixpkgs.nixlore.dev> <199705.patch.88d592952b23@nixpkgs.nixlore.dev>
+Date: Mon, 22 Jan 2024 07:45:28 +0000
+Message-ID: <199705.rc1461454691@nixpkgs.nixlore.dev>
+In-Reply-To: <199705.rc1461138361@nixpkgs.nixlore.dev>
+References: <199705@nixpkgs.nixlore.dev> <199705.rc1461138361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199705#discussion_r1461138361
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199705#discussion_r1461454691
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,12 @@ Content-Transfer-Encoding: 8bit
 > +  This change gives better control over permissions/file sharing and aligns NixOS with other distros like Arch Linux/Debian/Fedora/Ubuntu.
 > +  The new functionality is gated behind an option called `users.solitaryByDefault`, which defaults to true for `system.stateVersion >= 24.05`.
 
-So, for any user that created their system using unstable *after* the branch-off of 23.11, won't this break things? Such users will have `stateVersion = "24.05";` but their files will all be owned by `me:users`.
+Yes, good point. (Although the breakage does seem "soft" to me -- all my $HOME files will still be accessible even without "users" membership.)
+
+Should we bump the stateVersion in this PR one more release into the future (24.11)?
+
+Or any other ideas?
+
+(I was considering keeping it entirely opt-in for now, but I think we should have a plan to have solitaryByDefault = true _eventually_.)
+
+There's also https://discourse.nixos.org/t/breaking-changes-announcement-for-unstable/17574 -- would posting there be enough?
