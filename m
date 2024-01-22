@@ -1,17 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/mandoc: manpath and makewhatis fixes
-Date: Sun, 14 Jan 2024 11:19:38 +0000
-Message-ID: <246923.c1890922526@nixpkgs.nixlore.dev>
-In-Reply-To: <246923@nixpkgs.nixlore.dev>
-References: <246923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] renoise: 3.3.2 -> 3.4.2
+Date: Mon, 22 Jan 2024 21:14:40 +0000
+Message-ID: <247041.c1904829496@nixpkgs.nixlore.dev>
+In-Reply-To: <247041@nixpkgs.nixlore.dev>
+References: <247041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246923#issuecomment-1890922526
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247041#issuecomment-1904829496
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/blob/836a47d2c33d02da35d56338cfe9f34721eb762f/nixos/modules/misc/documentation.nix#L157-L170
-
-Why we have to manually import them
+Done in #271772.
