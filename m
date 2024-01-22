@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] candy-icons: init at unstable-2023-12-31
-Date: Sat, 20 Jan 2024 15:42:26 +0000
-Message-ID: <259294.c1902139745@nixpkgs.nixlore.dev>
-In-Reply-To: <259294@nixpkgs.nixlore.dev>
-References: <259294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] caddy: Allow adding external plugins
+Date: Mon, 22 Jan 2024 01:47:19 +0000
+Message-ID: <259275.c1902873551@nixpkgs.nixlore.dev>
+In-Reply-To: <259275@nixpkgs.nixlore.dev>
+References: <259275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259294#issuecomment-1902139745
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259275#issuecomment-1902873551
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #282363
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3315
