@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] treewide: test eval fixes
-Date: Fri, 29 Dec 2023 07:04:55 +0000
-Message-ID: <259460.c1871797793@nixpkgs.nixlore.dev>
-In-Reply-To: <259460@nixpkgs.nixlore.dev>
-References: <259460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openvswitch-lts: 2.17.6 -> 2.17.7
+Date: Mon, 22 Jan 2024 21:20:41 +0000
+Message-ID: <259469.c1904838349@nixpkgs.nixlore.dev>
+In-Reply-To: <259469@nixpkgs.nixlore.dev>
+References: <259469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259460#issuecomment-1871797793
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259469#issuecomment-1904838349
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also needs a reference to be removed from the package: https://github.com/NixOS/nixpkgs/pull/277473
+Superseded by #274126.
