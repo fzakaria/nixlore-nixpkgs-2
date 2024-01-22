@@ -1,19 +1,52 @@
 From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caddy: Allow adding external plugins
-Date: Mon, 22 Jan 2024 02:39:43 +0000
-Message-ID: <259275.c1902972412@nixpkgs.nixlore.dev>
-In-Reply-To: <259275@nixpkgs.nixlore.dev>
-References: <259275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/quassel: refactor quassel service
+Date: Mon, 22 Jan 2024 03:42:47 +0000
+Message-ID: <259357.rc1461321952@nixpkgs.nixlore.dev>
+In-Reply-To: <259357.patch.984d97c16f0e@nixpkgs.nixlore.dev>
+References: <259357@nixpkgs.nixlore.dev> <259357.patch.984d97c16f0e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259275#issuecomment-1902972412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259357#discussion_r1461321952
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lorenzleutgeb it does seem doable, but I think it would require changes to `buildGoModule`. The only FOD in the go builder seems to be [`goModules`](https://github.com/NixOS/nixpkgs/blob/d49a222c10ff9dd531b4e85f28cb9ae42d6daad5/pkgs/build-support/go/module.nix#L58), and it seems like the only time it accesses the internet is here:
+> diff --git a/nixos/modules/services/networking/quassel.nix b/nixos/modules/services/networking/quassel.nix
+> @@ -6,134 +6,498 @@ let
+> [...]
+> -            "--configdir=${cfg.dataDir}"
+> -          ] ++ optional cfg.requireSSL "--require-ssl"
+> -            ++ optional (cfg.certificateFile != null) "--ssl-cert=${cfg.certificateFile}");
+> -          User = user;
+> -        };
+> -      };
+> +          {
+> +            ExecStart = (concatStringsSep " " ([
 
-https://github.com/NixOS/nixpkgs/blob/d49a222c10ff9dd531b4e85f28cb9ae42d6daad5/pkgs/build-support/go/module.nix#L111
+Maybe this could be simplified a bit with `lib.cli.toGNUCommandLineShell`?
 
-We could make a function that downloads sources individually or in a batch (maybe something like `fetchGoDeps`?), which exposes the normal override functions for this derivation to allow for combining it with other derivation. Then, we use this in a new derivation that runs `go mod vendor`, however this time without the need for a `vendorHash`. As long as `go mod vendor` doesn't need to access the internet at least?
+```nix
+ExecStart = "${quassel}/bin/quasselcore"
+  + (lib.cli.toGNUCommandLineShell { } ({
+		listen = concatStringsSep "," cfg.settings.listen;
+		inherit (cfg.settings) port;
+    configdir = cfg.settings.dataDir;
+		loglevel = cfg.settings.logLevel;
+		config-from-environment = cfg.settings.useDeclarativeConfig;
+    require-ssl = cfg.settings.ssl.required;
+		ssl-cert = mkIf (cfg.settings.ssl.certFile != null) "%d/certfile";
+		ssl-key = mkIf (cfg.settings.ssl.keyFile != null) "%d/keyfile";
+	} // (optionalAttrs cfg.settings.ident.enable {
+    ident-daemon = true;
+    ident-listen = concatStringsSep "," cfg.settings.ident.listen;
+    ident-port = cfg.settings.ident.port;
+	}) // (optionalAttrs cfg.settings.oidentd.enable {
+    oidentd = true;
+    oidentd-conffile = cfg.settings.ident.listen;
+	}) // (optionalAttrs cfg.settings.metrics.enable {
+	  metrics-daemon = true;
+    metrics-listen = concatStringsSep "," cfg.settings.metrics.listen;
+    metrics-port= cfg.settings.metrics.port;
+	})));
+```
