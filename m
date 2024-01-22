@@ -1,15 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't login with LDAP on stable
-Date: Mon, 01 Jan 2024 21:51:38 +0000
-Message-ID: <194249.closed.1704145898@nixpkgs.nixlore.dev>
-In-Reply-To: <194249@nixpkgs.nixlore.dev>
-References: <194249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] j2cli: add builders
+Date: Mon, 22 Jan 2024 00:39:37 +0000
+Message-ID: <194121.closed.1705883977@nixpkgs.nixlore.dev>
+In-Reply-To: <194121@nixpkgs.nixlore.dev>
+References: <194121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194249
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194121
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
