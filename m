@@ -1,17 +1,15 @@
-From: "rvem" <rvem@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] youtrack: 2022.3.65371 -> 2023.3.23390
-Date: Mon, 22 Jan 2024 08:02:20 +0000
-Message-ID: <254214.r1835834889@nixpkgs.nixlore.dev>
-In-Reply-To: <254214@nixpkgs.nixlore.dev>
-References: <254214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devbox: 0.5.11 -> 0.5.13
+Date: Mon, 22 Jan 2024 21:19:58 +0000
+Message-ID: <254402.c1904837280@nixpkgs.nixlore.dev>
+In-Reply-To: <254402@nixpkgs.nixlore.dev>
+References: <254402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254214#pullrequestreview-1835834889
-X-GitHub-Login: rvem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254402#issuecomment-1904837280
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: rvem <rvem@users.noreply.github.com>
+Already at 0.8.5 on master.
