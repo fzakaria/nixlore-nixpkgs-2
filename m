@@ -1,15 +1,17 @@
-From: "sofiadelpozo" <sofiadelpozo@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python: python310Packages.langcodes: "ModuleNotFoundError: No module named 'language_data'"
-Date: Mon, 22 Jan 2024 12:31:40 +0000
-Message-ID: <180712.c1903908995@nixpkgs.nixlore.dev>
-In-Reply-To: <180712@nixpkgs.nixlore.dev>
-References: <180712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ifcopenshell: 210410 -> 220707
+Date: Mon, 22 Jan 2024 20:43:09 +0000
+Message-ID: <180993.c1904773765@nixpkgs.nixlore.dev>
+In-Reply-To: <180993@nixpkgs.nixlore.dev>
+References: <180993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180712#issuecomment-1903908995
-X-GitHub-Login: sofiadelpozo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180993#issuecomment-1904773765
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, I had the same error and using **pip install language_data** solved it.
+Already on master (does it really build???)
+
+Looks like #217656 is more promising, though.
