@@ -1,27 +1,28 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/systemd-boot: Add support for an XBOOTLDR partition
-Date: Mon, 22 Jan 2024 19:19:07 +0000
-Message-ID: <260241.c1904650464@nixpkgs.nixlore.dev>
+Date: Mon, 22 Jan 2024 21:03:31 +0000
+Message-ID: <260241.c1904812829@nixpkgs.nixlore.dev>
 In-Reply-To: <260241@nixpkgs.nixlore.dev>
 References: <260241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260241#issuecomment-1904650464
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260241#issuecomment-1904812829
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @JulienMalka It looks good to me now. Feel free to double check since I rebased it.
-> 
-> @RaitoBezarius
-> 
-> > I'm not a big fan of how intrusive supporting XBOOTLDR is, it seems fragile, and I am not sure any of the active maintainer will be able to support it, so please be certain that you will be around to actively tend to it if we end up merging this.
-> 
-> Are your concerns here sufficiently alleviated?
+I'm really quite opposed to the changes to the qemu-vm.nix module and I also believe they are not needed.
 
-No, the QEMU VM is still too much from my personal perspective, but I won't block on that, if we have any issue with this, I will just ping the maintainer at that time and if we cannot get it to work, I will schedule it for removal.
+> I also think anyone should be able to quickly catch on what's happening if they understand the rest of the code.
 
-@Nikstur and I have been planning a bunch of overhauls for the QEMU VM framework interface, and we would like to keep the module modifications to a minimal until we can get started.
+I do not feel that way. I've read and changed the qemu-vm.nix code many times and its convoluted and confusingly mixes concepts all the time. It is extremely hard to change and even harder to change without breaking things. I feel like your change would pile on to this and make the issue worse.
 
-In my ideal world, XBOOTLDR should just be normal operations of ESP + a weird /boot partition and all of that has nothing to do in internals like qemu-vm.nix, I made my point, I unfortunately don't have much time to stick around.
+Additionally, XBOOTLDR is generally not very useful for VMs because you typically can just make the ESP as large as you need in a virtual image. The only real value then lies in testing. However, I don't want to treat qemu-vm as the kitchen sink where we implement all sorts of testing features.
+
+Instead of changing qemu-vm.nix, you should do:
+
+- Create the image with an XBOOTLDR partition in the test that requires it by directly calling make-disk-image 
+- Tell the test driver to use this image instead by pointing NIX_DISK_IMAGE to your image. You can find an example of how this works here: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/appliance-repart-image.nix#L100
+
+You could put this in a fixture so that it can be reused by others if that's a concern.
