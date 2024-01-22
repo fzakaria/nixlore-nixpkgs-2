@@ -1,17 +1,15 @@
-From: "charmoniumQ" <charmoniumQ@users.noreply.github.com>
+From: "sofiadelpozo" <sofiadelpozo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: LuaLaTeX luaotfload fails to find a font
-Date: Thu, 18 Jan 2024 20:26:17 +0000
-Message-ID: <180639.c1899155185@nixpkgs.nixlore.dev>
-In-Reply-To: <180639@nixpkgs.nixlore.dev>
-References: <180639@nixpkgs.nixlore.dev>
+Subject: Re: Python: python310Packages.langcodes: "ModuleNotFoundError: No module named 'language_data'"
+Date: Mon, 22 Jan 2024 12:31:40 +0000
+Message-ID: <180712.c1903908995@nixpkgs.nixlore.dev>
+In-Reply-To: <180712@nixpkgs.nixlore.dev>
+References: <180712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180639#issuecomment-1899155185
-X-GitHub-Login: charmoniumQ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180712#issuecomment-1903908995
+X-GitHub-Login: sofiadelpozo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I suppose we can reopen the issue as a feature request to pre-populate the font cache of luaotfload. I might discover it is not feasible, but at least we will know.
-
-Did you discover anything? Would it suffice to compile a document which uses every font the user may be interested in, which might cause luatex to load those fonts into its cache?
+Hi, I had the same error and using **pip install language_data** solved it.
