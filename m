@@ -1,56 +1,95 @@
-From: "nephalemsec" <nephalemsec@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Spotube
-Date: Mon, 22 Jan 2024 02:48:45 +0000
-Message-ID: <200120.c1902995697@nixpkgs.nixlore.dev>
+Date: Mon, 22 Jan 2024 09:57:55 +0000
+Message-ID: <200120.c1903635696@nixpkgs.nixlore.dev>
 In-Reply-To: <200120@nixpkgs.nixlore.dev>
 References: <200120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200120#issuecomment-1902995697
-X-GitHub-Login: nephalemsec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200120#issuecomment-1903635696
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-for nix-darwin users:
+For some reason I didn't try patching the binary distribution originally, so I gave it a try...
+And it seems to work!
+This is for `linux-x86_64`
 ```nix
-{ stdenv, fetchurl, lib, makeWrapper, undmg }:
+{ lib
+, stdenv
+, fetchurl
 
-  stdenv.mkDerivation rec {
-    pname = "spotube";
-    version = "3.4.0";
-    appname = "Spotube";
-    filename = "Spotube-macos-universal";
-    meta = with lib; {
-      description =
-        "An open source, cross-platform Spotify client compatible across multiple platforms
-          utilizing Spotify's data API and YouTube (or Piped.video or JioSaavn) as an audio source,
-          eliminating the need for Spotify Premium";
-      homepage = "https://github.com/KRTirtho/spotube";
-      downloadPage = "https://github.com/KRTirtho/spotube/releases";
-      license = licenses.bsd3;
-    };
+, autoPatchelfHook
+, dpkg
+, makeWrapper
+, wrapGAppsHook
 
-    src = fetchurl {
-      url =
-        "https://github.com/KRTirtho/spotube/releases/download/v${version}/${filename}.dmg";
-      hash = "sha256-dif2ec37QL9FVPGgqqvtB2zRX6P3NCth5FFnpASR/As=";
-    };
+, libappindicator
+, libnotify
+, libsecret
+, mpv-unwrapped
+, xdg-user-dirs
+}:
 
-    icon = fetchurl {
-      url = "https://raw.githubusercontent.com/KRTirtho/spotube/nightly/assets/spotube-logo.png";
-      hash = "sha256-gyzP3ynzuZFN0osmEAjwGfYmbfVxE9Nm2fLJ8q8G6BE=";
-    };
-  
-    sourceRoot = "${appname}.app";
-    nativeBuildInputs = [ makeWrapper undmg ];
-    installPhase = ''
-      runHook preInstall
-      mkdir -p $out/{Applications/${appname}.app,bin}
-      cp -R . $out/Applications/${appname}.app
-      makeWrapper $out/Applications/${appname}.app/Contents/MacOS/${appname} $out/bin/${pname}
-      runHook postInstall
+stdenv.mkDerivation (finalAttrs: {
+  pname = "spotube";
+  version = "3.4.0";
+
+  src = fetchurl {
+    url = "https://github.com/KRTirtho/spotube/releases/download/v${finalAttrs.version}/Spotube-linux-x86_64.deb";
+    hash = "sha256-XBciTNWsmaY1C8ji+SCWWP/M/uIDZHM9fi9wucHJsBY=";
+  };
+
+  nativeBuildInputs = [
+    autoPatchelfHook
+    dpkg
+    makeWrapper
+    wrapGAppsHook
+  ];
+
+  buildInputs = [
+    libappindicator
+    libnotify
+    libsecret
+    mpv-unwrapped
+  ];
+
+  dontWrapGApps = true;
+
+  installPhase = ''
+    runHook preInstall
+    mkdir -p $out
+    mv usr/* $out
+    runHook postInstall
+  '';
+
+  preFixup = ''
+    patchelf $out/share/spotube/lib/libmedia_kit_native_event_loop.so \
+        --replace-needed libmpv.so.1 libmpv.so.2
+  '';
+
+  postFixup = ''
+    makeWrapper $out/share/spotube/spotube $out/bin/spotube \
+        "''${gappsWrapperArgs[@]}" \
+        --prefix LD_LIBRARY_PATH : $out/share/spotube/lib:${lib.makeLibraryPath [ mpv-unwrapped ]} \
+        --prefix PATH : ${lib.makeBinPath [ xdg-user-dirs ]}
+  '';
+
+  meta = {
+    changelog = "https://github.com/KRTirtho/spotube/blob/v${finalAttrs.version}/CHANGELOG.md";
+    description = "An open source Spotify client";
+    longDescription = ''
+      Spotube is an open source, cross-platform Spotify client that
+      doesn't require Premium nor uses Electron
     '';
-  }
+    homepage = "https://spotube.netlify.app/";
+    license = lib.licenses.bsdOriginal;
+    maintainers = with lib.maintainers; [ tomasajt ];
+    platforms = [ "x86_64-linux" ];
+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+  };
+})
 ```
-Works perfectly on m1 mac.
+
+In an earlier comment someone was having issues with the xdg dirs, looks like adding `xdg-user-dirs` to the path solves that issue.
