@@ -1,15 +1,15 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "robintown" <robintown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hybrid-bar: init at 0.4.9
-Date: Tue, 23 Jan 2024 14:40:32 +0000
-Message-ID: <200208.r1838957006@nixpkgs.nixlore.dev>
-In-Reply-To: <200208@nixpkgs.nixlore.dev>
-References: <200208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mautrix-discord: init at unstable-2022-11-04
+Date: Tue, 23 Jan 2024 15:04:55 +0000
+Message-ID: <200462.c1906243372@nixpkgs.nixlore.dev>
+In-Reply-To: <200462@nixpkgs.nixlore.dev>
+References: <200462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200208#pullrequestreview-1838957006
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200462#issuecomment-1906243372
+X-GitHub-Login: robintown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Thanks for reminding me that this PR exists :) I've been using these modules successfully, and it would be a shame to not share them with others through nixpkgs, so I'll put it on my to-do list to provide updated versions in a new PR.
