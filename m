@@ -1,15 +1,15 @@
-From: "xokdvium" <xokdvium@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/zeronsd: init module and package
-Date: Sun, 21 Jan 2024 15:06:18 +0000
-Message-ID: <253610.c1902665259@nixpkgs.nixlore.dev>
-In-Reply-To: <253610@nixpkgs.nixlore.dev>
-References: <253610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oslo-db: 12.3.1 -> 14.0.0
+Date: Tue, 23 Jan 2024 00:30:42 +0000
+Message-ID: <253878.c1905077002@nixpkgs.nixlore.dev>
+In-Reply-To: <253878@nixpkgs.nixlore.dev>
+References: <253878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253610#issuecomment-1902665259
-X-GitHub-Login: xokdvium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253878#issuecomment-1905077002
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would love to see this package get merged. What's the status of this PR? Is it completely abandoned?
+Done in https://github.com/NixOS/nixpkgs/commit/6b6d93745e4274e685e0c976f7ac02fcd64aa11e.
