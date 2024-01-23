@@ -1,15 +1,19 @@
-From: "SimonBrandner" <SimonBrandner@users.noreply.github.com>
+From: "NovaViper" <NovaViper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/howdy: init
-Date: Tue, 23 Jan 2024 17:15:02 +0000
-Message-ID: <216245.c1906544803@nixpkgs.nixlore.dev>
+Date: Tue, 23 Jan 2024 17:17:13 +0000
+Message-ID: <216245.c1906549123@nixpkgs.nixlore.dev>
 In-Reply-To: <216245@nixpkgs.nixlore.dev>
 References: <216245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216245#issuecomment-1906544803
-X-GitHub-Login: SimonBrandner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216245#issuecomment-1906549123
+X-GitHub-Login: NovaViper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just did `nix flake update` and `nixos-rebuild` but the issue persists
+Welp, I tested it again after restarting my laptop and the issue came back and completely locks up logging into KDE 👀 
+
+Quick edit again: It feels very intermittent.. after forcibly killing the process and trying to run sudo, it seems to work and properly time out (for when I cover the camera's len).. but if I try to authenticate with my face it gets stuck again. It seems like once it sees your face it just completely breaks at any point; but if you cover the camera it will time itself out
+
+Second edit: Also a big thing I notice is when I run `sudo howdy test`, the process just completely lock up if it sees my face *at any point*. Killing `.howdy-wrapped` and **all** python3 instances will make the entire process die and free up the camera again. It looks like there's a python process that gets left behind and it'll just continuously run forever.. really unsure what's causing it
