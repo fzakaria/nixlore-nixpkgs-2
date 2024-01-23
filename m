@@ -1,15 +1,15 @@
-From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netease-cloud-music: init at 1.2.1
-Date: Fri, 19 Jan 2024 08:40:14 +0000
-Message-ID: <243429.c1899984178@nixpkgs.nixlore.dev>
-In-Reply-To: <243429@nixpkgs.nixlore.dev>
-References: <243429@nixpkgs.nixlore.dev>
+Subject: Re: NodeJS + Linux - IPC via webpack thread-loader is incorrectly received
+Date: Tue, 23 Jan 2024 05:28:27 +0000
+Message-ID: <243374.c1905318341@nixpkgs.nixlore.dev>
+In-Reply-To: <243374@nixpkgs.nixlore.dev>
+References: <243374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243429#issuecomment-1899984178
-X-GitHub-Login: Freed-Wu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243374#issuecomment-1905318341
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any other point about this PR? Now some conflict have been occured :cry:
+This should be fixed by https://github.com/NixOS/nixpkgs/pull/265974
