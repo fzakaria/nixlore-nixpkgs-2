@@ -1,13 +1,13 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apacheHttpdPackages.mod_python: 3.5.0 -> unstable-2022-04-18
-Date: Mon, 22 Jan 2024 20:37:27 +0000
-Message-ID: <169954.closed.1705955847@nixpkgs.nixlore.dev>
-In-Reply-To: <169954@nixpkgs.nixlore.dev>
-References: <169954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv/linux: remove perl enableThreading=false override from stage1
+Date: Tue, 23 Jan 2024 05:19:50 +0000
+Message-ID: <169746.closed.1705987190@nixpkgs.nixlore.dev>
+In-Reply-To: <169746@nixpkgs.nixlore.dev>
+References: <169746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169954
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169746
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
