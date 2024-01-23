@@ -1,13 +1,13 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kibana: fix undefined variable in a module
-Date: Tue, 23 Jan 2024 00:28:09 +0000
-Message-ID: <245521.closed.1705969689@nixpkgs.nixlore.dev>
-In-Reply-To: <245521@nixpkgs.nixlore.dev>
-References: <245521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] stdenv: add `stdenv.isAvailable pkg`
+Date: Tue, 23 Jan 2024 05:17:35 +0000
+Message-ID: <245322.closed.1705987055@nixpkgs.nixlore.dev>
+In-Reply-To: <245322@nixpkgs.nixlore.dev>
+References: <245322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245521
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245322
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
