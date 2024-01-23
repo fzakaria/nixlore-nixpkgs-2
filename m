@@ -1,30 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] botan2: refactor
-Date: Mon, 22 Jan 2024 22:29:37 +0000
-Message-ID: <179301.c1904941268@nixpkgs.nixlore.dev>
+Date: Tue, 23 Jan 2024 11:59:23 +0000
+Message-ID: <179301.c1905888811@nixpkgs.nixlore.dev>
 In-Reply-To: <179301@nixpkgs.nixlore.dev>
 References: <179301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179301#issuecomment-1904941268
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179301#issuecomment-1905888811
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks equivalent with the following, though.
-
-```nix
-  configureFlags = [
-    "--with-boost" # or (lib.withFeature true "boost")
-    "--with-bzip2"
-    "--with-lzma"
-    "--with-sqlite3"
-    "--with-zlib"
-    "--with-os-features=getrandom,getentropy"
-    (lib.optionalString stdenv.cc.isClang "--cc=clang")
-    extraConfigureFlags
-  ];
-
-  configureScript = "python configure.py";
-```
+This seems to create a new test failure on aarch64-linux?
