@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gallia: 1.1.4 -> 1.3.0
-Date: Mon, 22 Jan 2024 09:56:10 +0000
-Message-ID: <257633.closed.1705917370@nixpkgs.nixlore.dev>
-In-Reply-To: <257633@nixpkgs.nixlore.dev>
-References: <257633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsteg: 0.2.2 -> 0.2.13
+Date: Tue, 23 Jan 2024 00:33:55 +0000
+Message-ID: <257643.c1905079890@nixpkgs.nixlore.dev>
+In-Reply-To: <257643@nixpkgs.nixlore.dev>
+References: <257643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257633
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257643#issuecomment-1905079890
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Already on master.
