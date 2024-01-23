@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gcc: fix c++ headers when same triplet cross compiling
-Date: Thu, 18 Jan 2024 09:01:04 +0000
-Message-ID: <240435.merged.1705568464@nixpkgs.nixlore.dev>
-In-Reply-To: <240435@nixpkgs.nixlore.dev>
-References: <240435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] penelope: init at 0.9.2
+Date: Tue, 23 Jan 2024 14:43:35 +0000
+Message-ID: <240422.c1906200536@nixpkgs.nixlore.dev>
+In-Reply-To: <240422@nixpkgs.nixlore.dev>
+References: <240422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240435
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240422#issuecomment-1906200536
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 0c3d9f28c6220e97db0e741d554d7754e524b549.
+bump
