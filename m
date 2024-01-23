@@ -1,15 +1,15 @@
-From: "NguyenCuong17012021" <NguyenCuong17012021@users.noreply.github.com>
+From: "raspher" <raspher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gamescope: 3.11.49 -> 3.11.52-beta6
-Date: Mon, 08 Jan 2024 00:55:37 +0000
-Message-ID: <219548.r1807924847@nixpkgs.nixlore.dev>
-In-Reply-To: <219548@nixpkgs.nixlore.dev>
-References: <219548@nixpkgs.nixlore.dev>
+Subject: Re: Eternal Lands
+Date: Tue, 23 Jan 2024 23:08:32 +0000
+Message-ID: <219441.c1907068653@nixpkgs.nixlore.dev>
+In-Reply-To: <219441@nixpkgs.nixlore.dev>
+References: <219441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219548#pullrequestreview-1807924847
-X-GitHub-Login: NguyenCuong17012021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219441#issuecomment-1907068653
+X-GitHub-Login: raspher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tess
+missing `cal3d` https://repology.org/project/cal3d/versions to package this
