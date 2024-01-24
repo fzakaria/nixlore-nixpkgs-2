@@ -1,21 +1,16 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] meshcentral: 1.1.6 -> 1.1.19
-Date: Mon, 22 Jan 2024 22:12:11 +0000
-Message-ID: <227042.c1904916110@nixpkgs.nixlore.dev>
+Date: Wed, 24 Jan 2024 16:22:41 +0000
+Message-ID: <227042.c1908472579@nixpkgs.nixlore.dev>
 In-Reply-To: <227042@nixpkgs.nixlore.dev>
 References: <227042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227042#issuecomment-1904916110
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227042#issuecomment-1908472579
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> But I gotta say, this isn't the first time you're applying needless pressure because you interpret something to be unmaintained and that's upsetting. I can't remember having signed an SLA.
-
-Fair.
-
-> From what I read you don't even use it, so why do you care so much about this specific package?
-
-I only cared because I was trying to remove vendored lock files. But I guess I now know it won't be possible to remove more than just `yarn.nix` and should stop caring.
+Current state works fine for me.
+Removed `offlineCache` for now: while I do acknowledge that we should probably switch, that one isn't used and it doesn't make any sense to build it.
