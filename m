@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] renoise: 3.3.2 -> 3.4.2
-Date: Mon, 22 Jan 2024 21:14:40 +0000
-Message-ID: <247041.closed.1705958080@nixpkgs.nixlore.dev>
-In-Reply-To: <247041@nixpkgs.nixlore.dev>
-References: <247041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnome: check for package exclusions by name for default program modules
+Date: Wed, 24 Jan 2024 20:53:27 +0000
+Message-ID: <247036.c1908897544@nixpkgs.nixlore.dev>
+In-Reply-To: <247036@nixpkgs.nixlore.dev>
+References: <247036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247041
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247036#issuecomment-1908897544
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@jtojnar This PR has been sitting around for a long time and it's pretty trivial, can it please get merged?
