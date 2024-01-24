@@ -1,12 +1,12 @@
 From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] maestral: enable darwin support
-Date: Wed, 24 Jan 2024 17:55:46 +0000
-Message-ID: <235871.rc1465344056@nixpkgs.nixlore.dev>
+Date: Wed, 24 Jan 2024 17:56:43 +0000
+Message-ID: <235871.rc1465345151@nixpkgs.nixlore.dev>
 In-Reply-To: <235871.patch.600219a3db94@nixpkgs.nixlore.dev>
 References: <235871@nixpkgs.nixlore.dev> <235871.patch.600219a3db94@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235871#discussion_r1465344056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235871#discussion_r1465345151
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/rubicon-objc/default.nix b/pkgs/development/python-modules/rubicon-objc/default.nix
 > @@ -0,0 +1,53 @@
 > [...]
-> +  nativeBuildInputs = [
-> +    setuptools-scm
-> +  ];
+> +, pythonOlder
+> +, setuptools-scm
+> +, unittestCheckHook
+> +}:
 > +
-> +  preCheck = ''
-> +    pushd tests/objc
-> +    make
-> +    popd
+> +buildPythonPackage rec {
+> +  pname = "rubicon-objc";
+> +  version = "0.4.6";
 
-```suggestion
-    make -C tests/objc
-```
+0.4.7 is out
