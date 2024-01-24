@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.nototools: 0.2.17 -> 0.2.19
-Date: Mon, 22 Jan 2024 23:20:47 +0000
-Message-ID: <259563.closed.1705965647@nixpkgs.nixlore.dev>
-In-Reply-To: <259563@nixpkgs.nixlore.dev>
-References: <259563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] sigrok and friends: Update to nightly
+Date: Wed, 24 Jan 2024 21:13:12 +0000
+Message-ID: <259629.c1908924218@nixpkgs.nixlore.dev>
+In-Reply-To: <259629@nixpkgs.nixlore.dev>
+References: <259629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259563
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259629#issuecomment-1908924218
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1404
