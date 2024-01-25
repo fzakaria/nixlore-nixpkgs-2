@@ -1,15 +1,15 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam Witcher 2 fails because of gdk-pixbuf for wrong architecture.
-Date: Tue, 28 Nov 2023 21:38:59 +0000
-Message-ID: <106119.closed.1701207539@nixpkgs.nixlore.dev>
-In-Reply-To: <106119@nixpkgs.nixlore.dev>
-References: <106119@nixpkgs.nixlore.dev>
+Subject: Re: License of package versus license of source/project and propagation of licenses
+Date: Thu, 25 Jan 2024 08:34:33 +0000
+Message-ID: <106471.c1909654834@nixpkgs.nixlore.dev>
+In-Reply-To: <106471@nixpkgs.nixlore.dev>
+References: <106471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106119
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106471#issuecomment-1909654834
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Related: https://github.com/NixOS/nixpkgs/issues/283706
