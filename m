@@ -1,17 +1,18 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: feature request: fetchZip: repack option to recompress the output
-Date: Tue, 23 Jan 2024 20:34:25 +0000
-Message-ID: <255657.c1906874462@nixpkgs.nixlore.dev>
-In-Reply-To: <255657@nixpkgs.nixlore.dev>
-References: <255657@nixpkgs.nixlore.dev>
+Subject: Re: Package request: buildBunModule
+Date: Thu, 25 Jan 2024 15:29:32 +0000
+Message-ID: <255890.c1910441503@nixpkgs.nixlore.dev>
+In-Reply-To: <255890@nixpkgs.nixlore.dev>
+References: <255890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255657#issuecomment-1906874462
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255890#issuecomment-1910441503
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I understand now and agree that some sort of `recompress` option as part of `pkgs.fetchzip` would make sense for an extremely low number packages.
-
-Unfortunately, I am unable to dedicate any time to this any time soon. I am just too busy.
+I'm making some tests with a small package
+https://github.com/NixOS/nixpkgs/pull/283643
+this should be abstractable into some functions later for convenience, I'm going to try to make sure that bun installation from lockfile is actually reproducible.
+The one thing that is going to be painful for anyone, is that every platform will have a different sha256 hash for the dependencies, that won't make any updates easy unfortunately.
