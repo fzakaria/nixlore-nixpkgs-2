@@ -1,15 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentracing-cpp: 1.5.1 -> 1.6.0
-Date: Thu, 19 Oct 2023 09:29:27 +0000
-Message-ID: <104567.merged.1697707767@nixpkgs.nixlore.dev>
-In-Reply-To: <104567@nixpkgs.nixlore.dev>
-References: <104567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] nixpkgs manual in CommonMark using sphinx+myst and jupyter-book
+Date: Thu, 25 Jan 2024 16:30:35 +0000
+Message-ID: <105036.c1910561791@nixpkgs.nixlore.dev>
+In-Reply-To: <105036@nixpkgs.nixlore.dev>
+References: <105036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104567
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105036#issuecomment-1910561791
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2001590b377c46376efbadc92266ff5122bd0b39.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/2024-01-25-documentation-team-meeting-notes-106/38792/1
