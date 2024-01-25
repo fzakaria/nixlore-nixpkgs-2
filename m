@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] onnxruntime: 1.15.1 -> 1.16.3
-Date: Wed, 24 Jan 2024 17:14:02 +0000
-Message-ID: <258392.c1908576953@nixpkgs.nixlore.dev>
-In-Reply-To: <258392@nixpkgs.nixlore.dev>
-References: <258392@nixpkgs.nixlore.dev>
+Subject: Re: Sage cannot start Jupyter notebook
+Date: Thu, 25 Jan 2024 10:35:52 +0000
+Message-ID: <258458.c1909865227@nixpkgs.nixlore.dev>
+In-Reply-To: <258458@nixpkgs.nixlore.dev>
+References: <258458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258392#issuecomment-1908576953
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258458#issuecomment-1909865227
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Turns out the Sage 10.3 patches weren't needed, and Sage 10.2 suffices. Since the 10.2 update is now on master (https://nixpk.gs/pr-tracker.html?pr=283322), this should be fixed. Please check once the channels update.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3327
+@zeuner A test would be good indeed, I will try to find a short way to do it (PRs welcome!). I added the `nbclassic` dependency in October, so it should be available even in NixOS 23.11. Maybe we could add a note about it to the 23.11 release notes, I'm not sure.
