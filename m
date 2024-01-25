@@ -1,15 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "abhillman" <abhillman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bintools-wrapper: Set ZERO_AR_DATE and re-enable LC_UUID on Darwin
-Date: Thu, 30 Nov 2023 13:51:44 +0000
-Message-ID: <188347.c1833823164@nixpkgs.nixlore.dev>
-In-Reply-To: <188347@nixpkgs.nixlore.dev>
-References: <188347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chromium: added patch for declarative extension installation
+Date: Thu, 25 Jan 2024 23:13:00 +0000
+Message-ID: <188086.c1911144764@nixpkgs.nixlore.dev>
+In-Reply-To: <188086@nixpkgs.nixlore.dev>
+References: <188086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188347#issuecomment-1833823164
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188086#issuecomment-1911144764
+X-GitHub-Login: abhillman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's see how it cooks in staging :)
+This is such a nice change. What remains for merging?
