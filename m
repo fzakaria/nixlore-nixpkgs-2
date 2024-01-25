@@ -1,15 +1,15 @@
-From: "lilyball" <lilyball@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnome: check for package exclusions by name for default program modules
-Date: Wed, 24 Jan 2024 20:53:27 +0000
-Message-ID: <247036.c1908897544@nixpkgs.nixlore.dev>
-In-Reply-To: <247036@nixpkgs.nixlore.dev>
-References: <247036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] binutils: 2.40 -> 2.41
+Date: Thu, 25 Jan 2024 10:36:30 +0000
+Message-ID: <246797.c1909866243@nixpkgs.nixlore.dev>
+In-Reply-To: <246797@nixpkgs.nixlore.dev>
+References: <246797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247036#issuecomment-1908897544
-X-GitHub-Login: lilyball
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246797#issuecomment-1909866243
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar This PR has been sitting around for a long time and it's pretty trivial, can it please get merged?
+I'll try again: https://github.com/NixOS/nixpkgs/pull/283732
