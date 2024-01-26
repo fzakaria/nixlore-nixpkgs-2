@@ -1,15 +1,15 @@
-From: "rafaelrc7" <rafaelrc7@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starsector: fix the icon symlink
-Date: Thu, 18 Jan 2024 23:59:03 +0000
-Message-ID: <216917.c1899405951@nixpkgs.nixlore.dev>
-In-Reply-To: <216917@nixpkgs.nixlore.dev>
-References: <216917@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_libaal_1.0.6_=E2=86=92_1.0.7?=
+Date: Fri, 26 Jan 2024 03:58:03 +0000
+Message-ID: <216825.closed.1706241483@nixpkgs.nixlore.dev>
+In-Reply-To: <216825@nixpkgs.nixlore.dev>
+References: <216825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216917#issuecomment-1899405951
-X-GitHub-Login: rafaelrc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216825
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, @necauqua . Could you rebase this PR on the current master branch? I believe the only issue is the change on the maintainers list. Otherwise it looks fine.
+Closed.
