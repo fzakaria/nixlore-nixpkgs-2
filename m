@@ -1,15 +1,23 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation: Update bespoke markdown syntax reference
-Date: Thu, 25 Jan 2024 15:36:42 +0000
-Message-ID: <246357.closed.1706197002@nixpkgs.nixlore.dev>
-In-Reply-To: <246357@nixpkgs.nixlore.dev>
-References: <246357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sunvox: Refactor, add myself as maintainer
+Date: Fri, 26 Jan 2024 00:16:17 +0000
+Message-ID: <246544.r1844905869@nixpkgs.nixlore.dev>
+In-Reply-To: <246544@nixpkgs.nixlore.dev>
+References: <246544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246357
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246544#pullrequestreview-1844905869
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Result of `nixpkgs-review pr 246544` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- sunvox
+
+Reviewed-by: pbsds <pbsds@users.noreply.github.com>
