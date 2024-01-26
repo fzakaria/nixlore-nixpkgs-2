@@ -1,23 +1,17 @@
-From: "Mayeu" <Mayeu@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caddy: Allow adding external plugins
-Date: Tue, 23 Jan 2024 10:31:44 +0000
-Message-ID: <259275.rc1463057835@nixpkgs.nixlore.dev>
-In-Reply-To: <259275.rc1463001643@nixpkgs.nixlore.dev>
-References: <259275@nixpkgs.nixlore.dev> <259275.rc1463001643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gtimelog: unstable-2020-05-16 -> unstable-2023-10-05 & cleanup
+Date: Fri, 26 Jan 2024 06:37:13 +0000
+Message-ID: <259395.c1911556846@nixpkgs.nixlore.dev>
+In-Reply-To: <259395@nixpkgs.nixlore.dev>
+References: <259395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259275#discussion_r1463057835
-X-GitHub-Login: Mayeu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259395#issuecomment-1911556846
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/caddy/default.nix b/pkgs/servers/caddy/default.nix
-> @@ -35,7 +42,34 @@ buildGoModule {
->      "-X github.com/caddyserver/caddy/v2.CustomVersion=${version}"
->    ];
->  
-> -  nativeBuildInputs = [ installShellFiles ];
-> +  nativeBuildInputs = [ gnused installShellFiles ];
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Yes, `sed -i` without an explicit extension (`-i.bak`) won't work on macOS. So we either have to keep `gnused`, or change the sed command on line 49.
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1411
