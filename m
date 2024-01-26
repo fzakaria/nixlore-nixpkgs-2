@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "RobbieBuxton" <RobbieBuxton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mqttx: init at 1.9.8
-Date: Mon, 22 Jan 2024 13:40:06 +0000
-Message-ID: <243622.c1904027153@nixpkgs.nixlore.dev>
-In-Reply-To: <243622@nixpkgs.nixlore.dev>
-References: <243622@nixpkgs.nixlore.dev>
+Subject: Re: The dlib Python package does not respect `cudaSupport` from the given dlib library derivation
+Date: Fri, 26 Jan 2024 11:34:20 +0000
+Message-ID: <243880.c1911932910@nixpkgs.nixlore.dev>
+In-Reply-To: <243880@nixpkgs.nixlore.dev>
+References: <243880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243622#issuecomment-1904027153
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243880#issuecomment-1911932910
+X-GitHub-Login: RobbieBuxton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #282904
+This should be closed now as a PR to fix this has been merged #279927
