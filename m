@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nazarewk" <nazarewk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberry Pi 5 support
-Date: Fri, 26 Jan 2024 05:05:34 +0000
-Message-ID: <260754.c1911487689@nixpkgs.nixlore.dev>
-In-Reply-To: <260754@nixpkgs.nixlore.dev>
-References: <260754@nixpkgs.nixlore.dev>
+Subject: Re: netclient: No support for DNS due to requiring modification of /etc/hosts
+Date: Fri, 26 Jan 2024 11:33:45 +0000
+Message-ID: <260817.c1911932200@nixpkgs.nixlore.dev>
+In-Reply-To: <260817@nixpkgs.nixlore.dev>
+References: <260817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260754#issuecomment-1911487689
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260817#issuecomment-1911932200
+X-GitHub-Login: nazarewk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I am pretty sure this can be closed now that Netmaker abandoned the idea of using hosts file: https://github.com/gravitl/netclient/pull/655
 
-https://discourse.nixos.org/t/install-nixos-on-raspberry-pi-5/38833/2
+I'm just not sure what should be configured instead.
