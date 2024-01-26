@@ -1,13 +1,13 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "farcaller" <farcaller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] haraka: init at 3.0.2
-Date: Fri, 26 Jan 2024 15:52:31 +0000
-Message-ID: <251994.rc1467824103@nixpkgs.nixlore.dev>
+Date: Fri, 26 Jan 2024 16:28:51 +0000
+Message-ID: <251994.rc1467865741@nixpkgs.nixlore.dev>
 In-Reply-To: <251994.rc1467682272@nixpkgs.nixlore.dev>
 References: <251994@nixpkgs.nixlore.dev> <251994.rc1467682272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251994#discussion_r1467824103
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251994#discussion_r1467865741
+X-GitHub-Login: farcaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  postPatch = ''
 > +    cp ${./package-lock.json} ./package-lock.json
 
-If it's too hard @farcaller, let me know and we can merge it like this. I won't die on the hill of blocking that PR for this.
+Apparently, the upstream isn't against the lockfile per se, there was a discussion in https://github.com/haraka/Haraka/issues/2960 on that specific issue. I filed https://github.com/haraka/Haraka/issues/3271 to see if they will reconsider.
