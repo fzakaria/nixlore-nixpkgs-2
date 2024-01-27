@@ -1,17 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/lib/test-driver: use QMP API to watch for VM state
-Date: Fri, 26 Jan 2024 18:09:14 +0000
-Message-ID: <257535.c1912478235@nixpkgs.nixlore.dev>
+Date: Sat, 27 Jan 2024 11:00:05 +0000
+Message-ID: <257535.c1913116016@nixpkgs.nixlore.dev>
 In-Reply-To: <257535@nixpkgs.nixlore.dev>
 References: <257535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257535#issuecomment-1912478235
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257535#issuecomment-1913116016
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Understandable, I guess you can revert this commit in the meantime but we really need a root cause analysis or more logs on what's going on. I don't have non NixOS systems that can run a VM test so... Unfortunately I cannot reproduce anything you sent so far.
-
-It'd be helpful to have full systems details like OS, presence of sandbox, etc. What nix-info gives you.
+@AleXoundOS I am unable to reproduce your problem on Debian 12 using `nix run github:alexoundos/minimal-nixos-test-flake?rev=ecaf8ebcf3eb4b457744a501c279ee858f77a93d#checks.x86_64-linux.dummy-test.driver`.
