@@ -1,21 +1,24 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nextcloud: Move objectstore options into settings
-Date: Sat, 27 Jan 2024 10:58:12 +0000
-Message-ID: <245352.r1847055091@nixpkgs.nixlore.dev>
-In-Reply-To: <245352@nixpkgs.nixlore.dev>
-References: <245352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/nextcloud: Move database options into freeForm settings
+Date: Sat, 27 Jan 2024 11:56:49 +0000
+Message-ID: <245155.rc1468449378@nixpkgs.nixlore.dev>
+In-Reply-To: <245155.rc1468440906@nixpkgs.nixlore.dev>
+References: <245155@nixpkgs.nixlore.dev> <245155.rc1468440906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245352#pullrequestreview-1847055091
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245155#discussion_r1468449378
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+> @@ -133,6 +133,7 @@ let
+>        in
+>          if x == null then "false"
+>          else boolToString x;
+> +    dropNullFields = filterAttrs (_: v: v != null);
 
-Requires a rebase against master.
+> I think I'd prefer to explicitly drop dbuser/dbname if dbtype=="sqlite" and vice versa (also, an assertion should be thrown if e.g. sqlite & dbuser are set rather than silently letting this fail at runtime).
 
-Also, would you be interested in adding a test including e.g. garage or minio?
-I'll probably add it eventually anyways, at the end of the day it's my fault that I haven't enforced that in the original PR :sweat_smile: 
-But having a test for that configuration part would be very helpful IMHO.
+Thanks for the feedback :) How should this work exactly? Does one have to explicitly set dbuser/dbname to `null` if dbtype=="sqlite"?
