@@ -1,15 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] lib.systems.examples: deprecate in preparation for removal
-Date: Tue, 23 Jan 2024 05:18:47 +0000
-Message-ID: <250073.closed.1705987127@nixpkgs.nixlore.dev>
-In-Reply-To: <250073@nixpkgs.nixlore.dev>
-References: <250073@nixpkgs.nixlore.dev>
+Subject: Re: clipboard sync broken with both `xpra` and `xrdp`
+Date: Sun, 28 Jan 2024 10:12:17 +0000
+Message-ID: <250533.c1913543145@nixpkgs.nixlore.dev>
+In-Reply-To: <250533@nixpkgs.nixlore.dev>
+References: <250533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250073
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250533#issuecomment-1913543145
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> environment.etc = {
+>   "xrdp/sesman.ini".source = "${config.services.xrdp.confDir}/sesman.ini";
+> };
+
+This works for the session, after the login. Did you manage to get copy/paste working in the login screen?
