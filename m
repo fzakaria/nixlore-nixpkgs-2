@@ -1,15 +1,21 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libcamera: does not build reproducibly
-Date: Sat, 20 Jan 2024 14:57:12 +0000
-Message-ID: <230289.c1902123698@nixpkgs.nixlore.dev>
-In-Reply-To: <230289@nixpkgs.nixlore.dev>
-References: <230289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libbpf: add some key reverse dependencies to `passthru.tests`
+Date: Sun, 28 Jan 2024 11:26:55 +0000
+Message-ID: <230368.r1847496183@nixpkgs.nixlore.dev>
+In-Reply-To: <230368@nixpkgs.nixlore.dev>
+References: <230368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230289#issuecomment-1902123698
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230368#pullrequestreview-1847496183
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have a possible solution to contribute upstream at https://codeberg.org/raboof/libcamera/commit/6ed45e756eed4dc1420352ab5547bb020d619d44 / https://lists.libcamera.org/pipermail/libcamera-devel/2024-January/040186.html
+Approved.
+
+Not sure why maintainers didn't get pinged by ofborg -- a bit late to the party but LGTM, these pretty much are the packages we'd want to test.
+
+(note to self: pahole and linux will also get rebuilt through nixosTests.bpf as it needs pahole to build linux, and needs linux to start the test VM)
+
+Reviewed-by: martinetd <martinetd@users.noreply.github.com>
