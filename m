@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] icingaweb2: 2.11.4 -> 2.12.1
-Date: Sun, 28 Jan 2024 10:56:08 +0000
-Message-ID: <259917.merged.1706439368@nixpkgs.nixlore.dev>
-In-Reply-To: <259917@nixpkgs.nixlore.dev>
-References: <259917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libbacktrace: unstable-2022-12-16 -> unstable-2023-11-30
+Date: Sun, 28 Jan 2024 10:58:25 +0000
+Message-ID: <259978.c1913554601@nixpkgs.nixlore.dev>
+In-Reply-To: <259978@nixpkgs.nixlore.dev>
+References: <259978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259978#issuecomment-1913554601
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 22635a730a8e87f40f91fbcbc8dcbb0909a47d41.
+@ofborg eval
