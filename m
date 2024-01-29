@@ -1,13 +1,13 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] dotnetCorePackages.dotnet_8: build from source
-Date: Sun, 28 Jan 2024 15:38:17 +0000
-Message-ID: <190129.rc1468889029@nixpkgs.nixlore.dev>
+Date: Mon, 29 Jan 2024 09:34:09 +0000
+Message-ID: <190129.rc1469308479@nixpkgs.nixlore.dev>
 In-Reply-To: <190129.rc1468789278@nixpkgs.nixlore.dev>
 References: <190129@nixpkgs.nixlore.dev> <190129.rc1468789278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190129#discussion_r1468889029
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190129#discussion_r1469308479
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,16 +19,10 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  dotnet8Packages = recurseIntoAttrs (callPackage ../development/compilers/dotnet/sdk/8 {});
 
-I was going for something along the lines of `python3Packages`, but I'm open to alternatives.
+Oh, that's a good idea actually. I think the Core referred to the .NET Core product, to avoid conflicts with the dotnetPackages namespace.
 
-I wanted to combine the sdk/runtime/aspnetcore/etc in one place for a given version and (source vs binary).
+I think we can leave the dotnet8Packages then. Are the binary 8.0 build also available under this name?
 
-I could put it all under `dotnetCorePackages.srcBuild`, but:
+And also I wonder what should we do in case we'll want to have multiple minor versions at once (like 8.0 and 8.1), but I don't think something like that will be needed often.
 
-- I'm not sure if 'dotnetCore' was mean to refer to .NET Core the product, or simply be the core packages for the dotnet ecosystem.  If the former, I think the name is obsolete and it's generally referred to as just 'dotnet' now.  I imagined we'd be able to eventually merge/replace the old `dotnetPackages` with `dotnet8Packages`, and maintain multiple major versions in parallel.  If it's the latter, then I don't mind using the same name, but I don't see anything else in nixpkgs using `...CorePackages`.
-
-- I think the source build should take precedence, e.g. `firefox` vs. `firefox-bin`.
-
-I'm aiming for something where you can do (similar to python) `dotnet8Packages.buildDotnetModule {}` without specifying sdk/runtime, and having the source and binary versions compatible so you could do:  `{ dotnet8Packages = dotnet8Packages-bin; }`
-
-I thought it was best to avoid doing anything to the existing packages in this change.
+Overall I agree with you, and the whole dotnet package naming needs a big refactor, unfortunately that will be hard to do without breaking changes :)
