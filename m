@@ -1,15 +1,21 @@
-From: "jmmaloney4" <jmmaloney4@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: how to use the nix node SDK for pulumi ?
-Date: Sat, 27 Jan 2024 00:05:04 +0000
-Message-ID: <218815.c1912850216@nixpkgs.nixlore.dev>
+Date: Mon, 29 Jan 2024 13:51:18 +0000
+Message-ID: <218815.c1914737459@nixpkgs.nixlore.dev>
 In-Reply-To: <218815@nixpkgs.nixlore.dev>
 References: <218815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218815#issuecomment-1912850216
-X-GitHub-Login: jmmaloney4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218815#issuecomment-1914737459
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@teto How did you use `node2nix` to get this to work? I can't quite seem to make this work in my devShell. Maybe you could share a snippet? Thank you
+now I would use buildNpmPackage from nixpkgs that is much better.
+So you need:
+- pulumi
+- the provider
+- and the client 
+
+I would like to have a clear documentation on how to have a working setup without needing to phone home  https://github.com/pulumi/pulumi/issues/14525
