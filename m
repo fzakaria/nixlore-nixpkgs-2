@@ -1,22 +1,17 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pinentry: remove multiple outputs
-Date: Mon, 15 Jan 2024 19:20:36 +0000
-Message-ID: <133542.rc1452689995@nixpkgs.nixlore.dev>
-In-Reply-To: <133542.rc1452666068@nixpkgs.nixlore.dev>
-References: <133542@nixpkgs.nixlore.dev> <133542.rc1452666068@nixpkgs.nixlore.dev>
+Date: Mon, 29 Jan 2024 14:54:24 +0000
+Message-ID: <133542.c1914860015@nixpkgs.nixlore.dev>
+In-Reply-To: <133542@nixpkgs.nixlore.dev>
+References: <133542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133542#discussion_r1452689995
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133542#issuecomment-1914860015
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/xserver.nix b/nixos/modules/services/x11/xserver.nix
-> @@ -749,6 +749,8 @@ in
->      boot.kernel.sysctl."fs.inotify.max_user_instances" = mkDefault 524288;
->      boot.kernel.sysctl."fs.inotify.max_user_watches" = mkDefault 524288;
->  
-> +    programs.gnupg.agent.pinentryPackage = lib.mkDefault pkgs.pinentry-gnome3;
+I've rebased the PR against master to fix the failing ofborg eval.
 
-Hmm, I think distinct priorities for every different pinentry would be a bit silly.  Maybe go back to define the default in the gnupg module?
+What's the plan to continue this? We should move forward with this and make pinentry a lot smaller.
