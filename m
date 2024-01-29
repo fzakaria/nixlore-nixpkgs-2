@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "djahandarie" <djahandarie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dav1d: 1.2.1 -> 1.3.0
-Date: Mon, 29 Jan 2024 10:27:19 +0000
-Message-ID: <260102.merged.1706524039@nixpkgs.nixlore.dev>
-In-Reply-To: <260102@nixpkgs.nixlore.dev>
-References: <260102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtcqs: init at 0.6.2
+Date: Mon, 29 Jan 2024 14:33:40 +0000
+Message-ID: <260371.r1848820263@nixpkgs.nixlore.dev>
+In-Reply-To: <260371@nixpkgs.nixlore.dev>
+References: <260371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260102
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260371#pullrequestreview-1848820263
+X-GitHub-Login: djahandarie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ca3e84dd0df202815e8c3487d7e5dad585ac3564.
+Approved.
+
+Reviewed-by: djahandarie <djahandarie@users.noreply.github.com>
