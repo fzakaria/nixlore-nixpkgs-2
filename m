@@ -1,13 +1,13 @@
-From: "spikespaz" <spikespaz@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] onnxruntime: 1.15.1 -> 1.16.3
-Date: Mon, 29 Jan 2024 15:10:51 +0000
-Message-ID: <258392.rc1469738963@nixpkgs.nixlore.dev>
+Date: Mon, 29 Jan 2024 15:54:00 +0000
+Message-ID: <258392.rc1469807103@nixpkgs.nixlore.dev>
 In-Reply-To: <258392.rc1467923087@nixpkgs.nixlore.dev>
 References: <258392@nixpkgs.nixlore.dev> <258392.rc1467923087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258392#discussion_r1469738963
-X-GitHub-Login: spikespaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258392#discussion_r1469807103
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      })
 > +    ];
 
-@Atemu What is the alternative? Do you want `src` to be defined inline and pinned to a specific `rev`? I see this existing thing done in multiple places in Nixpkgs, we'd be warned if the hunks fail to apply, then we know to go fix the patch.
+Why isn't that patch applied to the eigen package?
