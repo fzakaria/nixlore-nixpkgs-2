@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libbacktrace: unstable-2022-12-16 -> unstable-2023-11-30
-Date: Mon, 29 Jan 2024 13:53:55 +0000
-Message-ID: <259978.merged.1706536435@nixpkgs.nixlore.dev>
-In-Reply-To: <259978@nixpkgs.nixlore.dev>
-References: <259978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] exegol: init at 4.3.1
+Date: Tue, 30 Jan 2024 07:10:54 +0000
+Message-ID: <259785.merged.1706598654@nixpkgs.nixlore.dev>
+In-Reply-To: <259785@nixpkgs.nixlore.dev>
+References: <259785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259978
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259785
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6980de161168d6e6031aceddd93727f4b189840d.
+Merged into master as c7429f2677f62ed903468ede39ea71fe4fb57b7a.
