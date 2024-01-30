@@ -1,15 +1,28 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Ceph 17.x: "ceph-mgr ... Module not found: 'k8sevents'"
-Date: Wed, 24 Jan 2024 17:39:31 +0000
-Message-ID: <241482.closed.1706117971@nixpkgs.nixlore.dev>
-In-Reply-To: <241482@nixpkgs.nixlore.dev>
-References: <241482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.dirty-equals: 0.5.0 -> 0.6.0
+Date: Tue, 30 Jan 2024 23:36:50 +0000
+Message-ID: <241112.rc1472117985@nixpkgs.nixlore.dev>
+In-Reply-To: <241112.patch.eade7923a082@nixpkgs.nixlore.dev>
+References: <241112@nixpkgs.nixlore.dev> <241112.patch.eade7923a082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241482
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241112#discussion_r1472117985
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/python-modules/pytest-examples/default.nix b/pkgs/development/python-modules/pytest-examples/default.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +
+> +  buildInputs = [
+> +    pytest
+> +  ];
+> +
+> +  propagatedBuildInputs = [
+> +    black
+> +    ruff
+
+```suggestion
+```
