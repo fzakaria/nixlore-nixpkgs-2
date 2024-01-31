@@ -1,17 +1,17 @@
-From: "Daniel-McLarty" <Daniel-McLarty@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Handbrake: Cannot load libnvidia-encode.so.1
-Date: Sun, 28 Jan 2024 00:14:14 +0000
-Message-ID: <244934.c1913380643@nixpkgs.nixlore.dev>
-In-Reply-To: <244934@nixpkgs.nixlore.dev>
-References: <244934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.trafilatura: init at 1.6.3
+Date: Wed, 31 Jan 2024 00:50:46 +0000
+Message-ID: <244656.c1918165426@nixpkgs.nixlore.dev>
+In-Reply-To: <244656@nixpkgs.nixlore.dev>
+References: <244656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244934#issuecomment-1913380643
-X-GitHub-Login: Daniel-McLarty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244656#issuecomment-1918165426
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Ok then I reopen
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Thanks
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3364
