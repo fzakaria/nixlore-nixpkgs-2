@@ -1,15 +1,31 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] foonathan-memory: init at 0.7-3
-Date: Tue, 30 Jan 2024 09:17:53 +0000
-Message-ID: <254526.c1916395025@nixpkgs.nixlore.dev>
-In-Reply-To: <254526@nixpkgs.nixlore.dev>
-References: <254526@nixpkgs.nixlore.dev>
+Date: Wed, 31 Jan 2024 18:29:49 +0000
+Message-ID: <254526.rc1473286561@nixpkgs.nixlore.dev>
+In-Reply-To: <254526.patch.c5b2dd9e8d2e@nixpkgs.nixlore.dev>
+References: <254526@nixpkgs.nixlore.dev> <254526.patch.c5b2dd9e8d2e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254526#issuecomment-1916395025
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254526#discussion_r1473286561
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I pushed a small improvement to use `finalAttrs.finalPackage.doCheck` for building tests.
+> diff --git a/pkgs/by-name/fo/foonathan-memory/package.nix b/pkgs/by-name/fo/foonathan-memory/package.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +, cmake
+> +, doctest
+> +}:
+> +
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "foonathan-memory";
+> +  version = "0.7-3";
+> +
+
+```suggestion
+
+  outputs = [ "out" "dev" ];
+
+```
