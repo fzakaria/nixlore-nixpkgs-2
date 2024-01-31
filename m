@@ -1,16 +1,17 @@
-From: "michaelBelsanti" <michaelBelsanti@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] appimageTools: add libmpg123 to the environment
-Date: Sat, 27 Jan 2024 05:30:17 +0000
-Message-ID: <258852.c1913008891@nixpkgs.nixlore.dev>
+Date: Wed, 31 Jan 2024 15:19:18 +0000
+Message-ID: <258852.c1919318618@nixpkgs.nixlore.dev>
 In-Reply-To: <258852@nixpkgs.nixlore.dev>
 References: <258852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258852#issuecomment-1913008891
-X-GitHub-Login: michaelBelsanti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258852#issuecomment-1919318618
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah my bad, I forgot to mention I used the snippet from [this wiki page](https://nixos.wiki/wiki/Appimage
-) to make it possible for the launcher to execute the appimages.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3371
