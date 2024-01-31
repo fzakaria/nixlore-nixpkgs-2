@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "con-f-use" <con-f-use@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gtimelog: unstable-2020-05-16 -> unstable-2023-10-05 & cleanup
-Date: Mon, 29 Jan 2024 20:41:52 +0000
-Message-ID: <259395.c1915526896@nixpkgs.nixlore.dev>
-In-Reply-To: <259395@nixpkgs.nixlore.dev>
-References: <259395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/openssh: add support for authorized principals
+Date: Wed, 31 Jan 2024 19:35:11 +0000
+Message-ID: <259425.c1919799983@nixpkgs.nixlore.dev>
+In-Reply-To: <259425@nixpkgs.nixlore.dev>
+References: <259425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259395#issuecomment-1915526896
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259425#issuecomment-1919799983
+X-GitHub-Login: con-f-use
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Btw this kind of `pkgs/by-name` check failure is fixed for future PRs now that https://github.com/NixOS/nixpkgs/pull/284765 is merged :)
+Maybe the documentation could mention, that this is meant to be used with `services.openssh.extraConfig = "TrustedUserCAKeys <some_cert_file>";` and how to sign an SSH public key and use that signed key or at least link the documentation that explains it. @aanderse
