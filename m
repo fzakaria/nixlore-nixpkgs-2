@@ -1,20 +1,19 @@
-From: "Vaisakhkm2625" <Vaisakhkm2625@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to export drawio diagram using the CLI
-Date: Thu, 25 Jan 2024 23:53:40 +0000
-Message-ID: <250986.c1911185137@nixpkgs.nixlore.dev>
-In-Reply-To: <250986@nixpkgs.nixlore.dev>
-References: <250986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gramps: 5.1.4 -> 5.1.6
+Date: Wed, 31 Jan 2024 12:59:01 +0000
+Message-ID: <250953.r1853672195@nixpkgs.nixlore.dev>
+In-Reply-To: <250953@nixpkgs.nixlore.dev>
+References: <250953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250986#issuecomment-1911185137
-X-GitHub-Login: Vaisakhkm2625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250953#pullrequestreview-1853672195
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-for now as a work around, we can run it as a xwayland client right?
-```
-env -u WAYLAND_DISPLAY drawio ./hello.drawio.png
-```
+Approved.
 
-this is working for me... though it's blurry because it's using xwayland..
+LGTM, thanks.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>
