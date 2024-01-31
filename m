@@ -1,36 +1,27 @@
-From: "andrew222651" <andrew222651@users.noreply.github.com>
+From: "codifryed" <codifryed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Xonsh adds unwanted entries to PATH
-Date: Thu, 18 Jan 2024 23:15:34 +0000
-Message-ID: <248978.c1899367575@nixpkgs.nixlore.dev>
-In-Reply-To: <248978@nixpkgs.nixlore.dev>
-References: <248978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coolercontrol: init at 1.1.1
+Date: Wed, 31 Jan 2024 16:23:23 +0000
+Message-ID: <248972.rc1473110125@nixpkgs.nixlore.dev>
+In-Reply-To: <248972.rc1452428823@nixpkgs.nixlore.dev>
+References: <248972@nixpkgs.nixlore.dev> <248972.rc1452428823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248978#issuecomment-1899367575
-X-GitHub-Login: andrew222651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248972#discussion_r1473110125
+X-GitHub-Login: codifryed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think the recommended way to do this is to add an override to xonsh.
-> 
-> ```
->       (pkgs.xonsh.override {
->         extraPackages = pypkgs: ps: [ ps.requests ];
->       })
-> ```
-> 
-> See #240246
+> diff --git a/pkgs/applications/system/coolercontrol/coolercontrol-ui-data.nix b/pkgs/applications/system/coolercontrol/coolercontrol-ui-data.nix
+> @@ -0,0 +1,21 @@
+> [...]
+> +  npmDepsHash = "sha256-4kLWCW8kJQqLG9uprre/Hu9JpH9RwqDUeD9WPVvkHQc=";
+> +
+> +  postBuild = ''
+> +    cp -r dist $out
+> +  '';
+> +
+> +  dontInstall = true;
+> +}
 
-That's a help but if I launch a nested xonsh by running `xonsh -i` in xonsh, the extra packages are gone.
-
-I've removed these unwanted `PATH` entries by doing, e.g. in `configuration.nix`:
-```nix
-programs.xonsh.enable = true;
-programs.xonsh.package = pkgs.xonsh.override {
-  xonsh-unwrapped = pkgs.xonsh-unwrapped.overridePythonAttrs (
-    old: {dontWrapPythonPrograms = true;}
-  );
-};
-```
-Everything works fine so far.
+applied.
