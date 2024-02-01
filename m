@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "autrimpo" <autrimpo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfsprogs: 6.4.0 -> 6.6.0
-Date: Thu, 01 Feb 2024 11:02:12 +0000
-Message-ID: <260867.c1921063781@nixpkgs.nixlore.dev>
-In-Reply-To: <260867@nixpkgs.nixlore.dev>
-References: <260867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] onnxruntime: add CUDA support
+Date: Thu, 01 Feb 2024 16:07:29 +0000
+Message-ID: <260745.c1921672778@nixpkgs.nixlore.dev>
+In-Reply-To: <260745@nixpkgs.nixlore.dev>
+References: <260745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260867#issuecomment-1921063781
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260745#issuecomment-1921672778
+X-GitHub-Login: autrimpo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will merge this in a few days, if nobody objects.
+I think it's the same issue as reported in #284145, so I'm going to mark this as draft until #258392 gets merged and then rebase the changes on top of that.
