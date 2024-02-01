@@ -1,15 +1,27 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] youtrack: 2022.3.65371 -> 2023.3.23390
-Date: Thu, 01 Feb 2024 12:36:14 +0000
-Message-ID: <254214.merged.1706790974@nixpkgs.nixlore.dev>
-In-Reply-To: <254214@nixpkgs.nixlore.dev>
-References: <254214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] foonathan-memory: init at 0.7-3
+Date: Thu, 01 Feb 2024 20:11:32 +0000
+Message-ID: <254526.rc1475088915@nixpkgs.nixlore.dev>
+In-Reply-To: <254526.rc1473293555@nixpkgs.nixlore.dev>
+References: <254526@nixpkgs.nixlore.dev> <254526.rc1473293555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254214
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254526#discussion_r1475088915
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a381fac62b0d65a56fe34f3ea27599bc8af608ac.
+> diff --git a/pkgs/by-name/fo/foonathan-memory/package.nix b/pkgs/by-name/fo/foonathan-memory/package.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +      url = "https://sources.debian.org/data/main/f/foonathan-memory/0.7.3-2/debian/patches/0001-Use-system-doctest.patch";
+> +      hash = "sha256-/MuDeeIh+7osz11VfsAsQzm9HMZuifff+MDU3bDDxRE=";
+> +    })
+> +  ];
+> +
+> +  cmakeFlags = [
+> +    "-DFOONATHAN_MEMORY_BUILD_TESTS=${if finalAttrs.finalPackage.doCheck then "ON" else "OFF"}"
+> +  ] ++ lib.optional (!stdenv.hostPlatform.isStatic) "-DBUILD_SHARED_LIBS=ON";
+
+Applied, thanks!
