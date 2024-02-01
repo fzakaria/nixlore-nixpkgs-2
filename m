@@ -1,23 +1,25 @@
-From: "ralismark" <ralismark@users.noreply.github.com>
+From: "totoroot" <totoroot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] astrometry.net: init at 0.94
-Date: Thu, 01 Feb 2024 04:56:36 +0000
-Message-ID: <225856.r1855404773@nixpkgs.nixlore.dev>
-In-Reply-To: <225856@nixpkgs.nixlore.dev>
-References: <225856@nixpkgs.nixlore.dev>
+Subject: Re: Tracking Issue: Intel MIPI/IPU6 webcam-support
+Date: Thu, 01 Feb 2024 09:26:58 +0000
+Message-ID: <225743.c1920881975@nixpkgs.nixlore.dev>
+In-Reply-To: <225743@nixpkgs.nixlore.dev>
+References: <225743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225856#pullrequestreview-1855404773
-X-GitHub-Login: ralismark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225743#issuecomment-1920881975
+X-GitHub-Login: totoroot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I tried using the patches @flokli shared (thanks for that! :tada:), but am getting the following error:
+```nix
+       error: The option `services.pipewire.package' is defined multiple times while it's expected to be unique.
 
-Result of `nixpkgs-review pr 225856` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- astrometry-net
-
-Reviewed-by: ralismark <ralismark@users.noreply.github.com>
+       Definition values:
+       - In `/nix/store/922mdha01rihw0c3y7wlvd7dc8dblqqb-source/modules/hardware/ipu6-softisp/config.nix': <derivation pipewire-1.0.0>
+       - In `/nix/store/922mdha01rihw0c3y7wlvd7dc8dblqqb-source': <derivation pipewire-1.0.0>
+       Use `lib.mkForce value` or `lib.mkDefault value` to change the priority on any of these definitions.
+```
+However, while I did enable `services.pipewire` in my config, I did not explicitely set a value for `services.pipewire.package`. The error is not very helpful, since I certainly did not define it on top-level of my config.
+Forcing the patched package with `lib.mkForce` does not work either. Any pointers which module might have set it? :thinking:
