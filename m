@@ -1,17 +1,15 @@
-From: "jonathanlking" <jonathanlking@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: p11-kit fails to build locally on non-NixOS systems (single-user install) due to failing tests on master
-Date: Mon, 01 Jan 2024 16:57:46 +0000
-Message-ID: <96715.c1873399958@nixpkgs.nixlore.dev>
-In-Reply-To: <96715@nixpkgs.nixlore.dev>
-References: <96715@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 92: aerospike-server-4.2.0.4: 1 advisory [9.8]
+Date: Thu, 01 Feb 2024 16:20:40 +0000
+Message-ID: <96781.closed.1706804440@nixpkgs.nixlore.dev>
+In-Reply-To: <96781@nixpkgs.nixlore.dev>
+References: <96781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96715#issuecomment-1873399958
-X-GitHub-Login: jonathanlking
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96781
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar good spot, thanks!
-Yes, adding back the `preCheck` step that sets `FAKED_MODE` makes things build again 🎉
-I intend to open a PR with that change now.
+Closed.
