@@ -1,13 +1,13 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "CohenCyril" <CohenCyril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] adding vscoq language server
-Date: Thu, 01 Feb 2024 08:23:34 +0000
-Message-ID: <256515.rc1473989079@nixpkgs.nixlore.dev>
+Date: Thu, 01 Feb 2024 08:26:10 +0000
+Message-ID: <256515.rc1473992918@nixpkgs.nixlore.dev>
 In-Reply-To: <256515.rc1473785653@nixpkgs.nixlore.dev>
 References: <256515@nixpkgs.nixlore.dev> <256515.rc1473785653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256515#discussion_r1473989079
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256515#discussion_r1473992918
+X-GitHub-Login: CohenCyril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    [ coq glib gnome.adwaita-icon-theme wrapGAppsHook ] ++
 > +    (with coq.ocamlPackages; [ findlib
 
-Ok. Fine then. Sorry for the wrong suggestion.
+Your suggestion actually looks fine... I would prefer to understand why it does not work.
