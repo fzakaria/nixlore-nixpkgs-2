@@ -1,18 +1,29 @@
-From: "abmantis" <abmantis@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Certain packages do not respect the `NIXOS_OZONE_WL` environment variable
-Date: Sat, 27 Jan 2024 23:30:36 +0000
-Message-ID: <256401.c1913366625@nixpkgs.nixlore.dev>
-In-Reply-To: <256401@nixpkgs.nixlore.dev>
-References: <256401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adding vscoq language server
+Date: Thu, 01 Feb 2024 04:40:29 +0000
+Message-ID: <256515.rc1473785653@nixpkgs.nixlore.dev>
+In-Reply-To: <256515.patch.bca341baba58@nixpkgs.nixlore.dev>
+References: <256515@nixpkgs.nixlore.dev> <256515.patch.bca341baba58@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256401#issuecomment-1913366625
-X-GitHub-Login: abmantis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256515#discussion_r1473785653
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For some reason the following is not working: https://github.com/NixOS/nixpkgs/compare/master...abmantis:nixpkgs:patch-2
-But this is: https://github.com/NixOS/nixpkgs/compare/master...abmantis:nixpkgs:ferdium_wayland
+> diff --git a/pkgs/development/coq-modules/vscoq-language-server/default.nix b/pkgs/development/coq-modules/vscoq-language-server/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +in
+> +ocamlPackages.buildDunePackage {
+> +  pname = "vscoq-language-server";
+> +  inherit (fetched) version;
+> +  src = "${fetched.src}/language-server";
+> +  buildInputs =
+> +    [ coq glib gnome.adwaita-icon-theme wrapGAppsHook ] ++
+> +    (with coq.ocamlPackages; [ findlib
 
-I do have both NIXOS_OZONE_WL and WAYLAND_DISPLAY set.
+```suggestion
+    (with ocamlPackages; [
+```
