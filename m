@@ -1,18 +1,15 @@
-From: "codifryed" <codifryed@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coolercontrol: init at 1.1.1
-Date: Wed, 31 Jan 2024 16:26:27 +0000
-Message-ID: <248972.c1919457542@nixpkgs.nixlore.dev>
-In-Reply-To: <248972@nixpkgs.nixlore.dev>
-References: <248972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libjpeg_turbo: 2.1.5.1 -> 3.0.0
+Date: Thu, 01 Feb 2024 20:18:48 +0000
+Message-ID: <248969.c1922162056@nixpkgs.nixlore.dev>
+In-Reply-To: <248969@nixpkgs.nixlore.dev>
+References: <248969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248972#issuecomment-1919457542
-X-GitHub-Login: codifryed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248969#issuecomment-1922162056
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@OPNA2608  🙏🏼 
-1.1.0 Update  
-Release Notes: https://gitlab.com/coolercontrol/coolercontrol/-/releases/1.1.0  
-We're OK-to-go from my side 👍🏼
+Done in https://github.com/NixOS/nixpkgs/pull/285136.
