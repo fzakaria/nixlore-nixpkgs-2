@@ -1,15 +1,28 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adding vscoq language server
-Date: Thu, 01 Feb 2024 09:10:43 +0000
-Message-ID: <256515.merged.1706778643@nixpkgs.nixlore.dev>
-In-Reply-To: <256515@nixpkgs.nixlore.dev>
-References: <256515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zing: init at 24.03.0.0
+Date: Thu, 01 Feb 2024 19:55:39 +0000
+Message-ID: <256354.rc1475072815@nixpkgs.nixlore.dev>
+In-Reply-To: <256354@nixpkgs.nixlore.dev>
+References: <256354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256515
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256354#discussion_r1475072815
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4116f0379e4f6219c548efc4e29a3b4c1dd9de3f.
+> diff --git a/pkgs/development/compilers/zing/default.nix b/pkgs/development/compilers/zing/default.nix
+> @@ -0,0 +1,89 @@
+> [...]
+> +, fetchzip
+> +, lib
+> +, setJavaClassPath
+> +, stdenv
+> +, stdenvNoCC
+> +, xorg
+> +, zlib
+> +,
+
+```suggestion
+```
