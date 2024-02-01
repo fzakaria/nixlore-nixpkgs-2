@@ -1,13 +1,13 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "rtetley" <rtetley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] adding vscoq language server
-Date: Thu, 01 Feb 2024 04:40:29 +0000
-Message-ID: <256515.rc1473785653@nixpkgs.nixlore.dev>
-In-Reply-To: <256515.patch.bca341baba58@nixpkgs.nixlore.dev>
-References: <256515@nixpkgs.nixlore.dev> <256515.patch.bca341baba58@nixpkgs.nixlore.dev>
+Date: Thu, 01 Feb 2024 07:10:50 +0000
+Message-ID: <256515.rc1473893541@nixpkgs.nixlore.dev>
+In-Reply-To: <256515.rc1473785653@nixpkgs.nixlore.dev>
+References: <256515@nixpkgs.nixlore.dev> <256515.rc1473785653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256515#discussion_r1473785653
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256515#discussion_r1473893541
+X-GitHub-Login: rtetley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    [ coq glib gnome.adwaita-icon-theme wrapGAppsHook ] ++
 > +    (with coq.ocamlPackages; [ findlib
 
-```suggestion
-    (with ocamlPackages; [
-```
+On my machine if I don't specify coq.ocamlPackages vscoq-language-server does not build, it no longer finds coq-core.
