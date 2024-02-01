@@ -1,15 +1,15 @@
-From: "andreiburdusa" <andreiburdusa@users.noreply.github.com>
+From: "dacioromero" <dacioromero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Alt+Tab Scroll Workaround doesn't work
-Date: Tue, 30 Jan 2024 22:11:02 +0000
-Message-ID: <220471.c1917981984@nixpkgs.nixlore.dev>
-In-Reply-To: <220471@nixpkgs.nixlore.dev>
-References: <220471@nixpkgs.nixlore.dev>
+Subject: Re: psst: displays a blank screen on KDE Wayland
+Date: Thu, 01 Feb 2024 01:54:52 +0000
+Message-ID: <220297.c1920347596@nixpkgs.nixlore.dev>
+In-Reply-To: <220297@nixpkgs.nixlore.dev>
+References: <220297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220471#issuecomment-1917981984
-X-GitHub-Login: andreiburdusa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220297#issuecomment-1920347596
+X-GitHub-Login: dacioromero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the suggestion, but I'm not using gnome anymore
+Unfortunately that doesn't help, the issue is the same as when I first reported it
