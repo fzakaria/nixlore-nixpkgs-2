@@ -1,36 +1,29 @@
 From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/netbird-server: init module
-Date: Tue, 30 Jan 2024 09:03:47 +0000
-Message-ID: <247118.c1916369986@nixpkgs.nixlore.dev>
+Date: Thu, 01 Feb 2024 14:51:07 +0000
+Message-ID: <247118.rc1474607155@nixpkgs.nixlore.dev>
 In-Reply-To: <247118@nixpkgs.nixlore.dev>
 References: <247118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247118#issuecomment-1916369986
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247118#discussion_r1474607155
 X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just stumbled upon this after being 90% done with setting this up for myself.
-One thing that would be nice is being able to pass also the turn password via a file. This is how I did that:
-```nix
-services.coturn = mkIf cfg.createCoturn {
-  enable = true;
-  lt-cred-mech = true;
-  no-cli = true;
-  extraConfig = ''
-    fingerprint
-    no-software-attribute
-    external-ip=${domain}
-  '';
-};
+> diff --git a/nixos/modules/services/networking/netbird-server.nix b/nixos/modules/services/networking/netbird-server.nix
+> @@ -0,0 +1,529 @@
+> [...]
+> +              (name: path: "export ${name}=$(cat ${path})")
+> +              (filterAttrs (_: p: p != null) cfg.secretFiles)))}
+> +
+> +          envsubst '$TURN_PASSWORD $TURN_SECRET $STUN_PASSWORD $AUTH_CLIENT_SECRET $IDP_MGMT_CLIENT_SECRET' < ${stateDir}/management.json.copy > ${stateDir}/management.json
+> +
+> +          rm -rf ${stateDir}/web-ui
+> +          mkdir -p ${stateDir}/web-ui
+> +          cp -R ${pkgs.netbird-dashboard}/* ${stateDir}/web-ui
 
-systemd.services.coturn.serviceConfig = mkIf cfg.createCoturn {
-  EnvironmentFile = "/run/secrets/netbird";
-  ExecStart = lib.mkForce ''
-    ${pkgs.coturn}/bin/turnserver -c /run/coturn/turnserver.cfg --user="''${COTURN_USER}:''${COTURN_PASSWORD}"
-  '';
-};
+```suggestion
+          cp -R ${cfg.dashboard}/* ${stateDir}/web-ui
 ```
-Also, the createNginx option could optionally accept a `listen` config, for people that use a seperate reverse proxy
