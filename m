@@ -1,15 +1,15 @@
-From: "danth" <danth@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd: add an option for ExecCondition
-Date: Sun, 19 Nov 2023 17:59:40 +0000
-Message-ID: <142606.closed.1700416780@nixpkgs.nixlore.dev>
-In-Reply-To: <142606@nixpkgs.nixlore.dev>
-References: <142606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asciiidoctor-web-pdf: init at 1.0.0-alpha.14
+Date: Thu, 01 Feb 2024 18:26:03 +0000
+Message-ID: <142727.c1921953733@nixpkgs.nixlore.dev>
+In-Reply-To: <142727@nixpkgs.nixlore.dev>
+References: <142727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142606
-X-GitHub-Login: danth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142727#issuecomment-1921953733
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Seems like it’s not going to be merged and I don’t plan to use asciidoctor anymore, so I’ll close this.
