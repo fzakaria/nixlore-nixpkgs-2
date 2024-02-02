@@ -1,28 +1,27 @@
-From: "TheBrainScrambler" <TheBrainScrambler@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] trrntzip: init at 1.1
-Date: Fri, 02 Feb 2024 13:31:03 +0000
-Message-ID: <253132.c1923814428@nixpkgs.nixlore.dev>
-In-Reply-To: <253132@nixpkgs.nixlore.dev>
-References: <253132@nixpkgs.nixlore.dev>
+Date: Fri, 02 Feb 2024 15:00:43 +0000
+Message-ID: <253132.rc1476170317@nixpkgs.nixlore.dev>
+In-Reply-To: <253132.rc1475464941@nixpkgs.nixlore.dev>
+References: <253132@nixpkgs.nixlore.dev> <253132.rc1475464941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253132#issuecomment-1923814428
-X-GitHub-Login: TheBrainScrambler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253132#discussion_r1476170317
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hi. Can you do a version bump, please? And I tried this just now... I'm getting this...
-> 
-> ```shell
-> ❯ ./trrntzip ~/Desktop/Test2.zip
-> Could not open log file 'error.log'!
-> ```
+> diff --git a/pkgs/tools/archivers/trrntzip/default.nix b/pkgs/tools/archivers/trrntzip/default.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +    homepage = "https://github.com/0-wiz-0/trrntzip";
+> +    license = with licenses; [
+> +      # "This software includes code from minizip, which is part of zlib"
+> +      licenses.zlib
+> +
+> +      gpl2Plus
+> +    ];
+> +    platforms = platforms.linux;
 
-I've bumped to 1.1 . But for me it worked on 1.0 and still works on 1.1 . What exactly is your zip file ? How did you make it ?
-I've always tested trrntzip this way:
-```
-cd /tmp
-zip test.zip somefile
-trrntzip test.zip
-```
+I believe the docs you linked have to do with testing before merge requests. I think the default is to mark supported platforms as either specified upstream, or what we suspect it will run on. I'm on mobile atm, but I'll see if I can find some docs about this later
