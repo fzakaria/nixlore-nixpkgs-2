@@ -1,27 +1,30 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] foonathan-memory: init at 0.7-3
-Date: Thu, 01 Feb 2024 20:11:32 +0000
-Message-ID: <254526.rc1475088915@nixpkgs.nixlore.dev>
-In-Reply-To: <254526.rc1473293555@nixpkgs.nixlore.dev>
-References: <254526@nixpkgs.nixlore.dev> <254526.rc1473293555@nixpkgs.nixlore.dev>
+Date: Fri, 02 Feb 2024 08:36:17 +0000
+Message-ID: <254526.rc1475731030@nixpkgs.nixlore.dev>
+In-Reply-To: <254526.patch.c5b2dd9e8d2e@nixpkgs.nixlore.dev>
+References: <254526@nixpkgs.nixlore.dev> <254526.patch.c5b2dd9e8d2e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254526#discussion_r1475088915
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254526#discussion_r1475731030
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/fo/foonathan-memory/package.nix b/pkgs/by-name/fo/foonathan-memory/package.nix
-> @@ -0,0 +1,58 @@
+> @@ -0,0 +1,67 @@
 > [...]
-> +      url = "https://sources.debian.org/data/main/f/foonathan-memory/0.7.3-2/debian/patches/0001-Use-system-doctest.patch";
-> +      hash = "sha256-/MuDeeIh+7osz11VfsAsQzm9HMZuifff+MDU3bDDxRE=";
-> +    })
-> +  ];
+> +  # fix a circular dependency between "out" and "dev" outputs
+> +  postInstall = ''
+> +    mkdir -p $dev/lib
+> +    mv $out/lib/foonathan_memory $dev/lib/
+> +  '';
 > +
-> +  cmakeFlags = [
-> +    "-DFOONATHAN_MEMORY_BUILD_TESTS=${if finalAttrs.finalPackage.doCheck then "ON" else "OFF"}"
-> +  ] ++ lib.optional (!stdenv.hostPlatform.isStatic) "-DBUILD_SHARED_LIBS=ON";
+> +  meta = with lib; {
+> +    homepage = "https://github.com/foonathan/memory";
 
-Applied, thanks!
+```suggestion
+    homepage = "https://github.com/foonathan/memory";
+    changelog = "https://github.com/foonathan/memory/releases/tag/${finalAttrs.src.rev}";
+```
