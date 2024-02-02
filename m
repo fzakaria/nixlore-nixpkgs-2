@@ -1,33 +1,24 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] foonathan-memory: init at 0.7-3
-Date: Fri, 02 Feb 2024 08:37:02 +0000
-Message-ID: <254526.rc1475731796@nixpkgs.nixlore.dev>
-In-Reply-To: <254526.patch.c5b2dd9e8d2e@nixpkgs.nixlore.dev>
-References: <254526@nixpkgs.nixlore.dev> <254526.patch.c5b2dd9e8d2e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pika-backup: 0.6.1 -> 0.6.2
+Date: Fri, 02 Feb 2024 15:59:23 +0000
+Message-ID: <254178.c1924162372@nixpkgs.nixlore.dev>
+In-Reply-To: <254178@nixpkgs.nixlore.dev>
+References: <254178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254526#discussion_r1475731796
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254178#issuecomment-1924162372
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fo/foonathan-memory/package.nix b/pkgs/by-name/fo/foonathan-memory/package.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +      model has many flaws. Over the course of the years many solutions have
-> +      been proposed, for example EASTL. This library is another. But instead of
-> +      trying to change the STL, it works with the current implementation.
-> +    '';
-> +
-> +    license = licenses.zlib;
-> +    maintainers = with maintainers; [ panicgh ];
-> +    platforms = with platforms; linux;
+Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
 
-This seems to support both darwin and windows (and probably BSD) as well.
-
-Feel free to mark darwin as broken if ofborg complains.
-
-```suggestion
-    platforms = with platforms; unix ++ windows;
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-23.11
+git worktree add -d .worktree/backport-254178-to-release-23.11 origin/release-23.11
+cd .worktree/backport-254178-to-release-23.11
+git switch --create backport-254178-to-release-23.11
+git cherry-pick -x 670578191cccdd0337b64f5b7ad11ec9c105ed3a
 ```
