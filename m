@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libjpeg_turbo: 2.1.5.1 -> 3.0.0
-Date: Thu, 01 Feb 2024 20:18:50 +0000
-Message-ID: <248969.closed.1706818730@nixpkgs.nixlore.dev>
-In-Reply-To: <248969@nixpkgs.nixlore.dev>
-References: <248969@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: herbstluftwm
+Date: Fri, 02 Feb 2024 09:29:43 +0000
+Message-ID: <248973.closed.1706866183@nixpkgs.nixlore.dev>
+In-Reply-To: <248973@nixpkgs.nixlore.dev>
+References: <248973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248969
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248973
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
