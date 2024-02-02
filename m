@@ -1,17 +1,15 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packages using NIXOS_OZONE_WL need wayland dep.
-Date: Sun, 14 Jan 2024 21:18:07 +0000
-Message-ID: <206744.c1891074954@nixpkgs.nixlore.dev>
-In-Reply-To: <206744@nixpkgs.nixlore.dev>
-References: <206744@nixpkgs.nixlore.dev>
+Subject: Re: clisp fails to build
+Date: Fri, 02 Feb 2024 09:31:51 +0000
+Message-ID: <206958.closed.1706866311@nixpkgs.nixlore.dev>
+In-Reply-To: <206958@nixpkgs.nixlore.dev>
+References: <206958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206744#issuecomment-1891074954
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206958
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This does not seem to have been resolved with 1Password. Also adding an overlay to rpath or runtimeDependencies for it does not allow the configuration to be created.
-
-This is on purpose (https://github.com/NixOS/nixpkgs/pull/237925)
+Closed.
