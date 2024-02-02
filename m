@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] keyd: 2.4.2 -> 2.4.3
-Date: Wed, 31 Jan 2024 10:18:09 +0000
-Message-ID: <245327.c1918803636@nixpkgs.nixlore.dev>
-In-Reply-To: <245327@nixpkgs.nixlore.dev>
-References: <245327@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: scvi_tools v.1.0.2
+Date: Fri, 02 Feb 2024 09:39:08 +0000
+Message-ID: <245096.c1923431055@nixpkgs.nixlore.dev>
+In-Reply-To: <245096@nixpkgs.nixlore.dev>
+References: <245096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245327#issuecomment-1918803636
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245096#issuecomment-1923431055
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #285246
+Not a part of Nixpkgs.
