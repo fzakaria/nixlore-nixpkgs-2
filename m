@@ -1,18 +1,22 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencascade-occt: 7.6.2 -> 7.8.1
-Date: Sat, 27 Jan 2024 04:21:44 +0000
-Message-ID: <149796.c1912976541@nixpkgs.nixlore.dev>
-In-Reply-To: <149796@nixpkgs.nixlore.dev>
-References: <149796@nixpkgs.nixlore.dev>
+Subject: Re: Polari does not work
+Date: Fri, 02 Feb 2024 09:53:15 +0000
+Message-ID: <149685.c1923454081@nixpkgs.nixlore.dev>
+In-Reply-To: <149685@nixpkgs.nixlore.dev>
+References: <149685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149796#issuecomment-1912976541
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149685#issuecomment-1923454081
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-my current recommendation is to override prusa-slicer to accept the latest OCCT and checking if OCCT updates break it
-mostly because prusa-slicer seems to be the only package that has a strict dependency on an OCCT version
-and i don't have the impression OCCT is prone to breaking things
-(mind you, i say this without having tested anything with OCCT 7.8)
+```
+(polari:420976): Gjs-WARNING **: 17:51:52.883: Unhandled promise rejection. To suppress this warning, add an error handler to your promise chain with .catch() or a try-catch block around your await expression. Stack trace of the failed promise:
+  _onRowActivated@resource:///org/gnome/Polari/js/connections.js:209:26
+  activateSelected@resource:///org/gnome/Polari/js/connections.js:169:17
+  InitialSetupWindow/<@resource:///org/gnome/Polari/js/initialSetup.js:49:39
+  @resource:///org/gnome/Polari/js/main.js:42:13
+```
+Still exists on `24.05.20240115.c3e128f`.
