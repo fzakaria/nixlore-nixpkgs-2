@@ -1,19 +1,15 @@
-From: "apgapg" <apgapg@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Upgrading timescaledb plugin causes issues with ensureDatabases/ensureUsers
-Date: Tue, 23 Jan 2024 16:42:58 +0000
-Message-ID: <214367.c1906478339@nixpkgs.nixlore.dev>
-In-Reply-To: <214367@nixpkgs.nixlore.dev>
-References: <214367@nixpkgs.nixlore.dev>
+Subject: Re: Runescape
+Date: Fri, 02 Feb 2024 09:42:12 +0000
+Message-ID: <214152.c1923435787@nixpkgs.nixlore.dev>
+In-Reply-To: <214152@nixpkgs.nixlore.dev>
+References: <214152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214367#issuecomment-1906478339
-X-GitHub-Login: apgapg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214152#issuecomment-1923435787
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-+1
-
-`ALTER EXTENSION timescaledb UPDATE;`
-this worked.
-@bouk thanks a lot
+`nixos-22.11` is not supported now.
