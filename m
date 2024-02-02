@@ -1,15 +1,19 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "lasers" <lasers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: i686-linux bootstrap fails on filesystems with 64-bit inodes
-Date: Sun, 28 Jan 2024 14:52:57 +0000
-Message-ID: <253274.c1913623136@nixpkgs.nixlore.dev>
-In-Reply-To: <253274@nixpkgs.nixlore.dev>
-References: <253274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trrntzip: init at 1.1
+Date: Fri, 02 Feb 2024 00:01:18 +0000
+Message-ID: <253132.r1857958029@nixpkgs.nixlore.dev>
+In-Reply-To: <253132@nixpkgs.nixlore.dev>
+References: <253132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253274#issuecomment-1913623136
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253132#pullrequestreview-1857958029
+X-GitHub-Login: lasers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Proposed one-off `i686-linux` bootstrap update in https://github.com/NixOS/nixpkgs/pull/284542
+Hi. Can you do a version bump, please? And I tried this just now... I'm getting this...
+```shell
+❯ ./trrntzip ~/Desktop/Test2.zip
+Could not open log file 'error.log'!
+```
