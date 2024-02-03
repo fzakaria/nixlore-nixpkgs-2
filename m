@@ -1,31 +1,23 @@
-From: "klchen0112" <klchen0112@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] logseq: add darwin pkgs
-Date: Fri, 26 Jan 2024 13:26:08 +0000
-Message-ID: <248090.c1912065616@nixpkgs.nixlore.dev>
-In-Reply-To: <248090@nixpkgs.nixlore.dev>
-References: <248090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] glibc: implement `LD_FALLBACK_PATH` environment variable
+Date: Sat, 03 Feb 2024 12:07:22 +0000
+Message-ID: <248547.c1925303931@nixpkgs.nixlore.dev>
+In-Reply-To: <248547@nixpkgs.nixlore.dev>
+References: <248547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248090#issuecomment-1912065616
-X-GitHub-Login: klchen0112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248547#issuecomment-1925303931
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> hi, so I just released ( was reviewing one of PRs) that there are 3 PRs releated to adding logseq darwin
-> 
-> #268249 #248090 #191091
-> 
-> can I ask you to collaborate on a new PR ? feel free to reach out for help
-> 
-> looking forward on getting this merged !
+@SomeoneSerge
 
-I'm willing to do this. But threre are some questions. 
+> Oh forgot to follow-up: this builds up to `cudaPackages.saxpy` just fine on x86_64-linux, but building for aarch64-linux (in qemu) fails early on with https://gist.github.com/SomeoneSerge/dbe6a289cb1d1ebf3c5db31f0d3a4be3
 
-1. It's necessary to use makeWrapper in darwin? [#268249](https://github.com/NixOS/nixpkgs/pull/268249)
-2. For linux, I think this is enough.  [#248090](https://github.com/NixOS/nixpkgs/pull/248090) add `curl expat openssl zlib` in buildinputs
-```nix
-nativeBuildInputs = [ makeWrapper autoPatchelfHook ];
-buildInputs = [ stdenv.cc.cc];
-```
-3. `runHook preInstall` and `runHook postInstall` should be added for darwin build?
+I read the sources of these tests and they just overflow the stack in different ways. There's nothing about the dynamic linker there at all.
+
+I suppose it is theoretically possible this code somehow breaks those tests, but I fail to see how it could.
+
+Are you sure your arm build does not fail without this PR applied when building without the hydra cache?
