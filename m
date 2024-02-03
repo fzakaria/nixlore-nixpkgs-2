@@ -1,21 +1,15 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/guix: init at 1.3.0
-Date: Sat, 07 Oct 2023 20:44:22 +0000
-Message-ID: <150130.c1751814319@nixpkgs.nixlore.dev>
-In-Reply-To: <150130@nixpkgs.nixlore.dev>
-References: <150130@nixpkgs.nixlore.dev>
+Subject: Re: ifcopenshell out of date
+Date: Sat, 03 Feb 2024 10:27:25 +0000
+Message-ID: <150504.c1925257932@nixpkgs.nixlore.dev>
+In-Reply-To: <150504@nixpkgs.nixlore.dev>
+References: <150504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150130#issuecomment-1751814319
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150504#issuecomment-1925257932
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @mohe2015 how might one ensure such guix-installed binaries are added to the `PATH` tho?
-
-I don't remember and I also don't fully understand what you mean but I think the last line in my comment
-```bash
-export PATH="/var/guix/profiles/per-user/root/current-guix/bin:$PATH"
-```
-would do that.
+Since nixpkgs currently (be9851316f0ce73f2404a20e376cec886f239aeb) has ifcopenshell version 231201, the requirement is accomplished.
