@@ -1,15 +1,15 @@
-From: "buehlefs" <buehlefs@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vivaldi: Enable wayland support
-Date: Sat, 13 Jan 2024 22:01:09 +0000
-Message-ID: <126652.closed.1705183269@nixpkgs.nixlore.dev>
-In-Reply-To: <126652@nixpkgs.nixlore.dev>
-References: <126652@nixpkgs.nixlore.dev>
+Subject: Re: Update MLT
+Date: Sat, 03 Feb 2024 10:22:33 +0000
+Message-ID: <126746.c1925256993@nixpkgs.nixlore.dev>
+In-Reply-To: <126746@nixpkgs.nixlore.dev>
+References: <126746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126652
-X-GitHub-Login: buehlefs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126746#issuecomment-1925256993
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Close this  as mlt package is updated.
