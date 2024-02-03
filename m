@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "sbellem" <sbellem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_emanote_1.0.2.0_=E2=86=92_1.2.0?=
-Date: Fri, 02 Feb 2024 03:43:58 +0000
-Message-ID: <254999.closed.1706845438@nixpkgs.nixlore.dev>
-In-Reply-To: <254999@nixpkgs.nixlore.dev>
-References: <254999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] sgx-sdk: 2.16 -> 2.21
+Date: Sat, 03 Feb 2024 02:15:55 +0000
+Message-ID: <254845.c1925022802@nixpkgs.nixlore.dev>
+In-Reply-To: <254845@nixpkgs.nixlore.dev>
+References: <254845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254999
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254845#issuecomment-1925022802
+X-GitHub-Login: sbellem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> @sbellem @phlip9 If you are happy with this PR, I'd suggest merging it directly and skipping/closing #236815 for simplicity.
+
+All good! Closed the PR!
