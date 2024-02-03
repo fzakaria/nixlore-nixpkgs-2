@@ -1,17 +1,15 @@
-From: "RobbieBuxton" <RobbieBuxton@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: The dlib Python package does not respect `cudaSupport` from the given dlib library derivation
-Date: Mon, 29 Jan 2024 00:12:47 +0000
-Message-ID: <243880.c1913773710@nixpkgs.nixlore.dev>
-In-Reply-To: <243880@nixpkgs.nixlore.dev>
-References: <243880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] harfbuzz: 7.3.0 -> 8.3.0
+Date: Sat, 03 Feb 2024 10:50:40 +0000
+Message-ID: <243918.c1925274842@nixpkgs.nixlore.dev>
+In-Reply-To: <243918@nixpkgs.nixlore.dev>
+References: <243918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243880#issuecomment-1913773710
-X-GitHub-Login: RobbieBuxton
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243918#issuecomment-1925274842
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> #279927 does not fix the Python package. See the Python changes in #273665.
-
-Ah does it not? Annoying, I was just testing for c++, hoped the fix would propagate through.
+No change on another distribution: https://gitlab.archlinux.org/archlinux/packaging/packages/harfbuzz/-/compare/03e1a50237edd3d0a908a3eb3bdcf635ed9d6933...main?from_project_id=34603&straight=false
