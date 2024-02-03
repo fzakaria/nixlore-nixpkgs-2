@@ -1,12 +1,12 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] onnxruntime: 1.15.1 -> 1.16.3
-Date: Sat, 03 Feb 2024 02:35:00 +0000
-Message-ID: <258392.rc1476923227@nixpkgs.nixlore.dev>
+Date: Sat, 03 Feb 2024 02:40:41 +0000
+Message-ID: <258392.rc1476923921@nixpkgs.nixlore.dev>
 In-Reply-To: <258392.rc1467923087@nixpkgs.nixlore.dev>
 References: <258392@nixpkgs.nixlore.dev> <258392.rc1467923087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258392#discussion_r1476923227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258392#discussion_r1476923921
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      })
 > +    ];
 
-> Date: Wed, 20 Oct 2021 16:03:12 -0700
-> Subject: [PATCH] Fix vectorized reductions for Eigen::half
-
-Also how come this hasn't been merged upstream?
+It has: https://gitlab.com/libeigen/eigen/-/merge_requests/699
