@@ -1,19 +1,27 @@
-From: "sdht0" <sdht0@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/systemd-boot: Add support for an XBOOTLDR partition
-Date: Thu, 01 Feb 2024 03:06:00 +0000
-Message-ID: <260241.c1920414704@nixpkgs.nixlore.dev>
-In-Reply-To: <260241@nixpkgs.nixlore.dev>
-References: <260241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] macvim: 8.2.3455 -> 178
+Date: Sat, 03 Feb 2024 23:50:51 +0000
+Message-ID: <260094.rc1477141303@nixpkgs.nixlore.dev>
+In-Reply-To: <260094.patch.5c5dd69859a8@nixpkgs.nixlore.dev>
+References: <260094@nixpkgs.nixlore.dev> <260094.patch.5c5dd69859a8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260241#issuecomment-1920414704
-X-GitHub-Login: sdht0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260094#discussion_r1477141303
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Deleted the branch by an incorrect push, sorry.
+> diff --git a/pkgs/applications/editors/vim/macvim.nix b/pkgs/applications/editors/vim/macvim.nix
+> @@ -6,14 +6,24 @@
+> [...]
+>  }:
+>  
+> +# Try to match MacVim's documented script interface compatibility
+> +let
+> +  # Perl 5.30 - closest we get is 5.36. 5.38 is currently failing
+> +  perl = perl536;
+> +  # Python3 3.9 or above - the binary release builds against 3.11 so we will too
+> +  python3 = python311;
 
-@nikstur @RaitoBezarius After many struggles, I've managed to figure out how to avoid changes in qemu-vm. Can you please take a look at https://github.com/NixOS/nixpkgs/pull/285401/files#diff-f71ea5f910763bce18731f20cfb7fa3c6f31d4ebecf3a37c75cf410858b5bb53.
-
-@JulienMalka @ElvishJerricco the rest of the changes remain the same in the new PR, but please do take another look.
+python3 defaults to that, do we really need to hardcode it here? Same for ruby_3_2.
