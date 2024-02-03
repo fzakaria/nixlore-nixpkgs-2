@@ -1,27 +1,27 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] onnxruntime: 1.15.1 -> 1.16.3
-Date: Sat, 03 Feb 2024 02:40:41 +0000
-Message-ID: <258392.rc1476923921@nixpkgs.nixlore.dev>
-In-Reply-To: <258392.rc1467923087@nixpkgs.nixlore.dev>
-References: <258392@nixpkgs.nixlore.dev> <258392.rc1467923087@nixpkgs.nixlore.dev>
+Date: Sat, 03 Feb 2024 14:48:32 +0000
+Message-ID: <258392.rc1477076492@nixpkgs.nixlore.dev>
+In-Reply-To: <258392.rc1451934938@nixpkgs.nixlore.dev>
+References: <258392@nixpkgs.nixlore.dev> <258392.rc1451934938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258392#discussion_r1476923921
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258392#discussion_r1477076492
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/libraries/onnxruntime/default.nix b/pkgs/development/libraries/onnxruntime/default.nix
-> @@ -30,11 +30,17 @@ let
+> @@ -66,25 +74,29 @@ let
 > [...]
-> +    patches = eigen.patches or [] ++ [
-> +      # Patch for Eigen seems to be necessary to avoid build errors as referenced here:
-> +      # https://aur.archlinux.org/pkgbase/python-onnxruntime?O=30#comment-856116
-> +      (fetchpatch {
-> +        url = "https://gitlab.com/libeigen/eigen/-/commit/d0e3791b1a0e2db9edd5f1d1befdb2ac5a40efe0.patch";
-> +        sha256 = "sha256-8qiNpuYehnoiGiqy0c3Mcb45pwrmc6W4rzCxoLDSvj0=";
-> +      })
-> +    ];
+> +    rev = "v1.14.0";
+> +    hash = "sha256-t0RchAHTJbuI5YW4uyBPykTvcjy90JW9AOPNjIhwh6U=";
+> +  };
+> +
+> +  onnx = fetchFromGitHub {
+> +    owner = "onnx";
+> +    repo = "onnx";
+> +    rev = "refs/tags/v1.14.1";
 
-It has: https://gitlab.com/libeigen/eigen/-/merge_requests/699
+Do you mind adding a comment where to check for runtime -> onnx versions
