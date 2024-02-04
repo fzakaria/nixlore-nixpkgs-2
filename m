@@ -1,24 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pika-backup: 0.6.1 -> 0.6.2
-Date: Fri, 02 Feb 2024 15:59:23 +0000
-Message-ID: <254178.c1924162372@nixpkgs.nixlore.dev>
-In-Reply-To: <254178@nixpkgs.nixlore.dev>
-References: <254178@nixpkgs.nixlore.dev>
+Subject: Re: Collision between multiple packages' LICENSE file
+Date: Sun, 04 Feb 2024 01:15:39 +0000
+Message-ID: <254265.c1925510174@nixpkgs.nixlore.dev>
+In-Reply-To: <254265@nixpkgs.nixlore.dev>
+References: <254265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254178#issuecomment-1924162372
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254265#issuecomment-1925510174
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-23.11
-git worktree add -d .worktree/backport-254178-to-release-23.11 origin/release-23.11
-cd .worktree/backport-254178-to-release-23.11
-git switch --create backport-254178-to-release-23.11
-git cherry-pick -x 670578191cccdd0337b64f5b7ad11ec9c105ed3a
-```
+`yubioath-flutter` is also affected.
