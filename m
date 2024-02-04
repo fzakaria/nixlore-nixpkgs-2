@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "iynaix" <iynaix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] klayout: fix cross
-Date: Tue, 23 Jan 2024 05:18:36 +0000
-Message-ID: <247446.closed.1705987116@nixpkgs.nixlore.dev>
-In-Reply-To: <247446@nixpkgs.nixlore.dev>
-References: <247446@nixpkgs.nixlore.dev>
+Subject: Re: fish shell autocomplete error for zfs
+Date: Sun, 04 Feb 2024 10:10:52 +0000
+Message-ID: <247290.c1925675192@nixpkgs.nixlore.dev>
+In-Reply-To: <247290@nixpkgs.nixlore.dev>
+References: <247290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247446
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247290#issuecomment-1925675192
+X-GitHub-Login: iynaix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Should be fixed in 3.7.0
