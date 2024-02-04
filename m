@@ -1,27 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "Steinhagen" <Steinhagen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trrntzip: init at 1.1
-Date: Fri, 02 Feb 2024 15:02:25 +0000
-Message-ID: <253132.rc1476172484@nixpkgs.nixlore.dev>
-In-Reply-To: <253132.rc1475469311@nixpkgs.nixlore.dev>
-References: <253132@nixpkgs.nixlore.dev> <253132.rc1475469311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flexbar: init at 3.5.0
+Date: Sun, 04 Feb 2024 19:17:25 +0000
+Message-ID: <253525.c1925886818@nixpkgs.nixlore.dev>
+In-Reply-To: <253525@nixpkgs.nixlore.dev>
+References: <253525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253132#discussion_r1476172484
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253525#issuecomment-1925886818
+X-GitHub-Login: Steinhagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/archivers/trrntzip/default.nix b/pkgs/tools/archivers/trrntzip/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +    homepage = "https://github.com/0-wiz-0/trrntzip";
-> +    license = with licenses; [
-> +      # "This software includes code from minizip, which is part of zlib"
-> +      licenses.zlib
-> +
-> +      gpl2Plus
-> +    ];
-> +    platforms = platforms.linux;
-
-This used to be the case, but these days we set it for everything (where it makes sense)
+Maybe a good idea for this would be to split seqan in a separate package.
