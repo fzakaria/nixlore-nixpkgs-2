@@ -1,24 +1,17 @@
-From: "MrKoberman" <MrKoberman@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Thunderbird crashes on startup if hardware acceleration is enabled
-Date: Sat, 03 Feb 2024 23:03:39 +0000
-Message-ID: <231347.c1925479253@nixpkgs.nixlore.dev>
-In-Reply-To: <231347@nixpkgs.nixlore.dev>
-References: <231347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zeromq: add openpgm support
+Date: Sun, 04 Feb 2024 13:09:55 +0000
+Message-ID: <231403.c1925744287@nixpkgs.nixlore.dev>
+In-Reply-To: <231403@nixpkgs.nixlore.dev>
+References: <231403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231347#issuecomment-1925479253
-X-GitHub-Login: MrKoberman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231403#issuecomment-1925744287
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > > Ok disabling hw acceleration fixes it
-> > 
-> > 
-> > How did you disable hardware acceleration?
-> 
-> In Settings if you search for "Hardware Acceleration" there should be the corresponding checkbox.
+I ended up not making use of this, and there hasn't been any activity on this PR, so I'll go ahead and close this.
 
-Thank you very much, I was looking there but because my english is broken I was entering the wrong search word - stupid me.
-
-Yes now it starts but I cant enter a user because it crashes again.
+If anyone else is interested in using openpgm, this PR might be a good starting point.
