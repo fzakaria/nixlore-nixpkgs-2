@@ -1,17 +1,28 @@
-From: "lambdadog" <lambdadog@users.noreply.github.com>
+From: "slashformotion" <slashformotion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Elixir and Erlang RELEASE_COOKIE: let's reach consensus on what to do to fix the current mess
-Date: Fri, 02 Feb 2024 06:06:03 +0000
-Message-ID: <166229.c1922898019@nixpkgs.nixlore.dev>
-In-Reply-To: <166229@nixpkgs.nixlore.dev>
-References: <166229@nixpkgs.nixlore.dev>
+Subject: Re: todoist-electron : App doesnt open browser while login
+Date: Sun, 04 Feb 2024 20:02:30 +0000
+Message-ID: <166202.c1925898280@nixpkgs.nixlore.dev>
+In-Reply-To: <166202@nixpkgs.nixlore.dev>
+References: <166202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166229#issuecomment-1922898019
-X-GitHub-Login: lambdadog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166202#issuecomment-1925898280
+X-GitHub-Login: slashformotion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can say that I'm no longer really available to work on this issue (and apologies for falling through on it previously), but as far as I'm aware the implementation I discussed *should* still be sound.
+Does not work even with xdg-utils installed. 
 
-I am curious if anything has come from mentions of upstreaming some changes. I get the feeling that Elixir and Erlang applications weren't really designed to be distributed via a system package manager and that's the core of the issue, but I'm not sure if the teams upstream would be interested in including and maintaining changes that enable this kind of package manager distribution a bit better.
+I found this post on the forum mentioning the issue https://discourse.nixos.org/t/opening-links-in-todoist-electron-app/17774
+
+```
+➜ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.75, NixOS, 23.11 (Tapir), 23.11.20240131.53fbe41`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"nixos-23.11"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+ ```
