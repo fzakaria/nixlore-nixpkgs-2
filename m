@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jokatzke" <jokatzke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python3Packages.trafilatura: init at 1.6.3
-Date: Mon, 05 Feb 2024 15:06:34 +0000
-Message-ID: <244656.rc1478399665@nixpkgs.nixlore.dev>
-In-Reply-To: <244656.patch.5731572c47b9@nixpkgs.nixlore.dev>
-References: <244656@nixpkgs.nixlore.dev> <244656.patch.5731572c47b9@nixpkgs.nixlore.dev>
+Date: Mon, 05 Feb 2024 15:20:11 +0000
+Message-ID: <244656.rc1478422985@nixpkgs.nixlore.dev>
+In-Reply-To: <244656.rc1478399665@nixpkgs.nixlore.dev>
+References: <244656@nixpkgs.nixlore.dev> <244656.rc1478399665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244656#discussion_r1478399665
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244656#discussion_r1478422985
+X-GitHub-Login: jokatzke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      --replace '"courlan --help"' "'$out/bin/courlan --help'" \
 > +      --replace 'courlan_bin = "courlan"' "courlan_bin = '$out/bin/courlan'"
 
-If we quote the $out in single quotes, isn't that literal written into the file and never substituted to the actual path?
+Ah, you are right. I just didn't notice because the underlying test is able to access $out itself. Probably still better to fix though.
