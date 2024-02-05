@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] frida.frida-gum: init at 16.1.8
-Date: Mon, 05 Feb 2024 12:52:46 +0000
-Message-ID: <254047.c1926932716@nixpkgs.nixlore.dev>
-In-Reply-To: <254047@nixpkgs.nixlore.dev>
-References: <254047@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_openutau_0.1.158_=E2=86=92_0.1.201?=
+Date: Mon, 05 Feb 2024 13:52:39 +0000
+Message-ID: <253596.closed.1707141159@nixpkgs.nixlore.dev>
+In-Reply-To: <253596@nixpkgs.nixlore.dev>
+References: <253596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254047#issuecomment-1926932716
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253596
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also see https://github.com/NixOS/nixpkgs/issues/267661
+Closed.
