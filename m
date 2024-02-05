@@ -1,15 +1,23 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mastodon: use unix socket for redis
-Date: Tue, 28 Nov 2023 16:36:56 +0000
-Message-ID: <117501.c1830262232@nixpkgs.nixlore.dev>
-In-Reply-To: <117501@nixpkgs.nixlore.dev>
-References: <117501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Wine update: 6.3 -> 6.4
+Date: Mon, 05 Feb 2024 20:41:12 +0000
+Message-ID: <117120.rc1478887065@nixpkgs.nixlore.dev>
+In-Reply-To: <117120.rc598310079@nixpkgs.nixlore.dev>
+References: <117120@nixpkgs.nixlore.dev> <117120.rc598310079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117501#issuecomment-1830262232
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117120#discussion_r1478887065
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@erictapen are there any other changes that need to be made?
+> diff --git a/pkgs/misc/emulators/wine/default.nix b/pkgs/misc/emulators/wine/default.nix
+> @@ -44,7 +44,7 @@
+>    sdlSupport ? false,
+>    faudioSupport ? false,
+>    vkd3dSupport ? false,
+> -  mingwSupport ? false,
+> +  mingwSupport ? wineRelease != "stable",
+
+Is there any reason why this is still disabled on stable Wine today?
