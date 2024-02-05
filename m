@@ -1,17 +1,19 @@
-From: "hellwolf" <hellwolf@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: insync: sync does not work due to problem regarding /etc/mtab
-Date: Mon, 05 Feb 2024 09:17:49 +0000
-Message-ID: <258359.c1926534783@nixpkgs.nixlore.dev>
+Date: Mon, 05 Feb 2024 16:10:01 +0000
+Message-ID: <258359.c1927345509@nixpkgs.nixlore.dev>
 In-Reply-To: <258359@nixpkgs.nixlore.dev>
 References: <258359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258359#issuecomment-1926534783
-X-GitHub-Login: hellwolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258359#issuecomment-1927345509
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could someone bisect what caused this issue in the first place?
+By "bisect", I don't mean a manual process but rather `git bisect` which is a semi-manual way to find the cause of a regression using git.
 
-It seems highly related to bubblewrap, so not many people can do that digging. I am looking into it, but I only started to get familiar with the bubblewarp code in nixpkgs.
+You don't need to be familiar with any code in order to do that, you just need to be able to observe the effects of the code and tell git about it.
+
+I'm the opposite; I'm familiar with the buildFHSEnv code but have never used insync and don't intend to do so.
