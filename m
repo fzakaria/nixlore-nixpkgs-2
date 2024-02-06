@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "athre0z" <athre0z@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nodePackages: follow up track/clean/fix broken packages after switch to 12.x and 14.x in #89184
-Date: Mon, 05 Feb 2024 14:37:18 +0000
-Message-ID: <89205.closed.1707143838@nixpkgs.nixlore.dev>
-In-Reply-To: <89205@nixpkgs.nixlore.dev>
-References: <89205@nixpkgs.nixlore.dev>
+Subject: Re: clang python bindings
+Date: Tue, 06 Feb 2024 09:57:17 +0000
+Message-ID: <89214.c1929157940@nixpkgs.nixlore.dev>
+In-Reply-To: <89214@nixpkgs.nixlore.dev>
+References: <89214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89205
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89214#issuecomment-1929157940
+X-GitHub-Login: athre0z
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Not OP, but at least from my perspective this is a solved problem. Thanks for adding this! :)
