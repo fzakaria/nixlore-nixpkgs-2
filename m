@@ -1,25 +1,50 @@
-From: "SemMulder" <SemMulder@users.noreply.github.com>
+From: "rupurt" <rupurt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] glibc: implement `LD_FALLBACK_PATH` environment variable
-Date: Tue, 06 Feb 2024 07:55:38 +0000
-Message-ID: <248547.c1928959521@nixpkgs.nixlore.dev>
+Date: Tue, 06 Feb 2024 08:34:29 +0000
+Message-ID: <248547.c1929015783@nixpkgs.nixlore.dev>
 In-Reply-To: <248547@nixpkgs.nixlore.dev>
 References: <248547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248547#issuecomment-1928959521
-X-GitHub-Login: SemMulder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248547#issuecomment-1929015783
+X-GitHub-Login: rupurt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This would be a complete game changer for Python and numerical computing on Nix.
+@SemMulder it could be an override on the interpreter package. So only set when you run `python ...`. 
 
-Agreed! I have been trying various approaches for years at this point, but all approaches had their downsides with respect to dependencies on native libraries (either the pollution caused by `LD_LIBRARY_PATH`, or the patching of upstream Python libraries to play nice with Nix).
+I currently do something similar in my dev shell so that `LD_LIBRARY_PATH` isn't shell wide. I create a `bin/python` wrapper script:
 
-One thing I'm not sure about though: given the following,
+```shell
+#!/bin/sh
 
-> LD_FALLBACK_PATH has the same semantics as LD_LIBRARY_PATH but unlike
-LD_LIBRARY_PATH, instead of having the highest priority, it has the second-lowest
-(it gets used just before the default system directories).
+export LD_LIBRARY_PATH=${NIX_PYTHON_LD_LIBRARY_PATH}
+export DYLD_LIBRARY_PATH=${NIX_PYTHON_LD_LIBRARY_PATH}
 
-If we ever upstream this patch, wouldn't we be in the same situation as with `LD_LIBRARY_PATH`? That is, wouldn't setting `LD_FALLBACK_PATH` cause binaries provided by the OS to load Nix libraries as well? Since we would be passing that environment variable on to child processes?
+.venv/bin/python "$@"
+```
+
+And I use a `postShellHook` to prefix `PATH` to load with `python` wrapper script
+
+```nix
+  pythonLDLibs =
+        pkgs.lib.optionals (pkgs.stdenv.isLinux) [pkgs.stdenv.cc.cc.lib]
+        ++ [
+          pkgs.taglib
+          pkgs.openssl
+          pkgs.libxml2
+          pkgs.libxslt
+          pkgs.libzip
+          pkgs.zlib
+        ];
+  # ... 
+  devShells.default = pkgs.mkShell {
+     # ...
+        NIX_PYTHON_LD_LIBRARY_PATH = pkgs.lib.makeLibraryPath pythonLDLibs;
+        venvDir = ".venv";
+        postShellHook = ''
+          export PATH=$(realpath .)/bin:$PATH
+        '';
+  }
+```
