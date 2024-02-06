@@ -1,23 +1,15 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "rupurt" <rupurt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] glibc: implement `LD_FALLBACK_PATH` environment variable
-Date: Sat, 03 Feb 2024 12:07:22 +0000
-Message-ID: <248547.c1925303931@nixpkgs.nixlore.dev>
+Date: Tue, 06 Feb 2024 07:43:21 +0000
+Message-ID: <248547.c1928944486@nixpkgs.nixlore.dev>
 In-Reply-To: <248547@nixpkgs.nixlore.dev>
 References: <248547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248547#issuecomment-1925303931
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248547#issuecomment-1928944486
+X-GitHub-Login: rupurt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SomeoneSerge
-
-> Oh forgot to follow-up: this builds up to `cudaPackages.saxpy` just fine on x86_64-linux, but building for aarch64-linux (in qemu) fails early on with https://gist.github.com/SomeoneSerge/dbe6a289cb1d1ebf3c5db31f0d3a4be3
-
-I read the sources of these tests and they just overflow the stack in different ways. There's nothing about the dynamic linker there at all.
-
-I suppose it is theoretically possible this code somehow breaks those tests, but I fail to see how it could.
-
-Are you sure your arm build does not fail without this PR applied when building without the hydra cache?
+This would be a complete game changer for Python and numerical computing on Nix. It fixes many of the required workarounds for an impure `mkShell` to create a "regular" Python/Linux development environment supporting `venv`, especially if you use any Python packages that depend on `libstdc++.so.6`!
