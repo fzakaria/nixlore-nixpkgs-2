@@ -1,22 +1,21 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "fsnkty" <fsnkty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Polari does not work
-Date: Fri, 02 Feb 2024 09:53:15 +0000
-Message-ID: <149685.c1923454081@nixpkgs.nixlore.dev>
-In-Reply-To: <149685@nixpkgs.nixlore.dev>
-References: <149685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Draft: nixos/jellyfin: use upstream jellyfin unit
+Date: Tue, 06 Feb 2024 05:44:41 +0000
+Message-ID: <149715.rc1479247467@nixpkgs.nixlore.dev>
+In-Reply-To: <149715.rc1160744379@nixpkgs.nixlore.dev>
+References: <149715@nixpkgs.nixlore.dev> <149715.rc1160744379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149685#issuecomment-1923454081
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149715#discussion_r1479247467
+X-GitHub-Login: fsnkty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-(polari:420976): Gjs-WARNING **: 17:51:52.883: Unhandled promise rejection. To suppress this warning, add an error handler to your promise chain with .catch() or a try-catch block around your await expression. Stack trace of the failed promise:
-  _onRowActivated@resource:///org/gnome/Polari/js/connections.js:209:26
-  activateSelected@resource:///org/gnome/Polari/js/connections.js:169:17
-  InitialSetupWindow/<@resource:///org/gnome/Polari/js/initialSetup.js:49:39
-  @resource:///org/gnome/Polari/js/main.js:42:13
-```
-Still exists on `24.05.20240115.c3e128f`.
+> diff --git a/nixos/modules/services/misc/jellyfin.nix b/nixos/modules/services/misc/jellyfin.nix
+> @@ -55,45 +58,6 @@ in
+>          StateDirectory = "jellyfin";
+>          CacheDirectory = "jellyfin";
+>          ExecStart = "${cfg.package}/bin/jellyfin --datadir '/var/lib/${StateDirectory}' --cachedir '/var/cache/${CacheDirectory}'";
+
+I've opened a [PR](https://github.com/NixOS/nixpkgs/pull/277220) to add this option and more before I was aware of this draft, hopefully nothing that'll get in the way here.
