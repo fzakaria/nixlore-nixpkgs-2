@@ -1,15 +1,252 @@
-From: "lunik1" <lunik1@users.noreply.github.com>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/inadyn: init
-Date: Tue, 06 Feb 2024 23:53:23 +0000
-Message-ID: <260962.c1930968148@nixpkgs.nixlore.dev>
-In-Reply-To: <260962@nixpkgs.nixlore.dev>
-References: <260962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfsprogs: 6.4.0 -> 6.6.0
+Date: Wed, 07 Feb 2024 13:44:59 +0000
+Message-ID: <260867.c1932082760@nixpkgs.nixlore.dev>
+In-Reply-To: <260867@nixpkgs.nixlore.dev>
+References: <260867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260962#issuecomment-1930968148
-X-GitHub-Login: lunik1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260867#issuecomment-1932082760
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Conflicts resolved and commits squashed.
+Result of `nixpkgs-review pr 260867` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  26 packages marked as broken and skipped:
+
+- gnomeExtensions.easyScreenCast
+- libvmi
+- mailnagWithPlugins
+- mailnagWithPlugins.dist
+- python312Packages.jupyter-repo2docker
+- python312Packages.jupyter-repo2docker.dist
+- qemu_xen
+- qemu_xen.debug
+- qemu_xen.ga
+- qemu_xen_4_15
+- qemu_xen_4_15.debug
+- qemu_xen_4_15.ga
+- qubes-core-vchan-xen
+- rabbitvcs
+- rabbitvcs.cli
+- rabbitvcs.dist
+- redpanda-server
+- xen
+- xen-slim
+- xenPackages.xen-slim
+- xenPackages.xen-vanilla
+- xenPackages.xen_4_15-slim
+- xenPackages.xen_4_15-vanilla
+- xen_4_15
+- xen_4_15-slim
+- xmonad_log_applet
+
+  2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  200 packages failed to build:
+
+- CuboCore.coreaction
+- CuboCore.corearchiver
+- CuboCore.corefm
+- CuboCore.coregarage
+- CuboCore.corehunt
+- CuboCore.coreimage
+- CuboCore.coreinfo
+- CuboCore.corekeyboard
+- CuboCore.corepad
+- CuboCore.corepaint
+- CuboCore.corepdf
+- CuboCore.corepins
+- CuboCore.corerenamer
+- CuboCore.coreshot
+- CuboCore.corestats
+- CuboCore.corestuff
+- CuboCore.coreterminal
+- CuboCore.coretime
+- CuboCore.coretoppings
+- CuboCore.coreuniverse
+- CuboCore.libcsys
+- adapta-gtk-theme
+- airlift
+- airlift.dist
+- almanah
+- apptainer
+- apptainer-overriden-nixos
+- ayatana-indicator-datetime
+- bubblemail
+- bubblemail.dist
+- budgie.budgie-control-center
+- budgie.budgie-control-center.debug
+- calls
+- calls.devdoc
+- cantata
+- ceph (ceph-dev)
+- ceph-client
+- ceph-csi
+- ceph.dev (ceph-dev.dev)
+- ceph.doc (ceph-dev.doc)
+- libceph (ceph.lib ,libceph.dev ,libceph.doc ,libceph.lib ,libceph.man)
+- ceph.man (ceph-dev.man)
+- charliecloud
+- chatty
+- cinnamon.cinnamon-common
+- cinnamon.cinnamon-control-center
+- cinnamon.cinnamon-gsettings-overrides
+- cinnamon.cinnamon-screensaver
+- cinnamon.nemo
+- cinnamon.nemo-fileroller
+- cinnamon.nemo-python
+- cinnamon.nemo-with-extensions
+- cinnamon.nemo.dev
+- clementine
+- deepin.dde-device-formatter
+- deepin.dde-file-manager
+- deepin.dde-gsettings-schemas
+- deepin.deepin-album
+- deepin.deepin-compressor
+- deepin.deepin-music
+- deepin.udisks2-qt5
+- deepin.util-dfm
+- docker (docker_24)
+- docker-gc
+- docker-sbom
+- docker_20_10
+- docker_20_10.man
+- endeavour
+- enlightenment.enlightenment
+- eos-installer
+- evolution
+- evolution-data-server (gnome.evolution-data-server)
+- evolution-data-server-gtk4
+- evolution-data-server-gtk4.dev
+- evolution-data-server.dev (gnome.evolution-data-server.dev)
+- evolution-ews
+- evolutionWithPlugins
+- exaile
+- fn-cli
+- folks
+- folks.dev
+- folks.devdoc
+- gfbgraph
+- gfbgraph.dev
+- gfbgraph.devdoc
+- glusterfs
+- gnome-browser-connector
+- gnome-multi-writer
+- gnome-online-accounts
+- gnome-online-accounts.debug
+- gnome-online-accounts.dev
+- gnome-online-accounts.devdoc
+- gnome-online-accounts.man
+- gnome-photos
+- gnome-photos.installedTests
+- gnome-recipes
+- gnome.cheese
+- gnome.cheese.devdoc
+- gnome.cheese.man
+- gnome.geary
+- gnome.gnome-applets
+- gnome.gnome-calendar
+- gnome.gnome-contacts
+- gnome.gnome-control-center
+- gnome.gnome-control-center.debug
+- gnome.gnome-disk-utility
+- gnome.gnome-flashback
+- gnome.gnome-initial-setup
+- gnome.gnome-music
+- gnome.gnome-notes
+- gnome.gnome-online-miners
+- gnome.gnome-panel
+- gnome.gnome-panel-with-modules
+- gnome.gnome-panel.dev
+- gnome.gnome-panel.man
+- gnome.gnome-session
+- gnome.gnome-session.debug
+- gnome.gnome-session.sessions
+- gnome.gnome-shell
+- gnome.gnome-shell.debug
+- gnome.gnome-shell.devdoc
+- gnome.gnome-terminal
+- gnome.gnome-tweaks
+- gnome.gvfs
+- gnome.gvfs.debug
+- gnome.nixos-gsettings-overrides
+- gnome.totem
+- gnomeExtensions.gsconnect
+- gnomeExtensions.gsconnect.installedTests
+- grilo-plugins
+- gvfs
+- gvfs.debug
+- libgdata
+- libgdata.dev
+- libgdata.installedTests
+- libsForQt5.partitionmanager (plasma5Packages.partitionmanager)
+- libxfs (libxfs.bin ,libxfs.dev ,libxfs.doc ,xfsprogs.dev)
+- libzapojit
+- libzapojit.dev
+- lomiri.mediascanner2
+- lomiri.mediascanner2.dev
+- mate.mate-utils
+- mediawriter
+- mojave-gtk-theme
+- monitor
+- nfs-ganesha
+- ns-usbloader
+- nvidia-docker
+- pantheon.elementary-calendar
+- pantheon.elementary-greeter
+- pantheon.elementary-mail
+- pantheon.elementary-session-settings
+- pantheon.elementary-tasks
+- pantheon.switchboard-plug-about
+- pantheon.switchboard-plug-onlineaccounts
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-indicator-datetime
+- pantheon.wingpanel-with-indicators
+- phosh
+- phosh-mobile-settings
+- pipework
+- planify
+- psensor
+- python311Packages.jupyter-repo2docker
+- python311Packages.jupyter-repo2docker.dist
+- qemu_full
+- qemu_full.debug
+- qemu_full.ga
+- rapid-photo-downloader
+- rapid-photo-downloader.dist
+- sambaFull (samba4Full)
+- sambaFull.dev (samba4Full.dev)
+- sambaFull.man (samba4Full.man)
+- singularity
+- singularity-overriden-nixos
+- spaceFM
+- stratisd
+- stratisd.initrd
+- udiskie
+- udiskie.dist
+- udisks (udisks2)
+- udisks.dev (udisks2.dev)
+- udisks.devdoc (udisks2.devdoc)
+- udisks.man (udisks2.man)
+- udocker
+- udocker.dist
+- usbimager
+- usermount
+- valent
+- ventoy-full
+- vifm-full
+- vimix-gtk-themes
+- whitesur-gtk-theme
+- wipefreespace
+- xfsdump
+- xfsprogs
+- xfsprogs.bin
+- xfsprogs.doc
+- xfstests
