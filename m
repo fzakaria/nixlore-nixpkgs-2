@@ -1,15 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS always imports all modules
-Date: Thu, 11 Jan 2024 14:57:20 +0000
-Message-ID: <137168.c1887359186@nixpkgs.nixlore.dev>
-In-Reply-To: <137168@nixpkgs.nixlore.dev>
-References: <137168@nixpkgs.nixlore.dev>
+Subject: Re: Spotify fails during start
+Date: Wed, 07 Feb 2024 07:26:31 +0000
+Message-ID: <137349.c1931433809@nixpkgs.nixlore.dev>
+In-Reply-To: <137349@nixpkgs.nixlore.dev>
+References: <137349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137168#issuecomment-1887359186
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137349#issuecomment-1931433809
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks for the helpful response @roberth - as always, very thorough :heart:
+Considering that it seems fixed I think it's ok to close this issue.
+
+If this is not the case please feel free to reopen or create a new issue.
