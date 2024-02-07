@@ -1,15 +1,17 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: virt-sparsify -- libguestfs: error: cannot find any suitable libguestfs supermin, fixed or old-style appliance on LIBGUESTFS_PATH
-Date: Fri, 05 Jan 2024 14:10:36 +0000
-Message-ID: <112920.closed.1704463836@nixpkgs.nixlore.dev>
-In-Reply-To: <112920@nixpkgs.nixlore.dev>
-References: <112920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qemu-vm: add virtualisation.fileSystems to allow extra vm mounts
+Date: Wed, 07 Feb 2024 09:35:50 +0000
+Message-ID: <112746.c1931641534@nixpkgs.nixlore.dev>
+In-Reply-To: <112746@nixpkgs.nixlore.dev>
+References: <112746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112920
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112746#issuecomment-1931641534
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/mount-an-old-lvm1-disk-image/39381/5
