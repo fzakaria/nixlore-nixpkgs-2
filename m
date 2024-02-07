@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add Elixir configuration settings format
-Date: Sun, 28 Jan 2024 01:36:25 +0000
-Message-ID: <119049.c1913402724@nixpkgs.nixlore.dev>
-In-Reply-To: <119049@nixpkgs.nixlore.dev>
-References: <119049@nixpkgs.nixlore.dev>
+Subject: Re: p7zip wrapper reveals password
+Date: Wed, 07 Feb 2024 08:25:33 +0000
+Message-ID: <118654.closed.1707294333@nixpkgs.nixlore.dev>
+In-Reply-To: <118654@nixpkgs.nixlore.dev>
+References: <118654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119049#issuecomment-1913402724
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118654
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/problems-using-lib-formats-elixirconf/33546/2
+Closed.
