@@ -1,8 +1,8 @@
 From: "camillemndn" <camillemndn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mattermost-desktop: respect NIXOS_OZONE_WL
-Date: Wed, 07 Feb 2024 00:03:38 +0000
-Message-ID: <259351.closed.1707264218@nixpkgs.nixlore.dev>
+Date: Wed, 07 Feb 2024 00:03:41 +0000
+Message-ID: <259351.reopened.1707264221@nixpkgs.nixlore.dev>
 In-Reply-To: <259351@nixpkgs.nixlore.dev>
 References: <259351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
