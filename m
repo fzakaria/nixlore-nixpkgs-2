@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] onnxruntime: 1.15.1 -> 1.16.3
-Date: Wed, 07 Feb 2024 16:12:41 +0000
-Message-ID: <258392.rc1481734782@nixpkgs.nixlore.dev>
+Date: Wed, 07 Feb 2024 16:17:25 +0000
+Message-ID: <258392.rc1481742504@nixpkgs.nixlore.dev>
 In-Reply-To: <258392.rc1467923087@nixpkgs.nixlore.dev>
 References: <258392@nixpkgs.nixlore.dev> <258392.rc1467923087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258392#discussion_r1481734782
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258392#discussion_r1481742504
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +      })
 > +    ];
 
-> Why isn't that patch applied to the eigen package?
+> Because onnxruntime consumes the patched source, which we can't get from a patched eigen derivation.
 
-Because onnxruntime consumes the patched source, which we can't get from a patched eigen derivation.
+It needn't to. It should use FIND_PACKAGE_ARGS instead
