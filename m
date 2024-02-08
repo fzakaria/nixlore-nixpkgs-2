@@ -1,18 +1,17 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "raspher" <raspher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluemail: 1.136.21-1884 -> 1.140.8-1922 and add desktop item
-Date: Thu, 08 Feb 2024 13:44:19 +0000
-Message-ID: <258770.c1934153552@nixpkgs.nixlore.dev>
-In-Reply-To: <258770@nixpkgs.nixlore.dev>
-References: <258770@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_shotcut_21.09.20_=E2=86=92_23.09.29?=
+Date: Thu, 08 Feb 2024 15:43:57 +0000
+Message-ID: <258744.c1934402466@nixpkgs.nixlore.dev>
+In-Reply-To: <258744@nixpkgs.nixlore.dev>
+References: <258744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258770#issuecomment-1934153552
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258744#issuecomment-1934402466
+X-GitHub-Login: raspher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-nixpkgs-review pr 258770
-```
-seems to fail, the hash checksum changed
+
+    Current version on the unstable channel: 24.01.13
+    Current version on the stable/release channel: 21.09.20
