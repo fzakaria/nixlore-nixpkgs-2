@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia-thrust: 1.16.0 -> 2.1.0
-Date: Tue, 23 Jan 2024 00:25:12 +0000
-Message-ID: <224868.closed.1705969512@nixpkgs.nixlore.dev>
-In-Reply-To: <224868@nixpkgs.nixlore.dev>
-References: <224868@nixpkgs.nixlore.dev>
+Subject: Re: Package request: autobrr
+Date: Fri, 09 Feb 2024 21:54:40 +0000
+Message-ID: <224560.closed.1707515680@nixpkgs.nixlore.dev>
+In-Reply-To: <224560@nixpkgs.nixlore.dev>
+References: <224560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224868
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224560
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
