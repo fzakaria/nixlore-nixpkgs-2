@@ -1,13 +1,13 @@
-From: "zebreus" <zebreus@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bambu: init at 2024.03
-Date: Fri, 09 Feb 2024 00:28:28 +0000
-Message-ID: <244062.rc1483735104@nixpkgs.nixlore.dev>
+Date: Fri, 09 Feb 2024 13:43:03 +0000
+Message-ID: <244062.rc1484333161@nixpkgs.nixlore.dev>
 In-Reply-To: <244062.rc1483674748@nixpkgs.nixlore.dev>
 References: <244062@nixpkgs.nixlore.dev> <244062.rc1483674748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244062#discussion_r1483735104
-X-GitHub-Login: zebreus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244062#discussion_r1484333161
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +assert lib.assertMsg (duplicateGccVersion == false) "Multiple gcc frontends with the same major version (${lib.versions.major duplicateGccVersion}) are not supported by bambu. You passed packages with the following versions: ${builtins.concatStringsSep " " (builtins.filter (gccVersion: (lib.versions.major gccVersion) == (lib.versions.major duplicateGccVersion)) passedGccVersions)}";
 
-The code seems a lot cleaner with null instead of false. Until now I have only used nixpkgs-hammering for checking, do you know of any other good static analysis tools for nix?
+https://discourse.nixos.org/t/list-of-nix-linters/19279
