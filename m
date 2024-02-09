@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot enable Google Authenticator TOTP for sshd
-Date: Sun, 17 Dec 2023 19:13:14 +0000
-Message-ID: <115044.c1859254784@nixpkgs.nixlore.dev>
-In-Reply-To: <115044@nixpkgs.nixlore.dev>
-References: <115044@nixpkgs.nixlore.dev>
+Subject: Re: D-Bus setup failed: Connection ":1.144" is not allowed to own the service "org.bluez" due to security policies in the configuration file
+Date: Fri, 09 Feb 2024 16:47:00 +0000
+Message-ID: <114964.closed.1707497220@nixpkgs.nixlore.dev>
+In-Reply-To: <114964@nixpkgs.nixlore.dev>
+References: <114964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115044#issuecomment-1859254784
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114964
+X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/setting-up-google-authenticator-for-ssh/36931/3
+Closed.
