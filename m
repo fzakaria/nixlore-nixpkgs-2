@@ -1,25 +1,27 @@
 From: "aldoborrero" <aldoborrero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] Add mdformat plugins
-Date: Fri, 09 Feb 2024 12:48:42 +0000
-Message-ID: <241266.c1935872107@nixpkgs.nixlore.dev>
-In-Reply-To: <241266@nixpkgs.nixlore.dev>
-References: <241266@nixpkgs.nixlore.dev>
+Date: Fri, 09 Feb 2024 12:55:37 +0000
+Message-ID: <241266.rc1484284318@nixpkgs.nixlore.dev>
+In-Reply-To: <241266.rc1482260609@nixpkgs.nixlore.dev>
+References: <241266@nixpkgs.nixlore.dev> <241266.rc1482260609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241266#issuecomment-1935872107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241266#discussion_r1484284318
 X-GitHub-Login: aldoborrero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Any reason you use `buildInputs` rather than `propagatedBuildInputs`? See #287074. 
+> diff --git a/pkgs/development/python-modules/mdformat-admon/default.nix b/pkgs/development/python-modules/mdformat-admon/default.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +, fetchFromGitHub
+> +, mdformat
+> +, python3
+> +, pythonOlder
+> +}:
+> +
+> +let
+> +  python = python3.override {
 
-At the time, I was learning how to package Python apps properly. So basically mistakes on my part.
-
-> Why are the commit messages not prefixed with `python311Packages.`? 
-
-I was not aware, again, at that time. Newer packages I have contributed related to Python has now that format.
-
-> I'm fixing this mess in https://github.com/NixOS/nixpkgs/pull/287103. This PR should never have been merged!
-
-Thank you for your work and for fixing the issues and improving the `withPlugins` code. Even if you consider this PR a mess, it brought to the table useful tooling (albeit with errors, I do agree).
+Yep, never again ;)
