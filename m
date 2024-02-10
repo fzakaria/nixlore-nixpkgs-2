@@ -1,15 +1,26 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/generations-dir: Improve symlinking in `/boot`
-Date: Fri, 09 Feb 2024 16:07:08 +0000
-Message-ID: <198728.c1936194453@nixpkgs.nixlore.dev>
-In-Reply-To: <198728@nixpkgs.nixlore.dev>
-References: <198728@nixpkgs.nixlore.dev>
+Date: Sat, 10 Feb 2024 14:04:14 +0000
+Message-ID: <198728.rc1485123710@nixpkgs.nixlore.dev>
+In-Reply-To: <198728.patch.0fd9962b3991@nixpkgs.nixlore.dev>
+References: <198728@nixpkgs.nixlore.dev> <198728.patch.0fd9962b3991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198728#issuecomment-1936194453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198728#discussion_r1485123710
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It slipped my mind… I will review it ASAP.
+> diff --git a/nixos/modules/system/boot/loader/generations-dir/generations-dir.nix b/nixos/modules/system/boot/loader/generations-dir/generations-dir.nix
+> @@ -47,6 +47,28 @@ in
+>          '';
+>        };
+>  
+> +      copyDefault = mkOption {
+> +        default = versionOlder config.system.stateVersion "23.11";
+
+```suggestion
+        default = versionOlder config.system.stateVersion "24.05";
+```
+no?
