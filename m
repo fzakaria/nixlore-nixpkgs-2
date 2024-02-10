@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ghdl-llvm is missing zlib at runtime
-Date: Fri, 15 Sep 2023 07:01:54 +0000
-Message-ID: <113401.closed.1694761314@nixpkgs.nixlore.dev>
-In-Reply-To: <113401@nixpkgs.nixlore.dev>
-References: <113401@nixpkgs.nixlore.dev>
+Subject: Re: Package request: "calendar"
+Date: Sat, 10 Feb 2024 10:14:14 +0000
+Message-ID: <113483.c1936962498@nixpkgs.nixlore.dev>
+In-Reply-To: <113483@nixpkgs.nixlore.dev>
+References: <113483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113401
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113483#issuecomment-1936962498
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+`calendar` is part of [outils](https://search.nixos.org/packages?channel=unstable&show=outils&from=0&size=50&sort=relevance&type=packages&query=outils). Correct me if I'm wrong.
