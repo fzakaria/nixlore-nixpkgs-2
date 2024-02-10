@@ -1,24 +1,15 @@
-From: "j-jeurissen" <j-jeurissen@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Postman cannot be downloaded from nixpkgs.
-Date: Sat, 10 Feb 2024 12:13:52 +0000
-Message-ID: <259147.c1936992188@nixpkgs.nixlore.dev>
-In-Reply-To: <259147@nixpkgs.nixlore.dev>
-References: <259147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] licenses: add mplus, yasashisa-gothic: init at 0-unstable-2014-03-13
+Date: Sat, 10 Feb 2024 21:42:59 +0000
+Message-ID: <259421.c1937201857@nixpkgs.nixlore.dev>
+In-Reply-To: <259421@nixpkgs.nixlore.dev>
+References: <259421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259147#issuecomment-1936992188
-X-GitHub-Login: j-jeurissen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259421#issuecomment-1937201857
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-error: builder for '/nix/store/vacray94h4sxd7jl4nanj92105hgswx2-postman-10.18.6.zip.drv' failed with exit code 1;
-       last 7 log lines:
-       >
-       > trying https://dl.pstmn.io/download/version/10.18.6/osx_arm64
-       >   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-       >                                  Dload  Upload   Total   Spent    Left  Speed
-       >   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-       > curl: (22) The requested URL returned error: 404
-       > error: cannot download postman-10.18.6.zip from any mirror
-       For full logs, run 'nix log /nix/store/vacray94h4sxd7jl4nanj92105hgswx2-postman-10.18.6.zip.drv'.
+Drafting this for now. The original zip was created on a windows machine using [`CP932`](https://en.wikipedia.org/wiki/Code_page_932_(Microsoft_Windows)), but the unpacking it as UTF-8 is so broken that it needs to be reconverted back before it's unpacked. This needs to be done file by file, so the conversion magic would need to be embedded into the tool. We do have such a tool, [`runzip`](https://github.com/NixOS/nixpkgs/blob/nixos-23.11/pkgs/tools/archivers/runzip/default.nix), but it appears to be slightly broken.
