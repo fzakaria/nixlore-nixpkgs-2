@@ -1,23 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "j-jeurissen" <j-jeurissen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] soundconverter: 4.0.3 -> 4.0.4
-Date: Wed, 07 Feb 2024 15:51:04 +0000
-Message-ID: <259343.rc1481698832@nixpkgs.nixlore.dev>
-In-Reply-To: <259343.rc1475495667@nixpkgs.nixlore.dev>
-References: <259343@nixpkgs.nixlore.dev> <259343.rc1475495667@nixpkgs.nixlore.dev>
+Subject: Re: Postman cannot be downloaded from nixpkgs.
+Date: Sat, 10 Feb 2024 12:13:52 +0000
+Message-ID: <259147.c1936992188@nixpkgs.nixlore.dev>
+In-Reply-To: <259147@nixpkgs.nixlore.dev>
+References: <259147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259343#discussion_r1481698832
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259147#issuecomment-1936992188
+X-GitHub-Login: j-jeurissen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/soundconverter/default.nix b/pkgs/applications/audio/soundconverter/default.nix
-> @@ -67,6 +67,10 @@ python3Packages.buildPythonApplication rec {
->      runHook postCheck
->    '';
->  
-> +  postInstall = ''
-> +    wrapProgram $out/bin/soundconverter --prefix PYTHONPATH : "$PYTHONPATH"
-
-Try replacing $PYTHONPATH with makePythonPath (eg https://github.com/NixOS/nixpkgs/pull/286846/files) or $out/${python.sitePackages}
+error: builder for '/nix/store/vacray94h4sxd7jl4nanj92105hgswx2-postman-10.18.6.zip.drv' failed with exit code 1;
+       last 7 log lines:
+       >
+       > trying https://dl.pstmn.io/download/version/10.18.6/osx_arm64
+       >   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+       >                                  Dload  Upload   Total   Spent    Left  Speed
+       >   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+       > curl: (22) The requested URL returned error: 404
+       > error: cannot download postman-10.18.6.zip from any mirror
+       For full logs, run 'nix log /nix/store/vacray94h4sxd7jl4nanj92105hgswx2-postman-10.18.6.zip.drv'.
