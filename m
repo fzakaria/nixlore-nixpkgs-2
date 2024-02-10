@@ -1,15 +1,15 @@
-From: "yliceee" <yliceee@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Thorium Browser
-Date: Fri, 26 Jan 2024 19:39:42 +0000
-Message-ID: <184823.c1912594548@nixpkgs.nixlore.dev>
-In-Reply-To: <184823@nixpkgs.nixlore.dev>
-References: <184823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dirbuster: init at 1.0-RC1
+Date: Sat, 10 Feb 2024 02:25:53 +0000
+Message-ID: <184779.c1936818935@nixpkgs.nixlore.dev>
+In-Reply-To: <184779@nixpkgs.nixlore.dev>
+References: <184779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/184823#issuecomment-1912594548
-X-GitHub-Login: yliceee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184779#issuecomment-1936818935
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PR #284085
+@emilytrau could you please to adapt this PR to the new RFC related to `by-name` convention?
