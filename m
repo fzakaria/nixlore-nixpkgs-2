@@ -1,15 +1,25 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_treewide:_replace_`lib/${python.libPrefix}/site?= =?utf-8?q?-packages`_with_its_sh=E2=80=A6?=
-Date: Wed, 31 Jan 2024 15:34:31 +0000
-Message-ID: <222817.merged.1706715271@nixpkgs.nixlore.dev>
-In-Reply-To: <222817@nixpkgs.nixlore.dev>
-References: <222817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fls: init at 2022-10-25
+Date: Sat, 10 Feb 2024 10:39:43 +0000
+Message-ID: <222870.rc1485052031@nixpkgs.nixlore.dev>
+In-Reply-To: <222870.patch.718cf38165a8@nixpkgs.nixlore.dev>
+References: <222870@nixpkgs.nixlore.dev> <222870.patch.718cf38165a8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222817
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222870#discussion_r1485052031
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aa10fea3efa9808625c05835a5f9393afa234802.
+> diff --git a/pkgs/tools/misc/fls/default.nix b/pkgs/tools/misc/fls/default.nix
+> @@ -0,0 +1,62 @@
+> +{ lib
+> +, stdenv
+> +, fetchFromGitHub
+> +, rustPlatform
+> +}:
+> +
+> +with import <nixpkgs>
+
+This isn't allowed in Nixpkgs. You can only use Rust versions already exists in Nixpkgs.
