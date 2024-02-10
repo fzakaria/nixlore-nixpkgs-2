@@ -1,25 +1,25 @@
-From: "wahjava" <wahjava@users.noreply.github.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rosenpass: refactor, add module and test
-Date: Sat, 03 Feb 2024 20:12:43 +0000
-Message-ID: <254813.c1925444736@nixpkgs.nixlore.dev>
-In-Reply-To: <254813@nixpkgs.nixlore.dev>
-References: <254813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Revive FreeBSD stdenv
+Date: Sat, 10 Feb 2024 20:53:34 +0000
+Message-ID: <254801.c1937118809@nixpkgs.nixlore.dev>
+In-Reply-To: <254801@nixpkgs.nixlore.dev>
+References: <254801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254813#issuecomment-1925444736
-X-GitHub-Login: wahjava
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254801#issuecomment-1937118809
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @wahjava I tried to reproduce this error (using nix-sops instead of agenix), but was unable to. Feel free to send a minimal system configuration (ideally a NixOS test) that reproduces the error. You can check my attempt here: https://github.com/ngi-nix/ngipkgs/tree/e0d6dcf1ccaa8a5e48b2ef7041bcb0b6b8164832/tests/rosenpass. Note that the test that is provided in this PR uses systemd credentials, and the error in your case seems to be connected to setting up credentials, which is outside of the responsibility of the module.
-> 
-> One line struck me in particular:
-> 
-> > `Oct 22 23:31:25 hostname (sd-mkdcre[679814]: Failed to write credential 'pqpk': No space left on device`
+Update! Pretty much all of the questions from the previous iteration of this PR have been resolved.
 
-@lorenzleutgeb I am able to create a [minimal reproduction case](https://github.com/systemd/systemd/pull/24734#issuecomment-1925440546), the problem being public key being 512K, which due to `ExecStartPre` present in the `rosenpass.service` gets written to `$CREDENTIALS_DIRECTORY` twice (once per Exec* entry). I think it's better to just move `ExecStartPre` script to `ExecStart` so as to avoid this.
+- The nix changes have been submitted upstream. https://github.com/NixOS/nix/pull/9968
+- I was able to remove the freebsd version number from the platform tuple. This means that we will have to default to the lowest supported version of the freebsd userland, which I am declaring right now to be 14. I may fix 13 at some point and add it 
+- Artemis was able to write a script for automatically pulling in hashes for the freebsd source tree on a variety of branches. This reduces the maintenance burden a lot, we just need to pick a support policy. I'm thinking "two major versions", meaning that we'll support 15 when it comes out and drop 14 when 16 comes out. We can also support only the most recent minor release of the major branch, in addition to the releng branches, where security fixes are applied.
+- I am willing to stay on as a primary support person for this platform. I will also probably be applying to maintain the freebsd ports tree version of nix.
 
-I'm happy to file a PR, if you like.
+New bits...
 
-Thanks!
+- I went pretty hard on fixing compatibility issues with a variety of nixpkgs entries for freebsd. My goal was to get hydra building, which I succeeded at (may have regressed since a month ago), though tests failed. I also tried to get Gnome and Xfce working, which I failed at, but made some headway. Xterm works, I think I was making my way toward gnome-console last I was trying.
+- CI for all of this is up in the air but can start to come together as soon as we get a) nix merged and released into nixpkgs, and b) hosting. Obviously the second is going to be harder, though if anyone has any pointers on applying for e.g. grants I can give that a shot. If it comes to it I can donate cores from my personal machine.
