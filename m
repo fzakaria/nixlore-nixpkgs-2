@@ -1,16 +1,15 @@
-From: "Zahrun" <Zahrun@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] obs-studio-plugins.obs-backgroundremoval: 0.5.16 -> 1.1.13
-Date: Thu, 08 Feb 2024 08:52:28 +0000
-Message-ID: <230775.c1933615274@nixpkgs.nixlore.dev>
-In-Reply-To: <230775@nixpkgs.nixlore.dev>
-References: <230775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nftables: Make ruleset.conf be rulesetFile to fix preCheckRuleset
+Date: Sun, 11 Feb 2024 02:41:18 +0000
+Message-ID: <230745.closed.1707619278@nixpkgs.nixlore.dev>
+In-Reply-To: <230745@nixpkgs.nixlore.dev>
+References: <230745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230775#issuecomment-1933615274
-X-GitHub-Login: Zahrun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230745
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@spikespaz I opened an issue on the developers’ repo at https://github.com/occ-ai/obs-backgroundremoval/issues/544.
-This is probably more a Nix packaging issue but I’m not sure exactly what’s going on. If you have an idea, please suggest (or anyone else’s help is welcome of course)
+Closed without merging.
