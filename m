@@ -1,17 +1,20 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/monado: init
-Date: Sat, 10 Feb 2024 12:08:15 +0000
-Message-ID: <245005.c1936990890@nixpkgs.nixlore.dev>
-In-Reply-To: <245005@nixpkgs.nixlore.dev>
-References: <245005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] nixos/system/boot/bootloaders: init
+Date: Sun, 11 Feb 2024 15:21:34 +0000
+Message-ID: <244907.rc1485614146@nixpkgs.nixlore.dev>
+In-Reply-To: <244907.rc1483361741@nixpkgs.nixlore.dev>
+References: <244907@nixpkgs.nixlore.dev> <244907.rc1483361741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245005#issuecomment-1936990890
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244907#discussion_r1485614146
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/lib/make-bootloader-options.nix b/nixos/lib/make-bootloader-options.nix
+> @@ -0,0 +1,35 @@
+> +{ lib }:
+> +/* Build a bootloader set of options */
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3416
+Logged in the referred issue. Resolving in the meantime.
