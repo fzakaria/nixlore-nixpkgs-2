@@ -1,15 +1,15 @@
-From: "paveloom" <paveloom@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libremidi: 3.0 -> 4.2.4 + refactor
-Date: Mon, 05 Feb 2024 15:04:40 +0000
-Message-ID: <255863.closed.1707145480@nixpkgs.nixlore.dev>
-In-Reply-To: <255863@nixpkgs.nixlore.dev>
-References: <255863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bee: 0.5.0 -> 1.18.2
+Date: Sun, 11 Feb 2024 14:01:02 +0000
+Message-ID: <255620.c1937762969@nixpkgs.nixlore.dev>
+In-Reply-To: <255620@nixpkgs.nixlore.dev>
+References: <255620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255863
-X-GitHub-Login: paveloom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255620#issuecomment-1937762969
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@attila-lendvai are you still maintaining this package? Could you review the update? The current version is more than 3 years old.
