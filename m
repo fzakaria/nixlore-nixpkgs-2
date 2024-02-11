@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: paperless-ngx: classifier training hangs & times out
-Date: Tue, 30 Jan 2024 07:57:45 +0000
-Message-ID: <240591.c1916264431@nixpkgs.nixlore.dev>
-In-Reply-To: <240591@nixpkgs.nixlore.dev>
-References: <240591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tpm2: fix unconfigured fapi-config.json
+Date: Sun, 11 Feb 2024 20:36:10 +0000
+Message-ID: <240800.c1937862568@nixpkgs.nixlore.dev>
+In-Reply-To: <240800@nixpkgs.nixlore.dev>
+References: <240800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/240591#issuecomment-1916264431
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240800#issuecomment-1937862568
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another thing we could perhaps try somehow is to prevent BLAS from loading somehow because the upstream wheels for numpy somehow don't include any BLAS implementation at all and therefore neither does the paperless-ngx docker image.
+I don't think I'm well equipped to review this vs the proposed alternative, but it does resolve about 50% of the yelling I get when setting up TPM for ssh keys, so it's a :+1: from me on doing what it says :sweat_smile:
