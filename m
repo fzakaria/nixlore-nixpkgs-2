@@ -1,21 +1,24 @@
-From: "Mynacol" <Mynacol@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] rss-bridge: add config option
-Date: Tue, 06 Feb 2024 23:04:14 +0000
-Message-ID: <223148.c1930916653@nixpkgs.nixlore.dev>
-In-Reply-To: <223148@nixpkgs.nixlore.dev>
-References: <223148@nixpkgs.nixlore.dev>
+Date: Sun, 11 Feb 2024 23:06:23 +0000
+Message-ID: <223148.rc1485684258@nixpkgs.nixlore.dev>
+In-Reply-To: <223148.patch.84f41005203d@nixpkgs.nixlore.dev>
+References: <223148@nixpkgs.nixlore.dev> <223148.patch.84f41005203d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223148#issuecomment-1930916653
-X-GitHub-Login: Mynacol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223148#discussion_r1485684258
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After [communicating](https://github.com/RSS-Bridge/rss-bridge/pull/3842#issuecomment-1859212409) with @dvikan about this, I completely re-wrote this PR to support existing upstream methods. Now we use environment variables, injected through the nginx config. I've now tested this change quite thoroughly and it works nicely so far. The whitelist option is properly removed and aliased, the cache directory continues to be set at `${dataDir}/cache` by default.
-(If one were to use a literal `"` in a config name or value that would break the nginx config, so it would be catched by that check as well, anything else should be properly escaped and formatted).
+> diff --git a/nixos/modules/services/web-apps/rss-bridge.nix b/nixos/modules/services/web-apps/rss-bridge.nix
+> @@ -94,8 +106,7 @@ in
+>        };
+>      };
+>      systemd.tmpfiles.rules = [
+> -      "d '${cfg.dataDir}/cache' 0750 ${cfg.user} ${cfg.group} - -"
+> -      (mkIf (cfg.whitelist != []) "L+ ${cfg.dataDir}/whitelist.txt - - - - ${whitelist}")
+> +      "d '${configAttr.FileCache.path}' 0750 ${cfg.user} ${cfg.group} - -"
 
-
-After some time we might consider dropping the pkg patches altogether (that'd break for people that manually created a config.ini.php file).
-
-Maybe @SuperSandro2000 you'd like to look at this as well?
+Can we switch this to the new tmpfiles syntax?
