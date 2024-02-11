@@ -1,12 +1,12 @@
 From: "fsnkty" <fsnkty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] transfer-sh: init at 1.6.0
-Date: Sun, 11 Feb 2024 05:21:50 +0000
-Message-ID: <239916.rc1485469984@nixpkgs.nixlore.dev>
-In-Reply-To: <239916.rc1242211288@nixpkgs.nixlore.dev>
-References: <239916@nixpkgs.nixlore.dev> <239916.rc1242211288@nixpkgs.nixlore.dev>
+Date: Sun, 11 Feb 2024 05:22:07 +0000
+Message-ID: <239916.rc1485470065@nixpkgs.nixlore.dev>
+In-Reply-To: <239916.patch.19f60c1f9841@nixpkgs.nixlore.dev>
+References: <239916@nixpkgs.nixlore.dev> <239916.patch.19f60c1f9841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239916#discussion_r1485469984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239916#discussion_r1485470065
 X-GitHub-Login: fsnkty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,12 +14,18 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/misc/transfer-sh.nix b/nixos/modules/services/misc/transfer-sh.nix
 > @@ -0,0 +1,422 @@
-> +{ config, lib, pkgs, ... }:
+> [...]
+> +      enable = mkEnableOption "transfer-sh setup";
 > +
-> +with lib;
+> +      package = mkPackageOption pkgs "transfer-sh" { };
+> +
+> +      environmentFile = mkOption {
+> +        type = types.nullOr types.path;
+> +        default = null;
+> +        description = lib.mdDoc "Environment file as defined in {manpage}`systemd.exec(5)`.";
 
-consider `inherits` where you find yourself using `lib.*` excessively.
-[this](https://nix.dev/guides/best-practices.html#with-scopes)  nix.dev page on best practices with `with` may be helpful
-an issue (#208242) has been made to track inappropriate uses of `with` such as this.
-
-this suggestion has not been resolved.
+```suggestion
+        description = "Environment file as defined in {manpage}`systemd.exec(5)`.";
+```
+`lib.mdDoc` is now just an alias and can be safely removed everywhere.
+see https://github.com/NixOS/nixpkgs/commit/d36f950d405369abca5144b14a201bc25c4a080a and https://github.com/NixOS/nixpkgs/pull/237557
