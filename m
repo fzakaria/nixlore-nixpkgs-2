@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Audiotube 23.04 broken
-Date: Mon, 05 Feb 2024 15:27:44 +0000
-Message-ID: <228179.closed.1707146864@nixpkgs.nixlore.dev>
-In-Reply-To: <228179@nixpkgs.nixlore.dev>
-References: <228179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/tests/netboot: repair testing
+Date: Sun, 11 Feb 2024 16:58:39 +0000
+Message-ID: <228346.c1937808631@nixpkgs.nixlore.dev>
+In-Reply-To: <228346@nixpkgs.nixlore.dev>
+References: <228346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228179
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228346#issuecomment-1937808631
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+PTAL @nikstur. I moved the irrelevant stuff and fixed the direct boot test again.
