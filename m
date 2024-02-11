@@ -1,15 +1,15 @@
-From: "mzabani" <mzabani@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix cloudflare tunnel ignored attrs
-Date: Sun, 28 Jan 2024 00:18:29 +0000
-Message-ID: <236539.c1913382239@nixpkgs.nixlore.dev>
-In-Reply-To: <236539@nixpkgs.nixlore.dev>
-References: <236539@nixpkgs.nixlore.dev>
+Subject: Re: `python39Packages.aiohttp` build failure on x86_64-linux as of `b9e05544`
+Date: Sun, 11 Feb 2024 02:05:29 +0000
+Message-ID: <236552.c1937393577@nixpkgs.nixlore.dev>
+In-Reply-To: <236552@nixpkgs.nixlore.dev>
+References: <236552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236539#issuecomment-1913382239
-X-GitHub-Login: mzabani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236552#issuecomment-1937393577
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bbigras sorry once again for spamming you, but I'd really like to get this merged. Could you review this or perhaps invite someone you trust to do it?
+builds on nixos-unstable
