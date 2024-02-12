@@ -1,17 +1,16 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "emberdart" <emberdart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Desktop menu entries are missing from many desktop applications
-Date: Mon, 12 Feb 2024 18:20:48 +0000
-Message-ID: <111467.c1939293015@nixpkgs.nixlore.dev>
+Date: Mon, 12 Feb 2024 18:30:17 +0000
+Message-ID: <111467.c1939306493@nixpkgs.nixlore.dev>
 In-Reply-To: <111467@nixpkgs.nixlore.dev>
 References: <111467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111467#issuecomment-1939293015
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111467#issuecomment-1939306493
+X-GitHub-Login: emberdart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@danwdart I do not see any other distro shipping a desktop item for `soundmodem`. How important is it? I feel, we can drop it from the list.
-
-The rest of the applications is merged or in progress.
+Thanks for addressing this.
+I personally use it, and think I've seen it, but it's likely one of those things that might need root access or serial/if device capability. I personally think there's value in having `soundmodemconfig` as a desktop entry. Not sure how many agree.
