@@ -1,12 +1,12 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dirbuster: init at 1.0-RC1
-Date: Mon, 12 Feb 2024 08:03:09 +0000
-Message-ID: <184779.rc1485836989@nixpkgs.nixlore.dev>
+Date: Mon, 12 Feb 2024 08:03:24 +0000
+Message-ID: <184779.rc1485837149@nixpkgs.nixlore.dev>
 In-Reply-To: <184779.r1874685528@nixpkgs.nixlore.dev>
 References: <184779@nixpkgs.nixlore.dev> <184779.r1874685528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184779#discussion_r1485836989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184779#discussion_r1485837149
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,41 +15,36 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/tools/security/dirbuster/default.nix b/pkgs/tools/security/dirbuster/default.nix
 > @@ -0,0 +1,99 @@
 > [...]
-> +    inherit version;
+> +      install -Dt $out/share/java lib/*
 > +
-> +    src = fetchurl {
-> +      url = "mirror://sourceforge/dirbuster/DirBuster%20(jar%20%2B%20lists)/${version}/DirBuster-${version}.tar.bz2";
-> +      sha256 = "1hgbamzlz83qxcl15nic2jr8542dgq0ghsvrqypc4bhsv7a2v0aj";
-> +    };
-> +
-> +    installPhase = ''
+> +      # Install wordlists
+> +      install -Dt $out/share/${name} *.{txt,jbrofuzz}
+> +    '';
+> +  };
+> +in
+> +stdenvNoCC.mkDerivation rec {
 
-If you are overriding `configurePhase`, `buildPhase`, `checkPhase`, `installPhase` or any other phase, you should not forget about explicitly running pre and post-phase hooks like [their](https://github.com/NixOS/nixpkgs/blob/d71a03ad695407dd482ead32d3eddff50092a1c3/pkgs/stdenv/generic/setup.sh#L953) [original](https://github.com/NixOS/nixpkgs/blob/d71a03ad695407dd482ead32d3eddff50092a1c3/pkgs/stdenv/generic/setup.sh#L1008) [definitions](https://github.com/NixOS/nixpkgs/blob/d71a03ad695407dd482ead32d3eddff50092a1c3/pkgs/stdenv/generic/setup.sh#L1037) [do](https://github.com/NixOS/nixpkgs/blob/d71a03ad695407dd482ead32d3eddff50092a1c3/pkgs/stdenv/generic/setup.sh#L1078).
+I think we should use the `finalAttrs` pattern here.
 
-It is generally expected that an appropriate pre-phase hook (e.g. `preBuild`) hook will run at the beginning of a phase (e.g. `buildPhase`) and post-phase hook (e.g. `postBuild`) will run at the end. Hooks are normally ran as a part of a phase so if you override a phase as a whole, you will need to add `runHook hookName` calls (e.g. `runHook preBuild`) manually.
+The `finalAttrs` pattern will let you remove the `rec` keyword ([see its implementation in Nix](https://github.com/NixOS/nix/blob/2d1d81114d72ace89ce08cd3bc93f4eb27a2975d/src/libexpr/nixexpr.cc#L121)).
 
-Having phases run pre/post-phase hooks is important because many setup hooks insert their own code into them – omitting a hook might therefore prevent some setup hooks required for proper functionality of a package from running. Additionally, hooks are often inserted by developers into the package expression and by users when overriding a package using `overrideAttrs`. Not running them can thus cause confusion why their code is not executed.
+Why is this pattern preferred to `rec` ?
 
-## Examples
-
-### Before
+Let's take this simple code example:
 
 ```nix
-  installPhase = ''
-    your commands
-  '';
+mkDerivation rec {
+   foo = 1;
+   bar = foo + 1;
+}
 ```
 
-### After
+and then `.overrideAttrs(old: { foo = 2; })`, you'll get `{ foo = 2; bar = 2; }` while with `finalAttrs` pattern, it would work correctly because it's a real fixed point.
 
-```nix
-  installPhase = ''
-    runHook preInstall
+Let me share a couple of useful links regarding the `finalAttrs` pattern:
 
-    your commands
+1. History: https://discourse.nixos.org/t/avoid-rec-expresions-in-nixpkgs/8293
+2. Documentation: https://nixos.org/manual/nixpkgs/unstable/#mkderivation-recursive-attributes
+3. Recent example of implementation: https://github.com/NixOS/nixpkgs/compare/17f96f7b978e61576cfe16136eb418f74fab9952..9e6ea843e473d34d4f379b8b0d8ef0425a06defe
 
-    runHook postInstall
-  '';
-```
-
-Source: https://github.com/jtojnar/nixpkgs-hammering/blob/main/explanations/missing-phase-hooks.md
+Feel free to reach out if you need some assistance.
