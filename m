@@ -1,29 +1,35 @@
 From: "zebreus" <zebreus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bambu: init at 2024.03
-Date: Mon, 12 Feb 2024 11:18:57 +0000
-Message-ID: <244062.rc1486044612@nixpkgs.nixlore.dev>
-In-Reply-To: <244062.rc1484369358@nixpkgs.nixlore.dev>
-References: <244062@nixpkgs.nixlore.dev> <244062.rc1484369358@nixpkgs.nixlore.dev>
+Date: Mon, 12 Feb 2024 11:55:27 +0000
+Message-ID: <244062.rc1486081566@nixpkgs.nixlore.dev>
+In-Reply-To: <244062.rc1484370644@nixpkgs.nixlore.dev>
+References: <244062@nixpkgs.nixlore.dev> <244062.rc1484370644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244062#discussion_r1486044612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244062#discussion_r1486081566
 X-GitHub-Login: zebreus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ba/bambu-unwrapped/package.nix b/pkgs/by-name/ba/bambu-unwrapped/package.nix
-> @@ -0,0 +1,242 @@
+> diff --git a/pkgs/by-name/ba/bambu/package.nix b/pkgs/by-name/ba/bambu/package.nix
+> @@ -0,0 +1,96 @@
 > [...]
-> +, verilator
-> +, gmpxx
-> +, buddy
-> +, bash
-> +  # 32bit Clang with a supported major version
-> +, clangFrontends ? [ pkgsi686Linux.llvmPackages_16 ]
-> +  # 32bit GCC with a supported major version
-> +, gccFrontends ? [ pkgsi686Linux.gcc8 pkgsi686Linux.gcc6 pkgsi686Linux.gcc7 ]
+> +    EOT
+> +    cat <<EOT >> testbench.xml
+> +    <?xml version="1.0"?>
+> +    <function>
+> +      <testbench numbers_length="5" numbers="{31, 73, 69, 54, 10}" out_max="{0}" out_min="{0}" />
+> +    </function>
+> +    EOT
+> +    $out/bin/bambu min_max.cpp --top-fname=min_max --generate-tb=testbench.xml --simulate --simulator=VERILATOR -v4 --compiler=I386_CLANG16 -O5
 
-The advantage of having multiple LLVM versions is that bambu can read LLVM IR in the textual format even if it is an older LLVM IR version. However the build currently breaks with older LLVM versions. At the start of the 2024 the build still worked with LLVM 8, 10, 11, 12 and 13 but since the last rebase on master it seems broken. As the version of bambu did not change, I suspect that something was changed in the LLVM build in nix. I was not yet able to investigate that further, but the LLVM 16 should probably suffice.
+I am not sure why the ofborg build fails and am not able to reproduce that error. I tried building it with the command described in [the ofborg readme](https://github.com/NixOS/ofborg?tab=readme-ov-file#how-does-ofborg-call-nix-build) but it did not fail for me.
 
-The older GCC versions can be useful, as they have different bugs and the available optimizations vary slightly. I will remove them from the defaults, as I have never needed them.
+~The build fails during the checkPhase which tests if the result is able to synthesize a simple program. I assume that ofborg builds a correct and working binary, but has some problems executing the checkPhase correctly. Bambu does spawn multiple processes at runtime that communicate with each other via signals, maybe that is a problem for ofborg. Setting doCheck to false would mitigate these problems, but then the checkPhase would never run.~
+
+~Is there any way to check if hydra also fails to build the package?~
+
+~EDIT: I managed to reproduce the failure on non nixos machines and am currently investigating~
+
+EDIT 2: The build fails when using too many cores. 16 tasks consistently produce a working result but with more than 112 tasks it always fails
