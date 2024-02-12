@@ -1,27 +1,27 @@
-From: "autrimpo" <autrimpo@users.noreply.github.com>
+From: "miangraham" <miangraham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] onnxruntime: add CUDA support
-Date: Sun, 11 Feb 2024 12:47:55 +0000
-Message-ID: <260745.rc1485588283@nixpkgs.nixlore.dev>
-In-Reply-To: <260745.rc1485230945@nixpkgs.nixlore.dev>
-References: <260745@nixpkgs.nixlore.dev> <260745.rc1485230945@nixpkgs.nixlore.dev>
+Subject: Re: Raspberry Pi 5 support
+Date: Mon, 12 Feb 2024 06:07:13 +0000
+Message-ID: <260754.c1938107471@nixpkgs.nixlore.dev>
+In-Reply-To: <260754@nixpkgs.nixlore.dev>
+References: <260754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260745#discussion_r1485588283
-X-GitHub-Login: autrimpo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260754#issuecomment-1938107471
+X-GitHub-Login: miangraham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/onnxruntime/default.nix b/pkgs/development/libraries/onnxruntime/default.nix
-> @@ -159,23 +204,29 @@ stdenv.mkDerivation rec {
-> [...]
->      NIX_CFLAGS_COMPILE = toString [
->        "-Wno-error=deprecated-declarations"
->        "-Wno-error=unused-but-set-variable"
->      ];
->    };
->  
-> -  doCheck = true;
-> +  doCheck = !cudaSupport;
+Big thanks for the kernel packages and guides.
 
-Thank you, that seems reasonable at this point.
+> the Pi is going to take a loooooong time to compile the kernel
+
+For anyone else who's curious, I ran the experiment to put a number on it. Haven't gone through with the installation yet, but building from a Pi 5 4GB running debian on an nvme drive, the result was: 
+
+```console
+$ nix build -L .#nixosConfigurations.....config.system.build.toplevel
+# ...
+took 2h9m50s
+```
+
+It's long, but it's not waiting for hydra long. ;)
