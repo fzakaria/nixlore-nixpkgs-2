@@ -1,17 +1,15 @@
-From: "isiko" <isiko@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pcscd's nixos module by default returns policykit auth errors
-Date: Wed, 31 Jan 2024 16:23:40 +0000
-Message-ID: <121121.c1919452393@nixpkgs.nixlore.dev>
-In-Reply-To: <121121@nixpkgs.nixlore.dev>
-References: <121121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] editorconfig check: instruct user what to do
+Date: Mon, 12 Feb 2024 14:05:39 +0000
+Message-ID: <121063.c1938743994@nixpkgs.nixlore.dev>
+In-Reply-To: <121063@nixpkgs.nixlore.dev>
+References: <121063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121121#issuecomment-1919452393
-X-GitHub-Login: isiko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121063#issuecomment-1938743994
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Adding `pcscliteWithPolkit.out` to `environment.systemPackages` resolved it for me on unstable.
-
-Same
+The message chosen here (‘Hey! It looks like your changes don't follow our editorconfig settings. Read https\://editorconfig.org/#download to configure your editor so you never see this error again.’) is under consideration for revision in #287487, if any participants have a preference for the current wording.
