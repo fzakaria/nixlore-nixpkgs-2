@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/nextcloud: Move database options into freeForm settings
-Date: Mon, 12 Feb 2024 13:20:44 +0000
-Message-ID: <245155.rc1486172289@nixpkgs.nixlore.dev>
+Date: Mon, 12 Feb 2024 15:25:47 +0000
+Message-ID: <245155.rc1486341221@nixpkgs.nixlore.dev>
 In-Reply-To: <245155.rc1484730183@nixpkgs.nixlore.dev>
 References: <245155@nixpkgs.nixlore.dev> <245155.rc1484730183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245155#discussion_r1486172289
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245155#discussion_r1486341221
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +              instead if `services.nextcloud.database.createLocally` is true and
 > +              `services.nextcloud.settings.dbtype` is either `pgsql` or
 
-probably 
-
-```suggestion
-              [](#opt-services.nextcloud.settings.dbtype) is either `pgsql` or
-```
+Oh now I get it, thank you :)
