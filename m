@@ -1,13 +1,13 @@
-From: "Tom-Hubrecht" <Tom-Hubrecht@users.noreply.github.com>
+From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/netbird-server: init module
-Date: Mon, 12 Feb 2024 23:01:36 +0000
-Message-ID: <247118.rc1486898575@nixpkgs.nixlore.dev>
+Date: Tue, 13 Feb 2024 02:37:00 +0000
+Message-ID: <247118.rc1487078187@nixpkgs.nixlore.dev>
 In-Reply-To: <247118.rc1474612342@nixpkgs.nixlore.dev>
 References: <247118@nixpkgs.nixlore.dev> <247118.rc1474612342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247118#discussion_r1486898575
-X-GitHub-Login: Tom-Hubrecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247118#discussion_r1487078187
+X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +          user=${settings.TURN_USER}:${builtins.toString settings.TURN_PASSWORD}
 
-`external-ip` expects an ip address, which is not what `NETBIRD_DOMAIN` contains
+Still works as expected though. I tested this with coturn behind two layers of NAT
