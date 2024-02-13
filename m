@@ -1,13 +1,13 @@
-From: "ztmr" <ztmr@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/17] yottadb: init at r2.02, nixos/yottadb: init
-Date: Sun, 04 Feb 2024 22:54:03 +0000
-Message-ID: <167220.rc1477471455@nixpkgs.nixlore.dev>
+Date: Tue, 13 Feb 2024 11:33:29 +0000
+Message-ID: <167220.rc1487682301@nixpkgs.nixlore.dev>
 In-Reply-To: <167220.rc1414745320@nixpkgs.nixlore.dev>
 References: <167220@nixpkgs.nixlore.dev> <167220.rc1414745320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167220#discussion_r1477471455
-X-GitHub-Login: ztmr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167220#discussion_r1487682301
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,9 @@ Content-Transfer-Encoding: 8bit
 > +    # to variable substitution
 > +    cmakeFlags="$cmakeFlags -DYDB_INSTALL_DIR:STRING=$out/dist"
 
-How do I reference `$out/dist` from `cmakeFlags`?
+Just write 
+```nix
+  cmakeFlags = [
+    (lib.cmakeOptionType "filepath" "YDB_INSTALL_DIR" "${placeholder "out'}/dist")
+  ];
+```
