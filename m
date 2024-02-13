@@ -1,18 +1,19 @@
-From: "buttergrillcorn" <buttergrillcorn@users.noreply.github.com>
+From: "yshui" <yshui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bluetooth low energy devices stopped working on newer linux kernels (6.4)
-Date: Thu, 08 Feb 2024 00:44:14 +0000
-Message-ID: <242313.c1933180133@nixpkgs.nixlore.dev>
-In-Reply-To: <242313@nixpkgs.nixlore.dev>
-References: <242313@nixpkgs.nixlore.dev>
+Subject: Re: Linux kernel cannot be linked with the wrapped lld
+Date: Tue, 13 Feb 2024 07:56:36 +0000
+Message-ID: <242244.c1940647847@nixpkgs.nixlore.dev>
+In-Reply-To: <242244@nixpkgs.nixlore.dev>
+References: <242244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242313#issuecomment-1933180133
-X-GitHub-Login: buttergrillcorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242244#issuecomment-1940647847
+X-GitHub-Login: yshui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @kelszo there might be fix for you [zmkfirmware/zmk#1487 (comment)](https://github.com/zmkfirmware/zmk/issues/1487#issuecomment-1836675169)
+hello, I've submitted a kernel patch to address this problem. since my nix knowledge is limited, i need some help convincing kernel devs that this is the right solution, or if someone from nix thinks there is a better solution, what would be good too.
 
-Thank you, finally found what's causing the issue after days of research.
-I can confirm that after enabling the experimental features for ZMK does indeed fix the problem.
+that said, this is the mailing list thread: https://lore.kernel.org/llvm/20240208012057.2754421-2-yshuiv7@gmail.com/T/#u would appreciate if someone can chime in.
+
+cc: (lld) @dtzWill @Ericson2314 @lovek323 @alyssais @RaitoBezarius @rrbutani @sternenseemann (kernel) @TredwellGit @Ma27 @NeQuissimus @thoughtpolice
