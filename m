@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/dconf: support generating from attrs
-Date: Sun, 11 Feb 2024 18:49:22 +0000
-Message-ID: <234615.c1937836486@nixpkgs.nixlore.dev>
-In-Reply-To: <234615@nixpkgs.nixlore.dev>
-References: <234615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cilium: init at 1.13.3
+Date: Wed, 14 Feb 2024 20:42:50 +0000
+Message-ID: <234643.closed.1707943370@nixpkgs.nixlore.dev>
+In-Reply-To: <234643@nixpkgs.nixlore.dev>
+References: <234643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234615#issuecomment-1937836486
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234643
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/need-help-for-nixos-gnome-scaling-settings/24590/12
+Closed without merging.
