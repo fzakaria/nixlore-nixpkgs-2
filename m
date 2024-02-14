@@ -1,13 +1,13 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "bouk" <bouk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] openmvg: unstable-2022-12-30 -> 2.1
-Date: Tue, 13 Feb 2024 16:28:27 +0000
-Message-ID: <256126.rc1488200829@nixpkgs.nixlore.dev>
-In-Reply-To: <256126.patch.c5f2f03426be@nixpkgs.nixlore.dev>
-References: <256126@nixpkgs.nixlore.dev> <256126.patch.c5f2f03426be@nixpkgs.nixlore.dev>
+Date: Wed, 14 Feb 2024 10:15:17 +0000
+Message-ID: <256126.rc1489228523@nixpkgs.nixlore.dev>
+In-Reply-To: <256126.rc1488200829@nixpkgs.nixlore.dev>
+References: <256126@nixpkgs.nixlore.dev> <256126.rc1488200829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256126#discussion_r1488200829
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256126#discussion_r1489228523
+X-GitHub-Login: bouk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +  '';
 > +
 
-This feels fragile, we shall author a patch instead. openmvg already did this with their vendored copy: https://github.com/openMVG/openMVG/commit/36bb015f147f98a8dc7832a5a708dba71884e40c
+Fair enough. I copied this from https://github.com/NixOS/nixpkgs/blob/b167b2862e29e16bd609168e0d6ddc459f2a8b1b/pkgs/by-name/eb/ebtks/package.nix#L21 but I'll create an actual patch
