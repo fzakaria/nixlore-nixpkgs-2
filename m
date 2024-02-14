@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `lib.literalOption` or better option marker rendering
-Date: Sat, 10 Feb 2024 02:27:03 +0000
-Message-ID: <257302.c1936819325@nixpkgs.nixlore.dev>
-In-Reply-To: <257302@nixpkgs.nixlore.dev>
-References: <257302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update Discourse and Discourse plugins
+Date: Wed, 14 Feb 2024 12:24:52 +0000
+Message-ID: <257294.c1943669702@nixpkgs.nixlore.dev>
+In-Reply-To: <257294@nixpkgs.nixlore.dev>
+References: <257294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257302#issuecomment-1936819325
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257294#issuecomment-1943669702
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should probably be `literalOption options.services.postgresql.enable`, because this allows it to work for submodules too.
+Is there any plan to upgrade Discourse to version 3.2.0 ?
