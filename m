@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "billksun" <billksun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-wrapper: unset GDK_BACKEND with forceWayland
-Date: Fri, 02 Feb 2024 18:15:46 +0000
-Message-ID: <119804.closed.1706897746@nixpkgs.nixlore.dev>
-In-Reply-To: <119804@nixpkgs.nixlore.dev>
-References: <119804@nixpkgs.nixlore.dev>
+Subject: Re: LBRY will not start because of permission error
+Date: Wed, 14 Feb 2024 17:48:22 +0000
+Message-ID: <119933.c1944314417@nixpkgs.nixlore.dev>
+In-Reply-To: <119933@nixpkgs.nixlore.dev>
+References: <119933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119804
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119933#issuecomment-1944314417
+X-GitHub-Login: billksun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Just encountered this issue. Still relevant.
