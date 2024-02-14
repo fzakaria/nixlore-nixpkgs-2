@@ -1,27 +1,23 @@
-From: "miangraham" <miangraham@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberry Pi 5 support
-Date: Mon, 12 Feb 2024 06:07:13 +0000
-Message-ID: <260754.c1938107471@nixpkgs.nixlore.dev>
-In-Reply-To: <260754@nixpkgs.nixlore.dev>
-References: <260754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liberfa: 2.0.0 -> 2.0.1
+Date: Wed, 14 Feb 2024 10:43:36 +0000
+Message-ID: <260937.c1943500107@nixpkgs.nixlore.dev>
+In-Reply-To: <260937@nixpkgs.nixlore.dev>
+References: <260937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260754#issuecomment-1938107471
-X-GitHub-Login: miangraham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260937#issuecomment-1943500107
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Big thanks for the kernel packages and guides.
+@wegank Would it be possible to mark it as ready and get it merged? Maybe the reason to mark this PR as draft is no longer valid. Backporting this patch release would also be welcome.
 
-> the Pi is going to take a loooooong time to compile the kernel
+liberfa 2.0.1 includes useful numerical fixes (from the SOFA release), which reduce floating point rounding error. From the [readme](https://github.com/liberfa/erfa/blob/v2.0.1/README.rst):
 
-For anyone else who's curious, I ran the experiment to put a number on it. Haven't gone through with the installation yet, but building from a Pi 5 4GB running debian on an nvme drive, the result was: 
+> ERFA 2.0.1 and SOFA "20231011"
+> * Only small bug fixes in the SOFA release. The only differences between ERFA 2.0.1 and SOFA "20231011" remain the added eraVersion, eraSofaVersion, and leap second functions noted above.
 
-```console
-$ nix build -L .#nixosConfigurations.....config.system.build.toplevel
-# ...
-took 2h9m50s
-```
-
-It's long, but it's not waiting for hydra long. ;)
+[Changes](http://www.iausofa.org/2023_1011_C/sofa/changes.lis) in the SOFA release:
+> STARPV, PVSTAR Code changes to make better use of machine precision
