@@ -1,15 +1,17 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "ethorsoe" <ethorsoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/flake: set up NIX_PATH and system flake registry automatically
-Date: Wed, 14 Feb 2024 07:32:55 +0000
-Message-ID: <254405.c1943218749@nixpkgs.nixlore.dev>
+Date: Wed, 14 Feb 2024 11:13:19 +0000
+Message-ID: <254405.c1943557073@nixpkgs.nixlore.dev>
 In-Reply-To: <254405@nixpkgs.nixlore.dev>
 References: <254405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254405#issuecomment-1943218749
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254405#issuecomment-1943557073
+X-GitHub-Login: ethorsoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is the PR from ages ago that should be merged to fix `nix flake init` https://github.com/NixOS/templates/pull/67
+Makes me a bit uneasy that all references are to open unfinished discussions, but this is the experimental unstable new thing anyway so ymmv.
+
+I have been recommending people to use aliases in their flakes on the main channel without any interjections so I would assume not everyone knows or agrees that they should not be used. I don't have strong opinion on the matter, but at least it would be good to standardize that opinion.
