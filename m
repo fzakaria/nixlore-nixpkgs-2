@@ -1,31 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "subcidr" <subcidr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] segger-systemview: init at 352a
-Date: Fri, 09 Feb 2024 17:57:33 +0000
-Message-ID: <214195.rc1484641783@nixpkgs.nixlore.dev>
-In-Reply-To: <214195.patch.de542f3d14ce@nixpkgs.nixlore.dev>
-References: <214195@nixpkgs.nixlore.dev> <214195.patch.de542f3d14ce@nixpkgs.nixlore.dev>
+Subject: Re: Runescape
+Date: Wed, 14 Feb 2024 20:35:43 +0000
+Message-ID: <214152.c1944550137@nixpkgs.nixlore.dev>
+In-Reply-To: <214152@nixpkgs.nixlore.dev>
+References: <214152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214195#discussion_r1484641783
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214152#issuecomment-1944550137
+X-GitHub-Login: subcidr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/se/segger-systemview/package.nix b/pkgs/by-name/se/segger-systemview/package.nix
-> @@ -0,0 +1,186 @@
-> [...]
-> +    };
-> +    i686-linux = {
-> +      name = "i386";
-> +      sha256 = "2292a6ed6c9b277e514ddbafb396e0e5a8ef8ca57ebd3236cf5ae29a52d2b5bc";
-> +    };
-> +  };
-> +
-> +  platform = supported.${stdenv.system} or (throw "unsupported platform ${stdenv.system}");
-
-Maybe this should specify the target platform?
-
-```suggestion
-  platform = supported.${stdenv.targetPlatform.system} or (throw "unsupported platform ${stdenv.targetPlatform.system}");
-```
+Hi, trying to play runescape by adding it to `environment.systemPackages`, but on `nixos-23.11`, and not able to run `sudo nixos-rebuild switch` after that.  Can paste the logs if needed.
