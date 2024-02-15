@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/libreswan: Use StateDirectory to setup ipsec/nss
-Date: Wed, 14 Feb 2024 13:36:43 +0000
-Message-ID: <233017.merged.1707917803@nixpkgs.nixlore.dev>
-In-Reply-To: <233017@nixpkgs.nixlore.dev>
-References: <233017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] litehtml: 0.6 -> 0.8
+Date: Thu, 15 Feb 2024 13:19:37 +0000
+Message-ID: <232970.c1946083362@nixpkgs.nixlore.dev>
+In-Reply-To: <232970@nixpkgs.nixlore.dev>
+References: <232970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233017
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232970#issuecomment-1946083362
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cd02351ae060dacaadb5701f206eebb6754f9cc4.
+The fix has been merged in the 13.0 qtcreator branch, now waiting for a release.
