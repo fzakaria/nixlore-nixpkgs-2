@@ -1,17 +1,31 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dlang-dfmt: init at 0.15.2
-Date: Tue, 13 Feb 2024 17:45:52 +0000
-Message-ID: <259614.c1942090402@nixpkgs.nixlore.dev>
+Date: Thu, 15 Feb 2024 18:19:02 +0000
+Message-ID: <259614.rc1491431503@nixpkgs.nixlore.dev>
 In-Reply-To: <259614@nixpkgs.nixlore.dev>
 References: <259614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259614#issuecomment-1942090402
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259614#discussion_r1491431503
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/d-/d-dfmt/package.nix b/pkgs/by-name/d-/d-dfmt/package.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +
+> +  nativeBuildInputs = [ ldc ];
+> +
+> +  buildFlags = [ "ldc" ];
+> +
+> +  preBuild = ''
+> +    mkdir -p bin
+> +    printf "%s" "${finalAttrs.version}" >bin/githash.txt
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3436
+```suggestion
+    echo "${finalAttrs.version}" >bin/githash.txt
+```
+
+we can do this simpler
