@@ -1,15 +1,15 @@
-From: "i-am-logger" <i-am-logger@users.noreply.github.com>
+From: "Misterio77" <Misterio77@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: lenovo-legion
-Date: Thu, 01 Feb 2024 23:47:41 +0000
-Message-ID: <242668.closed.1706831261@nixpkgs.nixlore.dev>
-In-Reply-To: <242668@nixpkgs.nixlore.dev>
-References: <242668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kavita: 0.7.1.4 -> 0.7.3.1
+Date: Fri, 16 Feb 2024 12:56:24 +0000
+Message-ID: <242739.c1948342548@nixpkgs.nixlore.dev>
+In-Reply-To: <242739@nixpkgs.nixlore.dev>
+References: <242739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242668
-X-GitHub-Login: i-am-logger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242739#issuecomment-1948342548
+X-GitHub-Login: Misterio77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I believe this has been superseded by https://github.com/NixOS/nixpkgs/pull/281236
