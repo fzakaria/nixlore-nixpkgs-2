@@ -1,13 +1,13 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/mastodon: use unix socket for redis
-Date: Fri, 16 Feb 2024 13:18:15 +0000
-Message-ID: <117501.rc1492442711@nixpkgs.nixlore.dev>
-In-Reply-To: <117501.patch.cf62e3257f09@nixpkgs.nixlore.dev>
-References: <117501@nixpkgs.nixlore.dev> <117501.patch.cf62e3257f09@nixpkgs.nixlore.dev>
+Date: Fri, 16 Feb 2024 13:23:08 +0000
+Message-ID: <117501.rc1492448005@nixpkgs.nixlore.dev>
+In-Reply-To: <117501.rc1492442711@nixpkgs.nixlore.dev>
+References: <117501@nixpkgs.nixlore.dev> <117501.rc1492442711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117501#discussion_r1492442711
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117501#discussion_r1492448005
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,6 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -      after = [ "network.target" "mastodon-init-dirs.service" ]
 > +      after = [ "network.target" "mastodon-init-dirs.service" "redis-mastodon.service" ]
 
-These dependencies would only work if redis.createLocally is set to true, as we allowed for running redis on a different host.
-
-I'm more and more thinking about just removing the possibility to run redis on a different host alltogether and don't allow anything but unix sockets connections. What do you think about that?
+I can return check to `redis.createLocally` or remove this setting entirely.
