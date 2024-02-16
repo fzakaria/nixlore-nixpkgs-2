@@ -1,12 +1,12 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] onnxruntime: add CUDA support
-Date: Fri, 16 Feb 2024 12:05:04 +0000
-Message-ID: <260745.rc1492369302@nixpkgs.nixlore.dev>
+Date: Fri, 16 Feb 2024 12:05:29 +0000
+Message-ID: <260745.rc1492369638@nixpkgs.nixlore.dev>
 In-Reply-To: <260745.rc1492368397@nixpkgs.nixlore.dev>
 References: <260745@nixpkgs.nixlore.dev> <260745.rc1492368397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260745#discussion_r1492369302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260745#discussion_r1492369638
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +     ];
 > +   });
 
-Also, the hash would change with the `version` and it'd be inconvenient to update it locally (because it's inside a list)
+Also would be nice to have at least one concrete link (with the rendered version) in a comment so it's easier to open and inspect
