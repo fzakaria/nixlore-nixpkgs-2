@@ -1,17 +1,17 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nix-gc: add `perUser` option
-Date: Fri, 16 Feb 2024 16:18:32 +0000
-Message-ID: <260620.c1948785232@nixpkgs.nixlore.dev>
-In-Reply-To: <260620@nixpkgs.nixlore.dev>
-References: <260620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] onnxruntime: add CUDA support
+Date: Fri, 16 Feb 2024 23:54:36 +0000
+Message-ID: <260745.rc1493083949@nixpkgs.nixlore.dev>
+In-Reply-To: <260745.rc1489567276@nixpkgs.nixlore.dev>
+References: <260745@nixpkgs.nixlore.dev> <260745.rc1489567276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260620#issuecomment-1948785232
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260745#discussion_r1493083949
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> As a user service, this will require the user to have logged in since reboot or `linger` to have been set up for the user (either manually or through `users.users.<name>.linger`). This may be an acceptable compromise.
+> diff --git a/pkgs/development/libraries/onnxruntime/default.nix b/pkgs/development/libraries/onnxruntime/default.nix
 
-What are the other alternatives, though?
+Oh actually, x86_64-darwin doesn't (get to) fail, it just times out
