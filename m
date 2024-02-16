@@ -1,27 +1,17 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] onnxruntime: add CUDA support
-Date: Fri, 16 Feb 2024 14:49:04 +0000
-Message-ID: <260745.rc1492581276@nixpkgs.nixlore.dev>
-In-Reply-To: <260745.rc1492368397@nixpkgs.nixlore.dev>
-References: <260745@nixpkgs.nixlore.dev> <260745.rc1492368397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nix-gc: add `perUser` option
+Date: Fri, 16 Feb 2024 16:18:32 +0000
+Message-ID: <260620.c1948785232@nixpkgs.nixlore.dev>
+In-Reply-To: <260620@nixpkgs.nixlore.dev>
+References: <260620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260745#discussion_r1492581276
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260620#issuecomment-1948785232
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/onnxruntime/default.nix b/pkgs/development/libraries/onnxruntime/default.nix
-> @@ -74,10 +88,27 @@ let
-> [...]
-> +     patches = lib.optionals cudaSupport [
-> +       # nvcc doesn't recognize the "gsl" attribute namespace (microsoft/onnxruntime#13573)
-> +       (fetchurl {
-> +         url = "https://raw.githubusercontent.com/microsoft/onnxruntime/v${version}/cmake/patches/gsl/1064.patch";
-> +         sha256 = "sha256-0kv4z68mBuwrVe7UjTBbe0k7c1EAqm80JFaHrrPm3U0=";
-> +       })
-> +     ];
-> +   });
+> As a user service, this will require the user to have logged in since reboot or `linger` to have been set up for the user (either manually or through `users.users.<name>.linger`). This may be an acceptable compromise.
 
-Lgtm, and no mass rebuilds either
+What are the other alternatives, though?
