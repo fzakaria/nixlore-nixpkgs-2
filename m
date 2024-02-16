@@ -1,19 +1,29 @@
-From: "zeuner" <zeuner@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] alice-vision: init at 3.0.0, add 3.1.0
-Date: Thu, 15 Feb 2024 13:14:57 +0000
-Message-ID: <256115.c1946075925@nixpkgs.nixlore.dev>
-In-Reply-To: <256115@nixpkgs.nixlore.dev>
-References: <256115@nixpkgs.nixlore.dev>
+Date: Fri, 16 Feb 2024 15:21:40 +0000
+Message-ID: <256115.rc1492631289@nixpkgs.nixlore.dev>
+In-Reply-To: <256115.patch.933edf09bb99@nixpkgs.nixlore.dev>
+References: <256115@nixpkgs.nixlore.dev> <256115.patch.933edf09bb99@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256115#issuecomment-1946075925
-X-GitHub-Login: zeuner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256115#discussion_r1492631289
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Although I don't think it's great how the expression is effectively duplicated between the two versions.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -20484,6 +20484,19 @@ with pkgs;
+> [...]
+>  
+> +  alice-vision = callPackage ../by-name/al/alice-vision/package.nix {
+> +    inherit (llvmPackages) openmp;
+> +  };
+> +
+> +  alice-vision_3_0_0 = pkgs.alice-vision.overrideAttrs (old: rec {
+> +    version = "3.0.0";
+> +    src = old.src // {
 
-Fully agree. When I started where https://github.com/NixOS/nixpkgs/pull/224262 left off, I wanted to keep the changes to `3.0.0` minimal considering that this was the code @hesiod initially agreed to maintain. A few months having passed without a reaction, I'm not even sure whether this is still the case. So I'll refactor as I think it will fit.
-
-I still find it useful to have multiple versions since there seem to be 3D reconstruction pipelines that perform worse on newer versions (see https://github.com/alicevision/AliceVision/issues/1501).
+```suggestion
+    src = old.src.override {
+```
