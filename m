@@ -1,13 +1,13 @@
-From: "autrimpo" <autrimpo@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] onnxruntime: add CUDA support
-Date: Fri, 16 Feb 2024 13:29:24 +0000
-Message-ID: <260745.rc1492456279@nixpkgs.nixlore.dev>
+Date: Fri, 16 Feb 2024 14:49:04 +0000
+Message-ID: <260745.rc1492581276@nixpkgs.nixlore.dev>
 In-Reply-To: <260745.rc1492368397@nixpkgs.nixlore.dev>
 References: <260745@nixpkgs.nixlore.dev> <260745.rc1492368397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260745#discussion_r1492456279
-X-GitHub-Login: autrimpo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260745#discussion_r1492581276
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +     ];
 > +   });
 
-Applied to `microsoft-gsl`
+Lgtm, and no mass rebuilds either
