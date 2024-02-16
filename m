@@ -1,12 +1,12 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] onnxruntime: add CUDA support
-Date: Fri, 16 Feb 2024 12:09:41 +0000
-Message-ID: <260745.rc1492373613@nixpkgs.nixlore.dev>
-In-Reply-To: <260745.patch.5902d04c3890@nixpkgs.nixlore.dev>
-References: <260745@nixpkgs.nixlore.dev> <260745.patch.5902d04c3890@nixpkgs.nixlore.dev>
+Date: Fri, 16 Feb 2024 12:12:05 +0000
+Message-ID: <260745.rc1492375788@nixpkgs.nixlore.dev>
+In-Reply-To: <260745.rc1492368397@nixpkgs.nixlore.dev>
+References: <260745@nixpkgs.nixlore.dev> <260745.rc1492368397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260745#discussion_r1492373613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260745#discussion_r1492375788
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/libraries/onnxruntime/default.nix b/pkgs/development/libraries/onnxruntime/default.nix
 > @@ -74,10 +88,27 @@ let
 > [...]
->    };
-> +
-> +   cutlass = fetchFromGitHub {
-> +    owner = "NVIDIA";
-> +    repo = "cutlass";
-> +    rev = "v3.0.0";
-> +    sha256 = "sha256-YPD5Sy6SvByjIcGtgeGH80TEKg2BtqJWSg46RvnJChY=";
-> +   };
+> +     patches = lib.optionals cudaSupport [
+> +       # nvcc doesn't recognize the "gsl" attribute namespace (microsoft/onnxruntime#13573)
+> +       (fetchurl {
+> +         url = "https://raw.githubusercontent.com/microsoft/onnxruntime/v${version}/cmake/patches/gsl/1064.patch";
+> +         sha256 = "sha256-0kv4z68mBuwrVe7UjTBbe0k7c1EAqm80JFaHrrPm3U0=";
+> +       })
+> +     ];
+> +   });
 
-Don't like this but out of scope, tracking in https://github.com/NixOS/nixpkgs/issues/289263
+also `s/sha256 =/hash =/`
