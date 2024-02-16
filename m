@@ -1,45 +1,28 @@
-From: "osv" <osv@users.noreply.github.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] python-updates - major updates - 2023-09-15 (python3: 3.10 -> 3.11)
-Date: Thu, 15 Feb 2024 16:53:12 +0000
-Message-ID: <251878.rc1491329746@nixpkgs.nixlore.dev>
-In-Reply-To: <251878.rc1367828186@nixpkgs.nixlore.dev>
-References: <251878@nixpkgs.nixlore.dev> <251878.rc1367828186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/cryptpad: init, cryptpad: init at 2024.6.0
+Date: Fri, 16 Feb 2024 12:21:39 +0000
+Message-ID: <251687.rc1492385309@nixpkgs.nixlore.dev>
+In-Reply-To: <251687.rc1431390637@nixpkgs.nixlore.dev>
+References: <251687@nixpkgs.nixlore.dev> <251687.rc1431390637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251878#discussion_r1491329746
-X-GitHub-Login: osv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251687#discussion_r1492385309
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/clickhouse-cli/default.nix b/pkgs/development/python-modules/clickhouse-cli/default.nix
-> @@ -10,11 +10,12 @@
->  
->  buildPythonPackage rec {
->    pname = "clickhouse-cli";
-> -  version = "0.3.8";
-> +  version = "0.3.9";
-> +  format = "pyproject";
+> diff --git a/nixos/modules/services/web-apps/cryptpad.nix b/nixos/modules/services/web-apps/cryptpad.nix
+> @@ -0,0 +1,213 @@
+> [...]
+> +      default = false;
+> +    };
+> +
+> +    confinement = mkOption {
+> +      type = types.bool;
+> +      default = false;
+> +      description = mdDoc ''
+> +        FIXME: Enables 'confinement' (explain what it does?)
 
-I'm using some overlay as workaournd
-
-```nix
-{ channels, ... }:
-
-final: prev: {
-  clickhouse-cli = channels.unstable.python311Packages.clickhouse-cli.override {
-    sqlparse = channels.unstable.python311Packages.sqlparse.overridePythonAttrs (oldAttrs: {
-      src = prev.fetchPypi {
-        pname = "sqlparse";
-        version = "0.4.3";
-        hash = "sha256-acqASEa7EU0uw4DkNgqKNA24PwzPOvzusUBN8Cj1cmg=";
-      };
-      nativeBuildInputs = [
-        prev.python311Packages.flit-core
-        prev.python311Packages.setuptools
-        prev.installShellFiles
-      ];
-    });
-  };
-}
-```
+`systemd-confinement` is specific to NixOS, where it's a module adding `systemd.services.${service}.confinement.*` options to restrict the Nix store paths available at runtime to `${service}`, using `pkgs.closureInfo`.
+https://discourse.nixos.org/t/nixos-policy-regarding-systemd-confinement/18976
