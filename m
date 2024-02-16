@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mpv on wayland shows broken cursor, like #181176
-Date: Sun, 04 Feb 2024 02:37:09 +0000
-Message-ID: <198192.c1925557126@nixpkgs.nixlore.dev>
-In-Reply-To: <198192@nixpkgs.nixlore.dev>
-References: <198192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mastodon: sync nginx configuration with upstream's recommendation
+Date: Fri, 16 Feb 2024 06:26:39 +0000
+Message-ID: <198130.c1947826830@nixpkgs.nixlore.dev>
+In-Reply-To: <198130@nixpkgs.nixlore.dev>
+References: <198130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198192#issuecomment-1925557126
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198130#issuecomment-1947826830
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can reproduce with gnome on wayland, also happens on xwayland games it seems.
+cc @erictapen @SuperSandro2000 @RaitoBezarius
