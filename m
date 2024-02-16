@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "deviantsemicolon" <deviantsemicolon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: RFC 140 migration plan
-Date: Thu, 15 Feb 2024 15:48:36 +0000
-Message-ID: <258650.c1946376527@nixpkgs.nixlore.dev>
-In-Reply-To: <258650@nixpkgs.nixlore.dev>
-References: <258650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] auto-cpufreq: 1.9.9 -> 2.2.0
+Date: Fri, 16 Feb 2024 03:15:16 +0000
+Message-ID: <258684.c1947693240@nixpkgs.nixlore.dev>
+In-Reply-To: <258684@nixpkgs.nixlore.dev>
+References: <258684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258650#issuecomment-1946376527
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258684#issuecomment-1947693240
+X-GitHub-Login: deviantsemicolon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/nixpkgs-merge-bot-testing-and-plan/39824/1
+auto-cpufreq 2.2.0 is out. Does a new request need to be opened?
