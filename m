@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "raspher" <raspher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] macvim: 8.2.3455 -> 178
-Date: Sat, 03 Feb 2024 23:51:04 +0000
-Message-ID: <260094.rc1477141327@nixpkgs.nixlore.dev>
-In-Reply-To: <260094.patch.5c5dd69859a8@nixpkgs.nixlore.dev>
-References: <260094@nixpkgs.nixlore.dev> <260094.patch.5c5dd69859a8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtcqs: init at 0.6.2
+Date: Fri, 16 Feb 2024 00:36:32 +0000
+Message-ID: <260371.c1947562224@nixpkgs.nixlore.dev>
+In-Reply-To: <260371@nixpkgs.nixlore.dev>
+References: <260371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260094#discussion_r1477141327
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260371#issuecomment-1947562224
+X-GitHub-Login: raspher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/macvim.nix b/pkgs/applications/editors/vim/macvim.nix
-> @@ -28,13 +38,13 @@ in
-> [...]
-> +  version = "r178";
->  
->    src = fetchFromGitHub {
->      owner = "macvim-dev";
->      repo = "macvim";
-> -    rev = "snapshot-172";
-> -    sha256 = "sha256-LLLQ/V1vyKTuSXzHW3SOlOejZD5AV16NthEdMoTnfko=";
-> +    rev = "release-178";
+@jfvillablanca all builds are still failing, please look at ofborg results and if possible test it in sandboxed environment (please see nixpkgs-review docs)
 
-This should be derived from version
+@djahandarie why do you approve PR with failed builds? Please make sure everything is correct before submitting approve.
