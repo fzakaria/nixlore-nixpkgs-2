@@ -1,15 +1,15 @@
-From: "fsnkty" <fsnkty@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/druid: init module and package
-Date: Sun, 11 Feb 2024 04:59:59 +0000
-Message-ID: <219942.r1874303123@nixpkgs.nixlore.dev>
-In-Reply-To: <219942@nixpkgs.nixlore.dev>
-References: <219942@nixpkgs.nixlore.dev>
+Subject: Re: Packaging requests: libgconf-2-4
+Date: Sat, 17 Feb 2024 08:45:46 +0000
+Message-ID: <219829.c1949904295@nixpkgs.nixlore.dev>
+In-Reply-To: <219829@nixpkgs.nixlore.dev>
+References: <219829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219942#pullrequestreview-1874303123
-X-GitHub-Login: fsnkty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219829#issuecomment-1949904295
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+New applications should no longer use gconf. If someone needs an application that depends on libgconf, they can add this library when adding that application.
