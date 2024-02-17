@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv/linux: remove perl enableThreading=false override from stage1
-Date: Tue, 23 Jan 2024 05:19:50 +0000
-Message-ID: <169746.closed.1705987190@nixpkgs.nixlore.dev>
-In-Reply-To: <169746@nixpkgs.nixlore.dev>
-References: <169746@nixpkgs.nixlore.dev>
+Subject: Re: xrootd: xrdcp "Could not load authentication handler", libXrdSec-5.so isn't found
+Date: Sat, 17 Feb 2024 20:38:03 +0000
+Message-ID: <169677.closed.1708202283@nixpkgs.nixlore.dev>
+In-Reply-To: <169677@nixpkgs.nixlore.dev>
+References: <169677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169746
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169677
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
