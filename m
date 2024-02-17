@@ -1,8 +1,8 @@
 From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tplay: init at 0.3.1 (wip)
-Date: Sat, 17 Feb 2024 04:09:12 +0000
-Message-ID: <229526.closed.1708142952@nixpkgs.nixlore.dev>
+Date: Sat, 17 Feb 2024 04:10:55 +0000
+Message-ID: <229526.reopened.1708143055@nixpkgs.nixlore.dev>
 In-Reply-To: <229526@nixpkgs.nixlore.dev>
 References: <229526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
