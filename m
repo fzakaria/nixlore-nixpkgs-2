@@ -1,15 +1,27 @@
-From: "majiru" <majiru@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skiboot: init at 7.1
-Date: Tue, 13 Feb 2024 22:14:49 +0000
-Message-ID: <257699.closed.1707862489@nixpkgs.nixlore.dev>
-In-Reply-To: <257699@nixpkgs.nixlore.dev>
-References: <257699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sink-rotate: init at 1.0.4
+Date: Sun, 18 Feb 2024 07:05:57 +0000
+Message-ID: <257997.rc1493628920@nixpkgs.nixlore.dev>
+In-Reply-To: <257997.rc1369034767@nixpkgs.nixlore.dev>
+References: <257997@nixpkgs.nixlore.dev> <257997.rc1369034767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257699
-X-GitHub-Login: majiru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257997#discussion_r1493628920
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/si/sink-rotate/package.nix b/pkgs/by-name/si/sink-rotate/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +
+> +  buildInputs = [ pipewire wireplumber ];
+> +
+> +  meta = with lib; {
+> +    description = ''Command that sets "next" PipeWire audio sink as default'';
+> +    homepage = "https://github.com/mightyiam/sink-rotate";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ mightyiam ];
+
+since this depends on pipewire it seems we should restrict it to linux only
