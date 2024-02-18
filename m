@@ -1,15 +1,23 @@
-From: "ivanovsaleksejs" <ivanovsaleksejs@users.noreply.github.com>
+From: "Majiir" <Majiir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: X-server crashes on updating xrandr config using muxless nvidia card with external screen
-Date: Thu, 15 Feb 2024 10:56:46 +0000
-Message-ID: <199024.c1945849184@nixpkgs.nixlore.dev>
-In-Reply-To: <199024@nixpkgs.nixlore.dev>
-References: <199024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/generations-dir: Improve symlinking in `/boot`
+Date: Sun, 18 Feb 2024 17:20:02 +0000
+Message-ID: <198728.rc1493809601@nixpkgs.nixlore.dev>
+In-Reply-To: <198728.rc1485123710@nixpkgs.nixlore.dev>
+References: <198728@nixpkgs.nixlore.dev> <198728.rc1485123710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199024#issuecomment-1945849184
-X-GitHub-Login: ivanovsaleksejs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198728#discussion_r1493809601
+X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same problem here. After installing nvidia drivers, calling any xrandr command or using arandr to change configuration, xserver session crashes. And it feels like it crashes every second time.
+> diff --git a/nixos/modules/system/boot/loader/generations-dir/generations-dir.nix b/nixos/modules/system/boot/loader/generations-dir/generations-dir.nix
+> @@ -47,6 +47,28 @@ in
+>          '';
+>        };
+>  
+> +      copyDefault = mkOption {
+> +        default = versionOlder config.system.stateVersion "23.11";
+
+Fixed the `stateVersion`
