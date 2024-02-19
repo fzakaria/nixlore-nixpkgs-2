@@ -1,17 +1,15 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: COSMIC Desktop Environment
-Date: Fri, 16 Feb 2024 14:54:18 +0000
-Message-ID: <259641.c1948530324@nixpkgs.nixlore.dev>
-In-Reply-To: <259641@nixpkgs.nixlore.dev>
-References: <259641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] veracrypt: 1.25.9 -> 1.26.7
+Date: Mon, 19 Feb 2024 15:44:34 +0000
+Message-ID: <259574.merged.1708357474@nixpkgs.nixlore.dev>
+In-Reply-To: <259574@nixpkgs.nixlore.dev>
+References: <259574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259641#issuecomment-1948530324
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259574
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-AFAIK the standard is that every new package definition that can be in `by-name` should be. 
-
-It is in the adding a new package documentation section.
+Merged into master as dfe67182fff2be25cbc9a60840a15e86e856237d.
