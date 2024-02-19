@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "eddyb" <eddyb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pygame: 2.2.0 -> 2.4.0
-Date: Mon, 22 Jan 2024 21:08:01 +0000
-Message-ID: <237941.closed.1705957681@nixpkgs.nixlore.dev>
-In-Reply-To: <237941@nixpkgs.nixlore.dev>
-References: <237941@nixpkgs.nixlore.dev>
+Subject: Re: vscode/vscodium: Random crashes
+Date: Mon, 19 Feb 2024 22:58:37 +0000
+Message-ID: <237978.c1953252516@nixpkgs.nixlore.dev>
+In-Reply-To: <237978@nixpkgs.nixlore.dev>
+References: <237978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237941
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237978#issuecomment-1953252516
+X-GitHub-Login: eddyb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Just noticed that I'm on VSCode 1.86.1 which uses `Electron/27.2.3` so I was able to turn off my anti-maximize hacks (see previous comment) and maximize my VSCode windows for the first time in months, and had no crashes yet!
