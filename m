@@ -1,17 +1,27 @@
-From: "PhDyellow" <PhDyellow@users.noreply.github.com>
+From: "pixL404" <pixL404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Beat singularity-tools up to shape
-Date: Sat, 03 Feb 2024 03:53:43 +0000
-Message-ID: <177908.c1925048460@nixpkgs.nixlore.dev>
-In-Reply-To: <177908@nixpkgs.nixlore.dev>
-References: <177908@nixpkgs.nixlore.dev>
+Subject: Re: Nautilus doesn't know how to open files, unless launched from terminal first
+Date: Mon, 19 Feb 2024 00:46:30 +0000
+Message-ID: <177900.c1951516663@nixpkgs.nixlore.dev>
+In-Reply-To: <177900@nixpkgs.nixlore.dev>
+References: <177900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177908#issuecomment-1925048460
-X-GitHub-Login: PhDyellow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177900#issuecomment-1951516663
+X-GitHub-Login: pixL404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I managed to get a CUDA-capable container built by adjusting `memSize` along with `diskSize`.
+> I am having this issue with Hyprland, using wofi to launch nautilus. If it is launched from the terminal, it works fine. I already have this overlay for hyprland, but it still does not work:
+> 
 
-Running it with env vars isn't solved yet.
+
+This is exactly my current problem.
+
+[This Reddit thread](https://www.reddit.com/r/NixOS/comments/1ats0bt/gnome_nautilus_weirdness/)  has a similar issue and points to [this nixOS discourse](https://discourse.nixos.org/t/nautilus-not-working-properly-due-to-missing-path-in-dbus/38824/5).
+
+The error seems, that the calling application doesn't set the PATH or DBus environment properly?
+At least with Hyprland (as a flake) my `hypr.conf` starts with the following, which I assume does this:
+```
+exec-once = /nix/store/xxx-dbus-1.14.10/bin/dbus-update-activation-environment --systemd DISPLAY HYPRLAND_INSTANCE_SIGNATURE WAYLAND_DISPLAY XDG_CURRENT_DESKTOP && systemctl --user stop hyprland-session.target && systemctl --user start hyprland-session.target
+```
