@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] platformio: Disable runtime update checks
-Date: Sun, 18 Feb 2024 03:47:02 +0000
-Message-ID: <232356.closed.1708228022@nixpkgs.nixlore.dev>
-In-Reply-To: <232356@nixpkgs.nixlore.dev>
-References: <232356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmake: remove fixCmakeFiles
+Date: Mon, 19 Feb 2024 19:37:55 +0000
+Message-ID: <232522.c1953067122@nixpkgs.nixlore.dev>
+In-Reply-To: <232522@nixpkgs.nixlore.dev>
+References: <232522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232356
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232522#issuecomment-1953067122
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I really just want to kill it. Can we please kill it.
