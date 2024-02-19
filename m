@@ -1,15 +1,17 @@
 From: "raspher" <raspher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_mstflint_4.17.0-1_=E2=86=92_4.24.0-1?=
-Date: Thu, 08 Feb 2024 15:27:21 +0000
-Message-ID: <235796.closed.1707406041@nixpkgs.nixlore.dev>
-In-Reply-To: <235796@nixpkgs.nixlore.dev>
-References: <235796@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: icesl
+Date: Mon, 19 Feb 2024 19:57:16 +0000
+Message-ID: <235647.c1953087187@nixpkgs.nixlore.dev>
+In-Reply-To: <235647@nixpkgs.nixlore.dev>
+References: <235647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235647#issuecomment-1953087187
 X-GitHub-Login: raspher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+One idea that comes to my mind is to use web.archive.org to create and use snapshot of this file. With archive.org you can get a file/webpage from a point in time, but update scripts <s>won't</s> might not work with that. I don't know what other ppl thinks about this idea, maybe it's against the rules.
+
+Released 2.5.2, 2.5.3 is in beta https://icesl.loria.fr/download/
