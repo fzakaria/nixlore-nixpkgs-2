@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: dsda-launcher
-Date: Tue, 13 Feb 2024 18:28:17 +0000
-Message-ID: <231122.closed.1707848897@nixpkgs.nixlore.dev>
-In-Reply-To: <231122@nixpkgs.nixlore.dev>
-References: <231122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python311Packages.{shiny, rsconnect_*}: init
+Date: Mon, 19 Feb 2024 15:13:43 +0000
+Message-ID: <231189.c1952660873@nixpkgs.nixlore.dev>
+In-Reply-To: <231189@nixpkgs.nixlore.dev>
+References: <231189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231122
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231189#issuecomment-1952660873
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-in-distress/3604/87
