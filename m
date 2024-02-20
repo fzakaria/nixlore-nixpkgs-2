@@ -1,15 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "liarokapisv" <liarokapisv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: remove allowSubstitutes = false from core modules
-Date: Thu, 01 Feb 2024 16:31:52 +0000
-Message-ID: <221041.closed.1706805112@nixpkgs.nixlore.dev>
-In-Reply-To: <221041@nixpkgs.nixlore.dev>
-References: <221041@nixpkgs.nixlore.dev>
+Subject: Re: Package request: widevine-cdm arm64
+Date: Tue, 20 Feb 2024 11:23:48 +0000
+Message-ID: <220828.c1954008268@nixpkgs.nixlore.dev>
+In-Reply-To: <220828@nixpkgs.nixlore.dev>
+References: <220828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221041
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220828#issuecomment-1954008268
+X-GitHub-Login: liarokapisv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@diamondburned Had any progress with this ?
