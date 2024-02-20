@@ -1,28 +1,19 @@
-From: "slashformotion" <slashformotion@users.noreply.github.com>
+From: "j-baker" <j-baker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: todoist-electron : App doesnt open browser while login
-Date: Sun, 04 Feb 2024 20:02:30 +0000
-Message-ID: <166202.c1925898280@nixpkgs.nixlore.dev>
-In-Reply-To: <166202@nixpkgs.nixlore.dev>
-References: <166202@nixpkgs.nixlore.dev>
+Subject: Re: Some `libc++abi` symbols are missing with LLVM12+'s `stdenv` on Darwin
+Date: Tue, 20 Feb 2024 10:11:07 +0000
+Message-ID: <166205.c1953879877@nixpkgs.nixlore.dev>
+In-Reply-To: <166205@nixpkgs.nixlore.dev>
+References: <166205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166202#issuecomment-1925898280
-X-GitHub-Login: slashformotion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166205#issuecomment-1953879877
+X-GitHub-Login: j-baker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does not work even with xdg-utils installed. 
+Hi! This hits internal users where I work about once a week, as they add a native library and have to add this override. By and large, they are unfamiliar with the peculiarities of the linker, and the errors we get are strange as they usually reference other libraries, which is a red herring.
 
-I found this post on the forum mentioning the issue https://discourse.nixos.org/t/opening-links-in-todoist-electron-app/17774
+Is there some path to a default fix for this problem? From the above, there are a lot of workarounds being exported (which we apply internally), but there's no direct proposal for an override fix (adding the same override to ld-wrapper?).
 
-```
-➜ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.75, NixOS, 23.11 (Tapir), 23.11.20240131.53fbe41`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(root): `"nixos-23.11"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
- ```
+Is it reasonable to (internally) automatically apply something which adds this linker flag to everything?
