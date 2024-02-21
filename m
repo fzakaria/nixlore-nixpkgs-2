@@ -1,17 +1,27 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "omajid" <omajid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] dotnetCorePackages.dotnet_8: build from source
-Date: Wed, 21 Feb 2024 04:24:55 +0000
-Message-ID: <190129.c1955866504@nixpkgs.nixlore.dev>
+Date: Wed, 21 Feb 2024 14:13:41 +0000
+Message-ID: <190129.rc1497637811@nixpkgs.nixlore.dev>
 In-Reply-To: <190129@nixpkgs.nixlore.dev>
 References: <190129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190129#issuecomment-1955866504
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190129#discussion_r1497637811
+X-GitHub-Login: omajid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This now includes 9.0 preview 1, but it's not tested on all platforms yet.  The binary SDKs (which are used for bootstrap) don't currently build on darwin with sandboxing, and the only box I have access to has it enabled. 
+> diff --git a/pkgs/development/compilers/dotnet/sdk/allow-missing-pdbs.patch b/pkgs/development/compilers/dotnet/sdk/allow-missing-pdbs.patch
+> @@ -0,0 +1,25 @@
+> [...]
+> +--- a/build.proj
+> ++++ b/build.proj
+> +@@ -123,7 +123,7 @@
+> +     <CreateSdkSymbolsLayout SdkLayoutPath="$(SdkLayout)"
+> +                             AllSymbolsPath="$(UnifiedSymbolsLayout)"
+> +                             SdkSymbolsLayoutPath="$(SdkSymbolsLayout)"
+> +-                            FailOnMissingPDBs="true" />
+> ++                            FailOnMissingPDBs="false" />
 
-Abstracting the source build over both 8 and 9 led me to make some things more robust (e.g. replacing patches with `xmlstarlet`), and to simplify dependency fetching so it only uses a single dependency file.
+Are you seeing the pdb failure on specific architectures/environments or everywhere?
