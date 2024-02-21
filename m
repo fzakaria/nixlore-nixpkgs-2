@@ -1,21 +1,15 @@
-From: "brodul" <brodul@users.noreply.github.com>
+From: "raspher" <raspher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gpg: DBG: chan_4 [pinentry to agent_genkey] <- ERR 67108949 No pinentry <GPG Agent>
-Date: Mon, 11 Dec 2023 13:50:28 +0000
-Message-ID: <210375.c1850118375@nixpkgs.nixlore.dev>
-In-Reply-To: <210375@nixpkgs.nixlore.dev>
-References: <210375@nixpkgs.nixlore.dev>
+Subject: Re: Steam: Clicking Stream to start steam play in the classic UI gives 'Cannot read property TakeFocus of undefined'
+Date: Wed, 21 Feb 2024 18:53:42 +0000
+Message-ID: <210369.c1957695947@nixpkgs.nixlore.dev>
+In-Reply-To: <210369@nixpkgs.nixlore.dev>
+References: <210369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210375#issuecomment-1850118375
-X-GitHub-Login: brodul
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210369#issuecomment-1957695947
+X-GitHub-Login: raspher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can confirm `gpg --pinentry-mode loopback --full-generate-key` works.
-
-Without the `pinentry-mode` set I get 
-```
-gpg: agent_genkey failed: No pinentry
-Key generation failed: No pinentry
-```
+@lucasew still relevant on latest nixos version?
