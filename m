@@ -1,15 +1,17 @@
-From: "kloenk" <kloenk@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcumgr: init at unstable-2022-10-04
-Date: Wed, 14 Feb 2024 15:54:06 +0000
-Message-ID: <244930.c1944114707@nixpkgs.nixlore.dev>
-In-Reply-To: <244930@nixpkgs.nixlore.dev>
-References: <244930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/monado: init
+Date: Wed, 21 Feb 2024 10:52:18 +0000
+Message-ID: <245005.c1956386666@nixpkgs.nixlore.dev>
+In-Reply-To: <245005@nixpkgs.nixlore.dev>
+References: <245005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244930#issuecomment-1944114707
-X-GitHub-Login: kloenk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245005#issuecomment-1956386666
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Slightly rebase it and added support for building on darwin https://github.com/NixOS/nixpkgs/commit/1025228eb4c69983108f43c36ee0e5249eb553c1
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/nixpkgs-xr-nightly-packages-for-xr-ar-vr-tools-and-apps/40083/1
