@@ -1,17 +1,17 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Flatpak apps can't launch the default browser
-Date: Sun, 11 Feb 2024 03:10:43 +0000
-Message-ID: <189851.c1937406070@nixpkgs.nixlore.dev>
+Date: Wed, 21 Feb 2024 08:23:02 +0000
+Message-ID: <189851.c1956116822@nixpkgs.nixlore.dev>
 In-Reply-To: <189851@nixpkgs.nixlore.dev>
 References: <189851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189851#issuecomment-1937406070
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189851#issuecomment-1956116822
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For i3 users: make sure `services.xserver.windowManager.i3.updateSessionEnvironment` is on so your portals get env vars.
+for anyone managing their own mime associations, make sure `share/applications/mimeinfo.cache` exists in whichever of the `XDG_DATA_DIRS` paths that xdg-desktop-portal would find its mime associations. it's easy to get by without this file, and only `mimeapps.list`, until you have a program which specifically wants to query _all_ handlers for a filetype (which the portal does) instead of just the default (which the `gio open` example does).
 
-If that still doesn't work your portal might be starting before the environment gets updated due to a timing issue. I have a bodge for it here you can apply https://github.com/LunNova/nixos-configs/blob/abb5e7e8f124fd2680e05b3bd74f73983b4dcd2d/nixpkgs-patches/graphical-session-delay.patch but it feels too jank to make into a PR.
+`update-desktop-database ~/.local/share/applications` (from `desktop-file-utils` package) can generate `mimeinfo.cache` when pointed to a directory of .desktop files.
