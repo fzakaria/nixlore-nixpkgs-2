@@ -1,17 +1,17 @@
-From: "keysmashes" <keysmashes@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: services.jupyter: uid/gid are not fixed
-Date: Sun, 26 Nov 2023 20:40:34 +0000
-Message-ID: <175674.c1826890934@nixpkgs.nixlore.dev>
-In-Reply-To: <175674@nixpkgs.nixlore.dev>
-References: <175674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet: mark dotnet unbroken on Darwin
+Date: Thu, 22 Feb 2024 19:20:50 +0000
+Message-ID: <176000.c1960100509@nixpkgs.nixlore.dev>
+In-Reply-To: <176000@nixpkgs.nixlore.dev>
+References: <176000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175674#issuecomment-1826890934
-X-GitHub-Login: keysmashes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176000#issuecomment-1960100509
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sorry, I stopped using Jupyter at some point in the past year so wouldn't have the motivation to push a change through. you're welcome to use the code, though; consider the modifications CC0 if that helps.
+> I agree that "get .NET working with sandboxing" is out of scope of this PR, by the way.
 
-the interesting things are hardcoding `notebookDir` to `/var/lib/jupyter` and setting `DynamicUser=true` and `StateDirectory="jupyter"`. I think I had to set $HOME for some reason too, though I don't remember why.
+#290684 is my attempt to fix sandboxing, in case anyone's able to test it.
