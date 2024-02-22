@@ -1,15 +1,17 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "HuzaifaTP" <HuzaifaTP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam: Clicking Stream to start steam play in the classic UI gives 'Cannot read property TakeFocus of undefined'
-Date: Wed, 21 Feb 2024 19:10:25 +0000
-Message-ID: <210369.closed.1708542625@nixpkgs.nixlore.dev>
-In-Reply-To: <210369@nixpkgs.nixlore.dev>
-References: <210369@nixpkgs.nixlore.dev>
+Subject: Re: `expressvpn` is not able to connect
+Date: Thu, 22 Feb 2024 06:49:25 +0000
+Message-ID: <210439.c1958812231@nixpkgs.nixlore.dev>
+In-Reply-To: <210439@nixpkgs.nixlore.dev>
+References: <210439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210369
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210439#issuecomment-1958812231
+X-GitHub-Login: HuzaifaTP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> ya im also dealing with this issue as well. as of right now, my workaround solution is to use the "manual configuration" option of expressvpn, where you [download](https://www.expressvpn.com/setup#manual) the opvn files provided after logging into your account. Use this in combination with configuring [OpenVPN for nix](https://nixos.wiki/wiki/OpenVPN) and you should be good to go
+
+Tested and working  :D
