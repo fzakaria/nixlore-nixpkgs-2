@@ -1,15 +1,15 @@
-From: "arcz" <arcz@users.noreply.github.com>
+From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: unbreak text-builder-linear
-Date: Mon, 15 Jan 2024 13:40:10 +0000
-Message-ID: <203590.closed.1705326010@nixpkgs.nixlore.dev>
-In-Reply-To: <203590@nixpkgs.nixlore.dev>
-References: <203590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] open-jtalk: init at 1.11
+Date: Thu, 22 Feb 2024 04:14:59 +0000
+Message-ID: <203607.c1958669895@nixpkgs.nixlore.dev>
+In-Reply-To: <203607@nixpkgs.nixlore.dev>
+References: <203607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203590
-X-GitHub-Login: arcz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203607#issuecomment-1958669895
+X-GitHub-Login: lolbinarycat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+looks good to me
