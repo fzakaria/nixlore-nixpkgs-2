@@ -1,21 +1,19 @@
-From: "azrdev" <azrdev@users.noreply.github.com>
+From: "minhuw" <minhuw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pipewire: add systemWide option
-Date: Sun, 21 Jan 2024 11:12:57 +0000
-Message-ID: <153426.c1902595900@nixpkgs.nixlore.dev>
-In-Reply-To: <153426@nixpkgs.nixlore.dev>
-References: <153426@nixpkgs.nixlore.dev>
+Subject: Re: ccache doesn't work for linux kernel
+Date: Thu, 22 Feb 2024 09:56:59 +0000
+Message-ID: <153343.c1959087047@nixpkgs.nixlore.dev>
+In-Reply-To: <153343@nixpkgs.nixlore.dev>
+References: <153343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153426#issuecomment-1902595900
-X-GitHub-Login: azrdev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153343#issuecomment-1959087047
+X-GitHub-Login: minhuw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A comment introduced here states
->     Enable either system or user units.  Note that for pipewire-pulse there
->     are only user units, which work in both cases.
+I encountered a similar issue as @jordanisaacs, and after some investigation, I realized that I had forgotten to update the `extra-sandbox-paths` setting in my nix.conf file. Once I added `extra-sandbox-paths = /nix/var/cache/ccache` to my nix.conf, the problem was resolved.
 
-these work as a user, e.g. `nix-shell -p pulseaudio --command pactl info` accesses  the user-`pipewire-pulse.socket` and spawns pipewire-pulse.service…
+Initially, I wasn't receiving any error messages from `ccache` because its output was being redirected to /dev/null in the kernel compilation script. However, after removing these redirects with a simple patch, I was able to view the raw `ccache` output and identify the underlying problem.
 
-however a system service (e.g. spotifyd) trying to use pulseaudio just doesn't do anything. How would one configure that?
+I hope this information helps others who might encounter a similar issue.
