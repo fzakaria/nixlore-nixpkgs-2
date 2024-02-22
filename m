@@ -1,15 +1,15 @@
-From: "fangjunzhou" <fangjunzhou@users.noreply.github.com>
+From: "PowerUser64" <PowerUser64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing `libnvJitLink.so.12` for `libcusparse`
-Date: Wed, 21 Feb 2024 15:31:05 +0000
-Message-ID: <245519.c1956958288@nixpkgs.nixlore.dev>
-In-Reply-To: <245519@nixpkgs.nixlore.dev>
-References: <245519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtaudio: 5.2.0 -> 6.0.1
+Date: Thu, 22 Feb 2024 09:01:38 +0000
+Message-ID: <245075.c1958990693@nixpkgs.nixlore.dev>
+In-Reply-To: <245075@nixpkgs.nixlore.dev>
+References: <245075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245519#issuecomment-1956958288
-X-GitHub-Login: fangjunzhou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245075#issuecomment-1958990693
+X-GitHub-Login: PowerUser64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll try to override poetry2nix package later. But I guess I'll try to just use nix for python package management
+LGTM
