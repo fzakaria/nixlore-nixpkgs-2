@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "PowerUser64" <PowerUser64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.vllm: init at 0.3.1
-Date: Sun, 18 Feb 2024 10:08:36 +0000
-Message-ID: <250927.closed.1708250916@nixpkgs.nixlore.dev>
-In-Reply-To: <250927@nixpkgs.nixlore.dev>
-References: <250927@nixpkgs.nixlore.dev>
+Subject: Re: zyrthm: Stuck at initial configuration
+Date: Thu, 22 Feb 2024 09:19:23 +0000
+Message-ID: <250804.c1959020428@nixpkgs.nixlore.dev>
+In-Reply-To: <250804@nixpkgs.nixlore.dev>
+References: <250804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250927
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250804#issuecomment-1959020428
+X-GitHub-Login: PowerUser64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I assume this can be closed now?
