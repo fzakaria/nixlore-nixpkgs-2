@@ -1,13 +1,13 @@
-From: "kloenk" <kloenk@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mcumgr: init at unstable-2022-10-04
-Date: Wed, 21 Feb 2024 23:59:30 +0000
-Message-ID: <244930.rc1498454734@nixpkgs.nixlore.dev>
+Date: Thu, 22 Feb 2024 00:04:09 +0000
+Message-ID: <244930.rc1498457413@nixpkgs.nixlore.dev>
 In-Reply-To: <244930.rc1498296506@nixpkgs.nixlore.dev>
 References: <244930@nixpkgs.nixlore.dev> <244930.rc1498296506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244930#discussion_r1498454734
-X-GitHub-Login: kloenk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244930#discussion_r1498457413
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,5 @@ Content-Transfer-Encoding: 8bit
 > +  pname = "mcumgr";
 > +  version = "unstable-2022-10-04";
 
-is this a new style change? did not see it like that before
+Not a style change, it is now documented.
+`version` **should** start with a digit.
