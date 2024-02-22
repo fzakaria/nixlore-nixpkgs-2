@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "KoviRobi" <KoviRobi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update retdec to v4.0
-Date: Thu, 08 Feb 2024 16:06:31 +0000
-Message-ID: <197351.closed.1707408391@nixpkgs.nixlore.dev>
-In-Reply-To: <197351@nixpkgs.nixlore.dev>
-References: <197351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/netboot: Allow squashfs compression to be customizable
+Date: Thu, 22 Feb 2024 14:32:10 +0000
+Message-ID: <197132.c1959573876@nixpkgs.nixlore.dev>
+In-Reply-To: <197132@nixpkgs.nixlore.dev>
+References: <197132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197351
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197132#issuecomment-1959573876
+X-GitHub-Login: KoviRobi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Superseded by #230680
