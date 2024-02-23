@@ -1,13 +1,13 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/steam: support adding additional compatibility packages
-Date: Wed, 21 Feb 2024 22:18:51 +0000
-Message-ID: <189398.rc1498382215@nixpkgs.nixlore.dev>
+Date: Fri, 23 Feb 2024 19:52:05 +0000
+Message-ID: <189398.rc1501107322@nixpkgs.nixlore.dev>
 In-Reply-To: <189398.rc1437993188@nixpkgs.nixlore.dev>
 References: <189398@nixpkgs.nixlore.dev> <189398.rc1437993188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189398#discussion_r1498382215
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189398#discussion_r1501107322
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    };
 > +
 
-Yup, that's what I meant.
+@romatthe  do you want to change the PR accordingly or should i create a pr that replaces this?
