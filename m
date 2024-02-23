@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jackass: init at v0.2.3
-Date: Fri, 23 Feb 2024 03:39:10 +0000
-Message-ID: <241989.c1960690935@nixpkgs.nixlore.dev>
+Date: Fri, 23 Feb 2024 04:28:52 +0000
+Message-ID: <241989.r1897358998@nixpkgs.nixlore.dev>
 In-Reply-To: <241989@nixpkgs.nixlore.dev>
 References: <241989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241989#issuecomment-1960690935
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241989#pullrequestreview-1897358998
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Changes requested.
 
-https://discourse.nixos.org/t/prs-ready-for-review/1016/100
+Please move the package in `pkgs/by-name` directory.
+
+Also, don't post your PR on discourse if it is in draft .
