@@ -1,16 +1,15 @@
-From: "andrew-isakov" <andrew-isakov@users.noreply.github.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pantum-driver: init at 1.1.84
-Date: Sat, 10 Feb 2024 10:45:10 +0000
-Message-ID: <158132.c1936969451@nixpkgs.nixlore.dev>
-In-Reply-To: <158132@nixpkgs.nixlore.dev>
-References: <158132@nixpkgs.nixlore.dev>
+Subject: Re: Anki 2.1 addons not working
+Date: Sun, 25 Feb 2024 22:48:05 +0000
+Message-ID: <158388.c1963088536@nixpkgs.nixlore.dev>
+In-Reply-To: <158388@nixpkgs.nixlore.dev>
+References: <158388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158132#issuecomment-1936969451
-X-GitHub-Login: andrew-isakov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158388#issuecomment-1963088536
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-oops... different versions i386 x86_64...
-![изображение](https://github.com/NixOS/nixpkgs/assets/127855981/e6e1c77a-ad52-48b4-9df3-000f5585396c)
+I'm going to take the leap and guess that this has been fixed by now. If this was a mistake then please feel free to reopen this issue!
