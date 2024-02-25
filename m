@@ -1,15 +1,27 @@
-From: "soywod" <soywod@users.noreply.github.com>
+From: "musjj" <musjj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: himalaya v0.8.4 on darwin wants pkgs.darwin.Security
-Date: Sun, 25 Feb 2024 11:24:48 +0000
-Message-ID: <251656.c1962900905@nixpkgs.nixlore.dev>
-In-Reply-To: <251656@nixpkgs.nixlore.dev>
-References: <251656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] mozc: init at unstable-2024-02-09, fcitx5-mozc: 2.26.4220.102 -> unstable-2024-02-09
+Date: Sun, 25 Feb 2024 18:32:51 +0000
+Message-ID: <251706.rc1501873565@nixpkgs.nixlore.dev>
+In-Reply-To: <251706.rc1478382574@nixpkgs.nixlore.dev>
+References: <251706@nixpkgs.nixlore.dev> <251706.rc1478382574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251656#issuecomment-1962900905
-X-GitHub-Login: soywod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251706#discussion_r1501873565
+X-GitHub-Login: musjj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix with `beta.3` on its way: https://github.com/NixOS/nixpkgs/pull/291335
+> diff --git a/pkgs/development/libraries/mozc/default.nix b/pkgs/development/libraries/mozc/default.nix
+> @@ -0,0 +1,234 @@
+> [...]
+> +      runHook postInstall
+> +    '';
+> +  };
+> +
+> +  meta = with lib; {
+> +    description = "The Open Source edition of Google Japanese Input bundled with the UT dictionary";
+> +    homepage = "https://github.com/google/mozc";
+> +    license = with licenses; [
+
+Added all the missing licenses. Should be fine now.
