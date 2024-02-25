@@ -1,19 +1,17 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "illode" <illode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Dotnet license
-Date: Sun, 28 Jan 2024 15:10:12 +0000
-Message-ID: <169427.c1913628226@nixpkgs.nixlore.dev>
-In-Reply-To: <169427@nixpkgs.nixlore.dev>
-References: <169427@nixpkgs.nixlore.dev>
+Subject: Re: Using ZFS on desktop with stock kernel is bad experience
+Date: Sun, 25 Feb 2024 18:37:21 +0000
+Message-ID: <169457.c1963024235@nixpkgs.nixlore.dev>
+In-Reply-To: <169457@nixpkgs.nixlore.dev>
+References: <169457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169427#issuecomment-1913628226
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169457#issuecomment-1963024235
+X-GitHub-Login: illode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just found this thread.  I've been working on the source build mentioned above (#190129).
+> Opening files/applications still lags sometimes, but it usually resolves itself after the first time (so I assume this is caching-related).
 
-In order to build it in nixpkgs, we still need to bootstrap with a binary sdk (and some other stuff from nuget).  Currently it uses the existing one packaged in nixpkgs, but I suppose we could avoid that by building our own bootstrap blobs.
-
-Anyone have any thoughts on that?
+That _could_ be https://discourse.nixos.org/t/plasma-emojier-too-slow-episode-iv/40130, so it might be fixed in Plasma 6.
