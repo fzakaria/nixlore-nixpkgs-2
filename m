@@ -1,28 +1,36 @@
 From: "mcwitt" <mcwitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: cudaPackages.nsight_systems: `nsys-ui` binary fails to start
-Date: Sun, 25 Feb 2024 17:25:53 +0000
-Message-ID: <232458.c1963006381@nixpkgs.nixlore.dev>
+Date: Sun, 25 Feb 2024 20:55:39 +0000
+Message-ID: <232458.c1963058559@nixpkgs.nixlore.dev>
 In-Reply-To: <232458@nixpkgs.nixlore.dev>
 References: <232458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232458#issuecomment-1963006381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232458#issuecomment-1963058559
 X-GitHub-Login: mcwitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been looking into this again, and tried adapting the patch I'd used before to the recent changes. Here's my (WIP) diff: https://github.com/mcwitt/nixpkgs/commit/91b42974848bf83349f8643f7340c8e6003e38ec
+Update: I think I've managed to fix the path issue for `cudaPackages.nsight_systems` in #291471, but now am stuck on a different Qt-related issue, which occurs when I try to run `nsys-ui`:
 
-Unfortunately I'm running into an issue with this approach. I'm having trouble parsing the [log](https://gist.github.com/mcwitt/94dc7b39d18a8b9903d70bfefac81672#file-nsight_systems_build_log) for the relevant error, but near the end is
+```
+qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
+This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
 
-> include-in-cudatoolkit-root: File exists
-/nix/store/d17m80zskx3khxj6z8hhpy2d16807rax-nsight_systems-2023.2.3.1004-bin/bin
+################# ERROR: CrashReporter #################
+CrashReporter
 
-@SomeoneSerge wondering if you might have an idea what this means and how to fix?
+Qt initialization failed
 
-edit: oops, I think I did find the relevant error, which I'd missed before because it's not included in the `nix log` output, but printed by `nix build`:
+Could not find Qt platform plugin
+ - Qt plugin search path: /nix/store/9bgz9p97hvg6s5m4z7amcig6bzm9iw4c-nsight_systems-2023.2.3.1004-bin/nsight-systems/2023.2.3/host-linux-x64
+ - Qt plugin search path: /nix/store/9bgz9p97hvg6s5m4z7amcig6bzm9iw4c-nsight_systems-2023.2.3.1004-bin/nsight-systems/2023.2.3/host-linux-x64
+Application is going to abort
+sh: line 1: xmessage: command not found
+/nix/store/9bgz9p97hvg6s5m4z7amcig6bzm9iw4c-nsight_systems-2023.2.3.1004-bin/nsight-systems/2023.2.3/host-linux-x64/nsys-ui: line 52: 611912 Aborted                 (core dumped) "$NV_AGORA_PATH/CrashReporter" --hide-stack "NVIDIA Nsight Systems" "NsightSystems" "2023.2.3 (Build 2023.2.3.1004-33186433v0)" "$NV_QUADD_PATH" "$@"
+```
 
-> error: build of '/nix/store/phf3gkqw34pcbpsy9m1f11pv6hgdk91w-nsight_systems-2023.2.3.1004.drv' on 'ssh://builder@xxxxx' failed: error: cycle detected in build of '/nix/store/phf3gkqw34pcbpsy9m1f11pv6hgdk91w-nsight_systems-2023.2.3.1004.drv' in the references of output 'bin' from output 'out'
+@graham33 , since you fixed Qt issues in cudatoolkit, wondering if you have an idea here?
 
-Seems like right now the `bin` output only contains launcher scripts, which should reference binaries in `out` (but nix forbids this because `out` already references `bin` and this would create a cycle). Maybe we could move the binaries to `bin` as well? I'm not sure I understand the constraints involved.
+It seems like somehow the Qt plugin search path is not set correctly by `wrapQtAppsHook`.
