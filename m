@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgsCross.mingw32.stdenv.cc provides slightly incomplete linking environment: `cannot find -lmcfgthread`
-Date: Wed, 17 Jan 2024 12:28:14 +0000
-Message-ID: <156343.c1895710220@nixpkgs.nixlore.dev>
-In-Reply-To: <156343@nixpkgs.nixlore.dev>
-References: <156343@nixpkgs.nixlore.dev>
+Subject: Re: How to use Bamf in python
+Date: Sun, 25 Feb 2024 22:46:39 +0000
+Message-ID: <156133.c1963088133@nixpkgs.nixlore.dev>
+In-Reply-To: <156133@nixpkgs.nixlore.dev>
+References: <156133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156343#issuecomment-1895710220
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156133#issuecomment-1963088133
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Considering that this issue is a question and doesn't seem like an issue in nixpkgs, and also the lack of a response, I'm going to close this issue.
 
-https://discourse.nixos.org/t/statically-linked-mingw-binaries/38395/1
+If that was a mistake then please feel free to reopen this issue!
