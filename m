@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "thanegill" <thanegill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Microsoft Intune
-Date: Sun, 04 Feb 2024 15:31:58 +0000
-Message-ID: <221628.merged.1707060718@nixpkgs.nixlore.dev>
-In-Reply-To: <221628@nixpkgs.nixlore.dev>
-References: <221628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] gam: 6.25 -> 6.58
+Date: Sun, 25 Feb 2024 16:26:35 +0000
+Message-ID: <221888.closed.1708878395@nixpkgs.nixlore.dev>
+In-Reply-To: <221888@nixpkgs.nixlore.dev>
+References: <221888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221628
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221888
+X-GitHub-Login: thanegill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8f893ff1dadba01ae14fa99fb69abba64d5b4a21.
+Closed without merging.
