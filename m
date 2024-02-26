@@ -1,15 +1,15 @@
-From: "NovaViper" <NovaViper@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pineflash: init at 0.5.4
-Date: Mon, 26 Feb 2024 06:35:12 +0000
-Message-ID: <243312.c1963412837@nixpkgs.nixlore.dev>
+Date: Mon, 26 Feb 2024 21:46:59 +0000
+Message-ID: <243312.c1965352838@nixpkgs.nixlore.dev>
 In-Reply-To: <243312@nixpkgs.nixlore.dev>
 References: <243312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243312#issuecomment-1963412837
-X-GitHub-Login: NovaViper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243312#issuecomment-1965352838
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried this on NixOS unstable for my desktop (x86_64-linux) running KDE Plasma 5.27.10; I also got the `A massive error occured, not sure whats goin on here.` error too.
+updated, but still getting the same error on wayland :(
