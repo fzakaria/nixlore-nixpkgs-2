@@ -1,15 +1,15 @@
-From: "0xMRTT" <0xMRTT@users.noreply.github.com>
+From: "JPyke3" <JPyke3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bavarder: init at 0.1.0
-Date: Sat, 24 Feb 2024 20:57:26 +0000
-Message-ID: <228585.closed.1708808246@nixpkgs.nixlore.dev>
-In-Reply-To: <228585@nixpkgs.nixlore.dev>
-References: <228585@nixpkgs.nixlore.dev>
+Subject: Re: [AMDGPU/Mesa] Wrong primary adapter with dual GPU setup?
+Date: Mon, 26 Feb 2024 12:55:00 +0000
+Message-ID: <228586.c1964083127@nixpkgs.nixlore.dev>
+In-Reply-To: <228586@nixpkgs.nixlore.dev>
+References: <228586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228585
-X-GitHub-Login: 0xMRTT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228586#issuecomment-1964083127
+X-GitHub-Login: JPyke3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Any movement on this one? Or is someone able to provide a more comprehensive example in their dots (I don't want to bloat this thread with support questions)? Unfortunately I have just jumped onto nix and am seemingly suffering from this bug so I have nothing to rollback to :(
