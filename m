@@ -1,15 +1,17 @@
-From: "thanegill" <thanegill@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] `lib.attrsets.mergeAttrsList`: init
-Date: Fri, 23 Feb 2024 20:38:54 +0000
-Message-ID: <244187.c1961960073@nixpkgs.nixlore.dev>
+Date: Mon, 26 Feb 2024 14:16:32 +0000
+Message-ID: <244187.c1964250070@nixpkgs.nixlore.dev>
 In-Reply-To: <244187@nixpkgs.nixlore.dev>
 References: <244187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244187#issuecomment-1961960073
-X-GitHub-Login: thanegill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244187#issuecomment-1964250070
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there is a reason this function is not also set top-level under `lib`? Most (all?) lib functions seem to be defined under a section, such as this one under `lib.attrsets`, but also inherited to be a top-level lib function in `/lib/default.nix`.
+@thanegill I think `lib` should move towards not exporting everything under `lib.*`. Though if we really want to go that route, it should be `lib.attrsets.mergeList` or even `lib.attrs.mergeList` instead.
+
+But I fully admit that just starting to not export symbols in `lib.*` anymore is just confusing right now and doesn't really help. So I'd happily merge a PR that exported this function under `lib.*`.
