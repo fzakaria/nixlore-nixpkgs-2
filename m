@@ -1,15 +1,15 @@
-From: "eddyb" <eddyb@users.noreply.github.com>
+From: "deviantsemicolon" <deviantsemicolon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vscode/vscodium: Random crashes
-Date: Mon, 19 Feb 2024 22:58:37 +0000
-Message-ID: <237978.c1953252516@nixpkgs.nixlore.dev>
-In-Reply-To: <237978@nixpkgs.nixlore.dev>
-References: <237978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ly: 0.2.1 -> 0.6.0
+Date: Mon, 26 Feb 2024 19:43:12 +0000
+Message-ID: <237912.c1965120634@nixpkgs.nixlore.dev>
+In-Reply-To: <237912@nixpkgs.nixlore.dev>
+References: <237912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237978#issuecomment-1953252516
-X-GitHub-Login: eddyb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237912#issuecomment-1965120634
+X-GitHub-Login: deviantsemicolon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just noticed that I'm on VSCode 1.86.1 which uses `Electron/27.2.3` so I was able to turn off my anti-maximize hacks (see previous comment) and maximize my VSCode windows for the first time in months, and had no crashes yet!
+Will this ever be made into a module so I can enable it properly?
