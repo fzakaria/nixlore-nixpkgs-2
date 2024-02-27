@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "znd4" <znd4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] oci-image: init scripts to build and upload image
-Date: Fri, 23 Feb 2024 21:02:25 +0000
-Message-ID: <119856.c1961984865@nixpkgs.nixlore.dev>
-In-Reply-To: <119856@nixpkgs.nixlore.dev>
-References: <119856@nixpkgs.nixlore.dev>
+Subject: Re: Yubikeys not detected by default in KeePassXC 2.6.3
+Date: Tue, 27 Feb 2024 02:14:50 +0000
+Message-ID: <119984.c1965665784@nixpkgs.nixlore.dev>
+In-Reply-To: <119984@nixpkgs.nixlore.dev>
+References: <119984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119856#issuecomment-1961984865
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119984#issuecomment-1965665784
+X-GitHub-Login: znd4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/looking-for-instructions-on-how-to-build-nixos-for-oci-cloud-images/40217/1
+oh I assume that this same issue is why yubikey isn't showing up as an option on OSX when installed with nix-darwin
