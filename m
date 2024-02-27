@@ -1,27 +1,28 @@
-From: "StarGate01" <StarGate01@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] segger-systemview: init at 352a
-Date: Sat, 24 Feb 2024 04:59:34 +0000
-Message-ID: <214195.rc1501345067@nixpkgs.nixlore.dev>
-In-Reply-To: <214195.rc1484641783@nixpkgs.nixlore.dev>
-References: <214195@nixpkgs.nixlore.dev> <214195.rc1484641783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] portaudio: only include alsa in linux builds
+Date: Tue, 27 Feb 2024 08:41:38 +0000
+Message-ID: <214474.rc1503842613@nixpkgs.nixlore.dev>
+In-Reply-To: <214474.patch.a9b5cd3c1690@nixpkgs.nixlore.dev>
+References: <214474@nixpkgs.nixlore.dev> <214474.patch.a9b5cd3c1690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214195#discussion_r1501345067
-X-GitHub-Login: StarGate01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214474#discussion_r1503842613
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/se/segger-systemview/package.nix b/pkgs/by-name/se/segger-systemview/package.nix
-> @@ -0,0 +1,186 @@
-> [...]
-> +    };
-> +    i686-linux = {
-> +      name = "i386";
-> +      sha256 = "2292a6ed6c9b277e514ddbafb396e0e5a8ef8ca57ebd3236cf5ae29a52d2b5bc";
-> +    };
-> +  };
-> +
-> +  platform = supported.${stdenv.system} or (throw "unsupported platform ${stdenv.system}");
+> diff --git a/pkgs/development/libraries/portaudio/default.nix b/pkgs/development/libraries/portaudio/default.nix
+> @@ -8,7 +8,8 @@
+>  , AudioToolbox
+>  , CoreAudio
+>  , CoreServices
+> -, Carbon }:
+> +, Carbon
+> +, withALSA ? stdenv.hostPlatform.isLinux && !stdenv.isDarwin }:
 
-I used the same pattern as in #255185 , but I think you are correct. Changed it to use `targetPlatform`.
+```suggestion
+, withALSA ? stdenv.hostPlatform.isLinux && !stdenv.isDarwin
+}:
+```
+Small formatting nitpick :)
