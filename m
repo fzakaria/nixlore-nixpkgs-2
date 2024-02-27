@@ -1,15 +1,21 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] Keyoxide web
-Date: Tue, 27 Feb 2024 09:02:58 +0000
-Message-ID: <200941.r1902877727@nixpkgs.nixlore.dev>
-In-Reply-To: <200941@nixpkgs.nixlore.dev>
-References: <200941@nixpkgs.nixlore.dev>
+Date: Tue, 27 Feb 2024 10:48:37 +0000
+Message-ID: <200941.rc1504029010@nixpkgs.nixlore.dev>
+In-Reply-To: <200941.patch.d17d3cf1dd21@nixpkgs.nixlore.dev>
+References: <200941@nixpkgs.nixlore.dev> <200941.patch.d17d3cf1dd21@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200941#pullrequestreview-1902877727
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200941#discussion_r1504029010
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM (with some small comments) as far as I understand it, I guess someone else with Yarn/Node experience should have a look.
+> diff --git a/nixos/modules/services/web-apps/keyoxide-web.nix b/nixos/modules/services/web-apps/keyoxide-web.nix
+> @@ -0,0 +1,139 @@
+> +{ config, lib, pkgs, ... }:
+> +
+> +with lib;
+
+In general preferred style is to not use `with lib;`, and rather use `lib.mkOption`, `lib.types.port`, etc. throughout.
