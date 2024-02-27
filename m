@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "musjj" <musjj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/24] mozc: init at unstable-2024-02-09, fcitx5-mozc: 2.26.4220.102 -> unstable-2024-02-09
-Date: Tue, 27 Feb 2024 15:17:42 +0000
-Message-ID: <251706.rc1504423292@nixpkgs.nixlore.dev>
-In-Reply-To: <251706.patch.96191d6c19dd@nixpkgs.nixlore.dev>
-References: <251706@nixpkgs.nixlore.dev> <251706.patch.96191d6c19dd@nixpkgs.nixlore.dev>
+Date: Tue, 27 Feb 2024 17:44:13 +0000
+Message-ID: <251706.rc1504696271@nixpkgs.nixlore.dev>
+In-Reply-To: <251706.rc1504423292@nixpkgs.nixlore.dev>
+References: <251706@nixpkgs.nixlore.dev> <251706.rc1504423292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251706#discussion_r1504423292
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251706#discussion_r1504696271
+X-GitHub-Login: musjj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      ln -s org.fcitx.Fcitx5.fcitx-mozc-properties.svg $out/share/icons/hicolor/scalable/apps/fcitx-mozc-properties.svg
 > +      ln -s org.fcitx.Fcitx5.fcitx-mozc-tool.svg $out/share/icons/hicolor/scalable/apps/fcitx-mozc-tool.svg
 
-We can easily deduplicate some code here
+Done. It's now just a single concise loop!
