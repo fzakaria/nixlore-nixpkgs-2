@@ -1,27 +1,31 @@
-From: "bryango" <bryango@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] nixos/top-level: improve replaceRuntimeDependencies
-Date: Tue, 27 Feb 2024 03:00:04 +0000
-Message-ID: <257234.rc1503572239@nixpkgs.nixlore.dev>
-In-Reply-To: <257234.patch.8bbea7f83608@nixpkgs.nixlore.dev>
-References: <257234@nixpkgs.nixlore.dev> <257234.patch.8bbea7f83608@nixpkgs.nixlore.dev>
+Date: Tue, 27 Feb 2024 08:34:43 +0000
+Message-ID: <257234.rc1503834035@nixpkgs.nixlore.dev>
+In-Reply-To: <257234.patch.ef100396b24c@nixpkgs.nixlore.dev>
+References: <257234@nixpkgs.nixlore.dev> <257234.patch.ef100396b24c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257234#discussion_r1503572239
-X-GitHub-Login: bryango
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257234#discussion_r1503834035
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/replace-dependencies.nix b/pkgs/build-support/replace-dependencies.nix
-> @@ -0,0 +1,140 @@
+> diff --git a/nixos/modules/system/activation/top-level.nix b/nixos/modules/system/activation/top-level.nix
+> @@ -68,9 +68,15 @@ let
 > [...]
-> +          done
-> +          echo "  ];"
-> +      done < graph
-> +      echo }) > $out
-> +    '').outPath;
-> +
-> +  targetDerivations = [ drv ]
-> +    ++ map ({ newDependency, ... }: newDependency) replacements;
+> -      pkgs.replaceDependency { inherit oldDependency newDependency drv; }
+> -    ) baseSystemAssertWarn config.system.replaceRuntimeDependencies;
+> +  system = let inherit (config.system.replaceDependencies) replacements cutoffPackages; in
+> +    if replacements == [] then
+> +      # Avoid IFD if possible, by sidestepping replaceDependencies if no replacements are specified.
+> +      baseSystemAssertWarn
+> +    else
+> +      pkgs.replaceDependencies {
 
-Why do we need to the original `drv` here? It does not look like a "target" derivation, but rather like a "source" derivation...
+```suggestion
+      (pkgs.replaceDependencies.override { replaceDirectDependencies = pkgs.replaceDirectDependencies.override { nix = config.nix.package; }; }) {
+```
+
+Otherwise, our system may depend on 2 nix versions.
