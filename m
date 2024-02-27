@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gupnp-igd build flaky
-Date: Sat, 06 Jan 2024 12:56:22 +0000
-Message-ID: <119288.closed.1704545782@nixpkgs.nixlore.dev>
-In-Reply-To: <119288@nixpkgs.nixlore.dev>
-References: <119288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lib/lists: introduce ifilter0, uniqBy, uniq, and fastUnique
+Date: Tue, 27 Feb 2024 19:23:42 +0000
+Message-ID: <119286.c1967442248@nixpkgs.nixlore.dev>
+In-Reply-To: <119286@nixpkgs.nixlore.dev>
+References: <119286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119288
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119286#issuecomment-1967442248
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+I would really love to have at least the `uniq` functions from this - I find it puzzling that everyone seems to be happy with `lib.unique`.
