@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/monado: init
-Date: Tue, 27 Feb 2024 20:11:04 +0000
-Message-ID: <245005.merged.1709064664@nixpkgs.nixlore.dev>
-In-Reply-To: <245005@nixpkgs.nixlore.dev>
-References: <245005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] nixos/system/boot/bootloaders: init
+Date: Wed, 28 Feb 2024 08:35:23 +0000
+Message-ID: <244907.c1968475829@nixpkgs.nixlore.dev>
+In-Reply-To: <244907@nixpkgs.nixlore.dev>
+References: <244907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245005
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244907#issuecomment-1968475829
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 97f445e8f14a4ba556d6762107f53cfbc9900ec7.
+I'm not sure I understand well, but I created [the branch](https://github.com/NixOS/nixpkgs/commit/pr-jobset-244907), merged `nixos-unstable-small` into it and switched [the jobset](https://hydra.nixos.org/jobset/nixos/pr-244907-bootloaders-init) to it.
