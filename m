@@ -1,8 +1,8 @@
 From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: KDE Plasma Activities reset on reboot
-Date: Thu, 29 Feb 2024 08:38:07 +0000
-Message-ID: <250619.closed.1709195887@nixpkgs.nixlore.dev>
+Date: Thu, 29 Feb 2024 08:38:17 +0000
+Message-ID: <250619.closed.1709195897@nixpkgs.nixlore.dev>
 In-Reply-To: <250619@nixpkgs.nixlore.dev>
 References: <250619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed as not planned.
