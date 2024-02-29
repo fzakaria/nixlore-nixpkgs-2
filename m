@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dhcpcd: optimize exitHook
-Date: Tue, 27 Feb 2024 22:01:22 +0000
-Message-ID: <209506.merged.1709071282@nixpkgs.nixlore.dev>
-In-Reply-To: <209506@nixpkgs.nixlore.dev>
-References: <209506@nixpkgs.nixlore.dev>
+Subject: Re: Packaging request: Mirdorph
+Date: Thu, 29 Feb 2024 09:14:19 +0000
+Message-ID: <209342.c1970716828@nixpkgs.nixlore.dev>
+In-Reply-To: <209342@nixpkgs.nixlore.dev>
+References: <209342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209506
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209342#issuecomment-1970716828
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f9477e3a752d1b4b129b3adcb4fc2fa430627c11.
+Closing since this haven't been updated in 2 years, and some functionalities may be broken. Feel free to reopen this if needed!
