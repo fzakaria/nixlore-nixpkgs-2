@@ -1,15 +1,19 @@
-From: "pca006132" <pca006132@users.noreply.github.com>
+From: "JonathanBrouwer" <JonathanBrouwer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: LLVM Bolt
-Date: Sat, 17 Feb 2024 15:58:08 +0000
-Message-ID: <176536.c1950242656@nixpkgs.nixlore.dev>
-In-Reply-To: <176536@nixpkgs.nixlore.dev>
-References: <176536@nixpkgs.nixlore.dev>
+Subject: Re: Kate doesn't ask for privileged escalation when editing a file owned by root
+Date: Fri, 01 Mar 2024 10:04:56 +0000
+Message-ID: <176409.c1972888887@nixpkgs.nixlore.dev>
+In-Reply-To: <176409@nixpkgs.nixlore.dev>
+References: <176409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176536#issuecomment-1950242656
-X-GitHub-Login: pca006132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176409#issuecomment-1972888887
+X-GitHub-Login: JonathanBrouwer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it seems that it works directly without the need for wrapping.
+From looking at the CMakeLists, ENABLE_KAUTH should be on `if NOT WIN32`. 
+
+I'm also encountering this bug and tried figuring out what is causing this but haven't made any progress yet.
+
+Running KDE 6 on nix unstable
