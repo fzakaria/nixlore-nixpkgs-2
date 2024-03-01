@@ -1,27 +1,35 @@
 From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] glibc: implement `LD_FALLBACK_PATH` environment variable
-Date: Fri, 01 Mar 2024 09:23:10 +0000
-Message-ID: <248547.rc1508711572@nixpkgs.nixlore.dev>
-In-Reply-To: <248547.rc1292733153@nixpkgs.nixlore.dev>
-References: <248547@nixpkgs.nixlore.dev> <248547.rc1292733153@nixpkgs.nixlore.dev>
+Date: Fri, 01 Mar 2024 09:37:07 +0000
+Message-ID: <248547.c1972841810@nixpkgs.nixlore.dev>
+In-Reply-To: <248547@nixpkgs.nixlore.dev>
+References: <248547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248547#discussion_r1508711572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248547#issuecomment-1972841810
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/glibc/ld-fallback.patch b/pkgs/development/libraries/glibc/ld-fallback.patch
-> @@ -0,0 +1,275 @@
-> [...]
-> +  the same effect as LD_LIBRARY_PATH from the perspective of the closed-source
-> +  program's vendor, thus making it unlikely they would ever touch
-> +  LD_FALLBACK_PATH. But it can be used by other tools to supply needed default
-> +  libraries to the closed-source program in question.
-> +
-> +- Similarly, sometimes you just want to change the underlying library for a
-> +  set of programs without changing the system default. For instance, if you
-> +  have different GPUs requiring different libGL's (though, specifically for
+I rebased onto master and fixed all the nitpicks (I think). Also
 
-The just pushed version has a better solution for this via Nixpkgs `config`.
+@ghost
+> Please make this patch _opt-in_.
+
+is now done via a new Nixpkgs `config` option. I.e. if your `~/.config/nixpkgs/config.nix` looks like this:
+```
+{
+  checkMeta = true;
+  glibc.withLdFallbackPatch = true;
+  # ...
+}
+```
+then
+```
+$ nix-instantiate ./default.nix -A glibc
+/nix/store/<hash>-glibc-ldfallback-2.38-44.drv
+```
+and the all other derivations from there will use it by default. Ta-da!
+
+Now, I don't care about the Hydra cache (SLNOS patches a lot of the basic stuff, so it's useless for me anyway), hence if you want it to be the default, or you want to make a `pkgsWithLdFallbackPatch` a-la `pkgsMusl` to make it the default there, or you just want some CUDA stuff built with it by default, now the torch of figuring out which of those is the best solution and arguing for it is in your hands.
