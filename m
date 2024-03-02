@@ -1,27 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/users-groups: add user option to enable lingering
-Date: Mon, 26 Feb 2024 14:24:34 +0000
-Message-ID: <260248.rc1502697653@nixpkgs.nixlore.dev>
-In-Reply-To: <260248.rc1359637530@nixpkgs.nixlore.dev>
-References: <260248@nixpkgs.nixlore.dev> <260248.rc1359637530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] macvim: 8.2.3455 -> 178
+Date: Sat, 02 Mar 2024 01:52:44 +0000
+Message-ID: <260094.rc1509813533@nixpkgs.nixlore.dev>
+In-Reply-To: <260094.rc1477141303@nixpkgs.nixlore.dev>
+References: <260094@nixpkgs.nixlore.dev> <260094.rc1477141303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260248#discussion_r1502697653
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260094#discussion_r1509813533
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
-> @@ -663,6 +677,20 @@ in {
+> diff --git a/pkgs/applications/editors/vim/macvim.nix b/pkgs/applications/editors/vim/macvim.nix
+> @@ -6,14 +6,24 @@
 > [...]
-> +      lingeringUsers = map (u: u.name) (attrValues (flip filterAttrs cfg.users (n: u: u.linger)));
-> +      lingeringUsersFile = builtins.toFile "lingering-users"
-> +        (concatStrings (map (s: "${s}\n")
-> +          (sort (a: b: a < b) lingeringUsers)));  # this sorting is important for `comm` to work correctly
-> +    in stringAfter [ "users" ] ''
-> +      if [ -e ${lingerDir} ] ; then
-> +        cd ${lingerDir}
-> +        ls ${lingerDir} | sort | comm -3 -1 ${lingeringUsersFile} - | xargs -r ${pkgs.systemd}/bin/loginctl disable-linger
+>  }:
+>  
+> +# Try to match MacVim's documented script interface compatibility
+> +let
+> +  # Perl 5.30 - closest we get is 5.36. 5.38 is currently failing
+> +  perl = perl536;
+> +  # Python3 3.9 or above - the binary release builds against 3.11 so we will too
+> +  python3 = python311;
 
-as mentioned in https://github.com/NixOS/nixpkgs/issues/283769#issuecomment-1964266115 i'm considering reverting this PR - would anyone care to comment before i do that?
+At the time this PR was written, `python3` evaluated to `python310` instead. And `ruby` still evaluates to `ruby_3_1`. I'm open to changing this to just `python3` as MacVim documents compatibility with "Python3 3.9 or above", but the ruby support is documented as "Ruby 3.2" so we should match that.
