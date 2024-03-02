@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libhttpserver: init at 0.19.0
-Date: Sat, 02 Mar 2024 16:35:33 +0000
-Message-ID: <258998.c1974845670@nixpkgs.nixlore.dev>
-In-Reply-To: <258998@nixpkgs.nixlore.dev>
-References: <258998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] auto-cpufreq: 1.9.9 -> 2.2.0
+Date: Sat, 02 Mar 2024 22:40:39 +0000
+Message-ID: <258684.r1912756674@nixpkgs.nixlore.dev>
+In-Reply-To: <258684@nixpkgs.nixlore.dev>
+References: <258684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258998#issuecomment-1974845670
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258684#pullrequestreview-1912756674
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Changes requested.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3558
+Looks like the build is broken now.
