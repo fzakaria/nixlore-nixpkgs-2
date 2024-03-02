@@ -1,26 +1,25 @@
 From: "spagnoloG" <spagnoloG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package request: Open3D
-Date: Sat, 30 Dec 2023 20:26:20 +0000
-Message-ID: <115218.c1872599688@nixpkgs.nixlore.dev>
+Date: Sat, 02 Mar 2024 21:15:51 +0000
+Message-ID: <115218.c1974911435@nixpkgs.nixlore.dev>
 In-Reply-To: <115218@nixpkgs.nixlore.dev>
 References: <115218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115218#issuecomment-1872599688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115218#issuecomment-1974911435
 X-GitHub-Login: spagnoloG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello I have a similar problem now. On nixos `23.05` flake that @rowanG077 provided worked. But once i updated to nixos `23.11` I get segmentaiton fault on my system. (it worked before update)
+Finally made it work :) :partying_face: :partying_face: on nixos `23.11` and open3d version `0.18`. Here is `flake.nix` if anyone is also struggling to make it work :) 
 
-Here is my `flake.nix`:
-```
+```nix
 {
-  description = "Obss python development environment";
+  description = "Opend3d developmen environment";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-23.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-23.11";
     flake-utils.url = "github:numtide/flake-utils";
   };
 
@@ -32,9 +31,9 @@ Here is my `flake.nix`:
           config = { allowUnfree = true; };
         };
 
-        fetchPypi = pkgs.python3Packages.fetchPypi;
+        fetchPypi = pkgs.python311Packages.fetchPypi;
 
-        customPython = pkgs.python3.override {
+        customPython = pkgs.python311.override {
           packageOverrides = self: super: {
             opencv4 = super.opencv4.override {
               enableGtk2 = true;
@@ -44,36 +43,19 @@ Here is my `flake.nix`:
           };
         };
 
-        nbformat-570 = pkgs.python3Packages.nbformat.overridePythonAttrs
-          (old: rec {
-            version = "5.7.0";
-
-            JUPYTER_PLATFORM_DIRS = 1;
-            src = fetchPypi {
-              inherit version;
-              pname = old.pname;
-              hash = "sha256-HUdgwVwaBCae9crzdb6LmN0vaW5eueYD7Cvwkfmw0/M=";
-            };
-          });
-
-        # Define a custom Python packages set with the nbformat override, version collision!
-        customPythonPackages = pkgs.python3Packages.override {
-          overrides = self: super: { nbformat = nbformat-570; };
-        };
-
-        open3d = pkgs.python3Packages.buildPythonPackage rec {
+        open3d = pkgs.python311Packages.buildPythonPackage rec {
           pname = "open3d";
-          version = "0.17.0";
+          version = "0.18.0";
           format = "wheel";
 
-          src = pkgs.python3Packages.fetchPypi {
+          src = pkgs.python311Packages.fetchPypi {
             pname = "open3d";
-            version = "0.17.0";
+            version = "0.18.0";
             format = "wheel";
-            sha256 = "sha256-PcMAaXMgu2iCRsXQn2gQRYFcMyIlaFc/GWSy11ZDFlc=";
-            dist = "cp310";
-            python = "cp310";
-            abi = "cp310";
+            sha256 = "sha256-jj0dGQCo9NlW9oGcJGx4CBclubCIj4VJ0qeknI2qEwM=";
+            dist = "cp311";
+            python = "cp311";
+            abi = "cp311";
             platform = "manylinux_2_27_x86_64";
           };
 
@@ -100,8 +82,8 @@ Here is my `flake.nix`:
             xorg.libXfixes
           ];
 
-          propagatedBuildInputs = with customPythonPackages; [
-            nbformat-570
+          propagatedBuildInputs = with pkgs.python311Packages; [
+            nbformat
             numpy
             dash
             configargparse
@@ -118,11 +100,11 @@ Here is my `flake.nix`:
           postInstall = ''
             ln -s "${pkgs.llvm_10.lib}/lib/libLLVM-10.so" "$out/lib/libLLVM-10.so.1"
 
-            rm $out/lib/python3.10/site-packages/open3d/libGL.so.1
-            rm $out/lib/python3.10/site-packages/open3d/swrast_dri.so
-            rm $out/lib/python3.10/site-packages/open3d/libgallium_dri.so
-            rm $out/lib/python3.10/site-packages/open3d/kms_swrast_dri.so
-            rm $out/lib/python3.10/site-packages/open3d/libEGL.so.1
+            rm $out/lib/python3.11/site-packages/open3d/libGL.so.1
+            rm $out/lib/python3.11/site-packages/open3d/swrast_dri.so
+            rm $out/lib/python3.11/site-packages/open3d/libgallium_dri.so
+            rm $out/lib/python3.11/site-packages/open3d/kms_swrast_dri.so
+            rm $out/lib/python3.11/site-packages/open3d/libEGL.so.1
           '';
 
         };
@@ -142,39 +124,13 @@ Here is my `flake.nix`:
       in {
         devShell = pkgs.mkShell {
           buildInputs =
-            [ pythonEnv pkgs.python3Packages.pip pkgs.gtk2 pkgs.ffmpeg ];
+            [ pythonEnv pkgs.python311Packages.pip pkgs.gtk2 pkgs.ffmpeg ];
 
           shellHook = ''
-            if [ ! -d ./.venv ]; then
-              python3 -m venv .venv
-            fi
-            source .venv/bin/activate
-            pip install pre-commit
-            pre-commit autoupdate
             echo "Welcome to the Python development environment."
           '';
         };
       });
 }
+
 ```
-```
-Finished processing files...
-Segmentation fault (core dumped)
-```
-If I update the `nixpkgs.url` to `23.11` I get the following error:
-```
-error: builder for '/nix/store/crqckibld9wkq7lfmvqz7gykd1aqwxfb-python3.11-nbformat-5.7.0.drv' failed with exit code 2;
-       last 10 log lines:
-       > ERROR tests/v4/nbexamples.py - DeprecationWarning: Importing ErrorTree directly from the jsonschema packag...
-       > ERROR tests/v4/test_convert.py - DeprecationWarning: Importing ErrorTree directly from the jsonschema packag...
-       > ERROR tests/v4/test_convert.py - DeprecationWarning: Importing ErrorTree directly from the jsonschema packag...
-       > ERROR tests/v4/test_json.py - DeprecationWarning: Importing ErrorTree directly from the jsonschema packag...
-       > ERROR tests/v4/test_json.py - DeprecationWarning: Importing ErrorTree directly from the jsonschema packag...
-       > ERROR tests/v4/test_validate.py - DeprecationWarning: Importing ErrorTree directly from the jsonschema packag...
-       > ERROR tests/v4/test_validate.py - DeprecationWarning: Importing ErrorTree directly from the jsonschema packag...
-       > !!!!!!!!!!!!!!!!!!! Interrupted: 20 errors during collection !!!!!!!!!!!!!!!!!!!
-       > ============================== 20 errors in 3.65s ==============================
-       > /nix/store/wr08yanv2bjrphhi5aai12hf2qz5kvic-stdenv-linux/setup: line 1559: pop_var_context: head of shell_variables not a function context
-       For full logs, run 'nix log /nix/store/crqckibld9wkq7lfmvqz7gykd1aqwxfb-python3.11-nbformat-5.7.0.drv'.
-```
-I am a nixos newbie and would gladly accept any suggestions how to make it work. Thanks in advance :)
