@@ -1,27 +1,27 @@
 From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] macvim: 8.2.3455 -> 178
-Date: Sat, 02 Mar 2024 01:52:44 +0000
-Message-ID: <260094.rc1509813533@nixpkgs.nixlore.dev>
-In-Reply-To: <260094.rc1477141303@nixpkgs.nixlore.dev>
-References: <260094@nixpkgs.nixlore.dev> <260094.rc1477141303@nixpkgs.nixlore.dev>
+Date: Sat, 02 Mar 2024 01:54:13 +0000
+Message-ID: <260094.rc1509814117@nixpkgs.nixlore.dev>
+In-Reply-To: <260094.rc1477141327@nixpkgs.nixlore.dev>
+References: <260094@nixpkgs.nixlore.dev> <260094.rc1477141327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260094#discussion_r1509813533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260094#discussion_r1509814117
 X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/editors/vim/macvim.nix b/pkgs/applications/editors/vim/macvim.nix
-> @@ -6,14 +6,24 @@
+> @@ -28,13 +38,13 @@ in
 > [...]
->  }:
+> +  version = "r178";
 >  
-> +# Try to match MacVim's documented script interface compatibility
-> +let
-> +  # Perl 5.30 - closest we get is 5.36. 5.38 is currently failing
-> +  perl = perl536;
-> +  # Python3 3.9 or above - the binary release builds against 3.11 so we will too
-> +  python3 = python311;
+>    src = fetchFromGitHub {
+>      owner = "macvim-dev";
+>      repo = "macvim";
+> -    rev = "snapshot-172";
+> -    sha256 = "sha256-LLLQ/V1vyKTuSXzHW3SOlOejZD5AV16NthEdMoTnfko=";
+> +    rev = "release-178";
 
-At the time this PR was written, `python3` evaluated to `python310` instead. And `ruby` still evaluates to `ruby_3_1`. I'm open to changing this to just `python3` as MacVim documents compatibility with "Python3 3.9 or above", but the ruby support is documented as "Ruby 3.2" so we should match that.
+Are you proposing that this should use `finalAttrs` and programmatically change `r###` into `release-###`, so someone overriding the version to `r179` will automatically update the rev too? Or do you just not like that the `178` is duplicated? I'm partial to the idea that changing the version changes the rev too, but that requires defining what happens if someone overrides the version to something that doesn't match `r###`.
