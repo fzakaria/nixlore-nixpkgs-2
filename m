@@ -1,27 +1,15 @@
-From: "musjj" <musjj@users.noreply.github.com>
+From: "soywod" <soywod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] mozc: init at unstable-2024-02-09, fcitx5-mozc: 2.26.4220.102 -> unstable-2024-02-09
-Date: Tue, 27 Feb 2024 17:44:13 +0000
-Message-ID: <251706.rc1504696271@nixpkgs.nixlore.dev>
-In-Reply-To: <251706.rc1504423292@nixpkgs.nixlore.dev>
-References: <251706@nixpkgs.nixlore.dev> <251706.rc1504423292@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: himalaya v0.8.4 on darwin wants pkgs.darwin.Security
+Date: Sat, 02 Mar 2024 05:46:42 +0000
+Message-ID: <251656.closed.1709358402@nixpkgs.nixlore.dev>
+In-Reply-To: <251656@nixpkgs.nixlore.dev>
+References: <251656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251706#discussion_r1504696271
-X-GitHub-Login: musjj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251656
+X-GitHub-Login: soywod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-mozc.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-mozc.nix
-> @@ -1,128 +1,138 @@
-> [...]
-> +      ln -s org.fcitx.Fcitx5.fcitx-mozc-alpha-half.svg $out/share/icons/hicolor/scalable/apps/fcitx-mozc-alpha-half.svg
-> +      ln -s org.fcitx.Fcitx5.fcitx-mozc-direct.svg $out/share/icons/hicolor/scalable/apps/fcitx-mozc-direct.svg
-> +      ln -s org.fcitx.Fcitx5.fcitx-mozc-hiragana.svg $out/share/icons/hicolor/scalable/apps/fcitx-mozc-hiragana.svg
-> +      ln -s org.fcitx.Fcitx5.fcitx-mozc-katakana-full.svg $out/share/icons/hicolor/scalable/apps/fcitx-mozc-katakana-full.svg
-> +      ln -s org.fcitx.Fcitx5.fcitx-mozc-katakana-half.svg $out/share/icons/hicolor/scalable/apps/fcitx-mozc-katakana-half.svg
-> +      ln -s org.fcitx.Fcitx5.fcitx-mozc-dictionary.svg $out/share/icons/hicolor/scalable/apps/fcitx-mozc-dictionary.svg
-> +      ln -s org.fcitx.Fcitx5.fcitx-mozc-properties.svg $out/share/icons/hicolor/scalable/apps/fcitx-mozc-properties.svg
-> +      ln -s org.fcitx.Fcitx5.fcitx-mozc-tool.svg $out/share/icons/hicolor/scalable/apps/fcitx-mozc-tool.svg
-
-Done. It's now just a single concise loop!
+Closed.
