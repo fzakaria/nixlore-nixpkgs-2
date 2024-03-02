@@ -1,17 +1,15 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pinentry: remove multiple outputs
-Date: Sat, 02 Mar 2024 16:49:43 +0000
-Message-ID: <133542.r1912691345@nixpkgs.nixlore.dev>
+Date: Sat, 02 Mar 2024 17:53:55 +0000
+Message-ID: <133542.c1974864306@nixpkgs.nixlore.dev>
 In-Reply-To: <133542@nixpkgs.nixlore.dev>
 References: <133542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133542#pullrequestreview-1912691345
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133542#issuecomment-1974864306
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: arthsmn <arthsmn@users.noreply.github.com>
+I will steal this image!
