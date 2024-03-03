@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "raspher" <raspher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] CorsixTH
-Date: Wed, 29 Nov 2023 23:42:02 +0000
-Message-ID: <124286.closed.1701301322@nixpkgs.nixlore.dev>
-In-Reply-To: <124286@nixpkgs.nixlore.dev>
-References: <124286@nixpkgs.nixlore.dev>
+Subject: Re: Package request: BiglyBT, Vuze continuation
+Date: Sun, 03 Mar 2024 18:04:42 +0000
+Message-ID: <124253.c1975247153@nixpkgs.nixlore.dev>
+In-Reply-To: <124253@nixpkgs.nixlore.dev>
+References: <124253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124286
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124253#issuecomment-1975247153
+X-GitHub-Login: raspher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I've worked on it a little, got working package. There might be problems with autoupdate - shared plugins cannot self-update as they're builded into package. Auto-updating can be disabled in settings, which are saved per user in `~/.biglybt`
