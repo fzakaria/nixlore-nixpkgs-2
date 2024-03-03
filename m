@@ -1,23 +1,19 @@
-From: "jeff-hykin" <jeff-hykin@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] glibc: implement `LD_FALLBACK_PATH` environment variable
-Date: Sat, 02 Mar 2024 14:21:11 +0000
-Message-ID: <248547.c1974808492@nixpkgs.nixlore.dev>
+Date: Sun, 03 Mar 2024 16:53:57 +0000
+Message-ID: <248547.c1975228807@nixpkgs.nixlore.dev>
 In-Reply-To: <248547@nixpkgs.nixlore.dev>
 References: <248547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248547#issuecomment-1974808492
-X-GitHub-Login: jeff-hykin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248547#issuecomment-1975228807
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> One thing I'm currently still trying (on and off, due to lack of time) is wrapping the Python interpreter in something like:
-> 
-> ```shell
-> ${stdenv.cc.libc}/lib/ld-linux.so.2 --library-path "${nix-env}/lib" "${python}/bin/python" "$@"
-> ```
+> That is, wouldn't setting LD_FALLBACK_PATH cause binaries provided by the OS to load Nix libraries as well
 
-For venv, I've been globbing everything in `venv/lib/**/*.so` then running `patchelf --set-rpath ${stdenv.cc.libc} ${eachSoFile}` (along with unsetting library path). Its been shockingly effective, mostly because it seems way to aggressive and I didn't expect it to work at all, but its helped with ~4 very different projects now.
+Just checked how `apt-get` looks like on Debian 12: it doesn't have a DT_RUNPATH set, so it appears to look up its dependencies from the default directories `/usr/lib` & `/lib`. From my understanding, we'd indeed inject Nix provided libraries into processes that start a binary from the host distro which seems problematic in the non-NixOS case. Am I understanding this correctly?
 
-That said, I still hit a `libpng.so` issue last week from python pillow/PIL. So its not bullet proof, just seems to help with glibc.
+And I agree, that seems like an issue to me.
