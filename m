@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "FraYoshi" <FraYoshi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dpp: init at 10.0.26
-Date: Sat, 02 Mar 2024 16:35:32 +0000
-Message-ID: <259251.c1974845667@nixpkgs.nixlore.dev>
-In-Reply-To: <259251@nixpkgs.nixlore.dev>
-References: <259251@nixpkgs.nixlore.dev>
+Subject: Re: qpwgraph: UI missing top toolbar
+Date: Sun, 03 Mar 2024 23:46:37 +0000
+Message-ID: <259134.c1975402009@nixpkgs.nixlore.dev>
+In-Reply-To: <259134@nixpkgs.nixlore.dev>
+References: <259134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259251#issuecomment-1974845667
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259134#issuecomment-1975402009
+X-GitHub-Login: FraYoshi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3558
+I actually stopped using qpwgraph because of this 😅
+I think it should be somewhat notified the first time that shortcut is pressed, accidentally or not.. Found out totally randomly a month ago.. but forgot there was this issue opened.. Thanks @dsheeler for the ping!
+Yes, it was the shortcut also for me : )
