@@ -1,15 +1,15 @@
-From: "nalves599" <nalves599@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: module services/pixiecore: not working with firewall enabled
-Date: Sun, 18 Feb 2024 18:53:38 +0000
-Message-ID: <252116.closed.1708282418@nixpkgs.nixlore.dev>
-In-Reply-To: <252116@nixpkgs.nixlore.dev>
-References: <252116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/doc: add ctags support for NixOS options
+Date: Sun, 03 Mar 2024 21:04:22 +0000
+Message-ID: <252091.c1975325363@nixpkgs.nixlore.dev>
+In-Reply-To: <252091@nixpkgs.nixlore.dev>
+References: <252091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252116
-X-GitHub-Login: nalves599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252091#issuecomment-1975325363
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I'll review later today.
