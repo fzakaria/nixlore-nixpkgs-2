@@ -1,19 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lib/customization: propagate function arguments in callPackagesWith
-Date: Mon, 26 Feb 2024 17:40:25 +0000
-Message-ID: <177977.r1901601612@nixpkgs.nixlore.dev>
+Date: Sun, 03 Mar 2024 19:07:57 +0000
+Message-ID: <177977.merged.1709492877@nixpkgs.nixlore.dev>
 In-Reply-To: <177977@nixpkgs.nixlore.dev>
 References: <177977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177977#pullrequestreview-1901601612
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177977
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Also LGTM! Minor merge conflict to fix, but I can merge after that :)
-
-Reviewed-by: infinisil <infinisil@users.noreply.github.com>
+Merged into master as 961ddd92a18c9259dd041affacf1b42aadfeb46c.
