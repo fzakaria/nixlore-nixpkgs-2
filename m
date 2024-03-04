@@ -1,15 +1,27 @@
-From: "i-am-logger" <i-am-logger@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sleuthkit package is not building JNI libraries needed by clients like autopsy
-Date: Thu, 01 Feb 2024 21:15:01 +0000
-Message-ID: <138724.c1922257318@nixpkgs.nixlore.dev>
-In-Reply-To: <138724@nixpkgs.nixlore.dev>
-References: <138724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell: document branch-off procedure for maintainers
+Date: Mon, 04 Mar 2024 19:29:59 +0000
+Message-ID: <138831.rc1511691175@nixpkgs.nixlore.dev>
+In-Reply-To: <138831.patch.c5711820ad10@nixpkgs.nixlore.dev>
+References: <138831@nixpkgs.nixlore.dev> <138831.patch.c5711820ad10@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138724#issuecomment-1922257318
-X-GitHub-Login: i-am-logger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138831#discussion_r1511691175
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/juliosueiras-nix/nix-security
+> diff --git a/pkgs/development/haskell-modules/HACKING.md b/pkgs/development/haskell-modules/HACKING.md
+> @@ -274,6 +274,42 @@ version in NixOS for every individual package.  To do this you run
+> [...]
+> +revision of nixpkgs `master` is recommended.
+> +
+> +The following is a list of things to do and/or consider at branch-off:
+> +
+> +* On `master` and the release branch, update the `NEXT_NIXOS_RELEASE`
+> +  variable in `maintainers/scripts/haskell/regenerate-hackage-packages.sh`:
+> +  This value should always be the same as what the `.version` file at the
+> +  repository root of the `master` branch contains.
+
+This variable doesn't exist in that file anymore.
