@@ -1,23 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nginx: acme-related improvements migrated from sources linked in PR description.
-Date: Fri, 12 Jan 2024 19:04:39 +0000
-Message-ID: <196939.rc1450823749@nixpkgs.nixlore.dev>
-In-Reply-To: <196939.rc1317971484@nixpkgs.nixlore.dev>
-References: <196939@nixpkgs.nixlore.dev> <196939.rc1317971484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] decode-spam-headers: init at 2022-09-22-unreleased
+Date: Mon, 04 Mar 2024 19:10:30 +0000
+Message-ID: <196595.merged.1709579430@nixpkgs.nixlore.dev>
+In-Reply-To: <196595@nixpkgs.nixlore.dev>
+References: <196595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196939#discussion_r1450823749
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196595
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-> @@ -275,16 +275,23 @@ let
->          redirectListen = filter (x: !x.ssl) defaultListen;
->  
->          acmeLocation = optionalString (vhost.enableACME || vhost.useACMEHost != null) ''
-> +          # Hide /acme-challenge subdirectory and return 404 on all requests.
-> +          # It is somewhat more secure than letting Nginx return 403.
-
-Great, thank you!
+Merged into master as 0d146068c8a988b132bb408dddc0aa5ef8d56183.
