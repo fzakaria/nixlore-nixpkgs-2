@@ -1,17 +1,17 @@
-From: "danielbarter" <danielbarter@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: ostree-aarch64-unknown-linux-gnu-2023.2
-Date: Mon, 04 Mar 2024 18:13:29 +0000
-Message-ID: <249177.c1977181979@nixpkgs.nixlore.dev>
-In-Reply-To: <249177@nixpkgs.nixlore.dev>
-References: <249177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ssh-tpm-agent: init at 0.3.1
+Date: Mon, 04 Mar 2024 18:20:44 +0000
+Message-ID: <249404.c1977193346@nixpkgs.nixlore.dev>
+In-Reply-To: <249404@nixpkgs.nixlore.dev>
+References: <249404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249177#issuecomment-1977181979
-X-GitHub-Login: danielbarter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249404#issuecomment-1977193346
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@skyrgobbler: PR which fixes issue https://github.com/NixOS/nixpkgs/pull/293303.
+@RaitoBezarius Hi! A certain fox noticed that you had some options for ssh-tpm-agent in your config. I'm thinking to set up NixOS options for this as well - likely in a later PR. Would you be interested in reviewing?
 
-Actually, issue is already just fixed on nixpkgs master. PR is just a version bump and removing stale patches now.
+https://github.com/RaitoBezarius/nixos-home/blob/master/ssh/tpm-agent.nix
