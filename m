@@ -1,12 +1,12 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] glibc: implement `LD_FALLBACK_PATH` environment variable
-Date: Mon, 04 Mar 2024 19:27:06 +0000
-Message-ID: <248547.rc1511688141@nixpkgs.nixlore.dev>
-In-Reply-To: <248547.patch.5fe338f4f4bf@nixpkgs.nixlore.dev>
-References: <248547@nixpkgs.nixlore.dev> <248547.patch.5fe338f4f4bf@nixpkgs.nixlore.dev>
+Date: Mon, 04 Mar 2024 19:34:04 +0000
+Message-ID: <248547.rc1511695971@nixpkgs.nixlore.dev>
+In-Reply-To: <248547.rc1511688141@nixpkgs.nixlore.dev>
+References: <248547@nixpkgs.nixlore.dev> <248547.rc1511688141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248547#discussion_r1511688141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248547#discussion_r1511695971
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,7 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  implementations. (Though, specifically for libGL there are better solutions
 > +  for per-screen routing of OpenGL calls.)
 
-> And the other issue ("change a set of system libraries for a set of
-programs without changing the system default") doesn't seem applicable in the context of NixOS where DT_RUNPATH is used in build products which takes precedence over LD_FALLBACK_PATH. Or am I missing something here? @Ma27 
+As I mentioned above, my interpretation of the pair `(LD_LIBRARY_PATH, LD_FALLBACK_PATH)` is that one is used to override services, and the other to register missing services.
 
-I think this is just a slightly misleading wording. The comment specifically enumerates various impurely-linked drivers, so I presume that is what was meant by "system libraries"
+In case of these "drivers" we clearly want the latter, which clearly isn't currently supported upstream.
