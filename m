@@ -1,17 +1,131 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "raspher" <raspher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/gitea: fix commit signing (`gpg`) core dump, add nixos test
-Date: Wed, 14 Feb 2024 17:37:55 +0000
-Message-ID: <219073.c1944299211@nixpkgs.nixlore.dev>
-In-Reply-To: <219073@nixpkgs.nixlore.dev>
-References: <219073@nixpkgs.nixlore.dev>
+Subject: Re: Eternal Lands
+Date: Mon, 04 Mar 2024 19:15:51 +0000
+Message-ID: <219441.c1977285561@nixpkgs.nixlore.dev>
+In-Reply-To: <219441@nixpkgs.nixlore.dev>
+References: <219441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219073#issuecomment-1944299211
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219441#issuecomment-1977285561
+X-GitHub-Login: raspher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I've got something like this
 
-https://discourse.nixos.org/t/pre-rfc-systemd-hardening/39772/7
+```nix
+{ lib
+, fetchzip
+, stdenv
+, fetchurl
+, cmake
+, openal
+, pkg-config
+, SDL2
+, SDL2_ttf
+, SDL2_image
+, SDL2_net
+, libvorbis
+, zlib
+, libGLU
+, libpng
+, libxml2
+, libXrandr
+, openssl
+, nlohmann_json
+, tree
+, doxygen
+, fetchpatch
+, gzip
+, dos2unix
+, cal3d
+  # wrap
+, makeBinaryWrapper
+, pciutils
+, glxinfo
+}:
+
+let
+  version = "1.9.6.1";
+  src = fetchurl {
+    url = "https://github.com/raduprv/Eternal-Lands/archive/refs/tags/${version}.tar.gz";
+    hash = "sha256-SAD2dJ7C76vuz8BqJK1NSpaZjP6dka2cQRdGACew+8E=";
+  };
+  data = fetchzip {
+    url = "https://github.com/raduprv/Eternal-Lands/releases/download/${version}/eternallands-data_${version}.zip";
+    hash = "sha256-ovSmrdUzUqvEUYLwefg+YJsrP/VF5WSzlf47gHcef+k=";
+  };
+in
+stdenv.mkDerivation rec {
+  inherit version src;
+  pname = "eternallands";
+  meta = {
+    homepage = "http://www.eternal-lands.com";
+    description = "A free 3D MMORPG game with thousands of on-line players";
+    license = lib.licenses.free;
+    platforms = lib.platforms.linux;
+    maintainers = with lib.maintainers; [ ]; #todo: add myself
+  };
+
+  buildInputs = [
+    cal3d
+    SDL2
+    SDL2_ttf
+    SDL2_image
+    SDL2_net
+    libvorbis
+    openal
+    zlib
+    libGLU
+    libpng
+    libxml2
+    libXrandr
+    openssl
+    nlohmann_json
+    tree
+  ];
+
+  installPhase = ''
+    runHook preInstall
+
+    install -D -m755 el.linux.bin $out/share/games/eternallands/el.linux.bin
+    install -D -m755 ../pkgfiles/${pname} "$out/bin/${pname}"
+    install -D -m644 ../pkgfiles/${pname}.6 "$out/share/man/man6/${pname}.6"
+    install -D -m644 ../pkgfiles/el.linux.bin.6 "$out/share/man/man6/el.linux.bin.6"
+    install -D -m644 ../pkgfiles/${pname}.png "$out/share/pixmaps/${pname}.png"
+    install -D -m644 ../pkgfiles/${pname}.xpm "$out/share/pixmaps/${pname}.xpm"
+    install -D -m644 ../pkgfiles/${pname}.desktop "$out/share/applications/${pname}.desktop"
+    install -D -m644 ../eternal_lands_license.txt "$out/share/licenses/${pname}/eternal_lands_license.txt"
+
+    cp -r ${data}/* $out/share/games/eternallands/
+
+    runHook postInstall
+  '';
+
+  postInstall = ''
+    # fix eternallands wrapper script
+    ls -lha
+    sed -i "s|/usr/games/|$out/share/games/eternallands/|g" $out/bin/eternallands
+    sed -i "s|/usr/share/games/EternalLands/|$out/share/games/eternallands/|g" $out/bin/eternallands
+    sed -i "s|\\\/usr\\\/share\\\/games\\\/EternalLands/|\\\/$out\\\/share\\\/games\\\/eternallands/|g" $out/bin/eternallands
+    sed -i "s|/bin/el.linux.bin|$out/share/games/eternallands/el.linux.bin|g" $out/bin/eternallands
+
+    # fix configuration data dir
+    sed -i "s|c:\\\Program Files\\\Eternal Lands\\\|$out/share/games/eternallands/|g" $out/share/games/eternallands/el.ini
+  '';
+
+  postFixup = ''
+    wrapProgram $out/bin/eternallands \
+      --prefix PATH : ${lib.makeBinPath [ pciutils glxinfo ]} \
+  '';
+
+  nativeBuildInputs = [
+    cmake
+    pkg-config
+    makeBinaryWrapper
+  ];
+}
+```
+
+It builds, but it fails to load game data files, idk what's causing it. This ^ might be a little mess but at least dependencies are included. `result/bin/eternallands official` tries to launch the game. One might add `dialog` `kdialog` or `gnome.zenity` to runtime dependencies as it can be used to launch graphical dialog which asks which server we want to use. Good luck and have fun 🙂
