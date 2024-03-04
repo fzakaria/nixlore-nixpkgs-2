@@ -1,15 +1,22 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dirbuster: init at 1.0-RC1
-Date: Mon, 04 Mar 2024 07:47:43 +0000
-Message-ID: <184779.r1913560960@nixpkgs.nixlore.dev>
-In-Reply-To: <184779@nixpkgs.nixlore.dev>
-References: <184779@nixpkgs.nixlore.dev>
+Date: Mon, 04 Mar 2024 07:52:44 +0000
+Message-ID: <184779.rc1510713111@nixpkgs.nixlore.dev>
+In-Reply-To: <184779.rc1510707610@nixpkgs.nixlore.dev>
+References: <184779@nixpkgs.nixlore.dev> <184779.rc1510707610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184779#pullrequestreview-1913560960
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184779#discussion_r1510713111
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/di/dirbuster/package.nix b/pkgs/by-name/di/dirbuster/package.nix
+> @@ -0,0 +1,74 @@
+> +{ lib
+> +, stdenvNoCC
+> +, fetchurl
+> +, makeWrapper
+
+`makeBinaryWrapper` results in the process not starting 🤔
