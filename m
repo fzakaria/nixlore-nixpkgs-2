@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "AndrewKvalheim" <AndrewKvalheim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpgfrontend: init at 2.1.1
-Date: Mon, 04 Mar 2024 03:48:12 +0000
-Message-ID: <259832.c1975647471@nixpkgs.nixlore.dev>
-In-Reply-To: <259832@nixpkgs.nixlore.dev>
-References: <259832@nixpkgs.nixlore.dev>
+Subject: Re: Visual studio code (vscode) only show a blank window after a recent update
+Date: Mon, 04 Mar 2024 19:15:32 +0000
+Message-ID: <259929.c1977285101@nixpkgs.nixlore.dev>
+In-Reply-To: <259929@nixpkgs.nixlore.dev>
+References: <259929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259832#issuecomment-1975647471
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259929#issuecomment-1977285101
+X-GitHub-Login: AndrewKvalheim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes https://github.com/NixOS/nixpkgs/issues/292797
+Same issue as #241337?
