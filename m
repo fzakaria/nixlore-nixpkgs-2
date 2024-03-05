@@ -1,17 +1,17 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/inadyn: init
-Date: Tue, 05 Mar 2024 21:31:40 +0000
-Message-ID: <260962.r1918172974@nixpkgs.nixlore.dev>
+Date: Tue, 05 Mar 2024 21:33:39 +0000
+Message-ID: <260962.c1979673222@nixpkgs.nixlore.dev>
 In-Reply-To: <260962@nixpkgs.nixlore.dev>
 References: <260962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260962#pullrequestreview-1918172974
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260962#issuecomment-1979673222
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: Stunkymonkey <Stunkymonkey@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3583
