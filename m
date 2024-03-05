@@ -1,15 +1,27 @@
-From: "binarious" <binarious@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: jaspersoft-studio
-Date: Tue, 05 Mar 2024 13:48:25 +0000
-Message-ID: <258807.c1978814267@nixpkgs.nixlore.dev>
-In-Reply-To: <258807@nixpkgs.nixlore.dev>
-References: <258807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libhttpserver: init at 0.19.0
+Date: Tue, 05 Mar 2024 20:19:36 +0000
+Message-ID: <258998.rc1513453300@nixpkgs.nixlore.dev>
+In-Reply-To: <258998.patch.fd0ad1ecca0b@nixpkgs.nixlore.dev>
+References: <258998@nixpkgs.nixlore.dev> <258998.patch.fd0ad1ecca0b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258807#issuecomment-1978814267
-X-GitHub-Login: binarious
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258998#discussion_r1513453300
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe this also helps: `PKGBUILD` from the AUR: https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=jaspersoftstudio
+> diff --git a/pkgs/by-name/li/libhttpserver/package.nix b/pkgs/by-name/li/libhttpserver/package.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +  '';
+> +
+> +  configurePhase = ''
+> +    runHook preConfigure
+> +    ./bootstrap
+> +    ./configure --prefix=$out --enable-same-directory-build
+> +    runHook postConfigure
+> +  '';
+
+boostrap should be called in preConfigure and the flags should be moved to configureFlags and I think --prefix is already supplied
