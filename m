@@ -1,13 +1,13 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/steam: support adding additional compatibility packages
-Date: Sat, 24 Feb 2024 07:10:30 +0000
-Message-ID: <189398.rc1501360989@nixpkgs.nixlore.dev>
+Date: Tue, 05 Mar 2024 19:11:46 +0000
+Message-ID: <189398.rc1513366894@nixpkgs.nixlore.dev>
 In-Reply-To: <189398.rc1437993188@nixpkgs.nixlore.dev>
 References: <189398@nixpkgs.nixlore.dev> <189398.rc1437993188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189398#discussion_r1501360989
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189398#discussion_r1513366894
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    };
 > +
 
-If @romatthe does not intend on continuing this PR, feel free to create your own.
+i did create https://github.com/NixOS/nixpkgs/pull/293564  as a replacement to  this.
