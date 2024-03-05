@@ -1,15 +1,35 @@
-From: "dsheeler" <dsheeler@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qpwgraph: UI missing top toolbar
-Date: Mon, 04 Mar 2024 01:14:00 +0000
-Message-ID: <259134.c1975481858@nixpkgs.nixlore.dev>
-In-Reply-To: <259134@nixpkgs.nixlore.dev>
-References: <259134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dpp: init at 10.0.26
+Date: Tue, 05 Mar 2024 20:23:00 +0000
+Message-ID: <259251.rc1513459821@nixpkgs.nixlore.dev>
+In-Reply-To: <259251.patch.158ca8c4c879@nixpkgs.nixlore.dev>
+References: <259251@nixpkgs.nixlore.dev> <259251.patch.158ca8c4c879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259134#issuecomment-1975481858
-X-GitHub-Login: dsheeler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259251#discussion_r1513459821
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was googling for a fix for my hidden menu when I found this issue. I figured it out only after somehow looking at documentation for qjackctl or some other program by the same developer. Same developer, same shortcut.  I forget if it was my brilliant thinking or google that led me to the manual 🤣
+> diff --git a/pkgs/by-name/dp/dpp/package.nix b/pkgs/by-name/dp/dpp/package.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "DPP";
+> +  version = "10.0.26";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "brainboxdotcc";
+> +    repo = pname;
+
+```suggestion
+  pname = "dpp";
+  version = "10.0.26";
+
+  src = fetchFromGitHub {
+    owner = "brainboxdotcc";
+    repo = "DPP";
+```
+the attr and pname should ideally match
