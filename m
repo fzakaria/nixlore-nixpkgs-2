@@ -1,17 +1,199 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/inadyn: init
-Date: Tue, 05 Mar 2024 21:33:39 +0000
-Message-ID: <260962.c1979673222@nixpkgs.nixlore.dev>
-In-Reply-To: <260962@nixpkgs.nixlore.dev>
-References: <260962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liberfa: 2.0.0 -> 2.0.1
+Date: Wed, 06 Mar 2024 13:39:56 +0000
+Message-ID: <260937.c1980898851@nixpkgs.nixlore.dev>
+In-Reply-To: <260937@nixpkgs.nixlore.dev>
+References: <260937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260962#issuecomment-1979673222
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260937#issuecomment-1980898851
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Result of `nixpkgs-review pr 260937` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3583
+  18 packages marked as broken and skipped:
+
+- python311Packages.asdf
+- python311Packages.asdf.dist
+- python311Packages.caffeWithCuda
+- python311Packages.caffeWithCuda.bin
+- python311Packages.dm-sonnet
+- python311Packages.dm-sonnet.dist
+- python311Packages.stytra
+- python311Packages.stytra.dist
+- python311Packages.sunpy
+- python311Packages.sunpy.dist
+- python311Packages.tensorflow-datasets
+- python311Packages.tensorflow-datasets.dist
+- python312Packages.asdf
+- python312Packages.asdf.dist
+- python312Packages.astroquery
+- python312Packages.astroquery.dist
+- python312Packages.pyvo
+- python312Packages.pyvo.dist
+
+  44 packages failed to build:
+
+- napari (python311Packages.napari)
+- napari.dist (python311Packages.napari.dist)
+- python311Packages.aplpy
+- python311Packages.aplpy.dist
+- python311Packages.dalle-mini
+- python311Packages.dalle-mini.dist
+- python311Packages.dask-image
+- python311Packages.dask-image.dist
+- python311Packages.drms
+- python311Packages.drms.dist
+- python311Packages.fastai
+- python311Packages.fastai.dist
+- python311Packages.glueviz
+- python311Packages.glueviz.dist
+- python311Packages.k-diffusion
+- python311Packages.k-diffusion.dist
+- python311Packages.pvextractor
+- python311Packages.pvextractor.dist
+- python311Packages.skrl
+- python311Packages.skrl.dist
+- python311Packages.spacy
+- python311Packages.spacy-loggers
+- python311Packages.spacy-loggers.dist
+- python311Packages.spacy-lookups-data
+- python311Packages.spacy-lookups-data.dist
+- python311Packages.spacy-transformers
+- python311Packages.spacy-transformers.dist
+- python311Packages.spacy.dist
+- python311Packages.spectral-cube
+- python311Packages.spectral-cube.dist
+- python311Packages.textacy
+- python311Packages.textacy.dist
+- python311Packages.textnets
+- python311Packages.textnets.dist
+- python311Packages.torchrl
+- python311Packages.torchrl.dist
+- python311Packages.wandb
+- python311Packages.wandb.dist
+- python312Packages.casa-formats-io
+- python312Packages.casa-formats-io.dist
+- python312Packages.drms
+- python312Packages.drms.dist
+- tts
+- tts.dist
+
+  113 packages built:
+
+- deface
+- deface.dist
+- easyocr (python311Packages.easyocr)
+- easyocr.dist (python311Packages.easyocr.dist)
+- home-assistant-component-tests.dremel_3d_printer
+- home-assistant-component-tests.environment_canada
+- hydrus
+- hydrus.doc
+- intensity-normalization (python311Packages.intensity-normalization)
+- intensity-normalization.dist (python311Packages.intensity-normalization.dist)
+- liberfa
+- ome_zarr (python311Packages.ome-zarr)
+- ome_zarr.dist (python311Packages.ome-zarr.dist)
+- python311Packages.albumentations
+- python311Packages.albumentations.dist
+- python311Packages.astropy
+- python311Packages.astropy-healpix
+- python311Packages.astropy-healpix.dist
+- python311Packages.astropy.dist
+- python311Packages.astroquery
+- python311Packages.astroquery.dist
+- python311Packages.batchgenerators
+- python311Packages.batchgenerators.dist
+- python311Packages.bsuite
+- python311Packages.bsuite.dist
+- python311Packages.caffe
+- python311Packages.caffe.bin
+- python311Packages.casa-formats-io
+- python311Packages.casa-formats-io.dist
+- python311Packages.dremel3dpy
+- python311Packages.dremel3dpy.dist
+- python311Packages.env-canada
+- python311Packages.env-canada.dist
+- python311Packages.glymur
+- python311Packages.glymur.dist
+- python311Packages.gradio
+- python311Packages.gradio.dist
+- python311Packages.gymnasium
+- python311Packages.gymnasium.dist
+- python311Packages.handout
+- python311Packages.handout.dist
+- python311Packages.hickle
+- python311Packages.hickle.dist
+- python311Packages.imagecorruptions
+- python311Packages.imagecorruptions.dist
+- python311Packages.imageio
+- python311Packages.imageio.dist
+- python311Packages.insightface
+- python311Packages.insightface.dist
+- python311Packages.lime
+- python311Packages.lime.dist
+- python311Packages.moviepy
+- python311Packages.moviepy.dist
+- python311Packages.mung
+- python311Packages.mung.dist
+- python311Packages.muscima
+- python311Packages.muscima.dist
+- python311Packages.napari-console
+- python311Packages.napari-console.dist
+- python311Packages.napari-svg
+- python311Packages.napari-svg.dist
+- python311Packages.niworkflows
+- python311Packages.niworkflows.dist
+- python311Packages.omrdatasettools
+- python311Packages.omrdatasettools.dist
+- python311Packages.open-clip-torch
+- python311Packages.open-clip-torch.dist
+- python311Packages.pims
+- python311Packages.pims.dist
+- python311Packages.psd-tools
+- python311Packages.psd-tools.dist
+- python311Packages.pyavm
+- python311Packages.pyavm.dist
+- python311Packages.pyerfa
+- python311Packages.pyerfa.dist
+- python311Packages.pyregion
+- python311Packages.pyregion.dist
+- python311Packages.pyrender
+- python311Packages.pyrender.dist
+- python311Packages.pyvista
+- python311Packages.pyvista.dist
+- python311Packages.pyvo
+- python311Packages.pyvo.dist
+- python311Packages.radio-beam
+- python311Packages.radio-beam.dist
+- python311Packages.reproject
+- python311Packages.reproject.dist
+- python311Packages.scikit-image
+- python311Packages.scikit-image.dist
+- python311Packages.sfepy
+- python311Packages.sfepy.dist
+- python311Packages.slicedimage
+- python311Packages.slicedimage.dist
+- python311Packages.test-tube
+- python311Packages.test-tube.dist
+- python311Packages.webdataset
+- python311Packages.webdataset.dist
+- python312Packages.astropy
+- python312Packages.astropy-healpix
+- python312Packages.astropy-healpix.dist
+- python312Packages.astropy.dist
+- python312Packages.pyavm
+- python312Packages.pyavm.dist
+- python312Packages.pyerfa
+- python312Packages.pyerfa.dist
+- python312Packages.pyregion
+- python312Packages.pyregion.dist
+- rclip
+- rclip.dist
+- tartube
+- tartube-yt-dlp
+- tartube-yt-dlp.dist
+- tartube.dist
