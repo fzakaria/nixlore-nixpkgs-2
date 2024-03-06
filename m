@@ -1,16 +1,15 @@
-From: "Mynacol" <Mynacol@users.noreply.github.com>
+From: "spy4x" <spy4x@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rss-bridge: add config option
-Date: Sat, 02 Mar 2024 22:00:00 +0000
-Message-ID: <223148.c1974919754@nixpkgs.nixlore.dev>
-In-Reply-To: <223148@nixpkgs.nixlore.dev>
-References: <223148@nixpkgs.nixlore.dev>
+Subject: Re: Unable to use the GitHub Copilot plugin in Rider
+Date: Wed, 06 Mar 2024 04:24:12 +0000
+Message-ID: <223399.c1980064960@nixpkgs.nixlore.dev>
+In-Reply-To: <223399@nixpkgs.nixlore.dev>
+References: <223399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223148#issuecomment-1974919754
-X-GitHub-Login: Mynacol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223399#issuecomment-1980064960
+X-GitHub-Login: spy4x
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @SuperSandro2000! I rebased all the commits to four quite meaningful ones. The filecache path commit could be additionally squashed.
-Please test thoroughly as well to ensure compatibility with existing and new configs 💙
+Same bug in WebStorm.
