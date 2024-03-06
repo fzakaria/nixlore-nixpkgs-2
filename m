@@ -1,21 +1,19 @@
-From: "nicolas-goudry" <nicolas-goudry@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quiet: init at 2.3.2
-Date: Fri, 01 Mar 2024 15:24:10 +0000
-Message-ID: <254839.r1911413787@nixpkgs.nixlore.dev>
-In-Reply-To: <254839@nixpkgs.nixlore.dev>
-References: <254839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/types: init taggedSubmodule
+Date: Wed, 06 Mar 2024 18:20:00 +0000
+Message-ID: <254790.c1981517766@nixpkgs.nixlore.dev>
+In-Reply-To: <254790@nixpkgs.nixlore.dev>
+References: <254790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254839#pullrequestreview-1911413787
-X-GitHub-Login: nicolas-goudry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254790#issuecomment-1981517766
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> The problem is the intersection of tagged enum types with RFC42 -- when we're exposing an application's config structure directly rather than wrapping it with our own thing, we need to be able to type config without deciding its shape ourselves.
 
-LGTM.
+That's the first time I hear that; this PR just uses disko as a motivating example which could also work with https://github.com/NixOS/nixpkgs/pull/284551.
 
-I however think it would be better to avoid using `appimageTools` and prefer building from source since they are publicly available.
-
-Reviewed-by: nicolas-goudry <nicolas-goudry@users.noreply.github.com>
+Can I see a RFC42 `settings` option where such a `taggedSubmodule` type would be appropriate?
