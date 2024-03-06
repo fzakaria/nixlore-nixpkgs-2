@@ -1,17 +1,22 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ketgg" <ketgg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing documentation for boot.initrd.extraUtilsCommands
-Date: Sat, 02 Mar 2024 16:57:31 +0000
-Message-ID: <107641.c1974850767@nixpkgs.nixlore.dev>
-In-Reply-To: <107641@nixpkgs.nixlore.dev>
-References: <107641@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Qt 6
+Date: Wed, 06 Mar 2024 15:50:46 +0000
+Message-ID: <108008.c1981185859@nixpkgs.nixlore.dev>
+In-Reply-To: <108008@nixpkgs.nixlore.dev>
+References: <108008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107641#issuecomment-1974850767
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108008#issuecomment-1981185859
+X-GitHub-Login: ketgg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+@MasterMind2k I was able to launch Qt online installer and install Qt creator using your FHS (had to add `zstd` in targetPkgs) but after I run the command `nix-shell shell.nix --argstr command qtcreator` I am getting this error :(
 
-https://discourse.nixos.org/t/how-to-enable-num-lock-for-the-disk-decryption-passphrase/40625/6
+```
+Could not load the Qt platform plugin "xcb" in "" even though it was found.
+This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
+
+Available platform plugins are: eglfs, linuxfb, minimal, minimalegl, offscreen, vkkhrdisplay, vnc, wayland-egl, wayland, xcb.
+```
