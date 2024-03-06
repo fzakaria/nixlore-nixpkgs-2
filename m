@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ifcopenshell: 210410 -> 220707
-Date: Mon, 22 Jan 2024 20:43:09 +0000
-Message-ID: <180993.closed.1705956189@nixpkgs.nixlore.dev>
-In-Reply-To: <180993@nixpkgs.nixlore.dev>
-References: <180993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixosTests.hardened: disable dhcpcd privsep
+Date: Wed, 06 Mar 2024 09:47:53 +0000
+Message-ID: <180747.c1980474650@nixpkgs.nixlore.dev>
+In-Reply-To: <180747@nixpkgs.nixlore.dev>
+References: <180747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180993
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180747#issuecomment-1980474650
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/graphenes-hardened-malloc-and-dhcpcd-preivsep/40886/1
