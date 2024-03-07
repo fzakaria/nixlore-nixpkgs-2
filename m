@@ -1,15 +1,17 @@
-From: "SaltyKitkat" <SaltyKitkat@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: autoUpgrade: kexec or ksplice
-Date: Wed, 28 Feb 2024 04:44:27 +0000
-Message-ID: <199000.c1968219856@nixpkgs.nixlore.dev>
-In-Reply-To: <199000@nixpkgs.nixlore.dev>
-References: <199000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] caliper: init add 2.8.0
+Date: Thu, 07 Mar 2024 21:30:24 +0000
+Message-ID: <198721.c1984535037@nixpkgs.nixlore.dev>
+In-Reply-To: <198721@nixpkgs.nixlore.dev>
+References: <198721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199000#issuecomment-1968219856
-X-GitHub-Login: SaltyKitkat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198721#issuecomment-1984535037
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe we can try make `system.autoUpgrade.allowReboot` support false, "reboot", and "kexec"?
+> The commit title should be `init *at* 2.8.0` and the review commits should be squashed.
+
+This was not fixed
