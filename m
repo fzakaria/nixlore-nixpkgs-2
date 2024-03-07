@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oracle: init at 19c
-Date: Tue, 23 Jan 2024 11:42:56 +0000
-Message-ID: <238996.closed.1706010176@nixpkgs.nixlore.dev>
-In-Reply-To: <238996@nixpkgs.nixlore.dev>
-References: <238996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] c2ffi: unstable-2021-06-15 -> unstable-2023-06-08
+Date: Thu, 07 Mar 2024 11:09:28 +0000
+Message-ID: <238560.c1983281756@nixpkgs.nixlore.dev>
+In-Reply-To: <238560@nixpkgs.nixlore.dev>
+References: <238560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238996
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238560#issuecomment-1983281756
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed by #288958.
