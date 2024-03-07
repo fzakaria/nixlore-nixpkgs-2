@@ -1,15 +1,15 @@
-From: "rprije" <rprije@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 1password op commandline no longer works since desktop app integration was introduced
-Date: Fri, 01 Mar 2024 05:53:33 +0000
-Message-ID: <258139.closed.1709272413@nixpkgs.nixlore.dev>
-In-Reply-To: <258139@nixpkgs.nixlore.dev>
-References: <258139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add network library with IPv4 conversion functions.
+Date: Thu, 07 Mar 2024 16:34:26 +0000
+Message-ID: <258250.c1983947587@nixpkgs.nixlore.dev>
+In-Reply-To: <258250@nixpkgs.nixlore.dev>
+References: <258250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258139
-X-GitHub-Login: rprije
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258250#issuecomment-1983947587
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@djacu any chance you are still working on this? :heart:
