@@ -1,15 +1,16 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ride: init at 4.5.4097
-Date: Sun, 03 Mar 2024 17:49:25 +0000
-Message-ID: <250627.c1975243198@nixpkgs.nixlore.dev>
-In-Reply-To: <250627@nixpkgs.nixlore.dev>
-References: <250627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] projectm: 3.1.12 -> 4.1.3
+Date: Thu, 07 Mar 2024 16:42:05 +0000
+Message-ID: <250969.c1983972099@nixpkgs.nixlore.dev>
+In-Reply-To: <250969@nixpkgs.nixlore.dev>
+References: <250969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250627#issuecomment-1975243198
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250969#issuecomment-1983972099
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, I marked it as broken for Darwin.
+Note: 4.1.0 released  
+https://github.com/projectM-visualizer/projectm/releases/tag/v4.1.0
