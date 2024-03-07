@@ -1,17 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] css-checker: init at 0.4.1
-Date: Thu, 29 Feb 2024 17:59:28 +0000
-Message-ID: <191191.r1909532790@nixpkgs.nixlore.dev>
-In-Reply-To: <191191@nixpkgs.nixlore.dev>
-References: <191191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] u-boot: ROCK64 RAM init improvements
+Date: Thu, 07 Mar 2024 11:51:41 +0000
+Message-ID: <191538.c1983348512@nixpkgs.nixlore.dev>
+In-Reply-To: <191538@nixpkgs.nixlore.dev>
+References: <191538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191191#pullrequestreview-1909532790
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191538#issuecomment-1983348512
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: sikmir <sikmir@users.noreply.github.com>
+https://discourse.nixos.org/t/installing-nixos-on-rock64-2024-experience/40954/1
