@@ -1,19 +1,21 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] Revive FreeBSD stdenv
-Date: Thu, 07 Mar 2024 16:33:57 +0000
-Message-ID: <254801.c1983945242@nixpkgs.nixlore.dev>
+Date: Thu, 07 Mar 2024 23:51:08 +0000
+Message-ID: <254801.c1984797306@nixpkgs.nixlore.dev>
 In-Reply-To: <254801@nixpkgs.nixlore.dev>
 References: <254801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254801#issuecomment-1983945242
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254801#issuecomment-1984797306
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> FreeBSD has excellent kernel ABI backward compatibility, a fact that seems to be obscured by decades of misinformation.
+> we don't have to maintain multiple systems
 
-I guess it doesn't help that BSDs share _some_ parts of the system construction practices, but are very different in the other parts. 
+If we have a switch in the nixpkgs `config`, we are also maintaining the same amount of complexity.
 
-https://wiki.freebsd.org/BinaryCompatibility indeed looks like it targets absolute userland interface stability, and achieves it to the level comparable of Linux…
+> has excellent kernel ABI backward compatibility
+
+But is it also forwards compatible? The system value would be used to schedule remote builds. If we use the same tuple for all versions it could happen that FreeBSD 14 binaries are executed on a machine that uses an older version of FreeBSD. Would that work in all cases?
