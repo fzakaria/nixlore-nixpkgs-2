@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] neo4j: resolve compgen dependency error
-Date: Sat, 18 Nov 2023 21:09:32 +0000
-Message-ID: <130857.closed.1700341772@nixpkgs.nixlore.dev>
-In-Reply-To: <130857@nixpkgs.nixlore.dev>
-References: <130857@nixpkgs.nixlore.dev>
+Subject: Re: Audio Support for Dell XPS 17 9700
+Date: Thu, 07 Mar 2024 12:37:59 +0000
+Message-ID: <130882.c1983422810@nixpkgs.nixlore.dev>
+In-Reply-To: <130882@nixpkgs.nixlore.dev>
+References: <130882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130857
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130882#issuecomment-1983422810
+X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@workflow did you finally solved your microphone issue? I have exactly the same issue (but what do you mean by analogue vs built-in microphone?). I asked some questions in https://discourse.nixos.org/t/dell-xps-13-9320-microphone-not-working/40932
