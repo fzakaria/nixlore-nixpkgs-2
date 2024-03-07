@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "aprilthepink" <aprilthepink@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clipper2: 1.2.2 -> 1.3.0
-Date: Sat, 24 Feb 2024 15:30:25 +0000
-Message-ID: <259490.merged.1708788625@nixpkgs.nixlore.dev>
-In-Reply-To: <259490@nixpkgs.nixlore.dev>
-References: <259490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailbase: init at 1.11.1
+Date: Thu, 07 Mar 2024 21:42:56 +0000
+Message-ID: <259482.c1984551609@nixpkgs.nixlore.dev>
+In-Reply-To: <259482@nixpkgs.nixlore.dev>
+References: <259482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259490
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259482#issuecomment-1984551609
+X-GitHub-Login: aprilthepink
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 67b9d63d8475fe9937f22acbf2fc413a6507b459.
+waiting for upstream to fix it
