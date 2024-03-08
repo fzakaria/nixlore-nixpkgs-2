@@ -1,17 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Tom-T" <Tom-T@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: aws-vault: missing xdg-open
-Date: Wed, 14 Feb 2024 12:10:13 +0000
-Message-ID: <121154.c1943647550@nixpkgs.nixlore.dev>
-In-Reply-To: <121154@nixpkgs.nixlore.dev>
-References: <121154@nixpkgs.nixlore.dev>
+Subject: Re: feature request: syncthing: add support for untrusted folders
+Date: Fri, 08 Mar 2024 05:55:50 +0000
+Message-ID: <121286.c1985083443@nixpkgs.nixlore.dev>
+In-Reply-To: <121286@nixpkgs.nixlore.dev>
+References: <121286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121154#issuecomment-1943647550
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121286#issuecomment-1985083443
+X-GitHub-Login: Tom-T
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix is already on the way. 
+@zarelit  Is that what you are using ? I'm trying something similar, but it isn't working. I'm not quite sure what to do. I've tried with and without the path, no joy.
+![image](https://github.com/NixOS/nixpkgs/assets/6027840/d3f6d62c-34ea-4548-b25b-db5129c659ce)
 
-Also please do not necro bump old, closed issues if the actual problem is a different one.
+For sops:
+```
+  sops.secrets.baks = {
+    owner = "tom";
+  };
+```
