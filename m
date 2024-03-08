@@ -1,17 +1,19 @@
-From: "raj-magesh" <raj-magesh@users.noreply.github.com>
+From: "endgame" <endgame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pulse Secure Connect VPN client (aka Ivanti Secure Access Client)
-Date: Wed, 06 Mar 2024 07:39:17 +0000
-Message-ID: <193434.c1980257839@nixpkgs.nixlore.dev>
-In-Reply-To: <193434@nixpkgs.nixlore.dev>
-References: <193434@nixpkgs.nixlore.dev>
+Subject: Re: provide sshd hardening profile/settings
+Date: Fri, 08 Mar 2024 06:09:35 +0000
+Message-ID: <193407.c1985095706@nixpkgs.nixlore.dev>
+In-Reply-To: <193407@nixpkgs.nixlore.dev>
+References: <193407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193434#issuecomment-1980257839
-X-GitHub-Login: raj-magesh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193407#issuecomment-1985095706
+X-GitHub-Login: endgame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You could try using this little Python package I wrote: https://codeberg.org/raj-magesh/pulse-cookie
+Some of the standard hardening recommendations will be a bit hard for nixos-out-of-the-box. One example: we can't default to `PermitRootLogin no` unless we have some non-root regular user configured. (An assertion could help here, but we can only do that if `mutableUsers=false;` , I suppose).
 
-It worked a few months ago but I realized I could SSH into my lab machines by ProxyJumping from our supercomputing cluster (Rockfish). If you're at Hopkins, let me know and I can describe an easier way without using the VPN.
+That said, maybe we can get some easy wins for cloud images, or on the headless profile? Might it be safe to set `services.openssh.settings.KbdInteractiveAuthentication = false;` as part of the headless profile? For cloud (at least for EC2, which is the cloud I know best), you have to try hard to get a machine without an SSH key configured; could we set `services.openssh.settings.PasswordAuthentication = false;` in `nixos/modules/virtualisation/amazon-image.nix`? (And possibly `openstack-config.nix` too?)
+
+Changes to how the cloud images work have shown up in NixOS release notes, so we could apply the new defaults only to 24.05 and later.
