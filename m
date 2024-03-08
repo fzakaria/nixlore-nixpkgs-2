@@ -1,19 +1,25 @@
-From: "koppor" <koppor@users.noreply.github.com>
+From: "aprilthepink" <aprilthepink@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pdfstudio: init at 2021.1.1
-Date: Mon, 29 Jan 2024 13:17:25 +0000
-Message-ID: <151287.c1914678731@nixpkgs.nixlore.dev>
-In-Reply-To: <151287@nixpkgs.nixlore.dev>
-References: <151287@nixpkgs.nixlore.dev>
+Subject: Re: Standardize "Mavenization" for all Gradle Builds
+Date: Fri, 08 Mar 2024 07:48:56 +0000
+Message-ID: <151524.c1985207742@nixpkgs.nixlore.dev>
+In-Reply-To: <151524@nixpkgs.nixlore.dev>
+References: <151524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151287#issuecomment-1914678731
-X-GitHub-Login: koppor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151524#issuecomment-1985207742
+X-GitHub-Login: aprilthepink
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For the googlers, find all package variants at https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=pdfstudio
+Hi, I also don't like the perl script, but I see the sense in build speedup of using something different than just bash, 
+here is a variation in awk I wrote: ```awk -F/ '{gsub(/[0-9a-f]{30,40}/, "", $0); gsub(/\./, "/", $1); printf "install -Dm444 %s $out/%s/%s/%s/%s\n", $0, $1, $2, $3, $NF}'```
 
-    nix-shell -p pdfstudio2023
+Test it with 
+```
+$ echo "com.squareup.okio/okio/1.13.0/a9283170b7305c8d92d25aff02a6ab7e45d06cbe/okio-1.13.0.jar" | \
+awk -F/ '{gsub(/[0-9a-f]{30,40}/, "", $0); gsub(/\./, "/", $1); printf "install -Dm444 %s $out/%s/%s/%s/%s\n", $0, $1, $2, $3, $NF}'
 
-gives you a shell with pdfstudio, where you can run `pdfstudio2023`.
+expected result: 
+install -Dm444 com/squareup/okio okio 1.13.0  okio-1.13.0.jar $out/com/squareup/okio/okio/1.13.0/okio-1.13.0.jar
+```
