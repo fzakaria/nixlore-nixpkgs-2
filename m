@@ -1,22 +1,24 @@
 From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Tracking Issue: Intel MIPI/IPU6 webcam-support
-Date: Fri, 08 Mar 2024 02:46:10 +0000
-Message-ID: <225743.c1984949657@nixpkgs.nixlore.dev>
+Date: Fri, 08 Mar 2024 02:54:13 +0000
+Message-ID: <225743.c1984955853@nixpkgs.nixlore.dev>
 In-Reply-To: <225743@nixpkgs.nixlore.dev>
 References: <225743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225743#issuecomment-1984949657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225743#issuecomment-1984955853
 X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# Reporting success with some changes
+Just, with the configuration that I just copy/pasted, I get two cameras (and some others, but they only appear in obs, so not so much an issue), the main Intel MIPI, but also a "Dummy video device":
 
-- Dell XPS 13 (9320)
-- Kernel 23.11, tested on kernel 6.1 and 6.6.19 and 6.1 b8697e57f10292a6165a20f03d2f42920dfaf973
-- Using https://gist.github.com/p-alik/6ed132ffad59de8fcbc4fb10b54d745e that is, basically:
+![image](https://github.com/NixOS/nixpkgs/assets/2164118/6e1fd894-3f12-40e0-88f3-25d0cfdc61da)
+
+Do you know how to get rid of it? The software takes by default the dummy one, which fails.
+
+EDIT: solution here https://discourse.nixos.org/t/how-to-hide-this-dummy-video-device/40985/4, giving now:
 ```
 { config, inputs, lib, pkgs, modulesPath, ... }:
 
@@ -46,7 +48,7 @@ in
 {
   # Load also non-free firmwares in the kernel
   hardware.enableRedistributableFirmware = lib.mkDefault true;
-
+  sound.enable = true; # This starts alsactl store, this is needed not to run alsactl init everytime we reboot (otherwise we do not have a working microphone)pipewire
   # for sake of ipu6-camera-bins
   nixpkgs.config.allowUnfree = true;
 
@@ -68,7 +70,7 @@ in
   ];
 
   hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
-
+  boot.extraModprobeConfig = "options v4l2loopback nr_devices=0";
   # Tracking Issue: Intel MIPI/IPU6 webcam-support
   # https://github.com/NixOS/nixpkgs/issues/225743#issuecomment-1849613797
   # Infrastructure Processing Unit
@@ -81,15 +83,29 @@ in
     ivsc-firmware
   ];
 
+  # These rules must be understood like a script executed sequentially for
+  # all devices. Instead of creating conditions, they use the old fashion
+  # goto mechanism to skip some rules tu apply using goto and label
+  # The first parts of each line is like a conditiong and the second part
+  # describes what to run in that case.
+  # To see the properties of a device, just run something like
+  # udevadm info -q all -a /dev/video9
+  services.udev.extraRules = ''
+    SUBSYSTEM!="video4linux", GOTO="hide_cam_end"
+    #ATTR{name}=="Intel MIPI Camera", GOTO="hide_cam_end"
+    ATTR{name}!="Dummy video device (0x0000)", GOTO="hide_cam_end"
+    ACTION=="add", RUN+="${pkgs.coreutils}/bin/mkdir -p /dev/not-for-user"
+    ACTION=="add", RUN+="${pkgs.coreutils}/bin/mv -f $env{DEVNAME} /dev/not-for-user/"
+    # Since we skip these rules for the mipi, we do not need to link it back to /dev
+    # ACTION=="add", ATTR{name}!="Intel MIPI Camera", RUN+="${pkgs.coreutils}/bin/ln -fs $name /dev/not-for-user/$env{ID_SERIAL}"
+
+    ACTION=="remove", RUN+="${pkgs.coreutils}/bin/rm -f /dev/not-for-user/$name"
+    ACTION=="remove", RUN+="${pkgs.coreutils}/bin/rm -f /dev/not-for-user/$env{ID_SERIAL}"
+
+    LABEL="hide_cam_end"
+  '';
+
   # environment.etc.camera.source = "${ipu6-camera-hal}/share/defaults/etc/camera";
+
 }
 ```
-
-Works with:
-- firefox
-- chrome
-- zoom-us
-- obs_studio
-
-Fails with:
-- cheese => This is a cheese bug reported upstream
