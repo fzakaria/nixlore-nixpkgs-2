@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bluemail install does not create desktop shortcut NixOS
-Date: Sun, 11 Feb 2024 10:32:25 +0000
-Message-ID: <252443.closed.1707647545@nixpkgs.nixlore.dev>
-In-Reply-To: <252443@nixpkgs.nixlore.dev>
-References: <252443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] portmod: 2.1.0 -> 2.6.2
+Date: Sat, 09 Mar 2024 23:35:28 +0000
+Message-ID: <252395.c1987010255@nixpkgs.nixlore.dev>
+In-Reply-To: <252395@nixpkgs.nixlore.dev>
+References: <252395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252443
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252395#issuecomment-1987010255
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Done in #251878.
