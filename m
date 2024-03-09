@@ -1,15 +1,15 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Superposition fails to launch
-Date: Tue, 27 Feb 2024 23:35:54 +0000
-Message-ID: <239767.closed.1709076954@nixpkgs.nixlore.dev>
-In-Reply-To: <239767@nixpkgs.nixlore.dev>
-References: <239767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: build with GCC 13 for loongarch64
+Date: Sat, 09 Mar 2024 22:16:48 +0000
+Message-ID: <239745.c1986994977@nixpkgs.nixlore.dev>
+In-Reply-To: <239745@nixpkgs.nixlore.dev>
+References: <239745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239767
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239745#issuecomment-1986994977
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I guess it's not necessary anymore.
