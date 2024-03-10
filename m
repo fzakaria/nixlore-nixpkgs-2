@@ -1,23 +1,15 @@
-From: "dsharp-pivotal" <dsharp-pivotal@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: VirtualBox Guest Additions screen resizing not working with VMSVGA since recent update
-Date: Fri, 08 Mar 2024 00:21:15 +0000
-Message-ID: <243671.c1984829565@nixpkgs.nixlore.dev>
-In-Reply-To: <243671@nixpkgs.nixlore.dev>
-References: <243671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gamja: init at 1.0.0-beta.8
+Date: Sun, 10 Mar 2024 12:57:37 +0000
+Message-ID: <243815.closed.1710075457@nixpkgs.nixlore.dev>
+In-Reply-To: <243815@nixpkgs.nixlore.dev>
+References: <243815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243671#issuecomment-1984829565
-X-GitHub-Login: dsharp-pivotal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243815
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW, I gave both your release-23.11 branch and #290122 a spin and they seem to work.
-
-I'm new to NixOS; this is how I figured out to test:
-`nixos-rebuild -I nixpkgs=https://github.com/FriedrichAltheide/nixpkgs/archive/refs/heads/release-23.11-virtualboxGuestAdditionsFixes.tar.gz switch`
-or:
-`nixos-rebuild -I nixpkgs=https://github.com/FriedrichAltheide/nixpkgs/archive/refs/heads/virtualbox-guest-additions-fixes.tar.gz switch`
-Not sure if there's a better or more targeted way to test.
-
-x86_64 Linux guest, Windows host. Virtualbox 7.0.14
+Closed without merging.
