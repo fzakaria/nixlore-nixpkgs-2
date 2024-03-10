@@ -1,17 +1,21 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking issue: remove overuses of `with lib;`
-Date: Sat, 09 Mar 2024 02:11:48 +0000
-Message-ID: <208242.c1986693879@nixpkgs.nixlore.dev>
-In-Reply-To: <208242@nixpkgs.nixlore.dev>
-References: <208242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.sphinxcontrib-tikz: remove hard-coding executable dep paths
+Date: Sun, 10 Mar 2024 18:02:15 +0000
+Message-ID: <208229.r1926615196@nixpkgs.nixlore.dev>
+In-Reply-To: <208229@nixpkgs.nixlore.dev>
+References: <208229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208242#issuecomment-1986693879
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208229#pullrequestreview-1926615196
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have a branch with all the top-level `with lib;` instances removed: https://github.com/philiptaron/nixpkgs/tree/remove-toplevel-with-lib
+Approved.
 
-The only question now is how to get it merged. I'm thinking PR by PR currently.
+Assuming upstream now inherits from PATH first, this looks good to me.
+
+At the cost of closure bloat, having us fallback on the old commands might be the best user experience.
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
