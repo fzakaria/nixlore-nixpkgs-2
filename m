@@ -1,17 +1,15 @@
-From: "tiagolobocastro" <tiagolobocastro@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] p3x-onenote: 2024.10.110 -> 2024.10.117
-Date: Tue, 27 Feb 2024 20:29:30 +0000
-Message-ID: <255942.r1904749366@nixpkgs.nixlore.dev>
-In-Reply-To: <255942@nixpkgs.nixlore.dev>
-References: <255942@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Librum
+Date: Sun, 10 Mar 2024 18:13:32 +0000
+Message-ID: <256018.closed.1710094412@nixpkgs.nixlore.dev>
+In-Reply-To: <256018@nixpkgs.nixlore.dev>
+References: <256018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255942#pullrequestreview-1904749366
-X-GitHub-Login: tiagolobocastro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256018
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: tiagolobocastro <tiagolobocastro@users.noreply.github.com>
+Closed.
