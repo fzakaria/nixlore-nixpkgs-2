@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Thiago-Assis-T" <Thiago-Assis-T@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libadwaita: enable `separateDebugInfo`
-Date: Sun, 10 Mar 2024 18:42:24 +0000
-Message-ID: <256538.merged.1710096144@nixpkgs.nixlore.dev>
-In-Reply-To: <256538@nixpkgs.nixlore.dev>
-References: <256538@nixpkgs.nixlore.dev>
+Subject: Re: Package request: SignalK (server)
+Date: Mon, 11 Mar 2024 16:26:36 +0000
+Message-ID: <256322.c1988855861@nixpkgs.nixlore.dev>
+In-Reply-To: <256322@nixpkgs.nixlore.dev>
+References: <256322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256538
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256322#issuecomment-1988855861
+X-GitHub-Login: Thiago-Assis-T
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 1f17d90284909800e8cd8ad24d646cb6b4f0f293.
+I would really like to have this as well!
