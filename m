@@ -1,27 +1,29 @@
 From: "illustris" <illustris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/druid: init module and package
-Date: Mon, 11 Mar 2024 18:49:32 +0000
-Message-ID: <219942.rc1520271713@nixpkgs.nixlore.dev>
-In-Reply-To: <219942.patch.4bfc173d8f33@nixpkgs.nixlore.dev>
-References: <219942@nixpkgs.nixlore.dev> <219942.patch.4bfc173d8f33@nixpkgs.nixlore.dev>
+Date: Mon, 11 Mar 2024 19:02:05 +0000
+Message-ID: <219942.rc1520286173@nixpkgs.nixlore.dev>
+In-Reply-To: <219942.patch.99438044e72b@nixpkgs.nixlore.dev>
+References: <219942@nixpkgs.nixlore.dev> <219942.patch.99438044e72b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219942#discussion_r1520271713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219942#discussion_r1520286173
 X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/cluster/druid/default.nix b/nixos/modules/services/cluster/druid/default.nix
-> @@ -0,0 +1,231 @@
+> diff --git a/pkgs/by-name/dr/druid/package.nix b/pkgs/by-name/dr/druid/package.nix
+> @@ -0,0 +1,71 @@
 > [...]
-> +      '';
-> +      example = {
-> +        "druid.plainTextPort" = "8082";
-> +        "druid.service" = "servicename";
-> +      };
-> +    };
-> +    jdk = mkPackageOptionMD pkgs "JDK" {
-> +      default = [ "jdk8_headless" ];
+> +  inherit (lib) concatStringsSep mapAttrsToList optionalString forEach;
+> +in
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "apache-druid";
+> +  version = "25.0.0";
+> +  src = fetchurl {
+> +    url = "https://dlcdn.apache.org/druid/${finalAttrs.version}/${finalAttrs.pname}-${finalAttrs.version}-bin.tar.gz";
+> +    sha256 = "sha256-oG7vBq+hXNVkVWjr/bu2/e9x3X4PV9XDoDROT3gJMU0=";
 
-Druid documentation suggests JDK 17: https://druid.apache.org/docs/latest/operations/java/
+```suggestion
+    hash = "sha256-oG7vBq+hXNVkVWjr/bu2/e9x3X4PV9XDoDROT3gJMU0=";
+```
