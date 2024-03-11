@@ -1,13 +1,13 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] trivial-builders: replace writeReferencesToFile with writeClosure
-Date: Sun, 10 Mar 2024 20:44:39 +0000
-Message-ID: <178717.rc1518978226@nixpkgs.nixlore.dev>
-In-Reply-To: <178717.patch.e9fd4389d2cc@nixpkgs.nixlore.dev>
-References: <178717@nixpkgs.nixlore.dev> <178717.patch.e9fd4389d2cc@nixpkgs.nixlore.dev>
+Date: Mon, 11 Mar 2024 10:49:44 +0000
+Message-ID: <178717.rc1519520762@nixpkgs.nixlore.dev>
+In-Reply-To: <178717.rc1518978226@nixpkgs.nixlore.dev>
+References: <178717@nixpkgs.nixlore.dev> <178717.rc1518978226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178717#discussion_r1518978226
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178717#discussion_r1519520762
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,9 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +    # remove the line containing the path to pathListFile
 > +    (writeReferencesToFile pathListFile).overrideAttrs (previousAttrs: {
 
-I've recently learned, that `exportReferencesGraph` offers a much cleaner interface when you use `__structuredAttrs = true`: https://github.com/NixOS/nixpkgs/blob/c2e4139f043eb5d1f0f679288ec965fe1c0688cf/pkgs/build-support/closure-info.nix#L16-L18 https://github.com/NixOS/nixpkgs/blob/c2e4139f043eb5d1f0f679288ec965fe1c0688cf/pkgs/build-support/closure-info.nix#L36-L38
-
-Admittedly, this is a very surface-level comment, but I think we need to answer the following questions prior to merging:
-
-1. Can we later rewrite `writeMultipleReferencesToFile` using the json interface for `exportReferencesGraph` while preserving the interface introduced in this PR?
-2. Does `writeMultupleReferencesToFile` not duplicate e.g. `closureInfo`?
+1. Probably. Having tests helps with that.
+2. This function is only about direct references, whereas closureInfo is about whole closures. I'm not familiar with @ShamrockLee's use case, but apparently the processed (reduced) output is useful. That said, a direct use may be more efficient, reducing the number of derivations (and substitution queries or derivation overheads) by one. It's somewhat harder to implement though.
