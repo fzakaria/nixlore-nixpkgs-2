@@ -1,15 +1,21 @@
-From: "tylerjl" <tylerjl@users.noreply.github.com>
+From: "JustAnotherCodemonkey" <JustAnotherCodemonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/grafana: update auto_assign_org_role valid values
-Date: Tue, 05 Mar 2024 21:34:32 +0000
-Message-ID: <201807.closed.1709674472@nixpkgs.nixlore.dev>
-In-Reply-To: <201807@nixpkgs.nixlore.dev>
-References: <201807@nixpkgs.nixlore.dev>
+Subject: Re: llvmPackages.clangUseLLVM cannot find libunwind.so
+Date: Mon, 11 Mar 2024 05:15:35 +0000
+Message-ID: <201591.c1987648871@nixpkgs.nixlore.dev>
+In-Reply-To: <201591@nixpkgs.nixlore.dev>
+References: <201591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201807
-X-GitHub-Login: tylerjl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201591#issuecomment-1987648871
+X-GitHub-Login: JustAnotherCodemonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+In spite of the PR, this is still an issue for me:
+```
+$ clang -fuse-ld=lld  test.c
+ld.lld: error: unable to find library -lunwind
+ld.lld: error: unable to find library -lunwind
+clang-16: error: linker command failed with exit code 1 (use -v to see invocation)
+```
