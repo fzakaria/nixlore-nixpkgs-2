@@ -1,13 +1,13 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] trivial-builders: replace writeReferencesToFile with writeClosure
-Date: Mon, 11 Mar 2024 12:30:40 +0000
-Message-ID: <178717.rc1519639244@nixpkgs.nixlore.dev>
+Date: Mon, 11 Mar 2024 12:52:07 +0000
+Message-ID: <178717.rc1519666028@nixpkgs.nixlore.dev>
 In-Reply-To: <178717.rc1518978226@nixpkgs.nixlore.dev>
 References: <178717@nixpkgs.nixlore.dev> <178717.rc1518978226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178717#discussion_r1519639244
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178717#discussion_r1519666028
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # remove the line containing the path to pathListFile
 > +    (writeReferencesToFile pathListFile).overrideAttrs (previousAttrs: {
 
-Oh, I thought this was used to compute the closure for singularity images? Sorry, I'm completely forgetting the context, this has been open for so long...
+`writeMultipleReferencesToFile` computes the whole closure with a modified (overriden) version of `writeReferencesToFile`. If `closureInfo` calculates the whole closure of given paths, it should be able to replace this `writeMultipleReferencesToFile` if the output size doesn't differ much.
