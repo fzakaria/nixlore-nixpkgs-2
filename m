@@ -1,48 +1,18 @@
-From: "Sleepful" <Sleepful@users.noreply.github.com>
+From: "vimpostor" <vimpostor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nginx: `forceSSL` breaks `enableACME`
-Date: Fri, 01 Mar 2024 20:25:40 +0000
-Message-ID: <239987.c1973865329@nixpkgs.nixlore.dev>
-In-Reply-To: <239987@nixpkgs.nixlore.dev>
-References: <239987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6.full: unlink qmake6
+Date: Mon, 11 Mar 2024 18:00:39 +0000
+Message-ID: <239973.c1989104652@nixpkgs.nixlore.dev>
+In-Reply-To: <239973@nixpkgs.nixlore.dev>
+References: <239973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239987#issuecomment-1973865329
-X-GitHub-Login: Sleepful
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239973#issuecomment-1989104652
+X-GitHub-Login: vimpostor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ChrisDeadman 
+@wegank Was there a reason for applying this only to `qt6.full`?
+The original [downstream project that failed to build](https://github.com/KDAB/cxx-qt/issues/590#issuecomment-1609112190) before this patch, now builds with `qt6.full`, but fails to build with the very same old issue when building with `qt6.qtbase + qt6.qtdeclarative`.
 
-I am no longer using `forceSSL` nor `enableACME`, now I use `onlySSL` and it works better.
-First you add a catchall for the challenge:
-
-```nix
-      "acmechallenge.domain.tld" = {
-        # Catchall vhost, will redirect users to HTTPS for all vhosts
-        serverAliases = [ "*.domain.tld" ];
-        locations."/.well-known/acme-challenge" = {
-          root = acme.webroot;
-        };
-        locations."/" = {
-          return = "301 https://$host$request_uri";
-        };
-```
-Then you add your vhosts with `onlySSL`
-
-```nix
-      "subdomain.domain.tld " = {
-        onlySSL = true;
-        useACMEHost = "domain.tld";
-      };
-```
-
-This requires
-
-```nix
-  security.acme.certs."domain.tld" = {
-    webroot = acme.webroot;
-    extraDomainNames = [ "subdomain.domain.tld" ];
-  };
-```
-The problem with `forceSSL` is that it creates a vhost for the `http` route which redirects to the `https` version, this obscures the catch-all for the challenge.
+Shouldn't we apply this `postBuild` step for `qt6.qtbase` as well?
