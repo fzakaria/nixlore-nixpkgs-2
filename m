@@ -1,13 +1,13 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] treewide: use optionalString instead of 'then ""'
-Date: Tue, 12 Mar 2024 20:20:34 +0000
-Message-ID: <239624.rc1522063991@nixpkgs.nixlore.dev>
+Date: Tue, 12 Mar 2024 21:54:00 +0000
+Message-ID: <239624.rc1522162332@nixpkgs.nixlore.dev>
 In-Reply-To: <239624.rc1520654664@nixpkgs.nixlore.dev>
 References: <239624@nixpkgs.nixlore.dev> <239624.rc1520654664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239624#discussion_r1522063991
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239624#discussion_r1522162332
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    ${optionalString (cfg.registerName != "") "registerName=${cfg.registerName}"}
 > +    ${optionalString (cfg.registerPassword == "") "registerPassword=${cfg.registerPassword}"}
 
-sorry.
-
-please look at #295407
+No worries, thanks for the quick fix!
