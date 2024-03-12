@@ -1,15 +1,15 @@
-From: "KoviRobi" <KoviRobi@users.noreply.github.com>
+From: "MaxwellDupre" <MaxwellDupre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/netboot: Allow squashfs compression to be customizable
-Date: Thu, 22 Feb 2024 14:32:10 +0000
-Message-ID: <197132.closed.1708612330@nixpkgs.nixlore.dev>
-In-Reply-To: <197132@nixpkgs.nixlore.dev>
-References: <197132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Add some Python 3.x packages
+Date: Tue, 12 Mar 2024 15:52:39 +0000
+Message-ID: <197288.c1991987817@nixpkgs.nixlore.dev>
+In-Reply-To: <197288@nixpkgs.nixlore.dev>
+References: <197288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197132
-X-GitHub-Login: KoviRobi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197288#issuecomment-1991987817
+X-GitHub-Login: MaxwellDupre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Some packages are now stale and needs updating, plus it would be better to squash your commits and rebase to latest.
