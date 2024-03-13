@@ -1,15 +1,15 @@
-From: "skeuchel" <skeuchel@users.noreply.github.com>
+From: "Zahrun" <Zahrun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gn: 2020-03-09 -> 2024-05-13
-Date: Wed, 06 Mar 2024 12:07:35 +0000
-Message-ID: <221306.c1980728522@nixpkgs.nixlore.dev>
-In-Reply-To: <221306@nixpkgs.nixlore.dev>
-References: <221306@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Backport_request:_rtl88xxau-aircrack_37e27f_=E2=86=92_ee299?= =?utf-8?q?7?=
+Date: Wed, 13 Mar 2024 04:04:40 +0000
+Message-ID: <221211.closed.1710302680@nixpkgs.nixlore.dev>
+In-Reply-To: <221211@nixpkgs.nixlore.dev>
+References: <221211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221306#issuecomment-1980728522
-X-GitHub-Login: skeuchel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221211
+X-GitHub-Login: Zahrun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pinging maintainers of the maintainers of the direct reverse deps: skia-pathops (@barinov274), qt5.qtwebengine (@matthewbauer) and of qt-6 modules (@milahu, @nickcao). Can you take a look at this as well?
+Closed.
