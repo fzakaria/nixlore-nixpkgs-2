@@ -1,21 +1,23 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "SemMulder" <SemMulder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] glibc: implement `LD_FALLBACK_PATH` environment variable
-Date: Wed, 13 Mar 2024 19:55:05 +0000
-Message-ID: <248547.c1995580907@nixpkgs.nixlore.dev>
+Date: Wed, 13 Mar 2024 20:02:08 +0000
+Message-ID: <248547.c1995604716@nixpkgs.nixlore.dev>
 In-Reply-To: <248547@nixpkgs.nixlore.dev>
 References: <248547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248547#issuecomment-1995580907
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248547#issuecomment-1995604716
+X-GitHub-Login: SemMulder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> On macOS, shared libraries are referenced via absolute path by nix built executables, therefore they would not be affected ...
+> Nice, thanks! Is this the same approach as described in https://hpc.guix.info/blog/2020/05/faster-relocatable-packs-with-fakechroot/?
 
-So this isn't directly related to the current issue, which is that "nixpkgs with `LD_LIBRARY_PATH`" (on platforms which use it) are "broken" (in the sense that it breaks our mechanism for pinning versions of libraries, which for the moment is `DT_RUNPATH`).
+From there:
 
-> Which has something called [ld-floxlib](https://github.com/flox/flox/blob/293625693b11ec74ef78520c485c2943162f9b44/pkgdb/src/ld-floxlib.c#L2) which uses LD_AUDIT to achieve similar semantics as what this PR is trying to
+> Fortunately, the little-known [audit interface of the GNU dynamic linker](https://linux.die.net/man/7/rtld-audit) comes in handy: its la_objsearch hook allows you to alter the way ld.so looks for shared libraries. Thus, [a few lines of C](https://git.savannah.gnu.org/cgit/guix.git/tree/gnu/packages/aux-files/pack-audit.c) are all it takes to get ld.so to translate /gnu/store file names. Neat!
 
-Nice, thanks! Is this the same approach as described in https://hpc.guix.info/blog/2020/05/faster-relocatable-packs-with-fakechroot/?
+So, yes, that is indeed the same mechanism :).
+
+EDIT: the use-case is slightly different though. The Guix folks use it to make closures relocatable by rewriting all search paths from `/gnu/store` to `<relocated-store-dir>`.
