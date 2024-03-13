@@ -1,15 +1,15 @@
-From: "SharzyL" <SharzyL@users.noreply.github.com>
+From: "Zahrun" <Zahrun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_*.clangUseLLVM: add libunwind to lib search path (#201591)
-Date: Tue, 12 Mar 2024 16:08:06 +0000
-Message-ID: <220520.c1992021425@nixpkgs.nixlore.dev>
-In-Reply-To: <220520@nixpkgs.nixlore.dev>
-References: <220520@nixpkgs.nixlore.dev>
+Subject: Re: `plasmashell -v` segfaults
+Date: Wed, 13 Mar 2024 04:04:18 +0000
+Message-ID: <220168.c1993404362@nixpkgs.nixlore.dev>
+In-Reply-To: <220168@nixpkgs.nixlore.dev>
+References: <220168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220520#issuecomment-1992021425
-X-GitHub-Login: SharzyL
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220168#issuecomment-1993404362
+X-GitHub-Login: Zahrun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably a omittance during rebase
+Fixed
