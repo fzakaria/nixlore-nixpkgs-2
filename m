@@ -1,23 +1,27 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "foolnotion" <foolnotion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `systemd-networkd-wait-online` with `networking.useNetworkd` broken as of systemd 253.6
-Date: Tue, 05 Mar 2024 20:19:18 +0000
-Message-ID: <247608.c1979568085@nixpkgs.nixlore.dev>
-In-Reply-To: <247608@nixpkgs.nixlore.dev>
-References: <247608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boilr: init at 1.9.4
+Date: Wed, 13 Mar 2024 17:18:28 +0000
+Message-ID: <247991.rc1523648190@nixpkgs.nixlore.dev>
+In-Reply-To: <247991.rc1435497644@nixpkgs.nixlore.dev>
+References: <247991@nixpkgs.nixlore.dev> <247991.rc1435497644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247608#issuecomment-1979568085
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247991#discussion_r1523648190
+X-GitHub-Login: foolnotion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've just run into this on the [latest](https://github.com/NixOS/nixpkgs/commit/b8697e57f10292a6165a20f03d2f42920dfaf973) nixos-unstable, this combination triggers the issue:
-```
-networking.useNetworkd = true;
-networking.networkmanager.enable = true;
-```
+> diff --git a/pkgs/games/boilr/default.nix b/pkgs/games/boilr/default.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +
+> +  nativeBuildInputs = [ perl ];
+> +
+> +  buildInputs = rpathLibs;
+> +
+> +  postInstall = ''
+> +    patchelf --add-rpath "${lib.makeLibraryPath rpathLibs}" $out/bin/boilr
+> +  '';
 
-`systemd.network.wait-online.anyInterface = true;` doesn't help
-
-https://github.com/NixOS/nixpkgs/pull/258680 was reverted in https://github.com/NixOS/nixpkgs/pull/283818
+done!
