@@ -1,12 +1,12 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] trivial-builders: replace writeReferencesToFile with writeClosure
-Date: Thu, 14 Mar 2024 19:57:33 +0000
-Message-ID: <178717.rc1525421413@nixpkgs.nixlore.dev>
+Date: Thu, 14 Mar 2024 19:59:53 +0000
+Message-ID: <178717.rc1525423548@nixpkgs.nixlore.dev>
 In-Reply-To: <178717.rc1518978226@nixpkgs.nixlore.dev>
 References: <178717@nixpkgs.nixlore.dev> <178717.rc1518978226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178717#discussion_r1525421413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178717#discussion_r1525423548
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # remove the line containing the path to pathListFile
 > +    (writeReferencesToFile pathListFile).overrideAttrs (previousAttrs: {
 
-> >    2. Does writeMultupleReferencesToFile not duplicate e.g. closureInfo?
-> Not even close.
-
-(I'm half asleep and not sure what I'm looking at but) maybe the right one was `pkgs/build-support/references-by-popularity/default.nix`...
+Looking at the occurrences of "`unnecessaryDrvs`" in `pkgs/build-support/docker/default.nix` I suspect they the same logic you've implemented in your `writeMultipleReferencesToFile` but scattered across `dockerTools` and `referencesByPopularity` (plus the sort thing)
