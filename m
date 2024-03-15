@@ -1,15 +1,17 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How to use Bamf in python
-Date: Sun, 25 Feb 2024 22:46:39 +0000
-Message-ID: <156133.closed.1708901199@nixpkgs.nixlore.dev>
-In-Reply-To: <156133@nixpkgs.nixlore.dev>
-References: <156133@nixpkgs.nixlore.dev>
+Subject: Re: NixOS modules: Secrets provided in arguments are exposed to unprivileged users
+Date: Fri, 15 Mar 2024 20:40:44 +0000
+Message-ID: <156400.c2000412302@nixpkgs.nixlore.dev>
+In-Reply-To: <156400@nixpkgs.nixlore.dev>
+References: <156400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156133
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156400#issuecomment-2000412302
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/set-password-for-a-postgresql-user-from-a-file-agenix/41377/5
