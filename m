@@ -1,27 +1,21 @@
-From: "kescherCode" <kescherCode@users.noreply.github.com>
+From: "cumber" <cumber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd: make kbrequest target configurable
-Date: Wed, 06 Mar 2024 20:44:34 +0000
-Message-ID: <181783.rc1515132449@nixpkgs.nixlore.dev>
-In-Reply-To: <181783.rc1510931931@nixpkgs.nixlore.dev>
-References: <181783@nixpkgs.nixlore.dev> <181783.rc1510931931@nixpkgs.nixlore.dev>
+Subject: Re: bundlerEnv fails if Gemfile uses File.read to read ruby version from .ruby-version
+Date: Fri, 15 Mar 2024 02:26:24 +0000
+Message-ID: <181693.c1998830642@nixpkgs.nixlore.dev>
+In-Reply-To: <181693@nixpkgs.nixlore.dev>
+References: <181693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181783#discussion_r1515132449
-X-GitHub-Login: kescherCode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181693#issuecomment-1998830642
+X-GitHub-Login: cumber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-> @@ -285,6 +285,15 @@ in
->        '';
->      };
->  
-> +    systemd.kbrequestUnit = mkOption {
-> +      default = "rescue.target";
-> +      type = types.str;
-> +      example = "rescue.target";
+Sorry for the delayed response @PuercoPop; yes, I can confirm this works, when I update to a new enough nixpkgs.
 
-```suggestion
-      example = "/dev/null";
-```
+The way the arguments are handled made it a bit hard to find the right nixpkgs commit (I'm having unrelated difficulties upgrading very far beyond the current nixpkgs pin in this project), since `extraConfigPaths` doesn't appear as an explicit argument to the `bundlerEnv` function. It's accepted via `args@{ <explicit-args>, ... }` and passed through to a function in a different file, which also accepts all arguments, meaning that passing `extraConfigPaths` before that feature was implemented just silently does nothing.
+
+It might be better for traceability if `extraConfigPaths` was an explicit argument to `bundlerEnv`, but of course that's not going to fix the old versions where that was a obstacle.
+
+I'm happy that this issue is resolved, anyway.
