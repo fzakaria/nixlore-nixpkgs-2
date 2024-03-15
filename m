@@ -1,18 +1,23 @@
-From: "aviallon" <aviallon@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd 254: systemd-vconsole-setup fails in stage 1
-Date: Fri, 08 Mar 2024 21:25:14 +0000
-Message-ID: <257904.c1986440683@nixpkgs.nixlore.dev>
-In-Reply-To: <257904@nixpkgs.nixlore.dev>
-References: <257904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cockroachdb: remove
+Date: Fri, 15 Mar 2024 14:24:13 +0000
+Message-ID: <258039.rc1526369549@nixpkgs.nixlore.dev>
+In-Reply-To: <258039.rc1437019969@nixpkgs.nixlore.dev>
+References: <258039@nixpkgs.nixlore.dev> <258039.rc1437019969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257904#issuecomment-1986440683
-X-GitHub-Login: aviallon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258039#discussion_r1526369549
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Issue looks to originate from here:
-https://github.com/NixOS/nixpkgs/blob/22dfa9e8ca9772b3dbb0e19a1d283886bfbaa6e5/nixos/modules/config/console.nix#L167-L169
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -27879,7 +27879,7 @@ with pkgs;
+>  
+>    cpustat = callPackage ../os-specific/linux/cpustat { };
+>  
+> -  cockroachdb = callPackage ../servers/sql/cockroachdb { };
+> +  cockroachdb = cockroachdb-bin;
 
-The problem being that, `systemd-vconsole-setup` uses `/etc/vconsole.conf` as its source of truth. Therefore, even if `console.earlySetup` is not set, we must ensure that `/etc/kbd/consolefonts` is properly copied.
+Changed my mind. Just remove it.
