@@ -1,19 +1,23 @@
 From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] trivial-builders: replace writeReferencesToFile with writeClosure
-Date: Fri, 15 Mar 2024 20:27:21 +0000
-Message-ID: <178717.c2000396443@nixpkgs.nixlore.dev>
-In-Reply-To: <178717@nixpkgs.nixlore.dev>
-References: <178717@nixpkgs.nixlore.dev>
+Date: Fri, 15 Mar 2024 20:28:08 +0000
+Message-ID: <178717.rc1526799993@nixpkgs.nixlore.dev>
+In-Reply-To: <178717.rc1526777564@nixpkgs.nixlore.dev>
+References: <178717@nixpkgs.nixlore.dev> <178717.rc1526777564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178717#issuecomment-2000396443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178717#discussion_r1526799993
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW, should we also make `writeDirectReferencesToFile` accept a list of paths?
+> diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
+> @@ -581,7 +581,7 @@ rec {
+>  
+>  
+>    # Docs in doc/builders/special/makesetuphook.section.md
+> -  # See https://nixos.org/manual/nixpkgs/unstable/#sec-pkgs.makeSetupHook
+> +  # See https://nixos.org/manual/nixpkgs/unstanixble/#sec-pkgs.makeSetupHook
 
-Implementation-wise, it's natural for `writeReferenceClosureToFile` to support a list of paths, as the structural `exportReferencesGraph` itself already accepts path list, and the result don't have to be de-duplicated. However, the *direct references* are provided for each closure paths specifically, which means that we'll have to mix and de-duplicate manually if we would like `writeDirectReferencesToFile` to support a list of paths.
-
-Anyway, this is out of the scope of this PR, and should be done in another one.
+It was inserted accidentally by some mouse clicks on VSCode.
