@@ -1,13 +1,13 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pkgsMusl.postgresql: fix build
-Date: Sat, 16 Mar 2024 14:21:41 +0000
-Message-ID: <228349.rc1527180458@nixpkgs.nixlore.dev>
+Date: Sat, 16 Mar 2024 15:32:33 +0000
+Message-ID: <228349.rc1527189954@nixpkgs.nixlore.dev>
 In-Reply-To: <228349.rc1527173982@nixpkgs.nixlore.dev>
 References: <228349@nixpkgs.nixlore.dev> <228349.rc1527173982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228349#discussion_r1527180458
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228349#discussion_r1527189954
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      })
 > +
 
-I think you're right. I was quite afraid of adding some but not all collations-related patches, and getting weird runtime behavior regarding the collations, but there was no logical reason for requiring this patch.
+Thanks for confirming! I added a commit remove it in https://github.com/NixOS/nixpkgs/pull/293996.
