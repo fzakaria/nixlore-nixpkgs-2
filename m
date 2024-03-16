@@ -1,34 +1,21 @@
-From: "lunik1" <lunik1@users.noreply.github.com>
+From: "tyalie" <tyalie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/inadyn: init
-Date: Sat, 16 Mar 2024 20:53:44 +0000
-Message-ID: <260962.c2002128372@nixpkgs.nixlore.dev>
+Date: Sat, 16 Mar 2024 21:27:34 +0000
+Message-ID: <260962.c2002139443@nixpkgs.nixlore.dev>
 In-Reply-To: <260962@nixpkgs.nixlore.dev>
 References: <260962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260962#issuecomment-2002128372
-X-GitHub-Login: lunik1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260962#issuecomment-2002139443
+X-GitHub-Login: tyalie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hi. I've used this now for my own IPv4 and IPv6 configuration, and I've a few remarks I wanna add.
+> Does [this](https://github.com/NixOS/nixpkgs/pull/260962#discussion_r1359371993) approach not work? You would use something like sops-nix to manage `auth.txt`. Agree with SuperSandro it could be better telegraphed.
 
-Thanks for the feedback!
+At least for me, it did not, as the access permissions to `auth.txt` were not right. Or at least I think that was the issue. As far as I know `auth.txt` would by default be stored in a way that only root can read it. This wouldn't be an issue with systemd's `LoadCredential`, if `auth.txt` would be the only one provided to it. `LoadCredential` opens the given file as root and then puts it in a secure, but for the process accessible storage.
 
-> In summary the issues I ran into were:
-> 
->     * `AF_NETLINK` missing from service (useful for IPv6 through `ip` command)
+As `LoadCredential` has no overview over the existence of `auth.txt`, it won't read that in, so `auth.txt` would still be only readable for `root`. Your usage of `DynamicUser` here I think conflicts with that, as that user won't be able to read `auth.txt`. The only option would be to make `auth.txt` readable for everyone. The machine I was setting this up for allows external ssh access for a selected group, so this wasn't an option.
 
-Noted, I will add it in my next push!
-
->     * debug log is still enabled producing long logs in relative short amount of time
-
-I kind of agree, but on the other hand inadyn logs too little with debug logging disabled imo. This is the full output for running inadyn  with the standard logging level and it discovering on ip change is needed:
-```
-inadyn[2110999]: In-a-dyn version 2.12.0 -- Dynamic DNS update client.
-```
-
->     * in order to hide the secret I needed to use `configFile`, as `DynamicUser` is set, defeating the purpose of using the nix language
-
-Does [this](https://github.com/NixOS/nixpkgs/pull/260962#discussion_r1359371993) approach not work? You would use something like sops-nix to manage `auth.txt`. Agree with SuperSandro it could be better telegraphed.
+It was late at night when I set this up, so I'm not 100% sure what steps I took to end up writing the whole config file as a sops-template. But I think we tried the `include` directive.
