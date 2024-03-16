@@ -1,27 +1,19 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] trivial-builders: replace writeReferencesToFile with writeClosure
-Date: Sat, 16 Mar 2024 00:56:39 +0000
-Message-ID: <178717.r1940855536@nixpkgs.nixlore.dev>
+Date: Sat, 16 Mar 2024 03:27:14 +0000
+Message-ID: <178717.c2001417689@nixpkgs.nixlore.dev>
 In-Reply-To: <178717@nixpkgs.nixlore.dev>
 References: <178717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178717#pullrequestreview-1940855536
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178717#issuecomment-2001417689
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> `writeReferenceClosureToFile` sorts by hashes and guarantees deterministic outputs but is very sensitive to perturbations.
 
-Aside from the comment above, I think this is ready and this might prove a good primitive.
+This reminds me that we could sort the paths before passing to `exportReferencesGraph` to avoid unnecessary rebuilds caused by perturbation changes.
 
-That said, for the further steps... I'm wondering if we should ask `@grahamc` (introduced `streamLayeredImage`) or `@utdemir` (authors the `unnecessaryDrvs` line in git-blame) for a comment on `writeReferenceClosureToFile` versus `referencesByPopularity`?
-
-- The latter could be extended to accept the same interface.
-- I didn't read the code but I guess they're both dominated by the sort time.
-- `writeReferenceClosureToFile` sorts by hashes and guarantees deterministic outputs but is very sensitive to perturbations.
-- `referencesByPopularity` sorts by more persistent features so it should be less sensitive?
-- `referencesByPopularity` and `dockerTools.streamLayeredImage` could be refactored to use lists of roots
-
-Reviewed-by: SomeoneSerge <SomeoneSerge@users.noreply.github.com>
+Aside from that, I also filter out `null` and empty string before passing to `exportReferencesGraph` to make `writeReferenceClosureToFile` more resilient. `null` is often passed into the `override` interface (`callPackage` or `<pkg>.override`) to "cancel out" package injection, which would cause current (on-`master`) implementation of `writeReferencesToFile` and `writeDirectReferencesToFile` to fail. This use case is properly handled in the proposed `writeReferenceClosureToFile` implementation.
