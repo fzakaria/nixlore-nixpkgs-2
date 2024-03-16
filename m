@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixpkgs-manual-mmdoc, nixos-manual-mmdoc: init
-Date: Thu, 25 Jan 2024 16:30:33 +0000
-Message-ID: <108063.c1910561729@nixpkgs.nixlore.dev>
+Date: Sat, 16 Mar 2024 04:25:24 +0000
+Message-ID: <108063.c2001602381@nixpkgs.nixlore.dev>
 In-Reply-To: <108063@nixpkgs.nixlore.dev>
 References: <108063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108063#issuecomment-1910561729
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108063#issuecomment-2001602381
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/2024-01-25-documentation-team-meeting-notes-106/38792/1
+This is being discussed a bit [in the docs Matrix room](https://matrix.to/#/!avYyleMexqjFHoqrME:nixos.org/$gZVNfFAnHxNtVGoLi-Mg_iesyv5uvyr1itgy0bvKLAA?via=nixos.org&via=matrix.org&via=nixos.dev)
