@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pkgsMusl.postgresql: fix build
-Date: Sat, 16 Mar 2024 13:31:22 +0000
-Message-ID: <228349.rc1527173982@nixpkgs.nixlore.dev>
-In-Reply-To: <228349.patch.8d4a81b1851b@nixpkgs.nixlore.dev>
-References: <228349@nixpkgs.nixlore.dev> <228349.patch.8d4a81b1851b@nixpkgs.nixlore.dev>
+Date: Sat, 16 Mar 2024 14:21:41 +0000
+Message-ID: <228349.rc1527180458@nixpkgs.nixlore.dev>
+In-Reply-To: <228349.rc1527173982@nixpkgs.nixlore.dev>
+References: <228349@nixpkgs.nixlore.dev> <228349.rc1527173982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228349#discussion_r1527173982
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228349#discussion_r1527180458
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,25 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      })
 > +
 
-@yu-re-ka @Ma27 could one of you explain why the "icu-collations-hack.patch" was introduced here?
-
-This PR was supposed to fix `pkgsMusl.postgresql` building, because it was failing two tests. For this the other patch `disable-test-collate.icu.utf8.patch` was added. Understood.
-
-But the lengthy text in `icu-collations-hack.patch` states:
-
-> Since full ICU data is very big (30 MiB), **we have created a stripped down
-variant** with only English locale (package icu-data-en, 2.6 MiB). It also
-includes a subset of 18 collations that cover hundreds of languages.
-> 
-> When the cluster is initialized or `pg_import_system_collations()` is
-called directly and **only icu-data-en (default) is installed**, the user
-ends up with only und, en and en_GB ICU-based COLLATIONs. The user can
-create missing COLLATIONs manually, but this a) is not expected nor
-reasonable behaviour, b) it's not easy to find out for which locales
-there's a collation available for.
-
-(emphasis mine)
-
-This is very specific to alpine trying to have a very small icu package. I don't think this applies for NixOS/nixpkgs at all.
-
-I tested removing the icu-collations-hack.patch - all 5 versions still build just fine.
+I think you're right. I was quite afraid of adding some but not all collations-related patches, and getting weird runtime behavior regarding the collations, but there was no logical reason for requiring this patch.
