@@ -1,15 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Green-Sky" <Green-Sky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] litehtml: 0.6 -> 0.8
-Date: Thu, 15 Feb 2024 13:19:37 +0000
-Message-ID: <232970.c1946083362@nixpkgs.nixlore.dev>
-In-Reply-To: <232970@nixpkgs.nixlore.dev>
-References: <232970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cppfront: init at unstable-2023-05-15
+Date: Sun, 17 Mar 2024 11:46:43 +0000
+Message-ID: <232736.c2002425587@nixpkgs.nixlore.dev>
+In-Reply-To: <232736@nixpkgs.nixlore.dev>
+References: <232736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232970#issuecomment-1946083362
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232736#issuecomment-2002425587
+X-GitHub-Login: Green-Sky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The fix has been merged in the 13.0 qtcreator branch, now waiting for a release.
+it now has the first tagged release https://github.com/hsutter/cppfront/releases/tag/v0.7.0
