@@ -1,13 +1,13 @@
-From: "MinerSebas" <MinerSebas@users.noreply.github.com>
+From: "Majiir" <Majiir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/wireguard-networkd: init
-Date: Sun, 17 Mar 2024 18:43:28 +0000
-Message-ID: <259092.rc1527588583@nixpkgs.nixlore.dev>
-In-Reply-To: <259092.patch.a5de36518f15@nixpkgs.nixlore.dev>
-References: <259092@nixpkgs.nixlore.dev> <259092.patch.a5de36518f15@nixpkgs.nixlore.dev>
+Date: Sun, 17 Mar 2024 21:30:36 +0000
+Message-ID: <259092.rc1527618243@nixpkgs.nixlore.dev>
+In-Reply-To: <259092.rc1527588583@nixpkgs.nixlore.dev>
+References: <259092@nixpkgs.nixlore.dev> <259092.rc1527588583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259092#discussion_r1527588583
-X-GitHub-Login: MinerSebas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259092#discussion_r1527618243
+X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,9 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    # privateKey and presharedKey are trivial to support, but we deliberately
 > +    # don't to discourage putting secrets in the /nix store.
 
-Initially, I read that as a double negation as I skipped the `to`.
-Hopefully, the comma should prevent this for other readers
+I don't think that would be grammatically correct, but I rephrased it to address the confusion:
 
-```suggestion
-    # don't, to discourage putting secrets in the /nix store.
-```
+> privateKey and presharedKey are trivial to support, but we deliberately don't **in order to** discourage putting secrets in the /nix store.
