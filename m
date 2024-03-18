@@ -1,17 +1,17 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "chreekat" <chreekat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dotnet: using nuget packages with native binaries in them
-Date: Tue, 05 Mar 2024 00:07:05 +0000
-Message-ID: <181373.c1977703909@nixpkgs.nixlore.dev>
-In-Reply-To: <181373@nixpkgs.nixlore.dev>
-References: <181373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] keyd: init at 2.4.1
+Date: Mon, 18 Mar 2024 09:37:51 +0000
+Message-ID: <181361.c2003340139@nixpkgs.nixlore.dev>
+In-Reply-To: <181361@nixpkgs.nixlore.dev>
+References: <181361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181373#issuecomment-1977703909
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181361#issuecomment-2003340139
+X-GitHub-Login: chreekat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, nix-ld is is indeed a viable alternative to it, I've been using it for NativeAOT in one of my projects: https://github.com/GGG-KILLER/SimpleCompiler/blob/main/shell.nix
+> `keyd` was one of the things I tried out (not the one I ended up using)
 
-I didn't mention it before because only recently I've caved in and decided to use it, as before I wanted to keep a 100% pure nix environment and manually `patchelf`'d anything I needed.
+@peterhoeg out of curiousity, what did you end up using instead?
