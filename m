@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] u-boot: ROCK64 RAM init improvements
-Date: Thu, 07 Mar 2024 11:51:41 +0000
-Message-ID: <191538.c1983348512@nixpkgs.nixlore.dev>
-In-Reply-To: <191538@nixpkgs.nixlore.dev>
-References: <191538@nixpkgs.nixlore.dev>
+Subject: Re: stdenv unpacker unable to unpack some in-the-wild tarballs
+Date: Mon, 18 Mar 2024 23:11:12 +0000
+Message-ID: <191137.c2005255224@nixpkgs.nixlore.dev>
+In-Reply-To: <191137@nixpkgs.nixlore.dev>
+References: <191137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191538#issuecomment-1983348512
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191137#issuecomment-2005255224
+X-GitHub-Login: lolbinarycat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/installing-nixos-on-rock64-2024-experience/40954/1
+replicated.  this should be fixable by passing `--mode=+w` to ensure all files are marked as writable.
