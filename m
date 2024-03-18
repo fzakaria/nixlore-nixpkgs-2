@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cockroachdb: remove
-Date: Mon, 18 Mar 2024 02:22:31 +0000
-Message-ID: <258039.c2002760015@nixpkgs.nixlore.dev>
+Date: Mon, 18 Mar 2024 06:15:54 +0000
+Message-ID: <258039.r1942050208@nixpkgs.nixlore.dev>
 In-Reply-To: <258039@nixpkgs.nixlore.dev>
 References: <258039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258039#issuecomment-2002760015
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258039#pullrequestreview-1942050208
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1534
+Reviewed-by: katexochen <katexochen@users.noreply.github.com>
