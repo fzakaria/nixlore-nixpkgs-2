@@ -1,19 +1,21 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "smcv" <smcv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: buildFHSEnv: binaries with capabilities cannot make use of them
-Date: Mon, 18 Mar 2024 19:50:03 +0000
-Message-ID: <217119.c2004792754@nixpkgs.nixlore.dev>
+Date: Mon, 18 Mar 2024 20:36:02 +0000
+Message-ID: <217119.c2004940101@nixpkgs.nixlore.dev>
 In-Reply-To: <217119@nixpkgs.nixlore.dev>
 References: <217119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217119#issuecomment-2004792754
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217119#issuecomment-2004940101
+X-GitHub-Login: smcv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From what I can tell, it's not actually namespaces that prevent capabilities from working. I am currently working on a bare-bones bubblewrap replacement for use in Nixpkgs FHSEnv wrappers and while reading bubblewrap's source code I have noticed that it mounts its sandboxed root with the `MS_NOSUID` option, and it sets `no_new_privs`. 
+> it mounts its sandboxed root with the `MS_NOSUID` option
 
-I first thought it might be preferable to just strip out all the security-related code from bubblewrap, but after looking at the complexity, I have opted to write my own wrapper. You can find the current draft here: https://codeberg.org/Scrumplex/ancientwrap
+This defangs setuid binaries, but even if it didn't, they wouldn't work in a user namespace, because the kernel will only allow unprivileged users to create a user namespace with one uid (your own), and all other users including root get mapped to the overflow uid (which appears inside the container as `nobody`, but should be read as "not me" in this case). So setuid-root would become effectively setuid-nobody.
 
-It can already setup a simple sandbox and mount things inside. I am currently working on implementing the options used by `buildFHSEnvBubblewrap` as well as providing a simple way to test it using Steam. I haven't tested SteamVR yet.
+> and it sets `no_new_privs`
+
+I'm surprised if it works without this. Last time I looked, this was a kernel requirement, without which the kernel would not allow unprivileged users to create a user namespace. (But perhaps newer kernels relax that restriction?)
