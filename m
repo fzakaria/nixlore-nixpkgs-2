@@ -1,15 +1,15 @@
-From: "kmkinney" <kmkinney@users.noreply.github.com>
+From: "bhankas" <bhankas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Nordpass
-Date: Thu, 07 Mar 2024 01:37:18 +0000
-Message-ID: <230185.c1982181194@nixpkgs.nixlore.dev>
-In-Reply-To: <230185@nixpkgs.nixlore.dev>
-References: <230185@nixpkgs.nixlore.dev>
+Subject: Re: Package request: ocis
+Date: Mon, 18 Mar 2024 12:00:53 +0000
+Message-ID: <230190.c2003726664@nixpkgs.nixlore.dev>
+In-Reply-To: <230190@nixpkgs.nixlore.dev>
+References: <230190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230185#issuecomment-1982181194
-X-GitHub-Login: kmkinney
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230190#issuecomment-2003726664
+X-GitHub-Login: bhankas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any updates here? Would love this package!
+@danth I used your derivation and opened #296679 . I tested it a bit, and will work on a proper module over next few days/weeks, can you share if you are already using above derivation, and if yes, how stable are rc releases?
