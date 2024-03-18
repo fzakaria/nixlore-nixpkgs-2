@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-swag: 1.8.12 -> 1.16.3
-Date: Sun, 17 Mar 2024 19:00:26 +0000
-Message-ID: <257790.merged.1710702026@nixpkgs.nixlore.dev>
-In-Reply-To: <257790@nixpkgs.nixlore.dev>
-References: <257790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cockroachdb: remove
+Date: Mon, 18 Mar 2024 02:22:31 +0000
+Message-ID: <258039.c2002760015@nixpkgs.nixlore.dev>
+In-Reply-To: <258039@nixpkgs.nixlore.dev>
+References: <258039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257790
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258039#issuecomment-2002760015
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 48cb5408467351729647f72d37fa8c8c5a0adc87.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1534
