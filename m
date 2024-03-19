@@ -1,35 +1,20 @@
-From: "binarious" <binarious@users.noreply.github.com>
+From: "lloeki" <lloeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: jaspersoft-studio
-Date: Sat, 16 Mar 2024 11:37:23 +0000
-Message-ID: <258807.c2001958737@nixpkgs.nixlore.dev>
-In-Reply-To: <258807@nixpkgs.nixlore.dev>
-References: <258807@nixpkgs.nixlore.dev>
+Subject: Re: Unable to install vmware guest additions on aarch64
+Date: Tue, 19 Mar 2024 10:26:36 +0000
+Message-ID: <258983.c2006725635@nixpkgs.nixlore.dev>
+In-Reply-To: <258983@nixpkgs.nixlore.dev>
+References: <258983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258807#issuecomment-2001958737
-X-GitHub-Login: binarious
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258983#issuecomment-2006725635
+X-GitHub-Login: lloeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Was trying to package it, but https://community.jaspersoft.com/project/jaspersoft-studio/releases and also https://sourceforge.net/projects/jasperstudio are gone. The only way to download it is to create an account and download it via https://community.jaspersoft.com/files/file/41-jaspersoft-community-edition/?do=download it seems :thinking:.
+`headless` comments out some stuff that's actually not problematic at all on Aarch64, since only the ps2 mouse thing is, and ps2 is not even useful these days:
 
---> https://community.jaspersoft.com/forums/topic/68147-updates-to-the-jaspersoft-community-edition-download/
+- https://github.com/NixOS/nixpkgs/blob/0c34530a34d6c45ba4eb20bdedfe72c5e04fc5a2/nixos/modules/virtualisation/vmware-guest.nix#L44-L63
+- https://github.com/NixOS/nixpkgs/blob/0c34530a34d6c45ba4eb20bdedfe72c5e04fc5a2/nixos/modules/virtualisation/vmware-guest.nix#L79-L81
 
-Edit: My workaround for running it without being packaged:
-- Manually download and extract JasperSoft Studio
-- Create `enter-fhs.nix`:
-```
-with import <nixpkgs> { };
-
-buildFHSUserEnv {
-  name = "enter-fhs";
-  targetPkgs = pkgs: with pkgs; [
-    glib xorg.libXtst libsecret webkitgtk jdk freetype fontconfig xorg.libX11 xorg.libXrender zlib
-  ];
-  runScript = "bash";
-}
-```
-- `$ nix-build enter-fhs.nix`
-- `$ ./result/bin/enter-fhs`
-- `$ path/to/downloaded/jaspersoft-studio/Jaspersoft\ Studio`
+I'm thinking just this part should be conditioned by !Aarch64 (or maybe x86_64): https://github.com/NixOS/nixpkgs/blob/0c34530a34d6c45ba4eb20bdedfe72c5e04fc5a2/nixos/modules/virtualisation/vmware-guest.nix#L68-L77
