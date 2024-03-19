@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/lua.section.md: update lua documentation
-Date: Wed, 06 Mar 2024 21:54:02 +0000
-Message-ID: <224273.merged.1709762042@nixpkgs.nixlore.dev>
-In-Reply-To: <224273@nixpkgs.nixlore.dev>
-References: <224273@nixpkgs.nixlore.dev>
+Subject: Re: CUPS fails to start due to missing gutenprint
+Date: Tue, 19 Mar 2024 11:29:27 +0000
+Message-ID: <224131.closed.1710847767@nixpkgs.nixlore.dev>
+In-Reply-To: <224131@nixpkgs.nixlore.dev>
+References: <224131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224273
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224131
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0bdfbc9e6a721f2299dfb0d072d5052d4b287802.
+Closed.
