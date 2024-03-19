@@ -1,17 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "kbingham" <kbingham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: libcamera: does not build reproducibly
-Date: Mon, 18 Mar 2024 22:19:16 +0000
-Message-ID: <230289.c2005145604@nixpkgs.nixlore.dev>
+Date: Tue, 19 Mar 2024 12:49:44 +0000
+Message-ID: <230289.c2007090945@nixpkgs.nixlore.dev>
 In-Reply-To: <230289@nixpkgs.nixlore.dev>
 References: <230289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230289#issuecomment-2005145604
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230289#issuecomment-2007090945
+X-GitHub-Login: kbingham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'll add that to our next libcamera call tomorrow to bring it up and get feedback.
-
-Thanks, much appreciated! Happy to make adjustments to that patch if the general approach seems sound :+1:
+Feedback from Laurent was, (I think he mentioned this on one of the patches too) - but an externally provided file containing the checksums isn't going to work. We can't make it 'easy' for vendors to circumvent the whole restrction in the first place by telling users "Here, put this binary blob in /usr/lib/xxx.so and add `03cfd743661f07975fa2f1220c5194cbaff48451 /usr/lib/xxx.so` to /usr/lib/libcamera.checksums.file
