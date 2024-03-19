@@ -1,15 +1,15 @@
-From: "NovaViper" <NovaViper@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OpenRGB systemd service conflicts with user-level configurations
-Date: Wed, 06 Mar 2024 18:56:23 +0000
-Message-ID: <251220.c1981573188@nixpkgs.nixlore.dev>
-In-Reply-To: <251220@nixpkgs.nixlore.dev>
-References: <251220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pre-commit: fixing import bug for built-in hooks
+Date: Tue, 19 Mar 2024 07:05:39 +0000
+Message-ID: <251418.c2006020785@nixpkgs.nixlore.dev>
+In-Reply-To: <251418@nixpkgs.nixlore.dev>
+References: <251418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251220#issuecomment-1981573188
-X-GitHub-Login: NovaViper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251418#issuecomment-2006020785
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@JohnRTitor Hey I did actually get it figured out a bit ago! My [desktop's config](https://github.com/NovaViper/NixConfig/blob/main/hosts/ryzennova/default.nix) includes an activation script that appends the extra settings into the OpenRGB.json under the system folder.
+Thanks for the fix! I've written a [test](https://github.com/MatrixManAtYrService/nixpkgs/pull/1) for a [different issue](https://github.com/NixOS/nixpkgs/issues/270805) which might've been caused by the same underlying problem. Feel free to cherry-pick it.
