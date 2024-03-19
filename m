@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] betterdiscord-installer: 1.0.0-beta -> 1.1.1
-Date: Mon, 22 Jan 2024 20:05:03 +0000
-Message-ID: <153681.closed.1705953903@nixpkgs.nixlore.dev>
-In-Reply-To: <153681@nixpkgs.nixlore.dev>
-References: <153681@nixpkgs.nixlore.dev>
+Subject: Re: Stats
+Date: Tue, 19 Mar 2024 01:21:08 +0000
+Message-ID: <153577.c2005559762@nixpkgs.nixlore.dev>
+In-Reply-To: <153577@nixpkgs.nixlore.dev>
+References: <153577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153681
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153577#issuecomment-2005559762
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Has been added
