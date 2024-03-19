@@ -1,15 +1,23 @@
-From: "Green-Sky" <Green-Sky@users.noreply.github.com>
+From: "discapes" <discapes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cppfront: init at unstable-2023-05-15
-Date: Sun, 17 Mar 2024 11:46:43 +0000
-Message-ID: <232736.c2002425587@nixpkgs.nixlore.dev>
-In-Reply-To: <232736@nixpkgs.nixlore.dev>
-References: <232736@nixpkgs.nixlore.dev>
+Subject: Re: Steam-Run should not depend on Steam
+Date: Tue, 19 Mar 2024 17:49:49 +0000
+Message-ID: <232640.c2007795346@nixpkgs.nixlore.dev>
+In-Reply-To: <232640@nixpkgs.nixlore.dev>
+References: <232640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232736#issuecomment-2002425587
-X-GitHub-Login: Green-Sky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232640#issuecomment-2007795346
+X-GitHub-Login: discapes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it now has the first tagged release https://github.com/hsutter/cppfront/releases/tag/v0.7.0
+> it's available as steamPackages.steam-fhsenv-without-steam.run
+
+Another great option is to use flatpak, for example:
+
+```
+flatpak run --filesystem=home org.freedesktop.Platform -c ~/Downloads/proprietaryapp.run
+```
+
+I'm pretty sure they both use the same container tech (bubblewrap) anyway.
