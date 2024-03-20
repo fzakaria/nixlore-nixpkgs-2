@@ -1,15 +1,15 @@
-From: "scottbot95" <scottbot95@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python-validity: init at 0.12
-Date: Mon, 11 Mar 2024 22:00:46 +0000
-Message-ID: <158169.closed.1710194446@nixpkgs.nixlore.dev>
-In-Reply-To: <158169@nixpkgs.nixlore.dev>
-References: <158169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] WIP nixos/opengl: move to hardware.drivers
+Date: Wed, 20 Mar 2024 03:17:47 +0000
+Message-ID: <158079.c2008603005@nixpkgs.nixlore.dev>
+In-Reply-To: <158079@nixpkgs.nixlore.dev>
+References: <158079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158169
-X-GitHub-Login: scottbot95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158079#issuecomment-2008603005
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@atemu seems to have a better long term solution to handle hardware acceleration, whereas I was just concerned with naming alignment. https://github.com/NixOS/nixpkgs/pull/158079#discussion_r1402464566
