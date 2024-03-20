@@ -1,17 +1,15 @@
-From: "subcidr" <subcidr@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam crashes on launch
-Date: Tue, 06 Feb 2024 19:12:43 +0000
-Message-ID: <157533.c1930591431@nixpkgs.nixlore.dev>
-In-Reply-To: <157533@nixpkgs.nixlore.dev>
-References: <157533@nixpkgs.nixlore.dev>
+Subject: Re: kde: add font configuration
+Date: Wed, 20 Mar 2024 06:56:58 +0000
+Message-ID: <157315.c2008818277@nixpkgs.nixlore.dev>
+In-Reply-To: <157315@nixpkgs.nixlore.dev>
+References: <157315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157533#issuecomment-1930591431
-X-GitHub-Login: subcidr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157315#issuecomment-2008818277
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> do you have steam installed through `programs.steam.enable = true;`?
-
-I just stumbled onto this issue, and adding this did solve it for me!
+[KDE seems to support global configuration](https://userbase.kde.org/KDE_System_Administration/KDE_Filesystem_Hierarchy#KDEDIRS), so it's probably appropriate for this repo as well.
