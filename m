@@ -1,19 +1,17 @@
-From: "Lyndeno" <Lyndeno@users.noreply.github.com>
+From: "martinholters" <martinholters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: paperless-ngx: classifier training hangs & times out
-Date: Tue, 19 Mar 2024 20:30:21 +0000
-Message-ID: <240591.c2008075083@nixpkgs.nixlore.dev>
+Date: Wed, 20 Mar 2024 13:36:23 +0000
+Message-ID: <240591.c2009584163@nixpkgs.nixlore.dev>
 In-Reply-To: <240591@nixpkgs.nixlore.dev>
 References: <240591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/240591#issuecomment-2008075083
-X-GitHub-Login: Lyndeno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/240591#issuecomment-2009584163
+X-GitHub-Login: martinholters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > How well is this working now? I **might** be experiencing the same issue.
-> 
-> I'm still running this config and the problem still has not returned in my setup, even after adding some new auto classifiers.
+> OpenBLAS is on the newest release.
 
-Can confirm that adding MKL fixed the problem I was having. "Classifier file does not exist"
+I'm using nixos-23.11 where OpenBLAS is at 0.3.24. But if the problem persists with 0.3.26 from nixos-unstable, just waiting for the update to propagate to the next release obviously won't be the solution, unfortunately.
