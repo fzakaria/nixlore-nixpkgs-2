@@ -1,15 +1,15 @@
-From: "gou4shi1" <gou4shi1@users.noreply.github.com>
+From: "e1mo" <e1mo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] vtune: init at 2022.1.0-98
-Date: Mon, 04 Mar 2024 02:56:13 +0000
-Message-ID: <153411.c1975564828@nixpkgs.nixlore.dev>
-In-Reply-To: <153411@nixpkgs.nixlore.dev>
-References: <153411@nixpkgs.nixlore.dev>
+Subject: Re: Pretix
+Date: Thu, 21 Mar 2024 12:23:05 +0000
+Message-ID: <153495.c2012141231@nixpkgs.nixlore.dev>
+In-Reply-To: <153495@nixpkgs.nixlore.dev>
+References: <153495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153411#issuecomment-1975564828
-X-GitHub-Login: gou4shi1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153495#issuecomment-2012141231
+X-GitHub-Login: e1mo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-any update?
+Pretix was added in #296180 :partying_face:
