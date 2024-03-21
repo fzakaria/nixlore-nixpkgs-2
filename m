@@ -1,17 +1,15 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/systemd: provide a typed interface to Exec directives
-Date: Sat, 13 Jan 2024 16:02:02 +0000
-Message-ID: <154154.c1890543033@nixpkgs.nixlore.dev>
-In-Reply-To: <154154@nixpkgs.nixlore.dev>
-References: <154154@nixpkgs.nixlore.dev>
+Subject: Re: NixOS does not boot with WQHD (1440p) displays in default configuration on amdgpu
+Date: Thu, 21 Mar 2024 09:11:40 +0000
+Message-ID: <154132.c2011700019@nixpkgs.nixlore.dev>
+In-Reply-To: <154132@nixpkgs.nixlore.dev>
+References: <154132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154154#issuecomment-1890543033
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154132#issuecomment-2011700019
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm planning to adopt, with @pennae permission, this PR and push it to the finish line in the next days/weeks.
-
-absolutely!
+Bumping again.
