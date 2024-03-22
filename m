@@ -1,19 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mkYarnPackage/mkYarnModules has no documentation
-Date: Mon, 12 Feb 2024 13:52:40 +0000
-Message-ID: <95821.c1938720961@nixpkgs.nixlore.dev>
-In-Reply-To: <95821@nixpkgs.nixlore.dev>
-References: <95821@nixpkgs.nixlore.dev>
+Subject: Re: Breaking glibc changes cause crashes due to impurities
+Date: Fri, 22 Mar 2024 17:54:11 +0000
+Message-ID: <95808.c2015623586@nixpkgs.nixlore.dev>
+In-Reply-To: <95808@nixpkgs.nixlore.dev>
+References: <95808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95821#issuecomment-1938720961
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95808#issuecomment-2015623586
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still an issue. And instead of describing the usage of `mkYarnPackage`, this document lets users search for it on GitHub themselves. This hint should not be part of the documentation and is disrespectful. I have never seen any development document that says, "Just go to GitHub and search for the corresponding function!"
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I'll call this STFC (Search The F**k Code) anyway.
-
-https://github.com/NixOS/nixpkgs/blob/dd864dc7ddbb1632129ed1172e7f2459e4986ccc/doc/languages-frameworks/javascript.section.md?plain=1#L9-L21
+https://discourse.nixos.org/t/help-understanding-the-libgl-abi-problem-and-possible-solutions/42022/1
