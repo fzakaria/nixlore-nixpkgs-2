@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] gam: 6.25 -> 6.58
-Date: Sun, 25 Feb 2024 16:27:05 +0000
-Message-ID: <221888.merged.1708878425@nixpkgs.nixlore.dev>
-In-Reply-To: <221888@nixpkgs.nixlore.dev>
-References: <221888@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ssm-agent
+Date: Fri, 22 Mar 2024 16:05:50 +0000
+Message-ID: <221717.c2015418966@nixpkgs.nixlore.dev>
+In-Reply-To: <221717@nixpkgs.nixlore.dev>
+References: <221717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221888
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221717#issuecomment-2015418966
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 98bba6a4d152732ce72bbee8f87101607fe4e4a6.
+I think I found the issue.  It's the fact that this override is in the NixOS module which means `ssm-agent` being built by hydra doesn't mean it built on the nixos image and the other way around:
+
+https://github.com/NixOS/nixpkgs/blob/394f64da4881ee6ffdd1c75d4bbda4051d0143fe/nixos/modules/services/misc/amazon-ssm-agent.nix#L35
