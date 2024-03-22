@@ -1,15 +1,15 @@
-From: "tu-maurice" <tu-maurice@users.noreply.github.com>
+From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [20.09] linux >= 5.4.94: No USB devices after suspend
-Date: Thu, 09 Nov 2023 21:29:36 +0000
-Message-ID: <112060.closed.1699565376@nixpkgs.nixlore.dev>
-In-Reply-To: <112060@nixpkgs.nixlore.dev>
-References: <112060@nixpkgs.nixlore.dev>
+Subject: Re: buildRustPackage: reimplement as hooks
+Date: Fri, 22 Mar 2024 21:00:03 +0000
+Message-ID: <112438.c2015901245@nixpkgs.nixlore.dev>
+In-Reply-To: <112438@nixpkgs.nixlore.dev>
+References: <112438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112060
-X-GitHub-Login: tu-maurice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112438#issuecomment-2015901245
+X-GitHub-Login: lolbinarycat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+should this be closed as completed, or is there something more to be done here?
