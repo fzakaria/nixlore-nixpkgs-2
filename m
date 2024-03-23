@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libhttpserver: init at 0.19.0
-Date: Fri, 22 Mar 2024 22:28:33 +0000
-Message-ID: <258998.c2016026980@nixpkgs.nixlore.dev>
-In-Reply-To: <258998@nixpkgs.nixlore.dev>
-References: <258998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kexec-tools: 2.0.26 -> 2.0.27
+Date: Sat, 23 Mar 2024 00:37:00 +0000
+Message-ID: <258845.c2016230644@nixpkgs.nixlore.dev>
+In-Reply-To: <258845@nixpkgs.nixlore.dev>
+References: <258845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258998#issuecomment-2016026980
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258845#issuecomment-2016230644
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1547
+Moving to #298217.
