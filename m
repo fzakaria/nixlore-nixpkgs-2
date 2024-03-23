@@ -1,15 +1,15 @@
-From: "spy4x" <spy4x@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to use the GitHub Copilot plugin in Rider
-Date: Wed, 06 Mar 2024 04:24:12 +0000
-Message-ID: <223399.c1980064960@nixpkgs.nixlore.dev>
-In-Reply-To: <223399@nixpkgs.nixlore.dev>
-References: <223399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] redmine: Add SQLite support
+Date: Sat, 23 Mar 2024 15:47:52 +0000
+Message-ID: <223290.closed.1711208872@nixpkgs.nixlore.dev>
+In-Reply-To: <223290@nixpkgs.nixlore.dev>
+References: <223290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223399#issuecomment-1980064960
-X-GitHub-Login: spy4x
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223290
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same bug in WebStorm.
+Closed without merging.
