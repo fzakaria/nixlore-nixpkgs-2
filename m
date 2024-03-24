@@ -1,15 +1,15 @@
-From: "mdehollander" <mdehollander@users.noreply.github.com>
+From: "dorekhov1" <dorekhov1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mailspring Notifications not working
-Date: Fri, 22 Mar 2024 08:27:08 +0000
-Message-ID: <247168.c2014600176@nixpkgs.nixlore.dev>
-In-Reply-To: <247168@nixpkgs.nixlore.dev>
-References: <247168@nixpkgs.nixlore.dev>
+Subject: Re: python interpreter ignores `.pth` in certain circumstances on current unstable
+Date: Sun, 24 Mar 2024 19:58:11 +0000
+Message-ID: <247555.c2016926227@nixpkgs.nixlore.dev>
+In-Reply-To: <247555@nixpkgs.nixlore.dev>
+References: <247555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247168#issuecomment-2014600176
-X-GitHub-Login: mdehollander
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247555#issuecomment-2016926227
+X-GitHub-Login: dorekhov1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same here, no desktop notifications.
+Are there any plans to solve this?
