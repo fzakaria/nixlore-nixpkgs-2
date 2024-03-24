@@ -1,15 +1,15 @@
-From: "MikiVanousek" <MikiVanousek@users.noreply.github.com>
+From: "ardishko" <ardishko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: mojo
-Date: Sat, 23 Mar 2024 21:15:08 +0000
-Message-ID: <257274.c2016604774@nixpkgs.nixlore.dev>
-In-Reply-To: <257274@nixpkgs.nixlore.dev>
-References: <257274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goverlay: 0.7.1 -> 0.9.1
+Date: Sun, 24 Mar 2024 22:33:41 +0000
+Message-ID: <257264.closed.1711319621@nixpkgs.nixlore.dev>
+In-Reply-To: <257264@nixpkgs.nixlore.dev>
+References: <257264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257274#issuecomment-2016604774
-X-GitHub-Login: MikiVanousek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257264
+X-GitHub-Login: ardishko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can it not be added as an unfree package? Later, when (if) the project is open-sourced, we can update the licence.
+Closed without merging.
