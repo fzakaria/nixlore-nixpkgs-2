@@ -1,12 +1,12 @@
 From: "Zahrun" <Zahrun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] anylogic-ple: init at 8.8.6
-Date: Sun, 24 Mar 2024 06:50:24 +0000
-Message-ID: <224169.rc1536751080@nixpkgs.nixlore.dev>
-In-Reply-To: <224169.rc1163838596@nixpkgs.nixlore.dev>
-References: <224169@nixpkgs.nixlore.dev> <224169.rc1163838596@nixpkgs.nixlore.dev>
+Date: Sun, 24 Mar 2024 06:53:09 +0000
+Message-ID: <224169.rc1536751578@nixpkgs.nixlore.dev>
+In-Reply-To: <224169.rc1163836008@nixpkgs.nixlore.dev>
+References: <224169@nixpkgs.nixlore.dev> <224169.rc1163836008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224169#discussion_r1536751080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224169#discussion_r1536751578
 X-GitHub-Login: Zahrun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/science/logic/anylogic/default.nix b/pkgs/applications/science/logic/anylogic/default.nix
 > @@ -0,0 +1,67 @@
 > [...]
-> +      url = "https://files.anylogic.com/${pname}-${version}.linux.x86_64.tgz.bin";
-> +      sha256 = "0n372fq6q1pr0y3qxwdf5xxx9phmlyrjjgji861qilrqdg4cmzcp";
-> +    };
+> +      runHook postInstall
+> +    '';
 > +
-> +    nativeBuildInputs = [copyDesktopItems gnutar];
-> +    buildInputs = [steam-run];
+> +    desktopItems = [desktopItem];
 > +
-> +    unpackPhase = ":";
+> +    meta = with lib; {
+> +      homepage = "https://www.anylogic.com/";
+> +      description = "AnyLogic is a cross-platform multimethod simulation modeling tool developed by The AnyLogic Company (former XJ Technologies). It supports agent-based, discrete event, and system dynamics simulation methodologies";
 
-right
+Ok
