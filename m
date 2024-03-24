@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "YarekTyshchenko" <YarekTyshchenko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mfcj430w-cupswrapper: init at 3.0.0-1
-Date: Sat, 18 Nov 2023 19:27:26 +0000
-Message-ID: <123305.closed.1700335646@nixpkgs.nixlore.dev>
-In-Reply-To: <123305@nixpkgs.nixlore.dev>
-References: <123305@nixpkgs.nixlore.dev>
+Subject: Re: stderred
+Date: Sun, 24 Mar 2024 12:05:30 +0000
+Message-ID: <123057.c2016787229@nixpkgs.nixlore.dev>
+In-Reply-To: <123057@nixpkgs.nixlore.dev>
+References: <123057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123305
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123057#issuecomment-2016787229
+X-GitHub-Login: YarekTyshchenko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Any tips on how to actually use this on NixOS?
