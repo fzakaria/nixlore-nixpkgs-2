@@ -1,17 +1,17 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Deprecate usage of OpenGL utilties and NixOS options.
-Date: Sat, 23 Mar 2024 17:35:16 +0000
-Message-ID: <141803.c2016556273@nixpkgs.nixlore.dev>
+Date: Sun, 24 Mar 2024 15:02:32 +0000
+Message-ID: <141803.c2016837196@nixpkgs.nixlore.dev>
 In-Reply-To: <141803@nixpkgs.nixlore.dev>
 References: <141803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141803#issuecomment-2016556273
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141803#issuecomment-2016837196
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> nixGL
+The original protest against renaming the path: https://github.com/NixOS/rfcs/pull/121#discussion_r998332668
 
-I think NixGL doesn't care about `addDriverRunpath.driverLink`, it probably just exports an `LD_LIBRARY_PATH`?
+I feel more strongly about the NixOS options being intuitive than the implementation consistent.
