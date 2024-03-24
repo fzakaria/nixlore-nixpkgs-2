@@ -1,15 +1,17 @@
-From: "formula-spectre" <formula-spectre@users.noreply.github.com>
+From: "redxtech" <redxtech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package request: mercury-browser-bin
-Date: Sun, 24 Mar 2024 07:25:40 +0000
-Message-ID: <255399.c2016720483@nixpkgs.nixlore.dev>
+Date: Sun, 24 Mar 2024 08:26:33 +0000
+Message-ID: <255399.c2016733647@nixpkgs.nixlore.dev>
 In-Reply-To: <255399@nixpkgs.nixlore.dev>
 References: <255399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255399#issuecomment-2016720483
-X-GitHub-Login: formula-spectre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255399#issuecomment-2016733647
+X-GitHub-Login: redxtech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-any update on this?
+> any update on this?
+
+There's a PR but it's segfaulting so it's currently blocked by that
