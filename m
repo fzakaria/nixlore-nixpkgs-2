@@ -1,15 +1,17 @@
-From: "skaphi" <skaphi@users.noreply.github.com>
+From: "Zahrun" <Zahrun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: PartKeepr
-Date: Sun, 25 Feb 2024 21:42:19 +0000
-Message-ID: <231025.c1963070723@nixpkgs.nixlore.dev>
-In-Reply-To: <231025@nixpkgs.nixlore.dev>
-References: <231025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] obs-studio-plugins.obs-backgroundremoval: 0.5.16 -> 1.1.13
+Date: Sun, 24 Mar 2024 05:18:48 +0000
+Message-ID: <230775.c2016697609@nixpkgs.nixlore.dev>
+In-Reply-To: <230775@nixpkgs.nixlore.dev>
+References: <230775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231025#issuecomment-1963070723
-X-GitHub-Login: skaphi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230775#issuecomment-2016697609
+X-GitHub-Login: Zahrun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I created a package request for inventree. [https://github.com/NixOS/nixpkgs/issues/291436](https://github.com/NixOS/nixpkgs/issues/291436) But it is deployed as a bunch of docker containers, so probably pretty hard to package and set up a NixOS module for. So in the meantime my plan is to just deploy the official docker compose file as a NixOS systemd unit which starts the containers at boot.
+Fixed the installation path by removing the extra /usr in the install cmake line.
+Also updated to last release version.
+Ready for review.
