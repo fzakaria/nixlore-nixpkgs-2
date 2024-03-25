@@ -1,27 +1,29 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quiet: init at 2.3.2
-Date: Thu, 21 Mar 2024 05:54:44 +0000
-Message-ID: <254839.rc1533283754@nixpkgs.nixlore.dev>
-In-Reply-To: <254839.rc1503266960@nixpkgs.nixlore.dev>
-References: <254839@nixpkgs.nixlore.dev> <254839.rc1503266960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maa-assistant-arknights: init at 5.2.0, maa-cli: init at 0.4.4
+Date: Mon, 25 Mar 2024 12:02:22 +0000
+Message-ID: <254916.rc1537479115@nixpkgs.nixlore.dev>
+In-Reply-To: <254916.patch.42f0200b3287@nixpkgs.nixlore.dev>
+References: <254916@nixpkgs.nixlore.dev> <254916.patch.42f0200b3287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254839#discussion_r1533283754
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254916#discussion_r1537479115
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/qu/quiet/package.nix b/pkgs/by-name/qu/quiet/package.nix
-> @@ -0,0 +1,27 @@
+> diff --git a/pkgs/by-name/ma/maa-cli/package.nix b/pkgs/by-name/ma/maa-cli/package.nix
+> @@ -0,0 +1,68 @@
 > [...]
-> +    hash = "sha256-2rrm8ejuDR1yjj5qpmKLYMniuirTQEtMTd0pUGkgEhU=";
-> +  };
-> +
-> +  extraInstallCommands = ''
-> +    mv $out/bin/quiet-${version} $out/bin/${pname}
+> +    mkdir -p $out/share/fish/vendor_completions.d/
+> +    $out/bin/maa complete zsh > $out/share/zsh/site-functions/_maa
+> +    $out/bin/maa complete bash > $out/share/bash-completion/completions/maa.bash
+> +    $out/bin/maa complete fish > $out/share/fish/vendor_completions.d/maa.fish
 > +  '';
 > +
 > +  meta = with lib; {
+> +    description = "A simple CLI for MAA by Rust.";
 
-Although I don't feel this change necessary, it has been done to move this Pull Request forward in: https://github.com/NixOS/nixpkgs/pull/254839/commits/54b9192bc1baf399bd0bf63e2a51a34fb1ad6a59
+```suggestion
+    description = "A simple CLI for MAA by Rust";
+```
