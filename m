@@ -1,15 +1,19 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "illustris" <illustris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libreoffice: offer the qt variant in still and fresh versions
-Date: Sun, 24 Mar 2024 10:31:25 +0000
-Message-ID: <219593.merged.1711276285@nixpkgs.nixlore.dev>
-In-Reply-To: <219593@nixpkgs.nixlore.dev>
-References: <219593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/druid: init module and package
+Date: Mon, 25 Mar 2024 18:58:32 +0000
+Message-ID: <219942.r1958545646@nixpkgs.nixlore.dev>
+In-Reply-To: <219942@nixpkgs.nixlore.dev>
+References: <219942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219593
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219942#pullrequestreview-1958545646
+X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a076e82dde9562623712ed5d71850db5e1fd127c.
+Approved.
+
+Thanks!
+
+Reviewed-by: illustris <illustris@users.noreply.github.com>
