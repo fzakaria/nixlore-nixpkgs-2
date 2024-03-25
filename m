@@ -1,15 +1,17 @@
-From: "andreoss" <andreoss@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: FileNotFoundError: [Errno 2] No such file or directory: '/boot/efi/nixos'
-Date: Sun, 03 Mar 2024 23:59:10 +0000
-Message-ID: <222116.closed.1709510350@nixpkgs.nixlore.dev>
-In-Reply-To: <222116@nixpkgs.nixlore.dev>
-References: <222116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-exporters: support nftables
+Date: Mon, 25 Mar 2024 15:37:29 +0000
+Message-ID: <222415.c2018299791@nixpkgs.nixlore.dev>
+In-Reply-To: <222415@nixpkgs.nixlore.dev>
+References: <222415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222116
-X-GitHub-Login: andreoss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222415#issuecomment-2018299791
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3690
