@@ -1,28 +1,23 @@
-From: "workflow" <workflow@users.noreply.github.com>
+From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Audio Support for Dell XPS 17 9700
-Date: Sat, 23 Mar 2024 19:08:04 +0000
-Message-ID: <130882.c2016578154@nixpkgs.nixlore.dev>
+Date: Mon, 25 Mar 2024 16:24:27 +0000
+Message-ID: <130882.c2018400543@nixpkgs.nixlore.dev>
 In-Reply-To: <130882@nixpkgs.nixlore.dev>
 References: <130882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130882#issuecomment-2016578154
-X-GitHub-Login: workflow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130882#issuecomment-2018400543
+X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks! I actually fixed my issue using `sudo alsactl init` the first tine and enabling `sound.enable = true;` to persist it accross boot. Cf #294048 for webcam support.
-
-Without my [kernel overrides](https://github.com/workflow/dotfiles/blob/fe458ebe54c659baadc9ee0a503edd4b971864a1/machines/flexbox/system.nix#L22) the internal mic is still not working on `6.1.76`.
-The kernel options above are now enabled by default, but this line is still required:
-` options snd-hda-intel model=auto, enable_msi=1`
-
-Running `sudo alsactl init` gives the following error:
+No, this error is due to the fact that `/bin/rm` is not existent in NixOs. I created a true issue there https://github.com/NixOS/nixpkgs/issues/294170 but in the meantime I used a dirty workaround I should have listed, which is to run:
 ```
-Found hardware: "HDA-Intel" "Nvidia GPU 93 HDMI/DP" "HDA:10de0093,1028098f,00100100" "0x1028" "0x098f"
-Hardware is initialized using a generic method
-alsa-lib main.c:846:(execute_sequence) exec '/bin/rm -rf /var/lib/alsa/card1.conf.d' failed (exit code 1)
+$ sudo mkdir /bin
+$ sudo ln -s /run/current-system/sw/bin/rm /bin
+$ sudo ln -s /run/current-system/sw/bin/mkdir /bin
 ```
+This is quite dirty, but does the job until the above issue is fixed.
 
-likely because it's already enabled, my `sound.enable` was on.
+But really cool, with `  options snd-hda-intel model=auto, enable_msi=1` do you mean that `alsactl init` is not required anymore? Any idea if it is somehow possible to automatically run this when the hardware needs it?
