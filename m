@@ -1,15 +1,21 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python311Packages.moddb a dependency of lutris on staging-next
-Date: Tue, 19 Mar 2024 08:44:51 +0000
-Message-ID: <259290.closed.1710837891@nixpkgs.nixlore.dev>
-In-Reply-To: <259290@nixpkgs.nixlore.dev>
-References: <259290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mattermost-desktop: respect NIXOS_OZONE_WL
+Date: Tue, 26 Mar 2024 21:00:59 +0000
+Message-ID: <259351.r1961727127@nixpkgs.nixlore.dev>
+In-Reply-To: <259351@nixpkgs.nixlore.dev>
+References: <259351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259290
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259351#pullrequestreview-1961727127
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+This PR looks good and seems to work!
+
+It looks like it has a merge conflict now. Would you mind rebasing it?
+
+Reviewed-by: lilyinstarlight <lilyinstarlight@users.noreply.github.com>
