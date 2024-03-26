@@ -1,17 +1,15 @@
-From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] doc: Document disabling cargo phases in Rust builds
-Date: Sat, 23 Mar 2024 17:58:04 +0000
-Message-ID: <247035.r1956414626@nixpkgs.nixlore.dev>
-In-Reply-To: <247035@nixpkgs.nixlore.dev>
-References: <247035@nixpkgs.nixlore.dev>
+Subject: Re: install generated boot.initrd.secrets not working with nixos-rebuild build-vm
+Date: Tue, 26 Mar 2024 10:46:25 +0000
+Message-ID: <246835.c2020097832@nixpkgs.nixlore.dev>
+In-Reply-To: <246835@nixpkgs.nixlore.dev>
+References: <246835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247035#pullrequestreview-1956414626
-X-GitHub-Login: lolbinarycat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246835#issuecomment-2020097832
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: lolbinarycat <lolbinarycat@users.noreply.github.com>
+You want to use nixos-rebuild build-vm-with-bootloader instead.
