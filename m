@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pinentry: remove multiple outputs
-Date: Sun, 10 Mar 2024 17:07:49 +0000
-Message-ID: <133542.c1987296845@nixpkgs.nixlore.dev>
-In-Reply-To: <133542@nixpkgs.nixlore.dev>
-References: <133542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/fish: remove `promptInit` in favor of `interactiveShellInit`
+Date: Wed, 27 Mar 2024 08:39:45 +0000
+Message-ID: <133161.closed.1711528785@nixpkgs.nixlore.dev>
+In-Reply-To: <133161@nixpkgs.nixlore.dev>
+References: <133161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133542#issuecomment-1987296845
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133161
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix in https://github.com/NixOS/nixpkgs/pull/294771.
+Closed without merging.
