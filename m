@@ -1,19 +1,21 @@
-From: "jhvst" <jhvst@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: makeInitrdNG: malformed squashfs images when filesize exceeds 2GB
-Date: Tue, 26 Mar 2024 00:57:25 +0000
-Message-ID: <203593.c2019198261@nixpkgs.nixlore.dev>
+Date: Wed, 27 Mar 2024 06:20:42 +0000
+Message-ID: <203593.c2022045554@nixpkgs.nixlore.dev>
 In-Reply-To: <203593@nixpkgs.nixlore.dev>
 References: <203593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/203593#issuecomment-2019198261
-X-GitHub-Login: jhvst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/203593#issuecomment-2022045554
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I do not think so, but I may be wrong: the `shell_on_fail` boot option drops you into a initrd environment, right? The bootup certainly works to this stage. Moreover, as the squashfs image can be fetched from the network and then continued successfully while in the supposed initrd environment (and we do this quite often with @tupakkatapa, as we daily-drive our patchset which implements the workaround suggestion of @lheckemann above) it seems that the initrd is actually fine, but the problem is with the squashfs file which extends over 2GB limit. It might of course be possible that the initrd is somehow pruned to an extent, but it affecting only one file but not the integrity of anything else seems unlikely to me given the current information.
+@jhvst Look at how this initrd is created: https://github.com/NixOS/nixpkgs/blob/fd2ac5b6f33ef73d6019587eb1e7982db46eab15/nixos/modules/installer/netboot/netboot.nix#L90-L99
 
-FWIW, we wish to eventually upstream the changes for the workaround (see: #203750), but I guess an alternative solution would be to troubleshoot this issue. However, both options are low priority for us, while the required effort seems coincidentally high.
+The ordinary initrd is used in `prepend`, meaning this initrd contains two compressed initrds; one is the normal one, and then after it is one containing only the squashfs.
 
-My current ETA is that I _may_ take a look at this sometime in June/July, but cannot promise any resolution.
+This means that if the initrd is being truncated during load because it is too long, only the squashfs would be affected.
+
+So I think my explanation is still very likely correct.
