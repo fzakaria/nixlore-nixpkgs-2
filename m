@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] p3x-onenote: 2024.10.110 -> 2024.10.117
-Date: Thu, 21 Mar 2024 17:40:44 +0000
-Message-ID: <255942.c2013152667@nixpkgs.nixlore.dev>
+Date: Wed, 27 Mar 2024 07:48:32 +0000
+Message-ID: <255942.c2022142867@nixpkgs.nixlore.dev>
 In-Reply-To: <255942@nixpkgs.nixlore.dev>
 References: <255942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255942#issuecomment-2013152667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255942#issuecomment-2022142867
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,9 +23,9 @@ meta.homepage for p3x-onenote is: https://github.com/patrikx3/onenote
 
 ###### To inspect upstream changes
 
-- [Release on GitHub](https://github.com/patrikx3/onenote/releases/tag/v2024.4.157)
+- [Release on GitHub](https://github.com/patrikx3/onenote/releases/tag/v2024.4.160)
 
-- [Compare changes on GitHub](https://github.com/patrikx3/onenote/compare/v2023.4.117...v2024.4.157)
+- [Compare changes on GitHub](https://github.com/patrikx3/onenote/compare/v2023.4.117...v2024.4.160)
 
 ###### Impact
 
@@ -35,8 +35,8 @@ meta.homepage for p3x-onenote is: https://github.com/patrikx3/onenote
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 2024.4.157 with grep in /nix/store/9fn24nga6qlcxwmb2d72r8m02pbm1j64-p3x-onenote-2024.4.157
-- found 2024.4.157 in filename of file in /nix/store/9fn24nga6qlcxwmb2d72r8m02pbm1j64-p3x-onenote-2024.4.157
+- found 2024.4.160 with grep in /nix/store/w82xj3zfj8mcpalwaq7zmq1sic9573rn-p3x-onenote-2024.4.160
+- found 2024.4.160 in filename of file in /nix/store/w82xj3zfj8mcpalwaq7zmq1sic9573rn-p3x-onenote-2024.4.160
 
 ---
 
@@ -54,7 +54,7 @@ p3x-onenote
 
 Either **download from Cachix**:
 ```
-nix-store -r /nix/store/9fn24nga6qlcxwmb2d72r8m02pbm1j64-p3x-onenote-2024.4.157 \
+nix-store -r /nix/store/w82xj3zfj8mcpalwaq7zmq1sic9573rn-p3x-onenote-2024.4.160 \
   --option binary-caches 'https://cache.nixos.org/ https://nix-community.cachix.org/' \
   --option trusted-public-keys '
   nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=
@@ -66,16 +66,16 @@ For the Cachix download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A p3x-onenote https://github.com/r-ryantm/nixpkgs/archive/ddcdae925b91d99a605a230958e52b3526e63fe3.tar.gz
+nix-build -A p3x-onenote https://github.com/r-ryantm/nixpkgs/archive/b718ce821e1525cfcb2cb8d293a19ab935429283.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/ddcdae925b91d99a605a230958e52b3526e63fe3#p3x-onenote
+nix build github:r-ryantm/nixpkgs/b718ce821e1525cfcb2cb8d293a19ab935429283#p3x-onenote
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/9fn24nga6qlcxwmb2d72r8m02pbm1j64-p3x-onenote-2024.4.157
-ls -la /nix/store/9fn24nga6qlcxwmb2d72r8m02pbm1j64-p3x-onenote-2024.4.157/bin
+ls -la /nix/store/w82xj3zfj8mcpalwaq7zmq1sic9573rn-p3x-onenote-2024.4.160
+ls -la /nix/store/w82xj3zfj8mcpalwaq7zmq1sic9573rn-p3x-onenote-2024.4.160/bin
 ```
 ---
 
