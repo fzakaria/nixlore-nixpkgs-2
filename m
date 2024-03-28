@@ -1,33 +1,18 @@
-From: "matthiasdotsh" <matthiasdotsh@users.noreply.github.com>
+From: "greygoody" <greygoody@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ZFS snapshot dir not accessible in non-root `neededForBoot` mounts
-Date: Tue, 26 Mar 2024 19:33:04 +0000
-Message-ID: <257505.c2021309447@nixpkgs.nixlore.dev>
-In-Reply-To: <257505@nixpkgs.nixlore.dev>
-References: <257505@nixpkgs.nixlore.dev>
+Subject: Re: Package request: mojo
+Date: Thu, 28 Mar 2024 22:33:25 +0000
+Message-ID: <257274.c2026246669@nixpkgs.nixlore.dev>
+In-Reply-To: <257274@nixpkgs.nixlore.dev>
+References: <257274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257505#issuecomment-2021309447
-X-GitHub-Login: matthiasdotsh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257274#issuecomment-2026246669
+X-GitHub-Login: greygoody
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same here.
+i can't understand why you take it so lightly , it's the one of the most important enhancements of one of the most important programming languages of current times, and you say just because it's in early stages we have to wait ? 
+it's very very important to have this, sadly i'm new to nixos but i encourage anybody that knows how, please have some attempts on this , maybe as previous comment suggested add it as unfree package, by the way stdlib is opensource now.
 
-However, I have to mount the snapshots slightly differently.
-
-The following works for me:
-```bash
-mkdir -p /tmp/zfsmount
-sudo mount -t zfs rpool/encrypted/safe@zfs-auto-snap_hourly-2024-03-26-06h00 /tmp/zfsmount
-```
-
-Your suggestion
-```bash
-sudo mount -t zfs rpool/encrypted/safe@zfs-auto-snap_hourly-2024-03-26-06h00 -o remount
-```
-
- Gives me:
-```
-mount: rpool/encrypted/safe@zfs-auto-snap_hourly-2024-03-26-06h00: mount point does not exist.
-```
+> Before deciding to add this package, it's important to check what kind of license the project will eventually have. Currently, it doesn't have a clear license and is only talking about gradually becoming open source. Additionally, it's worth noting that the SDK is still in its early stages, as it was recently made available for download, even though it shows promise as discussed [here](https://www.modular.com/blog/mojo-its-finally-here).
