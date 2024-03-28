@@ -1,15 +1,27 @@
-From: "alex800121" <alex800121@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Bitfocus Companion
-Date: Mon, 25 Mar 2024 04:49:35 +0000
-Message-ID: <232941.c2017205020@nixpkgs.nixlore.dev>
-In-Reply-To: <232941@nixpkgs.nixlore.dev>
-References: <232941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hikari: init at 2.0.0.dev124
+Date: Thu, 28 Mar 2024 08:45:04 +0000
+Message-ID: <232557.rc1542525480@nixpkgs.nixlore.dev>
+In-Reply-To: <232557.rc1252356139@nixpkgs.nixlore.dev>
+References: <232557@nixpkgs.nixlore.dev> <232557.rc1252356139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232941#issuecomment-2017205020
-X-GitHub-Login: alex800121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232557#discussion_r1542525480
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I attempted to package this app, but encountered some problem when vite needs a display server and cannot be run in a nix build sandbox, which is a headless environment.
+> diff --git a/pkgs/development/python-modules/hikari/update.sh b/pkgs/development/python-modules/hikari/update.sh
+> @@ -0,0 +1,9 @@
+> [...]
+> +#! nix-shell -i bash -p gnused curl jq common-updater-scripts
+> +# Update version
+> +VERSION="$(curl -sL "https://api.github.com/repos/buchen/portfolio/tags" | jq '.[0].name' --raw-output)"
+> +update-source-version portfolio "$VERSION"
+> +
+> +# Update Git hash (see ./README.md)
+> +GIT_HASH=$(curl "https://api.github.com/repos/hikari-py/hikari/tags" | jq 'map(select(.name == "'$VERSION'")) | .[0].commit.sha' | sed 's/"//g')
+> +sed -i "s/git_hash = \"[a-f0-9]\{40\}\"/git_hash = \"$GIT_HASH\"/g" ./default.nix
+
+I have borrowed the code from the Fastly package and adjusted it for this one; everything works as expected, without an update script being involved.
