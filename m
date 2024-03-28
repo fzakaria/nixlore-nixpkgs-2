@@ -1,15 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "tjkirch" <tjkirch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] retroarch: fix build on Darwin
-Date: Mon, 05 Feb 2024 14:42:58 +0000
-Message-ID: <102230.closed.1707144178@nixpkgs.nixlore.dev>
-In-Reply-To: <102230@nixpkgs.nixlore.dev>
-References: <102230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ptouch-print: init at 1.4.3
+Date: Thu, 28 Mar 2024 04:58:49 +0000
+Message-ID: <102155.c2024396823@nixpkgs.nixlore.dev>
+In-Reply-To: <102155@nixpkgs.nixlore.dev>
+References: <102155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102230
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102155#issuecomment-2024396823
+X-GitHub-Login: tjkirch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> It looks like this homepage and source has fallen off the internet.
+
+See https://github.com/NixOS/nixpkgs/pull/197981
