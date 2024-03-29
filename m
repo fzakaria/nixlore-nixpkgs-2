@@ -1,15 +1,15 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] murmur: Deprecate old name
-Date: Sat, 23 Mar 2024 14:32:43 +0000
-Message-ID: <140147.closed.1711204363@nixpkgs.nixlore.dev>
-In-Reply-To: <140147@nixpkgs.nixlore.dev>
-References: <140147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pantheon: manage user session with systemd
+Date: Fri, 29 Mar 2024 02:46:40 +0000
+Message-ID: <140429.c2026517187@nixpkgs.nixlore.dev>
+In-Reply-To: <140429@nixpkgs.nixlore.dev>
+References: <140429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140147
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140429#issuecomment-2026517187
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+https://github.com/elementary/session-settings/pull/73 has been merged, I would like to land this soon
