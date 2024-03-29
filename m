@@ -1,31 +1,42 @@
-From: "AlexandreTunstall" <AlexandreTunstall@users.noreply.github.com>
+From: "skeuchel" <skeuchel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] haskell.compiler.ghc*: fix cross-built native GHC
-Date: Fri, 29 Mar 2024 10:13:59 +0000
-Message-ID: <243619.c2027022996@nixpkgs.nixlore.dev>
+Date: Fri, 29 Mar 2024 10:26:23 +0000
+Message-ID: <243619.c2027038400@nixpkgs.nixlore.dev>
 In-Reply-To: <243619@nixpkgs.nixlore.dev>
 References: <243619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243619#issuecomment-2027022996
-X-GitHub-Login: AlexandreTunstall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243619#issuecomment-2027038400
+X-GitHub-Login: skeuchel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The first commit, which runs autoreconfHook for some versions and patches ./configure for others. This creates a real footgun. Let's run autoreconfHook everywhere and not patch ./configure.
+This is great. Thanks for doing this! I hope we can use this to get "trusted" bootstrap tarballs for new platforms (riscv64) without waiting for GHCHQ to release bindists.
 
-This is no longer necessary due to the removal of 8.8.4.
+I have not yet built any of it but looked over some of the changes.
 
-> Details? Bug report? A long-form explanation of what has been accomplished and what does/doesn't work should go in the commit message for the last commit.
+#### Unregisterised riscv64 builds
+  This is a pity but of course unavoidable in general for new platforms. I would still like to get newer e.g. >= 9.6 registerised builds working if possible. I think @AlexandreTunstall had some trouble with registerised **cross-compiled** ghcs. Can you comment what exactly went wrong and which versions you tried? In my experience **native** registerised builds for >= 9.6 work out of the box. Also Debian ships with a **native** 9.4.7 registerised build which I believe they got working by [building against llvm 15](https://salsa.debian.org/haskell-team/DHG_packages/-/blob/7e045c97427d5be1f1174c855a887540613df46c/p/ghc/debian/patches/newer-llvm). Might be useful if you do any testing since that is less painful than starting from an unregisterised one. Here is the info of that build:
+```
+$ ghc --info | egrep -i 'cross|boot|link|llvm|interp|ffi|register|ways'
+ ,("C compiler link flags","-fuse-ld=bfd")
+ ,("cross compiling","NO")
+ ,("target has RTS linker","NO")
+ ,("Unregisterised","NO")
+ ,("LLVM target","riscv64-unknown-linux")
+ ,("LLVM llc command","llc-15")
+ ,("LLVM opt command","opt-15")
+ ,("LLVM clang command","clang")
+ ,("Use interpreter","YES")
+ ,("RTS ways","debug thr thr_debug thr_p dyn debug_dyn thr_dyn thr_debug_dyn thr_debug_p debug_p")
+ ,("Use LibFFI","YES")
+ ,("Booter version","9.4.7")
+ ,("Have interpreter","YES")
+ ,("Target default backend","LLVM")
+```
 
-See #173952, which is a fix for binutils-wrapper. cc-wrapper has the same problem: they reference the build platform's shell in the wrapper script when they should be referencing the host platform's shell.
-
-This results in GHC not being runnable on the host platform without emulating the build platform.
-
-> I'm having trouble understanding this. If the cross-built GHC doesn't work, how does it "allow users to port GHC to platforms that Nixpkgs doesn't support natively"?
-
-Emulation can be used as a workaround.
-
-> Please add an entry to tests.cross.sanity for a good build=x86_64 example of a build that should succeed with this PR? That will guard against anybody undoing all your hard work later on!
-
-Done. I haven't limited it to x86_64, as I assume that cross-compiling should work on any build platform.
+#### Interpreter in riscv64 hadrian builds
+The move to hadrian initially disabled the interpreter on riscv64. This is a bit minor if you just want a compiler to bootstrap. There are two upstream MRs enabling that again:
+- https://gitlab.haskell.org/ghc/ghc/-/merge_requests/10714 (merged)
+- https://gitlab.haskell.org/ghc/ghc/-/merge_requests/12286 (pending)
