@@ -1,15 +1,15 @@
-From: "vinstonsalim" <vinstonsalim@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] jetbrains: add plugin support
-Date: Thu, 28 Mar 2024 11:04:20 +0000
-Message-ID: <223593.c2024922818@nixpkgs.nixlore.dev>
-In-Reply-To: <223593@nixpkgs.nixlore.dev>
-References: <223593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] curo-ui: init at 6.3.23
+Date: Fri, 29 Mar 2024 10:17:10 +0000
+Message-ID: <223633.c2027026091@nixpkgs.nixlore.dev>
+In-Reply-To: <223633@nixpkgs.nixlore.dev>
+References: <223633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223593#issuecomment-2024922818
-X-GitHub-Login: vinstonsalim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223633#issuecomment-2027026091
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@spy4x i worked !!! on at least on my PhpStorm ver 2023.2
+I can't download the application anymore, please reopen the PR if you find a way to get it working. Thanks!
