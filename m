@@ -1,32 +1,91 @@
-From: "boustanihani" <boustanihani@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Postman cannot be downloaded from nixpkgs.
-Date: Wed, 27 Mar 2024 01:15:59 +0000
-Message-ID: <259147.c2021747146@nixpkgs.nixlore.dev>
-In-Reply-To: <259147@nixpkgs.nixlore.dev>
-References: <259147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pugixml: 1.13 -> 1.14
+Date: Fri, 29 Mar 2024 19:46:59 +0000
+Message-ID: <259438.r1969515859@nixpkgs.nixlore.dev>
+In-Reply-To: <259438@nixpkgs.nixlore.dev>
+References: <259438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259147#issuecomment-2021747146
-X-GitHub-Login: boustanihani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259438#pullrequestreview-1969515859
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Getting the fllowing error on NixOS 23.11
+Approved.
 
-```
-building '/nix/store/wivdcvbharqx3nmiwwh9g0jml2fjvqrm-postman-10.18.6.tar.gz.drv'...
+The rpcs3 build failure seems unrelated, since it fails on Hydra.
 
-trying https://dl.pstmn.io/download/version/10.18.6/linux64
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-curl: (22) The requested URL returned error: 404
-error: cannot download postman-10.18.6.tar.gz from any mirror
-error: builder for '/nix/store/wivdcvbharqx3nmiwwh9g0jml2fjvqrm-postman-10.18.6.tar.gz.drv' failed with exit code 1
-error: 1 dependencies of derivation '/nix/store/7s63l9kjkvnbpkp1xp8slzrj4xad6hda-postman-10.18.6.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/1nf6mrwx77dj9z54iqjkk0wqk9vfrj78-system-path.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/yn9pqmdfajydiw4i1lc6d7biag5cvm11-nixos-system-i7-3770S-23.11.5541.56528ee42526.drv' failed to build
+Result of `nixpkgs-review pr 259438` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```
-![Bildschirmfoto vom 2024-03-27 02-13-37](https://github.com/NixOS/nixpkgs/assets/4227548/ce4e8d9f-1327-4f8c-b19e-dd046484f1b5)
+  1 package marked as broken and skipped:
+
+- PlistCpp
+
+  1 package failed to build:
+
+- rpcs3
+
+  59 packages built:
+
+- adriconf
+- blender
+- blender-hip
+- cegui
+- cemu
+- cutterPlugins.rz-ghidra
+- darktable
+- dolphin-emu
+- filezilla
+- frigate
+- gerbera
+- gnomeExtensions.x11-gestures
+- gnss-sdr
+- hikounomizu
+- kiwix
+- kiwix-tools
+- kodi-wayland
+- kodiPackages.pvr-iptvsimple
+- libgourou
+- libkiwix
+- libxisf
+- mame
+- mame-tools (mame-tools.tools ,mame.tools)
+- mkvtoolnix
+- mkvtoolnix-cli
+- mpvScripts.convert
+- mspds
+- mudlet
+- ogre (ogre_14)
+- ogre_13
+- opendungeons
+- openvino
+- openvino.python
+- organicmaps
+- osl
+- pantheon.elementary-greeter
+- pantheon.switchboard-plug-mouse-touchpad
+- pantheon.switchboard-with-plugs
+- pantheon.touchegg
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-with-indicators
+- photoprism
+- photoqt
+- poedit
+- pugixml
+- python310Packages.openvino
+- python311Packages.openvino
+- rizinPlugins.rz-ghidra
+- stuntrally
+- touchegg
+- vkdt
+- vkdt-wayland
+- waylandpp
+- waylandpp.bin
+- waylandpp.dev
+- waylandpp.devman
+- waylandpp.doc
+- waylandpp.lib
+- xib2nib
+
+Reviewed-by: panicgh <panicgh@users.noreply.github.com>
