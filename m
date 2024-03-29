@@ -1,15 +1,19 @@
-From: "tobiasBora" <tobiasBora@users.noreply.github.com>
+From: "hraban" <hraban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Kdenlive/mlt: enable glaxnimate to add vectorial animations
-Date: Tue, 26 Mar 2024 23:03:16 +0000
-Message-ID: <209941.c2021611255@nixpkgs.nixlore.dev>
-In-Reply-To: <209941@nixpkgs.nixlore.dev>
-References: <209941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xbar: init at 2.1.7-beta
+Date: Fri, 29 Mar 2024 15:11:41 +0000
+Message-ID: <209794.r1968739282@nixpkgs.nixlore.dev>
+In-Reply-To: <209794@nixpkgs.nixlore.dev>
+References: <209794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209941#issuecomment-2021611255
-X-GitHub-Login: tobiasBora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209794#pullrequestreview-1968739282
+X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This version should work now (let's wait maybe for the tests to finish first). By just specifying the only actually needed library, we get rid of the mlt error (actually, mlt seems to automatically disable glaxnimate support if qt is disabled, without providing any error).
+I'm going to change my original feedback about compiling from source being preferable on the basis that one of the dependencies for this isn't available for darwin in nixpkgs, it only works on linux. I don't think it's fair to make this PR contingent on fixing that, as well. It would be nice to add a comment, maybe?
+
+"Downloading as binary package for now because compiling from source requires wails, which is currently only available for linux in nixpkgs."
+
+What do y'all think?
