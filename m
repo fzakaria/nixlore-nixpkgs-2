@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ivpn-service: 3.10.15 -> 3.14.17
-Date: Tue, 19 Mar 2024 19:42:56 +0000
-Message-ID: <248824.c2007986061@nixpkgs.nixlore.dev>
+Date: Sat, 30 Mar 2024 18:15:53 +0000
+Message-ID: <248824.c2028415776@nixpkgs.nixlore.dev>
 In-Reply-To: <248824@nixpkgs.nixlore.dev>
 References: <248824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248824#issuecomment-2007986061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248824#issuecomment-2028415776
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,16 +18,16 @@ meta.description for ivpn-service is: Official IVPN Desktop app
 
 meta.homepage for ivpn-service is: https://www.ivpn.net/apps
 
-meta.changelog for ivpn-service is: https://github.com/ivpn/desktop-app/releases/tag/v3.14.2
+meta.changelog for ivpn-service is: https://github.com/ivpn/desktop-app/releases/tag/v3.14.12
 
 ###### Updates performed
 - Golang update
 
 ###### To inspect upstream changes
 
-- [Release on GitHub](https://github.com/ivpn/desktop-app/releases/tag/v3.14.2)
+- [Release on GitHub](https://github.com/ivpn/desktop-app/releases/tag/v3.14.12)
 
-- [Compare changes on GitHub](https://github.com/ivpn/desktop-app/compare/v3.10.15...v3.14.2)
+- [Compare changes on GitHub](https://github.com/ivpn/desktop-app/compare/v3.10.15...v3.14.12)
 
 ###### Impact
 
@@ -37,8 +37,8 @@ meta.changelog for ivpn-service is: https://github.com/ivpn/desktop-app/releases
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 3.14.2 with grep in /nix/store/gm8z99i6bc0kmiri565s6vy0a4snqa4w-ivpn-service-3.14.2
-- found 3.14.2 in filename of file in /nix/store/gm8z99i6bc0kmiri565s6vy0a4snqa4w-ivpn-service-3.14.2
+- found 3.14.12 with grep in /nix/store/jwhinhy1hfi7i5mmfn14jdkn1zsrcrvj-ivpn-service-3.14.12
+- found 3.14.12 in filename of file in /nix/store/jwhinhy1hfi7i5mmfn14jdkn1zsrcrvj-ivpn-service-3.14.12
 
 ---
 
@@ -57,7 +57,7 @@ ivpn-service
 
 Either **download from Cachix**:
 ```
-nix-store -r /nix/store/gm8z99i6bc0kmiri565s6vy0a4snqa4w-ivpn-service-3.14.2 \
+nix-store -r /nix/store/jwhinhy1hfi7i5mmfn14jdkn1zsrcrvj-ivpn-service-3.14.12 \
   --option binary-caches 'https://cache.nixos.org/ https://nix-community.cachix.org/' \
   --option trusted-public-keys '
   nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=
@@ -69,16 +69,16 @@ For the Cachix download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A ivpn-service https://github.com/r-ryantm/nixpkgs/archive/c7f120c108face5e83b9c4bedc75c5f4c54e4dd8.tar.gz
+nix-build -A ivpn-service https://github.com/r-ryantm/nixpkgs/archive/b03f5546d55a3770b848b3894447f3a5443d635e.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/c7f120c108face5e83b9c4bedc75c5f4c54e4dd8#ivpn-service
+nix build github:r-ryantm/nixpkgs/b03f5546d55a3770b848b3894447f3a5443d635e#ivpn-service
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/gm8z99i6bc0kmiri565s6vy0a4snqa4w-ivpn-service-3.14.2
-ls -la /nix/store/gm8z99i6bc0kmiri565s6vy0a4snqa4w-ivpn-service-3.14.2/bin
+ls -la /nix/store/jwhinhy1hfi7i5mmfn14jdkn1zsrcrvj-ivpn-service-3.14.12
+ls -la /nix/store/jwhinhy1hfi7i5mmfn14jdkn1zsrcrvj-ivpn-service-3.14.12/bin
 ```
 ---
 
