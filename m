@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libpulsar: 2.10.2 -> 3.5.0, pythonPackages.pulsar: init at 3.4.1
-Date: Sat, 30 Mar 2024 12:10:55 +0000
-Message-ID: <243288.merged.1711800655@nixpkgs.nixlore.dev>
-In-Reply-To: <243288@nixpkgs.nixlore.dev>
-References: <243288@nixpkgs.nixlore.dev>
+Subject: Re: [manual] Nextcloud alternate webserver reverse-proxy
+Date: Sat, 30 Mar 2024 12:41:04 +0000
+Message-ID: <243203.c2028041823@nixpkgs.nixlore.dev>
+In-Reply-To: <243203@nixpkgs.nixlore.dev>
+References: <243203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243288
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243203#issuecomment-2028041823
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b58c708841e7ef7e484fc5c187f7213fb5193fac.
+Is someone still interested in using Caddy as a webserver, I added a practical configuration example to the NixOS wiki https://nixos.wiki/wiki/Nextcloud#Use_Caddy_as_webserver
