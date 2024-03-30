@@ -1,27 +1,20 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] actiona: init at 3.10.2
-Date: Sat, 30 Mar 2024 10:35:34 +0000
-Message-ID: <256946.rc1545271191@nixpkgs.nixlore.dev>
-In-Reply-To: <256946.rc1545110345@nixpkgs.nixlore.dev>
-References: <256946@nixpkgs.nixlore.dev> <256946.rc1545110345@nixpkgs.nixlore.dev>
+Date: Sat, 30 Mar 2024 12:23:15 +0000
+Message-ID: <256946.rc1545327551@nixpkgs.nixlore.dev>
+In-Reply-To: <256946.rc1545110129@nixpkgs.nixlore.dev>
+References: <256946@nixpkgs.nixlore.dev> <256946.rc1545110129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256946#discussion_r1545271191
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256946#discussion_r1545327551
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/misc/actiona/default.nix b/pkgs/applications/misc/actiona/default.nix
 > @@ -0,0 +1,104 @@
-> [...]
-> +    repo = "actiona";
-> +    rev = "v${finalAttrs.version}";
-> +    hash = "sha256-4RKCNEniBBx0kDwdHVZOqXYeGCsH8g6SfVc8JdDV0hI=";
-> +    fetchSubmodules = true;
-> +  };
-> +
-> +  patches =
-> +    lib.singleton ./fix-paths.patch
+> +{
+> +  lib,
 
-The new formatter forces it to be on the same line, which is not the best IMO, maybe I can force it to be on multiple lines if I add a comment.
+OK
