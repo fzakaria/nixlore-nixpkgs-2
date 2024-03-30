@@ -1,15 +1,17 @@
-From: "balsoft" <balsoft@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Castopod
-Date: Wed, 27 Mar 2024 14:27:38 +0000
-Message-ID: <219888.closed.1711549658@nixpkgs.nixlore.dev>
-In-Reply-To: <219888@nixpkgs.nixlore.dev>
-References: <219888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/druid: init module and package
+Date: Sat, 30 Mar 2024 09:43:20 +0000
+Message-ID: <219942.c2027994011@nixpkgs.nixlore.dev>
+In-Reply-To: <219942@nixpkgs.nixlore.dev>
+References: <219942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219888
-X-GitHub-Login: balsoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219942#issuecomment-2027994011
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1565
