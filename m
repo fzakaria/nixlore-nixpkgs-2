@@ -1,35 +1,41 @@
-From: "berdario" <berdario@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_doesn=E2=80=99t_boot:_symbol_grub=5Fis=5Fshim=5Flock?= =?utf-8?q?=5Fenabled_not_found?=
-Date: Mon, 25 Mar 2024 12:36:03 +0000
-Message-ID: <243026.c2017906318@nixpkgs.nixlore.dev>
-In-Reply-To: <243026@nixpkgs.nixlore.dev>
-References: <243026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gruppled-cursors, gruppled-lite-cursors: init at 1.0.0
+Date: Sun, 31 Mar 2024 18:45:29 +0000
+Message-ID: <242667.rc1545772391@nixpkgs.nixlore.dev>
+In-Reply-To: <242667.patch.de8b24678deb@nixpkgs.nixlore.dev>
+References: <242667@nixpkgs.nixlore.dev> <242667.patch.de8b24678deb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243026#issuecomment-2017906318
-X-GitHub-Login: berdario
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242667#discussion_r1545772391
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've also been affected by this, when upgrading from 23.05 to 23.11. This is on a Thinkpad t440s, not a RPi.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -28992,6 +28992,23 @@ with pkgs;
+> [...]
+> +        theme = "gruppled_white_lite";
+> +      };
+> +    })
+> +    gruppled-black-cursors
+> +    gruppled-black-lite-cursors
+> +    gruppled-white-cursors
+> +    gruppled-white-lite-cursors
+> +    ;
 
-IIRC, I installed Nixos on this machine via NIXOS_LUSTRATE several years ago, which is why I had an already existing dual boot setup with Grub and a separate /boot
-
-The boot specific configuration in my /etc/nixos/configuration.nix included:
-
+```suggestion
+    gruppled-black-cursors = callPackage ../data/icons/gruppled-cursors {
+      theme = "gruppled_black";
+    };
+    gruppled-black-lite-cursors = callPackage ../data/icons/gruppled-lite-cursors {
+      theme = "gruppled_black_lite";
+    };
+    gruppled-white-cursors = callPackage ../data/icons/gruppled-cursors {
+      theme = "gruppled_white";
+    };
+    gruppled-white-lite-cursors = callPackage ../data/icons/gruppled-lite-cursors {
+      theme = "gruppled_white_lite";
+    };
 ```
-  boot.loader.efi.canTouchEfiVariables = false;
-
-  boot.loader.grub.efiInstallAsRemovable = true;
-  boot.loader.efi.efiSysMountPoint = "/boot/efi";
-
-  boot.loader.grub.device = "nodev";
-  boot.loader.grub.efiSupport            = true;
-```
-
-(and a `boot.loader.grub.extraEntries` for the Windows dual boot).
-
-Since it seems that gummiboot/systemd-boot is arguably simpler, and sometimes recommended. I followed n8henrie's steps in the [Discourse thread](https://discourse.nixos.org/t/pi4-broken-on-23-11-uefi-zfs-root/36375/6?u=berdario), to switch away from Grub, I deleted all of the above configuration, and changed `fileSystems."/boot/efi" =` to `fileSystems."/boot" =` in hardware-configuration.nix
-
-Now everything seems to work as expected. I also took the opportunity to clean up a bunch of cruft in the ESP, the efi boot entries and also the whole of the old /boot partition (now that [support for XBOOTLDR landed](https://github.com/NixOS/nixpkgs/pull/285401) recently, I'll consider using it with systemd-boot after I'll upgrade to 24.05, but for now I have enough space)
+Isn't this just a more complicated form of this?
