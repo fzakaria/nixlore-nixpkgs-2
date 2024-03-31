@@ -1,12 +1,12 @@
 From: "jhollowe" <jhollowe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Add devcontainer config
-Date: Sun, 31 Mar 2024 03:25:40 +0000
-Message-ID: <211063.rc1545531711@nixpkgs.nixlore.dev>
+Date: Sun, 31 Mar 2024 03:26:58 +0000
+Message-ID: <211063.rc1545532062@nixpkgs.nixlore.dev>
 In-Reply-To: <211063.patch.227c0926cf9d@nixpkgs.nixlore.dev>
 References: <211063@nixpkgs.nixlore.dev> <211063.patch.227c0926cf9d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211063#discussion_r1545531711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211063#discussion_r1545532062
 X-GitHub-Login: jhollowe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,23 +20,7 @@ Content-Transfer-Encoding: 8bit
 > +  "features": {
 > +    "ghcr.io/devcontainers/features/nix:1": {
 > +      "multiUser": false
-> +    }
-> +  },
 
-It would be nice to add VS Code settings to set up Nix-specific IDE extensions.
+Auto enable flake support by adding `"extraNixConfig": "experimental-features = nix-command flakes",`
 
-```json
-	"customizations": {
-		"vscode": {
-			"extensions": [
-				"bbenoist.Nix",
-				"jnoortheen.nix-ide"
-			],
-			"settings": {
-				"nix.formatterPath": "nixpkgs-fmt",
-				"nix.enableLanguageServer": true,
-				"nix.serverPath": "nixd"
-			}
-		}
-	},
-```
+Add `"packages": "nixpkgs-fmt,nixd"` to support nix IDE and formatter.
