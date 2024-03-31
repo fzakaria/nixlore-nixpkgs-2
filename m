@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libhttpserver: init at 0.19.0
-Date: Mon, 25 Mar 2024 22:22:45 +0000
-Message-ID: <258998.merged.1711405365@nixpkgs.nixlore.dev>
-In-Reply-To: <258998@nixpkgs.nixlore.dev>
-References: <258998@nixpkgs.nixlore.dev>
+Subject: Re: Package request: DPP
+Date: Sun, 31 Mar 2024 16:16:05 +0000
+Message-ID: <258991.c2028811321@nixpkgs.nixlore.dev>
+In-Reply-To: <258991@nixpkgs.nixlore.dev>
+References: <258991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258998
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258991#issuecomment-2028811321
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 26b71defc439cbacfc95d017ce8c5d753449dc3b.
+This was added in #281320.
