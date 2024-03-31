@@ -1,15 +1,15 @@
-From: "rice-cracker-dev" <rice-cracker-dev@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/libvirtd: hooks support
-Date: Wed, 27 Mar 2024 14:19:17 +0000
-Message-ID: <232250.c2022891017@nixpkgs.nixlore.dev>
-In-Reply-To: <232250@nixpkgs.nixlore.dev>
-References: <232250@nixpkgs.nixlore.dev>
+Subject: Re: Package request: python3packages.rerun-sdk
+Date: Sun, 31 Mar 2024 15:32:42 +0000
+Message-ID: <232192.c2028798992@nixpkgs.nixlore.dev>
+In-Reply-To: <232192@nixpkgs.nixlore.dev>
+References: <232192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232250#issuecomment-2022891017
-X-GitHub-Login: rice-cracker-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232192#issuecomment-2028798992
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-can you elaborate on how this works?
+Was added in #289150.
