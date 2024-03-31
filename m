@@ -1,17 +1,42 @@
-From: "rolfschr" <rolfschr@users.noreply.github.com>
+From: "jhollowe" <jhollowe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vlc: DLNA/uPnP client doesn't work or detect anything
-Date: Thu, 21 Mar 2024 20:04:58 +0000
-Message-ID: <211419.c2013606320@nixpkgs.nixlore.dev>
-In-Reply-To: <211419@nixpkgs.nixlore.dev>
-References: <211419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add devcontainer config
+Date: Sun, 31 Mar 2024 03:25:40 +0000
+Message-ID: <211063.rc1545531711@nixpkgs.nixlore.dev>
+In-Reply-To: <211063.patch.227c0926cf9d@nixpkgs.nixlore.dev>
+References: <211063@nixpkgs.nixlore.dev> <211063.patch.227c0926cf9d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211419#issuecomment-2013606320
-X-GitHub-Login: rolfschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211063#discussion_r1545531711
+X-GitHub-Login: jhollowe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still relevant as of today. Nothing is shown while it works fine on Android with the same media server.
+> diff --git a/.devcontainer/devcontainer.json b/.devcontainer/devcontainer.json
+> @@ -0,0 +1,12 @@
+> +{
+> +  "name": "nixpkgs",
+> +  "image": "mcr.microsoft.com/devcontainers/universal:2-linux",
+> +  "features": {
+> +    "ghcr.io/devcontainers/features/nix:1": {
+> +      "multiUser": false
+> +    }
+> +  },
 
-![image](https://github.com/NixOS/nixpkgs/assets/1188465/2aec8bbe-2a17-4d43-bd1d-6fbf9bdb3c66)
+It would be nice to add VS Code settings to set up Nix-specific IDE extensions.
+
+```json
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"bbenoist.Nix",
+				"jnoortheen.nix-ide"
+			],
+			"settings": {
+				"nix.formatterPath": "nixpkgs-fmt",
+				"nix.enableLanguageServer": true,
+				"nix.serverPath": "nixd"
+			}
+		}
+	},
+```
