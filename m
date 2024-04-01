@@ -1,15 +1,15 @@
-From: "justinas" <justinas@users.noreply.github.com>
+From: "yshui" <yshui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ptouch-print: 1.4.3 -> 1.5
-Date: Sat, 30 Mar 2024 15:14:07 +0000
-Message-ID: <197981.closed.1711811647@nixpkgs.nixlore.dev>
-In-Reply-To: <197981@nixpkgs.nixlore.dev>
-References: <197981@nixpkgs.nixlore.dev>
+Subject: Re: [Tracking] ROCm packages
+Date: Mon, 01 Apr 2024 16:13:59 +0000
+Message-ID: <197885.c2030076011@nixpkgs.nixlore.dev>
+In-Reply-To: <197885@nixpkgs.nixlore.dev>
+References: <197885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197981
-X-GitHub-Login: justinas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197885#issuecomment-2030076011
+X-GitHub-Login: yshui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+pytorch now fails to build after 5 -> 6 transition, because it depends on miopengemm which was removed.
