@@ -1,20 +1,39 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "4levels" <4levels@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv/adapters.nix: Fix for overlay style arguments
-Date: Thu, 21 Mar 2024 13:33:10 +0000
-Message-ID: <176385.c2012312679@nixpkgs.nixlore.dev>
-In-Reply-To: <176385@nixpkgs.nixlore.dev>
-References: <176385@nixpkgs.nixlore.dev>
+Subject: Re: Package Request: miniflare
+Date: Mon, 01 Apr 2024 17:42:40 +0000
+Message-ID: <176235.c2030230503@nixpkgs.nixlore.dev>
+In-Reply-To: <176235@nixpkgs.nixlore.dev>
+References: <176235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176385#issuecomment-2012312679
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176235#issuecomment-2030230503
+X-GitHub-Login: 4levels
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've spent some two hours on this and haven't found a solution.
-My observations:
-- It's a stack overflow, not an infinite recursion. There's a difference: it doesn't return to the same thunk. Maybe this is why my usual debugging techniques didn't work.
-- Minor cleanup: #297711
-- I suspected that the runtime type check to see if the `overrideAttrs` callback is arity 1 or 2 was to blame, but either that assumption was wrong, or I made a mistake while turning more calls into arity 2.
-- This also did not help: #297716, but I've cleaned it up anyway, because it might help with performance.
+Hi, is this still an issue since Node.js has pbbly moved on by now?
+
+Curious to see if miniflare (or workerd) have a chance to ever be packaged.  The Cloudflare team seems to put a lot of effort in maintaining their packages and generally deliver high quality.
+
+I'm getting the following error when running their most recent version of wrangler, hence my question here as it looks related since Wrangler now suggests miniflare aka workerd.  Seems related to using their Workers KV stores during local development as `wrangler pages dev` works just fine.
+
+```
+errno: -2,
+  code: 'ENOENT',
+  syscall: 'spawn /home/***/node_modules/@cloudflare/workerd-linux-64/bin/workerd',
+  path: '/home/***/node_modules/@cloudflare/workerd-linux-64/bin/workerd',
+  spawnargs: [
+    'serve',
+    '--binary',
+    '--experimental',
+    '--socket-addr=entry=localhost:8787',
+    '--external-addr=loopback=localhost:43731',
+    '--control-fd=3',
+    '-'
+  ]
+```
+
+See also #235329
+
+Stumbled upon this during troubleshooting a fresh Svelte project with their adapter-cloudflare
