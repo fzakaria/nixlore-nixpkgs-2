@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nixpkgs manual: Don't render Contributing section
-Date: Sun, 31 Mar 2024 18:40:02 +0000
-Message-ID: <244056.c2028864866@nixpkgs.nixlore.dev>
-In-Reply-To: <244056@nixpkgs.nixlore.dev>
-References: <244056@nixpkgs.nixlore.dev>
+Subject: Re: Package request: nekoray
+Date: Mon, 01 Apr 2024 20:59:22 +0000
+Message-ID: <244451.c2030545029@nixpkgs.nixlore.dev>
+In-Reply-To: <244451@nixpkgs.nixlore.dev>
+References: <244451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244056#issuecomment-2028864866
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244451#issuecomment-2030545029
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/a-roadmap-for-the-documentation-ecosystem/42328/4
+I have succeeded in compiling the package (the `go` parts too), now I'm in the process of putting it all together. Hopefully I don't get stuck just before the end.
