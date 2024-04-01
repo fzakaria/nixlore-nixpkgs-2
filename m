@@ -1,12 +1,12 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rtg-tools: init at 3.12.1
-Date: Mon, 01 Apr 2024 15:06:51 +0000
-Message-ID: <230394.rc1546426562@nixpkgs.nixlore.dev>
+Date: Mon, 01 Apr 2024 15:07:10 +0000
+Message-ID: <230394.rc1546426802@nixpkgs.nixlore.dev>
 In-Reply-To: <230394.patch.7629ea877f83@nixpkgs.nixlore.dev>
 References: <230394@nixpkgs.nixlore.dev> <230394.patch.7629ea877f83@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230394#discussion_r1546426562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230394#discussion_r1546426802
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,8 +16,8 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,57 @@
 > +{
 > +  config,
+> +  lib,
+> +  pkgs,
 
 ```suggestion
 ```
-
-What is this?
