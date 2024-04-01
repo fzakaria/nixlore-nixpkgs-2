@@ -1,15 +1,15 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "Janrupf" <Janrupf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 92: aerospike-server-4.2.0.4: 1 advisory [9.8]
-Date: Thu, 01 Feb 2024 16:20:40 +0000
-Message-ID: <96781.closed.1706804440@nixpkgs.nixlore.dev>
-In-Reply-To: <96781@nixpkgs.nixlore.dev>
-References: <96781@nixpkgs.nixlore.dev>
+Subject: Re: Strange undefined symbol error under unknown circumstances
+Date: Mon, 01 Apr 2024 18:03:11 +0000
+Message-ID: <96654.c2030262746@nixpkgs.nixlore.dev>
+In-Reply-To: <96654@nixpkgs.nixlore.dev>
+References: <96654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96781
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96654#issuecomment-2030262746
+X-GitHub-Login: Janrupf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This also happens with the cuda `ptxas` binary included in the python `triton` package when using the pre-built wheel.
