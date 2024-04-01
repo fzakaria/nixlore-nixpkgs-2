@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jtrees" <jtrees@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build-fhs-user-env: add compatibility for pipewire alsa emulation
-Date: Fri, 02 Feb 2024 18:14:50 +0000
-Message-ID: <146925.closed.1706897690@nixpkgs.nixlore.dev>
-In-Reply-To: <146925@nixpkgs.nixlore.dev>
-References: <146925@nixpkgs.nixlore.dev>
+Subject: Re: Set specialisation as default
+Date: Mon, 01 Apr 2024 20:50:20 +0000
+Message-ID: <146641.c2030531688@nixpkgs.nixlore.dev>
+In-Reply-To: <146641@nixpkgs.nixlore.dev>
+References: <146641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146925
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146641#issuecomment-2030531688
+X-GitHub-Login: jtrees
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Declaring interest.
