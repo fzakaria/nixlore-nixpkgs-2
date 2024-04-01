@@ -1,15 +1,15 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redmine: Use proper Gemfile and unbreak package
-Date: Sat, 23 Mar 2024 14:25:58 +0000
-Message-ID: <235668.closed.1711203958@nixpkgs.nixlore.dev>
-In-Reply-To: <235668@nixpkgs.nixlore.dev>
-References: <235668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sunshine: use cuda compatible libstdc++ when building with cuda support
+Date: Mon, 01 Apr 2024 22:31:48 +0000
+Message-ID: <235655.c2030689523@nixpkgs.nixlore.dev>
+In-Reply-To: <235655@nixpkgs.nixlore.dev>
+References: <235655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235668
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235655#issuecomment-2030689523
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+completed as part of https://github.com/NixOS/nixpkgs/pull/293938
