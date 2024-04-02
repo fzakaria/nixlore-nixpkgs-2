@@ -1,15 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.lol, haskellPackages.lol-apps, haskellPackages.lol-cpp: unbreak build
-Date: Mon, 04 Mar 2024 21:55:01 +0000
-Message-ID: <115233.closed.1709589301@nixpkgs.nixlore.dev>
-In-Reply-To: <115233@nixpkgs.nixlore.dev>
-References: <115233@nixpkgs.nixlore.dev>
+Subject: Re: go test broken, cannot find crt1.o and crti.o
+Date: Tue, 02 Apr 2024 20:46:12 +0000
+Message-ID: <115205.c2033066035@nixpkgs.nixlore.dev>
+In-Reply-To: <115205@nixpkgs.nixlore.dev>
+References: <115205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115233
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115205#issuecomment-2033066035
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+The problem with bazel is separately of the go test one which I never encountered in the last year while testing projects using cgo.
