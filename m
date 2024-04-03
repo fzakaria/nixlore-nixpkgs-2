@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "noamraph" <noamraph@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] GH Action: merge staging(-next) periodically
-Date: Tue, 02 Apr 2024 18:01:56 +0000
-Message-ID: <105153.c2032710101@nixpkgs.nixlore.dev>
-In-Reply-To: <105153@nixpkgs.nixlore.dev>
-References: <105153@nixpkgs.nixlore.dev>
+Subject: Re: Docbook to CommonMark Best Practices
+Date: Wed, 03 Apr 2024 22:36:25 +0000
+Message-ID: <105243.c2035724405@nixpkgs.nixlore.dev>
+In-Reply-To: <105243@nixpkgs.nixlore.dev>
+References: <105243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105153#issuecomment-2032710101
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105243#issuecomment-2035724405
+X-GitHub-Login: noamraph
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Periodic merge from `staging-next` into `staging` has [failed](https://github.com/NixOS/nixpkgs/actions/runs/8527318168).
+@ryantm perhaps edit the post to use `'''console` instead of `'''ShellSession`? mdbook highlights it. See https://github.com/rust-lang/book/issues/1449
