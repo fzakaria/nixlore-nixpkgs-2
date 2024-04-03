@@ -1,19 +1,17 @@
 From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] gfal2: init at 2.22.2; gfal2-python: init at 1.12.2; gfal2-util: init at 1.8.1
-Date: Tue, 02 Apr 2024 18:46:12 +0000
-Message-ID: <200100.c2032802326@nixpkgs.nixlore.dev>
+Date: Wed, 03 Apr 2024 15:12:20 +0000
+Message-ID: <200100.c2034890469@nixpkgs.nixlore.dev>
 In-Reply-To: <200100@nixpkgs.nixlore.dev>
 References: <200100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200100#issuecomment-2032802326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200100#issuecomment-2034890469
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops! I forgot to `git add` the changes. (Photo credit: [Rohit Sam (@urslimshady)](https://twitter.com/urslimshady) / Twitter)
+The aarch64-darwin build jobs have been queued for about a day. x86_64-darwin passing the functionality test (`gfal2-util.tests`, targeting `gal2-copy` and `gfal2-ls` through XRootD-based source) should be a strong indication that gfal2-util builds and runs on Darwin.
 
-@ofborg build gfal2.tests.gfal2-minimal
-
-https://pbs.twimg.com/media/Fup1Vm5XoAE88GP?format=jpg&name=large
+Mark the PR ready for review.
