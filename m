@@ -1,15 +1,27 @@
-From: "tobiasBora" <tobiasBora@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Kdenlive/mlt: enable glaxnimate to add vectorial animations
-Date: Wed, 03 Apr 2024 12:51:51 +0000
-Message-ID: <209941.c2034522978@nixpkgs.nixlore.dev>
-In-Reply-To: <209941@nixpkgs.nixlore.dev>
-References: <209941@nixpkgs.nixlore.dev>
+Date: Wed, 03 Apr 2024 13:53:47 +0000
+Message-ID: <209941.rc1549801041@nixpkgs.nixlore.dev>
+In-Reply-To: <209941.patch.d27c900cb723@nixpkgs.nixlore.dev>
+References: <209941@nixpkgs.nixlore.dev> <209941.patch.d27c900cb723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209941#issuecomment-2034522978
-X-GitHub-Login: tobiasBora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209941#discussion_r1549801041
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like all tests passes, are we good now?
+> diff --git a/pkgs/applications/kde/kdenlive/default.nix b/pkgs/applications/kde/kdenlive/default.nix
+> @@ -80,13 +82,14 @@ mkDerivation {
+> [...]
+>    # doesn't find them. See:
+>    # https://github.com/NixOS/nixpkgs/issues/83885
+> -  patches = [ ./dependency-paths.patch ];
+> +  patches = [ ./dependency-paths.patch ] ++ lib.optional enableGlaxnimate ./dependency-paths-glaxnimate.patch;
+>  
+> -  inherit mediainfo;
+> +  # Needed to replace @glaxnimate@ by its path
+> +  inherit mediainfo glaxnimate;
+
+Doesn't this need to be done with substituteAll on the patch file?
