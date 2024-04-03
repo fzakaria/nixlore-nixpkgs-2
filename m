@@ -1,13 +1,13 @@
-From: "tobiasBora" <tobiasBora@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Kdenlive/mlt: enable glaxnimate to add vectorial animations
-Date: Wed, 03 Apr 2024 13:58:23 +0000
-Message-ID: <209941.rc1549811833@nixpkgs.nixlore.dev>
+Date: Wed, 03 Apr 2024 19:28:52 +0000
+Message-ID: <209941.rc1550334729@nixpkgs.nixlore.dev>
 In-Reply-To: <209941.rc1549801041@nixpkgs.nixlore.dev>
 References: <209941@nixpkgs.nixlore.dev> <209941.rc1549801041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209941#discussion_r1549811833
-X-GitHub-Login: tobiasBora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209941#discussion_r1550334729
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # Needed to replace @glaxnimate@ by its path
 > +  inherit mediainfo glaxnimate;
 
-Sure, but `substituteAllInPlace` is already part of Kdenlive's derivation as this file is already patched similarly for other binaries.
+Can we make this explicit? Using substituteAllInPlace with ambient variables is kinda surpising.
