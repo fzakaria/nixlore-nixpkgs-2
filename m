@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Kdenlive/mlt: enable glaxnimate to add vectorial animations
-Date: Wed, 03 Apr 2024 13:53:47 +0000
-Message-ID: <209941.rc1549801041@nixpkgs.nixlore.dev>
-In-Reply-To: <209941.patch.d27c900cb723@nixpkgs.nixlore.dev>
-References: <209941@nixpkgs.nixlore.dev> <209941.patch.d27c900cb723@nixpkgs.nixlore.dev>
+Date: Wed, 03 Apr 2024 13:58:23 +0000
+Message-ID: <209941.rc1549811833@nixpkgs.nixlore.dev>
+In-Reply-To: <209941.rc1549801041@nixpkgs.nixlore.dev>
+References: <209941@nixpkgs.nixlore.dev> <209941.rc1549801041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209941#discussion_r1549801041
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209941#discussion_r1549811833
+X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # Needed to replace @glaxnimate@ by its path
 > +  inherit mediainfo glaxnimate;
 
-Doesn't this need to be done with substituteAll on the patch file?
+Sure, but `substituteAllInPlace` is already part of Kdenlive's derivation as this file is already patched similarly for other binaries.
