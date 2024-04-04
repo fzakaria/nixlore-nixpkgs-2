@@ -1,15 +1,17 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ackee: init at 3.3.0
-Date: Fri, 22 Mar 2024 16:12:18 +0000
-Message-ID: <149958.closed.1711123938@nixpkgs.nixlore.dev>
-In-Reply-To: <149958@nixpkgs.nixlore.dev>
-References: <149958@nixpkgs.nixlore.dev>
+Subject: Re: syslog.target is deprecated
+Date: Thu, 04 Apr 2024 14:03:15 +0000
+Message-ID: <149721.c2037305901@nixpkgs.nixlore.dev>
+In-Reply-To: <149721@nixpkgs.nixlore.dev>
+References: <149721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149958
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149721#issuecomment-2037305901
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@RaitoBezarius can you take care of keepalived?
+@AndersonTorres can you take care of connman?
+@zimbatm can you take care of cloud-init?
