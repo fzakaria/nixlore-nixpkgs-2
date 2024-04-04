@@ -1,15 +1,17 @@
-From: "praduca" <praduca@users.noreply.github.com>
+From: "nikp123" <nikp123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `Audacity` playback cursor doesn't get updated when running under Wayland
-Date: Sat, 09 Mar 2024 20:52:24 +0000
-Message-ID: <238910.c1986977100@nixpkgs.nixlore.dev>
-In-Reply-To: <238910@nixpkgs.nixlore.dev>
-References: <238910@nixpkgs.nixlore.dev>
+Subject: Re: Setting XAUTHORITY breaks wrappers
+Date: Thu, 04 Apr 2024 13:39:30 +0000
+Message-ID: <239054.c2037255438@nixpkgs.nixlore.dev>
+In-Reply-To: <239054@nixpkgs.nixlore.dev>
+References: <239054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238910#issuecomment-1986977100
-X-GitHub-Login: praduca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239054#issuecomment-2037255438
+X-GitHub-Login: nikp123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-using `environment.shellAliases` work from command line, but not from gnome (by clicking the icon). I can live with it, but if there is a way that configure this for both? Or i am doing something wrong here?
+Adding to this discussion, maybe we could grab the XAUTHORITY env variable if it exists and bind that instead?
+
+See: https://wiki.archlinux.org/title/XDG_Base_Directory (scroll down to xorg-xauth)
