@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsForQt5.drumstick: 2.7.2 -> 2.8.1
-Date: Sun, 24 Mar 2024 22:39:45 +0000
-Message-ID: <253215.closed.1711319985@nixpkgs.nixlore.dev>
-In-Reply-To: <253215@nixpkgs.nixlore.dev>
-References: <253215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python311Packages.resolvelib: 0.5.5 -> 1.0.1
+Date: Thu, 04 Apr 2024 08:04:51 +0000
+Message-ID: <253239.c2036465720@nixpkgs.nixlore.dev>
+In-Reply-To: <253239@nixpkgs.nixlore.dev>
+References: <253239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253215
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253239#issuecomment-2036465720
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@natsukium Are you still interested in this? 
+
+Ansible_2_13 has already been dropped and Ansible_2_14 will be EOL in a month (https://docs.ansible.com/ansible/latest/reference_appendices/release_and_maintenance.html) so we probably don't want to have that in 24.05 anyways.
+
+So maybe we can finally get rid of this 3 year old resolvelib in nixpkgs? :)
