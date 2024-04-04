@@ -1,27 +1,15 @@
-From: "Tom-Hubrecht" <Tom-Hubrecht@users.noreply.github.com>
+From: "n8henrie" <n8henrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/netbird-server: init module
-Date: Fri, 29 Mar 2024 13:59:22 +0000
-Message-ID: <247118.rc1544548159@nixpkgs.nixlore.dev>
-In-Reply-To: <247118.rc1544476473@nixpkgs.nixlore.dev>
-References: <247118@nixpkgs.nixlore.dev> <247118.rc1544476473@nixpkgs.nixlore.dev>
+Subject: Re: espanso: runtime crash on aarch64-darwin
+Date: Thu, 04 Apr 2024 20:17:16 +0000
+Message-ID: <247162.c2038132404@nixpkgs.nixlore.dev>
+In-Reply-To: <247162@nixpkgs.nixlore.dev>
+References: <247162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247118#discussion_r1544548159
-X-GitHub-Login: Tom-Hubrecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247162#issuecomment-2038132404
+X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/netbird/management.nix b/nixos/modules/services/networking/netbird/management.nix
-> @@ -0,0 +1,428 @@
-> [...]
-> +          };
-> +
-> +          Datadir = "''${stateDir}/data";
-> +          DataStoreEncryptionKey = "genEVP6j/Yp2EeVujm0zgqXrRos29dQkpvX0hHdEUlQ=";
-> +          StoreConfig = { Engine = "sqlite"; };
-> +
-> +          HttpConfig = {
-> +            Address = "127.0.0.1:''${builtins.toString cfg.port}";
-
-I mean, this is the default value, when using a more complex setup the user can always set a different one
+Looking more closely at the crash logs in Console.app and adding a lot of debug print statements, it seems to be crashing at this line of `unsafe` code: https://github.com/espanso/espanso/blob/db97658d1d80697a635b57801696c594eacf057b/espanso-detect/src/mac/mod.rs#L253
