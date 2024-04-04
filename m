@@ -1,20 +1,25 @@
 From: "skeuchel" <skeuchel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] haskell.compiler.ghc*: fix cross-built native GHC
-Date: Thu, 04 Apr 2024 16:53:39 +0000
-Message-ID: <243619.c2037715978@nixpkgs.nixlore.dev>
+Date: Thu, 04 Apr 2024 16:59:42 +0000
+Message-ID: <243619.c2037727394@nixpkgs.nixlore.dev>
 In-Reply-To: <243619@nixpkgs.nixlore.dev>
 References: <243619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243619#issuecomment-2037715978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243619#issuecomment-2037727394
 X-GitHub-Login: skeuchel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To test the changes to 9.4.8 and the tentative changes made to 9.6, I've successfully tested the following
+As for the wrappers, looking through the code I can see that the settings file
+https://github.com/NixOS/nixpkgs/blob/4e0921f5217f18d92373b4c9d5a8b9ee0ad62085/pkgs/development/compilers/ghc/9.4.8.nix#L378-L389 is supposed to be populated with the host platform's tools (`installCC` comes from `pkgsHostTarget`). 
 
-- On x86_64: Building `#{git-annex,shellcheck,pandoc}` (so using 9.6.4) and `#haskell.packages.ghc948.{git-annex,ShellCheck,pandoc}` from this PR's commit https://github.com/NixOS/nixpkgs/commit/4e0921f5217f18d92373b4c9d5a8b9ee0ad62085.
-- On riscv64: Overridden the ghc-9.6.3 binary of https://github.com/NixOS/nixpkgs/commit/6f791b432bd07e33f27a738f0d2f171f3a28de15 to use a registerised 9.6.3 bindist which I self-compiled on debian; overridden the 9.6.4 derivation to use 9.6.3 as the boot compiler; added the upstream commits https://gitlab.haskell.org/ghc/ghc/-/merge_requests/10714 and https://gitlab.haskell.org/ghc/ghc/-/merge_requests/12286 as patches to 9.6.4; and built git-annex, shellcheck and pandoc using 9.6.4.
+Do I understand correctly that the wrappers used in `pkgsHostTarget` are to blame? So (without looking at the details) this is fixed by https://github.com/NixOS/nixpkgs/pull/173952 for binutils?
 
-This is what I currently care about ;)
+If this is the case, then this seems a bit orthogonal and I would not block the PR because of this, but I'll let the maintainer decide.
+
+Also is the following still true or outdated, at least for the tools patched in the postInstall? 
+https://github.com/NixOS/nixpkgs/blob/08b9151ed40350725eb40b1fe96b0b86304a654b/pkgs/development/compilers/ghc/9.4.8.nix#L168-L170
+
+As mentioned before, at least LLVM seems to be still leaking, so maybe the `postInstall` should also patch the settings file to use LLVM from `pkgsHostTaret`?
