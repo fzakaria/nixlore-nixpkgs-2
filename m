@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tinygo: fix typo
-Date: Thu, 04 Apr 2024 08:47:50 +0000
-Message-ID: <257183.merged.1712220470@nixpkgs.nixlore.dev>
-In-Reply-To: <257183@nixpkgs.nixlore.dev>
-References: <257183@nixpkgs.nixlore.dev>
+Subject: Re: nixpkgs.dockerTools: missing /tmp
+Date: Thu, 04 Apr 2024 19:42:51 +0000
+Message-ID: <257172.c2038074891@nixpkgs.nixlore.dev>
+In-Reply-To: <257172@nixpkgs.nixlore.dev>
+References: <257172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257183
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257172#issuecomment-2038074891
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5d1a8fcb6673545419b4b00e2c0351b5ee662991.
+If it suffers from the same problem, I can't see why not :)
