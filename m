@@ -1,15 +1,15 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Metasploit: msfvenom - Error: unloadable payload
-Date: Wed, 03 Apr 2024 20:10:29 +0000
-Message-ID: <256419.c2035492379@nixpkgs.nixlore.dev>
-In-Reply-To: <256419@nixpkgs.nixlore.dev>
-References: <256419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] backintime-qt: 1.3.3 -> 1.4.1
+Date: Fri, 05 Apr 2024 04:23:37 +0000
+Message-ID: <256205.closed.1712291017@nixpkgs.nixlore.dev>
+In-Reply-To: <256205@nixpkgs.nixlore.dev>
+References: <256205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256419#issuecomment-2035492379
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256205
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After failing to recreate my issue in a VM, I found that deleting `~/.msf4` fixed it for me :thinking:
+Closed without merging.
