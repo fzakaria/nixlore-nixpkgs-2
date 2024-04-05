@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coder: fix build and update to v2.0.2
-Date: Fri, 05 Apr 2024 07:06:34 +0000
-Message-ID: <253235.closed.1712300794@nixpkgs.nixlore.dev>
-In-Reply-To: <253235@nixpkgs.nixlore.dev>
-References: <253235@nixpkgs.nixlore.dev>
+Subject: Re: Python dependencies are no longer checked
+Date: Fri, 05 Apr 2024 07:37:01 +0000
+Message-ID: <253131.closed.1712302621@nixpkgs.nixlore.dev>
+In-Reply-To: <253131@nixpkgs.nixlore.dev>
+References: <253131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253235
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253131
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
