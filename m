@@ -2,14 +2,14 @@ From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wangle: 2024.01.22.00 -> 2024.02.19.00
 Date: Fri, 05 Apr 2024 04:05:24 +0000
-Message-ID: <227757.c2038860222@nixpkgs.nixlore.dev>
+Message-ID: <227757.closed.1712289924@nixpkgs.nixlore.dev>
 In-Reply-To: <227757@nixpkgs.nixlore.dev>
 References: <227757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227757#issuecomment-2038860222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227757
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Already on master.
+Closed without merging.
