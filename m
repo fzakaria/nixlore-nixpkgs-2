@@ -1,25 +1,19 @@
-From: "ryota-ka" <ryota-ka@users.noreply.github.com>
+From: "koalazub" <koalazub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixpkgs.dockerTools: missing /tmp
-Date: Fri, 05 Apr 2024 07:48:27 +0000
-Message-ID: <257172.c2039171878@nixpkgs.nixlore.dev>
-In-Reply-To: <257172@nixpkgs.nixlore.dev>
-References: <257172@nixpkgs.nixlore.dev>
+Subject: Re: Package request: mojo
+Date: Sat, 06 Apr 2024 07:09:36 +0000
+Message-ID: <257274.c2040998773@nixpkgs.nixlore.dev>
+In-Reply-To: <257274@nixpkgs.nixlore.dev>
+References: <257274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257172#issuecomment-2039171878
-X-GitHub-Login: ryota-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257274#issuecomment-2040998773
+X-GitHub-Login: koalazub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@infinisil Since 23.11, IIUC, it seems that making the `/tmp` directory is somewhat difficult when you use `dockerTools.{build,stream}LayeredImage`:
+> Before deciding to add this package, it's important to check what kind of license the project will eventually have. Currently, it doesn't have a clear license and is only talking about gradually becoming open source. Additionally, it's worth noting that the SDK is still in its early stages, as it was recently made available for download, even though it shows promise as discussed [here](https://www.modular.com/blog/mojo-its-finally-here).
 
-- w/ `extraCommands`
-  - fails with `mkdir: cannot create directory '/tmp': File exists`
-- w/ `fakeRootCommands`, `enableFakechroot = false`
-  - `mkdir` itself succeeds but a container from the build image does NOT have `/tmp`
-- w/ `fakeRootCommands`, `enableFakechroot = true`
-  - fails with `tar: ./dev/shm/lttng-ust-wait-8-0: Cannot open: Permission denied` under a certain condition
+Seems like the promise was [(mostly)honoured](https://www.modular.com/blog/whats-new-in-mojo-24-2-mojo-nightly-enhanced-python-interop-oss-stdlib-and-more). They also talk about their intent to roll out everything as open source as time goes on in their [community livestream](https://www.youtube.com/watch?v=PL71FV2KKHE). 
 
-I've opened #301755 to fix the problem, but I'm not sure the solution is appropriate as I'm not very familiar with the way we build a Docker image with Nix.
-I would appreciate it if you could review it.
+It's definitely worth adding as a package.
