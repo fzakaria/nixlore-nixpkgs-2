@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gfal2: init at 2.22.2; gfal2-python: init at 1.12.2; gfal2-util: init at 1.8.1
-Date: Fri, 05 Apr 2024 05:30:56 +0000
-Message-ID: <200100.merged.1712295056@nixpkgs.nixlore.dev>
-In-Reply-To: <200100@nixpkgs.nixlore.dev>
-References: <200100@nixpkgs.nixlore.dev>
+Subject: Re: TIC-80
+Date: Sat, 06 Apr 2024 18:34:14 +0000
+Message-ID: <200260.c2041162323@nixpkgs.nixlore.dev>
+In-Reply-To: <200260@nixpkgs.nixlore.dev>
+References: <200260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200100
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200260#issuecomment-2041162323
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a84911744613996aaec7857e0745c80f80388f55.
+#291129 was merged
