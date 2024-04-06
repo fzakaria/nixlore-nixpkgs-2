@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Intel OneVPL-intel-gpu
-Date: Wed, 27 Mar 2024 16:55:15 +0000
-Message-ID: <249596.c2023307899@nixpkgs.nixlore.dev>
-In-Reply-To: <249596@nixpkgs.nixlore.dev>
-References: <249596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] [WIP] texlive: change TeX Live packages into attribute sets instead of lists
+Date: Sat, 06 Apr 2024 13:25:34 +0000
+Message-ID: <249803.c2041081676@nixpkgs.nixlore.dev>
+In-Reply-To: <249803@nixpkgs.nixlore.dev>
+References: <249803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249596#issuecomment-2023307899
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249803#issuecomment-2041081676
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/trouble-getting-quicksync-to-work-with-jellyfin/42275/1
+A better version of this has been live since the 23.11 transition to `texlive.withPackages`, and there is nothing else of use here.
