@@ -1,15 +1,25 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "wolfsprite" <wolfsprite@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jsoncpp: 1.9.4 -> 1.9.5
-Date: Sat, 09 Mar 2024 23:31:40 +0000
-Message-ID: <220577.closed.1710027100@nixpkgs.nixlore.dev>
-In-Reply-To: <220577@nixpkgs.nixlore.dev>
-References: <220577@nixpkgs.nixlore.dev>
+Subject: Re: cardinal: Communication error with the JACK server
+Date: Sat, 06 Apr 2024 01:41:27 +0000
+Message-ID: <220890.c2040848899@nixpkgs.nixlore.dev>
+In-Reply-To: <220890@nixpkgs.nixlore.dev>
+References: <220890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220577
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220890#issuecomment-2040848899
+X-GitHub-Login: wolfsprite
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Just ran into this same issue and the solution given above solved for me as well.
+
+> > ```shell
+> > function unwrap { "$(dirname $(realpath "$(which $1)"))/.$1-wrapped"; }
+> >
+> > unwrap Cardinal
+> > ```
+
+I was also in a nix-shell, and did not have to make any changes to default configuration. 
+
+Also confirmed that Save->Export patches functions properly, after noticing an issue referenced above where it appeared not to be working.
