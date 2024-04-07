@@ -1,13 +1,13 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "sinavir" <sinavir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] netbox-agent: init at unstable-2023-03-19
-Date: Mon, 01 Apr 2024 22:35:32 +0000
-Message-ID: <244549.rc1546925410@nixpkgs.nixlore.dev>
-In-Reply-To: <244549.patch.99fb39712827@nixpkgs.nixlore.dev>
-References: <244549@nixpkgs.nixlore.dev> <244549.patch.99fb39712827@nixpkgs.nixlore.dev>
+Date: Sun, 07 Apr 2024 13:09:27 +0000
+Message-ID: <244549.rc1554965444@nixpkgs.nixlore.dev>
+In-Reply-To: <244549.rc1546925410@nixpkgs.nixlore.dev>
+References: <244549@nixpkgs.nixlore.dev> <244549.rc1546925410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244549#discussion_r1546925410
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244549#discussion_r1554965444
+X-GitHub-Login: sinavir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        # Setting the "debian timezone file" to point at /dev/null stops it doing anything.
 > +        ExecStart = "${lib.getExe pkgs.netbox-agent} -c ${settingsFormat.generate "netbox-agent-config.yaml" cfg.settings}";
 
-no hardening?
+I added some options but I may have missed some important ones. I don't know enough how do the system state scrapping tools work to add some finer grained (like dynamic user with extra capabilities)
