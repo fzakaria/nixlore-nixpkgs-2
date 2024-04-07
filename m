@@ -1,27 +1,41 @@
-From: "rafaelrc7" <rafaelrc7@users.noreply.github.com>
+From: "ppenguin" <ppenguin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starsector: Pass-through CLI args
-Date: Thu, 21 Mar 2024 16:34:05 +0000
-Message-ID: <162738.rc1534257207@nixpkgs.nixlore.dev>
-In-Reply-To: <162738.rc1469092352@nixpkgs.nixlore.dev>
-References: <162738@nixpkgs.nixlore.dev> <162738.rc1469092352@nixpkgs.nixlore.dev>
+Subject: Re: Module Request - Kopia
+Date: Sun, 07 Apr 2024 11:37:29 +0000
+Message-ID: <163024.c2041439916@nixpkgs.nixlore.dev>
+In-Reply-To: <163024@nixpkgs.nixlore.dev>
+References: <163024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162738#discussion_r1534257207
-X-GitHub-Login: rafaelrc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163024#issuecomment-2041439916
+X-GitHub-Login: ppenguin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/starsector/default.nix b/pkgs/games/starsector/default.nix
-> @@ -62,12 +62,16 @@ stdenv.mkDerivation rec {
-> [...]
->    postPatch = ''
->      substituteInPlace starsector.sh \
->        --replace "./jre_linux/bin/java" "${openjdk}/bin/java" \
->        --replace "./native/linux" "$out/share/starsector/native/linux" \
->        --replace "=." "=\''${XDG_DATA_HOME:-\$HOME/.local/share}/starsector" \
-> -      --replace "-XX:+CompilerThreadHintNoPreempt" "-XX:+UnlockDiagnosticVMOptions -XX:-BytecodeVerificationRemote -XX:+UseConcMarkSweepGC -XX:+UseParNewGC -XX:+CMSConcurrentMTEnabled -XX:+DisableExplicitGC"
-> +      --replace "-XX:+CompilerThreadHintNoPreempt" "-XX:+UnlockDiagnosticVMOptions -XX:-BytecodeVerificationRemote -XX:+UseConcMarkSweepGC -XX:+UseParNewGC -XX:+CMSConcurrentMTEnabled -XX:+DisableExplicitGC" \
-> +      --replace "com.fs.starfarer.StarfarerLauncher" "com.fs.starfarer.StarfarerLauncher \"\$@\""
+> Currently, the `.kopiaginore` file cannot be a symlink, so there's an issue with managing it declaratively as part of a `home-manager` config, for example. [kopia/kopia#2037](https://github.com/kopia/kopia/issues/2037)
 
-Ok, thanks for the reply!
+While obviously the upstream solution would be preferred, on HM I'm using the following trick to get actual files (outside the nix store) in any location as the correct user:
+
+```nix
+  systemd.user.services.sops2homedots =
+    lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
+      Unit = {
+        Description = "write dotfiles from sops secrets";
+        Requires = "sops-nix.service";
+        After = "sops-nix.service";
+      };
+      Service = {
+        Type = "oneshot";
+        Environment = "PATH=$PATH:${lib.makeBinPath [ pkgs.coreutils ]}";
+        ExecStart = (pkgs.writeShellApplication {
+          name = "sops2dots";
+          text = ''
+            cp -f "$XDG_RUNTIME_DIR/secrets/${
+              config.sops.secrets."homedots/.netrc".name
+            }" "${homeDirectory}/"
+          '';
+        }) + "/bin/sops2dots";
+      };
+      Install.WantedBy = [ "default.target" ];
+    };
+```
