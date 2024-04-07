@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "stv0g" <stv0g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lib.generators.toINI cannot generate files without "sections"
-Date: Thu, 29 Feb 2024 00:22:56 +0000
-Message-ID: <107491.closed.1709166176@nixpkgs.nixlore.dev>
-In-Reply-To: <107491@nixpkgs.nixlore.dev>
-References: <107491@nixpkgs.nixlore.dev>
+Subject: Re: tpm2-tss-engine
+Date: Sun, 07 Apr 2024 11:09:39 +0000
+Message-ID: <107298.c2041432225@nixpkgs.nixlore.dev>
+In-Reply-To: <107298@nixpkgs.nixlore.dev>
+References: <107298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107491
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107298#issuecomment-2041432225
+X-GitHub-Login: stv0g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Just fyi, I've created a PR to add tpm2-openssl: https://github.com/NixOS/nixpkgs/pull/299626
