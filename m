@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "patryk4815" <patryk4815@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Redis server hangs on activation
-Date: Fri, 05 Apr 2024 17:21:54 +0000
-Message-ID: <222005.closed.1712337714@nixpkgs.nixlore.dev>
-In-Reply-To: <222005@nixpkgs.nixlore.dev>
-References: <222005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pwndbg: 2022.12.19 -> 2023.07.17
+Date: Mon, 08 Apr 2024 07:58:54 +0000
+Message-ID: <222046.closed.1712563134@nixpkgs.nixlore.dev>
+In-Reply-To: <222046@nixpkgs.nixlore.dev>
+References: <222046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222005
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222046
+X-GitHub-Login: patryk4815
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
