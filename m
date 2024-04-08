@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/xdg/autostart: add xdg.autostart.packages
-Date: Mon, 08 Apr 2024 14:14:48 +0000
-Message-ID: <252508.rc1555919277@nixpkgs.nixlore.dev>
-In-Reply-To: <252508.patch.8342fde2b704@nixpkgs.nixlore.dev>
-References: <252508@nixpkgs.nixlore.dev> <252508.patch.8342fde2b704@nixpkgs.nixlore.dev>
+Date: Mon, 08 Apr 2024 14:24:43 +0000
+Message-ID: <252508.rc1555933958@nixpkgs.nixlore.dev>
+In-Reply-To: <252508.rc1555919277@nixpkgs.nixlore.dev>
+References: <252508@nixpkgs.nixlore.dev> <252508.rc1555919277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252508#discussion_r1555919277
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252508#discussion_r1555933958
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    xdg.autostart.packages = lib.mkOption {
 > +      type = with lib.types; listOf package;
 
-A package can contain multiple applications. Not sure if it makes sense to care about that, though.
+So all of them will be added... I thought the user can solve that with a wrapper. Or it's better to use the path to the desktop files directly?
