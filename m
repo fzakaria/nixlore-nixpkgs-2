@@ -1,15 +1,17 @@
-From: "Vinetos" <Vinetos@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: quarkus
-Date: Tue, 02 Apr 2024 07:39:01 +0000
-Message-ID: <257622.closed.1712043541@nixpkgs.nixlore.dev>
-In-Reply-To: <257622@nixpkgs.nixlore.dev>
-References: <257622@nixpkgs.nixlore.dev>
+Subject: Re: ytui-music is not working on my end
+Date: Mon, 08 Apr 2024 12:27:54 +0000
+Message-ID: <258033.c2042618839@nixpkgs.nixlore.dev>
+In-Reply-To: <258033@nixpkgs.nixlore.dev>
+References: <258033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257622
-X-GitHub-Login: Vinetos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258033#issuecomment-2042618839
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/how-can-i-install-ytui-music/42941/4
