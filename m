@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "nonetrix" <nonetrix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lua5_1, luajit and original luajit behave differently
-Date: Fri, 05 Apr 2024 19:57:40 +0000
-Message-ID: <189689.c2040538712@nixpkgs.nixlore.dev>
-In-Reply-To: <189689@nixpkgs.nixlore.dev>
-References: <189689@nixpkgs.nixlore.dev>
+Subject: Re: Flatpak apps can't launch the default browser
+Date: Tue, 09 Apr 2024 23:26:04 +0000
+Message-ID: <189851.c2046193365@nixpkgs.nixlore.dev>
+In-Reply-To: <189851@nixpkgs.nixlore.dev>
+References: <189851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189689#issuecomment-2040538712
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189851#issuecomment-2046193365
+X-GitHub-Login: nonetrix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-should be fixed on master see those tests https://github.com/NixOS/nixpkgs/blob/6c0dc5723dac06bfa0ebc2f28b3b3a76ad0e9aac/pkgs/development/interpreters/lua-5/tests/default.nix#L42 . I'll let you close once you are confident that fixed the issue
+Having another likely unrelated issue, but for some reason xdg-open asks me what I want to open something in sometimes despite the fact it's defined in `mimeapps.list` :/
