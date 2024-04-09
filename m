@@ -1,21 +1,21 @@
-From: "NovaViper" <NovaViper@users.noreply.github.com>
+From: "bsima" <bsima@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/howdy: init
-Date: Sat, 30 Mar 2024 14:28:29 +0000
-Message-ID: <216245.c2028088040@nixpkgs.nixlore.dev>
-In-Reply-To: <216245@nixpkgs.nixlore.dev>
-References: <216245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webkitgtk: limit build cores
+Date: Tue, 09 Apr 2024 01:49:28 +0000
+Message-ID: <216363.c2043998790@nixpkgs.nixlore.dev>
+In-Reply-To: <216363@nixpkgs.nixlore.dev>
+References: <216363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216245#issuecomment-2028088040
-X-GitHub-Login: NovaViper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216363#issuecomment-2043998790
+X-GitHub-Login: bsima
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @NovaViper I've also set `abort_if_lid_closed = false;` and suspended/resumed my laptop, and I've had no issues yet. This might just be the fix. Thanks for looking into it!
-> 
-> I'll update here in case I run into problems.
-> 
-> EDIT: left my laptop suspended overnight. When I resumed it, I was back to the same old problem.
+I was getting OOM'ed on a machine with 64 cores and 128 GB of ram. The `ninjaFlagsArray` snippet above didn't do anything for me, but what did help finally build webkitgtk is:
 
-Hey I actually started running into the issue aswell recently. I'm unsure what could be causing it at this point now 😓
+1. `zram.enable = true;`
+2. use ccache https://nixos.wiki/wiki/CCache
+3. wait a long time
+
+I think setting `NUMBER_OF_PROCESSORS=$NIX_BUILD_CORES` might help, consider [this code in the webkit build system](https://github.com/WebKit/WebKit/blob/a22b4ce00cb59b781765ba20e28a893471c55053/Tools/Scripts/build-webkit#L308-L312). But I don't wanna invalidate my cache and wait like 8 hours for it to re-build, so I haven't tested this.
