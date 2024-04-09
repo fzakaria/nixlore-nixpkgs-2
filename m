@@ -1,19 +1,21 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nixos/noXlibs breaks gtk2 / gtk3 / gtk4
-Date: Tue, 09 Apr 2024 09:01:25 +0000
-Message-ID: <135810.c2044497302@nixpkgs.nixlore.dev>
+Date: Tue, 09 Apr 2024 09:33:00 +0000
+Message-ID: <135810.c2044563031@nixpkgs.nixlore.dev>
 In-Reply-To: <135810@nixpkgs.nixlore.dev>
 References: <135810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135810#issuecomment-2044497302
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135810#issuecomment-2044563031
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It also breaks `nixos-rebuild build-vm`, for some reason. I don't see why an option of the guest system would affect the build of the VM on the host, but it does. To reproduce it's enough to do:
-```
-imports = [ (modulesPath + "/profiles/minimal.nix") ];
-```
-and `nixos-rebuild build-vm`.
+There are mixed different problems into this issue, hence I am closing it to untangle them.
+
+That GTK is not working without x11 or on a headless system, is acceptable in my opinion as it is a pure GUI library and already disabled in multiple places in noXlibs.
+
+That the openjdk bootstrapping breaks with it, is unrelated to the original issue and I would suggest to just booststrap without GUI which would also speed the build process up.
+
+Also the build-vm comment above this one is probably a totally separate issue not belonging into this one.
