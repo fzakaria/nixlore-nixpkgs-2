@@ -1,16 +1,27 @@
-From: "Laurent2916" <Laurent2916@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.manga-ocr: init at 0.1.11
-Date: Wed, 03 Apr 2024 20:14:45 +0000
-Message-ID: <235797.c2035499402@nixpkgs.nixlore.dev>
-In-Reply-To: <235797@nixpkgs.nixlore.dev>
-References: <235797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] maestral: enable darwin support
+Date: Tue, 09 Apr 2024 07:09:33 +0000
+Message-ID: <235871.rc1557057693@nixpkgs.nixlore.dev>
+In-Reply-To: <235871.patch.600219a3db94@nixpkgs.nixlore.dev>
+References: <235871@nixpkgs.nixlore.dev> <235871.patch.600219a3db94@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235797#issuecomment-2035499402
-X-GitHub-Login: Laurent2916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235871#discussion_r1557057693
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Ooops, closed the issue by pushing zero commits, my bad)
-I rebased the branch + updated the version from v0.1.10 to v0.1.11
+> diff --git a/pkgs/development/python-modules/rubicon-objc/default.nix b/pkgs/development/python-modules/rubicon-objc/default.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "beeware";
+> +    repo = "rubicon-objc";
+> +    rev = "refs/tags/v${version}";
+> +    hash = "sha256-aFKzLeVYn5u8hTEgXCum3XpZxI7C/Wql41jkWkCF0HQ=";
+> +  };
+> +
+> +  postPatch = ''
+
+Can this be https://nixos.org/manual/nixpkgs/stable/#using-pythonrelaxdepshook instead?
