@@ -1,15 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "kotatsuyaki" <kotatsuyaki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gforth: fix cross-compilation
-Date: Thu, 04 Apr 2024 19:08:32 +0000
-Message-ID: <104778.c2038005512@nixpkgs.nixlore.dev>
-In-Reply-To: <104778@nixpkgs.nixlore.dev>
-References: <104778@nixpkgs.nixlore.dev>
+Subject: Re: CMake generates incorrect compilation database with missing include path.
+Date: Wed, 10 Apr 2024 10:28:41 +0000
+Message-ID: <104622.c2047161073@nixpkgs.nixlore.dev>
+In-Reply-To: <104622@nixpkgs.nixlore.dev>
+References: <104622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104778#issuecomment-2038005512
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104622#issuecomment-2047161073
+X-GitHub-Login: kotatsuyaki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Artturin how would I set `mode=compile` for libtool?
+Still an issue.
