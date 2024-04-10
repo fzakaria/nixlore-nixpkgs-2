@@ -1,15 +1,19 @@
-From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
+From: "imrying" <imrying@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: COSMIC Desktop Environment
-Date: Mon, 01 Apr 2024 20:48:26 +0000
-Message-ID: <259641.c2030529122@nixpkgs.nixlore.dev>
-In-Reply-To: <259641@nixpkgs.nixlore.dev>
-References: <259641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dlang-dfmt: init at 0.15.2
+Date: Wed, 10 Apr 2024 07:27:37 +0000
+Message-ID: <259614.c2046717767@nixpkgs.nixlore.dev>
+In-Reply-To: <259614@nixpkgs.nixlore.dev>
+References: <259614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259641#issuecomment-2030529122
-X-GitHub-Login: Titaniumtown
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259614#issuecomment-2046717767
+X-GitHub-Login: imrying
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lilyinstarlight you're amazing! Thank you for the hard work.
+Result of `nixpkgs-review pr 259614` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- dlang-dfmt
