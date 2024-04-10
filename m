@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: stdenv unpacker unable to unpack some in-the-wild tarballs
-Date: Thu, 04 Apr 2024 21:57:04 +0000
-Message-ID: <191137.closed.1712267824@nixpkgs.nixlore.dev>
-In-Reply-To: <191137@nixpkgs.nixlore.dev>
-References: <191137@nixpkgs.nixlore.dev>
+Subject: Re: CheckMeta does not work
+Date: Wed, 10 Apr 2024 15:17:41 +0000
+Message-ID: <191124.c2047835471@nixpkgs.nixlore.dev>
+In-Reply-To: <191124@nixpkgs.nixlore.dev>
+References: <191124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191137
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191124#issuecomment-2047835471
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Sorry for the bump -- @piegamesde to your knowledge, is `checkMeta` still effectively broken, or has something changed since?
