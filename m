@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Unrud/video-downloader
-Date: Thu, 28 Mar 2024 15:34:01 +0000
-Message-ID: <249936.closed.1711640041@nixpkgs.nixlore.dev>
-In-Reply-To: <249936@nixpkgs.nixlore.dev>
-References: <249936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zsh-syntax-highlighting: 0.7.1 -> 0.8.0
+Date: Wed, 10 Apr 2024 17:33:32 +0000
+Message-ID: <250009.c2048112789@nixpkgs.nixlore.dev>
+In-Reply-To: <250009@nixpkgs.nixlore.dev>
+References: <250009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249936
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250009#issuecomment-2048112789
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review-december/1711/20
