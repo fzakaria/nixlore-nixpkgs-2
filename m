@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "MaxwellDupre" <MaxwellDupre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: nekoray
-Date: Wed, 10 Apr 2024 01:48:57 +0000
-Message-ID: <244451.closed.1712713737@nixpkgs.nixlore.dev>
-In-Reply-To: <244451@nixpkgs.nixlore.dev>
-References: <244451@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Sourcery.ai
+Date: Thu, 11 Apr 2024 09:37:57 +0000
+Message-ID: <244143.c2049307238@nixpkgs.nixlore.dev>
+In-Reply-To: <244143@nixpkgs.nixlore.dev>
+References: <244143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244451
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244143#issuecomment-2049307238
+X-GitHub-Login: MaxwellDupre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+PR available.
