@@ -1,26 +1,29 @@
 From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: discord: krisp module doesn't load
-Date: Thu, 11 Apr 2024 18:08:06 +0000
-Message-ID: <195512.c2050237863@nixpkgs.nixlore.dev>
+Date: Thu, 11 Apr 2024 18:09:48 +0000
+Message-ID: <195512.c2050240814@nixpkgs.nixlore.dev>
 In-Reply-To: <195512@nixpkgs.nixlore.dev>
 References: <195512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195512#issuecomment-2050237863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195512#issuecomment-2050240814
 X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If anyone wants to update it in the future, you might, maybe, could, potentially, somewhat... Not sure.. But grep for the following strings, and replace them in the patcher script, like so...
+> I was also faced with this Krisp issue, as well as the issue where it's not possible to stream a window with audio on my NixOS system. For the audio problem, I saw there was a different build for discord, [discord-screenaudio](https://github.com/maltejur/discord-screenaudio). And for the Krisp problem, I found this thread with the python script solution.
+> 
+> However, I found no nice way of combining the two, until I read through the discord-screenaudio alternatives and found [Vesktop](https://github.com/Vencord/Vesktop). I also saw that it was already part of nixpkgs [here](https://mynixos.com/nixpkgs/package/vesktop).
+> 
+> So my solution to both problems was:
+> 
+> ```
+> {
+>   home.packages = with pkgs; [ vesktop ];
+> }
+> ```
+> 
+> Now I can stream with audio, and Krisp is working nicely :) Keep in mind this might be against TOS, but Discord is not likely to ban you (read the disclaimers).
 
-```
-[nix-shell:~/stash/discord-krisp]$ strings ~/.config/discord/0.0.46/modules/discord_krisp/discord_krisp.node | grep -i KrispInitializeEv
-_ZN7discord15KrispInitializeEv
-_ZN7discord15KrispInitializeEv
-
-[nix-shell:~/stash/discord-krisp]$ strings ~/.config/discord/0.0.46/modules/discord_krisp/discord_krisp.node | grep -i IsSignedByDiscord
-_ZN7discord4util17IsSignedByDiscordERKNSt4__Cr12basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEE
-IsSignedByDiscord
-_ZN7discord4util17IsSignedByDiscordERKNSt4__Cr12basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEE
-```
+Want to add to this as well, it seems like Vesktop has "krisp" now, but it doesn't work, at all. :)
