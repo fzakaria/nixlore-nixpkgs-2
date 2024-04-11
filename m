@@ -1,29 +1,15 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "qubitnano" <qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: discord: krisp module doesn't load
-Date: Thu, 11 Apr 2024 18:09:48 +0000
-Message-ID: <195512.c2050240814@nixpkgs.nixlore.dev>
-In-Reply-To: <195512@nixpkgs.nixlore.dev>
-References: <195512@nixpkgs.nixlore.dev>
+Subject: Re: Remove end-of-life mongodb versions
+Date: Thu, 11 Apr 2024 22:22:00 +0000
+Message-ID: <195448.c2050653663@nixpkgs.nixlore.dev>
+In-Reply-To: <195448@nixpkgs.nixlore.dev>
+References: <195448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195512#issuecomment-2050240814
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195448#issuecomment-2050653663
+X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I was also faced with this Krisp issue, as well as the issue where it's not possible to stream a window with audio on my NixOS system. For the audio problem, I saw there was a different build for discord, [discord-screenaudio](https://github.com/maltejur/discord-screenaudio). And for the Krisp problem, I found this thread with the python script solution.
-> 
-> However, I found no nice way of combining the two, until I read through the discord-screenaudio alternatives and found [Vesktop](https://github.com/Vencord/Vesktop). I also saw that it was already part of nixpkgs [here](https://mynixos.com/nixpkgs/package/vesktop).
-> 
-> So my solution to both problems was:
-> 
-> ```
-> {
->   home.packages = with pkgs; [ vesktop ];
-> }
-> ```
-> 
-> Now I can stream with audio, and Krisp is working nicely :) Keep in mind this might be against TOS, but Discord is not likely to ban you (read the disclaimers).
-
-Want to add to this as well, it seems like Vesktop has "krisp" now, but it doesn't work, at all. :)
+I've been running unifi 8.1.113 with mongodb 6 for a few weeks now with no issues. Upgraded mongodb 4.4 -> 5.0 -> 6.0 and the database as well in each step.
