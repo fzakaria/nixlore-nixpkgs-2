@@ -1,15 +1,15 @@
-From: "dxops" <dxops@users.noreply.github.com>
+From: "SteavenGamerYT" <SteavenGamerYT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] feat: pam_u2f add user options
-Date: Sun, 25 Feb 2024 02:28:47 +0000
-Message-ID: <164299.closed.1708828127@nixpkgs.nixlore.dev>
-In-Reply-To: <164299@nixpkgs.nixlore.dev>
-References: <164299@nixpkgs.nixlore.dev>
+Subject: Re: libvirt: openGL does not work with Nvidia GPUs
+Date: Fri, 12 Apr 2024 02:00:11 +0000
+Message-ID: <164436.c2050832162@nixpkgs.nixlore.dev>
+In-Reply-To: <164436@nixpkgs.nixlore.dev>
+References: <164436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164299
-X-GitHub-Login: dxops
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/164436#issuecomment-2050832162
+X-GitHub-Login: SteavenGamerYT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+its still an issue
