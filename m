@@ -1,15 +1,15 @@
-From: "lukaslihotzki" <lukaslihotzki@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anki: switch to using qt5
-Date: Fri, 12 Apr 2024 11:07:42 +0000
-Message-ID: <248367.closed.1712920062@nixpkgs.nixlore.dev>
-In-Reply-To: <248367@nixpkgs.nixlore.dev>
-References: <248367@nixpkgs.nixlore.dev>
+Subject: Re: Package request: wayfarer
+Date: Sat, 13 Apr 2024 10:53:13 +0000
+Message-ID: <248285.closed.1713005593@nixpkgs.nixlore.dev>
+In-Reply-To: <248285@nixpkgs.nixlore.dev>
+References: <248285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248367
-X-GitHub-Login: lukaslihotzki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248285
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
