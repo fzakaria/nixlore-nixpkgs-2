@@ -1,16 +1,15 @@
-From: "soywod" <soywod@users.noreply.github.com>
+From: "noisersup" <noisersup@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: on Darwin build machine, cross compiling to iOS simulator host fails with infinite recursion
-Date: Wed, 10 Apr 2024 09:51:22 +0000
-Message-ID: <177557.c2047066030@nixpkgs.nixlore.dev>
-In-Reply-To: <177557@nixpkgs.nixlore.dev>
-References: <177557@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild switch fails when targeting aarch64 from x86 machines
+Date: Sat, 13 Apr 2024 07:58:08 +0000
+Message-ID: <177873.c2053564109@nixpkgs.nixlore.dev>
+In-Reply-To: <177873@nixpkgs.nixlore.dev>
+References: <177873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177557#issuecomment-2047066030
-X-GitHub-Login: soywod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177873#issuecomment-2053564109
+X-GitHub-Login: noisersup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Complete logs: https://github.com/soywod/pimalaya-release-debug/actions/runs/8629244064/job/23653024805
-Flake: https://github.com/soywod/pimalaya-release-debug/blob/36939a9da76b78c63c4ee62d71bbec857f198b53/flake.nix#L135-L162
+Same issue here, is there any reason it is not fixed yet? (not rushing anyone, just making sure it's a bug that can be worked on)
