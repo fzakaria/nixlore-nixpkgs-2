@@ -1,17 +1,34 @@
-From: "V3ntus" <V3ntus@users.noreply.github.com>
+From: "nealfennimore" <nealfennimore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package request: wazuh-agent
-Date: Sun, 14 Apr 2024 02:33:35 +0000
-Message-ID: <230623.c2053863674@nixpkgs.nixlore.dev>
+Date: Sun, 14 Apr 2024 03:41:28 +0000
+Message-ID: <230623.c2053886417@nixpkgs.nixlore.dev>
 In-Reply-To: <230623@nixpkgs.nixlore.dev>
 References: <230623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230623#issuecomment-2053863674
-X-GitHub-Login: V3ntus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230623#issuecomment-2053886417
+X-GitHub-Login: nealfennimore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I drafted a WIP module that defines a wazuh-agent service. https://github.com/V3ntus/nixpkgs/commit/9878cd4e196424fe497303d20ef68fe4bfc578e8
+> Another path to take would just be `sed` and replacing the default entries (required/essentials for the agent to function and register). Thoughts?
+>
+> Sample, default `ossec.conf` agent config: https://github.com/wazuh/wazuh/blob/master/etc/ossec-agent.conf
 
-~~I'm not quite sure how to test it, I've set my repo as the only channel, yet I can't get my config to see the service or the package. Probably just my lack of nix knowledge/experience, could also be syntax issues I introduced.~~ I pushed a commit that adds `wazuh` to the top-level `all-packages.nix` as well as the `wazuh-agent` module to `module-list.nix`, but I should've [read the docs](https://nixos.wiki/wiki/Nixpkgs/Create_and_debug_packages) first
+You might want to use [pkgs.writeText](https://ryantm.github.io/nixpkgs/builders/trivial-builders/#trivial-builder-writeText) and interpolate the config as a string. That should make it easier to append to later
+```nix
+let
+  ipAddr = "127.0.0.1";
+  ossecConf = pkgs.writeText "ossec.conf" ''
+    <ossec_config>
+      <client>
+        <server>
+          <address>${ipAddr}</address>
+        </server>
+        <config-profile>debian, debian8</config-profile>
+        <crypto_method>aes</crypto_method>
+      </client>
+    </ossec_config>
+  '';
+```
