@@ -1,15 +1,17 @@
-From: "anpin" <anpin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: .NET workloads fail to install
-Date: Fri, 15 Mar 2024 13:15:24 +0000
-Message-ID: <226107.c1999642084@nixpkgs.nixlore.dev>
-In-Reply-To: <226107@nixpkgs.nixlore.dev>
-References: <226107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Systemd stage 1: Unhide docs and round out assertions about unsupported features.
+Date: Mon, 15 Apr 2024 22:15:05 +0000
+Message-ID: <226237.c2057902767@nixpkgs.nixlore.dev>
+In-Reply-To: <226237@nixpkgs.nixlore.dev>
+References: <226237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226107#issuecomment-1999642084
-X-GitHub-Login: anpin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226237#issuecomment-2057902767
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-even if workloads are installed in user space they are still failing to build https://github.com/dotnet/sdk/issues/37706
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/using-immutable-users-with-impermanence-on-luks/43459/1
