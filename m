@@ -1,35 +1,26 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "sbuller" <sbuller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Apps launched by xdg-open can misbehave when called from FHS envs or wrapped programs
-Date: Mon, 15 Apr 2024 19:45:45 +0000
-Message-ID: <160923.c2057678779@nixpkgs.nixlore.dev>
+Date: Mon, 15 Apr 2024 20:34:20 +0000
+Message-ID: <160923.c2057757277@nixpkgs.nixlore.dev>
 In-Reply-To: <160923@nixpkgs.nixlore.dev>
 References: <160923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160923#issuecomment-2057678779
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160923#issuecomment-2057757277
+X-GitHub-Login: sbuller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The KDE portal should support OpenURI.
-
-What do you have set under xdg.portal? There's a `config` attrset under it which controls which portals are used under which desktop environments. Maybe that priority is set up incorrectly :thinking: 
-
-Here's an example which sets it for KDE and i3 in case that helps.
-
+I'd had
 ```nix
-    xdg.portal = {
-      enable = true;
-      xdgOpenUsePortal = true;
-      # I think the name under config has to match up with the value of XDG_CURRENT_DESKTOP.
-      # kde portal by default, fallback to anything for KDE and i3
-      # I don't set this for KDE in my personal config and it seems to work fine.
-      config.KDE.default = [ "kde" "*" ];
-      config.${"none+i3"}.default = [ "kde" "*" ];
-      extraPortals = [
-        pkgs.xdg-desktop-portal-gtk
-        pkgs.xdg-desktop-portal-wlr
-      ];
-    };
+xdg.portal = {
+  enable = true;
+  xdgOpenUsePortal = true;
+  wlr.enable = true;
+  extraPortals = [ pkgs.xdg-desktop-portal-kde ];
+};
 ```
+but no variation that I've tried has made any difference, including an exact copy of the above. In every instance (when xdgOpenUsePortal is set) `xdg-open ~` uses vscodium, while kde-open uses dolphin.
+
+I went and looked through https://github.com/KDE/xdg-desktop-portal-kde, and found no mention of OpenURI, but I'm not sure if that's the right place to look.
