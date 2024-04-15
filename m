@@ -1,15 +1,35 @@
-From: "sbuller" <sbuller@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Apps launched by xdg-open can misbehave when called from FHS envs or wrapped programs
-Date: Mon, 15 Apr 2024 19:27:14 +0000
-Message-ID: <160923.c2057649361@nixpkgs.nixlore.dev>
+Date: Mon, 15 Apr 2024 19:45:45 +0000
+Message-ID: <160923.c2057678779@nixpkgs.nixlore.dev>
 In-Reply-To: <160923@nixpkgs.nixlore.dev>
 References: <160923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160923#issuecomment-2057649361
-X-GitHub-Login: sbuller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160923#issuecomment-2057678779
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm really struggling with debugging DBus here. Is it possible that kde / xdg-desktop-portal-kde just doesn't implement OpenURI, and when gdbus tries to call it gdbus just falls back to gio which then uses a default gnome config?
+The KDE portal should support OpenURI.
+
+What do you have set under xdg.portal? There's a `config` attrset under it which controls which portals are used under which desktop environments. Maybe that priority is set up incorrectly :thinking: 
+
+Here's an example which sets it for KDE and i3 in case that helps.
+
+```nix
+    xdg.portal = {
+      enable = true;
+      xdgOpenUsePortal = true;
+      # I think the name under config has to match up with the value of XDG_CURRENT_DESKTOP.
+      # kde portal by default, fallback to anything for KDE and i3
+      # I don't set this for KDE in my personal config and it seems to work fine.
+      config.KDE.default = [ "kde" "*" ];
+      config.${"none+i3"}.default = [ "kde" "*" ];
+      extraPortals = [
+        pkgs.xdg-desktop-portal-gtk
+        pkgs.xdg-desktop-portal-wlr
+      ];
+    };
+```
