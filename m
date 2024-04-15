@@ -1,17 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Responder: can't get SMB related events
-Date: Tue, 09 Apr 2024 09:28:44 +0000
-Message-ID: <255281.c2044555139@nixpkgs.nixlore.dev>
-In-Reply-To: <255281@nixpkgs.nixlore.dev>
-References: <255281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/system-path: convert environment.systemPackages to an attrset
+Date: Mon, 15 Apr 2024 10:18:33 +0000
+Message-ID: <255086.c2056468737@nixpkgs.nixlore.dev>
+In-Reply-To: <255086@nixpkgs.nixlore.dev>
+References: <255086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255281#issuecomment-2044555139
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255086#issuecomment-2056468737
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also right now the config can't be changed since it's in the store, shouldn't we patch the script to use another path for the config and store it in /tmp/Responder/Responder.conf ?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Seems like a convenient way to work around the issue. Personally, I'm not a huge fan of putting stuff in `/tmp`as for most people this is more or less another trash bin. Not sure how much patching would be required to use the user's home dir (in perfect world not much :wink: ).
+https://discourse.nixos.org/t/question-about-defining-environment-systempackages-via-builtins-attrvalues-versus-direct-list/43410/3
