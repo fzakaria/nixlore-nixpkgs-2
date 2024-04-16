@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitkraken: Respect NIXOS_OZONE_WL
-Date: Sat, 30 Mar 2024 10:14:12 +0000
-Message-ID: <250178.merged.1711793652@nixpkgs.nixlore.dev>
-In-Reply-To: <250178@nixpkgs.nixlore.dev>
-References: <250178@nixpkgs.nixlore.dev>
+Subject: Re: Package request: python310Packages.pygame-ce
+Date: Tue, 16 Apr 2024 07:30:47 +0000
+Message-ID: <250417.c2058421952@nixpkgs.nixlore.dev>
+In-Reply-To: <250417@nixpkgs.nixlore.dev>
+References: <250417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250178
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250417#issuecomment-2058421952
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c5ae08c575999a69af4ea49242db23ea25776284.
+please test https://github.com/NixOS/nixpkgs/pull/304472
