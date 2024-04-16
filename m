@@ -1,15 +1,15 @@
-From: "MaxwellDupre" <MaxwellDupre@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Add some Python 3.x packages
-Date: Tue, 12 Mar 2024 15:52:39 +0000
-Message-ID: <197288.c1991987817@nixpkgs.nixlore.dev>
-In-Reply-To: <197288@nixpkgs.nixlore.dev>
-References: <197288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/manticore: init module
+Date: Tue, 16 Apr 2024 16:21:44 +0000
+Message-ID: <197193.c2059476152@nixpkgs.nixlore.dev>
+In-Reply-To: <197193@nixpkgs.nixlore.dev>
+References: <197193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197288#issuecomment-1991987817
-X-GitHub-Login: MaxwellDupre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197193#issuecomment-2059476152
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some packages are now stale and needs updating, plus it would be better to squash your commits and rebase to latest.
+I fixed generating the custom "Sphinx search"-configuration-file format. Seems to work fine now for me :)
