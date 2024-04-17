@@ -1,15 +1,19 @@
-From: "hallettj" <hallettj@users.noreply.github.com>
+From: "thenbe" <thenbe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Add nixpkgs tooling for `pnpm-lock.yaml`
-Date: Mon, 25 Mar 2024 03:07:49 +0000
-Message-ID: <231513.c2017130268@nixpkgs.nixlore.dev>
+Date: Wed, 17 Apr 2024 19:14:58 +0000
+Message-ID: <231513.c2062028180@nixpkgs.nixlore.dev>
 In-Reply-To: <231513@nixpkgs.nixlore.dev>
 References: <231513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231513#issuecomment-2017130268
-X-GitHub-Login: hallettj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231513#issuecomment-2062028180
+X-GitHub-Login: thenbe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It case it's helpful for anyone, I made a fork of `pnpm-export-lock` with a bunch of updates to get it into shape for converting the latest `pnpm-lock.yaml` format to `yarn.lock`. (I haven't done much testing on updates for generating `package-lock.json` outputs.) https://github.com/hallettj/pnpm-lock-export
+I'm not sure how relevant this is, but pnpm v9, [released](https://github.com/pnpm/pnpm/releases/tag/v9.0.0) yesterday, included changes to the lockfile format:
+
+> - Lockfile changes:
+>   - Lockfile v9 is adopted. This new format has changes for better readability, and better resistence to Git conflicts.
+>   - Support for lockfile v5 is dropped. Use pnpm v8 to convert lockfile v5 to lockfile v6 https://github.com/pnpm/pnpm/pull/7470.
