@@ -1,17 +1,17 @@
-From: "nealfennimore" <nealfennimore@users.noreply.github.com>
+From: "V3ntus" <V3ntus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package request: wazuh-agent
-Date: Wed, 17 Apr 2024 14:31:20 +0000
-Message-ID: <230623.c2061404213@nixpkgs.nixlore.dev>
+Date: Wed, 17 Apr 2024 15:27:50 +0000
+Message-ID: <230623.c2061549680@nixpkgs.nixlore.dev>
 In-Reply-To: <230623@nixpkgs.nixlore.dev>
 References: <230623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230623#issuecomment-2061404213
-X-GitHub-Login: nealfennimore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230623#issuecomment-2061549680
+X-GitHub-Login: V3ntus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice work @V3ntus! I wonder why that process is exiting. Can you try running the binary manually to see what's happening?
+That's my dilemma, running the binaries manually (wazuh-control or wazuh-agentd) returns no errors and runs fine lol. I even did a `sed` in `ExecPreStart` to append `-ddd` extra debug options inside wazuh-control when it launches each daemon, nothing popped up in the logs. Maybe a path issue again, but calling with or without env makes no difference. I'll have to learn more about systemd to debug properly.
 
-Just FYI for the config stuff there's [env variables](https://documentation.wazuh.com/current/user-manual/agent/deployment-variables/deployment-variables-linux.html) that can be used to configure the agent
+Thanks for the env variables lead. I suppose this is more suited to insert before the install phase, I'm just not sure how this works for configuration changes when a user, for example, changes the manager IP after the initial install.
