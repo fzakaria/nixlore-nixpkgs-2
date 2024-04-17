@@ -1,15 +1,23 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Semnodime" <Semnodime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] devilutionx: 1.4.1 -> 1.5.0
-Date: Fri, 12 Apr 2024 03:10:43 +0000
-Message-ID: <238457.closed.1712891443@nixpkgs.nixlore.dev>
-In-Reply-To: <238457@nixpkgs.nixlore.dev>
-References: <238457@nixpkgs.nixlore.dev>
+Subject: Re: buildah: newgidmap not found - missing dependency on uidmap?
+Date: Wed, 17 Apr 2024 23:11:18 +0000
+Message-ID: <238070.c2062630973@nixpkgs.nixlore.dev>
+In-Reply-To: <238070@nixpkgs.nixlore.dev>
+References: <238070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238457
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238070#issuecomment-2062630973
+X-GitHub-Login: Semnodime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Gathering related issues:
+https://github.com/containers/podman/discussions/19346
+https://github.com/containers/podman/issues/8929
+#112902
+#138423
+#138423
+#215332
+#221084
+#238070
