@@ -1,17 +1,20 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OpenRGB systemd service conflicts with user-level configurations
-Date: Tue, 09 Apr 2024 03:06:35 +0000
-Message-ID: <251220.c2044073149@nixpkgs.nixlore.dev>
-In-Reply-To: <251220@nixpkgs.nixlore.dev>
-References: <251220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.mmcv: fix build
+Date: Wed, 17 Apr 2024 00:32:07 +0000
+Message-ID: <251132.c2060116517@nixpkgs.nixlore.dev>
+In-Reply-To: <251132@nixpkgs.nixlore.dev>
+References: <251132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251220#issuecomment-2044073149
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251132#issuecomment-2060116517
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hit the rescan hardware, notice that none of the devices that were added (except for those built onto the computer) appear in the devices list.
+builds at 68142254d20256e617f596a5d50f9950f98fa36a
 
-Sounds like this is more of an upstream issue if a client can't have server correctly restart. Or there's some issue with a command being propagated.
+```
+nix-build -A python3.pkgs.mmcv
+/nix/store/lhbqkvii64kppvi4ffxj0dsq0yppyfsv-python3.11-mmcv-2.1.0
+```
