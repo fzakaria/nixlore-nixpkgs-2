@@ -1,17 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "chermnyx" <chermnyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Meld displays nothing in right pane when comparing directories
-Date: Tue, 19 Dec 2023 14:55:43 +0000
-Message-ID: <106844.c1862920277@nixpkgs.nixlore.dev>
-In-Reply-To: <106844@nixpkgs.nixlore.dev>
-References: <106844@nixpkgs.nixlore.dev>
+Subject: Re: Application keyboard shortcuts in KDE does not work anymore... for some applications only!
+Date: Thu, 18 Apr 2024 04:58:28 +0000
+Message-ID: <106796.c2062994273@nixpkgs.nixlore.dev>
+In-Reply-To: <106796@nixpkgs.nixlore.dev>
+References: <106796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106844#issuecomment-1862920277
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106796#issuecomment-2062994273
+X-GitHub-Login: chermnyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`buildInputs` only declares dependencies. It is the responsibility of the builder to ensure the application can access them. We no longer do this for icons since they are big and user specific.
-
-But in this case, it is sufficient to add an empty `hicolor-icon-theme` to `XDG_DATA_DIRS` so maybe we should make `wrapGAppsHook` do it automatically.
+For me on plasma 6 from nixos-unstable, spectacle shortcuts are being reset on each relogin
