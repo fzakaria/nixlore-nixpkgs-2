@@ -1,26 +1,27 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Tom-Hubrecht" <Tom-Hubrecht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/netbird-server: init module
-Date: Thu, 18 Apr 2024 12:08:27 +0000
-Message-ID: <247118.r2008691291@nixpkgs.nixlore.dev>
-In-Reply-To: <247118@nixpkgs.nixlore.dev>
-References: <247118@nixpkgs.nixlore.dev>
+Date: Thu, 18 Apr 2024 13:18:52 +0000
+Message-ID: <247118.rc1570735754@nixpkgs.nixlore.dev>
+In-Reply-To: <247118.rc1570596820@nixpkgs.nixlore.dev>
+References: <247118@nixpkgs.nixlore.dev> <247118.rc1570596820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247118#pullrequestreview-2008691291
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247118#discussion_r1570735754
+X-GitHub-Login: Tom-Hubrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ne/netbird-dashboard/package.nix b/pkgs/by-name/ne/netbird-dashboard/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +    rev = "v${version}";
+> +    hash = "sha256-GJ2G/7OO3YpEGwu/S87rKEHxwVq3upBfBx09uQHQce0=";
+> +  };
+> +
+> +  npmDepsHash = "sha256-ts3UuThIMf+wwSr3DpZ+k1i9RnHi/ltvhD/7lomVxQk=";
+> +  npmFlags = [ "--legacy-peer-deps" ];
+> +
+> +  patches = [ ./01-inter.patch ];
 
-It's excellent work, almost idiomatic.
-
-There's only one slight problem, it's the usage of the `enableNginx` pattern.
-AFAIK the good way to do this is to provide a `nginx` subconfiguration fragment which reuse the NGINX types (look in other modules how they do it) and once you do something like `services.netbird.dashboard.nginx.enable = true;` or if the subfragment is non-null, you make use of NGINX.
-
-This way, we can easily separate webservers implementation from the rest.
-
-I do not deem this a blocker for this enormous PR and this is future work for anyone who care about other webservers and this ecosystem.
-
-Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
+I opened an issue upstream https://github.com/netbirdio/dashboard/issues/375
