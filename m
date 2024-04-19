@@ -1,15 +1,17 @@
-From: "sbuller" <sbuller@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Apps launched by xdg-open can misbehave when called from FHS envs or wrapped programs
-Date: Tue, 16 Apr 2024 17:15:17 +0000
-Message-ID: <160923.c2059568305@nixpkgs.nixlore.dev>
-In-Reply-To: <160923@nixpkgs.nixlore.dev>
-References: <160923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/binfmt: Add support for using statically-linked QEMU
+Date: Fri, 19 Apr 2024 03:06:50 +0000
+Message-ID: <160802.c2065668606@nixpkgs.nixlore.dev>
+In-Reply-To: <160802@nixpkgs.nixlore.dev>
+References: <160802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160923#issuecomment-2059568305
-X-GitHub-Login: sbuller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160802#issuecomment-2065668606
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Explicitly setting xdg.mime.{addedAssociations,defaultApplications} works around the issue for the mimetypes which I've set. This is unsatisfactory however, as I don't get to benefit from the long list of associations set by my desktop environment.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/docker-ignoring-platform-when-run-in-nixos/21120/17
