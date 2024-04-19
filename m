@@ -1,19 +1,57 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "a-h" <a-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Flatpak apps can't launch the default browser
-Date: Wed, 10 Apr 2024 06:42:14 +0000
-Message-ID: <189851.c2046640618@nixpkgs.nixlore.dev>
-In-Reply-To: <189851@nixpkgs.nixlore.dev>
-References: <189851@nixpkgs.nixlore.dev>
+Subject: Re: Packaging request: OpenZiti Tunneler
+Date: Fri, 19 Apr 2024 16:35:49 +0000
+Message-ID: <189696.c2066918693@nixpkgs.nixlore.dev>
+In-Reply-To: <189696@nixpkgs.nixlore.dev>
+References: <189696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189851#issuecomment-2046640618
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189696#issuecomment-2066918693
+X-GitHub-Login: a-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Having another likely unrelated issue, but for some reason xdg-open asks me what I want to open something in sometimes despite the fact it's defined in `mimeapps.list` :/
+If anyone just wants the `ziti` executable, building from source seems fairly straightforward:
 
-you'll have to narrow down that "sometimes" more precisely to make progress on this one. even with mimeapps.list, xdg-desktop-portal won't respect those associations as actual defaults [until you exercise them 3 times](https://github.com/flatpak/xdg-desktop-portal/blob/bee52ae4740a85308ee497c4d02bbd547d929364/src/open-uri.c#L55). it's only [special schemes like `http://`](https://github.com/flatpak/xdg-desktop-portal/blob/main/src/open-uri.c#L476) which can actually be defaulted in the way we think of that in nix.
+```nix
+{
+  description = "OpenZiti";
 
-i believe there's the possibility of programmatically populating the "xdg permission store" to bypass that "defaults only become defaults after 3 launches" behavior, but i haven't seen anyone do that in practice yet.
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+  };
+
+  outputs = { self, nixpkgs }:
+    let
+      allSystems = [
+        "x86_64-linux" # 64-bit Intel/AMD Linux
+        "aarch64-linux" # 64-bit ARM Linux
+        "x86_64-darwin" # 64-bit Intel macOS
+        "aarch64-darwin" # 64-bit ARM macOS
+      ];
+      forAllSystems = f: nixpkgs.lib.genAttrs allSystems (system: f {
+        pkgs = import nixpkgs { inherit system; };
+      });
+      rev = "v1.0.0";
+    in
+    {
+      packages = forAllSystems ({ pkgs }: {
+        default = pkgs.buildGo122Module {
+          name = "openziti";
+          subPackages = [ "ziti" ];
+          src = pkgs.fetchFromGitHub {
+            owner = "openziti";
+            repo = "ziti";
+            rev = rev;
+            sha256 = "sha256-2li/+XWKk+lybB1DE0unKvQrA0pKE9VIRFoEYMcbLS8=";
+          };
+          vendorHash = "sha256-uyjQd5kB61UEKSl1Qf1Gu6Fr40l4KixHSnEtTMq58Vc=";
+          ldflags = [
+            "-X github.com/openziti/ziti/common/version.Version=${rev}"
+          ];
+        };
+      });
+    };
+}
+```
