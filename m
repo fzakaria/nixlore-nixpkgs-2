@@ -1,12 +1,12 @@
 From: "Tom-Hubrecht" <Tom-Hubrecht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/netbird-server: init module
-Date: Thu, 18 Apr 2024 13:18:52 +0000
-Message-ID: <247118.rc1570735754@nixpkgs.nixlore.dev>
+Date: Fri, 19 Apr 2024 20:18:19 +0000
+Message-ID: <247118.rc1572908443@nixpkgs.nixlore.dev>
 In-Reply-To: <247118.rc1570596820@nixpkgs.nixlore.dev>
 References: <247118@nixpkgs.nixlore.dev> <247118.rc1570596820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247118#discussion_r1570735754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247118#discussion_r1572908443
 X-GitHub-Login: Tom-Hubrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  patches = [ ./01-inter.patch ];
 
-I opened an issue upstream https://github.com/netbirdio/dashboard/issues/375
+Great news, netbird vendored the font in the latest release !
