@@ -1,15 +1,15 @@
-From: "stv0g" <stv0g@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] igh-ethercat: init at 1.5
-Date: Tue, 09 Apr 2024 22:47:11 +0000
-Message-ID: <196556.closed.1712702831@nixpkgs.nixlore.dev>
-In-Reply-To: <196556@nixpkgs.nixlore.dev>
-References: <196556@nixpkgs.nixlore.dev>
+Subject: Re: eog: add libjxl for jpegxl support
+Date: Fri, 19 Apr 2024 16:47:47 +0000
+Message-ID: <197005.closed.1713545267@nixpkgs.nixlore.dev>
+In-Reply-To: <197005@nixpkgs.nixlore.dev>
+References: <197005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196556
-X-GitHub-Login: stv0g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197005
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
