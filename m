@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update minizinc, clean expression
-Date: Mon, 25 Mar 2024 15:52:42 +0000
-Message-ID: <104331.closed.1711381962@nixpkgs.nixlore.dev>
-In-Reply-To: <104331@nixpkgs.nixlore.dev>
-References: <104331@nixpkgs.nixlore.dev>
+Subject: Re: PyOxidizer
+Date: Fri, 19 Apr 2024 06:54:50 +0000
+Message-ID: <104218.c2065877068@nixpkgs.nixlore.dev>
+In-Reply-To: <104218@nixpkgs.nixlore.dev>
+References: <104218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104331
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104218#issuecomment-2065877068
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+FYI, I packaged `pyoxidizer` in Nix, using a nixpkgs compatible approach including a python module over here: https://github.com/DLR-FT/seL4-nix-utils/blob/2963d127a04ca26991c0efe5a8aa30a1c07c9b53/pkgs/pyoxidizer.nix
