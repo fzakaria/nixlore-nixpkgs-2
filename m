@@ -1,15 +1,15 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "mjjohns1" <mjjohns1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python311Packages.resolvelib: 0.5.5 -> 1.0.1
-Date: Sat, 13 Apr 2024 19:52:07 +0000
-Message-ID: <253239.c2053743068@nixpkgs.nixlore.dev>
-In-Reply-To: <253239@nixpkgs.nixlore.dev>
-References: <253239@nixpkgs.nixlore.dev>
+Subject: Re: Jaxlib for aarch64-darwin
+Date: Sat, 20 Apr 2024 18:12:07 +0000
+Message-ID: <253493.closed.1713636727@nixpkgs.nixlore.dev>
+In-Reply-To: <253493@nixpkgs.nixlore.dev>
+References: <253493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253239#issuecomment-2053743068
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253493
+X-GitHub-Login: mjjohns1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this just needs a rebase but otherwise should be unblocked since https://github.com/NixOS/nixpkgs/pull/303372 hit master.
+Closed.
