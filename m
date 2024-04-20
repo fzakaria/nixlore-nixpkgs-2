@@ -1,17 +1,21 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS always imports all modules
-Date: Fri, 19 Apr 2024 19:49:41 +0000
-Message-ID: <137168.c2067193173@nixpkgs.nixlore.dev>
-In-Reply-To: <137168@nixpkgs.nixlore.dev>
-References: <137168@nixpkgs.nixlore.dev>
+Subject: Re: Update the documentation for how staging-next works
+Date: Sat, 20 Apr 2024 23:16:07 +0000
+Message-ID: <137501.c2067811544@nixpkgs.nixlore.dev>
+In-Reply-To: <137501@nixpkgs.nixlore.dev>
+References: <137501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137168#issuecomment-2067193173
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137501#issuecomment-2067811544
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This logic is not only related to performance. It can be problematic (and even dangerous sometimes)
+The documentation has moved here:
 
-See an example just found: https://github.com/NixOS/nixpkgs/issues/305304
+ - https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+
+The wording changed,  too. I presume usage might have too, since.
+
+I'm tentatively closing this issue, @alyssais feel free to re-open if this is wrong.
