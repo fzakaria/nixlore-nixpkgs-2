@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Why does luajit's LUA_PATH not include ?;?.lua?
-Date: Fri, 05 Apr 2024 18:03:48 +0000
-Message-ID: <113110.closed.1712340228@nixpkgs.nixlore.dev>
-In-Reply-To: <113110@nixpkgs.nixlore.dev>
-References: <113110@nixpkgs.nixlore.dev>
+Subject: Re: enable automerge in GitHub settings?
+Date: Sun, 21 Apr 2024 23:50:36 +0000
+Message-ID: <113354.c2068269696@nixpkgs.nixlore.dev>
+In-Reply-To: <113354@nixpkgs.nixlore.dev>
+References: <113354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113110
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113354#issuecomment-2068269696
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Due to the way automerge corresponds with the branch protection rules, I imagine it won't be feasible for us to turn on, at least for the time-being.
+
+Maybe we can come back to this issue if the functionality around automerge or branch protection rules changes.
