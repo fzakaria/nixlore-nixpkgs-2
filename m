@@ -1,15 +1,15 @@
-From: "the-furry-hubofeverything" <the-furry-hubofeverything@users.noreply.github.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] blender: implement multiple versions, move to fetchFromGitea
-Date: Sun, 14 Apr 2024 22:30:33 +0000
-Message-ID: <257780.closed.1713133833@nixpkgs.nixlore.dev>
-In-Reply-To: <257780@nixpkgs.nixlore.dev>
-References: <257780@nixpkgs.nixlore.dev>
+Subject: Re: Postman throws OpenSSL error
+Date: Sun, 21 Apr 2024 14:16:16 +0000
+Message-ID: <258007.c2068060281@nixpkgs.nixlore.dev>
+In-Reply-To: <258007@nixpkgs.nixlore.dev>
+References: <258007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257780
-X-GitHub-Login: the-furry-hubofeverything
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258007#issuecomment-2068060281
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closing since I don't use Postman anymore and this probably isn't an issue anymore either (given I couldn't reproduce it anymore and no one else has come to this issue).
