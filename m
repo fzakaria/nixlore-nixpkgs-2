@@ -1,17 +1,15 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "rome-user" <rome-user@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Inkscape missing icons
-Date: Sat, 20 Apr 2024 20:04:31 +0000
-Message-ID: <228730.c2067769404@nixpkgs.nixlore.dev>
-In-Reply-To: <228730@nixpkgs.nixlore.dev>
-References: <228730@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Docker Desktop
+Date: Sun, 21 Apr 2024 05:52:28 +0000
+Message-ID: <228972.c2067916914@nixpkgs.nixlore.dev>
+In-Reply-To: <228972@nixpkgs.nixlore.dev>
+References: <228972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228730#issuecomment-2067769404
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228972#issuecomment-2067916914
+X-GitHub-Login: rome-user
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> installing `gnome.adwaita-icon-theme` fixes the problem for me
-
-Then it should be added as dependency for the package
+I am interested in this package for Mac OS. Has someone compiled notes, even if very little, on how Docker Desktop interacts with the system? I know Mac OS apps litter the ~/Library, but this probably isn't the issue in packaging for Nix
