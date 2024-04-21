@@ -1,15 +1,16 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "gautaz" <gautaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] writers.writeNginxConfig: use crossplane to test the output
-Date: Tue, 09 Apr 2024 05:28:19 +0000
-Message-ID: <219247.closed.1712640499@nixpkgs.nixlore.dev>
-In-Reply-To: <219247@nixpkgs.nixlore.dev>
-References: <219247@nixpkgs.nixlore.dev>
+Subject: Re: limit autorandr udev rule spamming
+Date: Sun, 21 Apr 2024 09:06:34 +0000
+Message-ID: <219535.c2067970019@nixpkgs.nixlore.dev>
+In-Reply-To: <219535@nixpkgs.nixlore.dev>
+References: <219535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219247
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219535#issuecomment-2067970019
+X-GitHub-Login: gautaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I am closing this issue as It is not particularly related to nixpkgs but more due to the way `autorandr` operates.
+I have stopped using `autorandr` for the time being.
