@@ -1,15 +1,17 @@
-From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: riscv-gnu-toolchain
-Date: Thu, 18 Apr 2024 03:55:13 +0000
-Message-ID: <254258.closed.1713412513@nixpkgs.nixlore.dev>
-In-Reply-To: <254258@nixpkgs.nixlore.dev>
-References: <254258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/flake: set up NIX_PATH and system flake registry automatically
+Date: Sun, 21 Apr 2024 18:35:48 +0000
+Message-ID: <254405.c2068160944@nixpkgs.nixlore.dev>
+In-Reply-To: <254405@nixpkgs.nixlore.dev>
+References: <254405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254258
-X-GitHub-Login: pineapplehunter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254405#issuecomment-2068160944
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/use-a-system-nixpkgs-version-in-a-flake/43784/3
