@@ -1,15 +1,17 @@
-From: "wiggleforlife" <wiggleforlife@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: anki-bin: input methods do not work
-Date: Wed, 10 Apr 2024 23:14:24 +0000
-Message-ID: <147989.c2048581644@nixpkgs.nixlore.dev>
-In-Reply-To: <147989@nixpkgs.nixlore.dev>
-References: <147989@nixpkgs.nixlore.dev>
+Subject: Re: [Tracking] Pam
+Date: Sun, 21 Apr 2024 22:35:32 +0000
+Message-ID: <147565.c2068230373@nixpkgs.nixlore.dev>
+In-Reply-To: <147565@nixpkgs.nixlore.dev>
+References: <147565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147989#issuecomment-2048581644
-X-GitHub-Login: wiggleforlife
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147565#issuecomment-2068230373
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Running `QT_IM_MODULE=fcitx anki` is working for me on Fcitx5 + KDE6 on Wayland. If I [force Wayland](https://docs.ankiweb.net/platform/linux/wayland.html) for Anki, this also fixes fcitx.
+Please open a new issue with actionable problems/suggestions if there is still something to do (and cross-reference).
+
+I'll assumed (as per the previous comment) that this is fixed.
