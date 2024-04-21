@@ -1,16 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Advanced options
-Date: Sun, 21 Apr 2024 13:35:58 +0000
-Message-ID: <257300.c2068046292@nixpkgs.nixlore.dev>
-In-Reply-To: <257300@nixpkgs.nixlore.dev>
-References: <257300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyqtdarktheme: init at 2.1.0
+Date: Sun, 21 Apr 2024 15:49:23 +0000
+Message-ID: <257435.c2068092144@nixpkgs.nixlore.dev>
+In-Reply-To: <257435@nixpkgs.nixlore.dev>
+References: <257435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257300#issuecomment-2068046292
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257435#issuecomment-2068092144
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We could move this responsibility out of the core module system, so that it's extensible, and a question that each module system application can answer for itself (where NixOS is one of those applications). See
-* #305741
+@ofborg build python311Packages.pyqtdarktheme python312Packages.pyqtdarktheme python311Packages.pyqtdarktheme.passthru.tests python312Packages.pyqtdarktheme.passthru.tests
