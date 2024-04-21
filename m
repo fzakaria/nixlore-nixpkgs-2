@@ -1,15 +1,15 @@
-From: "astro" <astro@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wargus: remove download of data files
-Date: Wed, 17 Apr 2024 21:39:39 +0000
-Message-ID: <208180.closed.1713389979@nixpkgs.nixlore.dev>
-In-Reply-To: <208180@nixpkgs.nixlore.dev>
-References: <208180@nixpkgs.nixlore.dev>
+Subject: Re: `webdav` package is no longer maintained upstream
+Date: Sun, 21 Apr 2024 01:15:53 +0000
+Message-ID: <208310.c2067833415@nixpkgs.nixlore.dev>
+In-Reply-To: <208310@nixpkgs.nixlore.dev>
+References: <208310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208180
-X-GitHub-Login: astro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208310#issuecomment-2067833415
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@pmeiyu since you are the listed maintainer can you please take care of this?
