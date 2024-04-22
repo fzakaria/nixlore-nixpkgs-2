@@ -1,26 +1,40 @@
-From: "workflow" <workflow@users.noreply.github.com>
+From: "rome-user" <rome-user@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: services.restic systemd service does not wait for network
-Date: Fri, 19 Apr 2024 20:57:39 +0000
-Message-ID: <196547.c2067274189@nixpkgs.nixlore.dev>
-In-Reply-To: <196547@nixpkgs.nixlore.dev>
-References: <196547@nixpkgs.nixlore.dev>
+Subject: Re: Rancher Desktop : Provides container management and Kubernetes on the desktop.
+Date: Mon, 22 Apr 2024 08:18:21 +0000
+Message-ID: <196440.c2068777038@nixpkgs.nixlore.dev>
+In-Reply-To: <196440@nixpkgs.nixlore.dev>
+References: <196440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196547#issuecomment-2067274189
-X-GitHub-Login: workflow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196440#issuecomment-2068777038
+X-GitHub-Login: rome-user
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As an alternative workaround to @korfuri, the `restic` service also has a [`backupPrepareCommand`](https://search.nixos.org/options?channel=23.11&from=0&size=50&sort=relevance&type=packages&query=backupPrepareCommand) option that you could abuse to do something like this:
-```
-backupPrepareCommand = ''
-  while ! /run/current-system/sw/bin/ping -c 1 1.0.0.1; do
-    echo "Waiting for internet connection..."
-    sleep 60
-  done
+Hi @rossabaker 
 
-  echo "Internet is up, let's upload ~raccoon memes~ some backups!"
-'';
+I am interested in installing the package in your site via home-manager, but I am unsure how to proceed. Can you provide a hint? I failed to find relevant documentation for this.
 
+Thanks
+
+---
+
+EDIT: I managed to install this package by downloading the snippet to a file `rancher.nix` then editing my `home.nix` like so.
+
+```nix
+{ config, pkgs, ... }:
+
+let
+  rancher-desktop = (pkgs.callPackage ./rancher.nix {});
+in
+{
+  home.pkgs = [
+    rancher-desktop
+    # ...
+  ];
+  # ...
+}
 ```
+
+I am not sure if this is the proper way to install, but it seems to work.
