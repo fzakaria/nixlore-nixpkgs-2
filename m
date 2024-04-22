@@ -1,20 +1,19 @@
-From: "GetPsyched" <GetPsyched@users.noreply.github.com>
+From: "whentze" <whentze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: python3.pyinstaller
-Date: Sun, 21 Apr 2024 14:10:33 +0000
-Message-ID: <249327.c2068058518@nixpkgs.nixlore.dev>
-In-Reply-To: <249327@nixpkgs.nixlore.dev>
-References: <249327@nixpkgs.nixlore.dev>
+Subject: Re: Should `security.pki.caCertificateBlacklist` warn instead of error when encountering certificates not in the trust store?
+Date: Mon, 22 Apr 2024 10:16:18 +0000
+Message-ID: <249080.c2069018066@nixpkgs.nixlore.dev>
+In-Reply-To: <249080@nixpkgs.nixlore.dev>
+References: <249080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249327#issuecomment-2068058518
-X-GitHub-Login: GetPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249080#issuecomment-2069018066
+X-GitHub-Login: whentze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, I did some digging on previous attempts at `pyinstaller` and found some abandoned PRs:
-- #129344 packaged `pyinstaller` in [this commit](https://github.com/NixOS/nixpkgs/pull/129344/commits/a9e10daa84ba04175708489e217003b34293897d) itself but got abandoned due to complexity.
-- #224865 was in partial effort of packaging `pyinstaller` by packaging one of its dependencies.
-- #261218 also added `pyinstaller` as a dependency for another package [here](https://github.com/NixOS/nixpkgs/pull/261218/files#diff-c1c2c6c4d339a97a035ec66ddae82ccf1f356d8c0ebea9ba31908aa9305fd2d9).
+Taking another look at this in the interest of [Spring Cleaning](https://discourse.nixos.org/t/its-issue-spring-cleaning-time-first-edition-2024/43793).
 
-Perhaps someone coming to this issue looking for the package can try it themselves using these attempts as a base.
+I think @lukegb's reasoning is sound, and the current somewhat inconvenient way is better than one that will silently fail to meet security requirements.
+
+We can still consider an allowlist-style option in a future issue, but I'll close this for now.
