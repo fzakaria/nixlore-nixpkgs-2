@@ -1,15 +1,17 @@
-From: "benjujo" <benjujo@users.noreply.github.com>
+From: "kloenk" <kloenk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CoqIDE broken
-Date: Sun, 31 Mar 2024 20:39:09 +0000
-Message-ID: <248714.c2028899159@nixpkgs.nixlore.dev>
-In-Reply-To: <248714@nixpkgs.nixlore.dev>
-References: <248714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/moodle: add missing plugin types
+Date: Mon, 22 Apr 2024 14:13:07 +0000
+Message-ID: <248696.r2014887505@nixpkgs.nixlore.dev>
+In-Reply-To: <248696@nixpkgs.nixlore.dev>
+References: <248696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248714#issuecomment-2028899159
-X-GitHub-Login: benjujo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248696#pullrequestreview-2014887505
+X-GitHub-Login: kloenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same issue, but on NixOS running `nix-shell -p coqPackages.coqide --command coqide`
+Approved.
+
+Reviewed-by: kloenk <kloenk@users.noreply.github.com>
