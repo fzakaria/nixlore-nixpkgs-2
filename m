@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell: document branch-off procedure for maintainers
-Date: Mon, 04 Mar 2024 22:51:20 +0000
-Message-ID: <138831.c1977606880@nixpkgs.nixlore.dev>
-In-Reply-To: <138831@nixpkgs.nixlore.dev>
-References: <138831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/network-interfaces: do not allow underscores in hostname
+Date: Mon, 22 Apr 2024 20:57:01 +0000
+Message-ID: <138978.c2070939506@nixpkgs.nixlore.dev>
+In-Reply-To: <138978@nixpkgs.nixlore.dev>
+References: <138978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138831#issuecomment-1977606880
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138978#issuecomment-2070939506
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was an idea that was never implemented, see #138407.
+Other than the NixOS tests, (and time and energy) what else is ***blocking*** this change?
