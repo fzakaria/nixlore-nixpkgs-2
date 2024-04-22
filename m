@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] #192197 follow ups #2
-Date: Sun, 14 Jan 2024 16:30:12 +0000
-Message-ID: <212613.closed.1705249812@nixpkgs.nixlore.dev>
-In-Reply-To: <212613@nixpkgs.nixlore.dev>
-References: <212613@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild overrides configuration.nix with weird XML 404 garbage
+Date: Mon, 22 Apr 2024 21:20:28 +0000
+Message-ID: <212614.c2070972547@nixpkgs.nixlore.dev>
+In-Reply-To: <212614@nixpkgs.nixlore.dev>
+References: <212614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212613
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212614#issuecomment-2070972547
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closing as fixed, if my understanding of the linked PR and issue is proper.
+
+Feel free to re-open if the PR wasn't a solution to this problem.
