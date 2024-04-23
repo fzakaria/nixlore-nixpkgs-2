@@ -1,18 +1,24 @@
 From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/flamenco, flamenco: init at 3.5
-Date: Tue, 23 Apr 2024 10:46:18 +0000
-Message-ID: <260812.c2071984656@nixpkgs.nixlore.dev>
+Date: Tue, 23 Apr 2024 10:50:06 +0000
+Message-ID: <260812.c2071990774@nixpkgs.nixlore.dev>
 In-Reply-To: <260812@nixpkgs.nixlore.dev>
 References: <260812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260812#issuecomment-2071984656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260812#issuecomment-2071990774
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Instead I added `../../../../` to the nixos modules config, which corresponds to the package's path in the nix store
-This is actually a pretty neat workaround and not nearly as hacky as my patch :-D
+Result of `nixpkgs-review pr 260812` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I looked through your module and it looks pretty solid! Will probably test it in the future. I'd love to see this one being merged!
+  2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  1 package built:
+
+- flamenco
