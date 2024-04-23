@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rocksdb: 8.3.2 -> 9.1.1
-Date: Fri, 12 Apr 2024 04:40:42 +0000
-Message-ID: <255763.c2050961759@nixpkgs.nixlore.dev>
+Date: Tue, 23 Apr 2024 17:48:44 +0000
+Message-ID: <255763.c2073029366@nixpkgs.nixlore.dev>
 In-Reply-To: <255763@nixpkgs.nixlore.dev>
 References: <255763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255763#issuecomment-2050961759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255763#issuecomment-2073029366
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,16 +18,16 @@ meta.description for rocksdb is: A library that provides an embeddable, persiste
 
 meta.homepage for rocksdb is: https://rocksdb.org
 
-meta.changelog for rocksdb is: https://github.com/facebook/rocksdb/raw/v8.11.4/HISTORY.md
+meta.changelog for rocksdb is: https://github.com/facebook/rocksdb/raw/v9.1.1/HISTORY.md
 
 ###### Updates performed
 - Version update
 
 ###### To inspect upstream changes
 
-- [Release on GitHub](https://github.com/facebook/rocksdb/releases/tag/v8.11.4)
+- [Release on GitHub](https://github.com/facebook/rocksdb/releases/tag/v9.1.1)
 
-- [Compare changes on GitHub](https://github.com/facebook/rocksdb/compare/v8.3.2...v8.11.4)
+- [Compare changes on GitHub](https://github.com/facebook/rocksdb/compare/v8.3.2...v9.1.1)
 
 ###### Impact
 
@@ -37,18 +37,19 @@ meta.changelog for rocksdb is: https://github.com/facebook/rocksdb/raw/v8.11.4/H
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 8.11.4 with grep in /nix/store/rqqkabynf3z6lmncla0hyvcix6r36759-rocksdb-8.11.4
-- found 8.11.4 in filename of file in /nix/store/rqqkabynf3z6lmncla0hyvcix6r36759-rocksdb-8.11.4
+- found 9.1.1 with grep in /nix/store/6arp2xnam6mmgr26w13z8fdfpa6mcc5b-rocksdb-9.1.1
+- found 9.1.1 in filename of file in /nix/store/6arp2xnam6mmgr26w13z8fdfpa6mcc5b-rocksdb-9.1.1
 
 ---
 
 **Rebuild report** (if merged into master) (click to expand)
 ```
-12 total rebuild path(s)
+13 total rebuild path(s)
 
-12 package rebuild(s)
+13 package rebuild(s)
 
 First fifty rebuilds by attrpath
+
 chickenPackages_5.chickenEggs.rocksdb
 haskellPackages.rocksdb-haskell
 haskellPackages.rocksdb-haskell-jprupp
@@ -67,7 +68,7 @@ surrealdb
 
 Either **download from Cachix**:
 ```
-nix-store -r /nix/store/rqqkabynf3z6lmncla0hyvcix6r36759-rocksdb-8.11.4 \
+nix-store -r /nix/store/6arp2xnam6mmgr26w13z8fdfpa6mcc5b-rocksdb-9.1.1 \
   --option binary-caches 'https://cache.nixos.org/ https://nix-community.cachix.org/' \
   --option trusted-public-keys '
   nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=
@@ -79,16 +80,16 @@ For the Cachix download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A rocksdb https://github.com/r-ryantm/nixpkgs/archive/910656bfc910fa9b8ba3fa7e233f012872d2ad43.tar.gz
+nix-build -A rocksdb https://github.com/r-ryantm/nixpkgs/archive/8738a5db9b65029039f66275ecf8d69bd896bb0a.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/910656bfc910fa9b8ba3fa7e233f012872d2ad43#rocksdb
+nix build github:r-ryantm/nixpkgs/8738a5db9b65029039f66275ecf8d69bd896bb0a#rocksdb
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/rqqkabynf3z6lmncla0hyvcix6r36759-rocksdb-8.11.4
-ls -la /nix/store/rqqkabynf3z6lmncla0hyvcix6r36759-rocksdb-8.11.4/bin
+ls -la /nix/store/6arp2xnam6mmgr26w13z8fdfpa6mcc5b-rocksdb-9.1.1
+ls -la /nix/store/6arp2xnam6mmgr26w13z8fdfpa6mcc5b-rocksdb-9.1.1/bin
 ```
 ---
 
