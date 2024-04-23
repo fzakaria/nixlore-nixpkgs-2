@@ -1,16 +1,15 @@
-From: "LDprg" <LDprg@users.noreply.github.com>
+From: "i-am-logger" <i-am-logger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hardware.nvidia.powerManagement.enable causing system suspend not to work
-Date: Wed, 03 Apr 2024 04:56:51 +0000
-Message-ID: <254614.c2033529869@nixpkgs.nixlore.dev>
-In-Reply-To: <254614@nixpkgs.nixlore.dev>
-References: <254614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] qhyccd_sdk: init at 23.09.06
+Date: Tue, 23 Apr 2024 06:31:51 +0000
+Message-ID: <254714.closed.1713853911@nixpkgs.nixlore.dev>
+In-Reply-To: <254714@nixpkgs.nixlore.dev>
+References: <254714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254614#issuecomment-2033529869
-X-GitHub-Login: LDprg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254714
+X-GitHub-Login: i-am-logger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@programotuojes are you using kde plasma 5 or 6?
-I got no problems using kde 6 and latest drivers.
+Closed without merging.
