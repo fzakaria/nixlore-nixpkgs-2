@@ -1,15 +1,17 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fira: remove Fira Mono
-Date: Fri, 19 Apr 2024 09:16:28 +0000
-Message-ID: <222714.closed.1713518188@nixpkgs.nixlore.dev>
-In-Reply-To: <222714@nixpkgs.nixlore.dev>
-References: <222714@nixpkgs.nixlore.dev>
+Subject: Re: Tracking issue: Update Darwin bootstrap files
+Date: Tue, 23 Apr 2024 03:51:53 +0000
+Message-ID: <222717.c2071357581@nixpkgs.nixlore.dev>
+In-Reply-To: <222717@nixpkgs.nixlore.dev>
+References: <222717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222714
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222717#issuecomment-2071357581
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closing, assumed indeed closed by https://github.com/NixOS/nixpkgs/pull/302387.
+
+If this is inaccurate, please re-open and (or) add a comment detailing why.
