@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS modules: Secrets provided in arguments are exposed to unprivileged users
-Date: Fri, 15 Mar 2024 20:40:44 +0000
-Message-ID: <156400.c2000412302@nixpkgs.nixlore.dev>
-In-Reply-To: <156400@nixpkgs.nixlore.dev>
-References: <156400@nixpkgs.nixlore.dev>
+Subject: Re: nixui depends on out of life node 10
+Date: Tue, 23 Apr 2024 19:00:41 +0000
+Message-ID: <156310.c2073207899@nixpkgs.nixlore.dev>
+In-Reply-To: <156310@nixpkgs.nixlore.dev>
+References: <156310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156400#issuecomment-2000412302
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156310#issuecomment-2073207899
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/set-password-for-a-postgresql-user-from-a-file-agenix/41377/5
+It has been removed
