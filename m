@@ -1,15 +1,17 @@
-From: "YellowOnion" <YellowOnion@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: less / lesspipe: no strings command when decompressing brotli file.
-Date: Mon, 22 Apr 2024 04:58:58 +0000
-Message-ID: <216087.c2068491285@nixpkgs.nixlore.dev>
-In-Reply-To: <216087@nixpkgs.nixlore.dev>
-References: <216087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/howdy: init
+Date: Tue, 23 Apr 2024 14:10:38 +0000
+Message-ID: <216245.c2072420996@nixpkgs.nixlore.dev>
+In-Reply-To: <216245@nixpkgs.nixlore.dev>
+References: <216245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216087#issuecomment-2068491285
-X-GitHub-Login: YellowOnion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216245#issuecomment-2072420996
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should pull the package from NixOS core...absolutely no reason to have such a bloated less ship by default.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/howdy-windows-hello-replacement/43894/3
