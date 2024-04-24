@@ -1,15 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Normalize python-modules attribute names and pnames
-Date: Tue, 23 Apr 2024 17:19:58 +0000
-Message-ID: <245383.closed.1713892798@nixpkgs.nixlore.dev>
-In-Reply-To: <245383@nixpkgs.nixlore.dev>
-References: <245383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtaudio: 5.2.0 -> 6.0.1
+Date: Wed, 24 Apr 2024 15:15:08 +0000
+Message-ID: <245075.c2075190959@nixpkgs.nixlore.dev>
+In-Reply-To: <245075@nixpkgs.nixlore.dev>
+References: <245075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245383
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245075#issuecomment-2075190959
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+soft bump
