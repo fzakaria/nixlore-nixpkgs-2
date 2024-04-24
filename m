@@ -1,26 +1,20 @@
-From: "djrmarques" <djrmarques@users.noreply.github.com>
+From: "the-furry-hubofeverything" <the-furry-hubofeverything@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberry Pi 5 support
-Date: Wed, 24 Apr 2024 09:20:11 +0000
-Message-ID: <260754.c2074492049@nixpkgs.nixlore.dev>
-In-Reply-To: <260754@nixpkgs.nixlore.dev>
-References: <260754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/flamenco, flamenco: init at 3.5
+Date: Wed, 24 Apr 2024 09:48:26 +0000
+Message-ID: <260812.c2074550795@nixpkgs.nixlore.dev>
+In-Reply-To: <260812@nixpkgs.nixlore.dev>
+References: <260812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260754#issuecomment-2074492049
-X-GitHub-Login: djrmarques
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260812#issuecomment-2074550795
+X-GitHub-Login: the-furry-hubofeverything
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello! I have a probably very ridiculous question, but I don't have the knowledge to figure out the answer by myself. Why is it not possible to create nix definition that takes the kernel and bootloader used in Raspbian, and just uses it to boot rpi5? 
+@gador I've made a lil patch as an alternative to the local_manager_storage_path dilemma. 
+https://github.com/the-furry-hubofeverything/hubble-systems/blob/c2718ae0d0f93e1cffcb8cac90c2620d77a22caf/pkgs/flamenco/absolute-path-bypass.patch
 
-I mean this code here:
+I thought it made intuitive sense to override the normal function of finding a relative path from the executable if and only if the path is set to an absolute path. That way, it can retain its original intended portability and I don't have to implement an workaround in the module.
 
-- https://github.com/raspberrypi/firmware
-- https://github.com/raspberrypi/linux
-
-Also thanks a lot for the very informative thread. 
-
-EDIT: So I see we are already using the firmware [here](https://github.com/NixOS/nixpkgs/blob/b6f30f1147d13626794733667314885c87f574e6/pkgs/os-specific/linux/firmware/raspberrypi/default.nix#L28). But we are not pulling the kernel right? 
-
-EDIT2: We are also getting the linux from RPI [here](https://github.com/NixOS/nixpkgs/blob/8a30b52c5641c4317321c74efeae696341421267/pkgs/os-specific/linux/kernel/linux-rpi.nix#L4).
+I'm not going implement it yet because I want to see what opinion upstream has about it, but it's another option.
