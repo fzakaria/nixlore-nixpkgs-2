@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "kanielrkirby" <kanielrkirby@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/wireless: reimplement secrets using ext_password_backend
-Date: Sat, 13 Apr 2024 09:43:36 +0000
-Message-ID: <180872.c2053592962@nixpkgs.nixlore.dev>
-In-Reply-To: <180872@nixpkgs.nixlore.dev>
-References: <180872@nixpkgs.nixlore.dev>
+Subject: Re: Package request: swhkd
+Date: Wed, 24 Apr 2024 18:50:36 +0000
+Message-ID: <180942.c2075612393@nixpkgs.nixlore.dev>
+In-Reply-To: <180942@nixpkgs.nixlore.dev>
+References: <180942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180872#issuecomment-2053592962
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180942#issuecomment-2075612393
+X-GitHub-Login: kanielrkirby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-2.11 is taking forever, for... reasons.
+Current PR is at #306159 if you don't feeling like link-surfing
