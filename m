@@ -1,19 +1,15 @@
-From: "sokai" <sokai@users.noreply.github.com>
+From: "greg-hellings" <greg-hellings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS: nvidia module requires `pkgsi686Linux.nvidia-vaapi-driver` to be built
-Date: Mon, 22 Apr 2024 11:43:50 +0000
-Message-ID: <241539.c2069183559@nixpkgs.nixlore.dev>
-In-Reply-To: <241539@nixpkgs.nixlore.dev>
-References: <241539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.xontrib-*: init at various
+Date: Wed, 24 Apr 2024 19:26:20 +0000
+Message-ID: <241386.c2075680271@nixpkgs.nixlore.dev>
+In-Reply-To: <241386@nixpkgs.nixlore.dev>
+References: <241386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241539#issuecomment-2069183559
-X-GitHub-Login: sokai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241386#issuecomment-2075680271
+X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-JFYI: Today I came to this issue on a search for a solution to this error:
-
-`error: a 'i686-linux' with features {} is required to build '/nix/store/ny3sw0yhdjx31a58qnapbs6l5czp48pl-nvidia-vaapi-driver-0.0.11.drv', but I am a 'x86_64-linux' with features {benchmark, big-parallel, kvm, nixos-test}`
-
-Adding `hardware.opengl.extraPackages32 = pkgs.lib.mkForce [ pkgs.linuxPackages_latest.nvidia_x11.lib32 ];` to my flake *solved* the (strange) error (message).
+Hmm, so this wasn't necessarily intentional but what happened is that this PR changes the unwrapped version to the default version and moves the functionality of adding `extraPackages` into the module. I will restore it to the former behavior.
