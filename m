@@ -1,31 +1,27 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/46] plaso: init at 20230311
-Date: Wed, 24 Apr 2024 09:21:31 +0000
-Message-ID: <232046.rc1577575794@nixpkgs.nixlore.dev>
-In-Reply-To: <232046.patch.6cc13785f1ad@nixpkgs.nixlore.dev>
-References: <232046@nixpkgs.nixlore.dev> <232046.patch.6cc13785f1ad@nixpkgs.nixlore.dev>
+Date: Wed, 24 Apr 2024 09:21:43 +0000
+Message-ID: <232046.rc1577576082@nixpkgs.nixlore.dev>
+In-Reply-To: <232046.patch.4144c7f6f381@nixpkgs.nixlore.dev>
+References: <232046@nixpkgs.nixlore.dev> <232046.patch.4144c7f6f381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232046#discussion_r1577575794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232046#discussion_r1577576082
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/artifacts/default.nix b/pkgs/development/python-modules/artifacts/default.nix
-> @@ -0,0 +1,23 @@
+> diff --git a/pkgs/development/python-modules/dfvfs/default.nix b/pkgs/development/python-modules/dfvfs/default.nix
+> @@ -0,0 +1,87 @@
 > [...]
-> +  version = "20221219";
+> +    libvshadow-python
+> +    libvslvm-python
+> +    pytsk3
+> +    pyxattr
+> +    pyyaml
+> +  ];
 > +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "sha256-rCmmzA9OmUiJPVrOJu2N61zj6Z4MysJP6fOTKRibCm0=";
-> +  };
-> +
-> +  propagatedBuildInputs = [ pyyaml ];
+> +  doCheck = false;
 
-Was changed recently.
-
-```suggestion
-  dependencies = [ pyyaml ];
-```
+A comment would be helpful why we can't run the tests.
