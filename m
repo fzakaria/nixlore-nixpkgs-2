@@ -1,15 +1,15 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "heimalne" <heimalne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tplay: init at 0.3.1 (wip)
-Date: Sun, 31 Mar 2024 23:05:54 +0000
-Message-ID: <229526.c2028941322@nixpkgs.nixlore.dev>
-In-Reply-To: <229526@nixpkgs.nixlore.dev>
-References: <229526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apple_sdks: init with 11.1, 11.3, 12.1, 12.3, 13.1, and 13.3
+Date: Thu, 25 Apr 2024 07:37:19 +0000
+Message-ID: <229210.c2076561206@nixpkgs.nixlore.dev>
+In-Reply-To: <229210@nixpkgs.nixlore.dev>
+References: <229210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229526#issuecomment-2028941322
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229210#issuecomment-2076561206
+X-GitHub-Login: heimalne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-whomp whomp, okay, well thank you for your service either way. :vulcan_salute: . let us know when you're back :wink:
+Any updates on the >= 12.x versions? This seems to be the new target architecture for many packages in the Python ecosystem and if i remember correctly the first official version to support Arm64 macs.
