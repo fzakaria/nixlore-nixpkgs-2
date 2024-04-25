@@ -1,13 +1,13 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "keysmashes" <keysmashes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fflogs: init at 8.3.42
-Date: Wed, 24 Apr 2024 21:39:25 +0000
-Message-ID: <248403.rc1578548880@nixpkgs.nixlore.dev>
-In-Reply-To: <248403.patch.594f743d981b@nixpkgs.nixlore.dev>
-References: <248403@nixpkgs.nixlore.dev> <248403.patch.594f743d981b@nixpkgs.nixlore.dev>
+Date: Thu, 25 Apr 2024 02:55:06 +0000
+Message-ID: <248403.rc1578787997@nixpkgs.nixlore.dev>
+In-Reply-To: <248403.rc1578545682@nixpkgs.nixlore.dev>
+References: <248403@nixpkgs.nixlore.dev> <248403.rc1578545682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248403#discussion_r1578548880
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248403#discussion_r1578787997
+X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/ff/fflogs/package.nix b/pkgs/by-name/ff/fflogs/package.nix
 > @@ -0,0 +1,35 @@
 > [...]
-> +  extracted = appimageTools.extractType2 { inherit pname version src; };
-> +in
 > +appimageTools.wrapType2 {
 > +  inherit pname version src;
 > +
 > +  extraInstallCommands = ''
 > +    mkdir -p $out/share/applications
 > +    cp -r ${extracted}/usr/share/icons $out/share/
+> +    cp ${extracted}/fflogs.desktop $out/share/applications/
+> +    sed -i s@^Exec=.\*@Exec=$out/bin/fflogs@g $out/share/applications/fflogs.desktop
 
-please move `share/icons/hicolor/0x0/apps/fflogs.png` to `share/icons/hicolor/512x512/apps/fflogs.png`
+done, though I'm curious about the reasoning
