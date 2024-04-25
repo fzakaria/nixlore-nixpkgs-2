@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tpm-tss2: allow disabling tests
-Date: Thu, 25 Apr 2024 18:28:31 +0000
-Message-ID: <245332.rc1579955506@nixpkgs.nixlore.dev>
-In-Reply-To: <245332.rc1275800097@nixpkgs.nixlore.dev>
-References: <245332@nixpkgs.nixlore.dev> <245332.rc1275800097@nixpkgs.nixlore.dev>
+Date: Thu, 25 Apr 2024 18:28:45 +0000
+Message-ID: <245332.c2077909016@nixpkgs.nixlore.dev>
+In-Reply-To: <245332@nixpkgs.nixlore.dev>
+References: <245332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245332#discussion_r1579955506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245332#issuecomment-2077909016
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/tpm2-tss/default.nix b/pkgs/development/libraries/tpm2-tss/default.nix
-> @@ -70,10 +70,11 @@ stdenv.mkDerivation rec {
-> [...]
->  
-> -  configureFlags = lib.optionals (stdenv.buildPlatform == stdenv.hostPlatform) [
-> -    "--enable-unit"
-> -    "--enable-integration"
-> -  ];
-> +  preConfigure = lib.optionals (stdenv.buildPlatform == stdenv.hostPlatform) ''
-> +    if [ ! -z $doCheck ]; then
-> +      configureFlagsArray+=('--enable-unit' '--enable-integration')
-
-This should use finalAttrs.finalPackage.doCheck as a second condition instead.
+Closing this as stale
