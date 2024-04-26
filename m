@@ -1,15 +1,15 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bitcoind NixOS module: "enable" option can't be used to disable the service
-Date: Tue, 23 Apr 2024 23:39:46 +0000
-Message-ID: <256714.closed.1713915586@nixpkgs.nixlore.dev>
-In-Reply-To: <256714@nixpkgs.nixlore.dev>
-References: <256714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Enable cross-compilation between both Darwin platforms
+Date: Fri, 26 Apr 2024 12:53:07 +0000
+Message-ID: <256590.c2079333212@nixpkgs.nixlore.dev>
+In-Reply-To: <256590@nixpkgs.nixlore.dev>
+References: <256590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256714
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256590#issuecomment-2079333212
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Mentioning https://github.com/NixOS/nixpkgs/pull/299580 here because fixing cross-compilation will allow the tests to be enabled on x86_64-darwin again.
