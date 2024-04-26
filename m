@@ -1,17 +1,19 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] writeArgbashShellApplication
-Date: Wed, 10 Apr 2024 21:42:17 +0000
-Message-ID: <223144.c2048484889@nixpkgs.nixlore.dev>
-In-Reply-To: <223144@nixpkgs.nixlore.dev>
-References: <223144@nixpkgs.nixlore.dev>
+Subject: Re: [improvement] use makeWrapper to generate entrypoint executables
+Date: Fri, 26 Apr 2024 01:53:09 +0000
+Message-ID: <223257.c2078490020@nixpkgs.nixlore.dev>
+In-Reply-To: <223257@nixpkgs.nixlore.dev>
+References: <223257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223144#issuecomment-2048484889
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223257#issuecomment-2078490020
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW, please rebase the feature branch onto `master` to resolve merge conflicts.
+I tested the following commands looking for occurences and couldn't find any
+- `rg '>> $out/bin'`
+- `rg '> $out/bin'`
 
-It would also look cleaner if all three commits are squashed into one, since they reflects the same logical change to the current code base.
+Closing
