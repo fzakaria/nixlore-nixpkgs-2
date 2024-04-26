@@ -1,18 +1,23 @@
 From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: cctools ld segfaults when linking haskellPackages.Agda (2.6.2 only?)
-Date: Thu, 25 Apr 2024 22:48:25 +0000
-Message-ID: <149692.c2078295337@nixpkgs.nixlore.dev>
+Date: Fri, 26 Apr 2024 19:58:17 +0000
+Message-ID: <149692.c2080040053@nixpkgs.nixlore.dev>
 In-Reply-To: <149692@nixpkgs.nixlore.dev>
 References: <149692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149692#issuecomment-2078295337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149692#issuecomment-2080040053
 X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> suspect the issue is cctools-port does not appear to build ld64 with -Wl,-stack_size,0x10000000
+> confirmed the crash with the haskell-updates branch, then I pointed it at my local ld64 update branch.
 
-Plausible, since my repro seems to vanish if I don't import from meaty dependencies.
-Does the rpath issue persist in your branch?
+Indeed, I got the same results.
+
+
+> Does the rpath issue persist in your branch?
+
+It does, and it seems for dynamic linking I should instead be using 
+https://cabal.readthedocs.io/en/3.4/cabal-project.html?highlight=enabl#cfg-flag---enable-executable-dynamic
