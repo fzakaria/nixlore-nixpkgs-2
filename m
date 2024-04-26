@@ -1,18 +1,21 @@
-From: "PowerUser64" <PowerUser64@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rtaudio: 5.2.0 -> 6.0.1
-Date: Fri, 26 Apr 2024 04:32:36 +0000
-Message-ID: <245075.c2078611399@nixpkgs.nixlore.dev>
+Date: Fri, 26 Apr 2024 07:40:51 +0000
+Message-ID: <245075.c2078813409@nixpkgs.nixlore.dev>
 In-Reply-To: <245075@nixpkgs.nixlore.dev>
 References: <245075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245075#issuecomment-2078611399
-X-GitHub-Login: PowerUser64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245075#issuecomment-2078813409
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At least one of those applications (zrythm) has been updated to work with rtaudio v6, but is waiting on this package to be updated before our package can be updated. zrythm is waiting on the gnome 46 PR to be merged too, so this is not its only holdup. I don't know about the radio packages though. Merging as rtaudio_6 might be the way to go for now.
+> [zrythm] has been updated to work with rtaudio v6, but is waiting on this package to be updated before our package can be updated
 
-SoapyAudio hasn't been updated in a while and there has been an issue to update it since last year, so it looks like there's a chance it might not get updated to support rtaudio 6.
-https://github.com/pothosware/SoapyAudio/issues/21
+To avoid this "who should be bumped first" situation, maybe the commit(s) with the v6 changes could be applied/reverted based on the rtaudio version? i.e. what https://github.com/NixOS/nixpkgs/pull/246368 tried to do.
+
+> I don't know about the radio packages though.
+
+Most of the failures come from their dependency soapyaudio FTBFS.
