@@ -1,19 +1,15 @@
-From: "shymega" <shymega@users.noreply.github.com>
+From: "danderson" <danderson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Packaging requests] CrossOver
-Date: Sat, 06 Apr 2024 18:45:19 +0000
-Message-ID: <209545.c2041164779@nixpkgs.nixlore.dev>
-In-Reply-To: <209545@nixpkgs.nixlore.dev>
-References: <209545@nixpkgs.nixlore.dev>
+Subject: Re: Steam FHS env should populate /usr/share/fonts
+Date: Fri, 26 Apr 2024 20:33:09 +0000
+Message-ID: <209424.closed.1714163589@nixpkgs.nixlore.dev>
+In-Reply-To: <209424@nixpkgs.nixlore.dev>
+References: <209424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209545#issuecomment-2041164779
-X-GitHub-Login: shymega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209424
+X-GitHub-Login: danderson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Agreed. I am in contact with CodeWeavers, and they have said they're looking at Flatpak support, as well as removing 32-bit libs - but this is long-term.
-> 
-> any new information regarding the flatpak or at least nix support?
-
-No ref Flatpak. They're looking into Flatpak support. But Nix support is up to the community, and I think it'd be best to simplify the derivation by waiting for CW to remove the 32-bit deps.
+Closed as not planned.
