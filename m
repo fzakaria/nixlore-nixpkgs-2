@@ -1,15 +1,26 @@
-From: "malteneuss" <malteneuss@users.noreply.github.com>
+From: "celesrenata" <celesrenata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Raspberry Pi 5 support
-Date: Thu, 25 Apr 2024 21:52:01 +0000
-Message-ID: <260754.c2078235009@nixpkgs.nixlore.dev>
+Date: Sat, 27 Apr 2024 04:43:16 +0000
+Message-ID: <260754.c2080359232@nixpkgs.nixlore.dev>
 In-Reply-To: <260754@nixpkgs.nixlore.dev>
 References: <260754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260754#issuecomment-2078235009
-X-GitHub-Login: malteneuss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260754#issuecomment-2080359232
+X-GitHub-Login: celesrenata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I researched a bit about the boot process on the Pi 5 in order to better understand what we are adapting here. I summarized my understanding at https://wiki.nixos.org/wiki/NixOS_on_ARM/Raspberry_Pi_5. Please correct and extend what is wrong or missing.
+> I have installed NixOS on my rpi5 but the gpu doesn't work, it just uses llvmpipe. i have set `dtoverlay=vc4-kms-v3d-pi5` in `/boot/config.txt` and changed to device tree mode It would be appreciated if someone could provide a example config with the gpu working
+> flake.nix
+> configuration.nix
+> rpi.nix
+
+I was also fighting the GPU issue, figured it out today!
+
+We're forgetting to include the raspberrypi overlay.
+
+I threw some more instructions up here https://github.com/celesrenata/nix-flakes/tree/rpi5/README.md
+
+Hopefully they help somebody!
