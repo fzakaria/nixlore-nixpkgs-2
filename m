@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "cameronfyfe" <cameronfyfe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: obs-studio: ffmpeg with --enable-libsmbclient breaks libusbmuxd
-Date: Sat, 27 Apr 2024 15:55:38 +0000
-Message-ID: <220837.closed.1714233338@nixpkgs.nixlore.dev>
-In-Reply-To: <220837@nixpkgs.nixlore.dev>
-References: <220837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-repo-manager: init at 0.7.16
+Date: Sat, 27 Apr 2024 22:29:22 +0000
+Message-ID: <220927.c2081217787@nixpkgs.nixlore.dev>
+In-Reply-To: <220927@nixpkgs.nixlore.dev>
+References: <220927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220837
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220927#issuecomment-2081217787
+X-GitHub-Login: cameronfyfe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopening since package no longer required nightly rust.
