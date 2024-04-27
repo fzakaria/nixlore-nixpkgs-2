@@ -1,18 +1,17 @@
-From: "theRoboxx" <theRoboxx@users.noreply.github.com>
+From: "imnotpoz" <imnotpoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] libbass: 2.4.15 -> 2.4.17
-Date: Thu, 25 Apr 2024 23:13:08 +0000
-Message-ID: <256414.c2078317623@nixpkgs.nixlore.dev>
+Date: Sat, 27 Apr 2024 21:36:26 +0000
+Message-ID: <256414.c2081189036@nixpkgs.nixlore.dev>
 In-Reply-To: <256414@nixpkgs.nixlore.dev>
 References: <256414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256414#issuecomment-2078317623
-X-GitHub-Login: theRoboxx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256414#issuecomment-2081189036
+X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi there, I'm new to the NixOS Eco System.
-What is needed for this PR to be merged?
+hi @theRoboxx, thanks for reminding me about this
 
-@jacekpoz What's your status?
+I had another go at selfhosting mail, remembered I have a protonmail that's good enough for now and the only thing really needed right now is to update that hash which I'm on right now
