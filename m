@@ -1,19 +1,19 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "averyvigolo" <averyvigolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] pihole: init at various
-Date: Sun, 21 Apr 2024 22:09:03 +0000
-Message-ID: <224881.c2068218297@nixpkgs.nixlore.dev>
+Date: Sun, 28 Apr 2024 16:05:04 +0000
+Message-ID: <224881.c2081534314@nixpkgs.nixlore.dev>
 In-Reply-To: <224881@nixpkgs.nixlore.dev>
 References: <224881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224881#issuecomment-2068218297
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224881#issuecomment-2081534314
+X-GitHub-Login: averyvigolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did start looking at this, but didn't get terribly far yet.
+I'm afraid I'm going to close this PR for the forseeable future.
 
-A resholve bump that had been in staging the past few weeks landed in master/unstable this weekend, and a fix I made there for better cross support broke compatibility with one `sed` invocation in the main pihole script.
+I truly appreciate all the effort with the reviews, and particularly thanks for your recent attention @abathur.
 
-I have that fixed and opened a bump PR (linked above, again through staging). I have pihole building on top of that bump already, so I should be able to get back to reviewing now.
+Unfortunately with the continuing drama within the community I'm struggling to find the motivation to continue this effort. For my own mental health, I need to keep my mind off Nix until things and my own mind can improve.
