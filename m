@@ -1,25 +1,15 @@
-From: "Et7f3" <Et7f3@users.noreply.github.com>
+From: "LDprg" <LDprg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vagrant: add vagrant-aws plugin
-Date: Wed, 31 Jan 2024 20:44:01 +0000
-Message-ID: <144799.rc1473440839@nixpkgs.nixlore.dev>
-In-Reply-To: <144799.patch.1bec56c0f3df@nixpkgs.nixlore.dev>
-References: <144799@nixpkgs.nixlore.dev> <144799.patch.1bec56c0f3df@nixpkgs.nixlore.dev>
+Subject: Re: Nohang: Package, that prevents Linux from freezing when out of memory
+Date: Mon, 29 Apr 2024 04:15:51 +0000
+Message-ID: <144819.c2081862117@nixpkgs.nixlore.dev>
+In-Reply-To: <144819@nixpkgs.nixlore.dev>
+References: <144819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144799#discussion_r1473440839
-X-GitHub-Login: Et7f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144819#issuecomment-2081862117
+X-GitHub-Login: LDprg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/vagrant/default.nix b/pkgs/development/tools/vagrant/default.nix
-> @@ -1,7 +1,10 @@
->  { stdenv, lib, fetchurl, buildRubyGem, bundlerEnv, ruby, libarchive
-> -, libguestfs, qemu, writeText, withLibvirt ? stdenv.isLinux
-> +, libguestfs, qemu, writeText, withLibvirt ? stdenv.isLinux, withAws ? false
->  }:
->  
-> +# dependencies of these two plugins conflict
-> +assert !(withLibvirt && withAws);
-
-It is still the case in 2024 and what command did you use to generate the gemset ? Also use throwIf instead of assert
+Anyone wants to pick this up? Nohang is like a thing on every other distro.
