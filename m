@@ -1,17 +1,27 @@
-From: "MatrixManAtYrService" <MatrixManAtYrService@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pre-commit: fixing import bug for built-in hooks
-Date: Wed, 24 Apr 2024 18:22:52 +0000
-Message-ID: <251418.c2075564995@nixpkgs.nixlore.dev>
+Date: Tue, 30 Apr 2024 13:27:58 +0000
+Message-ID: <251418.c2085337473@nixpkgs.nixlore.dev>
 In-Reply-To: <251418@nixpkgs.nixlore.dev>
 References: <251418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251418#issuecomment-2075564995
-X-GitHub-Login: MatrixManAtYrService
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251418#issuecomment-2085337473
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the test!  I'm unaccustomed to nixpkgs development so it'll be good for me to look that over.
+Result of `nixpkgs-review pr 251418` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-It's been a little while since I've thought about this PR, but it's very nice to see it pop back up. I was feeling a little bit alone in my struggles against pre-commit.
+  4 packages failed to build:
+
+- python311Packages.asteroid-filterbanks
+- python311Packages.asteroid-filterbanks.dist
+- python311Packages.pyannote-audio
+- python311Packages.pyannote-audio.dist
+
+  2 packages built:
+
+- pre-commit
+- pre-commit.dist
