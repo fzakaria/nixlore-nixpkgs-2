@@ -1,15 +1,15 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "LDprg" <LDprg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: package request: vgtmpeg (ffmpeg fork)
-Date: Wed, 07 Feb 2024 07:40:37 +0000
-Message-ID: <202137.closed.1707291637@nixpkgs.nixlore.dev>
-In-Reply-To: <202137@nixpkgs.nixlore.dev>
-References: <202137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] systems/architecture: bump default architecture to x86-64-v2
+Date: Tue, 30 Apr 2024 04:24:13 +0000
+Message-ID: <202526.c2084351741@nixpkgs.nixlore.dev>
+In-Reply-To: <202526@nixpkgs.nixlore.dev>
+References: <202526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202137
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202526#issuecomment-2084351741
+X-GitHub-Login: LDprg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Any news on this? Would really like to see a v2 baseline for Nixos.
