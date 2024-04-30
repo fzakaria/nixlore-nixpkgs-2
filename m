@@ -1,27 +1,15 @@
-From: "Zahrun" <Zahrun@users.noreply.github.com>
+From: "V3ntus" <V3ntus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] obs-studio-plugins.obs-backgroundremoval: 0.5.16 -> 1.1.13
-Date: Mon, 29 Apr 2024 04:15:21 +0000
-Message-ID: <230775.rc1582523186@nixpkgs.nixlore.dev>
-In-Reply-To: <230775.rc1542158235@nixpkgs.nixlore.dev>
-References: <230775@nixpkgs.nixlore.dev> <230775.rc1542158235@nixpkgs.nixlore.dev>
+Subject: Re: Package request: wazuh-agent
+Date: Tue, 30 Apr 2024 16:54:46 +0000
+Message-ID: <230623.c2085983847@nixpkgs.nixlore.dev>
+In-Reply-To: <230623@nixpkgs.nixlore.dev>
+References: <230623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230775#discussion_r1582523186
-X-GitHub-Login: Zahrun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230623#issuecomment-2085983847
+X-GitHub-Login: V3ntus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/obs-studio/plugins/obs-backgroundremoval/default.nix b/pkgs/applications/video/obs-studio/plugins/obs-backgroundremoval/default.nix
-> @@ -2,44 +2,52 @@
-> [...]
-> +  buildPhase = ''
-> +     cd ..
-> +     cmake --build build_x86_64 --parallel
-> +  '';
-> +
-> +  installPhase = ''
-> +    cmake --install build_x86_64 --prefix "$out"
->    '';
-
-Ok
+A working implementation of the wazuh-agent as a systemd service is now in a PR ready for review: #309573
