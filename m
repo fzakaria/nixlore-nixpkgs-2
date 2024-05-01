@@ -1,17 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome.nautilus: No thumbnails for heic/heif files
-Date: Mon, 29 Apr 2024 10:28:11 +0000
-Message-ID: <164021.c2082375179@nixpkgs.nixlore.dev>
-In-Reply-To: <164021@nixpkgs.nixlore.dev>
-References: <164021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] funkin: init at 0.4.1
+Date: Wed, 01 May 2024 16:33:32 +0000
+Message-ID: <163583.c2088733970@nixpkgs.nixlore.dev>
+In-Reply-To: <163583@nixpkgs.nixlore.dev>
+References: <163583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/164021#issuecomment-2082375179
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163583#issuecomment-2088733970
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently, `libheif` has `bin` as the default output so you would need `environment.systemPackages = [ pkgs.libheif pkgs.libheif.out ];`
-
-**Edit:** the thumbnailer file does not use an absolute path so you need both outputs.
+With the new update, I wonder if this pr can get revived :3
