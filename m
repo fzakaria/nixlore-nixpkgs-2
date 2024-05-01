@@ -1,28 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qutebrowser crashes on file dialog
-Date: Fri, 09 Feb 2024 12:48:50 +0000
-Message-ID: <168484.c1935872274@nixpkgs.nixlore.dev>
-In-Reply-To: <168484@nixpkgs.nixlore.dev>
-References: <168484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] burpsuite-pro: init at 2022.3.4
+Date: Wed, 01 May 2024 02:13:52 +0000
+Message-ID: <168414.c2087874627@nixpkgs.nixlore.dev>
+In-Reply-To: <168414@nixpkgs.nixlore.dev>
+References: <168414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168484#issuecomment-1935872274
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168414#issuecomment-2087874627
+X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I wrapped qutebrowser with these variables like so:
-> 
-> ```nix
-> (writeShellScriptBin "qutebrowser" ''
->         export GIO_EXTRA_MODULES='${dconf}/lib/gio/modules'
->         export GDK_PIXBUF_MODULE_FILE='${librsvg}/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache'
->         export XDG_DATA_DIRS='${gtk3}/share/gsettings-schemas/gtk+3-${gtk3.version}:${gsettings-desktop-schemas}/share/gsettings-schemas/gsettings-desktop-schemas-${gsettings-desktop-schemas.version}'
->         ${qutebrowser}/bin/qutebrowser "$@"
->       '')
-> ```
-> 
-> And file picker shows up without crashes, thanks!
+Hm maybe this PR should be closed ? 
 
-Try `WrapGAppsHook`?
+@Arcayr does your latest PR on burpsuite implements `burpsuite pro` support too ? Can you confirm if burpsuite pro is working or should this PR still be left as a draft ?
