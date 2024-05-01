@@ -1,15 +1,19 @@
-From: "LDprg" <LDprg@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nohang: Package, that prevents Linux from freezing when out of memory
-Date: Mon, 29 Apr 2024 04:15:51 +0000
-Message-ID: <144819.c2081862117@nixpkgs.nixlore.dev>
-In-Reply-To: <144819@nixpkgs.nixlore.dev>
-References: <144819@nixpkgs.nixlore.dev>
+Subject: Re: Ungoogled Chromium does not run under Wayland
+Date: Wed, 01 May 2024 22:38:06 +0000
+Message-ID: <145032.c2089244502@nixpkgs.nixlore.dev>
+In-Reply-To: <145032@nixpkgs.nixlore.dev>
+References: <145032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144819#issuecomment-2081862117
-X-GitHub-Login: LDprg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145032#issuecomment-2089244502
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anyone wants to pick this up? Nohang is like a thing on every other distro.
+Unable to reproduce this under M124.
+
+It's been almost 3 years since this issue has been opened.
+
+Closing, assuming it has been fixed a long time ago.
