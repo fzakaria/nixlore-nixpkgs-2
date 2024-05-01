@@ -1,15 +1,15 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "n8henrie" <n8henrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-exporters: support nftables
-Date: Tue, 02 Apr 2024 23:28:20 +0000
-Message-ID: <222415.merged.1712100500@nixpkgs.nixlore.dev>
-In-Reply-To: <222415@nixpkgs.nixlore.dev>
-References: <222415@nixpkgs.nixlore.dev>
+Subject: Re: Espanso package doesn't include all dependencies
+Date: Wed, 01 May 2024 20:44:44 +0000
+Message-ID: <222398.c2089112398@nixpkgs.nixlore.dev>
+In-Reply-To: <222398@nixpkgs.nixlore.dev>
+References: <222398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222415
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222398#issuecomment-2089112398
+X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 598c71dac621acb63d5b6e76c702353957d35b35.
+I do not see this error in my espanso logs, I presume the above noted PR resolved it. Please let me know if this should be re-opened.
