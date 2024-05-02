@@ -1,15 +1,15 @@
-From: "9999years" <9999years@users.noreply.github.com>
+From: "lunik1" <lunik1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Allow callCabal2nix callers to tweak its source filtering
-Date: Wed, 01 May 2024 18:42:31 +0000
-Message-ID: <257730.c2088906672@nixpkgs.nixlore.dev>
-In-Reply-To: <257730@nixpkgs.nixlore.dev>
-References: <257730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tt-rss-plugin-af-readability: init at unstable-2025-10-16
+Date: Thu, 02 May 2024 22:31:40 +0000
+Message-ID: <257927.c2091856902@nixpkgs.nixlore.dev>
+In-Reply-To: <257927@nixpkgs.nixlore.dev>
+References: <257927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257730#issuecomment-2088906672
-X-GitHub-Login: 9999years
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257927#issuecomment-2091856902
+X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@maralorn @eldritch-cookie I've addressed the review comments and added documentation, PTAL.
+I would like to see this merged. I can adopt it if need be.
