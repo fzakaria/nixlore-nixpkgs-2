@@ -1,15 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.stability-sdk: init at 0.8.3
-Date: Sun, 21 Apr 2024 16:27:32 +0000
-Message-ID: <244394.closed.1713716852@nixpkgs.nixlore.dev>
-In-Reply-To: <244394@nixpkgs.nixlore.dev>
-References: <244394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bambu: init at 2024.03
+Date: Thu, 02 May 2024 04:14:06 +0000
+Message-ID: <244062.c2089505348@nixpkgs.nixlore.dev>
+In-Reply-To: <244062@nixpkgs.nixlore.dev>
+References: <244062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244394
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244062#issuecomment-2089505348
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@ofborg eval
