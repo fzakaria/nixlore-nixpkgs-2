@@ -1,23 +1,32 @@
-From: "usmcamp0811" <usmcamp0811@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: slidev: Presentation Slides for Developers
-Date: Wed, 03 Apr 2024 12:38:54 +0000
-Message-ID: <198297.c2034496752@nixpkgs.nixlore.dev>
-In-Reply-To: <198297@nixpkgs.nixlore.dev>
-References: <198297@nixpkgs.nixlore.dev>
+Subject: Re: PostgreSQL tests fail on Hydra (darwin)
+Date: Thu, 02 May 2024 10:46:15 +0000
+Message-ID: <198495.c2090175810@nixpkgs.nixlore.dev>
+In-Reply-To: <198495@nixpkgs.nixlore.dev>
+References: <198495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198297#issuecomment-2034496752
-X-GitHub-Login: usmcamp0811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198495#issuecomment-2090175810
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I haven't been succesful in using `yarn2nix` with `slidev` yet.. and I am no JS expert but when I do something simple like:
+This doesn't just affect `aarch64-darwin` hydra, but also `x86_64-darwin`on hydra. Also this is new. 
+I have a successful test with `postgresqltesthook` [here](https://hydra.nixos.org/build/258064401) on 2024-04-22 and a failed one at 2024-04-29.
+Main difference is:
 
+Success:
 ```
-npm init slidev
+selecting dynamic shared memory implementation ... posix
+selecting default max_connections ... 100
+selecting default shared_buffers ... 128MB
+```
+Failure:
+```
+selecting dynamic shared memory implementation ... posix
+selecting default max_connections ... 20
+selecting default shared_buffers ... 400kB
 ```
 
-It gives you an option to choose `npm`, `yarn`, or `pnpm`. 
-
-So do we still need to wait on #231513 ?
+Did something change on the build machines to change these kernel settings?
