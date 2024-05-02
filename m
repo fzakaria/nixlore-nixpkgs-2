@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Akonadi server not starting anymore
-Date: Wed, 27 Mar 2024 10:00:38 +0000
-Message-ID: <181832.closed.1711533638@nixpkgs.nixlore.dev>
-In-Reply-To: <181832@nixpkgs.nixlore.dev>
-References: <181832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP: diaspora-exastris: init at 1.00.02
+Date: Thu, 02 May 2024 02:27:34 +0000
+Message-ID: <181858.closed.1714616854@nixpkgs.nixlore.dev>
+In-Reply-To: <181858@nixpkgs.nixlore.dev>
+References: <181858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181832
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181858
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
