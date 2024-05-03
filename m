@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "akvadrako" <akvadrako@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/adguardhome: update config to match new schema, update package and fix update script
-Date: Tue, 30 Apr 2024 14:44:10 +0000
-Message-ID: <247828.merged.1714488250@nixpkgs.nixlore.dev>
-In-Reply-To: <247828@nixpkgs.nixlore.dev>
-References: <247828@nixpkgs.nixlore.dev>
+Subject: Re: `systemd-networkd-wait-online` with `networking.useNetworkd` broken as of systemd 253.6
+Date: Fri, 03 May 2024 07:35:44 +0000
+Message-ID: <247608.c2092468545@nixpkgs.nixlore.dev>
+In-Reply-To: <247608@nixpkgs.nixlore.dev>
+References: <247608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247828
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247608#issuecomment-2092468545
+X-GitHub-Login: akvadrako
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f6a18241dd29697b96c1c940847febd6fe6b97f8.
+Related issue: https://github.com/systemd/systemd/issues/25813
