@@ -1,17 +1,29 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: makeDesktopItem files aren't executable
-Date: Fri, 29 Mar 2024 14:54:27 +0000
-Message-ID: <152059.c2027348555@nixpkgs.nixlore.dev>
-In-Reply-To: <152059@nixpkgs.nixlore.dev>
-References: <152059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.dearpygui: init at 1.1.3
+Date: Fri, 03 May 2024 07:33:02 +0000
+Message-ID: <152335.rc1588840093@nixpkgs.nixlore.dev>
+In-Reply-To: <152335.patch.475bb2a607c4@nixpkgs.nixlore.dev>
+References: <152335@nixpkgs.nixlore.dev> <152335.patch.475bb2a607c4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152059#issuecomment-2027348555
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152335#discussion_r1588840093
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/python-modules/dearpygui/default.nix b/pkgs/development/python-modules/dearpygui/default.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +    repo = "imgui";
+> +    rev = "1b435ae3e07ca813eb3ef40aaabe7053f5570fae";
+> +    sha256 = "sha256-4UqRKgwaERUz2GQdEZbGmWOj8tAaP+thSlaOBRt06Ho=";
+> +  };
+> +in
+> +buildPythonPackage rec {
+> +  pname = "DearPyGui";
+> +  version = "v1.1.3";
 
-https://discourse.nixos.org/t/kde-desktop-files-on-ubuntu/7724/6
+```suggestion
+  version = "1.1.3";
+```
