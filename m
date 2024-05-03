@@ -1,15 +1,17 @@
-From: "patryk4815" <patryk4815@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pwndbg: 2022.12.19 -> 2023.07.17
-Date: Mon, 08 Apr 2024 07:59:04 +0000
-Message-ID: <222046.c2042102420@nixpkgs.nixlore.dev>
-In-Reply-To: <222046@nixpkgs.nixlore.dev>
-References: <222046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/75] python3Packages: don't propagate build-platform cffi
+Date: Fri, 03 May 2024 16:04:24 +0000
+Message-ID: <221951.c2093304561@nixpkgs.nixlore.dev>
+In-Reply-To: <221951@nixpkgs.nixlore.dev>
+References: <221951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222046#issuecomment-2042102420
-X-GitHub-Login: patryk4815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221951#issuecomment-2093304561
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#302057 is better ;)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/why-does-brotlicffi-depend-on-the-wrong-architectures-cffi/44671/2
