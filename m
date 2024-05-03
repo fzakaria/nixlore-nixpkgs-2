@@ -1,29 +1,15 @@
 From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.dearpygui: init at 1.1.3
-Date: Fri, 03 May 2024 07:33:16 +0000
-Message-ID: <152335.rc1588840272@nixpkgs.nixlore.dev>
-In-Reply-To: <152335.patch.475bb2a607c4@nixpkgs.nixlore.dev>
-References: <152335@nixpkgs.nixlore.dev> <152335.patch.475bb2a607c4@nixpkgs.nixlore.dev>
+Date: Fri, 03 May 2024 07:33:21 +0000
+Message-ID: <152335.r2037563229@nixpkgs.nixlore.dev>
+In-Reply-To: <152335@nixpkgs.nixlore.dev>
+References: <152335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152335#discussion_r1588840272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152335#pullrequestreview-2037563229
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dearpygui/default.nix b/pkgs/development/python-modules/dearpygui/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +buildPythonPackage rec {
-> +  pname = "DearPyGui";
-> +  version = "v1.1.3";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "hoffstadt";
-> +    repo = pname;
-> +    rev = version;
-
-```suggestion
-    rev = "v${version}";
-```
+Changes requested.
