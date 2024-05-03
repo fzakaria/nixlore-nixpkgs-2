@@ -1,15 +1,15 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: how to run espanso-wayland with systemd service?
-Date: Wed, 01 May 2024 21:03:13 +0000
-Message-ID: <245466.c2089136399@nixpkgs.nixlore.dev>
-In-Reply-To: <245466@nixpkgs.nixlore.dev>
-References: <245466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vulnz: init at 5.1.2
+Date: Fri, 03 May 2024 09:46:33 +0000
+Message-ID: <245540.c2092667252@nixpkgs.nixlore.dev>
+In-Reply-To: <245540@nixpkgs.nixlore.dev>
+References: <245540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245466#issuecomment-2089136399
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245540#issuecomment-2092667252
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-May be resolved by https://github.com/NixOS/nixpkgs/pull/298530 EDIT: or https://github.com/NixOS/nixpkgs/pull/291484
+I no longer think vulnz makes sense to include in nixpkgs
