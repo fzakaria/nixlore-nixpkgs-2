@@ -1,17 +1,29 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] everforest-gtk-theme: init at 2023.03.20
-Date: Fri, 03 May 2024 16:13:13 +0000
-Message-ID: <242114.c2093318548@nixpkgs.nixlore.dev>
-In-Reply-To: <242114@nixpkgs.nixlore.dev>
-References: <242114@nixpkgs.nixlore.dev>
+Date: Fri, 03 May 2024 16:24:18 +0000
+Message-ID: <242114.rc1589422139@nixpkgs.nixlore.dev>
+In-Reply-To: <242114.r2038528556@nixpkgs.nixlore.dev>
+References: <242114@nixpkgs.nixlore.dev> <242114.r2038528556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242114#issuecomment-2093318548
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242114#discussion_r1589422139
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/data/themes/everforest-gtk/default.nix b/pkgs/data/themes/everforest-gtk/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +, stdenvNoCC
+> +, fetchFromGitHub
+> +, gtk-engine-murrine
+> +}:
+> +
+> +stdenvNoCC.mkDerivation {
+> +  pname = "everforest-gtk";
+> +  version = "2023.03.20";
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3873
+```suggestion
+  version = "0-unstable-2023-03-20";
+```
