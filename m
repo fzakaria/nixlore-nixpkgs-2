@@ -1,19 +1,27 @@
-From: "gdamjan" <gdamjan@users.noreply.github.com>
+From: "Lurkki14" <Lurkki14@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tt-rss-plugin-af-readability: init at unstable-2025-10-16
-Date: Fri, 03 May 2024 14:11:42 +0000
-Message-ID: <257927.c2093106486@nixpkgs.nixlore.dev>
-In-Reply-To: <257927@nixpkgs.nixlore.dev>
-References: <257927@nixpkgs.nixlore.dev>
+Date: Fri, 03 May 2024 14:13:01 +0000
+Message-ID: <257927.rc1589268138@nixpkgs.nixlore.dev>
+In-Reply-To: <257927.rc1589070296@nixpkgs.nixlore.dev>
+References: <257927@nixpkgs.nixlore.dev> <257927.rc1589070296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257927#issuecomment-2093106486
-X-GitHub-Login: gdamjan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257927#discussion_r1589268138
+X-GitHub-Login: Lurkki14
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I have added this to `pluginPackages`, but it does not show up under plugins in preferences.
+> diff --git a/pkgs/servers/tt-rss/plugin-readability/default.nix b/pkgs/servers/tt-rss/plugin-readability/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +  };
+> +
+> +  dontBuild = true;
+> +
+> +  installPhase = ''
+> +    mkdir $out
+> +    cp -a * $out/
+> +  '';
 
-can you share your .nix ?
-
-also, I'll be rebasing to the latest version and latest master in a moment.
+If someone overrides this to add these phases, they won't get ran without this
