@@ -1,17 +1,15 @@
-From: "honnip" <honnip@users.noreply.github.com>
+From: "c0sco" <c0sco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing GNOME Circle apps
-Date: Sat, 27 Apr 2024 03:16:36 +0000
-Message-ID: <195280.c2080339919@nixpkgs.nixlore.dev>
-In-Reply-To: <195280@nixpkgs.nixlore.dev>
-References: <195280@nixpkgs.nixlore.dev>
+Subject: Re: When using pkgs.fetchgit with an SSH URL: "error: cannot run ssh: No such file or directory"
+Date: Sat, 04 May 2024 02:06:55 +0000
+Message-ID: <195117.c2093958232@nixpkgs.nixlore.dev>
+In-Reply-To: <195117@nixpkgs.nixlore.dev>
+References: <195117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195280#issuecomment-2080339919
-X-GitHub-Login: honnip
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195117#issuecomment-2093958232
+X-GitHub-Login: c0sco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Missing in the lists:
-- https://apps.gnome.org/Biblioteca/
-- https://apps.gnome.org/app/io.github.finefindus.Hieroglyphic - It was added to the Circles app 2 days ago, and doesn't seem to be listed on apps.gnome.org yet.
+I think I'm also hitting the same issue when attempting to package a Rust-based tool that has an ssh://git@github.com URL in its Cargo.lock. Switch to https seems to have solved this for me for now.
