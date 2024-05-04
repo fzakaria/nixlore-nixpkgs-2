@@ -1,13 +1,13 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/{consul-template,vault-agent}: init
-Date: Sat, 04 May 2024 12:35:40 +0000
-Message-ID: <216230.rc1589978813@nixpkgs.nixlore.dev>
+Date: Sat, 04 May 2024 20:32:31 +0000
+Message-ID: <216230.rc1590127248@nixpkgs.nixlore.dev>
 In-Reply-To: <216230.rc1105534322@nixpkgs.nixlore.dev>
 References: <216230@nixpkgs.nixlore.dev> <216230.rc1105534322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216230#discussion_r1589978813
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216230#discussion_r1590127248
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,9 +19,12 @@ Content-Transfer-Encoding: 8bit
 >        automatic-timezoned = 326;
 > +      vault-agent = 327;
 
-@pennae What is "dynamic assignment (distinct from DynamicUser!)"?
+> What is "dynamic assignment (distinct from DynamicUser!)"?
+> 
+> If you mean just declaring a `users.users.*` without specifying an ID, and letting NixOS create a user with arbitray ID
 
-If you mean just declaring a `users.users.*` without specifying an ID, and letting NixOS create a user with arbitray ID: That is bad practice because each system may then get a different users. That creates all kinds of problems, including that you
+Yes, exactly that.
 
-* cannot `rsync -a` `/var` data across servers in a fleet
-* cannot restore NixOS from a backup of `/var` on the same machine because you might have different IDs this time
+Not sure what to tell you @nh2, but this is policy in nixpkgs.
+
+IIRC this is only really mentioned in https://github.com/NixOS/nixpkgs/blob/a1fd087b05f9061cb75d8e912d9cc879bb24ee2b/nixos/modules/misc/ids.nix#L1-L10 and has no dedicated manual section or anything.
