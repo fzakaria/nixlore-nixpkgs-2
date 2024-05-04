@@ -1,15 +1,17 @@
-From: "michaelBelsanti" <michaelBelsanti@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprsome: init at 0.1.11
-Date: Thu, 21 Mar 2024 20:41:39 +0000
-Message-ID: <259495.c2013691674@nixpkgs.nixlore.dev>
-In-Reply-To: <259495@nixpkgs.nixlore.dev>
-References: <259495@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: retroarchFull (various packages, unstable,23.05)
+Date: Sat, 04 May 2024 13:26:37 +0000
+Message-ID: <259488.c2094197944@nixpkgs.nixlore.dev>
+In-Reply-To: <259488@nixpkgs.nixlore.dev>
+References: <259488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259495#issuecomment-2013691674
-X-GitHub-Login: michaelBelsanti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259488#issuecomment-2094197944
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should be updated to follow [the by-name format](https://github.com/NixOS/nixpkgs/blob/df3a7e8c3cb005519b46509b1a7bfc392fbc60e2/pkgs/by-name/README.md#name-based-package-directories)
+At https://github.com/NixOS/nixpkgs/pull/308926 I added `fetch_submodule=True` to force a `git clone` instead of fetching the tarballs from GitHub.
+
+I think this fixes the issue, but if the issue persists please open another issue.
