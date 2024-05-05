@@ -1,17 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pkgsMusl.pkgsStatic.bash
-Date: Mon, 01 Apr 2024 15:23:03 +0000
-Message-ID: <210251.c2029947306@nixpkgs.nixlore.dev>
-In-Reply-To: <210251@nixpkgs.nixlore.dev>
-References: <210251@nixpkgs.nixlore.dev>
+Subject: Re: gpg: DBG: chan_4 [pinentry to agent_genkey] <- ERR 67108949 No pinentry <GPG Agent>
+Date: Sun, 05 May 2024 22:48:42 +0000
+Message-ID: <210375.c2094980326@nixpkgs.nixlore.dev>
+In-Reply-To: <210375@nixpkgs.nixlore.dev>
+References: <210375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210251#issuecomment-2029947306
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210375#issuecomment-2094980326
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pkgsStatic and pkgsMusl don't compose well. `pkgsMusl.bash` works, `pkgsStatic.bash` works (the latter is using musl, too).
+> `gpg --pinentry-mode loopback`
 
-The other direction (`pkgsStatic.pkgsMusl`) is also broken, see #136549.
+@brodul Finally, thank you!
+
+This whole GPG stuff is just way too complicated, and not getting better. Mandatory agent daemons with GPG 2, non-working password entries on headless servers ... why can't they just make a simple CLI program that asks for the password and does the job?
