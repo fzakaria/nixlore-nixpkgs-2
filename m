@@ -1,17 +1,20 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "JoNilsson" <JoNilsson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xorg-server fails to start on 22.05: "no screens found"
-Date: Mon, 22 Apr 2024 06:55:07 +0000
-Message-ID: <177775.c2068623019@nixpkgs.nixlore.dev>
-In-Reply-To: <177775@nixpkgs.nixlore.dev>
-References: <177775@nixpkgs.nixlore.dev>
+Subject: Re: keybase-gui doesn't start
+Date: Sun, 05 May 2024 03:39:59 +0000
+Message-ID: <177872.c2094568963@nixpkgs.nixlore.dev>
+In-Reply-To: <177872@nixpkgs.nixlore.dev>
+References: <177872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177775#issuecomment-2068623019
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177872#issuecomment-2094568963
+X-GitHub-Login: JoNilsson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+it is indeed a bit of leg-work to get keybase services running on NixOS.  
+Just ensure that `keybase service` & `kbfsfuse` are running.  You can then run the `keybase-gui` and login like normal.  
+Keybase works seamlessly, and I haven't came across any issues.  
+For my setup, I just execute a script that get's it all going with my window manager sub-system at session login. 
 
-https://discourse.nixos.org/t/help-needed-with-nvidia-config-on-gnome/43751/6
+I wouldn't say that this qualifies as a bug though.  The ticket should probably be closed.
