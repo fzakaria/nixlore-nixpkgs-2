@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] notesnook: 2.6.1 -> 3.0.6
-Date: Tue, 30 Apr 2024 11:27:49 +0000
-Message-ID: <260523.c2085043097@nixpkgs.nixlore.dev>
+Date: Tue, 07 May 2024 11:08:24 +0000
+Message-ID: <260523.c2098149652@nixpkgs.nixlore.dev>
 In-Reply-To: <260523@nixpkgs.nixlore.dev>
 References: <260523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260523#issuecomment-2085043097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260523#issuecomment-2098149652
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,9 +23,9 @@ meta.homepage for notesnook is: https://notesnook.com
 
 ###### To inspect upstream changes
 
-- [Release on GitHub](https://github.com/streetwriters/notesnook/releases/tag/v3.0.0)
+- [Release on GitHub](https://github.com/streetwriters/notesnook/releases/tag/v3.0.2)
 
-- [Compare changes on GitHub](https://github.com/streetwriters/notesnook/compare/v2.6.1...v3.0.0)
+- [Compare changes on GitHub](https://github.com/streetwriters/notesnook/compare/v2.6.1...v3.0.2)
 
 ###### Impact
 
@@ -35,8 +35,8 @@ meta.homepage for notesnook is: https://notesnook.com
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 3.0.0 with grep in /nix/store/k0a6kd29nhj84dqvzv13b0p713imhg0c-notesnook-3.0.0
-- found 3.0.0 in filename of file in /nix/store/k0a6kd29nhj84dqvzv13b0p713imhg0c-notesnook-3.0.0
+- found 3.0.2 with grep in /nix/store/adzi8ksnf65crg48h503cf2qfcjh9vrv-notesnook-3.0.2
+- found 3.0.2 in filename of file in /nix/store/adzi8ksnf65crg48h503cf2qfcjh9vrv-notesnook-3.0.2
 
 ---
 
@@ -55,7 +55,7 @@ notesnook
 
 Either **download from Cachix**:
 ```
-nix-store -r /nix/store/k0a6kd29nhj84dqvzv13b0p713imhg0c-notesnook-3.0.0 \
+nix-store -r /nix/store/adzi8ksnf65crg48h503cf2qfcjh9vrv-notesnook-3.0.2 \
   --option binary-caches 'https://cache.nixos.org/ https://nix-community.cachix.org/' \
   --option trusted-public-keys '
   nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=
@@ -67,16 +67,16 @@ For the Cachix download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A notesnook https://github.com/r-ryantm/nixpkgs/archive/4ee3d0f6ee9dad53a48b1ae997ebf7d2c37c3940.tar.gz
+nix-build -A notesnook https://github.com/r-ryantm/nixpkgs/archive/dbf50c4d8c546d275b5c31a0cdc5212347191bb7.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/4ee3d0f6ee9dad53a48b1ae997ebf7d2c37c3940#notesnook
+nix build github:r-ryantm/nixpkgs/dbf50c4d8c546d275b5c31a0cdc5212347191bb7#notesnook
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/k0a6kd29nhj84dqvzv13b0p713imhg0c-notesnook-3.0.0
-ls -la /nix/store/k0a6kd29nhj84dqvzv13b0p713imhg0c-notesnook-3.0.0/bin
+ls -la /nix/store/adzi8ksnf65crg48h503cf2qfcjh9vrv-notesnook-3.0.2
+ls -la /nix/store/adzi8ksnf65crg48h503cf2qfcjh9vrv-notesnook-3.0.2/bin
 ```
 ---
 
