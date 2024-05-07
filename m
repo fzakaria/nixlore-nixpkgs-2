@@ -1,19 +1,15 @@
-From: "averyvigolo" <averyvigolo@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] pihole: init at various
-Date: Sun, 28 Apr 2024 21:16:50 +0000
-Message-ID: <224881.c2081659081@nixpkgs.nixlore.dev>
-In-Reply-To: <224881@nixpkgs.nixlore.dev>
-References: <224881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] invidious: allow for easy overriding of versions
+Date: Tue, 07 May 2024 11:01:09 +0000
+Message-ID: <224731.c2098123615@nixpkgs.nixlore.dev>
+In-Reply-To: <224731@nixpkgs.nixlore.dev>
+References: <224731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224881#issuecomment-2081659081
-X-GitHub-Login: averyvigolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224731#issuecomment-2098123615
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@abathur thanks
-
-> For my own reference: should I also hold queries on your resholve-specific thoughts/observations?
-
-I'm happy to talk about resholve outside of Nix channels, but I'd rather not test things out myself in the context of Nix & nixpkgs
+superseeded by  https://github.com/NixOS/nixpkgs/pull/307083/commits/69d88e341d62f9ff51cb1151c1c5e863227d5d26 in https://github.com/NixOS/nixpkgs/pull/307083
