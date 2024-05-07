@@ -1,15 +1,17 @@
-From: "YvesStraten" <YvesStraten@users.noreply.github.com>
+From: "koppor" <koppor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Resend missed Nixpkgs Maintainers organization invites
-Date: Sun, 28 Apr 2024 06:47:45 +0000
-Message-ID: <234293.c2081358531@nixpkgs.nixlore.dev>
-In-Reply-To: <234293@nixpkgs.nixlore.dev>
-References: <234293@nixpkgs.nixlore.dev>
+Subject: Re: Gnome SIGTRAP when a window is moved in the activities view
+Date: Tue, 07 May 2024 07:54:21 +0000
+Message-ID: <234408.c2097676246@nixpkgs.nixlore.dev>
+In-Reply-To: <234408@nixpkgs.nixlore.dev>
+References: <234408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/234293#issuecomment-2081358531
-X-GitHub-Login: YvesStraten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/234408#issuecomment-2097676246
+X-GitHub-Login: koppor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The issue is now resolved for me, I managed to make the link work on another device, no idea why it did not work on the first one. Thank you very much @tomberek for your help 🙏
+Also happens here with kind of standard setup. As of today, Gnome doesn't start . I put "gtk = {enable = false};" into home.nix, but did not help.
+
+**Update** Fix provided at https://github.com/NixOS/nixpkgs/issues/140505#issuecomment-1637341617
