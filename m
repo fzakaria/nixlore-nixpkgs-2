@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "DaraMac" <DaraMac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Funkwhale package and module
-Date: Wed, 10 Jan 2024 20:28:10 +0000
-Message-ID: <114161.c1885667007@nixpkgs.nixlore.dev>
-In-Reply-To: <114161@nixpkgs.nixlore.dev>
-References: <114161@nixpkgs.nixlore.dev>
+Subject: Re: Yakuake was unable to load the Konsole component. A Konsole installation is required to use Yakuake.
+Date: Tue, 07 May 2024 00:51:23 +0000
+Message-ID: <114433.c2097161510@nixpkgs.nixlore.dev>
+In-Reply-To: <114433@nixpkgs.nixlore.dev>
+References: <114433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114161#issuecomment-1885667007
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114433#issuecomment-2097161510
+X-GitHub-Login: DaraMac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Set `pyproject = true` and add `poetry-core` into `nativeBuildInputs`. Building poetry packages is easy, don't use poetry2nix for production packages, that could end up in nixpkgs.
+I also have this issue and have been unable to resolve it
