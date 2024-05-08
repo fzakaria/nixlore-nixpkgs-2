@@ -1,15 +1,15 @@
-From: "GabTheBab" <GabTheBab@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Windscribe
-Date: Sat, 04 May 2024 00:20:13 +0000
-Message-ID: <158368.c2093909099@nixpkgs.nixlore.dev>
-In-Reply-To: <158368@nixpkgs.nixlore.dev>
-References: <158368@nixpkgs.nixlore.dev>
+Subject: Re: darwin's stdenv bootstrap tools ship a broken libiconv.dylib
+Date: Wed, 08 May 2024 20:26:04 +0000
+Message-ID: <158331.closed.1715199964@nixpkgs.nixlore.dev>
+In-Reply-To: <158331@nixpkgs.nixlore.dev>
+References: <158331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158368#issuecomment-2093909099
-X-GitHub-Login: GabTheBab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158331
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It also might need a patch because it wants to have it's own scripts stored in /etc and is hardcoded to look for them there
+Closed.
