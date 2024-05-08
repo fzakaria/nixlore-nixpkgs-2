@@ -1,15 +1,17 @@
-From: "gracicot" <gracicot@users.noreply.github.com>
+From: "niscolas" <niscolas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to access clang tools in clangStdenv
-Date: Mon, 06 May 2024 18:06:47 +0000
-Message-ID: <214945.c2096620673@nixpkgs.nixlore.dev>
-In-Reply-To: <214945@nixpkgs.nixlore.dev>
-References: <214945@nixpkgs.nixlore.dev>
+Subject: Re: Cerebro launcher
+Date: Wed, 08 May 2024 23:42:23 +0000
+Message-ID: <214977.c2101669366@nixpkgs.nixlore.dev>
+In-Reply-To: <214977@nixpkgs.nixlore.dev>
+References: <214977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214945#issuecomment-2096620673
-X-GitHub-Login: gracicot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214977#issuecomment-2101669366
+X-GitHub-Login: niscolas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yukula actually, I solved this by adding `clang-tools_18` to `nativeBuildInputs` and it has worked pretty well for me.
+> @heywoodlh Thanks! How do you open cerebro? I can't find any launcher and can't either figure it out how to launch it using commandline.
+
+It's an old comment already, but for anyone looking, just use `Cerebro` as the command, not `cerebro`
