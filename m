@@ -1,17 +1,24 @@
-From: "wedens" <wedens@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: virtualisation.oci-containers and running podman as user (rootless)
-Date: Sat, 04 May 2024 14:32:56 +0000
-Message-ID: <259770.c2094222795@nixpkgs.nixlore.dev>
-In-Reply-To: <259770@nixpkgs.nixlore.dev>
-References: <259770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s_1_26: 1.26.6+k3s1 -> 1.26.9+k3s1
+Date: Thu, 09 May 2024 14:01:10 +0000
+Message-ID: <259936.c2102722428@nixpkgs.nixlore.dev>
+In-Reply-To: <259936@nixpkgs.nixlore.dev>
+References: <259936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259770#issuecomment-2094222795
-X-GitHub-Login: wedens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259936#issuecomment-2102722428
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I understand that this behaviour is intended because oci-containers wants to support both backends (docker and podman)
+Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
 
-AFAIK Docker supports rootless for some time now, so it doesn't even have to be podman-specific.
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-23.11
+git worktree add -d .worktree/backport-259936-to-release-23.11 origin/release-23.11
+cd .worktree/backport-259936-to-release-23.11
+git switch --create backport-259936-to-release-23.11
+git cherry-pick -x 21411716361eecbe408597578e33b9e02767be36
+```
