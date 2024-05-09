@@ -1,17 +1,17 @@
-From: "gdamjan" <gdamjan@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tt-rss-plugin-af-readability: init at unstable-2025-10-16
-Date: Fri, 03 May 2024 17:38:20 +0000
-Message-ID: <257927.c2093478289@nixpkgs.nixlore.dev>
-In-Reply-To: <257927@nixpkgs.nixlore.dev>
-References: <257927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Allow callCabal2nix callers to tweak its source filtering
+Date: Thu, 09 May 2024 21:50:09 +0000
+Message-ID: <257730.r2048896509@nixpkgs.nixlore.dev>
+In-Reply-To: <257730@nixpkgs.nixlore.dev>
+References: <257730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257927#issuecomment-2093478289
-X-GitHub-Login: gdamjan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257730#pullrequestreview-2048896509
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Sure, I can co-maintain. Managed to fix my issue with the plugin not showing up: it needs to specifically be installed in a subfolder specifically called `af_readability`, see https://tt-rss.org/wiki/Plugins
+Approved.
 
-PR updated
+Reviewed-by: maralorn <maralorn@users.noreply.github.com>
