@@ -1,15 +1,16 @@
-From: "brokenpylons" <brokenpylons@users.noreply.github.com>
+From: "patmuk" <patmuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: ```flutter build ios``` fails
-Date: Thu, 09 May 2024 14:30:07 +0000
-Message-ID: <243448.c2102778329@nixpkgs.nixlore.dev>
+Date: Thu, 09 May 2024 14:30:23 +0000
+Message-ID: <243448.c2102778875@nixpkgs.nixlore.dev>
 In-Reply-To: <243448@nixpkgs.nixlore.dev>
 References: <243448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243448#issuecomment-2102778329
-X-GitHub-Login: brokenpylons
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243448#issuecomment-2102778875
+X-GitHub-Login: patmuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FlafyDev I'm aware. But as far as I can tell the artifacts are still stored in the nix store, right?
+Ups, not the "Flutter executable", but the "/cache/artifacts".
+I did not symlinked, I "solved" it with a local flutter installation.
