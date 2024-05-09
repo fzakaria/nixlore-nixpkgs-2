@@ -1,38 +1,22 @@
-From: "cloudspinner" <cloudspinner@users.noreply.github.com>
+From: "mxjeff" <mxjeff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mosh: When installed via nix-env on linux server, client returns "The locale requested by LANG=en_US.UTF-8 isn't available here"
-Date: Wed, 06 Mar 2024 09:56:58 +0000
-Message-ID: <90523.c1980492058@nixpkgs.nixlore.dev>
-In-Reply-To: <90523@nixpkgs.nixlore.dev>
-References: <90523@nixpkgs.nixlore.dev>
+Subject: Re: mail (GNU Mailutils) can't send messages from systemd service via Postfix as local MTA
+Date: Thu, 09 May 2024 08:54:01 +0000
+Message-ID: <90248.c2102242078@nixpkgs.nixlore.dev>
+In-Reply-To: <90248@nixpkgs.nixlore.dev>
+References: <90248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90523#issuecomment-1980492058
-X-GitHub-Login: cloudspinner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90248#issuecomment-2102242078
+X-GitHub-Login: mxjeff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Exporting LOCALE_ARCHIVE in `.profile` did not work for me neither.
+> […]
+> In my case, the service in question (borgmatic backup) had the following capability limitations set in its unit:
+> 
+> `CapabilityBoundingSet=CAP_DAC_READ_SEARCH CAP_NET_RAW`
+> 
+> which, as far as I understand, did not allow the process to create files on disc at all. So if that's the case add the required capabilties or comment that line, which might have security implications.
 
-For anyone else wanting to wrap mosh-server when using home-manager (non-NixOS), this did the trick:
-
-```nix
-# home.nix
-{ config, pkgs, lib, ... }:
-let
-  mosh = pkgs.mosh.overrideAttrs (oldAttrs: {
-    postInstall = oldAttrs.postInstall + ''
-      wrapProgram $out/bin/mosh-server \
-        --set LOCALE_ARCHIVE "${pkgs.glibcLocales}/lib/locale/locale-archive"
-    '';
-   });
-in
-{
-  home.packages = [
-    pkgs.hello
-    pkgs.cowsay
-    mosh
-  ];
-  …
-}
-```
+Thanks, adding `CAP_DAC_OVERRIDE` to an override conf fragment solve the issue for me with borgmatic :)
