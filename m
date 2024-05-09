@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "mmlb" <mmlb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sommelier: 104.0 -> 112.0
-Date: Sat, 27 Apr 2024 02:45:03 +0000
-Message-ID: <225418.closed.1714185903@nixpkgs.nixlore.dev>
-In-Reply-To: <225418@nixpkgs.nixlore.dev>
-References: <225418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Bring gnat6 back
+Date: Thu, 09 May 2024 22:11:44 +0000
+Message-ID: <225191.c2103494575@nixpkgs.nixlore.dev>
+In-Reply-To: <225191@nixpkgs.nixlore.dev>
+References: <225191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225418
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225191#issuecomment-2103494575
+X-GitHub-Login: mmlb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+no longer needing this, so just going to go ahead on close
