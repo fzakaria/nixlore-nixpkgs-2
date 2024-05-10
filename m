@@ -1,19 +1,17 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "exzombie" <exzombie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: X-server crashes on updating xrandr config using muxless nvidia card with external screen
-Date: Fri, 10 May 2024 11:37:03 +0000
-Message-ID: <199024.c2104455914@nixpkgs.nixlore.dev>
+Date: Fri, 10 May 2024 15:32:43 +0000
+Message-ID: <199024.c2104814426@nixpkgs.nixlore.dev>
 In-Reply-To: <199024@nixpkgs.nixlore.dev>
 References: <199024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199024#issuecomment-2104455914
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199024#issuecomment-2104814426
+X-GitHub-Login: exzombie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Because this is very old, and because I myself fell into some very wrong assumptions, I just want to point out that there are several setups that _will_ just work with reverse PRIME-setups out of the box, but only if you don't use the proprietary nvidia driver.
+Does nouveau automatically and completely disable the dGPU when you are not using external outputs? I, too, only need the dGPU for external outputs, and I would gladly ditch the proprietary driver, but the last time I tried this, the dGPU remained turned on. The proprietary driver will turn it off completely, to the point that even the `sensors` command will no longer be able to read the temperature.
 
-For instance, I can drive my Lenovo X1 Extreme Gen 5 with a Nvidia GA107M (Geforce RTX 3050 Ti Mobile) just fine, unplugging and re-plugging outputs as I wish, but ONLY with the stock kernel modules (nouveau, nvidiafb) and modesetting for X. With the proprietary driver and/or all sorts of `hardware.nvidia` config, I only get crashes.
-
-This requires zero lines of nixos config as of nixos-unstable today, the defaults are all correct, so if you don't _need_ the proprietary driver, maybe you're like me and just didn't realize the world is sometimes a better place than expected. Try nuking everything :joy_cat:
+Moreover, what is the power consumption when an external monitor is plugged in? With the proprietary driver, I can work for hours without one, but the moment you plug in a monitor, battery life goes *way* down. If nouveau has larger power consumption than the proprietary driver when driving external outputs, I don't think I can use it.
