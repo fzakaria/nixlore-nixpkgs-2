@@ -1,19 +1,17 @@
-From: "feathecutie" <feathecutie@users.noreply.github.com>
+From: "dnr" <dnr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: request: `pkgs.formats.kdl` to support applications adopting KDL config language
-Date: Sat, 09 Mar 2024 21:04:58 +0000
-Message-ID: <198655.c1986980023@nixpkgs.nixlore.dev>
-In-Reply-To: <198655@nixpkgs.nixlore.dev>
-References: <198655@nixpkgs.nixlore.dev>
+Subject: Re: X-server crashes on updating xrandr config using muxless nvidia card with external screen
+Date: Fri, 10 May 2024 04:51:31 +0000
+Message-ID: <199024.c2103859475@nixpkgs.nixlore.dev>
+In-Reply-To: <199024@nixpkgs.nixlore.dev>
+References: <199024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198655#issuecomment-1986980023
-X-GitHub-Login: feathecutie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199024#issuecomment-2103859475
+X-GitHub-Login: dnr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For reference, there is now a working(?) implementation of this at https://github.com/feathecutie/nixpkgs/tree/formats-kdl.
+I'm hitting this too: Thinkpad P1 gen 3 with a Intel iGPU plus a Quadro T2000, kernel 6.8.6, nvidia drivers 545.29.02.
 
-The only remaining issue is that I can't get the NixOS manual to build on this branch when I define any NixOS option with type `(pkgs.formats.kdl {}).type`. Instead, I keep encountering `error: stack overflow (possible infinite recursion)` when trying to build the manual using something like `nix-build nixos/release.nix -A manual.x86_64-linux`, probably because it is trying to recursively generate the type documentation even though the type documentation should be overridden.
-
-Feel free to use this code (and feel free to open a nixpkgs PR with it if you manage to fix this, otherwise I'll probably keep trying stuff out and open a PR myself).
+I'm using offload mode at the moment, but I'd be happy to use prime or reverse prime if it was more stable (I don't even want to use the dGPU at all, it's just that I have to to use external outputs).
