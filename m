@@ -1,19 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "MagicRB" <MagicRB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: X-server crashes on updating xrandr config using muxless nvidia card with external screen
-Date: Fri, 10 May 2024 16:34:57 +0000
-Message-ID: <199024.c2104905474@nixpkgs.nixlore.dev>
+Date: Fri, 10 May 2024 16:41:52 +0000
+Message-ID: <199024.c2104914928@nixpkgs.nixlore.dev>
 In-Reply-To: <199024@nixpkgs.nixlore.dev>
 References: <199024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199024#issuecomment-2104905474
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199024#issuecomment-2104914928
+X-GitHub-Login: MagicRB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does nouveau automatically and completely disable the dGPU when you are not using external outputs
-
-Depends what you mean by "completely"
-
-It goes into d3cold until "probed" or "used" (even probing xrandr or lspci sends it to d0 for a short while) -- I don't know the details of how any of this works.
+d3cold should be as far as it can go normally, but yes the nvidia driver in my experience feels a bit more efficient. Im not sure though. Also warning im on a 3060 laptop gpu with GSP so idk how any of this behaves on pre GSP gpus
