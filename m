@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "hacker1024" <hacker1024@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discount: 2.2.7b -> 3.0.0d
-Date: Sat, 27 Apr 2024 02:47:17 +0000
-Message-ID: <217260.closed.1714186037@nixpkgs.nixlore.dev>
-In-Reply-To: <217260@nixpkgs.nixlore.dev>
-References: <217260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Raspberry Pi Zero 2 W provided dtb file name does not match expected
+Date: Fri, 10 May 2024 11:37:41 +0000
+Message-ID: <217355.c2104456773@nixpkgs.nixlore.dev>
+In-Reply-To: <217355@nixpkgs.nixlore.dev>
+References: <217355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217260
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217355#issuecomment-2104456773
+X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Why close this - as far as I can tell, it's still needed?
