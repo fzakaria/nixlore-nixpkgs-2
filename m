@@ -1,15 +1,29 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/kanidm: add basic provisioning
-Date: Tue, 07 May 2024 18:00:55 +0000
-Message-ID: <251598.c2099007185@nixpkgs.nixlore.dev>
-In-Reply-To: <251598@nixpkgs.nixlore.dev>
-References: <251598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/cryptpad: init, cryptpad: init at 2024.6.0
+Date: Sat, 11 May 2024 09:24:54 +0000
+Message-ID: <251687.rc1597408604@nixpkgs.nixlore.dev>
+In-Reply-To: <251687.rc1470445585@nixpkgs.nixlore.dev>
+References: <251687@nixpkgs.nixlore.dev> <251687.rc1470445585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251598#issuecomment-2099007185
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251687#discussion_r1597408604
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to support kanidm 1.2.0. Beware that the tests can currently not run correctly because the CLI logout command is broken in kanidm 1.2.0 (refer to their bug tracker for more information). I've locally verified that the tests still work when executed manually. This should fix itself by waiting i guess.
+> diff --git a/pkgs/by-name/cr/cryptpad/package.nix b/pkgs/by-name/cr/cryptpad/package.nix
+> @@ -0,0 +1,81 @@
+> [...]
+> +  dontNpmInstall = true;
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    out_cryptpad="$out/lib/node_modules/cryptpad"
+> +
+> +    mkdir -p "$out_cryptpad"
+> +    cp -r . "$out_cryptpad"
+
+Thanks for the pointer to install:components, that installs in the build tree so it still requires some kludging but it's better than the `ln -s ../node_modules www/components`  I had before.
+
+Also fixed to use postInstall
