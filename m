@@ -1,15 +1,27 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] stdenv: single make jobserver across multiple nix builds
-Date: Fri, 10 May 2024 23:29:26 +0000
-Message-ID: <143820.c2105379855@nixpkgs.nixlore.dev>
-In-Reply-To: <143820@nixpkgs.nixlore.dev>
-References: <143820@nixpkgs.nixlore.dev>
+Date: Sat, 11 May 2024 00:12:59 +0000
+Message-ID: <143820.rc1597310320@nixpkgs.nixlore.dev>
+In-Reply-To: <143820.r2050973030@nixpkgs.nixlore.dev>
+References: <143820@nixpkgs.nixlore.dev> <143820.r2050973030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820#issuecomment-2105379855
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820#discussion_r1597310320
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+> diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
+> @@ -1355,6 +1355,30 @@ name="/nix/store/9s9r019176g7cvn2nvcw41gsp862y6b4-coreutils-8.24"
+> [...]
+> + - If no global jobserver is available, runs `<command> <defArgs> <args>` instead.
+> +
+> +\<command\>, \<defArgs\> and \<args\> may be more than one shell word each, hence they are separated by
+> +`----`. \<command\> and \<defArgs\> may not contain `----`. Each set except \<command\> may be empty,
+> +but separators must always be given.
+> +
+> +**Note**:
+> +The global jobserver must be bound to `/jobserver` in the Nix sandbox to be found by this function.
+
+wondering if this stuff should be namespaced under `/nix/derivation-api` or similar in case we invent more of it?
