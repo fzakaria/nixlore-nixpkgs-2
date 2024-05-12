@@ -1,15 +1,15 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openimagedenoise_1_2_x build fails
-Date: Fri, 01 Mar 2024 00:27:59 +0000
-Message-ID: <216870.closed.1709252879@nixpkgs.nixlore.dev>
-In-Reply-To: <216870@nixpkgs.nixlore.dev>
-References: <216870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] overleaf: init at 4.2 & nixos/overleaf: init
+Date: Sun, 12 May 2024 16:03:42 +0000
+Message-ID: <216889.c2106300266@nixpkgs.nixlore.dev>
+In-Reply-To: <216889@nixpkgs.nixlore.dev>
+References: <216889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216870
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216889#issuecomment-2106300266
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Any news on this?
