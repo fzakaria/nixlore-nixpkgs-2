@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nvidiaLegacy340 not working: using the wrong libGL.so file
-Date: Fri, 01 Mar 2024 07:45:56 +0000
-Message-ID: <120602.c1972683594@nixpkgs.nixlore.dev>
-In-Reply-To: <120602@nixpkgs.nixlore.dev>
-References: <120602@nixpkgs.nixlore.dev>
+Subject: Re: Automatically formatting nixpkgs
+Date: Sun, 12 May 2024 01:05:47 +0000
+Message-ID: <120832.c2106077193@nixpkgs.nixlore.dev>
+In-Reply-To: <120832@nixpkgs.nixlore.dev>
+References: <120832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120602#issuecomment-1972683594
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120832#issuecomment-2106077193
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/noveau-crashes-x-i-dont-use-noveau/40555/3
+Related: https://github.com/NixOS/rfcs/pull/166 and (perhaps this is superseded by) https://github.com/NixOS/nixfmt/issues/153
