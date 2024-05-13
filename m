@@ -1,15 +1,15 @@
-From: "V3ntus" <V3ntus@users.noreply.github.com>
+From: "jfvillablanca" <jfvillablanca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: wazuh-agent
-Date: Tue, 30 Apr 2024 16:54:46 +0000
-Message-ID: <230623.c2085983847@nixpkgs.nixlore.dev>
-In-Reply-To: <230623@nixpkgs.nixlore.dev>
-References: <230623@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: onagre
+Date: Mon, 13 May 2024 13:31:02 +0000
+Message-ID: <230604.c2107587972@nixpkgs.nixlore.dev>
+In-Reply-To: <230604@nixpkgs.nixlore.dev>
+References: <230604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230623#issuecomment-2085983847
-X-GitHub-Login: V3ntus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230604#issuecomment-2107587972
+X-GitHub-Login: jfvillablanca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A working implementation of the wazuh-agent as a systemd service is now in a PR ready for review: #309573
+Resolved by https://github.com/NixOS/nixpkgs/pull/296846
