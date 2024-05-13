@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Lord-Valen" <Lord-Valen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] graphite-cursors: init at 2021-11-26
-Date: Mon, 13 May 2024 10:54:27 +0000
-Message-ID: <175959.r2052355475@nixpkgs.nixlore.dev>
+Date: Mon, 13 May 2024 18:34:43 +0000
+Message-ID: <175959.c2108543179@nixpkgs.nixlore.dev>
 In-Reply-To: <175959@nixpkgs.nixlore.dev>
 References: <175959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175959#pullrequestreview-2052355475
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175959#issuecomment-2108543179
+X-GitHub-Login: Lord-Valen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking at this again, this actually does LGTM. Would you be willing to re-open this @pyrox0?
+We already have this package.
