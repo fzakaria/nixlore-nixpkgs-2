@@ -1,15 +1,15 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Incorrect theme.txt location when setting GRUB theme
-Date: Thu, 02 May 2024 17:43:25 +0000
-Message-ID: <233865.closed.1714671805@nixpkgs.nixlore.dev>
-In-Reply-To: <233865@nixpkgs.nixlore.dev>
-References: <233865@nixpkgs.nixlore.dev>
+Subject: Re: sssd.service doesn't start anymore
+Date: Mon, 13 May 2024 23:32:58 +0000
+Message-ID: <233948.c2108997448@nixpkgs.nixlore.dev>
+In-Reply-To: <233948@nixpkgs.nixlore.dev>
+References: <233948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233865
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233948#issuecomment-2108997448
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Pinging package maintainer @illustris. Also pinging @outergod, @arianvp, @flokli, who have worked on the module.
