@@ -1,15 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ride: init at 4.5.4097
-Date: Tue, 14 May 2024 11:18:49 +0000
-Message-ID: <250627.c2109942674@nixpkgs.nixlore.dev>
-In-Reply-To: <250627@nixpkgs.nixlore.dev>
-References: <250627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/keycloak: Add systemd startup notification
+Date: Tue, 14 May 2024 18:07:25 +0000
+Message-ID: <250638.c2110824977@nixpkgs.nixlore.dev>
+In-Reply-To: <250638@nixpkgs.nixlore.dev>
+References: <250638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250627#issuecomment-2109942674
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250638#issuecomment-2110824977
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, I removed the darwin specific code for now. Once this gets merged, I'll open another PR that adds back those changes.
+Oh, we are hitting this issue on Lix. I personally don't see much reason not to just merge this myself, once you fix the conflicts; it looks like a good change.
