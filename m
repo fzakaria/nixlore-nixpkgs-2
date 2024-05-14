@@ -1,15 +1,15 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/duosec: Split `mkdir` mode into `chmod` command for clarity
-Date: Sun, 21 Apr 2024 15:41:03 +0000
-Message-ID: <236751.c2068089207@nixpkgs.nixlore.dev>
-In-Reply-To: <236751@nixpkgs.nixlore.dev>
-References: <236751@nixpkgs.nixlore.dev>
+Subject: Re: Package request: DeepFilterNet (LADSPA plugin)
+Date: Tue, 14 May 2024 23:35:44 +0000
+Message-ID: <236646.c2111328031@nixpkgs.nixlore.dev>
+In-Reply-To: <236646@nixpkgs.nixlore.dev>
+References: <236646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236751#issuecomment-2068089207
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236646#issuecomment-2111328031
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice!
+The package was added in #276460
