@@ -1,15 +1,26 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "cameronraysmith" <cameronraysmith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CheckMeta does not work
-Date: Fri, 19 Apr 2024 12:35:06 +0000
-Message-ID: <191124.c2066478327@nixpkgs.nixlore.dev>
-In-Reply-To: <191124@nixpkgs.nixlore.dev>
-References: <191124@nixpkgs.nixlore.dev>
+Subject: Re: How to manually replicate/reproduce/obtain the sha256 hash specified in Nix with fetchgit or fetchFromGitHub?
+Date: Tue, 14 May 2024 20:34:02 +0000
+Message-ID: <191128.c2111093853@nixpkgs.nixlore.dev>
+In-Reply-To: <191128@nixpkgs.nixlore.dev>
+References: <191128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191124#issuecomment-2066478327
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191128#issuecomment-2111093853
+X-GitHub-Login: cameronraysmith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know of any changes on this
+> Here's an example to get that sha256. You can verify this example against [the current pkg for the GitHub CLI](https://github.com/NixOS/nixpkgs/blob/cd749f58ba83f7155b7062dd49d08e5e47e44d50/pkgs/applications/version-management/git-and-tools/gh/default.nix#L11).
+> 
+> ```shell
+> nix-shell -p nix-prefetch-git jq --run "nix hash to-sri sha256:\$(nix-prefetch-git --url https://github.com/cli/cli --quiet --rev v2.20.2 | jq -r '.sha256')"
+> ```
+
+This may now be
+
+```shell
+nix-shell -p nix-prefetch-git jq --run "nix hash convert --to sri sha256:\$(nix-prefetch-git --url https://github.com/cli/cli --quiet --rev v2.49.2 | jq -r '.sha256')"          
+sha256-RevdHBF/7etEstUhsTO9KVK45KTiJnhAhAZAamuEUwk=
+```
