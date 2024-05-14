@@ -1,17 +1,28 @@
-From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
+From: "valodzka" <valodzka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Documentation: Debian package states that sandbox must equal false for it to work on Debian but issue does not exist
-Date: Tue, 14 May 2024 04:24:03 +0000
-Message-ID: <250382.c2109255497@nixpkgs.nixlore.dev>
+Date: Tue, 14 May 2024 08:32:43 +0000
+Message-ID: <250382.c2109594977@nixpkgs.nixlore.dev>
 In-Reply-To: <250382@nixpkgs.nixlore.dev>
 References: <250382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250382#issuecomment-2109255497
-X-GitHub-Login: AkechiShiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250382#issuecomment-2109594977
+X-GitHub-Login: valodzka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't understand how it is related to this : ` dhcp: fix build with sandbox=false #47794 ` dhcp still does not build with `sandbox=true` under Debian with Nix ?
+I am not sure if this has been discussed elsewhere. I found a comment in Debian's /etc/nix/nix.conf, searched for an explanation, and only found this issue and a link on the web archive.
 
-There was someone that talked about a source of impurity maybe at hand here making the need to disable the sandbox so this issue should be documented and may need to be fixed at some point, no ? Or I'm misunderstanding something here ?
+From my experiments, it works in most cases but breaks in some. For example, this derivation works on Debian without sandbox and on NixOS with sandbox, but fails on Debian with sandbox:
+
+``` language=nix
+  initDb = pkgs.stdenv.mkDerivation {
+    buildInputs = [pkgs.postgresql_16];
+    name = "init-db";
+    phases = ["buildPhase"];
+    buildPhase = ''
+      initdb $out
+    '';
+  };
+```
