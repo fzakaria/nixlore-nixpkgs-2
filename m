@@ -1,15 +1,17 @@
-From: "qubitnano" <qubitnano@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: HandBrake: missing GStreamer dependency library when previewing an encode
-Date: Sun, 05 May 2024 17:46:58 +0000
-Message-ID: <191934.c2094891338@nixpkgs.nixlore.dev>
-In-Reply-To: <191934@nixpkgs.nixlore.dev>
-References: <191934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] clang-tools: move into llvmPackages
+Date: Wed, 15 May 2024 19:45:10 +0000
+Message-ID: <191698.c2113334449@nixpkgs.nixlore.dev>
+In-Reply-To: <191698@nixpkgs.nixlore.dev>
+References: <191698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191934#issuecomment-2094891338
-X-GitHub-Login: qubitnano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191698#issuecomment-2113334449
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please test https://github.com/NixOS/nixpkgs/pull/299602
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1638
