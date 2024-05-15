@@ -1,15 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "quentinmit" <quentinmit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add programs.ydotool.enable config option to run required ydotoold daemon
-Date: Mon, 13 May 2024 13:49:51 +0000
-Message-ID: <183659.closed.1715608191@nixpkgs.nixlore.dev>
-In-Reply-To: <183659@nixpkgs.nixlore.dev>
-References: <183659@nixpkgs.nixlore.dev>
+Subject: Re: pass.withExtensions: Bash completion does not work for extensions
+Date: Wed, 15 May 2024 23:33:04 +0000
+Message-ID: <183604.c2113650976@nixpkgs.nixlore.dev>
+In-Reply-To: <183604@nixpkgs.nixlore.dev>
+References: <183604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/183659
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/183604#issuecomment-2113650976
+X-GitHub-Login: quentinmit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This is an upstream bug in pass's completion code; completions are supposed to be loaded on-demand, and pass's completion code should trigger a load when it is autocompleted. See how the bash completion code for `git` calls `_completion_loader "git-$command"`.
