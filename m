@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tdesktop?: .telegram-desktop-wrapped crashes because of QT_QPA_PLATFORM=wayland, but normal telegram-desktop starts up fine
-Date: Wed, 27 Mar 2024 10:18:55 +0000
-Message-ID: <218370.closed.1711534735@nixpkgs.nixlore.dev>
-In-Reply-To: <218370@nixpkgs.nixlore.dev>
-References: <218370@nixpkgs.nixlore.dev>
+Subject: Re: current system in binfmt.emulatedSystems breaks with Too many levels of symbolic links
+Date: Wed, 15 May 2024 06:58:13 +0000
+Message-ID: <218465.closed.1715756293@nixpkgs.nixlore.dev>
+In-Reply-To: <218465@nixpkgs.nixlore.dev>
+References: <218465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218370
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218465
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
