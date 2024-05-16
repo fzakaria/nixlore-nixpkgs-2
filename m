@@ -1,15 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bintools-wrapper: eliminate build references when cross-compiling
-Date: Thu, 18 Apr 2024 18:49:39 +0000
-Message-ID: <173952.closed.1713466179@nixpkgs.nixlore.dev>
-In-Reply-To: <173952@nixpkgs.nixlore.dev>
-References: <173952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] icomoon-feather-ttf: init at 1.0
+Date: Thu, 16 May 2024 23:22:14 +0000
+Message-ID: <173917.c2116365383@nixpkgs.nixlore.dev>
+In-Reply-To: <173917@nixpkgs.nixlore.dev>
+References: <173917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173952
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173917#issuecomment-2116365383
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3951
