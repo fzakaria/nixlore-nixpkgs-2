@@ -1,17 +1,15 @@
-From: "dblsaiko" <dblsaiko@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gnome language & locale settings are not applied
-Date: Tue, 26 Mar 2024 13:45:41 +0000
-Message-ID: <166913.c2020474260@nixpkgs.nixlore.dev>
-In-Reply-To: <166913@nixpkgs.nixlore.dev>
-References: <166913@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 112: bento4-1.6.0-639: 1 advisory [8.1]
+Date: Thu, 16 May 2024 01:04:46 +0000
+Message-ID: <166617.c2113720424@nixpkgs.nixlore.dev>
+In-Reply-To: <166617@nixpkgs.nixlore.dev>
+References: <166617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166913#issuecomment-2020474260
-X-GitHub-Login: dblsaiko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166617#issuecomment-2113720424
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We probably need to remove all the panels that are not supported, or replace them with instructions how to do those things declaratively.
-
-No, these settings should work. Not every NixOS deployment is a single-user system or system where every user can modify the configuration where that is reasonable. For example, in a company-wide setup especially with users served by LDAP or something like that, that would be a nightmare to maintain.
+Upstream ticket: https://github.com/axiomatic-systems/Bento4/issues/677
