@@ -1,22 +1,59 @@
-From: "ibrokemypie" <ibrokemypie@users.noreply.github.com>
+From: "st0fm" <st0fm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add a generic Wayland session wrapper script for login managers
-Date: Sun, 28 Apr 2024 05:41:01 +0000
-Message-ID: <109546.c2081340956@nixpkgs.nixlore.dev>
-In-Reply-To: <109546@nixpkgs.nixlore.dev>
-References: <109546@nixpkgs.nixlore.dev>
+Subject: Re: TigerVNC: .vncserver-wrapped: couldn't find "xinit" on your PATH.
+Date: Fri, 17 May 2024 17:29:12 +0000
+Message-ID: <109500.c2118077855@nixpkgs.nixlore.dev>
+In-Reply-To: <109500@nixpkgs.nixlore.dev>
+References: <109500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109546#issuecomment-2081340956
-X-GitHub-Login: ibrokemypie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109500#issuecomment-2118077855
+X-GitHub-Login: st0fm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any updates on this? I am running into an issue with my own setup where waybar, which has systemd.enable=true and systemd.target="sway-session.target" tracking the sway target created by wayland.windowManager.sway.systemd.enable = true;, gets stuck in a bootloop if I exit sway, and eventually gives up relaunching, causing a second boot of sway to get no waybar.
+I just created a systemd service based on the workaround of @typetetris.
 
-This issue is described over here https://github.com/Alexays/Waybar/issues/1371 and relates to sway not closing its session. 
+```nix
+{ pkgs, ... }:
+let
+  home = "/home/user";
+in
+{
+  environment.systemPackages = [pkgs.xorg.xinit];
 
-Of note is the suggestion to use uwsm https://github.com/Vladimir-csp/uwsm which sounds like it could solve this issue entirely if it were used by nix?
+  systemd.services.vncserver = {
+    enable = true;
+    environment = {
+      PATH = pkgs.lib.mkForce "/run/wrappers/bin:${home}/.nix-profile/bin:/nix/profile/bin:${home}/.local/state/nix/profile/bin:/etc/profiles/per-user/user/bin:/nix/var/nix/profiles/default/bin:/run/current-system/sw/bin";
+    };
+    unitConfig = {
+      Description = "Remote desktop service (VNC)";
+      After = "syslog.target network.target";
+    };
 
+    serviceConfig = {
+      Type = "simple";
+      User = "user";
+      WorkingDirectory = "${home}";
+      
+      ExecStartPre = "/bin/sh -c '${pkgs.tigervnc}/bin/vncserver -kill :1 > /dev/null 2>&1 || :'";
+      ExecStart = "${pkgs.xorg.xinit}/bin/xinit ${home}/.vnc/xstartup -- ${pkgs.tigervnc}/bin/Xvnc :1 -interface 127.0.0.1 -rfbauth ${home}/.vnc/passwd";
+      ExecStop = "${pkgs.tigervnc}/bin/vncserver -kill :1";
 
-Also, referencing https://github.com/NixOS/nixpkgs/issues/169143#issuecomment-1864855055 as it is related
+    };
+
+    wantedBy = ["multi-user.target"];
+
+  };
+}
+```
+
+xstartup
+```sh
+#!/bin/sh
+
+exec $(realpath $(which i3))
+```
+
+Just hard-coded the PATH variable to get it working, not sure if there is a better way.
