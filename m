@@ -1,13 +1,13 @@
-From: "rrbutani" <rrbutani@users.noreply.github.com>
+From: "pwaller" <pwaller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Fixes for pkgsLLVM with llvmPackages_{15,16,git}
-Date: Fri, 17 May 2024 17:36:43 +0000
-Message-ID: <246577.rc1605358843@nixpkgs.nixlore.dev>
+Date: Fri, 17 May 2024 21:04:32 +0000
+Message-ID: <246577.rc1605546681@nixpkgs.nixlore.dev>
 In-Reply-To: <246577.rc1600650238@nixpkgs.nixlore.dev>
 References: <246577@nixpkgs.nixlore.dev> <246577.rc1600650238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246577#discussion_r1605358843
-X-GitHub-Login: rrbutani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246577#discussion_r1605546681
+X-GitHub-Login: pwaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    "-DCMAKE_EXE_LINKER_FLAGS=-nostdlib"
 > +    "-DCMAKE_SHARED_LINKER_FLAGS=-nostdlib"
 
-@pwaller: I think it's (1); see: https://github.com/NixOS/nixpkgs/pull/311836/commits/c84a96bd96ae719a6f9b679e84424c86dbf4b6cf from #311836
+Thanks for the cross reference. I looked into it a little, I suspect the issue this was trying to fix went away when libcxxabi was merged into libcxx.
