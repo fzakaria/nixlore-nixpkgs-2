@@ -1,13 +1,13 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "pwaller" <pwaller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Fixes for pkgsLLVM with llvmPackages_{15,16,git}
-Date: Thu, 16 May 2024 14:39:51 +0000
-Message-ID: <246577.rc1603505918@nixpkgs.nixlore.dev>
+Date: Fri, 17 May 2024 15:02:30 +0000
+Message-ID: <246577.rc1605152463@nixpkgs.nixlore.dev>
 In-Reply-To: <246577.rc1600650238@nixpkgs.nixlore.dev>
 References: <246577@nixpkgs.nixlore.dev> <246577.rc1600650238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246577#discussion_r1603505918
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246577#discussion_r1605152463
+X-GitHub-Login: pwaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +    "-DCMAKE_EXE_LINKER_FLAGS=-nostdlib"
 > +    "-DCMAKE_SHARED_LINKER_FLAGS=-nostdlib"
 
-OK thanks @pwaller. So far, it actually seems to be working fine for me.
+Your comment is ambigous with two possible meanings:
+1) So far it works fine with the lines removed (as I suggested)
+2) So far it works fine as it currently is (with my lines present)
+
+I read your intended response as (2).
