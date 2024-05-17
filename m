@@ -1,15 +1,15 @@
-From: "jfvillablanca" <jfvillablanca@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: onagre
-Date: Mon, 13 May 2024 13:31:02 +0000
-Message-ID: <230604.closed.1715607062@nixpkgs.nixlore.dev>
-In-Reply-To: <230604@nixpkgs.nixlore.dev>
-References: <230604@nixpkgs.nixlore.dev>
+Subject: Re: ryujinx: SDL motion input doesn't work
+Date: Fri, 17 May 2024 11:38:52 +0000
+Message-ID: <230927.c2117406942@nixpkgs.nixlore.dev>
+In-Reply-To: <230927@nixpkgs.nixlore.dev>
+References: <230927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230604
-X-GitHub-Login: jfvillablanca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230927#issuecomment-2117406942
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This is fixed now (I presume by #299646).
