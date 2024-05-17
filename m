@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "aequitas" <aequitas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Deskreen
-Date: Sun, 18 Feb 2024 18:35:15 +0000
-Message-ID: <230001.closed.1708281315@nixpkgs.nixlore.dev>
-In-Reply-To: <230001@nixpkgs.nixlore.dev>
-References: <230001@nixpkgs.nixlore.dev>
+Subject: Re: python310 on darwin does not support macosx_11_0 tags
+Date: Fri, 17 May 2024 09:32:33 +0000
+Message-ID: <229864.c2117143217@nixpkgs.nixlore.dev>
+In-Reply-To: <229864@nixpkgs.nixlore.dev>
+References: <229864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230001
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229864#issuecomment-2117143217
+X-GitHub-Login: aequitas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@maksbotan have you found a solution/workaround for this. I'm running into the same issue.
