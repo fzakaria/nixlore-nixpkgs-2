@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] moonraker: 0.8.0-unstable-2023-12-27 -> 0.9.3-unstable-2024-11-17
-Date: Sat, 11 May 2024 21:05:22 +0000
-Message-ID: <202276.c2106031218@nixpkgs.nixlore.dev>
+Date: Sat, 18 May 2024 02:35:24 +0000
+Message-ID: <202276.c2118606650@nixpkgs.nixlore.dev>
 In-Reply-To: <202276@nixpkgs.nixlore.dev>
 References: <202276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202276#issuecomment-2106031218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202276#issuecomment-2118606650
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,7 +23,7 @@ meta.homepage for moonraker is: https://github.com/Arksine/moonraker
 
 ###### To inspect upstream changes
 
-- [Compare changes on GitHub](https://github.com/Arksine/moonraker/compare/c226e9c1e44d65ff6ea400b81e3cedba7f637976...ba9428558adc70ed8cb3cdcea1723358ead23741)
+- [Compare changes on GitHub](https://github.com/Arksine/moonraker/compare/c226e9c1e44d65ff6ea400b81e3cedba7f637976...fca0cf30279b7f93e56c9b0bb47f5c3ad979d9ad)
 
 ###### Impact
 
@@ -33,7 +33,7 @@ meta.homepage for moonraker is: https://github.com/Arksine/moonraker
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 0.8.0-unstable-2024-05-06 in filename of file in /nix/store/cg5mw6wsk4p4f28qqdbk6fcv58v3l07n-moonraker-0.8.0-unstable-2024-05-06
+- found 0.8.0-unstable-2024-05-15 in filename of file in /nix/store/10r53hq47xyn6cpsrh754s7si4z8d7ll-moonraker-0.8.0-unstable-2024-05-15
 
 ---
 
@@ -52,7 +52,7 @@ moonraker
 
 Either **download from Cachix**:
 ```
-nix-store -r /nix/store/cg5mw6wsk4p4f28qqdbk6fcv58v3l07n-moonraker-0.8.0-unstable-2024-05-06 \
+nix-store -r /nix/store/10r53hq47xyn6cpsrh754s7si4z8d7ll-moonraker-0.8.0-unstable-2024-05-15 \
   --option binary-caches 'https://cache.nixos.org/ https://nix-community.cachix.org/' \
   --option trusted-public-keys '
   nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=
@@ -64,16 +64,16 @@ For the Cachix download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A moonraker https://github.com/r-ryantm/nixpkgs/archive/fade4a34d006264286cf5c6416a6f87544448183.tar.gz
+nix-build -A moonraker https://github.com/r-ryantm/nixpkgs/archive/de2c846ba68b1ef0909fa22b8c7aa40bb8610a74.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/fade4a34d006264286cf5c6416a6f87544448183#moonraker
+nix build github:r-ryantm/nixpkgs/de2c846ba68b1ef0909fa22b8c7aa40bb8610a74#moonraker
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/cg5mw6wsk4p4f28qqdbk6fcv58v3l07n-moonraker-0.8.0-unstable-2024-05-06
-ls -la /nix/store/cg5mw6wsk4p4f28qqdbk6fcv58v3l07n-moonraker-0.8.0-unstable-2024-05-06/bin
+ls -la /nix/store/10r53hq47xyn6cpsrh754s7si4z8d7ll-moonraker-0.8.0-unstable-2024-05-15
+ls -la /nix/store/10r53hq47xyn6cpsrh754s7si4z8d7ll-moonraker-0.8.0-unstable-2024-05-15/bin
 ```
 ---
 
