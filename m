@@ -1,13 +1,13 @@
-From: "nat-418" <nat-418@users.noreply.github.com>
+From: "SaltyKitkat" <SaltyKitkat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tcl 8.7/tk8.7: init at a5
-Date: Thu, 04 Apr 2024 19:38:05 +0000
-Message-ID: <233229.closed.1712259485@nixpkgs.nixlore.dev>
-In-Reply-To: <233229@nixpkgs.nixlore.dev>
-References: <233229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] PythonPackages.randomgen: init at 1.23.1
+Date: Sat, 18 May 2024 11:18:33 +0000
+Message-ID: <233173.closed.1716031113@nixpkgs.nixlore.dev>
+In-Reply-To: <233173@nixpkgs.nixlore.dev>
+References: <233173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233229
-X-GitHub-Login: nat-418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233173
+X-GitHub-Login: SaltyKitkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
