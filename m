@@ -1,13 +1,13 @@
-From: "MinerSebas" <MinerSebas@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] stdenv: single make jobserver across multiple nix builds
-Date: Sun, 19 May 2024 22:46:51 +0000
-Message-ID: <143820.rc1606117154@nixpkgs.nixlore.dev>
-In-Reply-To: <143820@nixpkgs.nixlore.dev>
-References: <143820@nixpkgs.nixlore.dev>
+Date: Mon, 20 May 2024 11:38:04 +0000
+Message-ID: <143820.rc1606667598@nixpkgs.nixlore.dev>
+In-Reply-To: <143820.rc1606117154@nixpkgs.nixlore.dev>
+References: <143820@nixpkgs.nixlore.dev> <143820.rc1606117154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820#discussion_r1606117154
-X-GitHub-Login: MinerSebas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820#discussion_r1606667598
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,7 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +        jscall = derivation {
 
-Does this need to be abbreviated?
-Initially i read the js as javascript, which made no sense.
-Only in the context of this PR would i recognize this as standing for jobserver.
-For this reason i would recommend against the js abbreviation.
+I think it's an internal piece of code, most users will never encounter it, but I can rename it if you want.
