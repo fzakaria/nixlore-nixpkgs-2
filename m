@@ -1,19 +1,18 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] media-types: init at 10.1.0
-Date: Mon, 20 May 2024 22:26:51 +0000
-Message-ID: <203433.r2067141246@nixpkgs.nixlore.dev>
+Date: Tue, 21 May 2024 05:04:53 +0000
+Message-ID: <203433.c2121747656@nixpkgs.nixlore.dev>
 In-Reply-To: <203433@nixpkgs.nixlore.dev>
 References: <203433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203433#pullrequestreview-2067141246
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203433#issuecomment-2121747656
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Diff LGTM. Would prefer to see this as a configurable NixOS module though.
 
-Diff LGTM. Would prefer to see this as a configurable NixOS module though.
-
-Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>
+There was such an idea, but I didn’t try to implement it. And there were doubts that such PR could be merged to upstream.
+This PR has been hanging around for quite a long time. In addition, now it also requires minor adjustments.
