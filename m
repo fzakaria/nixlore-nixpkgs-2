@@ -1,13 +1,13 @@
-From: "MinerSebas" <MinerSebas@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] stdenv: single make jobserver across multiple nix builds
-Date: Mon, 20 May 2024 16:26:09 +0000
-Message-ID: <143820.rc1606992316@nixpkgs.nixlore.dev>
+Date: Tue, 21 May 2024 22:33:16 +0000
+Message-ID: <143820.rc1609019880@nixpkgs.nixlore.dev>
 In-Reply-To: <143820.rc1606117154@nixpkgs.nixlore.dev>
 References: <143820@nixpkgs.nixlore.dev> <143820.rc1606117154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820#discussion_r1606992316
-X-GitHub-Login: MinerSebas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820#discussion_r1609019880
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,5 +20,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +        jscall = derivation {
 
-A valid argument.
-As I don't work on the stdenv, I say treat this as a nitpick, unless someone else more involved also advocates for changing it.
+I added a comment, but I would rather avoid modifying the source code or modifying the attrnames as this will cause a mass rebuild and makes testing annoying for me.
+
+We can rename it in a next staging cycle if this is a real problem.
