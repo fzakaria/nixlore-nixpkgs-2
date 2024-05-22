@@ -1,27 +1,17 @@
-From: "JohnJohnstone" <JohnJohnstone@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rofi-blezz: init at unstable-2022-09-07
-Date: Sat, 18 May 2024 19:04:47 +0000
-Message-ID: <221729.rc1605883279@nixpkgs.nixlore.dev>
-In-Reply-To: <221729.rc1605761049@nixpkgs.nixlore.dev>
-References: <221729@nixpkgs.nixlore.dev> <221729.rc1605761049@nixpkgs.nixlore.dev>
+Date: Wed, 22 May 2024 14:29:49 +0000
+Message-ID: <221729.r2071440447@nixpkgs.nixlore.dev>
+In-Reply-To: <221729@nixpkgs.nixlore.dev>
+References: <221729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221729#discussion_r1605883279
-X-GitHub-Login: JohnJohnstone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221729#pullrequestreview-2071440447
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ro/rofi-blezz/package.nix b/pkgs/by-name/ro/rofi-blezz/package.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +    ./0001-Patch-plugindir-to-output.patch
-> +    ./0002-Patch-add-cairo.patch
-> +  ];
-> +
-> +  nativeBuildInputs = [
-> +    autoreconfHook
-> +    pkg-config
-> +    wrapGAppsHook3
+Approved.
 
-Yeah it is not required. Based my package on `rofi-top` that uses it. I have removed the wrapper and `rofi-blezz` works as expected.
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>
