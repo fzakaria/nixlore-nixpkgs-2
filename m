@@ -1,29 +1,15 @@
-From: "fzakaria" <fzakaria@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] musl: 1.2.3 -> 1.2.5
-Date: Wed, 22 May 2024 04:40:02 +0000
-Message-ID: <229439.c2123852519@nixpkgs.nixlore.dev>
+Date: Wed, 22 May 2024 08:13:23 +0000
+Message-ID: <229439.c2124149545@nixpkgs.nixlore.dev>
 In-Reply-To: <229439@nixpkgs.nixlore.dev>
 References: <229439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229439#issuecomment-2123852519
-X-GitHub-Login: fzakaria
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229439#issuecomment-2124149545
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alyssais I'll start a running list in this thread:
-
-### Trying to build openmpi
-
-* pkgs/os-specific/linux/libpsm2/default.nix does not build.
-   It uses `drand48_data` which is a non-standard libc extension in GLIBC.
-  ```
-  ptl_ips/ips_proto_recv.c:895:37: error: storage size of ‘drand48_data’ isn’t known
-  895 |                 struct drand48_data drand48_data;
-  ```
-
-### Trying to build libreoffice
-
-* pkgs/development/libraries/CoinMP/default.nix
-   It uses a reinterpreter_cast that causes failures as it's non compliant and musl disallows it.
+This isn't the place to collect a list of all packages that fail to build with musl.  We're specifically interested in packages that _do_ build with musl on current Nixpkgs, but fail with this PR applied.  What you have posted look like packages that are already failing with musl, which are irrelevant for the purpose of upgrading.
