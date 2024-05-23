@@ -1,15 +1,15 @@
-From: "ilovethensa" <ilovethensa@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Module Request: innernet (open-source, Rust, tailscale-alternative)
-Date: Fri, 17 May 2024 08:13:48 +0000
-Message-ID: <118005.c2116996289@nixpkgs.nixlore.dev>
-In-Reply-To: <118005@nixpkgs.nixlore.dev>
-References: <118005@nixpkgs.nixlore.dev>
+Subject: Re: Switch anthy to maintained fork
+Date: Thu, 23 May 2024 20:25:58 +0000
+Message-ID: <117562.c2127961782@nixpkgs.nixlore.dev>
+In-Reply-To: <117562@nixpkgs.nixlore.dev>
+References: <117562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118005#issuecomment-2116996289
-X-GitHub-Login: ilovethensa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117562#issuecomment-2127961782
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-any updates on this?
+Still needing this or not?
