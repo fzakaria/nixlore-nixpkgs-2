@@ -1,15 +1,17 @@
-From: "SaltyKitkat" <SaltyKitkat@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] PythonPackages.lbmpy: init at 1.2
-Date: Sat, 18 May 2024 11:18:38 +0000
-Message-ID: <233166.closed.1716031118@nixpkgs.nixlore.dev>
-In-Reply-To: <233166@nixpkgs.nixlore.dev>
-References: <233166@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/installation-cd-base:_include_edition_to_?= =?utf-8?q?distinguish_different_=E2=80=A6?=
+Date: Thu, 23 May 2024 18:05:24 +0000
+Message-ID: <233236.c2127756008@nixpkgs.nixlore.dev>
+In-Reply-To: <233236@nixpkgs.nixlore.dev>
+References: <233236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233166
-X-GitHub-Login: SaltyKitkat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233236#issuecomment-2127756008
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Can we merge this now that we branched off?
+
+@vcunat @K900
