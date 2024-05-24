@@ -1,27 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "bothandeach" <bothandeach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv: Fix overriding + `overrideAttrs`
-Date: Wed, 19 Jul 2023 19:59:47 +0000
-Message-ID: <134463.rc1268609895@nixpkgs.nixlore.dev>
-In-Reply-To: <134463.rc1267514085@nixpkgs.nixlore.dev>
-References: <134463@nixpkgs.nixlore.dev> <134463.rc1267514085@nixpkgs.nixlore.dev>
+Subject: Re: Thunderbird cannot install any extension
+Date: Fri, 24 May 2024 16:38:19 +0000
+Message-ID: <134433.c2129967405@nixpkgs.nixlore.dev>
+In-Reply-To: <134433@nixpkgs.nixlore.dev>
+References: <134433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134463#discussion_r1268609895
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/134433#issuecomment-2129967405
+X-GitHub-Login: bothandeach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/adapters.nix b/pkgs/stdenv/adapters.nix
-> @@ -31,52 +55,52 @@ rec {
-> [...]
-> +      } // lib.optionalAttrs (!(args.dontAddStaticConfigureFlags or false)) {
->          configureFlags = (args.configureFlags or []) ++ [
->              "--disable-shared" # brrr...
->            ];
-> -      });
-> -    };
-> +      }));
-> +    } // lib.optionalAttrs (stdenv0.hostPlatform.libc == "libc") {
-
-https://github.com/NixOS/nixpkgs/pull/244403
+Cannot, have never been able to add those tempting add-ons.  Thunderbird says 'this add-on will have access to , etc.  but clicking never does anything
