@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "meditans" <meditans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: NVIDIA Proprietary driver missing nvidia-bug-report.sh script
-Date: Tue, 14 May 2024 20:16:36 +0000
-Message-ID: <167180.c2111067765@nixpkgs.nixlore.dev>
+Date: Fri, 24 May 2024 10:11:20 +0000
+Message-ID: <167180.c2129163827@nixpkgs.nixlore.dev>
 In-Reply-To: <167180@nixpkgs.nixlore.dev>
 References: <167180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167180#issuecomment-2111067765
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167180#issuecomment-2129163827
+X-GitHub-Login: meditans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/kernel-panic-system-freezes-no-bsod/45424/4
+As an owner of a 3090 card that crashes sometimes, this utility would be very helpful to have. In the meantime, I suggest people encountering this issue to find a copy of the script and issuing the commands in there one by one. This is unfortunately not as useful when interacting on the nvidia forum though. @NixOS/cuda-maintainers
