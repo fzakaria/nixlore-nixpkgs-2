@@ -1,16 +1,15 @@
-From: "theduke" <theduke@users.noreply.github.com>
+From: "miallo" <miallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos:nixos-rebuild: allow switching to a specific generation number
-Date: Wed, 28 Feb 2024 12:14:17 +0000
-Message-ID: <105910.c1968856805@nixpkgs.nixlore.dev>
+Date: Fri, 24 May 2024 10:07:49 +0000
+Message-ID: <105910.c2129153586@nixpkgs.nixlore.dev>
 In-Reply-To: <105910@nixpkgs.nixlore.dev>
 References: <105910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105910#issuecomment-1968856805
-X-GitHub-Login: theduke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105910#issuecomment-2129153586
+X-GitHub-Login: miallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any hopes for pushing this forward?
-Would be great to have this available.
+I rebased it and fixed the merge conflicts. Also added a tiny improvement to the test so that it is checked if a new genertion is built, or if it is just a simple switch
