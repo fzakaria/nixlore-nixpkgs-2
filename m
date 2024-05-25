@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zsh-syntax-highlighting: 0.7.1 -> 0.8.0
-Date: Wed, 10 Apr 2024 17:41:50 +0000
-Message-ID: <250009.merged.1712770910@nixpkgs.nixlore.dev>
-In-Reply-To: <250009@nixpkgs.nixlore.dev>
-References: <250009@nixpkgs.nixlore.dev>
+Subject: Re: systemd initrd decryption prompt times out after 90 seconds
+Date: Sat, 25 May 2024 02:06:34 +0000
+Message-ID: <250003.c2130664004@nixpkgs.nixlore.dev>
+In-Reply-To: <250003@nixpkgs.nixlore.dev>
+References: <250003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250009
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250003#issuecomment-2130664004
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 877d8a1383a3a63311a60ce7e1c54c5a9b97902e.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/unlocking-multiple-luks-devices-with-same-passphrase/45856/4
