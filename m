@@ -1,30 +1,21 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "ShawkMusic" <ShawkMusic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/{consul-template,vault-agent}: init
-Date: Sat, 04 May 2024 20:32:31 +0000
-Message-ID: <216230.rc1590127248@nixpkgs.nixlore.dev>
-In-Reply-To: <216230.rc1105534322@nixpkgs.nixlore.dev>
-References: <216230@nixpkgs.nixlore.dev> <216230.rc1105534322@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Muse Sounds Manager
+Date: Sat, 25 May 2024 07:58:45 +0000
+Message-ID: <216432.c2131108555@nixpkgs.nixlore.dev>
+In-Reply-To: <216432@nixpkgs.nixlore.dev>
+References: <216432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216230#discussion_r1590127248
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216432#issuecomment-2131108555
+X-GitHub-Login: ShawkMusic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
-> @@ -356,6 +356,7 @@ in
->        rstudio-server = 324;
->        localtimed = 325;
->        automatic-timezoned = 326;
-> +      vault-agent = 327;
-
-> What is "dynamic assignment (distinct from DynamicUser!)"?
+> A solution I found to use an archived version of the app from arhive.org, this is kind of a hack but works for now.
 > 
-> If you mean just declaring a `users.users.*` without specifying an ID, and letting NixOS create a user with arbitray ID
+> I wrote a flake which packages Muse Sounds Manager based on the rpm package. You can find it here. Testing is greatly appreciated. If this turns out to work, I may also PR this into nixpkgs:
+> 
+> https://github.com/thilobillerbeck/muse-sounds-manager-nix
 
-Yes, exactly that.
-
-Not sure what to tell you @nh2, but this is policy in nixpkgs.
-
-IIRC this is only really mentioned in https://github.com/NixOS/nixpkgs/blob/a1fd087b05f9061cb75d8e912d9cc879bb24ee2b/nixos/modules/misc/ids.nix#L1-L10 and has no dedicated manual section or anything.
+How do I install this on my system? I'm new to NixOS and don't entirely understand what a flake is or how to use it
