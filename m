@@ -1,17 +1,15 @@
-From: "dvtkrlbs" <dvtkrlbs@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] swift: 5.8 -> 5.9.2
-Date: Sun, 26 May 2024 10:51:06 +0000
-Message-ID: <256956.c2132175000@nixpkgs.nixlore.dev>
-In-Reply-To: <256956@nixpkgs.nixlore.dev>
-References: <256956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Enable cross-compilation between both Darwin platforms
+Date: Mon, 27 May 2024 20:08:54 +0000
+Message-ID: <256590.c2134002622@nixpkgs.nixlore.dev>
+In-Reply-To: <256590@nixpkgs.nixlore.dev>
+References: <256590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256956#issuecomment-2132175000
-X-GitHub-Login: dvtkrlbs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256590#issuecomment-2134002622
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mattpolzin you fix seems to work on arm64 as well. I am now trying to tackle the missing cryptokit issue. Also is there way to reuse the cache when changing the nix file. Waiting for rebuilds everytime on my m1 is annoying
-
-[EDIT] looking further it feels like we also need to package CryptoKit. just to be sure i will try a linux build as well. if this issue doesnt happen on linux it might be about the apple sdk
+I’ll have an updated branch sometime this week. I created a prerequisite and related PRs branch for tracking fixes. I was hoping to have the branch tomorrow, but then I found the libiconv issue that is going to cause me to rebuild almost everything again for my tests.
