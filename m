@@ -1,17 +1,24 @@
-From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] mozc: init at unstable-2024-02-09, fcitx5-mozc: 2.26.4220.102 -> unstable-2024-02-09
-Date: Fri, 24 May 2024 12:12:49 +0000
-Message-ID: <251706.c2129386033@nixpkgs.nixlore.dev>
-In-Reply-To: <251706@nixpkgs.nixlore.dev>
-References: <251706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix multiple issues with lldb 15-17
+Date: Mon, 27 May 2024 21:00:19 +0000
+Message-ID: <252015.c2134042870@nixpkgs.nixlore.dev>
+In-Reply-To: <252015@nixpkgs.nixlore.dev>
+References: <252015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251706#issuecomment-2129386033
-X-GitHub-Login: pineapplehunter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252015#issuecomment-2134042870
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, I don't know if this helps, but I tried implementing ibus mozc-ut with separate dictionary derivations #314248.
-I don't plan to merge the draft now, and is more of a proof of concept.
-I have been helping with updating `ibus-engines.mozc` and I think this may make it simpler to implement both ibus and fcitx5 versions of mozc when there's an update on a dictionary.
+Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-23.11
+git worktree add -d .worktree/backport-252015-to-release-23.11 origin/release-23.11
+cd .worktree/backport-252015-to-release-23.11
+git switch --create backport-252015-to-release-23.11
+git cherry-pick -x 21269ffbf6b6eb0385ad2829e5421e1bfd0ad9e1 3c049266e7ae0110e49d9cd7a618b0dc82f9845e
+```
