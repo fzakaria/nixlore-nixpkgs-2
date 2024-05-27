@@ -1,33 +1,20 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "lhmouse" <lhmouse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: mingw cross-compiler is broken when invoked outside of nix
-Date: Sun, 26 May 2024 20:40:47 +0000
-Message-ID: <144126.c2132389758@nixpkgs.nixlore.dev>
+Date: Mon, 27 May 2024 01:47:47 +0000
+Message-ID: <144126.c2132504667@nixpkgs.nixlore.dev>
 In-Reply-To: <144126@nixpkgs.nixlore.dev>
 References: <144126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144126#issuecomment-2132389758
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144126#issuecomment-2132504667
+X-GitHub-Login: lhmouse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`-lmcfgthread` gets added by `gcc`'s own upstream driver the this threading model is selected at ./configure time with:
+@W1M0R 
+> There is also this, but I'm not sure what to make of it: https://www.scitepress.org/Papers/2021/102379/102379.pdf
 
-```
-gcc/config/mingw/mingw32.h-#if TARGET_USING_MCFGTHREAD
-gcc/config/mingw/mingw32.h:#define MCFGTHREAD_SPEC  " -lmcfgthread -lkernel32 -lntdll "
-gcc/config/mingw/mingw32.h-#else
-gcc/config/mingw/mingw32.h-#define MCFGTHREAD_SPEC  ""
-gcc/config/mingw/mingw32.h-#endif
-```
+I have been aware of it. The article is outdated. Since the 2022 refactor, binary files are distributed as GitHub Releases and are not committed to the repo.
 
-`nixpkgs` piece that enables it is hidden in `pkgs/development/compilers/gcc/common/configure-flags.nix`:
-
-```
-      "--enable-threads=${if targetPlatform.isUnix then "posix"
-                          else if targetPlatform.isWindows then (threadsCross.model or "win32")
-                          else "single"}"
-```
-
-You might want to try `win32` or `single` threading model instead to avoid extra library dependency.
+A threading library may be required even when there appears to be no multithreading stuff. For example, initialization of local `static` objects with a constructor has to be thread-safe.
