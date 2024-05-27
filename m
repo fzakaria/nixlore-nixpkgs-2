@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "rrbutani" <rrbutani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imposm: init at 0.11.1-unstable-2022-08-23
-Date: Sat, 04 May 2024 19:05:20 +0000
-Message-ID: <254023.closed.1714849520@nixpkgs.nixlore.dev>
-In-Reply-To: <254023@nixpkgs.nixlore.dev>
-References: <254023@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: llvmPackages deduplication
+Date: Mon, 27 May 2024 20:39:45 +0000
+Message-ID: <253671.c2134027368@nixpkgs.nixlore.dev>
+In-Reply-To: <253671@nixpkgs.nixlore.dev>
+References: <253671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254023
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253671#issuecomment-2134027368
+X-GitHub-Login: rrbutani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+See: #299807, #303479, #303449, #303448, #303447, #303438.
