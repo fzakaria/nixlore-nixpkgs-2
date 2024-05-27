@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "2403772980ygy" <2403772980ygy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pythonPackages.uranium name squatted by Ultimakers Uranium package
-Date: Sun, 21 Apr 2024 10:52:39 +0000
-Message-ID: <94498.closed.1713696759@nixpkgs.nixlore.dev>
-In-Reply-To: <94498@nixpkgs.nixlore.dev>
-References: <94498@nixpkgs.nixlore.dev>
+Subject: Re: Package Meshroom
+Date: Mon, 27 May 2024 02:10:49 +0000
+Message-ID: <94127.c2132522028@nixpkgs.nixlore.dev>
+In-Reply-To: <94127@nixpkgs.nixlore.dev>
+References: <94127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94498
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94127#issuecomment-2132522028
+X-GitHub-Login: 2403772980ygy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Maybe we should have this as a overlay first.
