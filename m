@@ -1,28 +1,15 @@
-From: "KyleSanderson" <KyleSanderson@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: k3s: data corruption on ordinary system shutdown
-Date: Thu, 16 May 2024 08:39:01 +0000
-Message-ID: <255783.c2114508450@nixpkgs.nixlore.dev>
-In-Reply-To: <255783@nixpkgs.nixlore.dev>
-References: <255783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catppuccin-sddm: init at unstable-2023-08-08
+Date: Tue, 28 May 2024 08:00:48 +0000
+Message-ID: <255808.c2134581681@nixpkgs.nixlore.dev>
+In-Reply-To: <255808@nixpkgs.nixlore.dev>
+References: <255808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255783#issuecomment-2114508450
-X-GitHub-Login: KyleSanderson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255808#issuecomment-2134581681
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I have not experienced data corruption on node shutdown so far, but it's true that node shutdown isn't flawless. If you want to make sure that all containers on a node are terminated **properly** (if possible) before the node shuts down, you should use the [graceful node shutdown](https://kubernetes.io/docs/concepts/cluster-administration/node-shutdown/#graceful-node-shutdown) feature, as mentioned by @euank. I use it for all nodes and am very satisfied. You could do this by configuring the kubelet accordingly, something along the lines (not tested)
-> 
-> ```nix
-> services.k3s.extraFlags = toString [
->   "--kubelet-arg="shutdownGracePeriod=30s"
->   "--kubelet-arg="shutdownGracePeriodCriticalPods=10s"
-> ];
-> ```
-> 
-> The killall script isn't so graceful and will just send `SIGKILL` to all containerd processes that were spawned by k3s. This should also happen at some point during shutdown, so I'm not sure that the killall script will fix whatever causes your corruption.
-> 
-> There is also an [issue](https://github.com/rancher/local-path-provisioner/issues/179) with [local path provisioner v0.0.26](https://github.com/rancher/local-path-provisioner/releases/tag/v0.0.26), which is used by default by the latest k3s release, that lets it ignore shutdown requests. The underlying [issue](https://github.com/kubernetes-sigs/sig-storage-lib-external-provisioner/issues/155) originates from the sig-storage-lib-external-provisioner dependency and is there already fixed on master (by [#159](https://github.com/kubernetes-sigs/sig-storage-lib-external-provisioner/pull/159)). However, there is no release including the fix and it was also not backported so far, although there is a corresponding [issue](https://github.com/kubernetes-sigs/sig-storage-lib-external-provisioner/pull/162). The whole thing affected me in the sense that systemd run into a timeout when shutting down the local-path-provisioner pod, I haven't noticed it to cause any data corruption. Anyway, if this also is an issue for you, I'm happy to provide a patch that let's you build a fixed local-path-provisioner container image.
-
-When the application is killed, the underlying data is sync'd to disk. When you hard remove the disks (like what's happening here with DM/FUSE and similar), before the application is killed, it causes additional problems. The kill-all script isn't great, but provided it at least ends the application, some sort of state can be managed.
+This can be closed since catppuccin-sddm has been merged.
