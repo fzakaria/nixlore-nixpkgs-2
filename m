@@ -1,15 +1,21 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "AndrewKvalheim" <AndrewKvalheim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Enable cross-compilation between both Darwin platforms
-Date: Mon, 27 May 2024 20:08:54 +0000
-Message-ID: <256590.c2134002622@nixpkgs.nixlore.dev>
-In-Reply-To: <256590@nixpkgs.nixlore.dev>
-References: <256590@nixpkgs.nixlore.dev>
+Subject: Re: gnomeExtensions.pop-shell can't pick "Active Hint Color"
+Date: Wed, 29 May 2024 18:44:51 +0000
+Message-ID: <256889.c2138048330@nixpkgs.nixlore.dev>
+In-Reply-To: <256889@nixpkgs.nixlore.dev>
+References: <256889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256590#issuecomment-2134002622
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256889#issuecomment-2138048330
+X-GitHub-Login: AndrewKvalheim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’ll have an updated branch sometime this week. I created a prerequisite and related PRs branch for tracking fixes. I was hoping to have the branch tomorrow, but then I found the libiconv issue that is going to cause me to rebuild almost everything again for my tests.
+As a workaround, this can be [configured](https://nix-community.github.io/home-manager/options.xhtml#opt-dconf.settings) with:
+
+```nix
+dconf.settings."org/gnome/shell/extensions/pop-shell" = {
+  hint-color-rgba = "rgba(126, 186, 228, 1)";
+};
+```
