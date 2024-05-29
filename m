@@ -1,15 +1,15 @@
-From: "stefandango" <stefandango@users.noreply.github.com>
+From: "Nebucatnetzer" <Nebucatnetzer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to use the GitHub Copilot plugin in Rider
-Date: Sun, 26 May 2024 10:51:06 +0000
-Message-ID: <223399.c2132174999@nixpkgs.nixlore.dev>
-In-Reply-To: <223399@nixpkgs.nixlore.dev>
-References: <223399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] burpsuite: 2023.1.2 -> 2023.2.4
+Date: Wed, 29 May 2024 09:52:12 +0000
+Message-ID: <223260.c2137009767@nixpkgs.nixlore.dev>
+In-Reply-To: <223260@nixpkgs.nixlore.dev>
+References: <223260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223399#issuecomment-2132174999
-X-GitHub-Login: stefandango
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223260#issuecomment-2137009767
+X-GitHub-Login: Nebucatnetzer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure if something else changed. But after moving to unstable at installing nodejs_22 i can now use copilot in rider.
+I was able to fix the crashes the following options for a devshell: https://github.com/NixOS/nixpkgs/issues/12472#issuecomment-2137006186
