@@ -1,17 +1,18 @@
-From: "aaronmondal" <aaronmondal@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: mojo
-Date: Fri, 24 May 2024 06:18:32 +0000
-Message-ID: <257274.c2128637737@nixpkgs.nixlore.dev>
-In-Reply-To: <257274@nixpkgs.nixlore.dev>
-References: <257274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [exploratory] Module system `types.record`, `types.fix`
+Date: Thu, 30 May 2024 17:04:22 +0000
+Message-ID: <257511.rc1621107616@nixpkgs.nixlore.dev>
+In-Reply-To: <257511.patch.c76510919e37@nixpkgs.nixlore.dev>
+References: <257511@nixpkgs.nixlore.dev> <257511.patch.c76510919e37@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257274#issuecomment-2128637737
-X-GitHub-Login: aaronmondal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257511#discussion_r1621107616
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We now have an experimental mojo package, wrapped with a custom C++ toolchain and Bazel compatibility in `rules_mojo`:
+> diff --git a/lib/types/fix.nix b/lib/types/fix.nix
 
-- https://github.com/TraceMachina/rules_mojo
+I feel like `fix` is rather useless in a world where we still have (more capable) `submodule`s to handle this aspect.
+We could first, or only, make `record` useful on its own, for data modeling use cases, whereas `submodule` (or usually just `evalModules`) can continue to fill a more programming-like role.
