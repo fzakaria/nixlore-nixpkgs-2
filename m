@@ -1,15 +1,17 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Passbolt
-Date: Tue, 16 Apr 2024 08:08:49 +0000
-Message-ID: <227484.c2058492717@nixpkgs.nixlore.dev>
-In-Reply-To: <227484@nixpkgs.nixlore.dev>
-References: <227484@nixpkgs.nixlore.dev>
+Subject: Re: simpler, saner cross-compilation
+Date: Fri, 31 May 2024 20:11:05 +0000
+Message-ID: <227327.c2142915391@nixpkgs.nixlore.dev>
+In-Reply-To: <227327@nixpkgs.nixlore.dev>
+References: <227327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227484#issuecomment-2058492717
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227327#issuecomment-2142915391
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also added https://github.com/NixOS/nixpkgs/pull/304480 for go-passbolt-cli, if someone wants to test.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/is-this-the-current-state-of-things/45944/13
