@@ -2,14 +2,14 @@ From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.svgelements: init at 1.9.5
 Date: Fri, 31 May 2024 12:22:19 +0000
-Message-ID: <245569.c2141964831@nixpkgs.nixlore.dev>
+Message-ID: <245569.closed.1717158139@nixpkgs.nixlore.dev>
 In-Reply-To: <245569@nixpkgs.nixlore.dev>
 References: <245569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245569#issuecomment-2141964831
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245569
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done in #256101.
+Closed without merging.
