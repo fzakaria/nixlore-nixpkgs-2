@@ -1,13 +1,13 @@
-From: "ctheune" <ctheune@users.noreply.github.com>
+From: "Naxdy" <Naxdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Are we doing something weird with XFS and overlay/remounts?
-Date: Wed, 24 Apr 2024 11:17:21 +0000
-Message-ID: <142394.closed.1713957441@nixpkgs.nixlore.dev>
-In-Reply-To: <142394@nixpkgs.nixlore.dev>
-References: <142394@nixpkgs.nixlore.dev>
+Subject: Re: [discussion] VSCodium Release Number
+Date: Fri, 31 May 2024 07:54:45 +0000
+Message-ID: <142361.closed.1717142085@nixpkgs.nixlore.dev>
+In-Reply-To: <142361@nixpkgs.nixlore.dev>
+References: <142361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142394
-X-GitHub-Login: ctheune
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142361
+X-GitHub-Login: Naxdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
