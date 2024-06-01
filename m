@@ -1,15 +1,15 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: espanso missing setxkbmap as a runtime depdency
-Date: Wed, 01 May 2024 20:33:21 +0000
-Message-ID: <171848.closed.1714595601@nixpkgs.nixlore.dev>
-In-Reply-To: <171848@nixpkgs.nixlore.dev>
-References: <171848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/prosody: support mod_http_file_share
+Date: Sat, 01 Jun 2024 13:06:12 +0000
+Message-ID: <171855.c2143443194@nixpkgs.nixlore.dev>
+In-Reply-To: <171855@nixpkgs.nixlore.dev>
+References: <171855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171848
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171855#issuecomment-2143443194
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+PING
