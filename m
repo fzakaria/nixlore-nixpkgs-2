@@ -1,15 +1,27 @@
-From: "aqrln" <aqrln@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.protoc-gen-ts: init at 2.9.1
-Date: Fri, 17 May 2024 10:21:58 +0000
-Message-ID: <256170.c2117244425@nixpkgs.nixlore.dev>
-In-Reply-To: <256170@nixpkgs.nixlore.dev>
-References: <256170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alice-vision: init at 3.0.0, add 3.1.0
+Date: Sat, 01 Jun 2024 02:26:52 +0000
+Message-ID: <256115.rc1623097230@nixpkgs.nixlore.dev>
+In-Reply-To: <256115.rc1332244603@nixpkgs.nixlore.dev>
+References: <256115@nixpkgs.nixlore.dev> <256115.rc1332244603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256170#issuecomment-2117244425
-X-GitHub-Login: aqrln
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256115#discussion_r1623097230
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry I couldn't help with this more. I'm struggling to migrate a package I maintain myself.
+> diff --git a/pkgs/development/libraries/alice-vision/3.0.0.nix b/pkgs/development/libraries/alice-vision/3.0.0.nix
+> @@ -0,0 +1,225 @@
+> [...]
+> +  '';
+> +
+> +  # Disable warning causing compile error on certain Clang versions
+> +  CXXFLAGS = lib.optionalString stdenv.cc.isClang "-Wno-c++11-narrowing";
+> +
+> +  cmakeFlags =
+> +    let
+> +      cmakeOption = name: enabled: "-D${name}:BOOL=" + (if enabled then "ON" else "OFF");
+
+Not on my part.
