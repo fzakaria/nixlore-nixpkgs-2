@@ -1,24 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_17: init
-Date: Mon, 27 May 2024 20:22:46 +0000
-Message-ID: <258614.c2134013917@nixpkgs.nixlore.dev>
-In-Reply-To: <258614@nixpkgs.nixlore.dev>
-References: <258614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] auto-cpufreq: 1.9.9 -> 2.2.0
+Date: Sat, 01 Jun 2024 04:12:15 +0000
+Message-ID: <258684.c2143279275@nixpkgs.nixlore.dev>
+In-Reply-To: <258684@nixpkgs.nixlore.dev>
+References: <258684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258614#issuecomment-2134013917
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258684#issuecomment-2143279275
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-23.11
-git worktree add -d .worktree/backport-258614-to-release-23.11 origin/release-23.11
-cd .worktree/backport-258614-to-release-23.11
-git switch --create backport-258614-to-release-23.11
-git cherry-pick -x d6d5c8a14e326588aca3b86dafc9aa7c6c26c09a
-```
+Closed per #315383
