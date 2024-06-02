@@ -2,14 +2,14 @@ From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: bcachefs installation media seems broken
 Date: Sun, 02 Jun 2024 15:49:10 +0000
-Message-ID: <243080.c2143908788@nixpkgs.nixlore.dev>
+Message-ID: <243080.reopened.1717343350@nixpkgs.nixlore.dev>
 In-Reply-To: <243080@nixpkgs.nixlore.dev>
 References: <243080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243080#issuecomment-2143908788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243080
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed by mistake.
+Reopened.
