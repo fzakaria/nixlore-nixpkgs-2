@@ -1,24 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] maestral: enable darwin support
-Date: Wed, 01 May 2024 15:19:37 +0000
-Message-ID: <235871.rc1586415346@nixpkgs.nixlore.dev>
-In-Reply-To: <235871.rc1586409370@nixpkgs.nixlore.dev>
-References: <235871@nixpkgs.nixlore.dev> <235871.rc1586409370@nixpkgs.nixlore.dev>
+Subject: Re: Missing `tail`/`head`/`awk` when calling `mount.bcachefs`
+Date: Sun, 02 Jun 2024 16:03:02 +0000
+Message-ID: <235877.c2143912929@nixpkgs.nixlore.dev>
+In-Reply-To: <235877@nixpkgs.nixlore.dev>
+References: <235877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235871#discussion_r1586415346
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235877#issuecomment-2143912929
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/maestral/default.nix b/pkgs/development/python-modules/maestral/default.nix
-> @@ -90,6 +97,19 @@ buildPythonPackage rec {
->      "test_locking_multiprocess"
->      # OSError: [Errno 95] Operation not supported
->      "test_move_preserves_xattrs"
-> +  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
-> +    # maetral daemon does not start but worked in real environment
-> +    "test_catching_non_ignored_events"
-
-Ahhh, I'll fix it next time. Thanks.
+Not an issue anymore on the latest bcachefs-tools, I believe, feel free to reopen if this has not been fixed for you yet.
