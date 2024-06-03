@@ -1,15 +1,15 @@
-From: "rrbutani" <rrbutani@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: llvmPackages deduplication
-Date: Mon, 27 May 2024 20:39:45 +0000
-Message-ID: <253671.closed.1716842385@nixpkgs.nixlore.dev>
-In-Reply-To: <253671@nixpkgs.nixlore.dev>
-References: <253671@nixpkgs.nixlore.dev>
+Subject: Re: inactive maintainer: mbe
+Date: Mon, 03 Jun 2024 08:55:11 +0000
+Message-ID: <253761.c2144652015@nixpkgs.nixlore.dev>
+In-Reply-To: <253761@nixpkgs.nixlore.dev>
+References: <253761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253671
-X-GitHub-Login: rrbutani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253761#issuecomment-2144652015
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Seems they no longer are marked as maintainer of either, nor any other package, hence closing.
