@@ -1,15 +1,15 @@
-From: "Gerg-L" <Gerg-L@users.noreply.github.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notesnook: 2.6.1 -> 3.0.6
-Date: Sun, 26 May 2024 12:59:45 +0000
-Message-ID: <260523.closed.1716728385@nixpkgs.nixlore.dev>
-In-Reply-To: <260523@nixpkgs.nixlore.dev>
-References: <260523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] macvim: 8.2.3455 -> 178
+Date: Tue, 04 Jun 2024 03:57:25 +0000
+Message-ID: <260094.c2146538600@nixpkgs.nixlore.dev>
+In-Reply-To: <260094@nixpkgs.nixlore.dev>
+References: <260094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260523
-X-GitHub-Login: Gerg-L
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260094#issuecomment-2146538600
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Rebased to fix merge conflict. I also removed the hardcoding of `python311` in the process.
