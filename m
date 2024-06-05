@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "brianmay" <brianmay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Failing to start xdg-desktop-portal-gnome after logging on Gnome
-Date: Tue, 04 Jun 2024 16:46:49 +0000
-Message-ID: <206630.c2147980578@nixpkgs.nixlore.dev>
+Date: Wed, 05 Jun 2024 23:12:16 +0000
+Message-ID: <206630.c2151107718@nixpkgs.nixlore.dev>
 In-Reply-To: <206630@nixpkgs.nixlore.dev>
 References: <206630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206630#issuecomment-2147980578
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206630#issuecomment-2151107718
+X-GitHub-Login: brianmay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+As of more recent nixos this is no longer an issue for me, and I no longer need to mask xdg-desktop-portal-gnome.
 
-https://discourse.nixos.org/t/nextcloud-client-does-not-auto-start-in-gnome3/46492/7
+Curiously, on my box where I use sway, the xdg-desktop-portal-gnome service doesn't start until I manually start it, but even then it isn't causing any notable problems with applications such as Firefox,
