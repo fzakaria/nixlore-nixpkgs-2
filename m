@@ -1,21 +1,15 @@
-From: "hannut" <hannut@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: canon-cups-ufr2 can't find rastertoufr2
-Date: Sun, 10 Mar 2024 21:37:57 +0000
-Message-ID: <174630.c1987370549@nixpkgs.nixlore.dev>
-In-Reply-To: <174630@nixpkgs.nixlore.dev>
-References: <174630@nixpkgs.nixlore.dev>
+Subject: Re: Meli with broken GPG support
+Date: Wed, 05 Jun 2024 14:22:47 +0000
+Message-ID: <174767.closed.1717597367@nixpkgs.nixlore.dev>
+In-Reply-To: <174767@nixpkgs.nixlore.dev>
+References: <174767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/174630#issuecomment-1987370549
-X-GitHub-Login: hannut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/174767
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-canon-cups-ufr2 needs also the gutenprintBin driver. When both are installed it just works ™️ 
-
-`  services.printing.drivers = [
-    pkgs.gutenprintBin
-    pkgs.canon-cups-ufr2
-  ];
-`
+Closed.
