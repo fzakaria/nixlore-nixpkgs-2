@@ -1,15 +1,17 @@
-From: "I-Want-ToBelieve" <I-Want-ToBelieve@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Collision between multiple packages' LICENSE file
-Date: Wed, 05 Jun 2024 11:25:23 +0000
-Message-ID: <254265.c2149591343@nixpkgs.nixlore.dev>
-In-Reply-To: <254265@nixpkgs.nixlore.dev>
-References: <254265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fetchgit: shallow clone for submodules
+Date: Wed, 05 Jun 2024 11:32:05 +0000
+Message-ID: <254172.c2149604220@nixpkgs.nixlore.dev>
+In-Reply-To: <254172@nixpkgs.nixlore.dev>
+References: <254172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254265#issuecomment-2149591343
-X-GitHub-Login: I-Want-ToBelieve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254172#issuecomment-2149604220
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-localsend is also affected.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/cant-build-solvespace-from-scratch-fetching-git-source-fails/46536/5
