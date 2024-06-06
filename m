@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fetchgit fails on a repository that can be cloned with git
-Date: Wed, 05 Jun 2024 07:57:34 +0000
-Message-ID: <115145.c2149134446@nixpkgs.nixlore.dev>
-In-Reply-To: <115145@nixpkgs.nixlore.dev>
-References: <115145@nixpkgs.nixlore.dev>
+Subject: Re: package request: rkhunter
+Date: Thu, 06 Jun 2024 11:33:39 +0000
+Message-ID: <115110.c2152140691@nixpkgs.nixlore.dev>
+In-Reply-To: <115110@nixpkgs.nixlore.dev>
+References: <115110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115145#issuecomment-2149134446
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115110#issuecomment-2152140691
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/cant-build-solvespace-from-scratch-fetching-git-source-fails/46536/2
+Some work has been done https://github.com/NixOS/nixpkgs/pull/289850
