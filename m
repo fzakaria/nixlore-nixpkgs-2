@@ -1,20 +1,17 @@
-From: "bam80" <bam80@users.noreply.github.com>
+From: "rob-mur" <rob-mur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/installer: enable sshd by default
-Date: Sat, 20 Apr 2024 20:10:52 +0000
-Message-ID: <96991.c2067770793@nixpkgs.nixlore.dev>
-In-Reply-To: <96991@nixpkgs.nixlore.dev>
-References: <96991@nixpkgs.nixlore.dev>
+Subject: Re: Teamviewer never connects to its servers
+Date: Thu, 06 Jun 2024 16:54:15 +0000
+Message-ID: <96633.c2152986146@nixpkgs.nixlore.dev>
+In-Reply-To: <96633@nixpkgs.nixlore.dev>
+References: <96633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96991#issuecomment-2067770793
-X-GitHub-Login: bam80
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96633#issuecomment-2152986146
+X-GitHub-Login: rob-mur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It makes it easy however to add ssh keys to the
-installation image (usb stick, sd-card on arm boards) by simply mounting
-it and adding a keys to /root/.ssh/authorized_keys.
+Getting this same bug in 15.49.2 - could anyone please see if they have the same issue?
 
-To clarify - is this only works for SD images, so it won't work for Minimal .ISO image written on SD card?
-What are the steps then to use that for x86_64 where only .ISO installation images are available?
+No error messages in the teamviewerd service or journalctl.
