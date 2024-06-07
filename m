@@ -1,19 +1,26 @@
-From: "toxx1220" <toxx1220@users.noreply.github.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: psst: displays a blank screen on KDE Wayland
-Date: Fri, 17 May 2024 22:33:42 +0000
-Message-ID: <220297.c2118454532@nixpkgs.nixlore.dev>
-In-Reply-To: <220297@nixpkgs.nixlore.dev>
-References: <220297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs: fix cross compilation for armv7l
+Date: Fri, 07 Jun 2024 14:48:02 +0000
+Message-ID: <220204.rc1631333690@nixpkgs.nixlore.dev>
+In-Reply-To: <220204@nixpkgs.nixlore.dev>
+References: <220204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220297#issuecomment-2118454532
-X-GitHub-Login: toxx1220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220204#discussion_r1631333690
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same issue here. Plasma6 with Wayland
-`(psst-gui:12137): Gtk-CRITICAL **: 00:26:51.284: gtk_window_set_default_size: assertion 'width >= -1' failed`
-![image](https://github.com/NixOS/nixpkgs/assets/72546914/289682e7-c1c9-4103-b697-b4a1a80d3313)
-![image](https://github.com/NixOS/nixpkgs/assets/72546914/e773b95a-fa67-4238-add8-a22e5a9ace06)
-Package: `psst-unstable-2024-04-01`
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -10007,20 +10007,30 @@ with pkgs;
+>  
+>    nodenv = callPackage ../development/tools/nodenv { };
+>  
+> +  # The NodeJS packages has to be build in 32bit environment if host platform is
+> +  # also 32bit because it uses 32bit stubs and links against 32bit OpenSSL. The
+> +  # only architecture that generally supports execution of 32bit is x86_64 and
+> +  # thus that is the only one handled here.
+> +  callPackageNodejs =
+
+This is a public attribute that people may use even though it’s an internal implementation detail. I think it makes sense to move it to the `v{18,20,22,…}.nix` files (or at least avoid exposing it).
