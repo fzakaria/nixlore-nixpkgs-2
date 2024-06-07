@@ -1,15 +1,23 @@
-From: "SaltyKitkat" <SaltyKitkat@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] PythonPackages.taichi: init at 1.6.0
-Date: Sat, 18 May 2024 11:17:54 +0000
-Message-ID: <233365.closed.1716031074@nixpkgs.nixlore.dev>
-In-Reply-To: <233365@nixpkgs.nixlore.dev>
-References: <233365@nixpkgs.nixlore.dev>
+Subject: Re: Package request: tabby
+Date: Fri, 07 Jun 2024 05:21:51 +0000
+Message-ID: <233509.c2154059334@nixpkgs.nixlore.dev>
+In-Reply-To: <233509@nixpkgs.nixlore.dev>
+References: <233509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233365
-X-GitHub-Login: SaltyKitkat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233509#issuecomment-2154059334
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> try using `libGL.dev` instead of `libGL`.
+
+That won't address anything. Ultimately for precompiled programs, you either need to modify `RPATH`, wrap the binary, or set up an FHS env (depending on how the program tries to access the shared lib, and whether `patchelf` even works).
+
+Easiest option to try first is
+
+```nix
+appendRunpaths = [ ( lib.makeLibraryPath [ libGL ] ) ];
+```
