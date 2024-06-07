@@ -1,13 +1,13 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] alice-vision: init at 3.0.0, add 3.1.0
-Date: Sat, 01 Jun 2024 02:26:52 +0000
-Message-ID: <256115.rc1623097230@nixpkgs.nixlore.dev>
+Date: Fri, 07 Jun 2024 23:09:58 +0000
+Message-ID: <256115.rc1631771396@nixpkgs.nixlore.dev>
 In-Reply-To: <256115.rc1332244603@nixpkgs.nixlore.dev>
 References: <256115@nixpkgs.nixlore.dev> <256115.rc1332244603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256115#discussion_r1623097230
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256115#discussion_r1631771396
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,7 @@ Content-Transfer-Encoding: 8bit
 > +    let
 > +      cmakeOption = name: enabled: "-D${name}:BOOL=" + (if enabled then "ON" else "OFF");
 
-Not on my part.
+Ez, `lib.cmakeBool name value`
+
+
+EDIT: Oh, I see, they rolled their own custom stuff that doesn't allow TRUE/FALSE...
