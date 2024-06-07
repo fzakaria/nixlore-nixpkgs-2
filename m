@@ -1,13 +1,13 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "Cynerd" <Cynerd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nodejs: fix cross compilation for armv7l
-Date: Fri, 07 Jun 2024 14:48:02 +0000
-Message-ID: <220204.rc1631333690@nixpkgs.nixlore.dev>
-In-Reply-To: <220204@nixpkgs.nixlore.dev>
-References: <220204@nixpkgs.nixlore.dev>
+Date: Fri, 07 Jun 2024 15:11:44 +0000
+Message-ID: <220204.rc1631363000@nixpkgs.nixlore.dev>
+In-Reply-To: <220204.rc1631333690@nixpkgs.nixlore.dev>
+References: <220204@nixpkgs.nixlore.dev> <220204.rc1631333690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220204#discussion_r1631333690
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220204#discussion_r1631363000
+X-GitHub-Login: Cynerd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,6 @@ Content-Transfer-Encoding: 8bit
 > +  # thus that is the only one handled here.
 > +  callPackageNodejs =
 
-This is a public attribute that people may use even though it’s an internal implementation detail. I think it makes sense to move it to the `v{18,20,22,…}.nix` files (or at least avoid exposing it).
+That was a previous implementation that I changed on the bases of these arguments https://github.com/NixOS/nixpkgs/pull/220204#pullrequestreview-1347419337.
+
+I can move it to the `let` statement, but the standard `callPackage` is publicly available.
