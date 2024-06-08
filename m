@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] yandex-browser: 23.3.1.906-1 -> 23.5.1.754-1
-Date: Sat, 08 Jun 2024 12:49:11 +0000
-Message-ID: <237055.rc1632039116@nixpkgs.nixlore.dev>
-In-Reply-To: <237055.patch.413d8a4f82e2@nixpkgs.nixlore.dev>
-References: <237055@nixpkgs.nixlore.dev> <237055.patch.413d8a4f82e2@nixpkgs.nixlore.dev>
+Date: Sat, 08 Jun 2024 13:40:45 +0000
+Message-ID: <237055.rc1632045699@nixpkgs.nixlore.dev>
+In-Reply-To: <237055.rc1632039116@nixpkgs.nixlore.dev>
+References: <237055@nixpkgs.nixlore.dev> <237055.rc1632039116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237055#discussion_r1632039116
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237055#discussion_r1632045699
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -      ''
 > -    ];
 
-Has this issue been resolved? I see no mention of it in the change set.
+Indeed, upstream doesn't seem to have intention to change it either.
