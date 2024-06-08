@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "rastarr" <rastarr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dirbuster: init at 1.0-RC1
-Date: Mon, 04 Mar 2024 10:19:36 +0000
-Message-ID: <184779.c1976241999@nixpkgs.nixlore.dev>
-In-Reply-To: <184779@nixpkgs.nixlore.dev>
-References: <184779@nixpkgs.nixlore.dev>
+Subject: Re: Thorium Browser
+Date: Sat, 08 Jun 2024 02:22:10 +0000
+Message-ID: <184823.c2155762137@nixpkgs.nixlore.dev>
+In-Reply-To: <184823@nixpkgs.nixlore.dev>
+References: <184823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184779#issuecomment-1976241999
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/184823#issuecomment-2155762137
+X-GitHub-Login: rastarr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #293202
+any update on this PR? popular browser. seems to have stalled
