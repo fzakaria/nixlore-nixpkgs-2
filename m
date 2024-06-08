@@ -1,19 +1,15 @@
-From: "lelgenio" <lelgenio@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blade-formatter: init at 1.41.1
-Date: Thu, 30 May 2024 02:27:59 +0000
-Message-ID: <260000.c2138558976@nixpkgs.nixlore.dev>
-In-Reply-To: <260000@nixpkgs.nixlore.dev>
-References: <260000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maloja: init at 3.1.5
+Date: Sat, 08 Jun 2024 14:50:28 +0000
+Message-ID: <260046.r2105863904@nixpkgs.nixlore.dev>
+In-Reply-To: <260046@nixpkgs.nixlore.dev>
+References: <260046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260000#issuecomment-2138558976
-X-GitHub-Login: lelgenio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260046#pullrequestreview-2105863904
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 260000` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- blade-formatter
+please `init at` each package in separate commits
