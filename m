@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "diniamo" <diniamo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] mastodon: seperate localDomain from hosting and add webDomain cfg
-Date: Thu, 23 May 2024 18:39:46 +0000
-Message-ID: <200682.closed.1716489586@nixpkgs.nixlore.dev>
-In-Reply-To: <200682@nixpkgs.nixlore.dev>
-References: <200682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] playerctl: add daemon service
+Date: Sat, 08 Jun 2024 19:32:48 +0000
+Message-ID: <200654.c2156151007@nixpkgs.nixlore.dev>
+In-Reply-To: <200654@nixpkgs.nixlore.dev>
+References: <200654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200682
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200654#issuecomment-2156151007
+X-GitHub-Login: diniamo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@aacebedo could you finish this PR? If not, then I'm reopening it.
