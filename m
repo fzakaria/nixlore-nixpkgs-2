@@ -1,25 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: stderred
-Date: Mon, 25 Mar 2024 08:24:06 +0000
-Message-ID: <123057.c2017452007@nixpkgs.nixlore.dev>
-In-Reply-To: <123057@nixpkgs.nixlore.dev>
-References: <123057@nixpkgs.nixlore.dev>
+Subject: Re: Minimal/bootstrappable Linux stdenv
+Date: Sat, 08 Jun 2024 21:06:11 +0000
+Message-ID: <123095.c2156183857@nixpkgs.nixlore.dev>
+In-Reply-To: <123095@nixpkgs.nixlore.dev>
+References: <123095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123057#issuecomment-2017452007
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123095#issuecomment-2156183857
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can create `shell.nix` like the following:
-```nix
-let
-  pkgs = import <nixpkgs> { };
-in
-pkgs.mkShell {
-  env = {
-    LD_PRELOAD = "${pkgs.stderred}/lib/libstderred.so";
-  };
-}
-```
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/aux-foundational-packages/46707/4
