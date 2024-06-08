@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] networkmanager-iodine: 2019-11-05 -> 2022-07-28
-Date: Sat, 08 Jun 2024 19:36:10 +0000
-Message-ID: <227788.closed.1717875370@nixpkgs.nixlore.dev>
-In-Reply-To: <227788@nixpkgs.nixlore.dev>
-References: <227788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/35] stdenv: begin work on 256b bootstrap i.e. Trusting Trust
+Date: Sat, 08 Jun 2024 21:06:12 +0000
+Message-ID: <227914.c2156183861@nixpkgs.nixlore.dev>
+In-Reply-To: <227914@nixpkgs.nixlore.dev>
+References: <227914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227788
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227914#issuecomment-2156183861
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/aux-foundational-packages/46707/4
