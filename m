@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jceb" <jceb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix libnvidia-container when running x-server on intel
-Date: Tue, 04 Jun 2024 19:30:22 +0000
-Message-ID: <132655.closed.1717529422@nixpkgs.nixlore.dev>
-In-Reply-To: <132655@nixpkgs.nixlore.dev>
-References: <132655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Bump version kubernetes split yaml 0.3.0
+Date: Sun, 09 Jun 2024 14:12:31 +0000
+Message-ID: <132893.closed.1717942351@nixpkgs.nixlore.dev>
+In-Reply-To: <132893@nixpkgs.nixlore.dev>
+References: <132893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132655
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132893
+X-GitHub-Login: jceb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
