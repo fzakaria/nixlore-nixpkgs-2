@@ -1,15 +1,15 @@
-From: "dacioromero" <dacioromero@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lshw: fix withGUI compilation error
-Date: Thu, 06 Jun 2024 18:32:42 +0000
-Message-ID: <253768.closed.1717698762@nixpkgs.nixlore.dev>
-In-Reply-To: <253768@nixpkgs.nixlore.dev>
-References: <253768@nixpkgs.nixlore.dev>
+Subject: Re: Package request: snowfs
+Date: Mon, 10 Jun 2024 13:49:27 +0000
+Message-ID: <254019.c2158432199@nixpkgs.nixlore.dev>
+In-Reply-To: <254019@nixpkgs.nixlore.dev>
+References: <254019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253768
-X-GitHub-Login: dacioromero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254019#issuecomment-2158432199
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Abandoned project. https://www.snowtrack.io/blog/joining-nep-virtual-studios.html
