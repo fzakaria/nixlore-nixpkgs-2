@@ -1,25 +1,27 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nanovna-qt: init at 20200403
-Date: Tue, 11 Jun 2024 21:54:05 +0000
-Message-ID: <253368.c2161663352@nixpkgs.nixlore.dev>
-In-Reply-To: <253368@nixpkgs.nixlore.dev>
-References: <253368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] posy-cursors: init at 1.6
+Date: Tue, 11 Jun 2024 21:55:25 +0000
+Message-ID: <253172.rc1635521629@nixpkgs.nixlore.dev>
+In-Reply-To: <253172.rc1314320393@nixpkgs.nixlore.dev>
+References: <253172@nixpkgs.nixlore.dev> <253172.rc1314320393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253368#issuecomment-2161663352
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253172#discussion_r1635521629
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 253368` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/data/icons/posy-cursors/default.nix b/pkgs/data/icons/posy-cursors/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +    cp -r Posy_Cursor* $out/share/icons
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Posy's Improved Cursors for Linux";
+> +    homepage = "https://github.com/simtrami/posy-improved-cursor-linux";
+> +    platforms = platforms.unix;
+> +    maintainers = with maintainers; [ mkez ];
 
-  1 package failed to build:
-
-- nanovna-qt
-```
-firmwareupdater.H:23:30: error: 'uint32_t' has not been declared
-   23 |     void beginUploadFirmware(uint32_t dstAddr,
-```
-and many more.
-Likely it lacks a `#include <cstdlib>` somewhere, and some permissive compile flags
+It is then by default `unfree`, please set it
