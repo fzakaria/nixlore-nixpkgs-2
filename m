@@ -1,29 +1,23 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "dansbandit" <dansbandit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] opentelemetry-collector-builder: init at 0.101.0
-Date: Tue, 11 Jun 2024 21:35:43 +0000
-Message-ID: <258467.rc1635506053@nixpkgs.nixlore.dev>
-In-Reply-To: <258467@nixpkgs.nixlore.dev>
-References: <258467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6Packages.qtspell: init at 1.0.1
+Date: Tue, 11 Jun 2024 23:32:46 +0000
+Message-ID: <258143.c2161773197@nixpkgs.nixlore.dev>
+In-Reply-To: <258143@nixpkgs.nixlore.dev>
+References: <258143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258467#discussion_r1635506053
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258143#issuecomment-2161773197
+X-GitHub-Login: dansbandit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/opentelemetry-collector/ocb.nix b/pkgs/tools/misc/opentelemetry-collector/ocb.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +    hash = "sha256-mHuno6meQLWtzP8hGXK37O8SbIyeh3vEvMwwKFM624s=";
-> +    fetchSubmodules = true;
-> +  };
-> +
-> +  modRoot = "cmd/builder";
-> +  vendorHash = "sha256-ZLARDZltb7ZPt4iLzHkhUesCqGPD88uEJMkeGzVf7Rc=";
-> +
-> +  nativeBuildInputs = with pkgs; [
+I've tried to build this with qt6 but I get some errors that I've only managed to fix by adding
 
-```suggestion
-  nativeBuildInputs = [
 ```
+prePatch = ''
+  substituteInPlace CMakeLists.txt --replace 'SET(QT_VER 5' 'SET(QT_VER 6'
+  '';
+```
+
+Is there a better way to do it?
