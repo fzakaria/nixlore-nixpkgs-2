@@ -1,15 +1,15 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "jacksmithinsulander" <jacksmithinsulander@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Compression support missing from GDAL GeoTIFF driver
-Date: Wed, 22 May 2024 06:10:29 +0000
-Message-ID: <238882.closed.1716358229@nixpkgs.nixlore.dev>
-In-Reply-To: <238882@nixpkgs.nixlore.dev>
-References: <238882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] zenroom: init at 3.5.0
+Date: Tue, 11 Jun 2024 18:18:15 +0000
+Message-ID: <238578.closed.1718129895@nixpkgs.nixlore.dev>
+In-Reply-To: <238578@nixpkgs.nixlore.dev>
+References: <238578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238882
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238578
+X-GitHub-Login: jacksmithinsulander
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
