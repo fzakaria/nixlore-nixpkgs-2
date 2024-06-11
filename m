@@ -1,16 +1,15 @@
 From: "antonmosich" <antonmosich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] beetsPackages.filetote: init at 1.0.1
-Date: Mon, 10 Jun 2024 20:10:54 +0000
-Message-ID: <257943.c2159198724@nixpkgs.nixlore.dev>
+Date: Tue, 11 Jun 2024 18:04:49 +0000
+Message-ID: <257943.c2161333535@nixpkgs.nixlore.dev>
 In-Reply-To: <257943@nixpkgs.nixlore.dev>
 References: <257943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257943#issuecomment-2159198724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257943#issuecomment-2161333535
 X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You should rebase your PR again. Python Packaging changed a bit since you created your PR, and you need to take `poetry-core` out of `python3Packages` and add it to the list `build-system`. `pytestCheckHook` also should be taken from `python3Packages`. Those are also the reasons the ofborg-eval failed. filetote can't be properly called due to those changes.
-Also, beets has (very recently) been updated to v2.0.0, so this might have broken something as well.
+The build seems to be failing. This is due to the update of beets to v2.0.0. Before this the build completes on my devices.  beets-filetote at the moment doesn't support beets v2, so it might be best to wait until support is available (or otherwise patch beets-filetote to support beets v2 yourself, but I don't know how hard that would turn out to be).
