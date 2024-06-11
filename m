@@ -1,24 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] advanced-rest-client: init at 17.0.9
-Date: Tue, 11 Jun 2024 22:02:55 +0000
-Message-ID: <247651.r2111524868@nixpkgs.nixlore.dev>
-In-Reply-To: <247651@nixpkgs.nixlore.dev>
-References: <247651@nixpkgs.nixlore.dev>
+Date: Tue, 11 Jun 2024 23:24:07 +0000
+Message-ID: <247651.rc1635582023@nixpkgs.nixlore.dev>
+In-Reply-To: <247651.rc1635526811@nixpkgs.nixlore.dev>
+References: <247651@nixpkgs.nixlore.dev> <247651.rc1635526811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247651#pullrequestreview-2111524868
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247651#discussion_r1635582023
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 247651` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/ad/advanced-rest-client/package.nix b/pkgs/by-name/ad/advanced-rest-client/package.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +    url = "https://github.com/advanced-rest-client/arc-electron/releases/download/v${version}/arc-linux-${version}-x86_64.AppImage";
+> +    hash = "sha256-BGHrhv+tfuczlkpSfBuF4GFURU9lVjHXvvXqWxEVd9U=";
+> +  };
+> +
+> +  extraInstallCommands = ''
+> +    mkdir -p $out/share
+> +    cp -rt $out/share ${desktopItem}/share/applications
+> +    mv $out/bin/${pname}-${version} $out/bin/${pname}
 
-  1 package failed to build:
-
-- advanced-rest-client
-
-Error is:
-```
-mv: cannot stat '/nix/store/r354s67d5p5v9vkr7hrk6fr4bwqmhvk8-advanced-rest-client-17.0.9/bin/advanced-rest-client-17.0.9': No such file or directory
-```
+fixed in https://github.com/NixOS/nixpkgs/pull/247651/commits/302ba76deeebc18263fb000293af2a4106c3449f
