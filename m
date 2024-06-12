@@ -1,24 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "ThinkChaos" <ThinkChaos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] transmission: sent a warning and alias it to transmission_3
-Date: Wed, 12 Jun 2024 19:30:12 +0000
-Message-ID: <258058.rc1636979273@nixpkgs.nixlore.dev>
-In-Reply-To: <258058.rc1636939364@nixpkgs.nixlore.dev>
-References: <258058@nixpkgs.nixlore.dev> <258058.rc1636939364@nixpkgs.nixlore.dev>
+Date: Wed, 12 Jun 2024 20:02:20 +0000
+Message-ID: <258058.c2163804051@nixpkgs.nixlore.dev>
+In-Reply-To: <258058@nixpkgs.nixlore.dev>
+References: <258058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258058#discussion_r1636979273
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258058#issuecomment-2163804051
+X-GitHub-Login: ThinkChaos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -1294,6 +1294,10 @@ mapAliases ({
->    tokyo-night-gtk = tokyonight-gtk-theme; # Added 2024-01-28
->    tootle = throw "'tootle' has been removed as it is not maintained upstream. Consider using 'tuba' instead"; # Added 2024-02-11
->    tor-browser-bundle-bin = tor-browser; # Added 2023-09-23
-> +  transmission = lib.warn "transmission has been replaced by transmission_3 and transmission_4, which are incompatible, please choose one and backup your data if you upgrade from 3 to 4" transmission_3; # Added 2024-06-10
-> +  transmission-gtk = lib.warn "transmission-gtk has been replaced by transmission_3-gtk and transmission_4-gtk, which are incompatible, please choose one and backup your data if you upgrade from 3 to 4" transmission_3-gtk; # Added 2024-06-10
-> +  transmission-qt = lib.warn "transmission-qt has been replaced by transmission_3-qt and transmission_4-qt, which are incompatible, please choose one and backup your data if you upgrade from 3 to 4" transmission_3-qt; # Added 2024-06-10
-
-Very well phrased. I used that.
+I ran into another v4 bug that's technically data loss, sharing here for awareness: [Downloaded data not saved](https://github.com/transmission/transmission/issues/6796), might be nice to also add to the release notes.
