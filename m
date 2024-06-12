@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] transmission: sent a warning and alias it to transmission_3
-Date: Wed, 12 Jun 2024 19:04:19 +0000
-Message-ID: <258058.rc1636953387@nixpkgs.nixlore.dev>
+Date: Wed, 12 Jun 2024 19:30:12 +0000
+Message-ID: <258058.rc1636979273@nixpkgs.nixlore.dev>
 In-Reply-To: <258058.rc1636939364@nixpkgs.nixlore.dev>
 References: <258058@nixpkgs.nixlore.dev> <258058.rc1636939364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258058#discussion_r1636953387
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258058#discussion_r1636979273
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +  transmission-gtk = lib.warn "transmission-gtk has been replaced by transmission_3-gtk and transmission_4-gtk, which are incompatible, please choose one and backup your data if you upgrade from 3 to 4" transmission_3-gtk; # Added 2024-06-10
 > +  transmission-qt = lib.warn "transmission-qt has been replaced by transmission_3-qt and transmission_4-qt, which are incompatible, please choose one and backup your data if you upgrade from 3 to 4" transmission_3-qt; # Added 2024-06-10
 
-With the wording I am proposing above (edited), pointing to release notes makes it just 30% longer. Since we are ignoring the `nix-env` issue, I do not think we are that size constrained – people will just see the two lines of deprecation notice and then fix their config if they are annoyed.
+Very well phrased. I used that.
