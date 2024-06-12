@@ -1,30 +1,17 @@
-From: "dblsaiko" <dblsaiko@users.noreply.github.com>
+From: "rrnewton" <rrnewton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CMake incorrect absolute include/lib paths tracking issue
-Date: Sun, 09 Jun 2024 09:27:48 +0000
-Message-ID: <144170.c2156412039@nixpkgs.nixlore.dev>
-In-Reply-To: <144170@nixpkgs.nixlore.dev>
-References: <144170@nixpkgs.nixlore.dev>
+Subject: Re: Package request: OpenCilk
+Date: Wed, 12 Jun 2024 18:14:54 +0000
+Message-ID: <144256.c2163641724@nixpkgs.nixlore.dev>
+In-Reply-To: <144256@nixpkgs.nixlore.dev>
+References: <144256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144170#issuecomment-2156412039
-X-GitHub-Login: dblsaiko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144256#issuecomment-2163641724
+X-GitHub-Login: rrnewton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW this is what I do in one of my projects to get it to output correctly. Should be useful generally, but needs to be inserted into the toplevel CMakeLists so it's probably not something that can be autopatched.
+@neboat - do you have any thoughts on this? Or can you help tag anyone else from the OpenCilk side?
 
-From https://git.dblsaiko.net/nucom/tree/CMakeLists.txt
-
-```cmake
-# This fixes generated target file to not include wrong paths for FILE_SET
-# HEADERS when CMAKE_INSTALL_INCLUDEDIR is absolute (i.e. when building with
-# Nix)
-cmake_path(IS_ABSOLUTE CMAKE_INSTALL_INCLUDEDIR _is_includedir_absolute)
-if (_is_includedir_absolute)
-    # cmake_path(RELATIVE_PATH ...) is supposed to be the replacement for this,
-    # but I couldn't get it to give any reasonable results.
-    file(RELATIVE_PATH CMAKE_INSTALL_INCLUDEDIR ${CMAKE_INSTALL_PREFIX} ${CMAKE_INSTALL_INCLUDEDIR})
-endif ()
-unset(_is_includedir_absolute)
-```
+Your binary distributions are great, but don't help with Nix. And in fact since building OpenCilk is kinda tough, a Nix derivation could be a much more portable/reproducible way to do it!
