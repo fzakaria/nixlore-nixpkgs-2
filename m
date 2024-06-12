@@ -1,23 +1,19 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: building package with bazel and clang fails due to C++ headers not found
-Date: Fri, 09 Feb 2024 04:08:38 +0000
-Message-ID: <150655.c1935304859@nixpkgs.nixlore.dev>
-In-Reply-To: <150655@nixpkgs.nixlore.dev>
-References: <150655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] busybox: enable tests
+Date: Wed, 12 Jun 2024 19:58:48 +0000
+Message-ID: <151035.c2163798851@nixpkgs.nixlore.dev>
+In-Reply-To: <151035@nixpkgs.nixlore.dev>
+References: <151035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150655#issuecomment-1935304859
-X-GitHub-Login: hzeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151035#issuecomment-2163798851
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For everyone running into this: Until this is available in the NixOS clang configuration, I've worked around this in my project by adding the`-xc++` flag in the `.bazelrc` as option to be passed to the compiler.
-That way bazel will add the necessary option, and from there, the now invoked `clang -xc++` will find its includes.
+Is anyone still interested in this? Considering closing..
 
-So roughly a line like this in the `.bazelrc`
-```
-build --cxxopt=-xc++ --host_cxxopt=-xc++
-```
+> Needs fixing on musl but otherwise looks good.
 
-(relevant PR https://github.com/chipsalliance/verible/pull/2104)
+This still seems unresolved.
