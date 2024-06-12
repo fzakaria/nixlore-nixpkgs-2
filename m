@@ -1,17 +1,21 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] transmission: sent a warning and alias it to transmission_3
-Date: Wed, 12 Jun 2024 08:38:35 +0000
-Message-ID: <258058.r2112343896@nixpkgs.nixlore.dev>
+Date: Wed, 12 Jun 2024 18:07:15 +0000
+Message-ID: <258058.c2163629039@nixpkgs.nixlore.dev>
 In-Reply-To: <258058@nixpkgs.nixlore.dev>
 References: <258058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258058#pullrequestreview-2112343896
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258058#issuecomment-2163629039
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is another reference to `pkgs.transmission` in `nixosTests.transmission`:
+Thanks for the ideas @jtojnar . I added both a notice to the upcoming release notes, based on [the text you wrote here](https://pad.lassul.us/lHdWr37LRxS-8gEHYWvfuA).
 
-https://github.com/NixOS/nixpkgs/blob/c94ae9bb5dcb367937c99ceda87ff49e7b7b253e/nixos/tests/all-tests.nix#L980
+> > They are the defaults for older version and would minimize confusion if someone switches between V3 and V4.
+> 
+> I think this is not our responsibility. And doing so might instead cause confusion for people switching from other distribution to NixOS. At most, we can mention it in the announcement.
+
+I agree. I'll write a comment at [the discourse thread](https://discourse.nixos.org/t/breaking-changes-announcement-for-unstable/17574/) when this is merged.
