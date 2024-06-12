@@ -1,17 +1,17 @@
-From: "rrnewton" <rrnewton@users.noreply.github.com>
+From: "neboat" <neboat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package request: OpenCilk
-Date: Wed, 12 Jun 2024 18:14:54 +0000
-Message-ID: <144256.c2163641724@nixpkgs.nixlore.dev>
+Date: Wed, 12 Jun 2024 23:50:15 +0000
+Message-ID: <144256.c2164089648@nixpkgs.nixlore.dev>
 In-Reply-To: <144256@nixpkgs.nixlore.dev>
 References: <144256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144256#issuecomment-2163641724
-X-GitHub-Login: rrnewton
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144256#issuecomment-2164089648
+X-GitHub-Login: neboat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@neboat - do you have any thoughts on this? Or can you help tag anyone else from the OpenCilk side?
+I'm more than happy to help with this.  We're definitely interested in making it easier to set up and use OpenCilk.
 
-Your binary distributions are great, but don't help with Nix. And in fact since building OpenCilk is kinda tough, a Nix derivation could be a much more portable/reproducible way to do it!
+I don't know much about Nix, and I know even less about how package things for Nix.  But I know a lot about how to build OpenCilk.  I would be happy to work with someone who knows Nix packaging to set up this package.
