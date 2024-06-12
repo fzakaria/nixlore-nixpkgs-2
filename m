@@ -1,15 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "urioTV" <urioTV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libvpx fails to cross-compile to armv7l-hf-multiplatform
-Date: Wed, 05 Jun 2024 15:15:18 +0000
-Message-ID: <208746.c2150329354@nixpkgs.nixlore.dev>
-In-Reply-To: <208746@nixpkgs.nixlore.dev>
-References: <208746@nixpkgs.nixlore.dev>
+Subject: Re: gamescope: not sure how to set capabilities since it uses bubblewrap
+Date: Wed, 12 Jun 2024 20:17:32 +0000
+Message-ID: <208936.c2163826591@nixpkgs.nixlore.dev>
+In-Reply-To: <208936@nixpkgs.nixlore.dev>
+References: <208936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208746#issuecomment-2150329354
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208936#issuecomment-2163826591
+X-GitHub-Login: urioTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@uninsane Done. Fixed by #317477.
+Yep It needs reopening. I noticed some problems with gamescope that renicing could resolve so that should be mandatory.
