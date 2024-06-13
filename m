@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ibmcloud-cli: 2.17.0 -> 2.27.0
-Date: Fri, 17 May 2024 05:20:28 +0000
-Message-ID: <252482.c2116667786@nixpkgs.nixlore.dev>
+Date: Thu, 13 Jun 2024 05:33:24 +0000
+Message-ID: <252482.c2164432806@nixpkgs.nixlore.dev>
 In-Reply-To: <252482@nixpkgs.nixlore.dev>
 References: <252482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252482#issuecomment-2116667786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252482#issuecomment-2164432806
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -31,8 +31,8 @@ meta.homepage for ibmcloud-cli is: https://cloud.ibm.com/docs/cli
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 2.25.0 with grep in /nix/store/dkr07z4isd5ha91gb8f19a8shs7yyj9f-ibmcloud-cli-2.25.0
-- found 2.25.0 in filename of file in /nix/store/dkr07z4isd5ha91gb8f19a8shs7yyj9f-ibmcloud-cli-2.25.0
+- found 2.25.1 with grep in /nix/store/isilkm828njvpsay7qs2c37k3fzbsbsn-ibmcloud-cli-2.25.1
+- found 2.25.1 in filename of file in /nix/store/isilkm828njvpsay7qs2c37k3fzbsbsn-ibmcloud-cli-2.25.1
 
 ---
 
@@ -51,7 +51,7 @@ ibmcloud-cli
 
 Either **download from Cachix**:
 ```
-nix-store -r /nix/store/dkr07z4isd5ha91gb8f19a8shs7yyj9f-ibmcloud-cli-2.25.0 \
+nix-store -r /nix/store/isilkm828njvpsay7qs2c37k3fzbsbsn-ibmcloud-cli-2.25.1 \
   --option binary-caches 'https://cache.nixos.org/ https://nix-community.cachix.org/' \
   --option trusted-public-keys '
   nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=
@@ -63,16 +63,16 @@ For the Cachix download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A ibmcloud-cli https://github.com/r-ryantm/nixpkgs/archive/61abe5ee223690595073b2a00196c949b9bfebee.tar.gz
+nix-build -A ibmcloud-cli https://github.com/r-ryantm/nixpkgs/archive/c34ff37ef6c1b085b34c5c137c478e9b204f50a2.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/61abe5ee223690595073b2a00196c949b9bfebee#ibmcloud-cli
+nix build github:r-ryantm/nixpkgs/c34ff37ef6c1b085b34c5c137c478e9b204f50a2#ibmcloud-cli
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/dkr07z4isd5ha91gb8f19a8shs7yyj9f-ibmcloud-cli-2.25.0
-ls -la /nix/store/dkr07z4isd5ha91gb8f19a8shs7yyj9f-ibmcloud-cli-2.25.0/bin
+ls -la /nix/store/isilkm828njvpsay7qs2c37k3fzbsbsn-ibmcloud-cli-2.25.1
+ls -la /nix/store/isilkm828njvpsay7qs2c37k3fzbsbsn-ibmcloud-cli-2.25.1/bin
 ```
 ---
 
