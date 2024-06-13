@@ -1,50 +1,41 @@
-From: "blurgyy" <blurgyy@users.noreply.github.com>
+From: "stefano-m" <stefano-m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: luaPackages.lgi fails to find cairo
-Date: Sat, 08 Jun 2024 20:24:41 +0000
-Message-ID: <139159.c2156172046@nixpkgs.nixlore.dev>
+Date: Thu, 13 Jun 2024 13:59:06 +0000
+Message-ID: <139159.c2165760200@nixpkgs.nixlore.dev>
 In-Reply-To: <139159@nixpkgs.nixlore.dev>
 References: <139159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139159#issuecomment-2156172046
-X-GitHub-Login: blurgyy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139159#issuecomment-2165760200
+X-GitHub-Login: stefano-m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also hitting the "attempt to index local 'gobject' (a boolean value)" error, this error made it into branch release-24.05.  Minimal reproduction example:
+@blurgyy and @pinpox , it appears that the problem is that the GObject typelib file has been moved from `gobject-introspection` to `glib` in NixOS 24.05.
 
-```
-$ nix build nixpkgs/release-24.05#lua51Packages.lgi
-$ nix run nixpkgs/release-24.05#lua51Packages.lua
-Lua 5.1.5  Copyright (C) 1994-2012 Lua.org, PUC-Rio
-> package.cpath = "./result/lib/lua/5.1/?/corelgilua51.so;" .. package.path
-> package.path = "./result/share/lua/5.1/?.lua;./result/share/lua/5.1/?/init.lua;" .. package.path
-> require('lgi')
-./result/share/lua/5.1/lgi/ffi.lua:31: attempt to index local 'gobject' (a boolean value)
-stack traceback:
-        ./result/share/lua/5.1/lgi/ffi.lua:31: in main chunk
-        [C]: in function 'require'
-        ./result/share/lua/5.1/lgi/class.lua:21: in main chunk
-        [C]: in function 'require'
-        ./result/share/lua/5.1/lgi/namespace.lua:18: in main chunk
-        [C]: in function 'require'
-        ./result/share/lua/5.1/lgi/init.lua:47: in main chunk
-        [C]: in function 'require'
-        ./result/share/lua/5.1/lgi.lua:19: in main chunk
-        [C]: in function 'require'
-        stdin:1: in main chunk
-        [C]: ?
->
+gobject-introspection 1.80 does not have the Gio, GLib, GModule and GObject typelib files: they are all in the `glib` package.
+
+I am not 100% sure of *why* lgi does not find it because both packages are in lgi's `buildInputs`
+
+https://github.com/NixOS/nixpkgs/blob/3f6e6d19c2ce6c4c62eb75c452bf01e8e3b96efa/pkgs/development/lua-modules/overrides.nix#L221-L224
+
+Maybe they should be `propagatedBuildInputs`, but that would make the derivation probably too big.
+
+I tried a very dirty workaround by adding GLib's girepository to the `GI_TYPELIB_PATH` env var like below
+
+``` shell
+GI_TYPELIB_PATH=${lib.getLib flakePkgs.gobject-introspection}/lib/girepository-1.0:${lib.getLib flakePkgs.glib}/lib/girepository-1.0/
+export GI_TYPELIB_PATH
 ```
 
-It was fine in the last release, a machine of mine using a 4-month-old nixpkgs version also works fine, didn't try to bisect, but here is the log when it runs without error on branch release-23.11:
+And with this the below Lua script works
 
+``` lua
+ffi = require 'lgi.ffi'
+print("FFI")
+print(ffi.types.boolean)  -- userdata: 0x4750f8
+print("DONE")
 ```
-$ nix build nixpkgs/release-23.11#lua51Packages.lgi
-$ nix run nixpkgs/release-23.11#lua51Packages.lua
-> package.cpath = "./result/lib/lua/5.1/?/corelgilua51.so;" .. package.path
-> package.path = "./result/share/lua/5.1/?.lua;./result/share/lua/5.1/?/init.lua;" .. package.path
-> require('lgi')
->
-```
+
+It may be worth opening a brand new issue about this though.
