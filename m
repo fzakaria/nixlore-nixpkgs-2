@@ -1,17 +1,26 @@
-From: "brianmay" <brianmay@users.noreply.github.com>
+From: "ASHGOLDOFFICIAL" <ASHGOLDOFFICIAL@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Failing to start xdg-desktop-portal-gnome after logging on Gnome
-Date: Wed, 05 Jun 2024 23:12:16 +0000
-Message-ID: <206630.c2151107718@nixpkgs.nixlore.dev>
-In-Reply-To: <206630@nixpkgs.nixlore.dev>
-References: <206630@nixpkgs.nixlore.dev>
+Subject: Re: RetroArch UI missing icons / looks ugly
+Date: Thu, 13 Jun 2024 15:07:06 +0000
+Message-ID: <206696.c2165951447@nixpkgs.nixlore.dev>
+In-Reply-To: <206696@nixpkgs.nixlore.dev>
+References: <206696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206630#issuecomment-2151107718
-X-GitHub-Login: brianmay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206696#issuecomment-2165951447
+X-GitHub-Login: ASHGOLDOFFICIAL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As of more recent nixos this is no longer an issue for me, and I no longer need to mask xdg-desktop-portal-gnome.
+@thiagokokada, sorry for asking but can I now pass `retroarch-assets` and `retroarch-joypad-autoconfig` to `retroarch`? I don't want to download them through Online Updater because they are in the repos. Can I override something to use repo's versions?
 
-Curiously, on my box where I use sway, the xdg-desktop-portal-gnome service doesn't start until I manually start it, but even then it isn't causing any notable problems with applications such as Firefox,
+My (very ugly and manual) setup right now:
+```
+(retroarch.override {
+  settings = {
+    assets_directory = "${pkgs.retroarch-assets}/share/retroarch/assets";
+    joypad_autoconfig_dir = "${pkgs.retroarch-joypad-autoconfig}/share/libretro/autoconfig";
+    libretro_info_path = "${pkgs.libretro-core-info}/share/retroarch/cores";
+  };
+})
+```
