@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "347Online" <347Online@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mathmod: init at 11.1-unstable-2024-01-26
-Date: Wed, 05 Jun 2024 22:46:00 +0000
-Message-ID: <254623.merged.1717627560@nixpkgs.nixlore.dev>
-In-Reply-To: <254623@nixpkgs.nixlore.dev>
-References: <254623@nixpkgs.nixlore.dev>
+Subject: Re: 1Password doesn't work on Darwin / macOS
+Date: Fri, 14 Jun 2024 03:59:28 +0000
+Message-ID: <254944.c2167165534@nixpkgs.nixlore.dev>
+In-Reply-To: <254944@nixpkgs.nixlore.dev>
+References: <254944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254623
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254944#issuecomment-2167165534
+X-GitHub-Login: 347Online
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c4c7999160061bb16b69f8fbf561ff34d6e1e855.
+I am also having this issue
+
+Ideally I'd love to not have to do an entirely different derivation for the exact same app between Mac and Linux
