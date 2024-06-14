@@ -1,17 +1,15 @@
-From: "smcv" <smcv@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildFHSEnv: binaries with capabilities cannot make use of them
-Date: Mon, 18 Mar 2024 20:37:08 +0000
-Message-ID: <217119.c2004941901@nixpkgs.nixlore.dev>
-In-Reply-To: <217119@nixpkgs.nixlore.dev>
-References: <217119@nixpkgs.nixlore.dev>
+Subject: Re: nixos: systemd doesn't respect fileSystems.<name>.depends
+Date: Fri, 14 Jun 2024 20:56:22 +0000
+Message-ID: <217179.c2168752368@nixpkgs.nixlore.dev>
+In-Reply-To: <217179@nixpkgs.nixlore.dev>
+References: <217179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217119#issuecomment-2004941901
-X-GitHub-Login: smcv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217179#issuecomment-2168752368
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> From what I can tell, it's not actually namespaces that prevent capabilities from working
-
-I would recommend reading `capabilities(7)` and `user_namespaces(7)` before spending a lot of time on implementing something that could turn out to be a dead end.
+Do we even need the `depends` option? I don't think it's particularly useful. The overlay also shouldn't be a concern since https://github.com/NixOS/nixpkgs/pull/286176 anymore.
