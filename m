@@ -1,15 +1,20 @@
-From: "bacchanalia" <bacchanalia@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cctools ld segfaults when linking haskellPackages.Agda (2.6.2 only?)
-Date: Sat, 15 Jun 2024 00:17:40 +0000
-Message-ID: <149692.c2168961232@nixpkgs.nixlore.dev>
-In-Reply-To: <149692@nixpkgs.nixlore.dev>
-References: <149692@nixpkgs.nixlore.dev>
+Subject: Re: GHC unusable on darwin when linking against `-libc++`
+Date: Sat, 15 Jun 2024 12:33:02 +0000
+Message-ID: <149937.c2169483053@nixpkgs.nixlore.dev>
+In-Reply-To: <149937@nixpkgs.nixlore.dev>
+References: <149937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149692#issuecomment-2168961232
-X-GitHub-Login: bacchanalia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149937#issuecomment-2169483053
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A note to anyone thinking of using `-fwhole-archive-hs-libs` as a workaround: the debug symbols in the executable will cause the build dependencies to also be added as runtime dependencies by nix.
+Seems like we can do one of four things:
+
+* Wait for GHC upstream to introduce a workaround upstream. In principle there is nothing wrong with what we do, it's just a quirk of the C compilers in question that they don't check whether the file they find is a library or not. See <https://gitlab.haskell.org/ghc/ghc/-/issues/23138>.
+* Try fixing this behavior in clang.
+* #317224
+* Somehow patch the package db entry of `system-cxx-stdlib` for the GHC versions that have it.
