@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/druid: init module and package
-Date: Sat, 15 Jun 2024 07:40:51 +0000
-Message-ID: <219942.c2169184732@nixpkgs.nixlore.dev>
-In-Reply-To: <219942@nixpkgs.nixlore.dev>
-References: <219942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hardware/intel: add opencl option
+Date: Sat, 15 Jun 2024 09:23:02 +0000
+Message-ID: <219657.r2120290784@nixpkgs.nixlore.dev>
+In-Reply-To: <219657@nixpkgs.nixlore.dev>
+References: <219657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219942#issuecomment-2169184732
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219657#pullrequestreview-2120290784
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1748
+@Mic92 could you rebase this and address the issues raised?
