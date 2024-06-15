@@ -1,22 +1,15 @@
-From: "I-Want-ToBelieve" <I-Want-ToBelieve@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/wakeonwlan: init WoWLAN service
-Date: Thu, 06 Jun 2024 16:00:42 +0000
-Message-ID: <135063.c2152885706@nixpkgs.nixlore.dev>
-In-Reply-To: <135063@nixpkgs.nixlore.dev>
-References: <135063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes: 1.22.0 -> 1.22.1
+Date: Sat, 15 Jun 2024 07:23:43 +0000
+Message-ID: <135183.c2169177208@nixpkgs.nixlore.dev>
+In-Reply-To: <135183@nixpkgs.nixlore.dev>
+References: <135183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135063#issuecomment-2152885706
-X-GitHub-Login: I-Want-ToBelieve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135183#issuecomment-2169177208
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I need this, anyway, 
-```nix
-networking.interfaces.wlp2s0.wakeOnLan.policy = [
-    "magic"
-  ];
-networking.interfaces.wlp2s0.wakeOnLan.enable = true; 
-```
- Doesn't work, I can now only do `iw phy0 wowlan enable magic-packet` on boot to use WoWLAN
+Result of `nixpkgs-review pr 135183` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
