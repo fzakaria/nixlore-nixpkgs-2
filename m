@@ -1,17 +1,45 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Add derivation for firefox-bin on macOS
-Date: Sun, 26 May 2024 02:51:16 +0000
-Message-ID: <194908.c2132039099@nixpkgs.nixlore.dev>
-In-Reply-To: <194908@nixpkgs.nixlore.dev>
-References: <194908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] factplusplus: init at 1.6.5
+Date: Sun, 16 Jun 2024 01:38:45 +0000
+Message-ID: <194714.rc1641591772@nixpkgs.nixlore.dev>
+In-Reply-To: <194714@nixpkgs.nixlore.dev>
+References: <194714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194908#issuecomment-2132039099
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194714#discussion_r1641591772
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Enzime, I'm so appreciative of your work on this PR (many thanks to the reviewers as well)! I haven't contributed to `nixpkgs` before, but I would love to help in any way get this merged.
+> diff --git a/pkgs/applications/science/logic/factplusplus/default.nix b/pkgs/applications/science/logic/factplusplus/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  '';
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    mkdir -p $out/lib
+> +    install -m 755 FaCT++.{C,JNI,KE,Kernel}/obj/*.{so,o} $out/lib/
+> +    install -m 755 FaCT++/obj/FaCT++ $out/bin/FaCT++
+> +  '';
 
-One thought that I had was that the changes to `maintainers/scripts/update.py` could be isolated to a separate PR. As I'm writing this message, that file has not been touched in over a year, so we could possibly cherry-pick your commit from this branch into another branch and get an PR out there for that.
+```suggestion
+  configurePhase = ''
+    runHook preConfigure
+    
+    sed -i 's/OS = MACOSX/OS = LINUX/g' Makefile.include
+    printf '%s\n%s\n' '#include <iostream>' "$(cat Kernel/AtomicDecomposer.cpp)" > Kernel/AtomicDecomposer.cpp
+    
+    runHook postConfigure
+  '';
+
+  installPhase = ''
+    runHook preInstall
+    
+    install -Dm755 FaCT++.{C,JNI,KE,Kernel}/obj/*.{so,o} -t $out/lib/
+    install -Dm755 FaCT++/obj/FaCT++ -t $out/bin
+    
+    runHook postInstall
+  '';
+```
