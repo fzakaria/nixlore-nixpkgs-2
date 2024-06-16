@@ -1,15 +1,17 @@
-From: "blotero" <blotero@users.noreply.github.com>
+From: "heywoodlh" <heywoodlh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cypress: 13.13.2 -> 13.15.1
-Date: Fri, 14 Jun 2024 13:50:25 +0000
-Message-ID: <258854.c2168098159@nixpkgs.nixlore.dev>
-In-Reply-To: <258854@nixpkgs.nixlore.dev>
-References: <258854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jetporch init at unstable-2023-10-16
+Date: Sun, 16 Jun 2024 18:44:38 +0000
+Message-ID: <258879.c2171805930@nixpkgs.nixlore.dev>
+In-Reply-To: <258879@nixpkgs.nixlore.dev>
+References: <258879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258854#issuecomment-2168098159
-X-GitHub-Login: blotero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258879#issuecomment-2171805930
+X-GitHub-Login: heywoodlh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New PR with proper checksums for linux arm and amd64: https://github.com/NixOS/nixpkgs/pull/319676
+This project has been discontinued. The original page is dead: https://www.jetporch.com/
+
+Since I can't link to the original post on JetPorch, here's a community-contributed post: https://lucaberton.medium.com/farewell-to-jetporch-automation-b820021e512f
