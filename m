@@ -1,21 +1,25 @@
-From: "Pheoxy" <Pheoxy@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: podman: container dns not resolving
-Date: Thu, 13 Jun 2024 08:27:52 +0000
-Message-ID: <226365.c2164985192@nixpkgs.nixlore.dev>
-In-Reply-To: <226365@nixpkgs.nixlore.dev>
-References: <226365@nixpkgs.nixlore.dev>
+Subject: Re: cudaPackages: extend cc-wrapper and rewrite cudaStdenv to properly solve libstdc++ issues
+Date: Mon, 17 Jun 2024 13:23:07 +0000
+Message-ID: <226165.c2173387632@nixpkgs.nixlore.dev>
+In-Reply-To: <226165@nixpkgs.nixlore.dev>
+References: <226165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226365#issuecomment-2164985192
-X-GitHub-Login: Pheoxy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226165#issuecomment-2173387632
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks, @sedlund! Your comment made me realize that we don’t have to explicitly open a port in the firewall anymore. The module has been doing that implicitly if dns_enabled = true since the following commit has been merged: https://github.com/NixOS/nixpkgs/commit/38b27787654a6a8d429776bc91243cc2eb4dbb4c. Works with NixOS 23.11 and 24.05.
+@SomeoneSerge Is it currently possible to build CUDA-using apps and libraries with `clang`?
 
-To further explain, on non default networks such as those created with `podman network create example-network` you still need to open the ports for the specific network interface podman creates for `example-network-interface` or open the firewall port indiscriminately which will work but not the best way to go about it.
+For example, OpenCV now has this:
 
-An option to create networks within the container options would probably solve this issue as well.
+https://github.com/NixOS/nixpkgs/blob/752c634c09ceb50c45e751f8791cb45cb3d46c9e/pkgs/development/libraries/opencv/4.x.nix#L96-L99
 
-Thanks for reminding me this exists, at the time this issue was created I was quite frustrated trying to figure out what broke between releases and it jogged my memory to mention we might need another option which could also be used for whatever backend is being used for container networking.
+If I want to build OpenCV with `clang` to be able to use e.g. some of its sanitizers like `ASan` for debugging crashes, can I do that while still keeping CUDA support?
+
+Is `cudaPackages.backendStdenv` GCC-only or can I override that somehow to get a `cudaPackages` where `backendStdenv` uses clang?
+
+Thank you!
