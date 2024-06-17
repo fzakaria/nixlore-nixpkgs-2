@@ -1,15 +1,16 @@
-From: "ckiee" <ckiee@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: curl unable to establish ssl connections since update to 21.11
-Date: Sun, 25 Feb 2024 00:05:49 +0000
-Message-ID: <148686.c1962762793@nixpkgs.nixlore.dev>
-In-Reply-To: <148686@nixpkgs.nixlore.dev>
-References: <148686@nixpkgs.nixlore.dev>
+Subject: Re: vscode-extensions.vadimcn.vscode-lldb: Error `failed to get reply to handshake packet` on `x86_64-darwin`
+Date: Mon, 17 Jun 2024 01:01:51 +0000
+Message-ID: <148946.c2171983887@nixpkgs.nixlore.dev>
+In-Reply-To: <148946@nixpkgs.nixlore.dev>
+References: <148946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148686#issuecomment-1962762793
-X-GitHub-Login: ckiee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148946#issuecomment-2171983887
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It hasn't been happening here either.
+Seems fixed by #211321
+Re-open in case issue persist.
