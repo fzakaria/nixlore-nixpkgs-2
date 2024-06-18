@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "StarGate01" <StarGate01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] segger-systemview: init at 352a
-Date: Tue, 18 Jun 2024 11:35:38 +0000
-Message-ID: <214195.rc1644309858@nixpkgs.nixlore.dev>
+Date: Tue, 18 Jun 2024 11:45:48 +0000
+Message-ID: <214195.rc1644329222@nixpkgs.nixlore.dev>
 In-Reply-To: <214195.rc1644268804@nixpkgs.nixlore.dev>
 References: <214195@nixpkgs.nixlore.dev> <214195.rc1644268804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214195#discussion_r1644309858
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214195#discussion_r1644329222
+X-GitHub-Login: StarGate01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  qt4-bundled = stdenv.mkDerivation {
 
-So to introduce a proprietary software with outdated dependencies... why? It's not like it was ever there and we need to remove it.
+I understand your concerns, but as @h7x4 pointed out, this package required the user to explicitly understand and allow (1) the license and (2) the outdated libs. Other packages and systems are unaffected by this package, i.e. if you do not use it you are unaffected.
+
+SystemView is a widely used industry-standard embedded debugging suite, see https://www.segger.com/products/development-tools/systemview/ . It would be nice for NixOS to evolve from a project for ambitions hobbyists into a system which supports real-world software. 
+
+If I could, I would just provide this package out-of tree, similar to how e.g. Arch (https://aur.archlinux.org/packages/jlink-systemview) does it, but this does not work for nixpkgs. I do not have the bandwidth to maintain an eternal fork for a simple package.
