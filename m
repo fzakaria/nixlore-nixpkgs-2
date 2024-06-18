@@ -1,15 +1,21 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "widlarizer" <widlarizer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SD card does not boot on Raspberry PI 4 (or at least uart does not work)
-Date: Sun, 21 Apr 2024 22:47:49 +0000
-Message-ID: <213504.closed.1713739669@nixpkgs.nixlore.dev>
-In-Reply-To: <213504@nixpkgs.nixlore.dev>
-References: <213504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdb: add system-wide configuration file
+Date: Tue, 18 Jun 2024 13:00:40 +0000
+Message-ID: <213244.c2176046381@nixpkgs.nixlore.dev>
+In-Reply-To: <213244@nixpkgs.nixlore.dev>
+References: <213244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213504
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213244#issuecomment-2176046381
+X-GitHub-Login: widlarizer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Are the gdbinit paths valid on NixOS? Is #310856 likely to help? I'm assuming that getting no gdb pretty printers is directly related to these paths
+```
+(gdb) info pretty-printer
+global pretty-printers:
+  builtin
+    mpx_bound128
+```
