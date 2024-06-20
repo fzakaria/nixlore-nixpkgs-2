@@ -1,19 +1,21 @@
-From: "physics-enthusiast" <physics-enthusiast@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Discourage/prohibit inheriting from package sets in callPackage
-Date: Mon, 10 Jun 2024 11:55:45 +0000
-Message-ID: <204303.c2158146298@nixpkgs.nixlore.dev>
-In-Reply-To: <204303@nixpkgs.nixlore.dev>
-References: <204303@nixpkgs.nixlore.dev>
+Subject: Re: vscode-extensions.vadimcn.vscode-lldb: update.sh fails
+Date: Thu, 20 Jun 2024 21:25:55 +0000
+Message-ID: <204311.c2181589130@nixpkgs.nixlore.dev>
+In-Reply-To: <204311@nixpkgs.nixlore.dev>
+References: <204311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204303#issuecomment-2158146298
-X-GitHub-Login: physics-enthusiast
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204311#issuecomment-2181589130
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not sure how you're imagining this to work with overrideAttrs?
+> is it still relevant? I see a different fixable error
 
-We'd add `offset` to `derivationArg` in [`make-derivation.nix`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/stdenv/generic/make-derivation.nix), which I presume is how it becomes overrideable via `overrideAttrs`. To be a bit clearer, I'm proposing we add this lever to all mkDerivation calls everywhere; the universality is what makes it useful. Semantics would remain unchanged since we're still doing the exact same platform shuffling, only in a different place. Thinking about it a little bit more, we might also need a second `offset` to accomodate the more esoteric combinations like `depsHostHost` or `depsBuildTarget`.
+Update script for this extension is still broken. The error is different, yes. But issue reported is still there.
 
-Edit: Nevermind, I forgot about all of the variables defined outside the `mkDerivation` call. I think I see what you were getting at now.
+> #! nix-shell -i bash -p nix-prefetch-github prefetch-npm-deps bash curl gawk gnugrep gnused jq nix nix-prefetch nix-prefetch-scripts
+
+I found this to get on with error. But still, the extension won't update, maybe because there isn't an upgrade  available.
