@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] jack2: refactor
-Date: Fri, 21 Jun 2024 01:49:10 +0000
-Message-ID: <245492.c2181834457@nixpkgs.nixlore.dev>
-In-Reply-To: <245492@nixpkgs.nixlore.dev>
-References: <245492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/nextcloud: Move database options into freeForm settings
+Date: Sat, 22 Jun 2024 17:02:14 +0000
+Message-ID: <245155.c2184109670@nixpkgs.nixlore.dev>
+In-Reply-To: <245155@nixpkgs.nixlore.dev>
+References: <245155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245492#issuecomment-2181834457
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245155#issuecomment-2184109670
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4125
+Given this received a bunch of force-pushes recently, I'll re-iterate my stance: this won't land on master until the notify_push situation got resolved.
