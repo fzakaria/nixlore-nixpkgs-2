@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jtszalay" <jtszalay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] protoc-gen-es: init at 1.10.0, protoc-gen-connect-es: init at 1.4.0
-Date: Sat, 22 Jun 2024 14:04:36 +0000
-Message-ID: <243432.c2184047001@nixpkgs.nixlore.dev>
+Date: Sat, 22 Jun 2024 17:12:24 +0000
+Message-ID: <243432.c2184113234@nixpkgs.nixlore.dev>
 In-Reply-To: <243432@nixpkgs.nixlore.dev>
 References: <243432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243432#issuecomment-2184047001
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243432#issuecomment-2184113234
+X-GitHub-Login: jtszalay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/1016/149
+@felschr We'll be using them at my work so, yes, I can do that. 👍
