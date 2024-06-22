@@ -1,15 +1,15 @@
-From: "Antoinemarteau" <Antoinemarteau@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kind of strange that autorandr is not configured to run on startup
-Date: Tue, 11 Jun 2024 02:53:56 +0000
-Message-ID: <247434.c2159675164@nixpkgs.nixlore.dev>
-In-Reply-To: <247434@nixpkgs.nixlore.dev>
-References: <247434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlive: add schemes "with docs"
+Date: Sat, 22 Jun 2024 12:41:42 +0000
+Message-ID: <247364.c2184018297@nixpkgs.nixlore.dev>
+In-Reply-To: <247364@nixpkgs.nixlore.dev>
+References: <247364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247434#issuecomment-2159675164
-X-GitHub-Login: Antoinemarteau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247364#issuecomment-2184018297
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also noticed that autorandr isn't triggered at startup, even after login, which is inconvenient as my laptop is already plugged in. So I have to unplug/re-plug or calling autorandr -c myself.
+At last, the texdoc containers are in the binary cache and the formats do not need recompiling, so this PR is now 100% irrelevant.
