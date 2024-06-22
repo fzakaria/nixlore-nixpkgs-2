@@ -1,15 +1,15 @@
-From: "heywoodlh" <heywoodlh@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jetporch init at unstable-2023-10-16
-Date: Sun, 16 Jun 2024 18:44:38 +0000
-Message-ID: <258879.closed.1718563478@nixpkgs.nixlore.dev>
-In-Reply-To: <258879@nixpkgs.nixlore.dev>
-References: <258879@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_gummy_0.3_=E2=86=92_0.5.4?=
+Date: Sat, 22 Jun 2024 15:25:51 +0000
+Message-ID: <259004.closed.1719069951@nixpkgs.nixlore.dev>
+In-Reply-To: <259004@nixpkgs.nixlore.dev>
+References: <259004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258879
-X-GitHub-Login: heywoodlh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259004
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
