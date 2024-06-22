@@ -1,20 +1,17 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] protoc-gen-es: init at 1.10.0, protoc-gen-connect-es: init at 1.4.0
-Date: Sat, 22 Jun 2024 13:49:33 +0000
-Message-ID: <243432.c2184043091@nixpkgs.nixlore.dev>
+Date: Sat, 22 Jun 2024 14:04:36 +0000
+Message-ID: <243432.c2184047001@nixpkgs.nixlore.dev>
 In-Reply-To: <243432@nixpkgs.nixlore.dev>
 References: <243432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243432#issuecomment-2184043091
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243432#issuecomment-2184047001
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 243432` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-  2 packages built:
-
-- protoc-gen-connect-es
-- protoc-gen-es
+https://discourse.nixos.org/t/prs-ready-for-review/1016/149
