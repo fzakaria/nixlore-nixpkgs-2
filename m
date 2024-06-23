@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] infrastructure-agent: init at 1.53.0
-Date: Sun, 23 Jun 2024 01:42:40 +0000
-Message-ID: <233115.c2184314188@nixpkgs.nixlore.dev>
-In-Reply-To: <233115@nixpkgs.nixlore.dev>
-References: <233115@nixpkgs.nixlore.dev>
+Subject: Re: Tracking issue: mesa on darwin
+Date: Sun, 23 Jun 2024 12:16:24 +0000
+Message-ID: <233265.c2184965992@nixpkgs.nixlore.dev>
+In-Reply-To: <233265@nixpkgs.nixlore.dev>
+References: <233265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233115#issuecomment-2184314188
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233265#issuecomment-2184965992
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4133
+After https://github.com/NixOS/nixpkgs/pull/321800 and https://github.com/NixOS/nixpkgs/pull/321942 Mesa has less than 20 reverse dependencies on Darwin and doesn’t block the channel, I think we can safely say we’ve put this one to bed. Our long national nightmare is over!
