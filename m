@@ -1,15 +1,15 @@
-From: "con-f-use" <con-f-use@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Resend missed Nixpkgs Maintainers organization invites
-Date: Mon, 10 Jun 2024 08:20:43 +0000
-Message-ID: <234293.c2157678191@nixpkgs.nixlore.dev>
-In-Reply-To: <234293@nixpkgs.nixlore.dev>
-References: <234293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tree-wide: drop lib.platforms.mesaPlatforms
+Date: Sun, 23 Jun 2024 01:06:16 +0000
+Message-ID: <234491.closed.1719104776@nixpkgs.nixlore.dev>
+In-Reply-To: <234491@nixpkgs.nixlore.dev>
+References: <234491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/234293#issuecomment-2157678191
-X-GitHub-Login: con-f-use
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234491
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, can I have an invite, pls? @zimbatm @domenkozar
+Closed without merging.
