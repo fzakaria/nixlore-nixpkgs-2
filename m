@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "DavSanchez" <DavSanchez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking issue: mesa on darwin
-Date: Thu, 20 Jun 2024 08:32:12 +0000
-Message-ID: <233265.c2180120982@nixpkgs.nixlore.dev>
-In-Reply-To: <233265@nixpkgs.nixlore.dev>
-References: <233265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] infrastructure-agent: init at 1.53.0
+Date: Sun, 23 Jun 2024 00:09:32 +0000
+Message-ID: <233115.c2184258663@nixpkgs.nixlore.dev>
+In-Reply-To: <233115@nixpkgs.nixlore.dev>
+References: <233115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233265#issuecomment-2180120982
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233115#issuecomment-2184258663
+X-GitHub-Login: DavSanchez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we can close this now, because https://github.com/NixOS/nixpkgs/pull/319047 makes Mesa/Darwin a separate code path, and https://github.com/NixOS/nixpkgs/pull/290421 should get rid of most of its usages.
+Updated package to latest version
