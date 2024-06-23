@@ -1,19 +1,27 @@
 From: "QazCetelic" <QazCetelic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] cockpit: init at 284
-Date: Sun, 23 Jun 2024 18:16:01 +0000
-Message-ID: <209192.c2185259609@nixpkgs.nixlore.dev>
-In-Reply-To: <209192@nixpkgs.nixlore.dev>
-References: <209192@nixpkgs.nixlore.dev>
+Date: Sun, 23 Jun 2024 18:17:57 +0000
+Message-ID: <209192.rc1650157288@nixpkgs.nixlore.dev>
+In-Reply-To: <209192.patch.f772d2e69b45@nixpkgs.nixlore.dev>
+References: <209192@nixpkgs.nixlore.dev> <209192.patch.f772d2e69b45@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209192#issuecomment-2185259609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209192#discussion_r1650157288
 X-GitHub-Login: QazCetelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think it is :smile: 
+> diff --git a/pkgs/servers/monitoring/cockpit/default.nix b/pkgs/servers/monitoring/cockpit/default.nix
+> @@ -0,0 +1,226 @@
+> [...]
+> +    "--with-default-session-path=/run/wrappers/bin:/run/current-system/sw/bin"
+> +  ];
+> +
+> +  enableParallelBuilding = true;
+> +
+> +  preBuild = ''
+> +    patchShebangs \
+> +      tools/test-driver
 
-[Screencast_cockpit_development.webm](https://github.com/NixOS/nixpkgs/assets/51381523/38474c2b-6384-41fb-bc19-27d24765ecad)
-
-The responsible module is "playground" located at [pkg/playground](https://github.com/cockpit-project/cockpit/tree/main/pkg/playground). I've cloned the project and deleted the folder and everything works fine. The console only shows a few unrelated errors.
+Perhaps `.../pkg/playground` could be deleted here?
