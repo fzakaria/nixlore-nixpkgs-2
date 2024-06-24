@@ -1,15 +1,15 @@
 From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tidgi: init at 0.9.6
-Date: Mon, 24 Jun 2024 04:49:47 +0000
-Message-ID: <247713.r2134617340@nixpkgs.nixlore.dev>
+Date: Mon, 24 Jun 2024 15:34:53 +0000
+Message-ID: <247713.c2186860285@nixpkgs.nixlore.dev>
 In-Reply-To: <247713@nixpkgs.nixlore.dev>
 References: <247713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247713#pullrequestreview-2134617340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247713#issuecomment-2186860285
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, could you rebase this?
+@DontEatOreo could you check if this builds and runs properly?
