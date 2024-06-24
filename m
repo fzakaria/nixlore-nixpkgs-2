@@ -1,29 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Mourey" <Mourey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmo: init at 0.18.4
-Date: Tue, 11 Jun 2024 21:44:13 +0000
-Message-ID: <257247.rc1635512551@nixpkgs.nixlore.dev>
-In-Reply-To: <257247.patch.fe25f0bf9120@nixpkgs.nixlore.dev>
-References: <257247@nixpkgs.nixlore.dev> <257247.patch.fe25f0bf9120@nixpkgs.nixlore.dev>
+Subject: Re: Package request: mojo
+Date: Mon, 24 Jun 2024 13:32:28 +0000
+Message-ID: <257274.c2186594790@nixpkgs.nixlore.dev>
+In-Reply-To: <257274@nixpkgs.nixlore.dev>
+References: <257274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257247#discussion_r1635512551
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257274#issuecomment-2186594790
+X-GitHub-Login: Mourey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/cosmo/default.nix b/pkgs/development/tools/cosmo/default.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +    }
-> +    .${system}
-> +    or (throw "Unsupported system: ${system}");
-> +in
-> +  stdenvNoCC.mkDerivation rec {
-> +    inherit
-> +      version
-> +      ;
-
-```suggestion
-    inherit version;
-```
+Any updates on this? The python inter ops  is essential
