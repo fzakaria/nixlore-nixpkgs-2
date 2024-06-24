@@ -1,27 +1,17 @@
-From: "DavSanchez" <DavSanchez@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] opentelemetry-collector-builder: init at 0.101.0
-Date: Mon, 24 Jun 2024 15:33:42 +0000
-Message-ID: <258467.rc1651239293@nixpkgs.nixlore.dev>
-In-Reply-To: <258467.rc1650921472@nixpkgs.nixlore.dev>
-References: <258467@nixpkgs.nixlore.dev> <258467.rc1650921472@nixpkgs.nixlore.dev>
+Subject: Re: Python: `overridePythonAttrs` should support `final: prev:` style overrides
+Date: Mon, 24 Jun 2024 21:58:09 +0000
+Message-ID: <258246.c2187479895@nixpkgs.nixlore.dev>
+In-Reply-To: <258246@nixpkgs.nixlore.dev>
+References: <258246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258467#discussion_r1651239293
-X-GitHub-Login: DavSanchez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258246#issuecomment-2187479895
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opentelemetry-collector-builder/package.nix b/pkgs/by-name/op/opentelemetry-collector-builder/package.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +  '';
-> +
-> +  meta = {
-> +    description = "OpenTelemetry Collector";
-> +    homepage = "https://github.com/open-telemetry/opentelemetry-collector.git";
-> +    changelog = "https://github.com/open-telemetry/opentelemetry-collector/blob/${src.rev}/CHANGELOG.md";
-> +    license = lib.licenses.asl20;
-> +    maintainers = with lib.maintainers; [ DavSanchez ];
+for simple packages, a stopgap fix is to use `toPythonModule (stdenv.mkDerivation (finalAttrs: { ... }))`. you'll have to add the [appropriate setup hooks](https://github.com/NixOS/nixpkgs/blob/771302c608e5c87cfbb1f05847509cd3b3136fdc/doc/languages-frameworks/python.section.md#setup-hooks-setup-hooks) to `native{Build,Check}Inputs` which `buildPythonPackage` would ordinarily takes care of though.
 
-Sorry, didn't notice. It's now fixed!
+not the best ergonomics, but if you _need_ it, at least it is possible.
