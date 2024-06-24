@@ -1,17 +1,21 @@
-From: "YoshiRulz" <YoshiRulz@users.noreply.github.com>
+From: "lostmsu" <lostmsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: dotnet package fetching experience
-Date: Mon, 24 Jun 2024 13:47:47 +0000
-Message-ID: <179136.c2186627310@nixpkgs.nixlore.dev>
+Date: Mon, 24 Jun 2024 17:39:20 +0000
+Message-ID: <179136.c2187084837@nixpkgs.nixlore.dev>
 In-Reply-To: <179136@nixpkgs.nixlore.dev>
 References: <179136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179136#issuecomment-2186627310
-X-GitHub-Login: YoshiRulz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179136#issuecomment-2187084837
+X-GitHub-Login: lostmsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've partially reverted your edits to [the wiki](https://wiki.nixos.org/wiki/DotNET) so it reflects the intended `fetch-deps` method. As noted above, it must be `nugetDeps = "";` to init, not `nugetDeps = null;`. I'll submit a PR for the manual if it hasn't been fixed already.
+@YoshiRulz this is probably not the best place to discuss it.
 
-If you push your code somewhere I could review it for you. `buildDotnetModule` is now in a good state, comparable to Python, Rust, etc., and hacks are only needed for unorthodox setups.
+You probably have not noticed it, but I completely removed `fetch-deps` method from the wiki, because in comparison to `nuget-to-nix` it wasted me over 1h trying to get it working and eventually I gave up alltogether while `nuget-to-nix` worked the first time without any shenanigans with nix build system. Unless there is some clear advantage to `fetch-deps` I think it should be completely retired.
+
+Consequentially, I think wiki should say to put `nugetDeps = ./nuget-dep.nix` and tell the reader to use `nuget-to-nix` and never even mention `nugetDeps = null` or `nugetDeps = ""` in the first place.
+
+The same applies to documentation.
