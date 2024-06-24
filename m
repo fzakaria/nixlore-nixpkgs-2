@@ -1,24 +1,22 @@
-From: "YoshiRulz" <YoshiRulz@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: dotnet package fetching experience
-Date: Mon, 24 Jun 2024 20:18:30 +0000
-Message-ID: <179136.c2187333541@nixpkgs.nixlore.dev>
+Date: Mon, 24 Jun 2024 20:23:24 +0000
+Message-ID: <179136.c2187340713@nixpkgs.nixlore.dev>
 In-Reply-To: <179136@nixpkgs.nixlore.dev>
 References: <179136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179136#issuecomment-2187333541
-X-GitHub-Login: YoshiRulz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179136#issuecomment-2187340713
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ```
-> $ nix-build -A fetch-deps
-> error: getting status of '/home/lost/Queen.NixOS/cloud/default.nix': No such file or directory
-> ```
-> 
-> Well guess what? Nowhere do wiki or docs say you have to put your `buildDotnetModule` in a `default.nix`. Guess what number 2? In `nixpkgs` repository majority of the primary package files are instead called `package.nix`. So if you are following their convention (which I did), the current suggestion in the wiki is basically broken.
+> The point is that you don't need to _carefully_ set up `nuget-to-nix`. It works well straight away.
 
-That error message isn't from anything .NET-related though, it's from the Nix CLI. The .NET section of the manual makes the (IMO fair) assumption that you're familiar with these more fundamental concepts: Nixpkgs' by-name is its own convention which doesn't affect development outside of Nixpkgs. If you wanted to keep the filename then you'd need to pass `-f package.nix`.
+In any case my frustration at the time was due to the mismatch between documentation and code behaviour, _not_ the fact that you have to be careful in the steps. (Pretty much everything in nixpkgs requires careful attention to the steps :upside_down_face:) . I tried `nuget-to-nix` at the time (with my best effort, having zero knowledge) and ended up with the same error; though obviously it was user error, it's certainly not a foolproof script that "just works".
 
-Perhaps the docs for packaging .NET apps could be made clearer for those not already well-versed in Nix, but I don't think going back to manual `nuget-to-nix` invocation would be an improvement on the whole.
+Also, I should note, `fetch-deps` uses `dotnet restore` + `nuget-to-nix` anyway:
+https://github.com/NixOS/nixpkgs/blob/b5447275d2d3314e85880357f9ea4828c7070610/pkgs/build-support/dotnet/build-dotnet-module/default.nix#L303-L326
+
+So as was said, `fetch-deps` is a more automated way to achieve the same end result.
