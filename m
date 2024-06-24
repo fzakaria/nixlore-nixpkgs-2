@@ -1,15 +1,15 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] advanced-rest-client: init at 17.0.9
-Date: Wed, 12 Jun 2024 18:38:35 +0000
-Message-ID: <247651.closed.1718217515@nixpkgs.nixlore.dev>
-In-Reply-To: <247651@nixpkgs.nixlore.dev>
-References: <247651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tidgi: init at 0.9.6
+Date: Mon, 24 Jun 2024 04:49:47 +0000
+Message-ID: <247713.r2134617340@nixpkgs.nixlore.dev>
+In-Reply-To: <247713@nixpkgs.nixlore.dev>
+References: <247713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247651
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247713#pullrequestreview-2134617340
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Hi, could you rebase this?
