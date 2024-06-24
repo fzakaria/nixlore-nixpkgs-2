@@ -1,15 +1,15 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/kanidm: add basic provisioning
-Date: Sun, 09 Jun 2024 16:16:46 +0000
-Message-ID: <251598.c2156684592@nixpkgs.nixlore.dev>
-In-Reply-To: <251598@nixpkgs.nixlore.dev>
-References: <251598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stag-audio-tagger: init at 1.0.0
+Date: Mon, 24 Jun 2024 04:42:18 +0000
+Message-ID: <251863.r2134609601@nixpkgs.nixlore.dev>
+In-Reply-To: <251863@nixpkgs.nixlore.dev>
+References: <251863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251598#issuecomment-2156684592
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251863#pullrequestreview-2134609601
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased on master and moved release notes to 2411. Tests run successfully again now that we are on kanidm v1.2.3.
+Hi, could you move this to `pkgs/by-name` as well?
