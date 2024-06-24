@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pulsarctl: 2.11.1.3 -> 4.0.0.4
-Date: Tue, 18 Jun 2024 01:52:26 +0000
-Message-ID: <242222.c2174761747@nixpkgs.nixlore.dev>
+Date: Mon, 24 Jun 2024 23:10:23 +0000
+Message-ID: <242222.c2187580728@nixpkgs.nixlore.dev>
 In-Reply-To: <242222@nixpkgs.nixlore.dev>
 References: <242222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242222#issuecomment-2174761747
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242222#issuecomment-2187580728
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,7 +23,7 @@ meta.homepage for pulsarctl is: https://github.com/streamnative/pulsarctl
 
 ###### To inspect upstream changes
 
-- [Compare changes on GitHub](https://github.com/streamnative/pulsarctl/compare/v2.11.1.3...v3.3.0.3)
+- [Compare changes on GitHub](https://github.com/streamnative/pulsarctl/compare/v2.11.1.3...v3.4.0-SNAPSHOT)
 
 ###### Impact
 
@@ -33,8 +33,8 @@ meta.homepage for pulsarctl is: https://github.com/streamnative/pulsarctl
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 3.3.0.3 with grep in /nix/store/hyhw255q78wk9v09h04g3sw20yljv3pn-pulsarctl-3.3.0.3
-- found 3.3.0.3 in filename of file in /nix/store/hyhw255q78wk9v09h04g3sw20yljv3pn-pulsarctl-3.3.0.3
+- found 3.4.0-SNAPSHOT with grep in /nix/store/f4gghgk0yh51i5vyba7krj6wjajlv4ic-pulsarctl-3.4.0-SNAPSHOT
+- found 3.4.0-SNAPSHOT in filename of file in /nix/store/f4gghgk0yh51i5vyba7krj6wjajlv4ic-pulsarctl-3.4.0-SNAPSHOT
 
 ---
 
@@ -53,7 +53,7 @@ pulsarctl
 
 Either **download from Cachix**:
 ```
-nix-store -r /nix/store/hyhw255q78wk9v09h04g3sw20yljv3pn-pulsarctl-3.3.0.3 \
+nix-store -r /nix/store/f4gghgk0yh51i5vyba7krj6wjajlv4ic-pulsarctl-3.4.0-SNAPSHOT \
   --option binary-caches 'https://cache.nixos.org/ https://nix-community.cachix.org/' \
   --option trusted-public-keys '
   nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=
@@ -65,16 +65,16 @@ For the Cachix download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A pulsarctl https://github.com/r-ryantm/nixpkgs/archive/35962ef31123390fa950fee2712be67db44df7c0.tar.gz
+nix-build -A pulsarctl https://github.com/r-ryantm/nixpkgs/archive/75f7514224e6e47adba3416ad798208801a59b6c.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/35962ef31123390fa950fee2712be67db44df7c0#pulsarctl
+nix build github:r-ryantm/nixpkgs/75f7514224e6e47adba3416ad798208801a59b6c#pulsarctl
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/hyhw255q78wk9v09h04g3sw20yljv3pn-pulsarctl-3.3.0.3
-ls -la /nix/store/hyhw255q78wk9v09h04g3sw20yljv3pn-pulsarctl-3.3.0.3/bin
+ls -la /nix/store/f4gghgk0yh51i5vyba7krj6wjajlv4ic-pulsarctl-3.4.0-SNAPSHOT
+ls -la /nix/store/f4gghgk0yh51i5vyba7krj6wjajlv4ic-pulsarctl-3.4.0-SNAPSHOT/bin
 ```
 ---
 
