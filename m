@@ -1,19 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "lainconn" <lainconn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stag-audio-tagger: init at 1.0.0
-Date: Mon, 24 Jun 2024 04:44:25 +0000
-Message-ID: <251863.c2185594847@nixpkgs.nixlore.dev>
-In-Reply-To: <251863@nixpkgs.nixlore.dev>
-References: <251863@nixpkgs.nixlore.dev>
+Subject: Re: NixOS boots to tty1 instead of graphical session
+Date: Wed, 26 Jun 2024 01:17:22 +0000
+Message-ID: <251974.c2190331691@nixpkgs.nixlore.dev>
+In-Reply-To: <251974@nixpkgs.nixlore.dev>
+References: <251974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251863#issuecomment-2185594847
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251974#issuecomment-2190331691
+X-GitHub-Login: lainconn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 251863` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- stag-audio-tagger
+@alois31 I am sorry if my question is stupid, but i am new to Nixos. Where do i have to paste the following code: `services.xserver.displayManager.sddm.settings.General.DisplayServer = "x11-user"`
