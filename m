@@ -1,42 +1,17 @@
-From: "Alexnortung" <Alexnortung@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: buildBunModule
-Date: Sun, 16 Jun 2024 12:36:03 +0000
-Message-ID: <255890.c2171513443@nixpkgs.nixlore.dev>
-In-Reply-To: <255890@nixpkgs.nixlore.dev>
-References: <255890@nixpkgs.nixlore.dev>
+Subject: Re: `python-matter-server` missing runtime dependencies in nixpkgs-unstable.
+Date: Wed, 26 Jun 2024 23:23:23 +0000
+Message-ID: <255774.c2192778616@nixpkgs.nixlore.dev>
+In-Reply-To: <255774@nixpkgs.nixlore.dev>
+References: <255774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255890#issuecomment-2171513443
-X-GitHub-Login: Alexnortung
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255774#issuecomment-2192778616
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, I compared the output of using `--compile` and not using it. And it seems to be much better to use it without `--compile`. Here is the final build and install phase
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```nix
-  buildPhase = ''
-    runHook preBuild
-
-    ln -s ${node_modules}/node_modules ./
-    bun build --minify --target bun src/app.ts > app.js
-
-    runHook postBuild
-  '';
-
-  installPhase = ''
-    runHook preInstall
-
-    mkdir -p $out/bin
-
-    cp app.js $out/app.js
-
-    # bun is referenced naked in the package.json generated script
-    makeBinaryWrapper ${bun}/bin/bun $out/bin/$pname \
-      --add-flags "run --prefer-offline --no-install $out/app.js"
-
-    runHook postInstall
-  '';
-```
-
-I know that this is only for compiling a single entrypoint without a custom build script. But I think it is worth sharing anyway.
+https://discourse.nixos.org/t/compiling-the-matter-sdk-on-nixos/47742/1
