@@ -1,32 +1,22 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/waybar: use upstream service file
-Date: Wed, 26 Jun 2024 14:13:17 +0000
-Message-ID: <242728.r2142017773@nixpkgs.nixlore.dev>
-In-Reply-To: <242728@nixpkgs.nixlore.dev>
-References: <242728@nixpkgs.nixlore.dev>
+Date: Wed, 26 Jun 2024 14:18:20 +0000
+Message-ID: <242728.rc1654965896@nixpkgs.nixlore.dev>
+In-Reply-To: <242728.patch.ba0f895f6605@nixpkgs.nixlore.dev>
+References: <242728@nixpkgs.nixlore.dev> <242728.patch.ba0f895f6605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242728#pullrequestreview-2142017773
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242728#discussion_r1654965896
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/wa/waybar/package.nix b/pkgs/by-name/wa/waybar/package.nix
+> @@ -153,6 +155,7 @@ stdenv.mkDerivation (finalAttrs: {
+>        "cava" = cavaSupport;
+>        "dbusmenu-gtk" = traySupport;
+>        "jack" = jackSupport;
+> +      "libevdev" = evdevSupport;
 
-Looks good, thanks!
-
----
-
-Result of `nixpkgs-review pr 242728` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  1 package built:
-
-- waybar
-
-Reviewed-by: minijackson <minijackson@users.noreply.github.com>
+this is already in the derivation... conflict resolution issue / rebase needed? https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/wa/waybar/package.nix#L156
