@@ -1,15 +1,31 @@
-From: "maksar" <maksar@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix GHC loadArchive clang++ error on macOS
-Date: Sat, 15 Jun 2024 12:53:33 +0000
-Message-ID: <149942.c2169525876@nixpkgs.nixlore.dev>
-In-Reply-To: <149942@nixpkgs.nixlore.dev>
-References: <149942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib.meta.getLicenseFromSpdxIdOr: init
+Date: Wed, 26 Jun 2024 02:44:40 +0000
+Message-ID: <149990.rc1653850458@nixpkgs.nixlore.dev>
+In-Reply-To: <149990.rc1558108473@nixpkgs.nixlore.dev>
+References: <149990@nixpkgs.nixlore.dev> <149990.rc1558108473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149942#issuecomment-2169525876
-X-GitHub-Login: maksar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149990#discussion_r1653850458
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@harryaskham JFYI we are still using this patch on 9.8.2 and it helps on darwin and doesn't hurt on linux.
+> diff --git a/lib/meta.nix b/lib/meta.nix
+> @@ -139,18 +140,34 @@ rec {
+> [...]
+> +     lib.getLicenseFromSpdxId' "MY LICENSE" lib.licenses.free == lib.licenses.free
+> +     => true
+> +     lib.getLicenseFromSpdxId' "MY LICENSE" null
+> +     => null
+> +     lib.getLicenseFromSpdxId' "MY LICENSE" (builtins.abort "No SPDX ID matches MY LICENSE")
+> +     => error: evaluation aborted with the following error message: 'No SPDX ID matches MY LICENSE'
+> +  */
+> +  getLicenseFromSpdxId' =
+
+> I'd say let's just introduce the -Or variant for now. One step at a time :)
+
+Addressed.
+
+Please take a look.
