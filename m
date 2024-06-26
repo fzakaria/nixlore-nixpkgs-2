@@ -1,13 +1,13 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "Cynerd" <Cynerd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nodejs: fix cross compilation for armv7l
-Date: Wed, 26 Jun 2024 12:15:09 +0000
-Message-ID: <220204.rc1654696269@nixpkgs.nixlore.dev>
+Date: Wed, 26 Jun 2024 13:17:43 +0000
+Message-ID: <220204.rc1654823083@nixpkgs.nixlore.dev>
 In-Reply-To: <220204.rc1631333690@nixpkgs.nixlore.dev>
 References: <220204@nixpkgs.nixlore.dev> <220204.rc1631333690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220204#discussion_r1654696269
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220204#discussion_r1654823083
+X-GitHub-Login: Cynerd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,6 @@ Content-Transfer-Encoding: 8bit
 > +  # thus that is the only one handled here.
 > +  callPackageNodejs =
 
-Isn’t `override{,Attrs}` enough in this case?
+You are right.
+
+I will move it to the vxx.nix files.
