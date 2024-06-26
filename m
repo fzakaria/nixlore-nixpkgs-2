@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] limesurvey: 3.27.33+220125 -> 5.6.9+230306
-Date: Tue, 25 Jun 2024 23:19:54 +0000
-Message-ID: <222149.rc1653731189@nixpkgs.nixlore.dev>
-In-Reply-To: <222149.patch.b64eb5bbbf3e@nixpkgs.nixlore.dev>
-References: <222149@nixpkgs.nixlore.dev> <222149.patch.b64eb5bbbf3e@nixpkgs.nixlore.dev>
+Date: Wed, 26 Jun 2024 06:28:59 +0000
+Message-ID: <222149.rc1654195923@nixpkgs.nixlore.dev>
+In-Reply-To: <222149.rc1653731189@nixpkgs.nixlore.dev>
+References: <222149@nixpkgs.nixlore.dev> <222149.rc1653731189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222149#discussion_r1653731189
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222149#discussion_r1654195923
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      '';
 > +    };
 
-And who do you think read that description, when they rebuilt into NixOS 23.05? This looks like a major security faux-pas to me.
+You're absolutely right, I apologize for this. I opened #322585 and will backport as far as possible.
