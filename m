@@ -1,15 +1,15 @@
-From: "lainconn" <lainconn@users.noreply.github.com>
+From: "Tommimon" <Tommimon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS boots to tty1 instead of graphical session
-Date: Wed, 26 Jun 2024 01:17:22 +0000
-Message-ID: <251974.c2190331691@nixpkgs.nixlore.dev>
-In-Reply-To: <251974@nixpkgs.nixlore.dev>
-References: <251974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mcontrolcenter: init at 0.4.1
+Date: Wed, 26 Jun 2024 23:44:37 +0000
+Message-ID: <251816.c2192796717@nixpkgs.nixlore.dev>
+In-Reply-To: <251816@nixpkgs.nixlore.dev>
+References: <251816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251974#issuecomment-2190331691
-X-GitHub-Login: lainconn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251816#issuecomment-2192796717
+X-GitHub-Login: Tommimon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alois31 I am sorry if my question is stupid, but i am new to Nixos. Where do i have to paste the following code: `services.xserver.displayManager.sddm.settings.General.DisplayServer = "x11-user"`
+[#306216](https://github.com/NixOS/nixpkgs/pull/306216) has just been merged, mcontrolcenter is now into master, there is no need for this pull request any more, please can we close it?
