@@ -1,15 +1,15 @@
-From: "PowerUser64" <PowerUser64@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_zrythm_1.0.0-beta.4.9.1_=E2=86=92_1.0.0-bet?= =?utf-8?q?a.4.12.34?=
-Date: Thu, 02 May 2024 19:37:41 +0000
-Message-ID: <252561.closed.1714678661@nixpkgs.nixlore.dev>
-In-Reply-To: <252561@nixpkgs.nixlore.dev>
-References: <252561@nixpkgs.nixlore.dev>
+Subject: Re: systemctl mask --runtime has no effect
+Date: Thu, 27 Jun 2024 21:41:27 +0000
+Message-ID: <252591.c2195707561@nixpkgs.nixlore.dev>
+In-Reply-To: <252591@nixpkgs.nixlore.dev>
+References: <252591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252561
-X-GitHub-Login: PowerUser64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252591#issuecomment-2195707561
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This is a quirk of the fact that nixos puts its systemd configuration in `/etc` rather than `/usr/lib`, because systemd prioritizes `/etc` over `/run` over `/usr/lib`.
