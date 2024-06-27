@@ -1,15 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "diniamo" <diniamo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] playerctl: add daemon service
-Date: Wed, 26 Jun 2024 19:36:23 +0000
-Message-ID: <200654.c2192490607@nixpkgs.nixlore.dev>
+Date: Thu, 27 Jun 2024 06:51:35 +0000
+Message-ID: <200654.c2193931368@nixpkgs.nixlore.dev>
 In-Reply-To: <200654@nixpkgs.nixlore.dev>
 References: <200654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200654#issuecomment-2192490607
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200654#issuecomment-2193931368
+X-GitHub-Login: diniamo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aacebedo I added a release note. Can you verify that it looks ok? Ping me once ofborg is happy for merge.
+I don't know if that's a big deal, but there is a typo in the commit message.
