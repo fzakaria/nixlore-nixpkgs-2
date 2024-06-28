@@ -1,17 +1,17 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python: `overridePythonAttrs` should support `final: prev:` style overrides
-Date: Mon, 24 Jun 2024 21:58:09 +0000
-Message-ID: <258246.c2187479895@nixpkgs.nixlore.dev>
-In-Reply-To: <258246@nixpkgs.nixlore.dev>
-References: <258246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] opentelemetry-collector-builder: init at 0.101.0
+Date: Fri, 28 Jun 2024 12:10:09 +0000
+Message-ID: <258467.c2196769215@nixpkgs.nixlore.dev>
+In-Reply-To: <258467@nixpkgs.nixlore.dev>
+References: <258467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258246#issuecomment-2187479895
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258467#issuecomment-2196769215
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-for simple packages, a stopgap fix is to use `toPythonModule (stdenv.mkDerivation (finalAttrs: { ... }))`. you'll have to add the [appropriate setup hooks](https://github.com/NixOS/nixpkgs/blob/771302c608e5c87cfbb1f05847509cd3b3136fdc/doc/languages-frameworks/python.section.md#setup-hooks-setup-hooks) to `native{Build,Check}Inputs` which `buildPythonPackage` would ordinarily takes care of though.
+It seems to require `go` in PATH, but since the user might prefer to control which go binary to use, i consider it fine to not wrap or propagate the go compiler.
 
-not the best ergonomics, but if you _need_ it, at least it is possible.
+LGTM, will squash-merge
