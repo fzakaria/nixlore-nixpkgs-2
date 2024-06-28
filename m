@@ -1,15 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tidgi: init at 0.9.6
-Date: Wed, 26 Jun 2024 04:55:10 +0000
-Message-ID: <247713.merged.1719377710@nixpkgs.nixlore.dev>
-In-Reply-To: <247713@nixpkgs.nixlore.dev>
-References: <247713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boilr: init at 1.9.4
+Date: Fri, 28 Jun 2024 14:31:19 +0000
+Message-ID: <247991.r2148197999@nixpkgs.nixlore.dev>
+In-Reply-To: <247991@nixpkgs.nixlore.dev>
+References: <247991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247713
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247991#pullrequestreview-2148197999
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b08426362566e5286f56af191a84df1f458b47b2.
+Approved.
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>
