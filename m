@@ -1,15 +1,15 @@
-From: "GimmeDataNow" <GimmeDataNow@users.noreply.github.com>
+From: "apraga" <apraga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: espanso-wayland: service start failure
-Date: Sat, 22 Jun 2024 21:20:58 +0000
-Message-ID: <249364.c2184193362@nixpkgs.nixlore.dev>
-In-Reply-To: <249364@nixpkgs.nixlore.dev>
-References: <249364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Multiqc : init at 1.15
+Date: Sat, 29 Jun 2024 14:52:02 +0000
+Message-ID: <249329.c2198220085@nixpkgs.nixlore.dev>
+In-Reply-To: <249329@nixpkgs.nixlore.dev>
+References: <249329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249364#issuecomment-2184193362
-X-GitHub-Login: GimmeDataNow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249329#issuecomment-2198220085
+X-GitHub-Login: apraga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any updates on this?
+@zeuner Sorry to ping you again, but if you could validate the change, I would appreciate it :)
