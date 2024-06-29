@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma-workspace: add glib-networking and gstreamer as dependancies (for environment variable)
-Date: Mon, 01 Jan 2024 17:17:01 +0000
-Message-ID: <101477.closed.1704129421@nixpkgs.nixlore.dev>
-In-Reply-To: <101477@nixpkgs.nixlore.dev>
-References: <101477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-folder2channel: init
+Date: Sat, 29 Jun 2024 03:01:29 +0000
+Message-ID: <101524.c2197870012@nixpkgs.nixlore.dev>
+In-Reply-To: <101524@nixpkgs.nixlore.dev>
+References: <101524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101477
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101524#issuecomment-2197870012
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@yanganto Are you still interested in trying to land this and is it still meaningful? Did a 2nd review just fall through the cracks?
