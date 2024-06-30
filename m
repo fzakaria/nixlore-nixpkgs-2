@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "hzeller" <hzeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: LuaRocks does not respect $XDG_CONFIG_HOME
-Date: Wed, 26 Jun 2024 22:34:02 +0000
-Message-ID: <260951.closed.1719441242@nixpkgs.nixlore.dev>
-In-Reply-To: <260951@nixpkgs.nixlore.dev>
-References: <260951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pico-sdk: Make full SDK available
+Date: Sun, 30 Jun 2024 15:53:28 +0000
+Message-ID: <260566.c2198604781@nixpkgs.nixlore.dev>
+In-Reply-To: <260566@nixpkgs.nixlore.dev>
+References: <260566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260951
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260566#issuecomment-2198604781
+X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+What is the verdict on this PR ?
+
+I think either this PR or the slightly simpler #321786 should be merged to make rp2040 development on NixOS possible.
