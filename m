@@ -1,19 +1,27 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OBS is missing virtual camera functionality
-Date: Mon, 01 Jul 2024 13:54:26 +0000
-Message-ID: <251655.c2200223546@nixpkgs.nixlore.dev>
-In-Reply-To: <251655@nixpkgs.nixlore.dev>
-References: <251655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] mozc: init at unstable-2024-02-09, fcitx5-mozc: 2.26.4220.102 -> unstable-2024-02-09
+Date: Mon, 01 Jul 2024 18:38:03 +0000
+Message-ID: <251706.rc1661413045@nixpkgs.nixlore.dev>
+In-Reply-To: <251706.patch.9a6b9b0de922@nixpkgs.nixlore.dev>
+References: <251706@nixpkgs.nixlore.dev> <251706.patch.9a6b9b0de922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251655#issuecomment-2200223546
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251706#discussion_r1661413045
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> can fix to
->
-> subject.user == "srghma"
+> diff --git a/pkgs/development/libraries/mozc/default.nix b/pkgs/development/libraries/mozc/default.nix
+> @@ -0,0 +1,241 @@
+> [...]
+> +      repo = "mozcdic-ut-sudachidict";
+> +      name = repo;
+> +      rev = "55f61c3fca81dec661c36c73eb29b2631c8ed618";
+> +      hash = "sha256-gNnBcuVU1M7rllfZXIrLg7WYUhKqPJsUjR8Scnq3Fw8=";
+> +    })
+> +    (fetchurl rec {
+> +      name = "jawiki";
+> +      url = "https://dumps.wikimedia.org/${name}/20240120/${name}-20240120-all-titles-in-ns0.gz";
 
-Orrr you could add "video" to that user's "extraGroups", which gives you access to camera devices including the v4l2loopback module which the virtual camera relies on. Then you don't need any of this polkit hackery.
+This link is dead. I think we'll need to revendor it to keep it alive, waybackmachine does not seem to like it. As far as I understand, revendoring should be fine under GFDL, see https://dumps.wikimedia.org/legal.html
