@@ -1,17 +1,21 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/immich: init at 1.79.1
-Date: Mon, 01 Jul 2024 22:00:24 +0000
-Message-ID: <244803.c2201151011@nixpkgs.nixlore.dev>
+Date: Mon, 01 Jul 2024 22:14:19 +0000
+Message-ID: <244803.c2201167898@nixpkgs.nixlore.dev>
 In-Reply-To: <244803@nixpkgs.nixlore.dev>
 References: <244803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244803#issuecomment-2201151011
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244803#issuecomment-2201167898
+X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The flake also exports just the package (without the module). I have this running for a few weeks now on my own server.
+> seems like your flake currently does not export the module at all?
 
-https://github.com/jvanbruegge/server-config/blob/5ee96717d8476c6671bb1c28d144007bdf74915b/flake.nix#L41 seems like your flake currently does not export the module at all?
+Sorry about that, that got lost in rebasing. Fixed now.
+
+> Would you be willing to create a PR for the package and optionally the module too?
+
+Sure, I can do so soon
