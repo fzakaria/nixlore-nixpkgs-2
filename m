@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "kini" <kini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/postfix: Add the option to use the postscreen daemon in front of smtpd
-Date: Sat, 08 Jun 2024 10:43:01 +0000
-Message-ID: <170899.c2155984205@nixpkgs.nixlore.dev>
-In-Reply-To: <170899@nixpkgs.nixlore.dev>
-References: <170899@nixpkgs.nixlore.dev>
+Subject: Re: command_not_found_handle needs to be rewritten for flakes
+Date: Mon, 01 Jul 2024 15:45:40 +0000
+Message-ID: <171054.c2200497991@nixpkgs.nixlore.dev>
+In-Reply-To: <171054@nixpkgs.nixlore.dev>
+References: <171054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170899#issuecomment-2155984205
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171054#issuecomment-2200497991
+X-GitHub-Login: kini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+For posterity, there's a NixOS module provided by the above repo (https://github.com/nix-community/nix-index-database), so you can "fix" command-not-found by simply including that module in your NixOS flake following these instructions: https://github.com/nix-community/nix-index-database#usage-in-nixos
 
-https://discourse.nixos.org/t/solved-overwrite-default-values-in-configuration-nix-postfix-postscreen/1700/6
+The module automatically turns off `programs.command-not-found.enable` and turns on `programs.nix-index.enable` with a wrapper to use the downloaded db instead of a locally generated one in `~/.cache` like `programs.nix-index.enable` would usually do.
