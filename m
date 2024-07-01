@@ -1,15 +1,15 @@
-From: "purepani" <purepani@users.noreply.github.com>
+From: "roastedramen" <roastedramen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: prowlarr: not working correctly without user
-Date: Tue, 11 Jun 2024 17:01:38 +0000
-Message-ID: <155475.c2161230400@nixpkgs.nixlore.dev>
-In-Reply-To: <155475@nixpkgs.nixlore.dev>
-References: <155475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modules/nixos-containers: add forceHostPath option for bindMounts
+Date: Mon, 01 Jul 2024 05:29:08 +0000
+Message-ID: <155486.c2199268151@nixpkgs.nixlore.dev>
+In-Reply-To: <155486@nixpkgs.nixlore.dev>
+References: <155486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155475#issuecomment-2161230400
-X-GitHub-Login: purepani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155486#issuecomment-2199268151
+X-GitHub-Login: roastedramen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On my phone rn so I can't test it, but does starting it before "network-online.target" make it deterministically fail, by chance?
+Any update on this? Or workaround? I am having the same issue trying to run postgres in a container, haven't been able to get the unix socket to work at all because bind mounting /run/postgresql doesn't work, because it doesn't exist yet on the host
