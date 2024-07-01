@@ -1,45 +1,53 @@
-From: "RomeoV" <RomeoV@users.noreply.github.com>
+From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/immich: init at 1.79.1
-Date: Mon, 01 Jul 2024 14:05:59 +0000
-Message-ID: <244803.c2200248752@nixpkgs.nixlore.dev>
+Date: Mon, 01 Jul 2024 15:49:06 +0000
+Message-ID: <244803.c2200504765@nixpkgs.nixlore.dev>
 In-Reply-To: <244803@nixpkgs.nixlore.dev>
 References: <244803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244803#issuecomment-2200248752
-X-GitHub-Login: RomeoV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244803#issuecomment-2200504765
+X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @anoadragon453, this looks like it works for me. For others struggling to get it to work:
-1. Copy Andrew's dotfile into e.g. `/etc/nixos/immich.nix`. If you typically use a stable release, change `pkgs` to `pkgs_unstable` and add a line
-```nix
-{config, lib, pkgs_unstable, ...}:
-let
-  pkgs = pkgs_unstable;
-in 
-...
-```
-3. Add something like this to your `configuration.nix`
-```nix
-{ config, lib, pkgs, ... }: 
-let
-  unstable = import <nixos-unstable> {};
-  pkgs_unstable = unstable.pkgs;
-in {
-  imports =   [
-    (import /etc/nixos/immich.nix {inherit lib config pkgs_unstable; })
-  ];
+If someone does not want to run docker containers for immich and would like a native nixos package instead, [I've packaged the current version](https://github.com/jvanbruegge/server-config/blob/master/pkgs/immich/default.nix) (`v1.106.4`) and [also built a nixos module](https://github.com/jvanbruegge/server-config/blob/master/modules/immich.nix).
 
-  services.immich = {
-    enable = true;
-    domain = "immich.your-domain.xyz";
-    port = 8006;
-    metricsPortServer = 8009;
-    metricsPortMicroservices = 8010;
-    storagePath = "/mnt/storage-box/immich";
-    logLevel = "log";
+If you use flakes, you should be able to include the module like this:
+```nix
+{
+  description = "NixOS configuration";
+
+  inputs = {
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    immich.url = "github:jvanbruegge/server-config";
+    immich.inputs.nixpkgs.follows = "nixpkgs";
   };
+
+  outputs = inputs@{ nixpkgs, immich, ... }: {
+    nixosConfigurations = {
+      hostname = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        modules = [
+          ./configuration.nix
+          immich.nixosModules.immich
+        ];
+      };
+    };
+  };
+};
 ```
-4. et voilà
+You can then use it like this:
+```nix
+services.immich = {
+  enable = true;
+  host = "0.0.0.0";
+  port = 8080;
+  mediaLocation = "/mnt/storage-box/immich";
+  openFirewall = true;
+  secretsFile = "/run/secrets/immich"; # This has at least DB_PASSWORD=<pass>
+};
+sops.secrets.immich = {};
+```
+The flake also exports just the package (without the module). I have this running for a few weeks now on my own server.
