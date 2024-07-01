@@ -1,12 +1,12 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] Add rutorrent service
-Date: Mon, 01 Jul 2024 10:58:57 +0000
-Message-ID: <216713.rc1660866505@nixpkgs.nixlore.dev>
-In-Reply-To: <216713.patch.4575922a1fec@nixpkgs.nixlore.dev>
-References: <216713@nixpkgs.nixlore.dev> <216713.patch.4575922a1fec@nixpkgs.nixlore.dev>
+Date: Mon, 01 Jul 2024 11:11:41 +0000
+Message-ID: <216713.rc1660881439@nixpkgs.nixlore.dev>
+In-Reply-To: <216713.rc1660866505@nixpkgs.nixlore.dev>
+References: <216713@nixpkgs.nixlore.dev> <216713.rc1660866505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216713#discussion_r1660866505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216713#discussion_r1660881439
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -      schedule = scgi_group,0,0,"execute.nothrow=chown,\":rtorrent\",(cfg.rpcsock)"
 > +      schedule = scgi_group,0,0,"execute.nothrow=chown,\":${cfg.rpcGroup}\",(cfg.rpcsock)"
 
-Probably not necessary anymore after https://github.com/NixOS/nixpkgs/pull/285299.
+If we do want to keep this separate `rpcGroup` option though, please set the `default = cfg.group` since this is a saner value.
