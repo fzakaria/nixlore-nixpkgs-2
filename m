@@ -1,13 +1,13 @@
-From: "jacksmithinsulander" <jacksmithinsulander@users.noreply.github.com>
+From: "9ary" <9ary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] zenroom: init at 3.5.0
-Date: Tue, 11 Jun 2024 18:18:15 +0000
-Message-ID: <238578.closed.1718129895@nixpkgs.nixlore.dev>
-In-Reply-To: <238578@nixpkgs.nixlore.dev>
-References: <238578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/fontconfig: remove misleading documentation
+Date: Tue, 02 Jul 2024 10:26:17 +0000
+Message-ID: <238912.closed.1719915977@nixpkgs.nixlore.dev>
+In-Reply-To: <238912@nixpkgs.nixlore.dev>
+References: <238912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238578
-X-GitHub-Login: jacksmithinsulander
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238912
+X-GitHub-Login: 9ary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
