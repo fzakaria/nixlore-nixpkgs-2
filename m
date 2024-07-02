@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libxslt: fix cryptoSupport by making libgcrypt-config available
-Date: Mon, 01 Jul 2024 21:46:23 +0000
-Message-ID: <242920.rc1661572226@nixpkgs.nixlore.dev>
+Date: Tue, 02 Jul 2024 00:33:33 +0000
+Message-ID: <242920.rc1661664910@nixpkgs.nixlore.dev>
 In-Reply-To: <242920.rc1260300596@nixpkgs.nixlore.dev>
 References: <242920@nixpkgs.nixlore.dev> <242920.rc1260300596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242920#discussion_r1661572226
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242920#discussion_r1661664910
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  ] ++ lib.optionals cryptoSupport [
 > +    libgcrypt
 
-This might work for an alternative: https://github.com/NixOS/nixpkgs/blob/6b251b07d2800831cf84924b69939aeeb11de763/pkgs/by-name/li/libgnome-keyring/package.nix#L20-L24
+Cool, that even works in `pkgsCross.aarch64-multiplatform.libxslt`!
