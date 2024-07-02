@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: docs: Questions about maintaining CUDA-related packaging
-Date: Thu, 20 Jun 2024 13:35:35 +0000
-Message-ID: <217780.c2180720901@nixpkgs.nixlore.dev>
-In-Reply-To: <217780@nixpkgs.nixlore.dev>
-References: <217780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ifcopenshell: 210410 -> 0.7.0a9
+Date: Tue, 02 Jul 2024 09:14:49 +0000
+Message-ID: <217656.c2202462995@nixpkgs.nixlore.dev>
+In-Reply-To: <217656@nixpkgs.nixlore.dev>
+References: <217656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217780#issuecomment-2180720901
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217656#issuecomment-2202462995
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+For reference, I have starting a similar work + I wanted to split the native package and the python package, so that we don't need to rebuild everything on each python version: https://github.com/NixOS/nixpkgs/pull/312381
 
-https://discourse.nixos.org/t/need-freelancer-for-nix-packaging-for-machine-learning-dependencies-with-cuda/47268/4
+(note, I don't mind if this one is merged before mine, as mine is not ready yet. I'll rebase if needed)
