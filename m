@@ -1,27 +1,17 @@
-From: "QazCetelic" <QazCetelic@users.noreply.github.com>
+From: "MazeChaZer" <MazeChaZer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cockpit: init at 284
-Date: Sun, 23 Jun 2024 18:17:57 +0000
-Message-ID: <209192.rc1650157288@nixpkgs.nixlore.dev>
-In-Reply-To: <209192.patch.f772d2e69b45@nixpkgs.nixlore.dev>
-References: <209192@nixpkgs.nixlore.dev> <209192.patch.f772d2e69b45@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/spiped: remove broken chmod's from preStart
+Date: Wed, 03 Jul 2024 12:04:35 +0000
+Message-ID: <209368.c2205918365@nixpkgs.nixlore.dev>
+In-Reply-To: <209368@nixpkgs.nixlore.dev>
+References: <209368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209192#discussion_r1650157288
-X-GitHub-Login: QazCetelic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209368#issuecomment-2205918365
+X-GitHub-Login: MazeChaZer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/monitoring/cockpit/default.nix b/pkgs/servers/monitoring/cockpit/default.nix
-> @@ -0,0 +1,226 @@
-> [...]
-> +    "--with-default-session-path=/run/wrappers/bin:/run/current-system/sw/bin"
-> +  ];
-> +
-> +  enableParallelBuilding = true;
-> +
-> +  preBuild = ''
-> +    patchShebangs \
-> +      tools/test-driver
+This needs a rebase/merge, as 6987ff3a4f70ea2c2a3de816eba82a06c9a6fddc also changed the line that creates the `/var/lib/spiped` directory.
 
-Perhaps `.../pkg/playground` could be deleted here?
+Otherwise, this PR looks great, the code that is removed here gave me the same problems and I also think it should go.
