@@ -1,13 +1,13 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] linux: enable EFI_ZBOOT for generic compression support
-Date: Wed, 03 Jul 2024 19:35:03 +0000
-Message-ID: <239721.rc1664658556@nixpkgs.nixlore.dev>
-In-Reply-To: <239721.patch.d5c83b4a42ce@nixpkgs.nixlore.dev>
-References: <239721@nixpkgs.nixlore.dev> <239721.patch.d5c83b4a42ce@nixpkgs.nixlore.dev>
+Date: Wed, 03 Jul 2024 21:08:49 +0000
+Message-ID: <239721.rc1664808256@nixpkgs.nixlore.dev>
+In-Reply-To: <239721.rc1664658556@nixpkgs.nixlore.dev>
+References: <239721@nixpkgs.nixlore.dev> <239721.rc1664658556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239721#discussion_r1664658556
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239721#discussion_r1664808256
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >            whenOlder "6.2" (whenAtLeast "5.8" yes); # initrd kernel parameter for EFI
 > +       # Generic compression support for EFI payloads
 
-Can you update this comment to explain why we restrict it to aarch64 for now? Just so someone stumbling over just the file (not the discussion in the PR) understands why it's there.
+Added a comment. Thanks!
