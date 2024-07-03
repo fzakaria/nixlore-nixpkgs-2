@@ -1,17 +1,15 @@
-From: "fondfinnel" <fondfinnel@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: handbrake: cant build its ffmpeg
-Date: Sat, 15 Jun 2024 00:46:47 +0000
-Message-ID: <211297.c2169002087@nixpkgs.nixlore.dev>
-In-Reply-To: <211297@nixpkgs.nixlore.dev>
-References: <211297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ChowKick: 1.1.1 -> 1.2.0
+Date: Wed, 03 Jul 2024 09:35:01 +0000
+Message-ID: <211348.c2205572501@nixpkgs.nixlore.dev>
+In-Reply-To: <211348@nixpkgs.nixlore.dev>
+References: <211348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211297#issuecomment-2169002087
-X-GitHub-Login: fondfinnel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211348#issuecomment-2205572501
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This is a different issue and already fixed in nixos-unstable-small and should be in normal nixos-unstable shortly.
-
-Sounds great, appreciate the heads up.
+Done in #322382.
