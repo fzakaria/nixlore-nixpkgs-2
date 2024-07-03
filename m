@@ -1,17 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] init: lib.{collect',flattenAttrs}
-Date: Fri, 28 Jun 2024 10:00:47 +0000
-Message-ID: <221608.c2196550353@nixpkgs.nixlore.dev>
-In-Reply-To: <221608@nixpkgs.nixlore.dev>
-References: <221608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nanopb: 0.4.6 -> 0.4.7
+Date: Wed, 03 Jul 2024 10:32:54 +0000
+Message-ID: <221658.c2205747234@nixpkgs.nixlore.dev>
+In-Reply-To: <221658@nixpkgs.nixlore.dev>
+References: <221658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221608#issuecomment-2196550353
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221658#issuecomment-2205747234
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that I'm not opposed to the addition of these functions, but we should make it very very clear that they should be used either
-- on data that is consumed in whole
-- as a last resort.
+Done in #288422.
