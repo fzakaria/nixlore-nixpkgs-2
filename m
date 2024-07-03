@@ -1,15 +1,17 @@
-From: "drmikecrowe" <drmikecrowe@users.noreply.github.com>
+From: "greg-hellings" <greg-hellings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python311Packages.xontrib-*: init at various
-Date: Wed, 03 Jul 2024 10:28:53 +0000
-Message-ID: <241386.c2205738996@nixpkgs.nixlore.dev>
+Date: Wed, 03 Jul 2024 13:53:55 +0000
+Message-ID: <241386.c2206143499@nixpkgs.nixlore.dev>
 In-Reply-To: <241386@nixpkgs.nixlore.dev>
 References: <241386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241386#issuecomment-2205738996
-X-GitHub-Login: drmikecrowe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241386#issuecomment-2206143499
+X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there interest in gathering more xontrib's into this PR?  I have another 5-6 that can be added if that would be acceptable
+> Is there interest in gathering more xontrib's into this PR? I have another 5-6 that can be added if that would be acceptable
+
+I am rebasing this PR on top of the current 0.17.0 branch, testing it more extensively, and adding a few more xontribs that I also use (most frequently xonsh-direnv). I would welcome expanding it with any others that you might have as well.
