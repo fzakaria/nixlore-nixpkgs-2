@@ -1,13 +1,13 @@
-From: "tobiasBora" <tobiasBora@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Kdenlive/mlt: enable glaxnimate to add vectorial animations
-Date: Thu, 04 Jul 2024 15:21:07 +0000
-Message-ID: <209941.rc1665845787@nixpkgs.nixlore.dev>
+Date: Thu, 04 Jul 2024 15:22:27 +0000
+Message-ID: <209941.rc1665847069@nixpkgs.nixlore.dev>
 In-Reply-To: <209941.rc1665411295@nixpkgs.nixlore.dev>
 References: <209941@nixpkgs.nixlore.dev> <209941.rc1665411295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209941#discussion_r1665845787
-X-GitHub-Login: tobiasBora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209941#discussion_r1665847069
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  , gitUpdater
 > +, enableGlaxnimate ? true
 
-Alright, I don't mind to remove it then. I saw that you plan to work on it now, should I let you do it?
+I'll remove it in the 24.05.2 PR.
