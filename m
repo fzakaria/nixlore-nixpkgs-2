@@ -1,12 +1,12 @@
 From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Kdenlive/mlt: enable glaxnimate to add vectorial animations
-Date: Thu, 04 Jul 2024 09:19:40 +0000
-Message-ID: <209941.rc1665409873@nixpkgs.nixlore.dev>
+Date: Thu, 04 Jul 2024 09:19:51 +0000
+Message-ID: <209941.rc1665410158@nixpkgs.nixlore.dev>
 In-Reply-To: <209941.patch.d27c900cb723@nixpkgs.nixlore.dev>
 References: <209941@nixpkgs.nixlore.dev> <209941.patch.d27c900cb723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209941#discussion_r1665409873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209941#discussion_r1665410158
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,14 +14,11 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/kde/kdenlive/default.nix b/pkgs/applications/kde/kdenlive/default.nix
 > @@ -80,15 +81,19 @@ mkDerivation {
-> [...]
+>      kpurpose
+>      kdeclarative
 >      wrapGAppsHook3
 > +    glaxnimate
 >    ];
 >    # Both MLT and FFMpeg paths must be set or Kdenlive will complain that it
->    # doesn't find them. See:
->    # https://github.com/NixOS/nixpkgs/issues/83885
-> -  patches = [ ./dependency-paths.patch ];
-> +  patches = [ ./dependency-paths.patch ./dependency-paths-glaxnimate.patch ];
 
-Why are these two patches separate?
+Comment is outdated now.
