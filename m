@@ -1,21 +1,55 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "Mag1cByt3s" <Mag1cByt3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] doc: Improve overlays section
-Date: Mon, 01 Jul 2024 16:46:18 +0000
-Message-ID: <255132.r2151814424@nixpkgs.nixlore.dev>
-In-Reply-To: <255132@nixpkgs.nixlore.dev>
-References: <255132@nixpkgs.nixlore.dev>
+Subject: Re: Evil-WinRM OpenSSL: initialization error
+Date: Thu, 04 Jul 2024 06:56:30 +0000
+Message-ID: <255276.c2208251089@nixpkgs.nixlore.dev>
+In-Reply-To: <255276@nixpkgs.nixlore.dev>
+References: <255276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255132#pullrequestreview-2151814424
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255276#issuecomment-2208251089
+X-GitHub-Login: Mag1cByt3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd suggest to call the arguments
+Here is a workaround to fix this issue:
 
-`final` and `prev` (`super` is a new term, if you know lib.fix already)
+```nix
+{ config, lib, pkgs, modulesPath, ... }:
 
-`final` is also often used in fixed point functions and kind of self explaining if you are familiar with that concept alread.
+{
+  # List packages installed in system profile. To search, run:
+  # $ nix search wget
+  environment.systemPackages = with pkgs; [
+    (let
+      openssl_conf = pkgs.writeText "openssl.conf" ''
+        openssl_conf = openssl_init
 
-`prev` is also kind of self explaining, since the word stems from `previous`.
+        [openssl_init]
+        providers = provider_sect
+
+        [provider_sect]
+        default = default_sect
+        legacy = legacy_sect
+
+        [default_sect]
+        activate = 1
+
+        [legacy_sect]
+        activate = 1
+      '';
+    in
+    pkgs.evil-winrm.overrideAttrs (o: {
+      nativeBuildInputs = o.nativeBuildInputs ++ [ pkgs.makeWrapper ];
+      postFixup =
+        (o.postFixup or "")
+        + ''
+          wrapProgram $out/bin/evil-winrm \
+            --prefix OPENSSL_CONF : ${openssl_conf.outPath}
+        '';
+    }))
+  ];
+}
+```
+
+It might be a better idea to create a nix overlay for this tho.
