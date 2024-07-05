@@ -1,30 +1,17 @@
-From: "breakds" <breakds@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Fcitx5 doesn't work on GNOME Wayland
-Date: Thu, 04 Jul 2024 21:10:47 +0000
-Message-ID: <129442.c2209566106@nixpkgs.nixlore.dev>
+Date: Fri, 05 Jul 2024 15:43:49 +0000
+Message-ID: <129442.c2211090827@nixpkgs.nixlore.dev>
 In-Reply-To: <129442@nixpkgs.nixlore.dev>
 References: <129442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129442#issuecomment-2209566106
-X-GitHub-Login: breakds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129442#issuecomment-2211090827
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ```nix
->     environment.sessionVariables = {
->       NIX_PROFILES =
->         "${concatStringsSep " " (reverseList config.environment.profiles)}";
->       GTK_IM_MODULE = "fcitx";
->       QT_IM_MODULE = "fcitx";
->       XMODIFIERS = "@im=fcitx";
->     };
-> ```
-> 
-> This works great for me!
-> 
-> 1. Use `environment.sessionVariables` to export `GTK_IM_MODULE`, `QT_IM_MODULE`, `XMODIFIERS` because Wayland session doesn't read `set-environment`
-> 2. Export `NIX_PROFILES`, `NIX_USER_PROFILE_DIRS`, and other Nix basic variables in `pam-environment`
+FWIW with the plasma6 module you don't need to set any environment variables for Fcitx5 to work. In fact it will yell at you if you do.
 
-Saved my day! Thanks!
+HOWEVER if you are switching over from an older version or from X11 you should make sure to delete all KDE and Fcitx-related files and subdirectories from your `~/.config` as those probably still try to launch the X11 version of Fcitx5
