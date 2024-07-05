@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "asandikci" <asandikci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nvidia-docker fails when intel-driver is used for xserver because libnvidia-ml.so.1 is not found
-Date: Tue, 04 Jun 2024 19:30:08 +0000
-Message-ID: <131608.closed.1717529408@nixpkgs.nixlore.dev>
-In-Reply-To: <131608@nixpkgs.nixlore.dev>
-References: <131608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtscrcpy: init at 1.7.0
+Date: Fri, 05 Jul 2024 13:35:49 +0000
+Message-ID: <131674.c2210892426@nixpkgs.nixlore.dev>
+In-Reply-To: <131674@nixpkgs.nixlore.dev>
+References: <131674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131608
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131674#issuecomment-2210892426
+X-GitHub-Login: asandikci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Why this PR closed? We should still need this app I guess
