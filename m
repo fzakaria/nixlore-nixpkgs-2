@@ -1,15 +1,27 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Ipopt does not set pkgConfigModules
-Date: Fri, 28 Jun 2024 22:10:45 +0000
-Message-ID: <254307.c2197719623@nixpkgs.nixlore.dev>
-In-Reply-To: <254307@nixpkgs.nixlore.dev>
-References: <254307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pidof: init at unstable-2005-01-25
+Date: Sat, 06 Jul 2024 14:47:10 +0000
+Message-ID: <254432.rc1667377424@nixpkgs.nixlore.dev>
+In-Reply-To: <254432.rc1320859661@nixpkgs.nixlore.dev>
+References: <254432@nixpkgs.nixlore.dev> <254432.rc1320859661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254307#issuecomment-2197719623
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254432#discussion_r1667377424
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm currently building casadi with ipopt without doing the above (just the usual `pkg-config` in `nativeBuildInputs` and `ipopt` in `buildInputs`. Did someone fix this / can this be closed?
+> diff --git a/pkgs/by-name/pi/pidof/package.nix b/pkgs/by-name/pi/pidof/package.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +    install pidof.1 -Dt $out/share/man/man1/
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "A utility to display the PID number for a given process name";
+> +    platforms = with platforms; darwin;
+> +    # Manpage says "This is free software", so I guess that's what it is?
+
+Hi @Atemu, are you still working on this?
