@@ -1,15 +1,15 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "AlexChalk" <AlexChalk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] splatmoji: init at 1.2.0
-Date: Thu, 27 Jun 2024 00:27:12 +0000
-Message-ID: <211874.closed.1719448032@nixpkgs.nixlore.dev>
-In-Reply-To: <211874@nixpkgs.nixlore.dev>
-References: <211874@nixpkgs.nixlore.dev>
+Subject: Re: Add QualCoder
+Date: Sat, 06 Jul 2024 19:47:50 +0000
+Message-ID: <211754.c2211916916@nixpkgs.nixlore.dev>
+In-Reply-To: <211754@nixpkgs.nixlore.dev>
+References: <211754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211874
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211754#issuecomment-2211916916
+X-GitHub-Login: AlexChalk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I started working on a flake here: https://github.com/AlexChalk/qualcoder-nix. I haven't tested anything, and it currently includes an impure shellscript, but the package is building successfully.
