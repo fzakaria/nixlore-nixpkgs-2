@@ -1,17 +1,15 @@
-From: "gianmarcogg03" <gianmarcogg03@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nextcloud 21 -> 22 upgrade fails during upgrade of files app on 21.05
-Date: Wed, 26 Jun 2024 10:50:28 +0000
-Message-ID: <133021.c2191396790@nixpkgs.nixlore.dev>
-In-Reply-To: <133021@nixpkgs.nixlore.dev>
-References: <133021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/octoprint: add package option
+Date: Sun, 07 Jul 2024 15:05:51 +0000
+Message-ID: <132910.c2212479800@nixpkgs.nixlore.dev>
+In-Reply-To: <132910@nixpkgs.nixlore.dev>
+References: <132910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133021#issuecomment-2191396790
-X-GitHub-Login: gianmarcogg03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132910#issuecomment-2212479800
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @gianmarcogg03 can you please file a new bug with more details to what has happened?
-
-Done: https://github.com/NixOS/nixpkgs/issues/322621.
+I no longer use this.
