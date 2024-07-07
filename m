@@ -1,15 +1,15 @@
-From: "auroraanna" <auroraanna@users.noreply.github.com>
+From: "LostAttractor" <LostAttractor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] filius: init at 2.2.0
-Date: Wed, 26 Jun 2024 10:32:08 +0000
-Message-ID: <217353.closed.1719397928@nixpkgs.nixlore.dev>
-In-Reply-To: <217353@nixpkgs.nixlore.dev>
-References: <217353@nixpkgs.nixlore.dev>
+Subject: Re: iproute: attaching xdp program not working if built without libbpf
+Date: Sun, 07 Jul 2024 15:06:51 +0000
+Message-ID: <217468.c2212480132@nixpkgs.nixlore.dev>
+In-Reply-To: <217468@nixpkgs.nixlore.dev>
+References: <217468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217353
-X-GitHub-Login: auroraanna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217468#issuecomment-2212480132
+X-GitHub-Login: LostAttractor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed by #321962
