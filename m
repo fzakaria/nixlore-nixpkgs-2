@@ -1,21 +1,17 @@
-From: "drdaeman" <drdaeman@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: whatsapp-for-linux blank screen when application starts
-Date: Fri, 07 Jun 2024 17:50:47 +0000
-Message-ID: <205613.c2155271385@nixpkgs.nixlore.dev>
-In-Reply-To: <205613@nixpkgs.nixlore.dev>
-References: <205613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] meshnamed: init at 0.2.0
+Date: Mon, 08 Jul 2024 17:27:22 +0000
+Message-ID: <205657.c2214773387@nixpkgs.nixlore.dev>
+In-Reply-To: <205657@nixpkgs.nixlore.dev>
+References: <205657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205613#issuecomment-2155271385
-X-GitHub-Login: drdaeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205657#issuecomment-2214773387
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: if the UI is completely unavailable or unresponsive, hardware acceleration can be disabled by editing `~/.config/whatsapp-for-linux/settings.conf`:
-```ini
-[web]
-hw-accel = 2
-```
+> There's a bug in the packaged version
 
-Alternatively, I found out that `WEBKIT_DISABLE_DMABUF_RENDERER=1` helps in my case, but unlike OP I have "AcceleratedSurfaceDMABuf was unable to construct a complete framebuffer" errors in the console output, indicating it's webkit2gtk bug.
+Is this just for the darwin version? Under linux, this package works fine. Can we get this merged anyway?
