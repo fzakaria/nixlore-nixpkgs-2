@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Civet
-Date: Wed, 03 Jul 2024 12:52:05 +0000
-Message-ID: <219594.c2206007144@nixpkgs.nixlore.dev>
-In-Reply-To: <219594@nixpkgs.nixlore.dev>
-References: <219594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/druid: init module and package
+Date: Tue, 09 Jul 2024 13:16:49 +0000
+Message-ID: <219942.c2217720104@nixpkgs.nixlore.dev>
+In-Reply-To: <219942@nixpkgs.nixlore.dev>
+References: <219942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219594#issuecomment-2206007144
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219942#issuecomment-2217720104
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should be packaged using buildNpmPackage instead of nodePackages.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1806
