@@ -1,15 +1,15 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "Algram" <Algram@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Foxit Reader crashes when trying to add signature image
-Date: Tue, 14 May 2024 18:35:35 +0000
-Message-ID: <196254.closed.1715711735@nixpkgs.nixlore.dev>
-In-Reply-To: <196254@nixpkgs.nixlore.dev>
-References: <196254@nixpkgs.nixlore.dev>
+Subject: Re: Microsoft Intune Portal
+Date: Tue, 09 Jul 2024 11:12:37 +0000
+Message-ID: <196237.c2217374662@nixpkgs.nixlore.dev>
+In-Reply-To: <196237@nixpkgs.nixlore.dev>
+References: <196237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196254
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196237#issuecomment-2217374662
+X-GitHub-Login: Algram
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+@samos667  Any update on packaging mdatp? I would be really interested, since my work requires it.
