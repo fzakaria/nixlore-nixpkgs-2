@@ -1,13 +1,13 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] docs: Reference packages directly in `allowUnfreePredicate`
-Date: Tue, 09 Jul 2024 07:39:35 +0000
-Message-ID: <232324.rc1669916441@nixpkgs.nixlore.dev>
-In-Reply-To: <232324.patch.d851ded4cc84@nixpkgs.nixlore.dev>
-References: <232324@nixpkgs.nixlore.dev> <232324.patch.d851ded4cc84@nixpkgs.nixlore.dev>
+Date: Tue, 09 Jul 2024 08:54:59 +0000
+Message-ID: <232324.rc1670054989@nixpkgs.nixlore.dev>
+In-Reply-To: <232324.rc1669916441@nixpkgs.nixlore.dev>
+References: <232324@nixpkgs.nixlore.dev> <232324.rc1669916441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232324#discussion_r1669916441
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232324#discussion_r1670054989
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        vscode-fhs
 > +      ]);
 
-I'm maybe overlooking something, but how do we access `vscode-fhs` in the `allowUnfreePredicate` before we've created a Nixpkgs instance?
+What does "created a Nixpkgs instance" mean?
