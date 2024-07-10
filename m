@@ -1,17 +1,22 @@
 From: "terlar" <terlar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: dockerTools: support nix2container format
-Date: Tue, 09 Jul 2024 12:40:45 +0000
-Message-ID: <175486.c2217594845@nixpkgs.nixlore.dev>
+Date: Wed, 10 Jul 2024 10:37:40 +0000
+Message-ID: <175486.c2220155614@nixpkgs.nixlore.dev>
 In-Reply-To: <175486@nixpkgs.nixlore.dev>
 References: <175486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175486#issuecomment-2217594845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175486#issuecomment-2220155614
 X-GitHub-Login: terlar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This would be really good, I haven't looked into the details. But would be nice to have this as part of the native nixpkgs tooling.
+Not the same format, but it was possible to use the `streamLayeredImage` output with `skopeo` like this:
+```
+./result | gzip -1 | skopeo --insecure-policy copy docker-archive:/dev/stdin containers-storage:xyz:123
+```
 
-Is it mainly about supporting the manifest/skopeo integration or do we want to go deeper and support the layering functionality that is supported in `nix2container`? I am currently using that and it is pretty neat.
+Since that is supported the destination could be anything that skopeo supports. I am not sure about the performance of this yet though.
+
+So would the plan be to create a patched `skopeo` in nixpkgs and then also support outputting in this format?
