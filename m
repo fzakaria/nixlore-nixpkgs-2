@@ -1,21 +1,19 @@
-From: "haras-unicorn" <haras-unicorn@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberry Pi 5 support
-Date: Wed, 10 Jul 2024 09:27:02 +0000
-Message-ID: <260754.c2220004867@nixpkgs.nixlore.dev>
-In-Reply-To: <260754@nixpkgs.nixlore.dev>
-References: <260754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trashy: Generate and install man page
+Date: Wed, 10 Jul 2024 10:09:43 +0000
+Message-ID: <260782.rc1671997191@nixpkgs.nixlore.dev>
+In-Reply-To: <260782.patch.5cd96de1e4b3@nixpkgs.nixlore.dev>
+References: <260782@nixpkgs.nixlore.dev> <260782.patch.5cd96de1e4b3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260754#issuecomment-2220004867
-X-GitHub-Login: haras-unicorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260782#discussion_r1671997191
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > It's very sad to hear that this issue has been closed and not planned :(
-> > I run NixOS successfully on 4 rpi 4, and I have started upgrading to rpi 5 slowly. It's a pity that the interest is not there, and I wish I could help somehow as I know that I am not alone!
-> > I know there are difficulties, practical and philosophical. The user base of these board is massive, and I believe I am not the only one eyeing it! Is this something that will change in the future at some point?
-> 
-> I meant that I accidentaly referenced this issue link on a PR I did 😅. Thanks to the awesome guides in this issue, I managed to install NixOS on a Raspberry PI 5, it's even running Sway (wayland). I'm really happy with it and appreciate all the hard work you guys did!
+> diff --git a/pkgs/tools/misc/trashy/default.nix b/pkgs/tools/misc/trashy/default.nix
+> @@ -17,7 +17,10 @@ rustPlatform.buildRustPackage rec {
+>      installShellCompletion --cmd trash \
 
-just to make sure it is planned then but u referencing it somehow closed it? or am i missing something?
+See https://github.com/NixOS/nixpkgs/issues/308283
