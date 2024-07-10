@@ -1,15 +1,15 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Tracking] Pam
-Date: Sun, 21 Apr 2024 22:35:32 +0000
-Message-ID: <147565.closed.1713738932@nixpkgs.nixlore.dev>
-In-Reply-To: <147565@nixpkgs.nixlore.dev>
-References: <147565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] darwin.installApplication + unpkg + unxar: init
+Date: Wed, 10 Jul 2024 07:53:42 +0000
+Message-ID: <147567.c2219804748@nixpkgs.nixlore.dev>
+In-Reply-To: <147567@nixpkgs.nixlore.dev>
+References: <147567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147565
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147567#issuecomment-2219804748
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I started on something very similar, @spease, see #293498, I'll have a closer look on the changes proposed here. Depending on the details maybe there's a "best-of-both-worlds" solution? 🙂
