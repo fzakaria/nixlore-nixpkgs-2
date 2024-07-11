@@ -1,17 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "steve-chavez" <steve-chavez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos: add per-user groups by default
-Date: Wed, 03 Jul 2024 15:08:03 +0000
-Message-ID: <199705.c2206469667@nixpkgs.nixlore.dev>
-In-Reply-To: <199705@nixpkgs.nixlore.dev>
-References: <199705@nixpkgs.nixlore.dev>
+Subject: Re: Packaging request: ALIRE, Ada LIbrary REpository
+Date: Thu, 11 Jul 2024 22:20:03 +0000
+Message-ID: <199825.c2224048454@nixpkgs.nixlore.dev>
+In-Reply-To: <199825@nixpkgs.nixlore.dev>
+References: <199825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199705#issuecomment-2206469667
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199825#issuecomment-2224048454
+X-GitHub-Login: steve-chavez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Are there any updates on this?
-
-I guess I'm waiting for the systemd sysusers thing to stabilize and be the default in NixOS ([open-ended thread](https://github.com/NixOS/nixpkgs/pull/199705#pullrequestreview-1980915694)).
+Closing as this was completed on https://github.com/NixOS/nixpkgs/pull/244743
