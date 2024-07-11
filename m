@@ -1,19 +1,35 @@
-From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
+From: "Radvendii" <Radvendii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NetworkManager's nm-online kills nixos-rebuild
-Date: Tue, 04 Jun 2024 19:11:16 +0000
-Message-ID: <180175.c2148222790@nixpkgs.nixlore.dev>
-In-Reply-To: <180175@nixpkgs.nixlore.dev>
-References: <180175@nixpkgs.nixlore.dev>
+Subject: Re: nixos/test-driver: Failing subtests break interactive testing sessions
+Date: Thu, 11 Jul 2024 13:08:07 +0000
+Message-ID: <180089.c2222897411@nixpkgs.nixlore.dev>
+In-Reply-To: <180089@nixpkgs.nixlore.dev>
+References: <180089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180175#issuecomment-2148222790
-X-GitHub-Login: AkechiShiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180089#issuecomment-2222897411
+X-GitHub-Login: Radvendii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@atemu could you please challenge upstream about the `-s` flag and its documented behavior ?
+I did a little digging on this.
 
-EDIT : This seems to have been done by @charmoniumQ I believe
+1. `subtest()` calls `self.logger.error()`
+   https://github.com/NixOS/nixpkgs/blob/master/nixos/lib/test-driver/test_driver/driver.py#L110
+1. `logger` is defined when the `Driver` gets initialized, and is a `CompositeDriver`.
+   https://github.com/NixOS/nixpkgs/blob/master/nixos/lib/test-driver/test_driver/__init__.py#L116-L135
+1. `logger.error()` calls `sys.exit(1)`
+   https://github.com/NixOS/nixpkgs/blob/master/nixos/lib/test-driver/test_driver/logger.py#L158-L161
 
-Sorry for the tag
+
+Turns out `sys.exit()` raises a `SystemExit` exception, so if we run
+```python
+try:
+    run_tests()
+except SystemExit:
+    pass
+```
+
+it will survive the failure.
+
+(note if you run it more than once, you have to substitute `test_script()` rather than `run_tests()`)
