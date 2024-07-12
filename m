@@ -1,15 +1,15 @@
-From: "jtrees" <jtrees@users.noreply.github.com>
+From: "cig0" <cig0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: restartTriggers doesn't work for user services
-Date: Sun, 07 Jul 2024 10:34:00 +0000
-Message-ID: <246611.c2212402143@nixpkgs.nixlore.dev>
-In-Reply-To: <246611@nixpkgs.nixlore.dev>
-References: <246611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kasmweb: 1.12.0 -> 1.15.0
+Date: Fri, 12 Jul 2024 00:20:55 +0000
+Message-ID: <246777.c2224174320@nixpkgs.nixlore.dev>
+In-Reply-To: <246777@nixpkgs.nixlore.dev>
+References: <246777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246611#issuecomment-2212402143
-X-GitHub-Login: jtrees
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246777#issuecomment-2224174320
+X-GitHub-Login: cig0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sg-qwt Sweet! I did not know about `sd-switch`. This is a sufficient workaround for me. Thanks for pointing me to it.
+Hi all, is this PR still viable?
