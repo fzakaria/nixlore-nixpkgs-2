@@ -1,17 +1,17 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "mtroberts" <mtroberts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] meshnamed: init at 0.2.0
-Date: Mon, 08 Jul 2024 17:27:22 +0000
-Message-ID: <205657.c2214773387@nixpkgs.nixlore.dev>
-In-Reply-To: <205657@nixpkgs.nixlore.dev>
-References: <205657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] syncthing: add support for untrusted devices
+Date: Fri, 12 Jul 2024 07:50:17 +0000
+Message-ID: <205653.c2225023051@nixpkgs.nixlore.dev>
+In-Reply-To: <205653@nixpkgs.nixlore.dev>
+References: <205653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205657#issuecomment-2214773387
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205653#issuecomment-2225023051
+X-GitHub-Login: mtroberts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There's a bug in the packaged version
+> we are trying to get #233386 merged, so we can continue the other PRs.
 
-Is this just for the darwin version? Under linux, this package works fine. Can we get this merged anyway?
+I note this has been merged for some time. Any progress on this feature?
