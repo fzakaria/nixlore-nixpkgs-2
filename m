@@ -1,17 +1,17 @@
-From: "kravemir" <kravemir@users.noreply.github.com>
+From: "Vladimir-csp" <Vladimir-csp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_When_I_try_to_open_xxxfile._ipynb_in_pycharm_=EF=BC=8C_I_ge?= =?utf-8?q?t_the_error_=E2=80=9CJCEF_is_not_supported_in_this_env...?= =?utf-8?q?=E2=80=9D?=
-Date: Fri, 28 Jun 2024 12:23:22 +0000
-Message-ID: <109347.c2196791475@nixpkgs.nixlore.dev>
-In-Reply-To: <109347@nixpkgs.nixlore.dev>
-References: <109347@nixpkgs.nixlore.dev>
+Subject: Re: Add a generic Wayland session wrapper script for login managers
+Date: Fri, 12 Jul 2024 13:12:39 +0000
+Message-ID: <109546.c2225564383@nixpkgs.nixlore.dev>
+In-Reply-To: <109546@nixpkgs.nixlore.dev>
+References: <109546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109347#issuecomment-2196791475
-X-GitHub-Login: kravemir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109546#issuecomment-2225564383
+X-GitHub-Login: Vladimir-csp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ... since #309447 was merged, everything works for me.
+> Of note is the suggestion to use uwsm https://github.com/Vladimir-csp/uwsm which sounds like it could solve this issue entirely if it were used by nix?
 
-This seems to not be backported to 24.05. I'll try it, if it works.
+After the recent round of improvements I consider it pretty stable. Bug reports and feature requests are welcome ;)
