@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nanopb: 0.4.6 -> 0.4.7
-Date: Wed, 03 Jul 2024 10:32:54 +0000
-Message-ID: <221658.closed.1720002774@nixpkgs.nixlore.dev>
-In-Reply-To: <221658@nixpkgs.nixlore.dev>
-References: <221658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tixati: drop
+Date: Fri, 12 Jul 2024 19:18:59 +0000
+Message-ID: <221623.c2226219598@nixpkgs.nixlore.dev>
+In-Reply-To: <221623@nixpkgs.nixlore.dev>
+References: <221623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221658
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221623#issuecomment-2226219598
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/why-is-the-tixati-package-removed/48964/2
