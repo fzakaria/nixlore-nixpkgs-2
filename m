@@ -1,17 +1,15 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsystemtap: 4.6 -> 5.0
-Date: Tue, 09 Jan 2024 18:40:57 +0000
-Message-ID: <143389.c1883589808@nixpkgs.nixlore.dev>
-In-Reply-To: <143389@nixpkgs.nixlore.dev>
-References: <143389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] replay-sorcery: 0.5.0 -> 0.6.0
+Date: Sat, 13 Jul 2024 22:19:32 +0000
+Message-ID: <143518.c2227118410@nixpkgs.nixlore.dev>
+In-Reply-To: <143518@nixpkgs.nixlore.dev>
+References: <143518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143389#issuecomment-1883589808
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143518#issuecomment-2227118410
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Probably someone from #276840 could look at it?
-
-libsystemtap is something different from systemtap and I don't really know what to do with it either. sorry
+Close in favour of removing the package: https://github.com/NixOS/nixpkgs/pull/326894
