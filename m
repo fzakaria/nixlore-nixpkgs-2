@@ -1,23 +1,19 @@
-From: "CyberShadow" <CyberShadow@users.noreply.github.com>
+From: "n8henrie" <n8henrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Documentation for `boot.loader.timeout` doesn't match behavior in `iso-image.nix`
-Date: Fri, 12 Jul 2024 05:54:15 +0000
-Message-ID: <207289.c2224784083@nixpkgs.nixlore.dev>
+Date: Sun, 14 Jul 2024 14:16:46 +0000
+Message-ID: <207289.c2227365243@nixpkgs.nixlore.dev>
 In-Reply-To: <207289@nixpkgs.nixlore.dev>
 References: <207289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207289#issuecomment-2224784083
-X-GitHub-Login: CyberShadow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207289#issuecomment-2227365243
+X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> which I interpret as meaning "boot immediately without waiting"
+@CyberShadow yes, it looks like you're right -- I should have done more dd.
 
-@n8henrie  I don't think that's correct. See these lines in the syslinux source code:
+https://github.com/NixOS/nixpkgs/pull/207290 should probably be reverted (or possibly just `s/35996/0/`).
 
-> `    /* Note: for both key_timeout and timeout == 0 means no limit */`
-
-and
-
-> `while (!cm->timeout || timeout_left) {`
+Opened https://github.com/NixOS/nixpkgs/issues/327122
