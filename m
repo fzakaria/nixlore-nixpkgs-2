@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] discordpy: fix ffmpeg path substitution
-Date: Mon, 15 Jul 2024 14:52:05 +0000
-Message-ID: <227670.rc1677962833@nixpkgs.nixlore.dev>
-In-Reply-To: <227670.patch.012eaa6af0ce@nixpkgs.nixlore.dev>
-References: <227670@nixpkgs.nixlore.dev> <227670.patch.012eaa6af0ce@nixpkgs.nixlore.dev>
+Date: Mon, 15 Jul 2024 19:49:49 +0000
+Message-ID: <227670.rc1678315335@nixpkgs.nixlore.dev>
+In-Reply-To: <227670.rc1677962833@nixpkgs.nixlore.dev>
+References: <227670@nixpkgs.nixlore.dev> <227670.rc1677962833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227670#discussion_r1677962833
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227670#discussion_r1678315335
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,6 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -      --replace "executable='ffmpeg'" "executable='${ffmpeg}/bin/ffmpeg'"
 > +      --replace "executable: str = 'ffmpeg'" "executable: str = '${ffmpeg}/bin/ffmpeg'"
 
-```suggestion
-      --replace-fail "executable: str = 'ffmpeg'" "executable: str = '${ffmpeg}/bin/ffmpeg'"
-```
+And we should use `lib.getExe ffmpeg`
