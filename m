@@ -1,15 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "lennartmueh" <lennartmueh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smile: init at 2.8.1
-Date: Sat, 25 May 2024 07:03:01 +0000
-Message-ID: <235355.closed.1716620581@nixpkgs.nixlore.dev>
-In-Reply-To: <235355@nixpkgs.nixlore.dev>
-References: <235355@nixpkgs.nixlore.dev>
+Subject: Re: Pixelfed nixos module can't serve images
+Date: Mon, 15 Jul 2024 14:44:32 +0000
+Message-ID: <235147.c2228676905@nixpkgs.nixlore.dev>
+In-Reply-To: <235147@nixpkgs.nixlore.dev>
+References: <235147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235355
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235147#issuecomment-2228676905
+X-GitHub-Login: lennartmueh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+May confirm, that this still reproduces on v0.11.13.
+
+I am new to hosting Pixelfed, so the following might not come as a surprise for some, but restarting `pixelfed-data-setup.service` manually solves the problem.
+
+I have a kinda untouched Pixelfed instance running and can help debugging with that one. Do let me know, in case you'd need or want help, @RaitoBezarius.
