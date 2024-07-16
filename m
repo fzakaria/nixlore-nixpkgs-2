@@ -1,15 +1,27 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/druid: init module and package
-Date: Wed, 10 Jul 2024 17:51:31 +0000
-Message-ID: <219942.r2169858028@nixpkgs.nixlore.dev>
-In-Reply-To: <219942@nixpkgs.nixlore.dev>
-References: <219942@nixpkgs.nixlore.dev>
+Date: Tue, 16 Jul 2024 11:50:19 +0000
+Message-ID: <219942.rc1679253960@nixpkgs.nixlore.dev>
+In-Reply-To: <219942.patch.99438044e72b@nixpkgs.nixlore.dev>
+References: <219942@nixpkgs.nixlore.dev> <219942.patch.99438044e72b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219942#pullrequestreview-2169858028
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219942#discussion_r1679253960
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the contribution! I've not looked atthe module yet, but here's some feedback for the package itself:
+> diff --git a/pkgs/by-name/dr/druid/package.nix b/pkgs/by-name/dr/druid/package.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +    hash = "sha256-mRYorVkNzM94LP53G78eW20N5UsvMP7Lv4rAysmPwXw=";
+> +  };
+> +  mysqlConnector = fetchurl {
+> +    url = "https://repo1.maven.org/maven2/mysql/mysql-connector-java/5.1.48/mysql-connector-java-5.1.48.jar";
+> +    hash = "sha256-VuJsqqOCH1rkr0T5x09mz4uE6gFRatOAPLsOkEm27Kg=";
+> +  };
+> +  dontBuild = true;
+> +  passthru = {
+
+passthru has to be placed near the end of the derivation, just before meta
