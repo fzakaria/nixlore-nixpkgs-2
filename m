@@ -1,61 +1,90 @@
 From: "Mag1cByt3s" <Mag1cByt3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Responder: can't get SMB related events
-Date: Mon, 15 Jul 2024 19:47:40 +0000
-Message-ID: <255281.c2229259710@nixpkgs.nixlore.dev>
+Date: Tue, 16 Jul 2024 17:29:20 +0000
+Message-ID: <255281.c2231453082@nixpkgs.nixlore.dev>
 In-Reply-To: <255281@nixpkgs.nixlore.dev>
 References: <255281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255281#issuecomment-2229259710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255281#issuecomment-2231453082
 X-GitHub-Login: Mag1cByt3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fabaff I am having the same issues. 
+so i was able to fix the issues with responder.
 
-Responder cannot listen on the SSL ports 636, 443, 5986 although these ports are not occupied.
-
-```bash
-[!] Error starting SSL server on port 636, check permissions or other servers running.
-[!] Error starting SSL server on port 443, check permissions or other servers running.
-[!] Error starting SSL server on port 5986, check permissions or other servers running.
-```
-
-I am also not seeing any SMB related events in Responder.
-
-I tried to fix the package by doing an override like so:
+I came up with these fixes:
 
 ```nix
-responder = prev.responder.overrideAttrs (oldAttrs: {
-          
-          buildInputs = oldAttrs.buildInputs or [] ++ [ pkgs.openssl ];
+(pkgs.responder.overrideAttrs (oldAttrs: rec {
+      buildInputs = oldAttrs.buildInputs or [] ++ [ pkgs.openssl pkgs.coreutils ];
 
-          postPatch = ''
-            if [ -f Responder/settings.py ]; then
-              substituteInPlace Responder/settings.py \
-                --replace "self.LogDir = os.path.join(self.ResponderPATH, 'logs')" "self.LogDir = os.path.join('/tmp/Responder/', 'logs')"
-            fi
+      installPhase = ''
+        runHook preInstall
 
-            if [ -f Responder/utils.py ]; then
-              substituteInPlace Responder/utils.py \
-                --replace "logfile = os.path.join(settings.Config.ResponderPATH, 'logs', fname)" "logfile = os.path.join('/tmp/Responder/', 'logs', fname)"
-            fi
+        mkdir -p $out/bin $out/share $out/share/Responder
+        cp -R . $out/share/Responder
 
-            if [ -f Responder/Responder.py ]; then
-              substituteInPlace Responder/Responder.py \
-                --replace "certs/responder.crt" "/tmp/Responder/certs/responder.crt" \
-                --replace "certs/responder.key" "/tmp/Responder/certs/responder.key"
-            fi
-          '';
+        makeWrapper ${python3.interpreter} $out/bin/responder \
+          --set PYTHONPATH "$PYTHONPATH:$out/bin/Responder.py" \
+          --add-flags "$out/share/Responder/Responder.py" \
+          --run "mkdir -p /tmp/Responder"
 
-          postBuild = ''
-            mkdir -p $out/tmp/Responder/certs
-            ${pkgs.openssl}/bin/openssl genrsa -out $out/tmp/Responder/certs/responder.key 2048
-            ${pkgs.openssl}/bin/openssl req -new -x509 -days 3650 -key $out/tmp/Responder/certs/responder.key -out $out/tmp/Responder/certs/responder.crt -subj "/"
-          '';
+        substituteInPlace $out/share/Responder/Responder.conf \
+          --replace "Responder-Session.log" "/tmp/Responder/Responder-Session.log" \
+          --replace "Poisoners-Session.log" "/tmp/Responder/Poisoners-Session.log" \
+          --replace "Analyzer-Session.log" "/tmp/Responder/Analyzer-Session" \
+          --replace "Config-Responder.log" "/tmp/Responder/Config-Responder.log" \
+          --replace "Responder.db" "/tmp/Responder/Responder.db"
 
-        });
+        runHook postInstall
+
+        runHook postPatch
+      '';
+
+      postInstall = ''
+        wrapProgram $out/bin/responder \
+          --run "mkdir -p /tmp/Responder/certs && ${pkgs.openssl}/bin/openssl genrsa -out /tmp/Responder/certs/responder.key 2048 && ${pkgs.openssl}/bin/openssl req -new -x509 -days 3650 -key /tmp/Responder/certs/responder.key -out /tmp/Responder/certs/responder.crt -subj '/'"
+      '';
+
+      postPatch = ''
+        if [ -f $out/share/Responder/settings.py ]; then
+          substituteInPlace $out/share/Responder/settings.py \
+            --replace "self.LogDir = os.path.join(self.ResponderPATH, 'logs')" "self.LogDir = os.path.join('/tmp/Responder/', 'logs')"
+        fi
+
+        if [ -f $out/share/Responder/utils.py ]; then
+          substituteInPlace $out/share/Responder/utils.py \
+            --replace "logfile = os.path.join(settings.Config.ResponderPATH, 'logs', fname)" "logfile = os.path.join('/tmp/Responder/', 'logs', fname)"
+        fi
+
+        if [ -f $out/share/Responder/Responder.py ]; then
+          substituteInPlace $out/share/Responder/Responder.py \
+            --replace "certs/responder.crt" "/tmp/Responder/certs/responder.crt" \
+            --replace "certs/responder.key" "/tmp/Responder/certs/responder.key"
+        fi
+
+        if [ -f $out/share/Responder/Responder.conf ]; then
+          substituteInPlace $out/share/Responder/Responder.conf \
+            --replace "certs/responder.crt" "/tmp/Responder/certs/responder.crt" \
+            --replace "certs/responder.key" "/tmp/Responder/certs/responder.key"
+        fi
+      '';
+    }))
 ```
 
-But that does not seem to change anything.
+writing logs and certs into /tmp might not be the best idea. If anyone knows a better place it would be great if we can get this upstreamed to fix the package.
+
+Also it is important to disable the firewall otherwise you won't be able to capture anything in responder.
+
+```nix
+networking.firewall.enable = false; # This one is necessary to expose ports to the netwok. Usefull for smbserver, responder, http.server, ...
+networking.nftables.enable = false; # This one is necessary to expose ports to the netwok. Usefull for smbserver, responder, http.server, ...
+  ```
+  
+@ca5ua1 my fixes should also temporarily solve the issues you have with Responder until it is fixed in upstream.
+
+@fabaff How can we improve these fixes and get them into upstream?
+
+Also as @lap1nou already mentioned it would be a good idea to somehow make the responder.conf writable by the user so the user can temporarily change settings. E.g. this is necessary when using Responder in combination with other tools like ntlmrelayx .e.g where you need to temporarily disable the HTTP and SMB servers of responder.
