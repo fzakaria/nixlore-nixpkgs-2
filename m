@@ -1,15 +1,32 @@
-From: "poperigby" <poperigby@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OpenMW not launching
-Date: Sat, 13 Jul 2024 17:30:27 +0000
-Message-ID: <252760.c2227003449@nixpkgs.nixlore.dev>
-In-Reply-To: <252760@nixpkgs.nixlore.dev>
-References: <252760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dungeondraft: init at 1.1.0.6
+Date: Tue, 16 Jul 2024 12:36:04 +0000
+Message-ID: <253034.rc1679312948@nixpkgs.nixlore.dev>
+In-Reply-To: <253034.patch.d6f1141c09a7@nixpkgs.nixlore.dev>
+References: <253034@nixpkgs.nixlore.dev> <253034.patch.d6f1141c09a7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252760#issuecomment-2227003449
-X-GitHub-Login: poperigby
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253034#discussion_r1679312948
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@AbleTheAbove should you close this issue?
+> diff --git a/pkgs/by-name/du/dungeondraft/package.nix b/pkgs/by-name/du/dungeondraft/package.nix
+> @@ -0,0 +1,88 @@
+> [...]
+> +      xorg.libXrandr
+> +      xorg.libXrender
+> +      xorg.libX11
+> +      xorg.libXi
+> +      libGL
+> +      udev
+> +      pulseaudio
+> +      gnome.zenity
+
+It seems that `gnome.zenity` has moved to `zenity`
+```suggestion
+      zenity
+```
+
+this currently breaks the build
