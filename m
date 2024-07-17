@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qemu-vm: add virtualisation.fileSystems to allow extra vm mounts
-Date: Wed, 07 Feb 2024 09:35:50 +0000
-Message-ID: <112746.c1931641534@nixpkgs.nixlore.dev>
-In-Reply-To: <112746@nixpkgs.nixlore.dev>
-References: <112746@nixpkgs.nixlore.dev>
+Subject: Re: package wkhtmltopdf wants a patched qt
+Date: Wed, 17 Jul 2024 10:51:48 +0000
+Message-ID: <112926.c2233015121@nixpkgs.nixlore.dev>
+In-Reply-To: <112926@nixpkgs.nixlore.dev>
+References: <112926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112746#issuecomment-1931641534
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112926#issuecomment-2233015121
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/mount-an-old-lvm1-disk-image/39381/5
+fixed by switching to wkhtmltopdf-bin in #327641
