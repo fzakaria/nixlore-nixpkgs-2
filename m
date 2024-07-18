@@ -1,22 +1,21 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "Mag1cByt3s" <Mag1cByt3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: k3s: data corruption on ordinary system shutdown
-Date: Thu, 18 Jul 2024 08:56:19 +0000
-Message-ID: <255783.c2235985203@nixpkgs.nixlore.dev>
-In-Reply-To: <255783@nixpkgs.nixlore.dev>
-References: <255783@nixpkgs.nixlore.dev>
+Subject: Re: Impacket (mssqlclient.py): SSL routines - legacy sigalg disallowed or unsupported
+Date: Thu, 18 Jul 2024 15:46:14 +0000
+Message-ID: <255563.c2236900638@nixpkgs.nixlore.dev>
+In-Reply-To: <255563@nixpkgs.nixlore.dev>
+References: <255563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255783#issuecomment-2235985203
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255563#issuecomment-2236900638
+X-GitHub-Login: Mag1cByt3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do other people have opinions about using the kill-all script?
+Does the impacket package support passing an OpenSSL config via an env variable?
 
-For which purpose?
-For working around the data corruption issue, the current proposed solution is to use `graceful node shutdown`.
+I fixed the openssl legacy ciphers issue for evil-winrm by creating an overlay that creates a wrapper around evil-winrm which exports the openssl config with legacy ciphers enabled using the OPENSSL_CONF env variable. 
 
-> Maybe we could add a k3s module to [srvos](https://github.com/nix-community/srvos).
+Edit: according to this post it does: https://forum.hackthebox.com/t/archetype-legacy-sigalg-error/272593/4
 
-I don't have a need for that. But we have [docs](https://github.com/NixOS/nixpkgs/blob/6af07f66608ab150d96866686fa3892901f31bac/pkgs/applications/networking/cluster/k3s/docs/USAGE.md). If you think some example is missing, docs can be improved.
+so we can easily fix this with an overlay
