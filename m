@@ -1,15 +1,15 @@
-From: "SamLukeYes" <SamLukeYes@users.noreply.github.com>
+From: "voughtdq" <voughtdq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Xonsh adds unwanted entries to PATH
-Date: Tue, 09 Jul 2024 07:36:17 +0000
-Message-ID: <248978.reopened.1720510577@nixpkgs.nixlore.dev>
-In-Reply-To: <248978@nixpkgs.nixlore.dev>
-References: <248978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] freeswitch: required inputs and native build inputs
+Date: Thu, 18 Jul 2024 03:22:15 +0000
+Message-ID: <248834.closed.1721272935@nixpkgs.nixlore.dev>
+In-Reply-To: <248834@nixpkgs.nixlore.dev>
+References: <248834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248978
-X-GitHub-Login: SamLukeYes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248834
+X-GitHub-Login: voughtdq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
