@@ -1,77 +1,46 @@
 From: "Mag1cByt3s" <Mag1cByt3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Responder: can't get SMB related events
-Date: Thu, 18 Jul 2024 14:57:58 +0000
-Message-ID: <255281.c2236794911@nixpkgs.nixlore.dev>
-In-Reply-To: <255281@nixpkgs.nixlore.dev>
-References: <255281@nixpkgs.nixlore.dev>
+Subject: Re: Evil-WinRM OpenSSL: initialization error
+Date: Thu, 18 Jul 2024 15:33:01 +0000
+Message-ID: <255276.c2236873720@nixpkgs.nixlore.dev>
+In-Reply-To: <255276@nixpkgs.nixlore.dev>
+References: <255276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255281#issuecomment-2236794911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255276#issuecomment-2236873720
 X-GitHub-Login: Mag1cByt3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just turned the responder fix into an overlay:
+I just turned the fix into an overlay
 
 ```nix
-# responder-overlay.nix
 final: prev:
 {
-  # FIX for responder: https://github.com/NixOS/nixpkgs/issues/255281#issuecomment-2229259710
-  responder-patched = prev.responder.overrideAttrs (oldAttrs: rec {
-    buildInputs = oldAttrs.buildInputs or [] ++ [ prev.openssl prev.coreutils ];
+  evil-winrm-patched = prev.evil-winrm.overrideAttrs (oldAttrs: rec {
+    nativeBuildInputs = oldAttrs.nativeBuildInputs or [] ++ [ prev.makeWrapper ];
 
-    installPhase = ''
-      runHook preInstall
+    openssl_conf = prev.writeText "openssl.conf" ''
+      openssl_conf = openssl_init
 
-      mkdir -p $out/bin $out/share $out/share/Responder
-      cp -R . $out/share/Responder
+      [openssl_init]
+      providers = provider_sect
 
-      makeWrapper ${prev.python3.interpreter} $out/bin/responder \
-        --set PYTHONPATH "$PYTHONPATH:$out/share/Responder" \
-        --add-flags "$out/share/Responder/Responder.py" \
-        --run "mkdir -p /tmp/Responder"
+      [provider_sect]
+      default = default_sect
+      legacy = legacy_sect
 
-      substituteInPlace $out/share/Responder/Responder.conf \
-        --replace "Responder-Session.log" "/tmp/Responder/Responder-Session.log" \
-        --replace "Poisoners-Session.log" "/tmp/Responder/Poisoners-Session.log" \
-        --replace "Analyzer-Session.log" "/tmp/Responder/Analyzer-Session.log" \
-        --replace "Config-Responder.log" "/tmp/Responder/Config-Responder.log" \
-        --replace "Responder.db" "/tmp/Responder/Responder.db"
+      [default_sect]
+      activate = 1
 
-      runHook postInstall
-
-      runHook postPatch
+      [legacy_sect]
+      activate = 1
     '';
 
-    postInstall = ''
-      wrapProgram $out/bin/responder \
-        --run "mkdir -p /tmp/Responder/certs && ${prev.openssl}/bin/openssl genrsa -out /tmp/Responder/certs/responder.key 2048 && ${prev.openssl}/bin/openssl req -new -x509 -days 3650 -key /tmp/Responder/certs/responder.key -out /tmp/Responder/certs/responder.crt -subj '/'"
-    '';
-
-    postPatch = ''
-      if [ -f $out/share/Responder/settings.py ]; then
-        substituteInPlace $out/share/Responder/settings.py \
-          --replace "self.LogDir = os.path.join(self.ResponderPATH, 'logs')" "self.LogDir = os.path.join('/tmp/Responder/', 'logs')"
-      fi
-
-      if [ -f $out/share/Responder/utils.py ]; then
-        substituteInPlace $out/share/Responder/utils.py \
-          --replace "logfile = os.path.join(settings.Config.ResponderPATH, 'logs', fname)" "logfile = os.path.join('/tmp/Responder/', 'logs', fname)"
-      fi
-
-      if [ -f $out/share/Responder/Responder.py ]; then
-        substituteInPlace $out/share/Responder/Responder.py \
-          --replace "certs/responder.crt" "/tmp/Responder/certs/responder.crt" \
-          --replace "certs/responder.key" "/tmp/Responder/certs/responder.key"
-      fi
-
-      if [ -f $out/share/Responder/Responder.conf ]; then
-        substituteInPlace $out/share/Responder/Responder.conf \
-          --replace "certs/responder.crt" "/tmp/Responder/certs/responder.crt" \
-          --replace "certs/responder.key" "/tmp/Responder/certs/responder.key"
-      fi
+    postFixup = ''
+      ${oldAttrs.postFixup or ""}
+      wrapProgram $out/bin/evil-winrm \
+        --prefix OPENSSL_CONF : ${openssl_conf}
     '';
   });
 }
