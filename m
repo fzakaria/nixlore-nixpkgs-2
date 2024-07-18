@@ -1,24 +1,25 @@
-From: "pwaller" <pwaller@users.noreply.github.com>
+From: "GregShiner" <GregShiner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: llvmPackages.clangUseLLVM cannot find libunwind.so
-Date: Sun, 16 Jun 2024 12:57:47 +0000
-Message-ID: <201591.c2171578642@nixpkgs.nixlore.dev>
-In-Reply-To: <201591@nixpkgs.nixlore.dev>
-References: <201591@nixpkgs.nixlore.dev>
+Subject: Re: Image retention (burn in) on high-refresh-rate monitors with nvidia gpu when behind a transparent window
+Date: Thu, 18 Jul 2024 20:52:13 +0000
+Message-ID: <201924.c2237554451@nixpkgs.nixlore.dev>
+In-Reply-To: <201924@nixpkgs.nixlore.dev>
+References: <201924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201591#issuecomment-2171578642
-X-GitHub-Login: pwaller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201924#issuecomment-2237554451
+X-GitHub-Login: GregShiner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey folks, I believe this was fixed in 555c7d1ba153b738356518ab1cfce4342582c3e5 as @SharzyL was suggesting. At least, I cannot reproduce here on my x86_64-linux. Prior to that commit I get the error you report building a `test.c`, after that commit, using clang to build something works.
-
-You can test a specific nixpkgs commit using this command, which reports an error (or doesn't show libunwind) if there is an issue.
-
+This seems stale but did you ever find a solution? I'm having the exact same issue. 
 ```
-$ nix eval --json nixpkgs/555c7d1ba153b738356518ab1cfce4342582c3e5#llvmPackages_17.clangUseLLVM.nixSupport.cc-ldflags
-["-L/nix/store/w3fpiryzpl7gdfskr754c5gkk3sm8qki-libunwind-17.0.6/lib"]
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.33, NixOS, 24.11 (Vicuna), 24.11.20240616.b60ebf5`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - nixpkgs: `/nix/store/5w7nhyvrgsa81h0kyifmbl6j97hvlzh5-source`
 ```
-
-I think this can be closed, or at least it needs more information about what is being tested precisely (nixpkgs commit in particular).
+My symptoms are exactly the same as described in the fedora post. I'm using a GTX 1070 ti as well
