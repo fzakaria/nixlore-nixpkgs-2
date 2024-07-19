@@ -1,47 +1,21 @@
-From: "Mag1cByt3s" <Mag1cByt3s@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Evil-WinRM OpenSSL: initialization error
-Date: Thu, 18 Jul 2024 15:33:01 +0000
-Message-ID: <255276.c2236873720@nixpkgs.nixlore.dev>
-In-Reply-To: <255276@nixpkgs.nixlore.dev>
-References: <255276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] doc: Improve overlays section
+Date: Fri, 19 Jul 2024 17:41:29 +0000
+Message-ID: <255132.c2239743067@nixpkgs.nixlore.dev>
+In-Reply-To: <255132@nixpkgs.nixlore.dev>
+References: <255132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255276#issuecomment-2236873720
-X-GitHub-Login: Mag1cByt3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255132#issuecomment-2239743067
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just turned the fix into an overlay
+@infinisil also see my approach of the api documentation
+https://github.com/NixOS/nixpkgs/pull/325479
 
-```nix
-final: prev:
-{
-  evil-winrm-patched = prev.evil-winrm.overrideAttrs (oldAttrs: rec {
-    nativeBuildInputs = oldAttrs.nativeBuildInputs or [] ++ [ prev.makeWrapper ];
-
-    openssl_conf = prev.writeText "openssl.conf" ''
-      openssl_conf = openssl_init
-
-      [openssl_init]
-      providers = provider_sect
-
-      [provider_sect]
-      default = default_sect
-      legacy = legacy_sect
-
-      [default_sect]
-      activate = 1
-
-      [legacy_sect]
-      activate = 1
-    '';
-
-    postFixup = ''
-      ${oldAttrs.postFixup or ""}
-      wrapProgram $out/bin/evil-winrm \
-        --prefix OPENSSL_CONF : ${openssl_conf}
-    '';
-  });
-}
-```
+The implementation uses.
+ `final` `prev`
+ 
+ It should be consistent, and the code was refactored long ago to be consistent in that style.
