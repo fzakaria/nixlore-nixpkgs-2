@@ -1,15 +1,15 @@
-From: "ckiee" <ckiee@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/logiops: init
-Date: Tue, 02 Jul 2024 00:09:50 +0000
-Message-ID: <167388.closed.1719878990@nixpkgs.nixlore.dev>
-In-Reply-To: <167388@nixpkgs.nixlore.dev>
-References: <167388@nixpkgs.nixlore.dev>
+Subject: Re: diffoscope: runtime dependency on ghc
+Date: Fri, 19 Jul 2024 23:56:08 +0000
+Message-ID: <167350.c2240767339@nixpkgs.nixlore.dev>
+In-Reply-To: <167350@nixpkgs.nixlore.dev>
+References: <167350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167388
-X-GitHub-Login: ckiee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167350#issuecomment-2240767339
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I really like how diffoscope works with everything (i.e. is bloated) by default. Consider me downvoting this proposal.
