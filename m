@@ -1,15 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberry Pi 5 support
-Date: Mon, 15 Jul 2024 02:52:32 +0000
-Message-ID: <260754.c2227622469@nixpkgs.nixlore.dev>
-In-Reply-To: <260754@nixpkgs.nixlore.dev>
-References: <260754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octavePackages.netcdf: 1.0.17 -> 1.0.18
+Date: Fri, 19 Jul 2024 09:19:58 +0000
+Message-ID: <260574.c2238737092@nixpkgs.nixlore.dev>
+In-Reply-To: <260574@nixpkgs.nixlore.dev>
+References: <260574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260754#issuecomment-2227622469
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260574#issuecomment-2238737092
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To be clear: The intention going forward is for board-specific support to be done in https://github.com/NixOS/nixos-hardware. Realistically, this should be an issue on that repo, not nixpkgs. Ideally, the rpi kernels would be moved out of nixpkgs altogether.
+@KarlJoad FYI The same error happens on Branch master when trying to create an environment with netcdf...
