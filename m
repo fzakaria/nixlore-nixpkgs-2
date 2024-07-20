@@ -1,21 +1,21 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/cryptpad: init, cryptpad: init at 2024.6.0
-Date: Sat, 20 Jul 2024 21:05:29 +0000
-Message-ID: <251687.r2190060333@nixpkgs.nixlore.dev>
-In-Reply-To: <251687@nixpkgs.nixlore.dev>
-References: <251687@nixpkgs.nixlore.dev>
+Date: Sat, 20 Jul 2024 21:06:20 +0000
+Message-ID: <251687.rc1685535815@nixpkgs.nixlore.dev>
+In-Reply-To: <251687.rc1685523415@nixpkgs.nixlore.dev>
+References: <251687@nixpkgs.nixlore.dev> <251687.rc1685523415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251687#pullrequestreview-2190060333
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251687#discussion_r1685535815
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/web-apps/cryptpad.nix b/nixos/modules/services/web-apps/cryptpad.nix
+> @@ -0,0 +1,262 @@
+> +{ config, lib, pkgs, ... }:
 
-Diff LGTM, nice work, I'm glad to see it back in `nixpkgs` !
+Sorry I meant lint as extra checks here (e.g. checking for unused inputs and other common mistakes), I don't expect a tool named nixfmt to do this kind of work.
 
-CC @michaelshmitty
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+I ran nixfmt-rfc-style first and updated this branch before my previous comment
