@@ -1,17 +1,15 @@
-From: "ocfox" <ocfox@users.noreply.github.com>
+From: "Svenum" <Svenum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docs: add section about fake user data
-Date: Wed, 10 Jul 2024 18:12:12 +0000
-Message-ID: <154065.r2169902952@nixpkgs.nixlore.dev>
-In-Reply-To: <154065@nixpkgs.nixlore.dev>
-References: <154065@nixpkgs.nixlore.dev>
+Subject: Re: Building a NixOS system with the linux_rpi* kernels fails with `Module ... not found in directory`
+Date: Sat, 20 Jul 2024 13:23:38 +0000
+Message-ID: <154163.c2241151493@nixpkgs.nixlore.dev>
+In-Reply-To: <154163@nixpkgs.nixlore.dev>
+References: <154163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154065#pullrequestreview-2169902952
-X-GitHub-Login: ocfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154163#issuecomment-2241151493
+X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ocfox <ocfox@users.noreply.github.com>
+Same issue here by building rpi4 kernel
