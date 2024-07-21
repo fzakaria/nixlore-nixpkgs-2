@@ -1,15 +1,15 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd: Add systemd-userdbd.service
-Date: Thu, 18 Jul 2024 12:38:18 +0000
-Message-ID: <143988.closed.1721306298@nixpkgs.nixlore.dev>
-In-Reply-To: <143988@nixpkgs.nixlore.dev>
-References: <143988@nixpkgs.nixlore.dev>
+Subject: Re: Tracking issue: move unnecesary VM tests
+Date: Sun, 21 Jul 2024 22:37:48 +0000
+Message-ID: <143681.c2241797065@nixpkgs.nixlore.dev>
+In-Reply-To: <143681@nixpkgs.nixlore.dev>
+References: <143681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143988
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143681#issuecomment-2241797065
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Handbrake test can be marked as finished, too, as per #143687.
