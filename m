@@ -1,15 +1,17 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomachine-client: Added nomachine server and rename to nomachine
-Date: Sat, 29 Jun 2024 03:06:27 +0000
-Message-ID: <153072.c2197871188@nixpkgs.nixlore.dev>
-In-Reply-To: <153072@nixpkgs.nixlore.dev>
-References: <153072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/containers: add wants and after dependency for network interfaces
+Date: Sun, 21 Jul 2024 21:48:40 +0000
+Message-ID: <153234.r2190404031@nixpkgs.nixlore.dev>
+In-Reply-To: <153234@nixpkgs.nixlore.dev>
+References: <153234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153072#issuecomment-2197871188
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153234#pullrequestreview-2190404031
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rytec-nl Are you still interested in landing this?
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
