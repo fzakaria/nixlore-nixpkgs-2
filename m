@@ -1,13 +1,13 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "jleightcap" <jleightcap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nextpnr-xilinx: init at 0.5.0
-Date: Mon, 15 Jul 2024 11:57:09 +0000
-Message-ID: <257737.rc1677708414@nixpkgs.nixlore.dev>
-In-Reply-To: <257737.patch.4fe9281b3142@nixpkgs.nixlore.dev>
-References: <257737@nixpkgs.nixlore.dev> <257737.patch.4fe9281b3142@nixpkgs.nixlore.dev>
+Date: Mon, 22 Jul 2024 13:53:50 +0000
+Message-ID: <257737.rc1686595722@nixpkgs.nixlore.dev>
+In-Reply-To: <257737.rc1677708414@nixpkgs.nixlore.dev>
+References: <257737@nixpkgs.nixlore.dev> <257737.rc1677708414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257737#discussion_r1677708414
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257737#discussion_r1686595722
+X-GitHub-Login: jleightcap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  nextpnr-xilinx = callPackage ../development/compilers/nextpnr-xilinx { };
 
-Please move `pkgs/development/compilers/nextpnr-xilinx/default.nix` to `pkgs/by-name/ne/nextpnr-xilinx/package.nix` and drop this line, thanks!
+thanks for coming back to this -- done.
