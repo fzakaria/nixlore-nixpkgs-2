@@ -1,17 +1,15 @@
-From: "tobiasBora" <tobiasBora@users.noreply.github.com>
+From: "christoph-blessing" <christoph-blessing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Tracking Issue: Intel MIPI/IPU6 webcam-support
-Date: Tue, 23 Jul 2024 07:30:23 +0000
-Message-ID: <225743.c2244464400@nixpkgs.nixlore.dev>
+Date: Wed, 24 Jul 2024 10:16:54 +0000
+Message-ID: <225743.c2247509992@nixpkgs.nixlore.dev>
 In-Reply-To: <225743@nixpkgs.nixlore.dev>
 References: <225743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225743#issuecomment-2244464400
-X-GitHub-Login: tobiasBora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225743#issuecomment-2247509992
+X-GitHub-Login: christoph-blessing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I'm out of ideas for the camera…
-
-But I also had a really bad experience with Dell's touchpad: two Dell laptops here, two buggy touchpads (in very different ways). I thought it might be a driver/libinput bug for my first laptop (and an upgrade indeed improved on one bug that was reported in libinput, but it is still far from perfect)… but the latest laptop keeps randomly physically clicking in loop, even in the Bios, so I guess Dell just can't make good touchpads. Last time I buy a Dell ^^
+I also tried again with kernel 6.10. The camera shows up in Zoom now but does not output anything. Enabling ipu6 leads to build failures.
