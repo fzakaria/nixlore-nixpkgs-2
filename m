@@ -1,29 +1,17 @@
-From: "abhisekp" <abhisekp@users.noreply.github.com>
+From: "MSWS" <MSWS@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Latest ansible fails to run with "unsupported locale setting"
-Date: Wed, 19 Jun 2024 13:00:07 +0000
-Message-ID: <223151.c2178665033@nixpkgs.nixlore.dev>
-In-Reply-To: <223151@nixpkgs.nixlore.dev>
-References: <223151@nixpkgs.nixlore.dev>
+Subject: Re: Unable to use the GitHub Copilot plugin in Rider
+Date: Wed, 24 Jul 2024 21:56:45 +0000
+Message-ID: <223399.c2248966108@nixpkgs.nixlore.dev>
+In-Reply-To: <223399@nixpkgs.nixlore.dev>
+References: <223399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223151#issuecomment-2178665033
-X-GitHub-Login: abhisekp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223399#issuecomment-2248966108
+X-GitHub-Login: MSWS
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ```
->     LANGUAGE = "C.UTF-8"
->     LANG="C.UTF-8"
->     LC_COLLATE="C.UTF-8"
->     LC_CTYPE="C.UTF-8"
->     LC_MONETARY="C.UTF-8"
->     LC_NUMERIC="C.UTF-8"
->     LC_TIME="C.UTF-8"
->     LC_MESSAGES="C.UTF-8"
->     LC_ALL="C.UTF-8"
->     
->     helped me
-> ```
+> Not sure if something else changed. But after moving to unstable at installing nodejs_22 i can now use copilot in rider.
 
-This works while running Ansible under WSL
+This fixed my issue as well.
