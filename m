@@ -1,15 +1,24 @@
-From: "balintbarna" <balintbarna@users.noreply.github.com>
+From: "peter-romfeld-bcw" <peter-romfeld-bcw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Collabora Online Development Edition & Nextcloud support
-Date: Sun, 16 Jun 2024 10:58:35 +0000
-Message-ID: <218878.c2171433533@nixpkgs.nixlore.dev>
-In-Reply-To: <218878@nixpkgs.nixlore.dev>
-References: <218878@nixpkgs.nixlore.dev>
+Subject: Re: Nsncd: 23.05 regression compared to 22.11
+Date: Wed, 24 Jul 2024 06:48:31 +0000
+Message-ID: <218813.c2247037036@nixpkgs.nixlore.dev>
+In-Reply-To: <218813@nixpkgs.nixlore.dev>
+References: <218813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218878#issuecomment-2171433533
-X-GitHub-Login: balintbarna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218813#issuecomment-2247037036
+X-GitHub-Login: peter-romfeld-bcw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding my +1, I'm running a Nextcloud server on a Hetzner VPS and a network mounted Storage Box. Everything works perfectly and my setup is not too complicated, however the OCI container for Collabora CODE takes up 2GB of my scarce SSD space and I assume it's not as efficient on RAM and CPU either. If I could easily add a Nix packaged alternative with 2-3 lines of configuration to my NixOS container on the VPS it could make it much leaner.
+@picnoir error still happens, cant check logs :(
+
+```sh
+$ journalctl -u nscd
+Hint: You are currently not seeing messages from other users and the system.
+      Users in groups 'adm', 'systemd-journal', 'wheel' can see all messages.
+      Pass -q to turn off this notice.
+No journal files were opened due to insufficient permissions.
+
+```
