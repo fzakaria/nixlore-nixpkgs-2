@@ -1,15 +1,17 @@
-From: "roastedramen" <roastedramen@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modules/nixos-containers: add forceHostPath option for bindMounts
-Date: Mon, 01 Jul 2024 05:29:08 +0000
-Message-ID: <155486.c2199268151@nixpkgs.nixlore.dev>
-In-Reply-To: <155486@nixpkgs.nixlore.dev>
-References: <155486@nixpkgs.nixlore.dev>
+Subject: Re: Can't start VLC on Wayland
+Date: Wed, 24 Jul 2024 15:09:05 +0000
+Message-ID: <155092.c2248262565@nixpkgs.nixlore.dev>
+In-Reply-To: <155092@nixpkgs.nixlore.dev>
+References: <155092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155486#issuecomment-2199268151
-X-GitHub-Login: roastedramen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155092#issuecomment-2248262565
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any update on this? Or workaround? I am having the same issue trying to run postgres in a container, haven't been able to get the unix socket to work at all because bind mounting /run/postgresql doesn't work, because it doesn't exist yet on the host
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/wrapping-a-desktop-file-force-vlc-to-use-wayland/49548/1
