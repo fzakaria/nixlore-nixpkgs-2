@@ -1,15 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "zzzsyyy" <zzzsyyy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemctl mask --runtime has no effect
-Date: Thu, 27 Jun 2024 21:41:27 +0000
-Message-ID: <252591.c2195707561@nixpkgs.nixlore.dev>
-In-Reply-To: <252591@nixpkgs.nixlore.dev>
-References: <252591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] megasync: enable nautilus extension support
+Date: Wed, 24 Jul 2024 01:28:38 +0000
+Message-ID: <252571.closed.1721784518@nixpkgs.nixlore.dev>
+In-Reply-To: <252571@nixpkgs.nixlore.dev>
+References: <252571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252591#issuecomment-2195707561
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252571
+X-GitHub-Login: zzzsyyy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a quirk of the fact that nixos puts its systemd configuration in `/etc` rather than `/usr/lib`, because systemd prioritizes `/etc` over `/run` over `/usr/lib`.
+Closed without merging.
