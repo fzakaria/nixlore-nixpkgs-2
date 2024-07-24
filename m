@@ -1,15 +1,21 @@
-From: "s1341" <s1341@users.noreply.github.com>
+From: "fabian-thomas" <fabian-thomas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kasmweb: 1.12.0 -> 1.15.0
-Date: Tue, 16 Jul 2024 14:28:07 +0000
-Message-ID: <246777.c2231064184@nixpkgs.nixlore.dev>
-In-Reply-To: <246777@nixpkgs.nixlore.dev>
-References: <246777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CONTRIBUTING.md: add a section about including patches
+Date: Wed, 24 Jul 2024 06:48:13 +0000
+Message-ID: <246766.c2247036616@nixpkgs.nixlore.dev>
+In-Reply-To: <246766@nixpkgs.nixlore.dev>
+References: <246766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246777#issuecomment-2231064184
-X-GitHub-Login: s1341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246766#issuecomment-2247036616
+X-GitHub-Login: fabian-thomas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes. SFAIK.
+I want to express concern here that while the `compare` endpoint is definitely the way to go for reproducibility it introduces an issue.
+
+Github patches are inherently unstable as reported here https://github.com/orgs/community/discussions/12531. The commit hashes may change in length when the repository grows, but also just randomly as I explain in more detail [here](https://github.com/orgs/community/discussions/12531#discussioncomment-10133721).
+
+For `commit` endpoint patches this can be fixed by appending `?full_index=1` to the URL. This makes the commit hashes full size. Therefore I would suggest to add that to the guide.
+
+Unfortunately, this doesn't work for the `compare` endpoint as I outline [here](https://github.com/orgs/community/discussions/12531#discussioncomment-10133721). For small projects this doesn't seem to cause issues, but for large projects like nixpkgs it's easy to get changes. I hope Github reacts to the report and fixes this completely by defaulting to `full_index=1`, which seems to be a sane default to me. This would also mean that we can drop adding `?full_index=1` to every url from this guide.
