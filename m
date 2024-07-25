@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ChowKick: 1.1.1 -> 1.2.0
-Date: Wed, 03 Jul 2024 09:35:01 +0000
-Message-ID: <211348.closed.1719999301@nixpkgs.nixlore.dev>
-In-Reply-To: <211348@nixpkgs.nixlore.dev>
-References: <211348@nixpkgs.nixlore.dev>
+Subject: Re: Package sets within derivations (i.e. `python3.pkgs`) are not spliced
+Date: Thu, 25 Jul 2024 04:43:45 +0000
+Message-ID: <211340.c2249379081@nixpkgs.nixlore.dev>
+In-Reply-To: <211340@nixpkgs.nixlore.dev>
+References: <211340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211348
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211340#issuecomment-2249379081
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/frustrations-about-splicing/49607/1
