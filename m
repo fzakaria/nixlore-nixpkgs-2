@@ -1,15 +1,19 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "NireBryce" <NireBryce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gthumb: make the webservices feature be optional
-Date: Thu, 11 Jul 2024 19:27:53 +0000
-Message-ID: <240602.merged.1720726073@nixpkgs.nixlore.dev>
-In-Reply-To: <240602@nixpkgs.nixlore.dev>
-References: <240602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/boot: add postResumeCommands option
+Date: Thu, 25 Jul 2024 18:17:23 +0000
+Message-ID: <240651.c2251130033@nixpkgs.nixlore.dev>
+In-Reply-To: <240651@nixpkgs.nixlore.dev>
+References: <240651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240602
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240651#issuecomment-2251130033
+X-GitHub-Login: NireBryce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 53fbcae6c76c65a255df7942029ea3b9bd8d62ef.
+This feels badly named, or it's supposed to be in the conditional block above it, since as far as I can tell this will execute regardless of hibernate, but it's described in stage-1.nix as only triggering after resume, not regardless of resume.  (there's also the possibility that boot counts as resume, but maybe it needs to be more clear?)
+
+I can't easily find any descriptions outside this PR, which I only found searching the nixOS discourse today for where I found postResumeCommands from.
+
+but muddling through stage-1-init.sh it seems like this triggers regardless, which seems like it'd also cause issues with hibernate, but my Linux sleep states knowledge is very, very rusty.
