@@ -1,15 +1,17 @@
-From: "aidalgol" <aidalgol@users.noreply.github.com>
+From: "kloenk" <kloenk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: R2modman cant launch steam games
-Date: Thu, 18 Jul 2024 04:21:34 +0000
-Message-ID: <240369.c2235301957@nixpkgs.nixlore.dev>
-In-Reply-To: <240369@nixpkgs.nixlore.dev>
-References: <240369@nixpkgs.nixlore.dev>
+Subject: Re: Package request: kitchenowl-backend
+Date: Thu, 25 Jul 2024 10:35:56 +0000
+Message-ID: <240554.c2250013569@nixpkgs.nixlore.dev>
+In-Reply-To: <240554@nixpkgs.nixlore.dev>
+References: <240554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/240369#issuecomment-2235301957
-X-GitHub-Login: aidalgol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/240554#issuecomment-2250013569
+X-GitHub-Login: kloenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mibmo Yes, please open a separate ticket.
+I have the kitchenowl mostly packaged (kitchenowl-backend uses flask-basicauth, which is removed because unmaintained in nixpkgs but patched that out). I'm just not prepared to maintain the python packages I would need to introduce for this.
+
+Also the lockfile is just a requirements.txt which does not have a lot of tooling in nixpkgs, but just wrote a big lists of dependencies
