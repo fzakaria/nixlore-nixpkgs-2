@@ -1,15 +1,17 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "JonnieCache" <JonnieCache@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] draft: per-dso .so resolution cache on glibc
-Date: Mon, 01 Jul 2024 18:06:53 +0000
-Message-ID: <207893.closed.1719857213@nixpkgs.nixlore.dev>
-In-Reply-To: <207893@nixpkgs.nixlore.dev>
-References: <207893@nixpkgs.nixlore.dev>
+Subject: Re: vscode-fhs: GitHub login is broken
+Date: Fri, 26 Jul 2024 15:16:45 +0000
+Message-ID: <207855.c2252980516@nixpkgs.nixlore.dev>
+In-Reply-To: <207855@nixpkgs.nixlore.dev>
+References: <207855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207893
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207855#issuecomment-2252980516
+X-GitHub-Login: JonnieCache
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+FYI you can click cancel in the "signing in..." popup in vscode, and it says something like `"would you like to try a different login method? (local server)"`
+
+This alternative path doesn't rely on custom url scheme handlers etc, and worked for me immediately on vscode.fhs with plasma6 on nixos 24.05
