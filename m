@@ -1,69 +1,17 @@
-From: "udf" <udf@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Raspberry Pi 3B+ does not boot with latest kernel from 21.11
-Date: Mon, 22 Jul 2024 00:14:52 +0000
-Message-ID: <162435.c2241831667@nixpkgs.nixlore.dev>
+Date: Fri, 26 Jul 2024 17:27:32 +0000
+Message-ID: <162435.c2253183878@nixpkgs.nixlore.dev>
 In-Reply-To: <162435@nixpkgs.nixlore.dev>
 References: <162435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162435#issuecomment-2241831667
-X-GitHub-Login: udf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162435#issuecomment-2253183878
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've automated this in my setup by making a derivation that runs the commands to populate the firmware from the sdcard's installer module:
+I ran into this today too, on a CM4 - manually building `pkgs.pkgsCross.aarch64-multiplatform.ubootRaspberryPi4_64bit`, and then copying the `u-boot.bin` from there to `u-boot-rpi4.bin` on the FAT partition did the trick for me.
 
-`sd-image-firmware.nix`:
-```nix
-{ pkgs, callPackage, stdenv }:
-
-let
-  sdImageDrv = (callPackage "${pkgs.path}/nixos/modules/installer/sd-card/sd-image-aarch64.nix" { });
-in
-stdenv.mkDerivation {
-  name = "sd-image-firmware";
-  buildCommand = ''
-    mkdir firmware
-    ${sdImageDrv.sdImage.populateFirmwareCommands}
-    mkdir -p $out
-    mv firmware $out/firmware
-  '';
-}
-```
-
-And then I have the firmware be updated (if it's changed) on every configuration rebuild via an activation script (also remember to mount the firmware partition):
-
-`configuration.nix`:
-```nix
-{ pkgs, lib, ... }:
-let
-  sdImageFirmware = (pkgs.callPackage ./packages/sd-image-firmware.nix {});
-in
-{
-...
-  # Assuming this is installed on top of the disk image.
-  fileSystems = {
-    "/boot/firmware" = {
-      device = "/dev/disk/by-label/FIRMWARE";
-      fsType = "vfat";
-    };
-    ...
-  };
-
-  system.activationScripts = {
-    updateFirmware = ''
-      if [ "$(cat /boot/firmware/src.path 2>/dev/null || true)" != "${sdImageFirmware}" ]; then
-        echo Updating firmware from ${sdImageFirmware}
-        ${pkgs.rsync}/bin/rsync -rv "${sdImageFirmware}/firmware/" /boot/firmware/ && \
-        echo -n "${sdImageFirmware}" > /boot/firmware/src.path
-      fi
-    '';
-  };
-...
-}
-```
-
------
-
-Directly calling `sd-image-aarch64.nix` is maybe not the right way to do it, but I didn't find an easy way to access it in the nixpkgs set. Additionally, having it run on each rebuild is a bit excessive, though I do write the source path to `/boot/firmware/src.path` to prevent running rsync every time.
+I don't think there's much we can do to fix old versions of sdcards. technically that "firmware" partition is not touched by NixOS, and only created when creating a new image.
