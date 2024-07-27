@@ -1,27 +1,17 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/druid: init module and package
-Date: Sat, 27 Jul 2024 05:54:33 +0000
-Message-ID: <219942.rc1693862049@nixpkgs.nixlore.dev>
-In-Reply-To: <219942.rc1693481076@nixpkgs.nixlore.dev>
-References: <219942@nixpkgs.nixlore.dev> <219942.rc1693481076@nixpkgs.nixlore.dev>
+Date: Sat, 27 Jul 2024 17:21:37 +0000
+Message-ID: <219942.c2254205440@nixpkgs.nixlore.dev>
+In-Reply-To: <219942@nixpkgs.nixlore.dev>
+References: <219942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219942#discussion_r1693862049
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219942#issuecomment-2254205440
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/cluster/druid/default.nix b/nixos/modules/services/cluster/druid/default.nix
-> @@ -0,0 +1,279 @@
-> [...]
-> +                Restart = "always";
-> +              };
-> +            };
-> +
-> +            tmpfiles.rules = concatMap (x: [ "d ${x} 0755 druid druid" ]) (cfg.commonTmpDirs ++ tmpDirs);
-> +          };
-> +          networking.firewall.allowedTCPPorts = mkIf
-> +            ((attrByPath [ "openFirewall" ] false serviceOptions))
+You can ignore the "escaping with" part for now, it will be temporarily disabled
 
-ah makes sense, thanks
+Edited: now force push to generate a new error report
