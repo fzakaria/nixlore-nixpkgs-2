@@ -1,24 +1,15 @@
-From: "arbv" <arbv@users.noreply.github.com>
+From: "taciturnaxolotl" <taciturnaxolotl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enabling `fprintd` prevents authentication with password in graphical applications
-Date: Sun, 09 Jun 2024 18:49:07 +0000
-Message-ID: <171136.c2156735908@nixpkgs.nixlore.dev>
-In-Reply-To: <171136@nixpkgs.nixlore.dev>
-References: <171136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pam: Move `pam_fprintd.so` after `pam_unix.so`
+Date: Sat, 27 Jul 2024 15:09:03 +0000
+Message-ID: <171140.c2254174459@nixpkgs.nixlore.dev>
+In-Reply-To: <171140@nixpkgs.nixlore.dev>
+References: <171140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171136#issuecomment-2156735908
-X-GitHub-Login: arbv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171140#issuecomment-2254174459
+X-GitHub-Login: taciturnaxolotl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I blindly copied @arbv pam config and surprised how well it works.
-> 
-> I also have this module to turn off fprintd when laptop lid is closed and docked to a monitor.
-> https://github.com/fzakaria/nix-home/blob/framework-laptop/modules/nixos/fprint-laptop-lid.nix
-> 
-> I was tired of sudo asking for fingerprint permissions.
-> 
-> @arbv is there a more "correct" way to do that?
-
-I have no idea, TBH. What I did is recreated the configuration from arch while I still had it on my machine.
+would making an option in the fprint service to have password auth first be a better solution? it would be backwards compatible and still allow people to use the password first method without hacky workarounds
