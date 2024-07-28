@@ -1,15 +1,15 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "bramtechs" <bramtechs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: enable automerge in GitHub settings?
-Date: Sun, 21 Apr 2024 23:50:39 +0000
-Message-ID: <113354.closed.1713743439@nixpkgs.nixlore.dev>
-In-Reply-To: <113354@nixpkgs.nixlore.dev>
-References: <113354@nixpkgs.nixlore.dev>
+Subject: Re: mkDerivation error message not helpful when `version` isn't present ("error: derivation name missing")
+Date: Sun, 28 Jul 2024 12:51:23 +0000
+Message-ID: <113520.c2254508540@nixpkgs.nixlore.dev>
+In-Reply-To: <113520@nixpkgs.nixlore.dev>
+References: <113520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113354
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113520#issuecomment-2254508540
+X-GitHub-Login: bramtechs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Can confirm it is still an issue.
