@@ -1,19 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Tracking] Review package examples from manual
-Date: Sat, 27 Jul 2024 23:39:18 +0000
-Message-ID: <253291.c2254283073@nixpkgs.nixlore.dev>
-In-Reply-To: <253291@nixpkgs.nixlore.dev>
-References: <253291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cc-wrapper hardeningFlags tests: fix expected behaviour in corner cases, add tests for `stackclashprotection`
+Date: Sun, 28 Jul 2024 15:22:17 +0000
+Message-ID: <253186.c2254554765@nixpkgs.nixlore.dev>
+In-Reply-To: <253186@nixpkgs.nixlore.dev>
+References: <253186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253291#issuecomment-2254283073
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253186#issuecomment-2254554765
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I read today this part of our docs:
-
-https://nixos.org/manual/nixpkgs/unstable/#mkderivation-recursive-attributes
-
-And it is not stated firmly whether using a function as an `mkDerivation` argument is better then the old `rec {}` option. I was wondering if that's intentional, and whether there are reasons not to use a function as an `mkDerivation` argument. I was pretty sure until I read this part that there is a strong consensus in favor of using `finalAttrs:` instead of `rec {}`... cc @roberth as the main pusher of the `finalAttrs:` pattern.
+@ofborg build tests.hardeningFlags-gcc tests.hardeningFlags-clang
