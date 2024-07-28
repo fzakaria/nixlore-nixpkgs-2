@@ -2,11 +2,11 @@ From: "nixf-tidy-review" <nixf-tidy-review@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/druid: init module and package
 Date: Sun, 28 Jul 2024 06:25:34 +0000
-Message-ID: <219942.rc1694105326@nixpkgs.nixlore.dev>
+Message-ID: <219942.rc1694105327@nixpkgs.nixlore.dev>
 In-Reply-To: <219942.patch.99438044e72b@nixpkgs.nixlore.dev>
 References: <219942@nixpkgs.nixlore.dev> <219942.patch.99438044e72b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219942#discussion_r1694105326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219942#discussion_r1694105327
 X-GitHub-Login: nixf-tidy-review
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/tests/druid/default.nix b/nixos/tests/druid/default.nix
 > @@ -0,0 +1,270 @@
 > [...]
-> +        <Root level="error">
-> +          <AppenderRef ref="Console"/>
 > +        </Root>
 > +      </Loggers>
 > +    </Configuration>
 > +  '';
 > +  log4j = pkgs.writeText "log4j2.xml" log4jConfig;
 > +  name = "hadoop-hdfs";
+> +  coreSite = { "fs.defaultFS" = "hdfs://namenode:8020"; };
+> +  package = pkgs.hadoop_3_2;
 
-definition `name` is not used
+definition `package` is not used
