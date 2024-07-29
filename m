@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: keepassxc tests are failing
-Date: Mon, 18 Dec 2023 05:33:44 +0000
-Message-ID: <192247.closed.1702877624@nixpkgs.nixlore.dev>
-In-Reply-To: <192247@nixpkgs.nixlore.dev>
-References: <192247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Documentation: Add UML diagrams
+Date: Mon, 29 Jul 2024 19:55:40 +0000
+Message-ID: <192058.closed.1722282940@nixpkgs.nixlore.dev>
+In-Reply-To: <192058@nixpkgs.nixlore.dev>
+References: <192058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/192247
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192058
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
