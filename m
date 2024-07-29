@@ -1,23 +1,29 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lib.importApply: init
-Date: Mon, 29 Jul 2024 11:26:31 +0000
-Message-ID: <230588.c2255679999@nixpkgs.nixlore.dev>
+Date: Mon, 29 Jul 2024 12:01:11 +0000
+Message-ID: <230588.c2255744625@nixpkgs.nixlore.dev>
 In-Reply-To: <230588@nixpkgs.nixlore.dev>
 References: <230588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230588#issuecomment-2255679999
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230588#issuecomment-2255744625
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hi there 👋
+In a decentralized situation, where modules come from multiple repos, we'd have to assign more semantics to path lookups `<path>`.
+Specifically, when referencing an input, which flake should it come from? Should it refer to the flake where the module is defined, or should it refer to the flake that imports it?
 
-maybe it's quite obvious to anyone but me... apologies if so... but could someone please explain to me what was so bad with the channels **syntax**? specifically the ability to reference a channel (analogous to a flake input) via `import <nixpkgs>` when `nixpkgs` was set in `NIX_PATH` environment variable.
+This is an instance of the main problem with path lookups, which is that they provide an extra, global context (global state if you will) that is hard to define and manipulate.
 
-let's forget implementation for a moment and pretend in a flakes world it is technically easy to implement functionally such that all my inputs are available via the old channel syntax (ie. `<flake_input_1>`, `<flake_input_2>`, etc...)  and still hermetic - why is this syntax bad/undesirable?
+Meanwhile we have a lambda calculus inspired language, in which these things can already be expressed more explicitly and hermetically, without path lookups.
+In other words, we replace an redundant, problematic, underdeveloped feature by reuse of the well developed core language.
 
-from my point of view it seems no worse than what is presented here and has the advantage that it is familiar syntax - but i assume i am missing something rather obvious on why what i am asking isn't good... any help?
+It would perhaps be possible to develop the path lookup system to be usable with flakes somehow, but this has a significant opportunity cost, and will present a complex language feature that users will have to learn.
+It would be far too risky to do this before developing and validating the required logic for this by using the language itself, which in my view we have hardly only started to do. If we get it wrong _again_, we are likely to be stuck with it, or half-stuck like flakes.
 
-thanks!
+I guess fast adoption is a fun problem to have, but it also comes with a responsibility to handle significant features like this proactively and deliver an actual complete solution.
+Speaking of flakes, a complete solution to the problem would also involve dependency version management built into flakes and/or the module system.
+
+I guess it would help to talk about a specific example and how first class dependency management might look (ie using a library to implement it), but I feel like I'm already getting way off topic here.
