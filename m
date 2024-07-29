@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixupp" <nixupp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: plex-desktop
-Date: Wed, 17 Jul 2024 16:47:30 +0000
-Message-ID: <252131.closed.1721234850@nixpkgs.nixlore.dev>
-In-Reply-To: <252131@nixpkgs.nixlore.dev>
-References: <252131@nixpkgs.nixlore.dev>
+Subject: Re: Gitea SSH auth stopped working
+Date: Mon, 29 Jul 2024 15:34:07 +0000
+Message-ID: <252140.c2256254957@nixpkgs.nixlore.dev>
+In-Reply-To: <252140@nixpkgs.nixlore.dev>
+References: <252140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252131
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252140#issuecomment-2256254957
+X-GitHub-Login: nixupp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+can you close this issue please?
