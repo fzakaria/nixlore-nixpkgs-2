@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "antonmosich" <antonmosich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] debootstrap: 1.0.131 -> 1.0.136
-Date: Mon, 08 Jul 2024 22:57:40 +0000
-Message-ID: <259803.merged.1720479460@nixpkgs.nixlore.dev>
-In-Reply-To: <259803@nixpkgs.nixlore.dev>
-References: <259803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] aerc: fix version number and wrap gnupg
+Date: Tue, 30 Jul 2024 14:12:19 +0000
+Message-ID: <259861.closed.1722348739@nixpkgs.nixlore.dev>
+In-Reply-To: <259861@nixpkgs.nixlore.dev>
+References: <259861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259803
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259861
+X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 311b2cea3f00e6b1b2cf67219a30c614c8711db7.
+Closed without merging.
