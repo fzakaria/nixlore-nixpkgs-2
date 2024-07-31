@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dungeondraft: init at 1.1.0.6
-Date: Tue, 16 Jul 2024 15:26:13 +0000
-Message-ID: <253034.r2180602294@nixpkgs.nixlore.dev>
-In-Reply-To: <253034@nixpkgs.nixlore.dev>
-References: <253034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wlroots: move to aliases.nix
+Date: Wed, 31 Jul 2024 01:33:38 +0000
+Message-ID: <252816.c2259464968@nixpkgs.nixlore.dev>
+In-Reply-To: <252816@nixpkgs.nixlore.dev>
+References: <252816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253034#pullrequestreview-2180602294
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252816#issuecomment-2259464968
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@ofborg eval
