@@ -1,27 +1,34 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] buildGoModule: Fix overriding with overlay-style stdenv
-Date: Wed, 31 Jul 2024 01:47:06 +0000
-Message-ID: <225051.rc1697789070@nixpkgs.nixlore.dev>
-In-Reply-To: <225051.rc1694565264@nixpkgs.nixlore.dev>
-References: <225051@nixpkgs.nixlore.dev> <225051.rc1694565264@nixpkgs.nixlore.dev>
+Date: Wed, 31 Jul 2024 04:38:11 +0000
+Message-ID: <225051.rc1697886511@nixpkgs.nixlore.dev>
+In-Reply-To: <225051.patch.eed069a5bc40@nixpkgs.nixlore.dev>
+References: <225051@nixpkgs.nixlore.dev> <225051.patch.eed069a5bc40@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225051#discussion_r1697789070
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225051#discussion_r1697886511
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/doc/languages-frameworks/go.section.md b/doc/languages-frameworks/go.section.md
-> @@ -62,6 +62,82 @@ The following is an example expression using `buildGoModule`:
+> @@ -62,6 +62,62 @@ The following is an example expression using `buildGoModule`:
 > [...]
-> +        inherit (previousAttrs.src) owner repo;
-> +        rev = "v${finalAttrs.version}";
-> +        hash = "sha256-gVTpzmXekQxGMucDKskGi+e+34nJwwsXwvQTjRO6Gdg=";
-> +      };
+> +Overriding `<pkg>.goModules` by calling `goModules.overrideAttrs` is unsupported. Still, it is possible to override the `vendorHash` (`goModules`'s `outputHash`) and the `pre`/`post` hooks for both the build and patch phases of the primary and `goModules` derivation. Alternatively, the primary derivation provides an overridable `passthru.overrideModAttrs` function to store the attribute overlay implicitly taken by `goModules.overrideAttrs`. Here's an example usage of `overrideModAttrs`:
 > +
-> +      vendorHash = "sha256-dUvp7FEW09V0xMuhewPGw3TuAic/sD7xyXEYviZ2Ivs=";
-> +    }
-> +  );
+> +```nix
+> +let
+> +  pet-foo = pkgs.overrideAttrs (
+> +    finalAttrs: previousAttrs: {
+> +      passthru = previousAttrs.passthru // {
+> +        overrideModAttrs = lib.composeExtensions previousAttrs.passthru.overrideModAttrs (
 
-Now, they are all formatted.
+```suggestion
+        # If the original package has an `overrideModAttrs` attribute set, you'd
+        # want to extend it, and not replace it. Hence we use
+        # `lib.composeExtensions`. If you are sure the `overrideModAttrs` of the
+        # original package trivially does nothing, you can safely replace it
+        # with your own by not using `lib.composeExtensions`.
+        overrideModAttrs = lib.composeExtensions previousAttrs.passthru.overrideModAttrs (
+```
