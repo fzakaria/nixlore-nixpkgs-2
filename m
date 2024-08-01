@@ -1,24 +1,44 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "pitkling" <pitkling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swiftformat: Fix build
-Date: Tue, 30 Jul 2024 19:33:16 +0000
-Message-ID: <249379.c2259066022@nixpkgs.nixlore.dev>
-In-Reply-To: <249379@nixpkgs.nixlore.dev>
-References: <249379@nixpkgs.nixlore.dev>
+Subject: Re: espanso-wayland: service start failure
+Date: Thu, 01 Aug 2024 19:03:51 +0000
+Message-ID: <249364.c2263769703@nixpkgs.nixlore.dev>
+In-Reply-To: <249364@nixpkgs.nixlore.dev>
+References: <249364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249379#issuecomment-2259066022
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249364#issuecomment-2263769703
+X-GitHub-Login: pitkling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to fail on modern macOS due to trying to write to the (non-existent) home directory.
+@GimmeDataNow Sorry for the delayed answer, I was a bit busy. The original draft PR was probably difficult to use without using my fork directly. But I recently updated the PR, it is now just a simple NixOS module. One should be able to copy the directory `nixos/modules/services/desktops/espanso-capdacoverride` of my PR. If you store that directory in the same directory as your `flake.nix`, you probably should be able to get it working via something like the following in your `flake.nix` (untested!):
 
 ```
-       > Build Preparation
-       > Couldn't create workspace arena folder '/var/empty/Library/Developer/Xcode/DerivedData/SwiftFormat-hajpfumuugmdlbdnzikitboqvztg': You don’t have permission to save the file “SwiftFormat-hajpfumuugmdlbdnzikitboqvztg” in the folder “DerivedData”.
-       >
-       > ** BUILD FAILED **
-       >
-       > 
+…
+    nixpkgs.lib.nixosSystem {
+      …
+      modules = [
+        …
+        ./espanso-capdacoverride
+
+        ({ config, ... }: {
+          nixpkgs.overlays = [
+            (final: prev: {
+              _espanso-orig = prev.espanso;
+              espanso = config.programs.espanso-capdacoverride.packageOverriden;
+            })
+          ];
+
+          programs.espanso-capdacoverride = {
+            enable = true;
+            package = pkgs._espanso-orig;
+          };
+        })
+        …
+      ]
+      …
+    }
+…
 ```
+With this, other modules can simply use `pkgs.espanso` to reference the correctly wrapped espanso.
