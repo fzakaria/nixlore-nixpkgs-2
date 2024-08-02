@@ -1,23 +1,15 @@
-From: "rafaelrc7" <rafaelrc7@users.noreply.github.com>
+From: "Ivan-Velickovic" <Ivan-Velickovic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] graalvm-ce: 22.3.1 -> 21.0.0
-Date: Sat, 20 Jul 2024 16:32:16 +0000
-Message-ID: <257433.c2241200092@nixpkgs.nixlore.dev>
-In-Reply-To: <257433@nixpkgs.nixlore.dev>
-References: <257433@nixpkgs.nixlore.dev>
+Subject: Re: `-iframework` wrongly passed to certain targets of GCC on Darwin host
+Date: Fri, 02 Aug 2024 02:01:59 +0000
+Message-ID: <257258.c2264357540@nixpkgs.nixlore.dev>
+In-Reply-To: <257258@nixpkgs.nixlore.dev>
+References: <257258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257433#issuecomment-2241200092
-X-GitHub-Login: rafaelrc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257258#issuecomment-2264357540
+X-GitHub-Login: Ivan-Velickovic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yes, you misunderstood this. Oracle GraalVM is still supported for LTS versions, but GraalVM Community Edition is only supported in one major JVM version. 
-
-Ah, I understand it now, thanks for the explanation!
-
-> BTW, I have zero interest in adding support for Oracle GraalVM, but if someone wants to do so it is fine, I can review it.
-
-It seems someone is working on it (#321026)
-
-Thanks for the answers.
+Also observed this when trying to get a RISC-V toolchain as well.
