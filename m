@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mono being built from source when adding steam run to `environment.systemPackages`
-Date: Sat, 27 Jul 2024 21:46:59 +0000
-Message-ID: <194087.closed.1722116819@nixpkgs.nixlore.dev>
-In-Reply-To: <194087@nixpkgs.nixlore.dev>
-References: <194087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] anki-bin: fix SSL errors in certain addons
+Date: Fri, 02 Aug 2024 07:03:55 +0000
+Message-ID: <194335.c2264708433@nixpkgs.nixlore.dev>
+In-Reply-To: <194335@nixpkgs.nixlore.dev>
+References: <194335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194087
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194335#issuecomment-2264708433
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+solved on master branch
