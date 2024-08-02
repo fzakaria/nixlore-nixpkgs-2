@@ -1,15 +1,15 @@
-From: "TheBrainScrambler" <TheBrainScrambler@users.noreply.github.com>
+From: "anoadragon453" <anoadragon453@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blackvoxel: init at 2.5
-Date: Tue, 30 Jul 2024 08:23:47 +0000
-Message-ID: <242445.c2257765447@nixpkgs.nixlore.dev>
-In-Reply-To: <242445@nixpkgs.nixlore.dev>
-References: <242445@nixpkgs.nixlore.dev>
+Subject: Re: Package request: JetBrains Fleet
+Date: Fri, 02 Aug 2024 09:47:53 +0000
+Message-ID: <242322.c2264995861@nixpkgs.nixlore.dev>
+In-Reply-To: <242322@nixpkgs.nixlore.dev>
+References: <242322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242445#issuecomment-2257765447
-X-GitHub-Login: TheBrainScrambler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242322#issuecomment-2264995861
+X-GitHub-Login: anoadragon453
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am no longer using Nix. Someone else will have to take maintainership if this ever gets merged
+Note that one can currently use Fleet on NixOS by installing the `jetbrains-toolbox` nixpkgs package and installing and running Fleet through there.
