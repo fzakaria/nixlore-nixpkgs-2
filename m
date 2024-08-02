@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam / Can't launch Dota 2
-Date: Sat, 27 Jul 2024 21:55:27 +0000
-Message-ID: <229284.closed.1722117327@nixpkgs.nixlore.dev>
-In-Reply-To: <229284@nixpkgs.nixlore.dev>
-References: <229284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] musl: 1.2.3 -> 1.2.5
+Date: Fri, 02 Aug 2024 12:57:56 +0000
+Message-ID: <229439.c2265353572@nixpkgs.nixlore.dev>
+In-Reply-To: <229439@nixpkgs.nixlore.dev>
+References: <229439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229284
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229439#issuecomment-2265353572
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+There is a PR updating GN here:
+
+https://github.com/NixOS/nixpkgs/pull/221306
