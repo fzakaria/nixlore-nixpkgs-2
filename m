@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lennartmueh" <lennartmueh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam: Unable to start Cookie Clicker again
-Date: Sat, 27 Jul 2024 21:55:09 +0000
-Message-ID: <235405.closed.1722117309@nixpkgs.nixlore.dev>
-In-Reply-To: <235405@nixpkgs.nixlore.dev>
-References: <235405@nixpkgs.nixlore.dev>
+Subject: Re: Pixelfed nixos module can't serve images
+Date: Fri, 02 Aug 2024 21:38:51 +0000
+Message-ID: <235147.c2266176071@nixpkgs.nixlore.dev>
+In-Reply-To: <235147@nixpkgs.nixlore.dev>
+References: <235147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235405
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235147#issuecomment-2266176071
+X-GitHub-Login: lennartmueh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+For your information, implementing [this patch](https://git.hubrecht.ovh/hubrecht/nixos/src/commit/411ce0386c475eb569381b6a9f719ec49e4fc04e/machines/dell-r730/pixelfed/default.nix#L7-L9) by @Tom-Hubrecht fixed it for me.
