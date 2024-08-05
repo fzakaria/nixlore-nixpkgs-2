@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "SebastianCallh" <SebastianCallh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: Add option to pre-compress assets
-Date: Fri, 02 Aug 2024 08:29:17 +0000
-Message-ID: <239198.c2264852614@nixpkgs.nixlore.dev>
-In-Reply-To: <239198@nixpkgs.nixlore.dev>
-References: <239198@nixpkgs.nixlore.dev>
+Subject: Re: Package request: libmagic1
+Date: Mon, 05 Aug 2024 07:55:47 +0000
+Message-ID: <239263.c2268413864@nixpkgs.nixlore.dev>
+In-Reply-To: <239263@nixpkgs.nixlore.dev>
+References: <239263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239198#issuecomment-2264852614
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239263#issuecomment-2268413864
+X-GitHub-Login: SebastianCallh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this should use https://github.com/NixOS/nixpkgs/pull/292324 as soon as it's ready.
+@basavaraja-v  can you please show how you used this? I am trying to use libmagic with python-libmagic and it fails to find the libmagic installation even with nixpkgs.file installed.
