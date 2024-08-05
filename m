@@ -1,15 +1,28 @@
-From: "lrworth" <lrworth@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Init: chromium darwin
-Date: Fri, 05 Jul 2024 01:15:33 +0000
-Message-ID: <244152.c2209806407@nixpkgs.nixlore.dev>
-In-Reply-To: <244152@nixpkgs.nixlore.dev>
-References: <244152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.disnake: init at 2.10.1
+Date: Mon, 05 Aug 2024 21:54:47 +0000
+Message-ID: <244121.r2219920633@nixpkgs.nixlore.dev>
+In-Reply-To: <244121@nixpkgs.nixlore.dev>
+References: <244121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244152#issuecomment-2209806407
-X-GitHub-Login: lrworth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244121#pullrequestreview-2219920633
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've opened #324701, simplifying this as much as possible in order to get it merged. Someone with more motivation may get something like `extract-darwin-app` working in the future.
+Approved.
+
+Result of `nixpkgs-review pr 244121` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python311Packages.disnake
+- python311Packages.disnake.dist
+- python312Packages.disnake
+- python312Packages.disnake.dist
+
+I didn't test it out.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
