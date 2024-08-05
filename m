@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] clang-tools: move into llvmPackages
-Date: Sat, 22 Jun 2024 20:56:27 +0000
-Message-ID: <191698.merged.1719089787@nixpkgs.nixlore.dev>
-In-Reply-To: <191698@nixpkgs.nixlore.dev>
-References: <191698@nixpkgs.nixlore.dev>
+Subject: Re: Plymouth not showing on reboot or shutdown
+Date: Mon, 05 Aug 2024 15:49:24 +0000
+Message-ID: <191620.closed.1722872964@nixpkgs.nixlore.dev>
+In-Reply-To: <191620@nixpkgs.nixlore.dev>
+References: <191620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191698
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191620
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6498422050c4d8288b5cbd5308ab4eb5f4901083.
+Closed.
