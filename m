@@ -1,17 +1,18 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dockerTools.buildImage layers are 2x too big
-Date: Wed, 17 Jul 2024 21:16:36 +0000
-Message-ID: <94636.c2234329386@nixpkgs.nixlore.dev>
-In-Reply-To: <94636@nixpkgs.nixlore.dev>
-References: <94636@nixpkgs.nixlore.dev>
+Subject: Re: HTTPie ignores system certificates
+Date: Mon, 05 Aug 2024 03:40:02 +0000
+Message-ID: <94666.c2268111140@nixpkgs.nixlore.dev>
+In-Reply-To: <94666@nixpkgs.nixlore.dev>
+References: <94666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94636#issuecomment-2234329386
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94666#issuecomment-2268111140
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/dockertools-image-sizes-are-absurd-how-to-improve/49225/2
+If it helps anyone else who runs into this. I've added the following shell alias to home-manager:
+```nix
+http = "REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt ${pkgs.httpie}/bin/http";
+```
