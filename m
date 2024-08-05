@@ -1,17 +1,21 @@
-From: "shymega" <shymega@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Create boot.loader.systemd-boot.rebootForBitlocker option
-Date: Sun, 04 Aug 2024 20:09:40 +0000
-Message-ID: <253260.c2267654873@nixpkgs.nixlore.dev>
+Date: Mon, 05 Aug 2024 10:18:52 +0000
+Message-ID: <253260.c2268719252@nixpkgs.nixlore.dev>
 In-Reply-To: <253260@nixpkgs.nixlore.dev>
 References: <253260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253260#issuecomment-2267654873
-X-GitHub-Login: shymega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253260#issuecomment-2268719252
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, having said all that, `systemd` on NixOS 24.05 is on 255, and according to the man page for `loader.conf`, the Bitlocker option was introduced in version 251. So, perhaps we just need to enable a compile-time option. However, again, the question is - do we backport to 24.05?
+I don't quite understand the talks about compile-time options and strain on hydra.
 
-And if so, will we put a strain on Hydra and other caches?
+The `reboot-for-bitlocker` is not gated by a compile-time flag in systemd, it's already available today (if you manually edit `loader.conf`). It's also documented in the `loader.conf` manpage, for that matter.
+
+This PR simply exposes a NixOS module system option to make that string appear, it's not causing any rebuilds (which is why it initially targeted master). As the option stays dormant if not set, tthis could also be backported to 23.05.
+
+I rebased this PR to match the changes that happened in these files in the meantime. PTAL.
