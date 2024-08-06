@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: amdgpu-pro: glxinfo i686 failing with amdgpu-pro or also steam: glXChooseVisual failed again
-Date: Sat, 27 Jul 2024 21:57:41 +0000
-Message-ID: <201499.closed.1722117461@nixpkgs.nixlore.dev>
-In-Reply-To: <201499@nixpkgs.nixlore.dev>
-References: <201499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-boot: fix infinite timeout
+Date: Tue, 06 Aug 2024 12:09:52 +0000
+Message-ID: <201202.r2221120153@nixpkgs.nixlore.dev>
+In-Reply-To: <201202@nixpkgs.nixlore.dev>
+References: <201202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201499
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201202#pullrequestreview-2221120153
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
