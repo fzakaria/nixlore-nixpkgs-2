@@ -1,13 +1,13 @@
-From: "Infinidoge" <Infinidoge@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.disnake: init at 2.10.1
-Date: Wed, 07 Aug 2024 01:16:01 +0000
-Message-ID: <244121.rc1706264393@nixpkgs.nixlore.dev>
+Date: Wed, 07 Aug 2024 14:15:15 +0000
+Message-ID: <244121.rc1707089328@nixpkgs.nixlore.dev>
 In-Reply-To: <244121.rc1706219271@nixpkgs.nixlore.dev>
 References: <244121@nixpkgs.nixlore.dev> <244121.rc1706219271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244121#discussion_r1706264393
-X-GitHub-Login: Infinidoge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244121#discussion_r1707089328
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    substituteInPlace "disnake/player.py" \
 > +      --replace "executable='ffmpeg'" "executable='${ffmpeg}/bin/ffmpeg'"
 
-This should probably edited in the original discord.py as well.
+Yep. https://github.com/NixOS/nixpkgs/issues/21195, https://github.com/NixOS/nixpkgs/pull/260776
