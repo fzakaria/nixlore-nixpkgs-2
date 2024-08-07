@@ -1,19 +1,15 @@
-From: "nebez" <nebez@users.noreply.github.com>
+From: "Shados" <Shados@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Fetching paths from cache.nixos.org can get 'stuck'
-Date: Fri, 02 Aug 2024 16:13:46 +0000
-Message-ID: <160289.c2265727948@nixpkgs.nixlore.dev>
+Date: Wed, 07 Aug 2024 03:36:03 +0000
+Message-ID: <160289.c2272551149@nixpkgs.nixlore.dev>
 In-Reply-To: <160289@nixpkgs.nixlore.dev>
 References: <160289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160289#issuecomment-2265727948
-X-GitHub-Login: nebez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160289#issuecomment-2272551149
+X-GitHub-Login: Shados
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been having this issue in my Docker containers. `FROM nixos/nix:latest` has been failing for ~a few weeks now on a fresh machine with no docker cache, didn't think much of it and relied on the docker cache.
-
-After losing the docker cache, I have been unable to rebuild my images at all. Stuck at `copying path '/nix/store/[...]' from 'https://cache.nixos.org'...` indefinitely.
-
-Pinning my tags to `FROM nixos/nix:2.20.0` fixed it. Will debug more later.
+Saw this on a system today. I *think* in this particular instance it was triggered through some odd interaction with one remote builder being unavailable; removing it from the builders list, `kill -9`'ing the stuck nix-daemon processes and restarting the daemon overall seemed to fix the issue. Kinda surprised that `systemctl stop nix-daemon.service` reported success despite there being zombie `nix-daemon` processes still running -- shouldn't systemd have been able to pick up on those through its cgroup shenanigans?
