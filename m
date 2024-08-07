@@ -1,15 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cctools ld segfaults when linking haskellPackages.Agda (2.6.2 only?)
-Date: Sun, 28 Jul 2024 13:17:19 +0000
-Message-ID: <149692.closed.1722172639@nixpkgs.nixlore.dev>
-In-Reply-To: <149692@nixpkgs.nixlore.dev>
-References: <149692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: force the user to set system.stateVersion
+Date: Wed, 07 Aug 2024 21:12:04 +0000
+Message-ID: <149877.c2274356255@nixpkgs.nixlore.dev>
+In-Reply-To: <149877@nixpkgs.nixlore.dev>
+References: <149877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149692
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149877#issuecomment-2274356255
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+it's time to close some old PRs
