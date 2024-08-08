@@ -1,19 +1,21 @@
-From: "no1melman" <no1melman@users.noreply.github.com>
+From: "mediocregopher" <mediocregopher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: alacritty: startup fails with `Could not create EGL display object`
-Date: Mon, 05 Aug 2024 18:44:49 +0000
-Message-ID: <122671.c2269687278@nixpkgs.nixlore.dev>
+Date: Thu, 08 Aug 2024 10:20:33 +0000
+Message-ID: <122671.c2275469668@nixpkgs.nixlore.dev>
 In-Reply-To: <122671@nixpkgs.nixlore.dev>
 References: <122671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122671#issuecomment-2269687278
-X-GitHub-Login: no1melman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122671#issuecomment-2275469668
+X-GitHub-Login: mediocregopher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I was tired, I didn't mean "proper", I meant in a home-manager flakes configuration. 
+Np, just joshing you a bit ;)
 
-What's confusing me a little is the assignment of `pkgs.writeShellScriptBin` to alacritty - I guess because of everything being an expression, this is sorta simulating a statement, you're not really using alacritty anywhere.
+You can see the full context of my solution [here](https://dev.mediocregopher.com/loadout/tree/alacritty/default.nix?id=df6e00d2c4096b0de282bd1b2e0f93f1b69ebfe6). I'm creating a new `alacritty` derivation which wraps the one from nixpkgs (actually I create two, one for light mode and one for dark mode). I then add that to my environment [here](https://dev.mediocregopher.com/loadout/tree/default.nix?id=df6e00d2c4096b0de282bd1b2e0f93f1b69ebfe6#n163).
 
-If I understand this correctly, then all it's doing is overriding the way alacritty gets executedto ensure that it's using the LD stuff
+> If I understand this correctly, then all it's doing is overriding the way alacritty gets executedto ensure that it's using the LD stuff
+
+Yes, exactly. What I'm doing is more or less equivalent to sticking a bash script at `~/bin/alacritty` (assuming `~/bin` is in my `PATH`), where that bash script is setting some environment variables and then calling the "real" alacritty.
