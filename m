@@ -1,22 +1,23 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] libsForQt5.qttools: Add option for building qdoc
-Date: Thu, 08 Aug 2024 10:27:46 +0000
-Message-ID: <245379.c2275482491@nixpkgs.nixlore.dev>
-In-Reply-To: <245379@nixpkgs.nixlore.dev>
-References: <245379@nixpkgs.nixlore.dev>
+Date: Fri, 09 Aug 2024 09:57:32 +0000
+Message-ID: <245379.rc1711178755@nixpkgs.nixlore.dev>
+In-Reply-To: <245379.patch.954cea5708a7@nixpkgs.nixlore.dev>
+References: <245379@nixpkgs.nixlore.dev> <245379.patch.954cea5708a7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245379#issuecomment-2275482491
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245379#discussion_r1711178755
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Building QDocs on Qt5:
+> diff --git a/pkgs/development/libraries/qt-5/modules/qttools.nix b/pkgs/development/libraries/qt-5/modules/qttools.nix
+> @@ -5,6 +5,9 @@
+>    qtbase,
+>    qtdeclarative,
+>    substituteAll,
+> +  # clang-based c++ parser for qdoc and lupdate
+> +  withClang ? false,
 
-https://github.com/NixOS/nixpkgs/blob/fa12935a32af71ab3a8b4ff60ab3c37490eea336/pkgs/development/libraries/accounts-qml-module/default.nix#L61
-https://github.com/NixOS/nixpkgs/blob/fa12935a32af71ab3a8b4ff60ab3c37490eea336/pkgs/desktops/lomiri/qml/lomiri-action-api/default.nix#L60
-https://github.com/NixOS/nixpkgs/blob/fa12935a32af71ab3a8b4ff60ab3c37490eea336/pkgs/desktops/lomiri/services/lomiri-indicator-network/default.nix#L101
-https://github.com/NixOS/nixpkgs/blob/fa12935a32af71ab3a8b4ff60ab3c37490eea336/pkgs/desktops/lomiri/services/lomiri-download-manager/default.nix#L12
-https://github.com/NixOS/nixpkgs/blob/fa12935a32af71ab3a8b4ff60ab3c37490eea336/pkgs/desktops/lomiri/qml/lomiri-ui-toolkit/default.nix#L136
-etc
+Hmm, I am not so super happy with this option name. Maybe we should name it instead withQDoc or withTools or withExtraTools? That it required clang is some detail which isn't really exposing what we want to do.
