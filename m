@@ -1,28 +1,21 @@
-From: "AlephNought0" <AlephNought0@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: VSCode is set as default for 'inode/directory'. This cannot be configured otherwise
-Date: Sat, 10 Aug 2024 17:40:52 +0000
-Message-ID: <259239.c2282222542@nixpkgs.nixlore.dev>
+Date: Sat, 10 Aug 2024 17:46:55 +0000
+Message-ID: <259239.c2282224240@nixpkgs.nixlore.dev>
 In-Reply-To: <259239@nixpkgs.nixlore.dev>
 References: <259239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259239#issuecomment-2282222542
-X-GitHub-Login: AlephNought0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259239#issuecomment-2282224240
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Considering I use vscodium (a vscode fork, which has the same behaviour in this scenario) daily without having such issues, as I set my default handler for directories to be Thunar, and do so _without changing the packaging for vscodium_.
-> 
-> ```
-> $ xdg-mime query default inode/directory
-> thunar.desktop
-> ```
-> 
-> Misconfiguration is user error, and not a bug.
+> The problem happened when I installed the application without changing anything.
 
-The problem happened when I installed the application without changing anything. I used vscodium-fhs so maybe this package specifically ruins something but I don't use it anymore. I really don't see how installing an application and doing nothing else is user error. I can test that specific package once again when I come home.
+If you have multiple apps that can handle a given MIME type, you'd have to configure which one you prefer, that's a given. Instructions on how to do so were provided above. Otherwise the system is just guessing which one you want, seems like xdg-* uses alphabetical order by default.
 
-Just like mentioned before, the issue is that xdg-open does not search for the correct file when using a specific app, in this case it was  vscode for  Michael and vscodium-fhs for me.
+> I don't think it's wise to change default application imperatively
 
-Also, I don't think it's wise to change default application imperatively when it's already being done declaratively through mimeApps option.
+The config mentioned above is the desired target config, so you can use whichever module (NixOS or HM or whatever) to achieve that target config. `MichaelBrunn3r` showed how two examples of how to do so in their original post.
