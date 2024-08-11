@@ -1,15 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _7kaa: 2.15.5 -> 2.15.6
-Date: Wed, 07 Aug 2024 16:45:21 +0000
-Message-ID: <257034.merged.1723049121@nixpkgs.nixlore.dev>
-In-Reply-To: <257034@nixpkgs.nixlore.dev>
-References: <257034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Enable cross-compilation between both Darwin platforms
+Date: Sun, 11 Aug 2024 18:53:17 +0000
+Message-ID: <256590.c2282854755@nixpkgs.nixlore.dev>
+In-Reply-To: <256590@nixpkgs.nixlore.dev>
+References: <256590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257034
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256590#issuecomment-2282854755
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1914a451ca667b2caff7493661a3093a956628c8.
+Sorry about not updating, but this PR will be replaced by the Darwin refactor. I have a replacement for the SDKs that makes using them much easier in Darwin. I am developing it with cross-compilation in mind, so it should just work. This work is targeted for 24.11.
