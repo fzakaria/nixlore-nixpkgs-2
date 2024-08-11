@@ -1,17 +1,22 @@
-From: "TheRealGramdalf" <TheRealGramdalf@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/kanidm: add basic provisioning
-Date: Sat, 10 Aug 2024 23:31:02 +0000
-Message-ID: <251598.c2282312577@nixpkgs.nixlore.dev>
+Date: Sun, 11 Aug 2024 09:45:30 +0000
+Message-ID: <251598.c2282698755@nixpkgs.nixlore.dev>
 In-Reply-To: <251598@nixpkgs.nixlore.dev>
 References: <251598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251598#issuecomment-2282312577
-X-GitHub-Login: TheRealGramdalf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251598#issuecomment-2282698755
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been using a [custom module for Kanidm](https://github.com/TheRealGramdalf/nixos/blob/566026acde5d01f8af136c02dc38a6de152964d7/mods/nixos/kani.nix) (essentially the current module with a couple tweaks), with the primary change being in the systemd service definition - all three have their type set to `notify` as per [a discussion with upstream](https://github.com/kanidm/kanidm/discussions/2892).
+> > If a future update to kanidm comes along, the tests cannot succeed until the patches are updated. Does anyone have an idea on how we can decouple the tests into kanidm tests and "patched" kanidm tests that can run independently?
+> 
+> Any opinions on this?
 
-Should I wait to open a PR until this gets merged, or would it be better to tack it on to the end of this one somehow? If it's the former, I could also include the `lib.*` changes since everything else I'd be adding is relatively simple.
+Sorry for the slow response. Maybe the provisioning can be tested in a separate nixos test (-file)?
+
+From a quick glance, it seems to be mostly separate and not much shared between the provisioning and the other tests.
+When they are different tests, the non-patched kanidm test could still succeed when the provisioning patches don’t apply anymore.
