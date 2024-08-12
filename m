@@ -1,29 +1,19 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/54] wayland-scanner: split from wayland
-Date: Mon, 12 Aug 2024 18:19:49 +0000
-Message-ID: <214906.rc1714201695@nixpkgs.nixlore.dev>
-In-Reply-To: <214906.rc1714153309@nixpkgs.nixlore.dev>
-References: <214906@nixpkgs.nixlore.dev> <214906.rc1714153309@nixpkgs.nixlore.dev>
+Date: Mon, 12 Aug 2024 18:23:04 +0000
+Message-ID: <214906.r2233748605@nixpkgs.nixlore.dev>
+In-Reply-To: <214906@nixpkgs.nixlore.dev>
+References: <214906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214906#discussion_r1714201695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214906#pullrequestreview-2233748605
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/wayland/scanner.nix b/pkgs/development/libraries/wayland/scanner.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +
-> +  mesonFlags = [
-> +    "-Ddocumentation=false"
-> +    "-Dlibraries=false"
-> +    "-Dtests=false"
-> +  ];
-> +
-> +  depsBuildBuild = [ pkg-config ];
+Approved.
 
-> Hmmh, but this would be a general cross-compilation docs change, unrelated to this wayland PR, no?
+@flokli already did more testing than I have the compute for, and code-wise this LGTM
 
-Yes, out of scope
+Reviewed-by: SomeoneSerge <SomeoneSerge@users.noreply.github.com>
