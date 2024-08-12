@@ -1,27 +1,23 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/54] wayland-scanner: split from wayland
-Date: Mon, 12 Aug 2024 18:18:36 +0000
-Message-ID: <214906.rc1714200456@nixpkgs.nixlore.dev>
-In-Reply-To: <214906.rc1714153309@nixpkgs.nixlore.dev>
-References: <214906@nixpkgs.nixlore.dev> <214906.rc1714153309@nixpkgs.nixlore.dev>
+Date: Mon, 12 Aug 2024 18:18:47 +0000
+Message-ID: <214906.rc1714200637@nixpkgs.nixlore.dev>
+In-Reply-To: <214906.patch.1120942b912c@nixpkgs.nixlore.dev>
+References: <214906@nixpkgs.nixlore.dev> <214906.patch.1120942b912c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214906#discussion_r1714200456
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214906#discussion_r1714200637
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/wayland/scanner.nix b/pkgs/development/libraries/wayland/scanner.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +
-> +  mesonFlags = [
-> +    "-Ddocumentation=false"
-> +    "-Dlibraries=false"
-> +    "-Dtests=false"
-> +  ];
-> +
-> +  depsBuildBuild = [ pkg-config ];
+> diff --git a/pkgs/tools/graphics/vulkan-tools/default.nix b/pkgs/tools/graphics/vulkan-tools/default.nix
+> @@ -64,14 +66,13 @@ stdenv.mkDerivation rec {
+>  
+>    dontPatchELF = true;
+>  
+> -  env.PKG_CONFIG_WAYLAND_SCANNER_WAYLAND_SCANNER="${buildPackages.wayland-scanner}/bin/wayland-scanner";
+> +  env.PKG_CONFIG_WAYLAND_SCANNER_WAYLAND_SCANNER = "${lib.getBin buildPackages.wayland-scanner}/bin/wayland-scanner";
 
-Hmmh, but this would be a general cross-compilation docs change, unrelated to this wayland PR, no?
+This is a simple `getExe` now, but I should stop bike-shedding
