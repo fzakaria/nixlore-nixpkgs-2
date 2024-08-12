@@ -1,27 +1,27 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/54] wayland-scanner: split from wayland
-Date: Mon, 12 Aug 2024 17:36:53 +0000
-Message-ID: <214906.rc1714156495@nixpkgs.nixlore.dev>
-In-Reply-To: <214906.patch.921bd99f8de5@nixpkgs.nixlore.dev>
-References: <214906@nixpkgs.nixlore.dev> <214906.patch.921bd99f8de5@nixpkgs.nixlore.dev>
+Date: Mon, 12 Aug 2024 17:37:53 +0000
+Message-ID: <214906.rc1714157544@nixpkgs.nixlore.dev>
+In-Reply-To: <214906.rc1714153309@nixpkgs.nixlore.dev>
+References: <214906@nixpkgs.nixlore.dev> <214906.rc1714153309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214906#discussion_r1714156495
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214906#discussion_r1714157544
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/wayland/default.nix b/pkgs/development/libraries/wayland/default.nix
-> @@ -53,13 +41,13 @@ stdenv.mkDerivation (finalAttrs: {
+> diff --git a/pkgs/development/libraries/wayland/scanner.nix b/pkgs/development/libraries/wayland/scanner.nix
+> @@ -0,0 +1,48 @@
 > [...]
-> +  outputs = [ "out" "dev" ] ++ lib.optionals withDocumentation [ "doc" "man" ];
->    separateDebugInfo = true;
->  
->    mesonFlags = [
->      "-Ddocumentation=${lib.boolToString withDocumentation}"
-> -    "-Dlibraries=${lib.boolToString withLibraries}"
->      "-Dtests=${lib.boolToString withTests}"
-> +    "-Dscanner=false"
+> +
+> +  mesonFlags = [
+> +    "-Ddocumentation=false"
+> +    "-Dlibraries=false"
+> +    "-Dtests=false"
+> +  ];
+> +
+> +  depsBuildBuild = [ pkg-config ];
 
-Idk do we need a comment that there is a separately maintained `wayland-scanner` derivation now which is why this is not to be configurable, or is this self-evident...
+This is required for any package that uses pkg-config to find a build dependency.  pkg-config always needs to be one step "up" from the packages it's finding.
