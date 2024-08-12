@@ -1,25 +1,21 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "SpookySkeletons" <SpookySkeletons@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: buildFHSEnv: binaries with capabilities cannot make use of them
-Date: Mon, 29 Jul 2024 21:32:09 +0000
-Message-ID: <217119.c2257046915@nixpkgs.nixlore.dev>
+Date: Mon, 12 Aug 2024 15:38:09 +0000
+Message-ID: <217119.c2284308952@nixpkgs.nixlore.dev>
 In-Reply-To: <217119@nixpkgs.nixlore.dev>
 References: <217119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217119#issuecomment-2257046915
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217119#issuecomment-2284308952
+X-GitHub-Login: SpookySkeletons
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The intersection between the minority of gamers who use VR and the minority of gamers who run NixOS is probably quite small, so I hope you can understand why this is unlikely to be a high priority for anyone within Valve! As a result, it's unlikely that this will change unless someone from NixOS can suggest a tested change that is not too intrusive.
+>The intersection between the minority of gamers who use VR and the minority of gamers who run NixOS is probably quite small, so I hope you can understand why this is unlikely to be a high priority for anyone within Valve! As a result, it's unlikely that this will change unless someone from NixOS can suggest a tested change that is not too intrusive.
 
-Please note that we are in the same situation as Flatpak here for which there are quite a few more people who'd like to use SteamVR. If there is a solution that works for Flatpak, we can likely make it work for our purposes too, so please focus on Flatpak first.
+Just chiming in here, we get at least one nix user a day who drops in and gets the flyswatter of this issue.
 
-> One way to "sandbox" Steam
+I invite you to join LVRA, we've got a large segment of users I believe you are unable to see from your vantage, and my hope is you can see what we're building out here. 
 
-We don't really care about sandboxing here. We only use bubblewrap to emulate the FHS "API" such that games are able to use our shared libraries. If we could do that without a NS, we would.
-
-> It is slightly horrifying that the kernel side of this insists on this.
-
-From what I gathered, that's because you could DOS the system memory using a high-priority queue. Arguably, CAP_SYS_NICE isn't even enough of a permission to allow this.
+https://lvra.gitlab.io/docs/community/
