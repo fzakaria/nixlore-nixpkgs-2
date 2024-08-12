@@ -1,12 +1,12 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/24] funkin: init at 0.4.1
-Date: Mon, 12 Aug 2024 23:16:03 +0000
-Message-ID: <163583.rc1714463715@nixpkgs.nixlore.dev>
+Date: Mon, 12 Aug 2024 23:19:40 +0000
+Message-ID: <163583.rc1714465908@nixpkgs.nixlore.dev>
 In-Reply-To: <163583.r2234156046@nixpkgs.nixlore.dev>
 References: <163583@nixpkgs.nixlore.dev> <163583.r2234156046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163583#discussion_r1714463715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163583#discussion_r1714465908
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,16 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/build-support/haxe/override_haxe_lib_from_hmm.nix b/pkgs/build-support/haxe/override_haxe_lib_from_hmm.nix
 > @@ -0,0 +1,103 @@
 > [...]
-> +  fetchzip,
-> +}:
+> +  index_override = builtins.listToAttrs (
+> +    map (override: {
+> +      name = override.name;
+> +      value = override;
+> +    }) hmm.dependencies
+> +  );
 > +
-> +{
-> +  hmm_attrset ? null,
-> +  hmm_file ? null,
-> +  hashes_attrset ? null,
-> +  hashes_file ? null,
+> +  fetch_overrided_source =
 
-In general, nixpkgs uses kebab-case and camelCase not snake_case. No rule against it -- just looks odd to me.
+Spelling
+```suggestion
+  fetch_overridden_source =
+```
