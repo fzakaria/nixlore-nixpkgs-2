@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/54] wayland-scanner: split from wayland
-Date: Mon, 12 Aug 2024 17:40:40 +0000
-Message-ID: <214906.rc1714160468@nixpkgs.nixlore.dev>
-In-Reply-To: <214906.rc1714153309@nixpkgs.nixlore.dev>
-References: <214906@nixpkgs.nixlore.dev> <214906.rc1714153309@nixpkgs.nixlore.dev>
+Date: Mon, 12 Aug 2024 17:42:39 +0000
+Message-ID: <214906.rc1714162689@nixpkgs.nixlore.dev>
+In-Reply-To: <214906.patch.efaee7c99bfe@nixpkgs.nixlore.dev>
+References: <214906@nixpkgs.nixlore.dev> <214906.patch.efaee7c99bfe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214906#discussion_r1714160468
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214906#discussion_r1714162689
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,16 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,48 @@
 > [...]
 > +
-> +  mesonFlags = [
-> +    "-Ddocumentation=false"
-> +    "-Dlibraries=false"
-> +    "-Dtests=false"
-> +  ];
-> +
 > +  depsBuildBuild = [ pkg-config ];
+> +
+> +  nativeBuildInputs = [
+> +    meson
+> +    pkg-config
+> +    ninja
+> +  ] ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) wayland-scanner;
 
-(For this reason, if it's non-obvious and isn't already, it would make a lot more sense for this to be explained in doc/, rather than in every package that builds programs for the build system that use a library)
+I'm tempted to test if this is really still necessary (how come we can build native wayland-scanner without a prebuilt wayland-scanner, but the cross wayland-scanner requires a prebuilt native wayland-scanner)
+
+Nit:
+
+`optionals cond [ x ]` over `optional cond x` because this prevents the accidental `optional cond [ x ]`
