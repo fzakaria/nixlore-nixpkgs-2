@@ -1,37 +1,41 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "mibmo" <mibmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Tracking issue: remove overuses of `with lib;`
-Date: Fri, 21 Jun 2024 15:42:28 +0000
-Message-ID: <208242.c2182995572@nixpkgs.nixlore.dev>
+Date: Tue, 13 Aug 2024 15:23:08 +0000
+Message-ID: <208242.c2286522653@nixpkgs.nixlore.dev>
 In-Reply-To: <208242@nixpkgs.nixlore.dev>
 References: <208242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208242#issuecomment-2182995572
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208242#issuecomment-2286522653
+X-GitHub-Login: mibmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `with lib` in modules is a bit harder. Having it span over the entire file is not ideal but I understand why people are doing it because lib is used a lot in modules. Keeping it for options or functions locally which use a lot of lib is totally fine to me especially if it is more than 2 or 3 occurrences.
->
-> Inheriting function from lib near the top of a file is more busy work for me and not improving much. Why do I need to keep track which functions from lib are used? Why do I need to scroll up and manually update the list? Why not just use `with lib` or write `lib.` before the function?
+> > SuperSandro2000: The problem is not when with is used in meta where it is very local and only covering a few lines. I am completely against changing those treewide.
+> 
+> AndersonTorres: I am not happy with such uses because it is easy to extrapolate them. `with` should be regarded as an exception and not a rule.
 
-By necessity, `with` essentially turns symbol resolution within lazy. As a result, it masks errors that would normally occur when referencing a non-existent symbol in unevaluated branches of code. This undermines our trust in correctness of any non-trivial Nix expression such as a NixOS module, since those will likely contain extensive branching.
-
-For instance, the following expression containing `with` will evaluate just fine in the default non-borked branch:
+Usage inside of meta is exactly where `with` shines.
 ```nix
-{ borked ? false }:
-let
-  a = 1;
-in
-with { };
-if !borked then
-  a
-else
-  aa + 1
+{
+  ...
+  meta = with lib; {
+    maintainers = with maintainers; [ many different people ];
+    license = with licenses; [ mpl20 lgpl21Plus lgpl3Plus free ];
+    ...
+  };
+}
 ```
-But if we evaluate the borked branch, it reveals “undefined variable 'b'” error.
 
-Getting rid of the `with` expression will make the error obvious in either branch, thus making it much more likely to be caught.
+also types
+```nix
+let inherit (lib) mkOption types; in
+mkOption {
+  # a proper example with submodules would demonstrate this **much** better, but _i am lazy._
+  type = with types; listOf (coercedTo int toString str);
+  description = ''My complicated submodule option'';
+}
+```
 
-Or, if you want a real world example, see <https://github.com/NixOS/nixpkgs/pull/308033>.
+The meta section as well as mkOption types should be clear exceptions to the _"rule"_.
