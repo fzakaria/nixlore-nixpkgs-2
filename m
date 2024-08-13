@@ -1,25 +1,17 @@
-From: "jonboh" <jonboh@users.noreply.github.com>
+From: "chiefnoah" <chiefnoah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: When using pkgs.fetchgit with an SSH URL: "error: cannot run ssh: No such file or directory"
-Date: Tue, 13 Aug 2024 09:57:42 +0000
-Message-ID: <195117.c2285855251@nixpkgs.nixlore.dev>
-In-Reply-To: <195117@nixpkgs.nixlore.dev>
-References: <195117@nixpkgs.nixlore.dev>
+Subject: Re: discord: krisp module doesn't load
+Date: Tue, 13 Aug 2024 22:11:41 +0000
+Message-ID: <195512.c2287228448@nixpkgs.nixlore.dev>
+In-Reply-To: <195512@nixpkgs.nixlore.dev>
+References: <195512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195117#issuecomment-2285855251
-X-GitHub-Login: jonboh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195512#issuecomment-2287228448
+X-GitHub-Login: chiefnoah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For those hitting this issue using `rustPlatform.buildRustPackage`. 
-Using `cargoLock.allowBuiltinFetchGit = true;` allows you to still use ssh and keep the repo private (the https solution won't work for private repos)
-https://nixos.org/manual/nixpkgs/stable/#importing-a-cargo.lock-file
-```nix
-rustPlatform.buildRustPackage {
-  cargoLock = {
-    lockFile = ./Cargo.lock;
-    allowBuiltinFetchGit = true;
-  };
-}
-```
+> update for latest changes to the krisp module (the jump changed size): https://github.com/sersorrel/sys/blob/de1ce2ba941318a05d4d029f717ad8be7b4b09ee/hm/discord/krisp-patcher.py
+
+Looks like it broke again :slightly_frowning_face:
