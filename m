@@ -1,27 +1,16 @@
-From: "marius851000" <marius851000@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/24] funkin: init at 0.4.1
-Date: Tue, 13 Aug 2024 06:51:39 +0000
-Message-ID: <163583.rc1714760270@nixpkgs.nixlore.dev>
-In-Reply-To: <163583.rc1714463715@nixpkgs.nixlore.dev>
-References: <163583@nixpkgs.nixlore.dev> <163583.rc1714463715@nixpkgs.nixlore.dev>
+Date: Tue, 13 Aug 2024 07:16:46 +0000
+Message-ID: <163583.c2285519026@nixpkgs.nixlore.dev>
+In-Reply-To: <163583@nixpkgs.nixlore.dev>
+References: <163583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163583#discussion_r1714760270
-X-GitHub-Login: marius851000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163583#issuecomment-2285519026
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/haxe/override_haxe_lib_from_hmm.nix b/pkgs/build-support/haxe/override_haxe_lib_from_hmm.nix
-> @@ -0,0 +1,103 @@
-> [...]
-> +  fetchzip,
-> +}:
-> +
-> +{
-> +  hmm_attrset ? null,
-> +  hmm_file ? null,
-> +  hashes_attrset ? null,
-> +  hashes_file ? null,
-
-That should not a problem with the new name that doesn’t have (pseudo) space at all
+Does this package also include the game assets? I tried building to see for myself, but it currently does not evaluate.
+If yes we also need to mark it as unfree, [as the assets are not free](https://github.com/FunkinCrew/funkin.assets/blob/2e1594ee4c04c7148628bae471bdd061c9deb6b7/LICENSE.md)
