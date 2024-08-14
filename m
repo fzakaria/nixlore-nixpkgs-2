@@ -1,18 +1,17 @@
-From: "will" <will@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] Enable cross-compilation between both Darwin platforms
-Date: Tue, 13 Aug 2024 17:20:01 +0000
-Message-ID: <256590.c2286746309@nixpkgs.nixlore.dev>
+Date: Wed, 14 Aug 2024 04:34:31 +0000
+Message-ID: <256590.c2287836394@nixpkgs.nixlore.dev>
 In-Reply-To: <256590@nixpkgs.nixlore.dev>
 References: <256590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256590#issuecomment-2286746309
-X-GitHub-Login: will
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256590#issuecomment-2287836394
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> Is there a link to somewhere (pr, or message board thread, or anything) to follow along with this? Just curious to see what's going on
 
-> Sorry about not updating, but this PR will be replaced by the Darwin refactor. I have a replacement for the SDKs that makes using them much easier in Darwin. I am developing it with cross-compilation in mind, so it should just work. This work is targeted for 24.11.
-
-Is there a link to somewhere (pr, or message board thread, or anything) to follow along with this? Just curious to see what's going on
+Discussions have been happening on Matrix and in other PRs. I discuss it some in https://github.com/NixOS/nixpkgs/issues/242666#issuecomment-2282854347. To help explain further and provide some background, I created a thread on Discourse: https://discourse.nixos.org/t/on-the-future-of-darwin-sdks-or-how-you-can-stop-worrying-and-put-the-sdk-in-build-inputs/50574
