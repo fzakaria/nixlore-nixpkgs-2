@@ -1,24 +1,32 @@
-From: "StealthyKamereon" <StealthyKamereon@users.noreply.github.com>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: prismlauncher: OpenAL fails to initialize, no audio in-game
-Date: Wed, 31 Jul 2024 18:11:59 +0000
-Message-ID: <206378.c2261113685@nixpkgs.nixlore.dev>
-In-Reply-To: <206378@nixpkgs.nixlore.dev>
-References: <206378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qFlipper: Add plugins to runpath
+Date: Thu, 15 Aug 2024 10:10:59 +0000
+Message-ID: <206463.c2291017496@nixpkgs.nixlore.dev>
+In-Reply-To: <206463@nixpkgs.nixlore.dev>
+References: <206463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206378#issuecomment-2261113685
-X-GitHub-Login: StealthyKamereon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206463#issuecomment-2291017496
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Never mind I found how to solve the original bug. I got inspired by https://gist.github.com/danbst/a335b93f515606975bc1e6425ce9fecb and found that I was missing `libpulseaudio`.
-I then enabled `nix-ld` with :
-```nix
-  programs.nix-ld.enable = true;
-  programs.nix-ld.libraries = with pkgs; [
-    ...
-    libpulseaudio
-  ];
+Uff... I guess I've never merged this because I didn't experience problems with -cli, and kind of brushed it away. Can you elaborate a little bit?
+
+Also, rn I don't see it in needed:
 ```
-You may also need `libGL` and `glfw` (I do but I don't want to clutter the paste for those who are interested only in the bug).
+patchelf --print-needed ./result/bin/.qFlipper-cli-wrapped 
+libusb-1.0.so.0
+libz.so.1
+libQt5SerialPort.so.5
+libQt5Network.so.5
+libQt5Core.so.5
+libstdc++.so.6
+libm.so.6
+libgcc_s.so.1
+libpthread.so.0
+libc.so.6
+```
+
+Does this deprecate this PR?
