@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/vaultwarden: make state directory configurable
-Date: Sat, 16 Dec 2023 21:18:19 +0000
-Message-ID: <139645.closed.1702761499@nixpkgs.nixlore.dev>
-In-Reply-To: <139645@nixpkgs.nixlore.dev>
-References: <139645@nixpkgs.nixlore.dev>
+Subject: Re: create a graphical configuration module which is enabled when wayland and or xserver is enabled
+Date: Fri, 16 Aug 2024 08:23:14 +0000
+Message-ID: <139984.c2293060638@nixpkgs.nixlore.dev>
+In-Reply-To: <139984@nixpkgs.nixlore.dev>
+References: <139984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139984#issuecomment-2293060638
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This was created in the meantime https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/misc/graphical-desktop.nix
