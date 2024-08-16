@@ -1,17 +1,17 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: HTTPie ignores system certificates
-Date: Tue, 13 Aug 2024 20:46:29 +0000
-Message-ID: <94666.c2287109253@nixpkgs.nixlore.dev>
-In-Reply-To: <94666@nixpkgs.nixlore.dev>
-References: <94666@nixpkgs.nixlore.dev>
+Subject: Re: `services.xserver` naming is confusing
+Date: Fri, 16 Aug 2024 13:16:13 +0000
+Message-ID: <94799.c2293492212@nixpkgs.nixlore.dev>
+In-Reply-To: <94799@nixpkgs.nixlore.dev>
+References: <94799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94666#issuecomment-2287109253
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94799#issuecomment-2293492212
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should we patch this in nixpkgs instead of waiting for upstream?
+In the last stable release cycle the plasma 6 people including me put a lot of effort into making plasma 6 as xserver options free as possible. There are a few small leftovers but I think this issue is mostly solved. 
 
-As an alternative, [xh](https://github.com/ducaale/xh) is a Rust-based httpie that doesn't have this problem.
+If no one disagrees I think we can close this issue.
