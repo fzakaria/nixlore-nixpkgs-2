@@ -1,12 +1,12 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] erlang: cross compile support
-Date: Fri, 16 Aug 2024 15:25:11 +0000
-Message-ID: <222407.rc1719994652@nixpkgs.nixlore.dev>
-In-Reply-To: <222407.rc1719961433@nixpkgs.nixlore.dev>
-References: <222407@nixpkgs.nixlore.dev> <222407.rc1719961433@nixpkgs.nixlore.dev>
+Date: Fri, 16 Aug 2024 15:25:32 +0000
+Message-ID: <222407.rc1719995083@nixpkgs.nixlore.dev>
+In-Reply-To: <222407.rc1719946898@nixpkgs.nixlore.dev>
+References: <222407@nixpkgs.nixlore.dev> <222407.rc1719946898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222407#discussion_r1719994652
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222407#discussion_r1719995083
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    substituteInPlace lib/wx/c_src/wxe_impl.cpp \
 > +      --replace 'temp > NULL' 'temp != NULL'
 
-Use `--replace-fail` as well.
+Use `--replace-fail` instead.
