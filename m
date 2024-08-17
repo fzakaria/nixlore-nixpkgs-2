@@ -1,24 +1,17 @@
 From: "IslandUsurper" <IslandUsurper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] erlang: cross compile support
-Date: Sat, 17 Aug 2024 13:38:56 +0000
-Message-ID: <222407.rc1720778288@nixpkgs.nixlore.dev>
-In-Reply-To: <222407.rc1719946898@nixpkgs.nixlore.dev>
-References: <222407@nixpkgs.nixlore.dev> <222407.rc1719946898@nixpkgs.nixlore.dev>
+Date: Sat, 17 Aug 2024 14:23:07 +0000
+Message-ID: <222407.c2294873782@nixpkgs.nixlore.dev>
+In-Reply-To: <222407@nixpkgs.nixlore.dev>
+References: <222407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222407#discussion_r1720778288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222407#issuecomment-2294873782
 X-GitHub-Login: IslandUsurper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/erlang/generic-builder.nix b/pkgs/development/interpreters/erlang/generic-builder.nix
-> @@ -113,10 +125,14 @@ stdenv.mkDerivation ({
->    enableParallelBuilding = parallelBuild;
->  
->    postPatch = ''
-> -    patchShebangs make
-> +    substituteInPlace lib/wx/c_src/wxe_impl.cpp \
-> +      --replace 'temp > NULL' 'temp != NULL'
+I got a build error with `nix build .#pkgsCross.aarch64-multiplatform.beam.packages.erlang_25.erlang` involving `modemmanager`, which comes in from GTK and wxWidgets. But `nix build .#pkgsCross.aarch64-multiplatform.erlang_nox` built successfully.
 
-Turns out this whole step isn't necessary when the earliest supported version of Erlang doesn't have this error.
+Going to test removing `zlib`  from inputs. Not sure if it used to be required, and dependencies changed in OTP since I started this PR, or what exactly. I'll also test other versions of OTP, and if all looks good I'll squash down the commits.
