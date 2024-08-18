@@ -1,65 +1,15 @@
-From: "andreivolt" <andreivolt@users.noreply.github.com>
+From: "tulilirockz" <tulilirockz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python: Cannot import `tkinter`
-Date: Sat, 10 Aug 2024 18:12:20 +0000
-Message-ID: <238990.c2282232355@nixpkgs.nixlore.dev>
-In-Reply-To: <238990@nixpkgs.nixlore.dev>
-References: <238990@nixpkgs.nixlore.dev>
+Subject: Re: buildFHSEnv mounts /nix/store read-only and prevents FHS-installers from running.
+Date: Sun, 18 Aug 2024 17:28:58 +0000
+Message-ID: <239017.c2295333679@nixpkgs.nixlore.dev>
+In-Reply-To: <239017@nixpkgs.nixlore.dev>
+References: <239017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238990#issuecomment-2282232355
-X-GitHub-Login: andreivolt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239017#issuecomment-2295333679
+X-GitHub-Login: tulilirockz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hakan-demirli install Nix, create `shell.nix` in the repo, and run `nix-shell`, it'll just work:
-```nix
-{ pkgs ? import <nixpkgs> {} }:
-
-let
-  pythonWithTk = pkgs.python310.buildEnv.override {
-    extraLibs = with pkgs.python310Packages; [ 
-      tkinter
-      pip
-      virtualenv
-    ];
-    ignoreCollisions = true;
-  };
-in
-pkgs.mkShell {
-  buildInputs = with pkgs; [
-    pythonWithTk
-    clang
-    llvmPackages.libcxx
-    cmake
-    pkg-config
-    ffmpeg
-    git
-    tcl
-    tk
-  ];
-
-  shellHook = ''
-    export VENV_DIR="$PWD/.venv"
-    if [ ! -d "$VENV_DIR" ]; then
-      ${pythonWithTk}/bin/python -m venv $VENV_DIR
-      source $VENV_DIR/bin/activate
-      pip install --upgrade pip setuptools wheel
-    else
-      source $VENV_DIR/bin/activate
-    fi
-
-    export PYTHONPATH="${pythonWithTk}/lib/python3.10/site-packages:$PYTHONPATH"
-    export TCL_LIBRARY="${pkgs.tcl}/lib/tcl${pkgs.tcl.version}"
-    export TK_LIBRARY="${pkgs.tk}/lib/tk${pkgs.tk.version}"
-
-    pip install --upgrade "onnxruntime-silicon==1.13.1"
-
-    if [ -f requirements.txt ]; then
-      pip install -r requirements.txt --upgrade
-    fi
-
-    python --version
-  '';
-}
-```
+This also makes it so if you want to have a persistent partition in `/nix/persist` for impermanence any programs that use this FHS function will not work properly (e.g.: Steam errors out due to RO filesystem)
