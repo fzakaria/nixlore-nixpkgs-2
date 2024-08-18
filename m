@@ -1,15 +1,15 @@
-From: "gaykitty" <gaykitty@users.noreply.github.com>
+From: "beardhatcode" <beardhatcode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] [RFC 140 2b] `pkgs/by-name`: Automated migration
-Date: Tue, 06 Aug 2024 02:58:08 +0000
-Message-ID: <211832.c2270288986@nixpkgs.nixlore.dev>
-In-Reply-To: <211832@nixpkgs.nixlore.dev>
-References: <211832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud25Packages.apps.recognize: init at 3.3.6
+Date: Sun, 18 Aug 2024 11:47:05 +0000
+Message-ID: <211631.c2295232539@nixpkgs.nixlore.dev>
+In-Reply-To: <211631@nixpkgs.nixlore.dev>
+References: <211631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211832#issuecomment-2270288986
-X-GitHub-Login: gaykitty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211631#issuecomment-2295232539
+X-GitHub-Login: beardhatcode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI the [Nixpkgs Architecture Team](https://nixos.org/community/teams/nixpkgs-architecture.html) link is incorrect or dead.
+I also try to add Recognise in #333545 , but I took another approach, as the app requires not only the release but also the content of the repo containing the models.
