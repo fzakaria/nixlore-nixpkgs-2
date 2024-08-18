@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] GH Action: merge staging(-next) periodically
-Date: Fri, 09 Aug 2024 00:02:28 +0000
-Message-ID: <105153.c2276917357@nixpkgs.nixlore.dev>
-In-Reply-To: <105153@nixpkgs.nixlore.dev>
-References: <105153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-wide: do not use pkgs.extend in nixpkgs
+Date: Sun, 18 Aug 2024 02:47:16 +0000
+Message-ID: <105452.c2295081944@nixpkgs.nixlore.dev>
+In-Reply-To: <105452@nixpkgs.nixlore.dev>
+References: <105452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105153#issuecomment-2276917357
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105452#issuecomment-2295081944
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Periodic merge from `master` into `staging-next` has [failed](https://github.com/NixOS/nixpkgs/actions/runs/10311255839).
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/how-to-interpret-note-in-nixpkgs-manual-about-overlays/50776/2
