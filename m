@@ -1,17 +1,31 @@
-From: "wrvsrx" <wrvsrx@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add baikal package
-Date: Wed, 24 Jul 2024 14:26:36 +0000
-Message-ID: <227911.c2248139543@nixpkgs.nixlore.dev>
-In-Reply-To: <227911@nixpkgs.nixlore.dev>
-References: <227911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] fit-trackee: init at 0.7.15
+Date: Sun, 18 Aug 2024 20:53:59 +0000
+Message-ID: <227869.rc1721054355@nixpkgs.nixlore.dev>
+In-Reply-To: <227869.patch.9478a7ef8220@nixpkgs.nixlore.dev>
+References: <227869@nixpkgs.nixlore.dev> <227869.patch.9478a7ef8220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227911#issuecomment-2248139543
-X-GitHub-Login: wrvsrx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227869#discussion_r1721054355
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My PR to baikal has been accepted, which allows read-only install on nixos.
+> diff --git a/pkgs/servers/geospatial/fit-trackee/default.nix b/pkgs/servers/geospatial/fit-trackee/default.nix
+> @@ -0,0 +1,105 @@
+> [...]
+> +  ];
+> +
+> +  pytestFlagsArray = [
+> +    "fittrackee"
+> +  ];
+> +
+> +  postgresqlTestSetupPost = ''
+> +    export DATABASE_TEST_URL=postgresql://$PGUSER/$PGDATABAS?host=$PGHOST
 
-https://github.com/sabre-io/Baikal/pull/1270
+Is this a typo
+```suggestion
+    export DATABASE_TEST_URL=postgresql://$PGUSER/$PGDATABASE?host=$PGHOST
+```
+Why do the tests still work?
