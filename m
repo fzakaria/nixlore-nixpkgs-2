@@ -1,15 +1,17 @@
-From: "ocharles" <ocharles@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fetching paths from cache.nixos.org can get 'stuck'
-Date: Mon, 12 Aug 2024 19:05:07 +0000
-Message-ID: <160289.c2284719503@nixpkgs.nixlore.dev>
-In-Reply-To: <160289@nixpkgs.nixlore.dev>
-References: <160289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] flake: add Nixpkgs default arguments as input
+Date: Sun, 18 Aug 2024 20:21:18 +0000
+Message-ID: <160061.c2295379243@nixpkgs.nixlore.dev>
+In-Reply-To: <160061@nixpkgs.nixlore.dev>
+References: <160061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160289#issuecomment-2284719503
-X-GitHub-Login: ocharles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160061#issuecomment-2295379243
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just ran into this. The fix for me was to kill all stuck `nix-store` processes, then `systemctl restart nix-daemon`.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/im-not-convinced-flake-inputs-should-exist/50636/16
