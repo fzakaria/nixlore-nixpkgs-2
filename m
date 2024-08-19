@@ -1,17 +1,19 @@
-From: "sangharshdongre" <sangharshdongre@users.noreply.github.com>
+From: "Jacoby6000" <Jacoby6000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Nixos 22.05 GUI installer's manual partition creation is ... broken
-Date: Mon, 19 Aug 2024 10:39:40 +0000
-Message-ID: <175608.c2296260344@nixpkgs.nixlore.dev>
+Date: Mon, 19 Aug 2024 12:21:49 +0000
+Message-ID: <175608.c2296444318@nixpkgs.nixlore.dev>
 In-Reply-To: <175608@nixpkgs.nixlore.dev>
 References: <175608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175608#issuecomment-2296260344
-X-GitHub-Login: sangharshdongre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175608#issuecomment-2296444318
+X-GitHub-Login: Jacoby6000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is an issue. Is anybody working on this or can suggest any workaround. I can't use auto generated partition table. I don't want to use ext4.
+> Is anybody working on this or can suggest any workaround?
 
-BUILD_ID="24.05.1503.752c634c09ce"
+Manually partition your drives on the CLI, don't use the installer to format new partitions. Set boot flags and mount points in the installer. 
+
+That worked for me a few months ago
