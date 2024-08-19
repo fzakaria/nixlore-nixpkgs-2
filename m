@@ -1,17 +1,20 @@
-From: "IslandUsurper" <IslandUsurper@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] erlang: cross compile support
-Date: Sun, 18 Aug 2024 04:07:03 +0000
-Message-ID: <222407.c2295102280@nixpkgs.nixlore.dev>
+Date: Mon, 19 Aug 2024 13:48:55 +0000
+Message-ID: <222407.c2296627408@nixpkgs.nixlore.dev>
 In-Reply-To: <222407@nixpkgs.nixlore.dev>
 References: <222407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222407#issuecomment-2295102280
-X-GitHub-Login: IslandUsurper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222407#issuecomment-2296627408
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That last commit almost certainly could be done better. I thought splicing meant that we didn't have to use `pkgsBuildHost` directly when using inputs in different places.
+The commit messages are not following nixpkgs guidelines.
 
-Still can't build `ex_doc` because something gets messed up in the fixupPhase.
+It should be:
+> package-name: xxx
+
+Also, squash the commits per package.
