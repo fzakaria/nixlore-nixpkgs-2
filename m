@@ -1,15 +1,19 @@
-From: "ninjamuffin99" <ninjamuffin99@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] funkin: init at 0.4.1
-Date: Mon, 19 Aug 2024 16:18:41 +0000
-Message-ID: <163583.c2296954529@nixpkgs.nixlore.dev>
-In-Reply-To: <163583@nixpkgs.nixlore.dev>
-References: <163583@nixpkgs.nixlore.dev>
+Subject: Re: Engineering apps
+Date: Tue, 20 Aug 2024 12:38:26 +0000
+Message-ID: <164019.c2298758625@nixpkgs.nixlore.dev>
+In-Reply-To: <164019@nixpkgs.nixlore.dev>
+References: <164019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163583#issuecomment-2296954529
-X-GitHub-Login: ninjamuffin99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/164019#issuecomment-2298758625
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I got nixdarwin + flakes setup on my macbook, I'll give this a spin and try to poke around today as well
+I was able to package openproject, as announced here: https://github.com/NixOS/nixpkgs/issues/191159#issuecomment-2295291413
+
+It's in a separate flake for now: https://github.com/bendlas/openproject-nix
+
+It's working, but package and module will need a bit more work before upstreaming into nixos. I'm not sure when I'll have time for that, so happy to accept help.
