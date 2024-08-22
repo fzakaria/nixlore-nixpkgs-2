@@ -1,21 +1,39 @@
-From: "damccull" <damccull@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: SpiderOakONE Backup
-Date: Fri, 16 Aug 2024 11:18:43 +0000
-Message-ID: <258742.c2293320773@nixpkgs.nixlore.dev>
-In-Reply-To: <258742@nixpkgs.nixlore.dev>
-References: <258742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.pets-nvim: init at 2023-05-24
+Date: Thu, 22 Aug 2024 13:26:07 +0000
+Message-ID: <258842.c2304672180@nixpkgs.nixlore.dev>
+In-Reply-To: <258842@nixpkgs.nixlore.dev>
+References: <258842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258742#issuecomment-2293320773
-X-GitHub-Login: damccull
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258842#issuecomment-2304672180
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also want to use this, but fyi, it's already in nixpkgs. It just can't find the download source, indicating that SpiderOAK the company probably removed the download location. It's trying to get it from https://spideroak.com/release/spideroak/slack_tar_x64, but that no longer seems to exist.
+Hi @shadeyg56,
 
-This link, however, does work to download the tarball: https://spideroak-releases.s3.us-east-2.amazonaws.com/SpiderOakONE-7.5.0-slack_tar_x64.tgz
+Would you mind rebasing (or more accurately recreating) this PR when you have a moment? It should ideally look like this:
 
-It's found on this page: https://crossclave.com/opendownload/
+```bash
+git clone https://github.com/shadeyg56/nixpkgs && cd nixpkgs
+git remote add upstream https://github.com/NixOS/nixpkgs
+git fetch upstream
+git checkout upstream/master
+git branch -d pets-nvim
+git switch -c pets-nvim upstream/master
+nix-shell -p vimPluginsUpdater --run 'vim-plugins-updater add "giusgad/pets.nvim"'
+nix-shell -p vimPluginsUpdater --run 'vim-plugins-updater -n'
+# then go to `pkgs/applications/editors/vim/plugins/generated.nix`
+# and only include changes for this plugin
+git commit --amend --no-edit
+git push -f origin
+```
 
-Lastly, it's weirdly found under networking in the repo (https://github.com/NixOS/nixpkgs/blob/9b9a8e31dc796f806486dd8b87c8945e3c3699e9/pkgs/applications/networking/spideroak/default.nix). I would have expected to find it under backup. Dunno if that's important or not.
+If it's not something you're concerned about anymore, feel free to close the PR—no worries at all. I totally understand if too much time has passed.
+
+---
+
+Also, I see that `pets.nvim` has dependencies, please include it like this:
+https://github.com/NixOS/nixpkgs/blob/bd4f00ac7fa6b641777b5a7fb08911c456b4ed01/pkgs/applications/editors/vim/plugins/overrides.nix#L197-L199
