@@ -1,33 +1,38 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos: add per-user groups by default
-Date: Mon, 29 Jul 2024 15:46:16 +0000
-Message-ID: <199705.rc1695463089@nixpkgs.nixlore.dev>
-In-Reply-To: <199705.rc1552281543@nixpkgs.nixlore.dev>
-References: <199705@nixpkgs.nixlore.dev> <199705.rc1552281543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins: add vim-dirtytalk (wordlist)
+Date: Thu, 22 Aug 2024 13:51:48 +0000
+Message-ID: <199958.c2304730284@nixpkgs.nixlore.dev>
+In-Reply-To: <199958@nixpkgs.nixlore.dev>
+References: <199958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199705#discussion_r1695463089
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199958#issuecomment-2304730284
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
-> @@ -659,31 +676,36 @@ in {
-> [...]
-> +        kvm.gid = ids.gids.kvm;
-> +        render.gid = ids.gids.render;
-> +        sgx.gid = ids.gids.sgx;
-> +        shadow.gid = ids.gids.shadow;
-> +      }
-> +      # Create per-user primary groups
-> +      (lib.optionalAttrs nixosConfig.users.solitaryByDefault
-> +        (lib.mapAttrs' (_: user: { name = user.group; value = { gid = lib.mkDefault user.uid; }; }) nixosConfig.users.users))
+Hi @yavko,
 
-See this PR that fixes this behaviour (i.e. let sysusers only create system users): https://github.com/NixOS/nixpkgs/pull/328926
+Would you mind rebasing (or more accurately recreating) this PR when you have a moment? It should ideally look like this:
 
-I've reached the point where the only proper solution to our user management is writing my own application that works like systemd-sysusers but also creates normal users and is able to change some data about users (e.g. passwords).
+```bash
+git clone https://github.com/yavko/nixpkgs && cd nixpkgs
+git remote add upstream https://github.com/NixOS/nixpkgs
+git fetch upstream
+git checkout upstream/master
+git branch -d patch-1
+git switch -c patch-1 upstream/master
+nix-shell -p vimPluginsUpdater --run 'vim-plugins-updater add "psliwka/vim-dirtytalk"'
+nix-shell -p vimPluginsUpdater --run 'vim-plugins-updater -n'
+# then go to `pkgs/applications/editors/vim/plugins/generated.nix`
+# and only include changes for this plugin
+git commit --amend --no-edit
+git push -f origin
+```
 
-However, I believe it's worth landing this change regardless as it lays the foundation to build software that does this correctly. Since it's gated behind a flag anyway, I don't see a problem. 
+If it's not something you're concerned about anymore, feel free to close the PR—no worries at all. I totally understand if too much time has passed.
 
-Btw: `isSystemUser` is also fundamentally broken (see https://github.com/NixOS/nixpkgs/pull/328926#discussion_r1685779161)
+---
+
+Also, `:DirtytalkUpdate` won't work on Nix. Is it possible to call it during the build of the plugin?
