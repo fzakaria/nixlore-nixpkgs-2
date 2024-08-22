@@ -1,15 +1,17 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] stdenv: Enable PIE by default
-Date: Thu, 22 Aug 2024 19:51:44 +0000
-Message-ID: <252310.c2305517456@nixpkgs.nixlore.dev>
+Date: Thu, 22 Aug 2024 20:06:09 +0000
+Message-ID: <252310.c2305539243@nixpkgs.nixlore.dev>
 In-Reply-To: <252310@nixpkgs.nixlore.dev>
 References: <252310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252310#issuecomment-2305517456
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252310#issuecomment-2305539243
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems like a pretty simple PR that got hung up on bikeshedding which is a shame. Any way to revive this?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/where-did-you-get-stuck-in-the-nix-ecosystem-tell-me-your-story/31415/72
