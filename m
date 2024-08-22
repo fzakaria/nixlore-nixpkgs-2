@@ -1,15 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] musl: 1.2.3 -> 1.2.5
-Date: Wed, 07 Aug 2024 12:16:05 +0000
-Message-ID: <229439.c2273332535@nixpkgs.nixlore.dev>
-In-Reply-To: <229439@nixpkgs.nixlore.dev>
-References: <229439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.markdown-preview-nvim: fix plugin dependencies
+Date: Thu, 22 Aug 2024 14:08:33 +0000
+Message-ID: <229258.c2304769620@nixpkgs.nixlore.dev>
+In-Reply-To: <229258@nixpkgs.nixlore.dev>
+References: <229258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229439#issuecomment-2273332535
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229258#issuecomment-2304769620
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The gn update does not address the LFS64 breakage though
+I've just tested it, and I'm happy to report that markdown-preview-nvim works perfectly on NixOS! I'll keep this open for now because of the suggestion above.
