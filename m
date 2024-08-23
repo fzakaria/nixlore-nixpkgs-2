@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "midischwarz12" <midischwarz12@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Some packages installed with environment.systemPackages do not have their binaries in PATH
-Date: Fri, 09 Aug 2024 11:48:44 +0000
-Message-ID: <169111.c2277769015@nixpkgs.nixlore.dev>
-In-Reply-To: <169111@nixpkgs.nixlore.dev>
-References: <169111@nixpkgs.nixlore.dev>
+Subject: Re: graphical-session.target doesn't always start when running wayland sessions
+Date: Fri, 23 Aug 2024 16:49:46 +0000
+Message-ID: <169143.c2307454613@nixpkgs.nixlore.dev>
+In-Reply-To: <169143@nixpkgs.nixlore.dev>
+References: <169143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169111#issuecomment-2277769015
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169143#issuecomment-2307454613
+X-GitHub-Login: midischwarz12
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hi, do you remember what your stupid mistake was? i am having a similar issue :(
+I guess this means that each of the wayland compositors should start `graphical-session.target` themselves.
