@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Flatpak can't access system fonts and icons
-Date: Wed, 31 Jul 2024 14:27:03 +0000
-Message-ID: <119433.c2260655879@nixpkgs.nixlore.dev>
-In-Reply-To: <119433@nixpkgs.nixlore.dev>
-References: <119433@nixpkgs.nixlore.dev>
+Subject: Re: Module request: config.zswap
+Date: Sat, 24 Aug 2024 04:53:09 +0000
+Message-ID: <119244.c2308098125@nixpkgs.nixlore.dev>
+In-Reply-To: <119244@nixpkgs.nixlore.dev>
+References: <119244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119433#issuecomment-2260655879
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119244#issuecomment-2308098125
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+It seems Archlinux's 6.10.6.arch1-1 is configured as zswap enabled by default: https://gitlab.archlinux.org/archlinux/packaging/packages/linux/-/blob/6.10.6.arch1-1/config?ref_type=tags#L1105
 
-https://discourse.nixos.org/t/system-cursor-theme-and-scaling-not-being-followed-by-some-apps-system-packages-flatpak/49917/4
+Should we also follow that?
