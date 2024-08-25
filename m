@@ -1,21 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "janvogt" <janvogt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nix-ld: set NIX_LD as session variable
-Date: Tue, 20 Aug 2024 16:05:43 +0000
-Message-ID: <236465.c2299218407@nixpkgs.nixlore.dev>
+Date: Sun, 25 Aug 2024 19:27:58 +0000
+Message-ID: <236465.c2308965715@nixpkgs.nixlore.dev>
 In-Reply-To: <236465@nixpkgs.nixlore.dev>
 References: <236465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236465#issuecomment-2299218407
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236465#issuecomment-2308965715
+X-GitHub-Login: janvogt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Under which conditions is this needed?
+> Under which conditions is this needed?
 
-```
-$ ssh yasmin.dos.cit.tum.de -- env | grep NIX_LD
-NIX_LD=/run/current-system/sw/share/nix-ld/lib/ld.so
-NIX_LD_LIBRARY_PATH=/run/current-system/sw/share/nix-ld/lib
-```
+From my perspective this isn't needed anymore: I encountered the problem when using VSCode SSH Server and was able to fix it with that patch. However, now I am using nix-ld-rs and do not use that patch anymore. I didn't further investigate / don't remember why. Looking at the provided ssh test invokation, the problem, as I recall, seems to be fixed.
