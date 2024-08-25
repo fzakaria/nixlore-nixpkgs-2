@@ -1,20 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cerebro: init at 0.11.0
-Date: Sun, 25 Aug 2024 17:55:51 +0000
-Message-ID: <221238.c2308941142@nixpkgs.nixlore.dev>
-In-Reply-To: <221238@nixpkgs.nixlore.dev>
-References: <221238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shutter: 0.99.2 -> 0.99.6
+Date: Sun, 25 Aug 2024 19:10:35 +0000
+Message-ID: <221095.c2308961300@nixpkgs.nixlore.dev>
+In-Reply-To: <221095@nixpkgs.nixlore.dev>
+References: <221095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221238#issuecomment-2308941142
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221095#issuecomment-2308961300
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also as per CI:
-
-```
-Please go to the Nixpkgs root directory, run `nix-shell`, then:
-nixfmt 'pkgs/by-name/ce/cerebro/package.nix'
-```
+@bjornfor could you confirm if it is working now?
