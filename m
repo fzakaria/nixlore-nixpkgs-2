@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "leiserfg" <leiserfg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.shellFor: Add extraDependencies
-Date: Mon, 29 Jul 2024 23:19:10 +0000
-Message-ID: <164305.c2257169793@nixpkgs.nixlore.dev>
-In-Reply-To: <164305@nixpkgs.nixlore.dev>
-References: <164305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] glslViewer: 1.6.8 -> 2.0.5
+Date: Mon, 26 Aug 2024 07:57:33 +0000
+Message-ID: <164489.closed.1724659053@nixpkgs.nixlore.dev>
+In-Reply-To: <164489@nixpkgs.nixlore.dev>
+References: <164489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164305#issuecomment-2257169793
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164489
+X-GitHub-Login: leiserfg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, we probably should add this to the shellFor manual section that has been merged at some point…
+Closed without merging.
