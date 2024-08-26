@@ -1,15 +1,15 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "poperigby" <poperigby@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] logseq: add darwin pkgs
-Date: Tue, 13 Aug 2024 11:22:21 +0000
-Message-ID: <248090.closed.1723548141@nixpkgs.nixlore.dev>
-In-Reply-To: <248090@nixpkgs.nixlore.dev>
-References: <248090@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Whisparr
+Date: Mon, 26 Aug 2024 18:32:01 +0000
+Message-ID: <248396.c2310820540@nixpkgs.nixlore.dev>
+In-Reply-To: <248396@nixpkgs.nixlore.dev>
+References: <248396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248090
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248396#issuecomment-2310820540
+X-GitHub-Login: poperigby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@avinashkanaujiya it hasn't been merged yet.
