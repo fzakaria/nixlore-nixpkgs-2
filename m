@@ -1,21 +1,30 @@
-From: "pitkling" <pitkling@users.noreply.github.com>
+From: "n8henrie" <n8henrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: espanso-wayland: service start failure
-Date: Tue, 27 Aug 2024 07:41:52 +0000
-Message-ID: <249364.c2311793531@nixpkgs.nixlore.dev>
+Date: Tue, 27 Aug 2024 20:21:11 +0000
+Message-ID: <249364.c2313438507@nixpkgs.nixlore.dev>
 In-Reply-To: <249364@nixpkgs.nixlore.dev>
 References: <249364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249364#issuecomment-2311793531
-X-GitHub-Login: pitkling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249364#issuecomment-2313438507
+X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @pitkling I think the idea of getting this built into security.wrappers would make a lot of sense -- if using `security.wrappers`, I can't imagine why one wouldn't expect forked processes to inherit capabilities. I think you've done a great job of explaining the issue in your PR -- would you mind opening an issue for discussion with a few more senior nix devs to see what they think?
+That's right, thanks for refreshing my memory. (BTW your technical writing is excellent -- very approachable and readable! In spite of your humility, I think you understand this much better than me.)
 
-@n8henrie I would also say so, although integrating this into security.wrappers might be somewhat subtle and not so simple. I played around a bit and there seem to be some obstacles to get this to work reliably. So I guess discussing this in a separate issue with the corresponding devs seems reasonable. I only first want to wait and see if @robryk confirms [my guess for the cause of this](https://github.com/NixOS/nixpkgs/pull/328890#issuecomment-2265028930) in my draft PR #328890 (and maybe sees an immediate solution).
+https://github.com/NixOS/nixpkgs/pull/328890#issuecomment-2265028930
 
-> Hmm, actually is this already supposed to work? https://github.com/NixOS/nixpkgs/commit/e3550208de58dbf1ce92de85fd555674bc00ce82
+> That said, I'm using Linux only occasionally
 
-Kind of, although this does not work in the case of espanso. If I understand the implementation of security.wrappers correctly, the patched line that commit references raises the correct capabilities into the ambient set (to ensure that capabilities are inherited by forks). However, the problem is that espanso drops its capabilities (and with them, the capabilities in the ambient set!) and relies on file capabilities when forking itself (via `/proc/self/exe`) to regain the correct capabilities. Unfortunately, at the time of the fork `proc/self/exe` points to the actual binary (without the file capabilities).
+Just out of curiosity, looks like you may be primarily on darwin? (guessing -- one of your popular repos appears to be for Hammerspoon). One of my few NixOS machines that uses a graphical desktop is my dual-boot Asahi Macbook, on which I'm primarily running macOS -- reluctance to close down all my open tabs and windows to reboot into NixOS has definitely slowed my participation here.
+
+A few things I'll tinker on:
+- Quickly refreshing my memory on the espanso codebase, does `espanso service start --unmanaged` do much more than fork off `espanso daemon`?
+- If not, perhaps running `espanso daemon` directly might avoid the fork and keep the capabilities?
+    - Both nixos and HM modules are running daemon directly:
+        - https://github.com/nix-community/home-manager/blob/c2cd2a52e02f1dfa1c88f95abeb89298d46023be/modules/services/espanso.nix#L24
+        - https://github.com/NixOS/nixpkgs/blob/58bd90220bca8cbf4925b7deff7a0dd8d428b707/nixos/modules/services/desktops/espanso.nix#L22
+
+Alternatively, maybe a PR to espanso to drop capabilities post-fork (instead of pre-fork) could be considered?
