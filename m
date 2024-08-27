@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Naming convention for optional feature flags
-Date: Sat, 13 Jul 2024 00:09:14 +0000
-Message-ID: <148730.c2226555358@nixpkgs.nixlore.dev>
-In-Reply-To: <148730@nixpkgs.nixlore.dev>
-References: <148730@nixpkgs.nixlore.dev>
+Subject: Re: collectd cannot be installed on non x86_64-linux because of xen
+Date: Tue, 27 Aug 2024 16:04:55 +0000
+Message-ID: <148961.c2312968641@nixpkgs.nixlore.dev>
+In-Reply-To: <148961@nixpkgs.nixlore.dev>
+References: <148961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148730#issuecomment-2226555358
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148961#issuecomment-2312968641
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+This was resolved a while ago. The `xencpu` plugin for `collectd` has been disabled in #157292.
 
-https://discourse.nixos.org/t/best-practices-for-config-flags-to-packages/4064/8
+If anyone has interest in re-adding it for x86_64 now that Xen is maintained, let me know by opening a new issue.
