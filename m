@@ -1,18 +1,15 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] libsForQt5.qttools: Add option for building qdoc
-Date: Wed, 28 Aug 2024 16:29:16 +0000
-Message-ID: <245379.c2315797005@nixpkgs.nixlore.dev>
+Date: Wed, 28 Aug 2024 16:34:53 +0000
+Message-ID: <245379.c2315807822@nixpkgs.nixlore.dev>
 In-Reply-To: <245379@nixpkgs.nixlore.dev>
 References: <245379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245379#issuecomment-2315797005
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245379#issuecomment-2315807822
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can we always build with clang, and then just move qdoc to the devtools output? 
-
-May introduce unnecessary run-time dependencies for some applications [eg.](https://github.com/NixOS/nixpkgs/issues/239487),
-Even if move qdoc to the devtools , lupdate will still depend on libclang because the clang-based C++ parser is enabled.
+lupdate should be in .bin, which should not be depended on by other things, generally.
