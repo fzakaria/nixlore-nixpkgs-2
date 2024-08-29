@@ -1,21 +1,17 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Write meta attribute as JSON into the derivation
-Date: Wed, 28 Aug 2024 15:29:18 +0000
-Message-ID: <256296.c2315677769@nixpkgs.nixlore.dev>
+Date: Thu, 29 Aug 2024 21:51:25 +0000
+Message-ID: <256296.c2319094852@nixpkgs.nixlore.dev>
 In-Reply-To: <256296@nixpkgs.nixlore.dev>
 References: <256296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256296#issuecomment-2315677769
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256296#issuecomment-2319094852
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm still thinking about this because it seems like such low-hanging fruit.
-
-Storing the `meta.license` attribute would get us 90% there, create almost no rebuild past the initial one, and limit the size growth of the .drv. It seems such an obvious trade to me.
-
-The proposed alternatives are interesting but require patching Nix, changing the binary cache protocol, or deploying new infrastructure. These ideas require one or two orders of magnitude more effort to get out there, and so far, I haven't seen anybody decide to tackle them.
-
-This is the typical "perfect is the enemy of good" situation; everybody jumps in with their ideal opinions. Now, almost one year later, nothing happens. We could have benefited from the hacky solution already.
+Agreeing with you @zimbatm. I'd be fine with merging this in principle, but I'd like to see:
+- Since this is clearly not something internal, we should have documentation and tests
+- We should either mark this as experimental, to reserve the right to change it in the future, give some more thought on what the interface should be, and/or make sure the interface can be evolved in the future. In particular, it might make more sense to always give the licenses as a list of SPDX identifiers, instead of the somewhat arbitrary format of `meta.license`.
