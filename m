@@ -1,15 +1,19 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kcgi: 0.10.8 -> 0.13.0
-Date: Sun, 25 Aug 2024 19:21:03 +0000
-Message-ID: <230577.r2259359463@nixpkgs.nixlore.dev>
-In-Reply-To: <230577@nixpkgs.nixlore.dev>
-References: <230577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib.importApply: init
+Date: Thu, 29 Aug 2024 20:56:53 +0000
+Message-ID: <230588.r2270190585@nixpkgs.nixlore.dev>
+In-Reply-To: <230588@nixpkgs.nixlore.dev>
+References: <230588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230577#pullrequestreview-2259359463
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230588#pullrequestreview-2270190585
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If possible please move kcgi to `pkgs/by-name`
+Approved.
+
+Taking another think about this, I can see the need for this, so let's have this :D
+
+Reviewed-by: infinisil <infinisil@users.noreply.github.com>
