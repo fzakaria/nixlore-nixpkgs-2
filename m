@@ -1,15 +1,15 @@
-From: "poperigby" <poperigby@users.noreply.github.com>
+From: "alexvorobiev" <alexvorobiev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Whisparr
-Date: Mon, 26 Aug 2024 18:32:01 +0000
-Message-ID: <248396.c2310820540@nixpkgs.nixlore.dev>
-In-Reply-To: <248396@nixpkgs.nixlore.dev>
-References: <248396@nixpkgs.nixlore.dev>
+Subject: Re: `python310Packages.apache-beam` build failure on x86_64-linux as of `cf73a86c`
+Date: Fri, 30 Aug 2024 20:05:25 +0000
+Message-ID: <248445.c2322256722@nixpkgs.nixlore.dev>
+In-Reply-To: <248445@nixpkgs.nixlore.dev>
+References: <248445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248396#issuecomment-2310820540
-X-GitHub-Login: poperigby
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248445#issuecomment-2322256722
+X-GitHub-Login: alexvorobiev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@avinashkanaujiya it hasn't been merged yet.
+Any updates on this issue?
