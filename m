@@ -1,17 +1,25 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos: Support fileSystems.<name>.depends with fstab-generator
-Date: Tue, 27 Aug 2024 20:35:24 +0000
-Message-ID: <233707.c2313478538@nixpkgs.nixlore.dev>
-In-Reply-To: <233707@nixpkgs.nixlore.dev>
-References: <233707@nixpkgs.nixlore.dev>
+Date: Fri, 30 Aug 2024 15:42:27 +0000
+Message-ID: <233707.rc1738972728@nixpkgs.nixlore.dev>
+In-Reply-To: <233707.patch.b7c5fd93f161@nixpkgs.nixlore.dev>
+References: <233707@nixpkgs.nixlore.dev> <233707.patch.b7c5fd93f161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233707#issuecomment-2313478538
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233707#discussion_r1738972728
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nikstur I updated this with a little bit of tweaking to the overlay fs stuff. The `depends` functionality should be the same on systemd initrd, with *slightly* better behavior in scripted initrd. While testing with scripted, I noticed it doesn't work with the ro overlays, so I just added an assertion to disallow that, rather than trying to implement it.
+> diff --git a/nixos/modules/tasks/filesystems.nix b/nixos/modules/tasks/filesystems.nix
+> @@ -89,7 +89,7 @@ let
+>  
+>    };
+>  
+> -  fileSystemOpts = { config, ... }: {
+> +  fileSystemOpts = let _config = config; in { config, ... }: {
 
-(I also nixfmt'd some of this, so forgive the reformatting).
+These "save off a name as a local" variables usually are named `config'` but I am fine with this. 
+
+The other way you can do it is to name as `@args` the inputs to this module, then reference `args.config` for the top-level injected config. I rather like that way.
