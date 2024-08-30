@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "geardy47" <geardy47@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix pyspnego
-Date: Wed, 28 Aug 2024 11:36:01 +0000
-Message-ID: <186903.closed.1724844961@nixpkgs.nixlore.dev>
-In-Reply-To: <186903@nixpkgs.nixlore.dev>
-References: <186903@nixpkgs.nixlore.dev>
+Subject: Re: Package request: fvm
+Date: Fri, 30 Aug 2024 05:09:03 +0000
+Message-ID: <186998.c2320069649@nixpkgs.nixlore.dev>
+In-Reply-To: <186998@nixpkgs.nixlore.dev>
+References: <186998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186903
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186998#issuecomment-2320069649
+X-GitHub-Login: geardy47
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
++1
