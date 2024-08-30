@@ -1,13 +1,13 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lib.importApply: init
-Date: Thu, 29 Aug 2024 20:58:00 +0000
-Message-ID: <230588.rc1737180716@nixpkgs.nixlore.dev>
-In-Reply-To: <230588.patch.df67f1ff7993@nixpkgs.nixlore.dev>
-References: <230588@nixpkgs.nixlore.dev> <230588.patch.df67f1ff7993@nixpkgs.nixlore.dev>
+Date: Fri, 30 Aug 2024 08:03:06 +0000
+Message-ID: <230588.rc1738160085@nixpkgs.nixlore.dev>
+In-Reply-To: <230588.rc1737180716@nixpkgs.nixlore.dev>
+References: <230588@nixpkgs.nixlore.dev> <230588.rc1737180716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230588#discussion_r1737180716
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230588#discussion_r1738160085
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  */
 > +  importApply =
 
-Although hold on, not sure about the name, isn't there something more module system specific we could pick? Ideas:
-- `importApplyModule`
-- `moduleImportApply`
-- `lib.modules.importApply`
+I've picked the latter, and edited the doc. Here's the relevant diff: https://github.com/NixOS/nixpkgs/compare/95e788d33b50aedbff158132157ed565b6b8c525..df67f1f
