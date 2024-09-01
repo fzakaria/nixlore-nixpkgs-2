@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib.importApply: init
-Date: Fri, 30 Aug 2024 23:12:43 +0000
-Message-ID: <230588.merged.1725059563@nixpkgs.nixlore.dev>
-In-Reply-To: <230588@nixpkgs.nixlore.dev>
-References: <230588@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pkgsi686Linux.ffmpeg_5
+Date: Sun, 01 Sep 2024 06:43:15 +0000
+Message-ID: <231024.c2323195755@nixpkgs.nixlore.dev>
+In-Reply-To: <231024@nixpkgs.nixlore.dev>
+References: <231024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230588
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231024#issuecomment-2323195755
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0abfc619bcb605299a0f3f01c1887bb65db61a6b.
+Closing as we droped ffmpeg_5 support in #326618
