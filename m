@@ -1,15 +1,15 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.markdown-preview-nvim: fix plugin dependencies
-Date: Thu, 22 Aug 2024 14:08:33 +0000
-Message-ID: <229258.c2304769620@nixpkgs.nixlore.dev>
-In-Reply-To: <229258@nixpkgs.nixlore.dev>
-References: <229258@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: gnuplot_qt
+Date: Sun, 01 Sep 2024 07:16:56 +0000
+Message-ID: <229425.closed.1725175016@nixpkgs.nixlore.dev>
+In-Reply-To: <229425@nixpkgs.nixlore.dev>
+References: <229425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229258#issuecomment-2304769620
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229425
+X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've just tested it, and I'm happy to report that markdown-preview-nvim works perfectly on NixOS! I'll keep this open for now because of the suggestion above.
+Closed.
