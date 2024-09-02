@@ -1,15 +1,17 @@
-From: "devurandom" <devurandom@users.noreply.github.com>
+From: "rollf" <rollf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_podman-desktop_0.12.0_=E2=86=92_0.13.0?=
-Date: Sat, 27 Jul 2024 17:13:30 +0000
-Message-ID: <224301.c2254203501@nixpkgs.nixlore.dev>
-In-Reply-To: <224301@nixpkgs.nixlore.dev>
-References: <224301@nixpkgs.nixlore.dev>
+Subject: Re: Nextflow 22.10.6 : cannot connect to internet
+Date: Mon, 02 Sep 2024 12:48:21 +0000
+Message-ID: <224242.c2324683143@nixpkgs.nixlore.dev>
+In-Reply-To: <224242@nixpkgs.nixlore.dev>
+References: <224242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224301#issuecomment-2254203501
-X-GitHub-Login: devurandom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224242#issuecomment-2324683143
+X-GitHub-Login: rollf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Latest stable version is 1.11.1: https://github.com/containers/podman-desktop/releases/tag/v1.11.1
+I can't reproduce this anymore with `nixpkgs-unstable`.
+
+EDIT: Ah, sorry, I only saw now that the problem is only apparent for ["closed" environments](https://github.com/NixOS/nixpkgs/issues/224242#issuecomment-1493135761).
