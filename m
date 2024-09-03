@@ -1,15 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Migrate existing usages of fixup_yarn_lock with fixup-yarn-lock from prefetch-yarn-deps
-Date: Thu, 04 Jul 2024 17:43:05 +0000
-Message-ID: <240174.c2209397486@nixpkgs.nixlore.dev>
-In-Reply-To: <240174@nixpkgs.nixlore.dev>
-References: <240174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] craftos-pc: support for darwin
+Date: Tue, 03 Sep 2024 20:04:56 +0000
+Message-ID: <240092.c2327337916@nixpkgs.nixlore.dev>
+In-Reply-To: <240092@nixpkgs.nixlore.dev>
+References: <240092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/240174#issuecomment-2209397486
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240092#issuecomment-2327337916
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pyrox0 thanks. added them to the list with the MRs.
+Hopefully this is easier once https://github.com/MCJack123/craftos2/pull/373 is merged.
