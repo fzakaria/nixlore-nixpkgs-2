@@ -1,15 +1,17 @@
-From: "s1341" <s1341@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kasmweb: 1.12.0 -> 1.15.0
-Date: Thu, 29 Aug 2024 11:37:06 +0000
-Message-ID: <246777.c2317397928@nixpkgs.nixlore.dev>
-In-Reply-To: <246777@nixpkgs.nixlore.dev>
-References: <246777@nixpkgs.nixlore.dev>
+Subject: Re: Disable test timeouts in meson check globally
+Date: Tue, 03 Sep 2024 16:20:09 +0000
+Message-ID: <247024.c2326937576@nixpkgs.nixlore.dev>
+In-Reply-To: <247024@nixpkgs.nixlore.dev>
+References: <247024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246777#issuecomment-2317397928
-X-GitHub-Login: s1341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247024#issuecomment-2326937576
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks!
+> I'm running into the same issue. Is there currently a workaround?
+
+@szh `mesonCheckFlags = [ "--timeout-multiplier" "0" ];`
