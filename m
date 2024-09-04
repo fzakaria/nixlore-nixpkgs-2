@@ -1,49 +1,15 @@
-From: "ztmr" <ztmr@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Roundcube: add larry skin
-Date: Tue, 03 Sep 2024 21:14:27 +0000
-Message-ID: <221445.c2327449019@nixpkgs.nixlore.dev>
-In-Reply-To: <221445@nixpkgs.nixlore.dev>
-References: <221445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gn: 2020-03-09 -> 2024-05-13
+Date: Wed, 04 Sep 2024 09:25:01 +0000
+Message-ID: <221306.merged.1725441901@nixpkgs.nixlore.dev>
+In-Reply-To: <221306@nixpkgs.nixlore.dev>
+References: <221306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221445#issuecomment-2327449019
-X-GitHub-Login: ztmr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221306
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Izorkin Larry skin was deprecated in RC 1.6.x and there is no separate package for this in nixpkgs.
-
-However, you can quickly hack it back in using something like this:
-
-```nix
-let roundcubeSkinLarry = pkgs.stdenv.mkDerivation rec {
-      skinName = "larry";
-      pname = "roundcube-skin-larry";
-      version = "1.6.1";
-      src = pkgs.fetchFromGitHub {
-        repo = skinName;
-        owner = "roundcube";
-        rev = version;
-        sha256 = "sha256-QoRYKFvqIOJhMdNWi4VLJVbQE91jQmizGBQTlFZ7r64=";
-      };
-      installPhase = ''
-        mkdir -p $out/skins
-        cp -r ${src} $out/skins/${skinName}
-      '';
-    };
-```
-and then activating using:
-
-```nix
-services.roundcube = {
-  enable = true;
-  package = pkgs.roundcube.withPlugins (plugins: [ roundcubeSkinLarry ]);
-  extraConfig = ''
-     # ...other configs...
-     $config['skins_allowed'] = [ 'elastic', '${roundcubeSkinLarry.skinName}' ];
-  '';
-};
-```
-
-A proper solution would be to add something like `withSkins` though...
+Merged into staging as e6d3c8bf32122bebff96929232372149ddaf28c8.
