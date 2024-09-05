@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos: Pulse without pulseaudio
-Date: Thu, 05 Sep 2024 11:40:29 +0000
-Message-ID: <181350.c2331301283@nixpkgs.nixlore.dev>
+Date: Thu, 05 Sep 2024 12:08:14 +0000
+Message-ID: <181350.c2331354287@nixpkgs.nixlore.dev>
 In-Reply-To: <181350@nixpkgs.nixlore.dev>
 References: <181350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181350#issuecomment-2331301283
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181350#issuecomment-2331354287
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, it looks like the only really relevant part of this is the change to `shairport-sync.nix`.
+Will do it in a separate PR.
