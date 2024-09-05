@@ -1,15 +1,19 @@
-From: "lennartmueh" <lennartmueh@users.noreply.github.com>
+From: "Niols" <Niols@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Pixelfed nixos module can't serve images
-Date: Fri, 02 Aug 2024 21:38:51 +0000
-Message-ID: <235147.c2266176071@nixpkgs.nixlore.dev>
+Date: Thu, 05 Sep 2024 15:28:58 +0000
+Message-ID: <235147.c2332018846@nixpkgs.nixlore.dev>
 In-Reply-To: <235147@nixpkgs.nixlore.dev>
 References: <235147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235147#issuecomment-2266176071
-X-GitHub-Login: lennartmueh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235147#issuecomment-2332018846
+X-GitHub-Login: Niols
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For your information, implementing [this patch](https://git.hubrecht.ovh/hubrecht/nixos/src/commit/411ce0386c475eb569381b6a9f719ec49e4fc04e/machines/dell-r730/pixelfed/default.nix#L7-L9) by @Tom-Hubrecht fixed it for me.
+This patch works for me too.
+
+However, applying this patch and adding nginx to the `pixelfed` group amounts to saying that everything that Pixelfed flags as “private” should be available to the whole web.
+
+Instead, I feel Pixelfed private medias should be served by Pixelfed after proper authentication, and not by nginx. Public medias could still be served by nginx. Isn't it then an upstream issue that Pixelfed flags as private medias that are in fact public?
