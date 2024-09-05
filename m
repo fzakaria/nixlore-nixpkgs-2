@@ -1,17 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "toddmowen" <toddmowen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `substituteAll` is a terrible function and we need to stop using it / fix it
-Date: Tue, 13 Aug 2024 14:25:10 +0000
-Message-ID: <237216.c2286392524@nixpkgs.nixlore.dev>
-In-Reply-To: <237216@nixpkgs.nixlore.dev>
-References: <237216@nixpkgs.nixlore.dev>
+Subject: Re: opensearch-cli cannot find java "in bundled sdk"
+Date: Thu, 05 Sep 2024 06:11:44 +0000
+Message-ID: <237057.c2330682138@nixpkgs.nixlore.dev>
+In-Reply-To: <237057@nixpkgs.nixlore.dev>
+References: <237057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237216#issuecomment-2286392524
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237057#issuecomment-2330682138
+X-GitHub-Login: toddmowen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- #301350
+After a fair bit of investigation, I believe the confusion here is because "`opensearch-cli` bundled with the distribution" (in the words used in the screenshot above) and `opensearch-cli` provided by the new package added in #277065 are _two completely different programs_.
 
-Now that the PR above has landed, my plan is to send out a bunch of PRs for simple uses of `substituteAll` throughout the tree.
+The first one (which has now been deleted from the `opensearch` nix package) is merely a 32-line bash script that is used to set some java-related environment variables. Removing it is the cause of #319323 (`opensearch-plugin` tool no longer works).
