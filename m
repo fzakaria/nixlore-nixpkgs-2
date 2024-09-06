@@ -1,13 +1,13 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] libsForQt5.qttools: Add option for building qdoc
-Date: Fri, 06 Sep 2024 13:37:32 +0000
-Message-ID: <245379.rc1747143098@nixpkgs.nixlore.dev>
+Date: Fri, 06 Sep 2024 13:38:37 +0000
+Message-ID: <245379.rc1747145191@nixpkgs.nixlore.dev>
 In-Reply-To: <245379.rc1747010442@nixpkgs.nixlore.dev>
 References: <245379@nixpkgs.nixlore.dev> <245379.rc1747010442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245379#discussion_r1747143098
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245379#discussion_r1747145191
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +    substituteInPlace src/qdoc/configure.pri \
 > +      --replace-fail "\''$\''$CLANG_INCLUDEPATH/clang-c" "${lib.getDev llvmPackages.libclang}/include/clang-c"
 
-Also moved to a patch now.
+Yeah, I definitely prefer that.
