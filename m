@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-boot: fix infinite timeout
-Date: Tue, 06 Aug 2024 14:25:25 +0000
-Message-ID: <201202.merged.1722954325@nixpkgs.nixlore.dev>
-In-Reply-To: <201202@nixpkgs.nixlore.dev>
-References: <201202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plotjuggler: init at 3.6.0
+Date: Fri, 06 Sep 2024 23:14:12 +0000
+Message-ID: <201492.c2334927219@nixpkgs.nixlore.dev>
+In-Reply-To: <201492@nixpkgs.nixlore.dev>
+References: <201492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201202
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201492#issuecomment-2334927219
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 481d7272d1ace2ecc34f66eb6dd1beacb7affbd8.
+3.9.2 is out
