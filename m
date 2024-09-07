@@ -1,19 +1,15 @@
-From: "name-snrl" <name-snrl@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `services.xserver` naming is confusing
-Date: Fri, 16 Aug 2024 15:15:04 +0000
-Message-ID: <94799.c2293696117@nixpkgs.nixlore.dev>
-In-Reply-To: <94799@nixpkgs.nixlore.dev>
-References: <94799@nixpkgs.nixlore.dev>
+Subject: Re: tinygo does not contain files from gen-device
+Date: Sat, 07 Sep 2024 08:44:15 +0000
+Message-ID: <94793.c2335120865@nixpkgs.nixlore.dev>
+In-Reply-To: <94793@nixpkgs.nixlore.dev>
+References: <94793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94799#issuecomment-2293696117
-X-GitHub-Login: name-snrl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94793#issuecomment-2335120865
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> plasma 6
-
-Yes, but what about GNOME, which I know is also a wayland DE by default? It's still in `services.xserver.desktopManager`. I mean, it seems like this is a broader issue
-
-p.s. Thank a lot for your work on KDE
+The tinygo derivation has now been shipping these files for a while, so I am going to close this. In particular, the command in the first post is now working for me. Feel free to reopen, if this is not the case for you.
