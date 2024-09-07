@@ -1,15 +1,15 @@
-From: "alex-fu27" <alex-fu27@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Kommit
-Date: Mon, 05 Aug 2024 07:36:47 +0000
-Message-ID: <217631.c2268380260@nixpkgs.nixlore.dev>
-In-Reply-To: <217631@nixpkgs.nixlore.dev>
-References: <217631@nixpkgs.nixlore.dev>
+Subject: Re: l2tp VPN's Broken
+Date: Sat, 07 Sep 2024 15:37:52 +0000
+Message-ID: <217628.c2335567765@nixpkgs.nixlore.dev>
+In-Reply-To: <217628@nixpkgs.nixlore.dev>
+References: <217628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217631#issuecomment-2268380260
-X-GitHub-Login: alex-fu27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217628#issuecomment-2335567765
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've packaged Kommit, opened pull request #326325 but I don't want to maintain the package because I realized I won't be using it at all. If anyone would like to do that, have a look at the pull request and feel free to continue from there :slightly_smiling_face:
+Fix in https://github.com/NixOS/nixpkgs/pull/340325
