@@ -1,24 +1,39 @@
-From: "hakan-demirli" <hakan-demirli@users.noreply.github.com>
+From: "vimpostor" <vimpostor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] vivado: init at 2017.2
-Date: Mon, 02 Sep 2024 10:24:57 +0000
-Message-ID: <93436.c2324377748@nixpkgs.nixlore.dev>
-In-Reply-To: <93436@nixpkgs.nixlore.dev>
-References: <93436@nixpkgs.nixlore.dev>
+Subject: Re: fetchurl changes file name
+Date: Sun, 08 Sep 2024 14:56:37 +0000
+Message-ID: <93520.c2336716840@nixpkgs.nixlore.dev>
+In-Reply-To: <93520@nixpkgs.nixlore.dev>
+References: <93520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93436#issuecomment-2324377748
-X-GitHub-Login: hakan-demirli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93520#issuecomment-2336716840
+X-GitHub-Login: vimpostor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@flokli  I have tried your derivation and xsim simulation failed.
-![image](https://github.com/user-attachments/assets/4f5d00aa-4e9b-43e5-a0d3-02d21389b0f1)
+In the workaround, to avoid repeating the filename for `postFetch`, one can use:
+```nix
+pkgs.fetchurl rec {
+	url = "https://github.com/path/to/your/single-file.ttf";
+	hash = "sha256-YOURHASH";
+	downloadToTemp = true;
+	postFetch = "install -D $downloadedFile $out/" + builtins.baseNameOf url;
+	recursiveHash = true;
+}
+```
 
-The reason is xsim.ini is from `/nix/store/` and it is read only.
-
-![image](https://github.com/user-attachments/assets/29b4a3cf-717f-453d-a52a-ad036fcf951a)
-
-Removing and replacing it with a real file also does not solve the issue. It just reappears.
-
-I will be using vivado in a VM.
+Alternatively the same, but with `builtins.fetchurl`, which has the advantage that the provided hash is identical to the one you would get with `sha256sum` on the actual file, that you download:
+```nix
+pkgs.stdenv.mkDerivation rec {
+	name = "YOURNAME";
+	fetchurl = "https://github.com/path/to/your/single-file.ttf";
+	src = builtins.fetchurl {
+		url = fetchurl;
+		name = "fetchurl";
+		sha256 = "YOURHASH";
+	};
+	dontUnpack = true;
+	installPhase = "install -D $src $out/" + builtins.baseNameOf fetchurl;
+};
+```
