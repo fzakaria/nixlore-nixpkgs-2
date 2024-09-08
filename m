@@ -1,15 +1,18 @@
-From: "florensie" <florensie@users.noreply.github.com>
+From: "tripleo1" <tripleo1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Fernflower
-Date: Tue, 27 Aug 2024 19:18:52 +0000
-Message-ID: <208672.c2313331527@nixpkgs.nixlore.dev>
+Date: Sun, 08 Sep 2024 19:51:29 +0000
+Message-ID: <208672.c2336803948@nixpkgs.nixlore.dev>
 In-Reply-To: <208672@nixpkgs.nixlore.dev>
 References: <208672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208672#issuecomment-2313331527
-X-GitHub-Login: florensie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208672#issuecomment-2336803948
+X-GitHub-Login: tripleo1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just jumping in to say that it might be preferable to package [vineflower](https://vineflower.org/) as well/instead. It's a community maintained fork of fernflower with many improvements in both output and performance.
+I've been fuddling around with other things.
+
+It seems pretty simple, I'll try to (find and) update my previous work.
+PS: vineflower (and others) noted.
