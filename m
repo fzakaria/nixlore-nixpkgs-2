@@ -1,15 +1,15 @@
-From: "ofekd" <ofekd@users.noreply.github.com>
+From: "WhittlesJr" <WhittlesJr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Disable test timeouts in meson check globally
-Date: Sun, 08 Sep 2024 00:12:00 +0000
-Message-ID: <247024.c2336489398@nixpkgs.nixlore.dev>
-In-Reply-To: <247024@nixpkgs.nixlore.dev>
-References: <247024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steam: make steam.desktop runnable (Fixes SteamVR app launching issue)
+Date: Sun, 08 Sep 2024 06:18:30 +0000
+Message-ID: <246786.c2336563816@nixpkgs.nixlore.dev>
+In-Reply-To: <246786@nixpkgs.nixlore.dev>
+References: <246786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247024#issuecomment-2336489398
-X-GitHub-Login: ofekd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246786#issuecomment-2336563816
+X-GitHub-Login: WhittlesJr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks -- I mistakenly thought it was about changing the defaults and that the toggle already existed
+It was as of a month or so ago. My PC is borked at the moment so I can't test, but I will as soon as I get it fixed.
