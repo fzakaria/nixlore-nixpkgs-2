@@ -1,15 +1,17 @@
-From: "jhvst" <jhvst@users.noreply.github.com>
+From: "10null01" <10null01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: makeInitrdNG: malformed squashfs images when filesize exceeds 2GB
-Date: Fri, 06 Sep 2024 01:23:24 +0000
-Message-ID: <203593.closed.1725585804@nixpkgs.nixlore.dev>
-In-Reply-To: <203593@nixpkgs.nixlore.dev>
-References: <203593@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_"bash:_export:_`RANL=C4=B0B=3Dranlib':_not_a_valid_identifi?= =?utf-8?q?er"_error_on_any_nix-shell_operation?=
+Date: Sun, 08 Sep 2024 14:56:59 +0000
+Message-ID: <203914.c2336716929@nixpkgs.nixlore.dev>
+In-Reply-To: <203914@nixpkgs.nixlore.dev>
+References: <203914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/203593
-X-GitHub-Login: jhvst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/203914#issuecomment-2336716929
+X-GitHub-Login: 10null01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@Artturin sorry for bothering but i have same error and this is my output `cmd=ranlib
+echo "${cmd^^}"
+RANLİB` how can i solve this
