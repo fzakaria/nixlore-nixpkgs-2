@@ -1,27 +1,58 @@
-From: "KenMacD" <KenMacD@users.noreply.github.com>
+From: "pitkling" <pitkling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: espanso-wayland: service start failure
-Date: Thu, 05 Sep 2024 17:04:33 +0000
-Message-ID: <249364.c2332233912@nixpkgs.nixlore.dev>
+Date: Sun, 08 Sep 2024 08:36:33 +0000
+Message-ID: <249364.c2336599201@nixpkgs.nixlore.dev>
 In-Reply-To: <249364@nixpkgs.nixlore.dev>
 References: <249364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249364#issuecomment-2332233912
-X-GitHub-Login: KenMacD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249364#issuecomment-2336599201
+X-GitHub-Login: pitkling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> * how long have you been running espanso like this? Just since my post above or previously as well?
+> […] In any case, if the draft PR is not merged, I might just provide a flake with the module, so at least it will become easier to use this until we have a proper solution.
 
-Umm… I've had it running on and off for most of the last year, iirc. In the past I did run in to some issues around espanso showing a rainbow screen, so I had to locally bump the version for that. When it's not working in NixOS as a service I've just keep a `espanso worker` running in a terminal.
-
-> * have you been an espanso user on non-NixOS systems? If so, have you found any differences in how it functions with this setup?
-
-Sorry, only NixOS
-
-> * have you noticed whether or not espanso can pick up changes to its config with this configuration?
-
-No, it doesn't currently pick up change to the config files. I don't change them very often though. It also doesn't pick up when I put in another keyboard. In both cases I just `systemctl --user restart espanso`.
-
-Not saying my solution is the best solution or anything. Just posting it as a workaround for people. One thing that _would_ be nice to have in the module would be have an easy way to add things to the path. It took me a bit to figure out why my `type: shell` ones weren't working. (Or at the very least adding `bash` to the package)
+I finally got around to create a flake that exports the module from my PR #328890. So while we're waiting for one of the pending PRs #328890/#339594 (or a different one) to be finalized and merged, it should now be possible to get Espanso to work under Wayland simply by:
+* importing the module `nixosModule.espanso-capdacoverride` from my flake `github:pitkling/nixpkgs/espanso-fix-capabilities-export`
+* activating Espanso via its NixOS or Home Manager module like so:
+  ```nix
+    …
+    services.espanso = {
+      enable = true;
+      package = pkgs.espanso-wayland;
+    };
+    …
+  ```
+## Some notes:
+* You can import the NixOS module via something like the following in the `flake.nix` of your NixOS configuration:
+  ```nix
+  {
+    inputs = {
+      …
+      espanso-fix.url = "github:pitkling/nixpkgs/espanso-fix-capabilities-export";
+      …
+    };
+  
+    outputs = { self, nixpkgs, espanso-fix, ... }: {
+      …
+      nixosConfigurations.<yourMachine> = nixpkgs.lib.nixosSystem {
+        …
+        modules = [
+          …
+          espanso-fix.nixosModules.espanso-capdacoverride
+          …
+        ];
+        …
+      };
+      …
+    };
+  }
+  ```
+* This exported module version is enabled by default. Use `programs.espanso.capdacoverride.enable = false` to disable it.
+* By default, the module wraps `pkgs.espanso-wayland` and overlays it. You can also use another base package. E.g., if you pulled in espanso-wayland from nixpkgs-unstable under `pkgs.unstable.espanso-wayland`), you can set:
+  ```nix
+  programs.espanso.capdacoverride.package = pkgs.unstable.espanso-wayland
+  ```
+* See #328890 for details what this does and how it works.
