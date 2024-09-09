@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: firewalld pkg support inside networking option (only iptables and nftables are supported) or please create services.firewalld with options
-Date: Thu, 11 Jul 2024 06:33:18 +0000
-Message-ID: <249609.closed.1720679598@nixpkgs.nixlore.dev>
-In-Reply-To: <249609@nixpkgs.nixlore.dev>
-References: <249609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] playwright-browsers: move to their own file
+Date: Mon, 09 Sep 2024 10:28:00 +0000
+Message-ID: <249738.c2337739343@nixpkgs.nixlore.dev>
+In-Reply-To: <249738@nixpkgs.nixlore.dev>
+References: <249738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249609
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249738#issuecomment-2337739343
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+several other PRs did it better
