@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xorg-server fails to start on 22.05: "no screens found"
-Date: Fri, 16 Aug 2024 08:15:11 +0000
-Message-ID: <177775.closed.1723796111@nixpkgs.nixlore.dev>
-In-Reply-To: <177775@nixpkgs.nixlore.dev>
-References: <177775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] offensive-azure: 0.4.10 -> 0.048
+Date: Mon, 09 Sep 2024 03:23:48 +0000
+Message-ID: <177607.closed.1725852228@nixpkgs.nixlore.dev>
+In-Reply-To: <177607@nixpkgs.nixlore.dev>
+References: <177607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177775
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177607
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
