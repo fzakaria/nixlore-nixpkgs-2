@@ -1,17 +1,15 @@
-From: "shymega" <shymega@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Packaging requests] CrossOver
-Date: Fri, 19 Jul 2024 15:28:26 +0000
-Message-ID: <209545.c2239462855@nixpkgs.nixlore.dev>
-In-Reply-To: <209545@nixpkgs.nixlore.dev>
-References: <209545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] fuse: split outputs and clean up
+Date: Tue, 10 Sep 2024 11:00:14 +0000
+Message-ID: <209128.c2340345776@nixpkgs.nixlore.dev>
+In-Reply-To: <209128@nixpkgs.nixlore.dev>
+References: <209128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209545#issuecomment-2239462855
-X-GitHub-Login: shymega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209128#issuecomment-2340345776
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No updates yet. I'm going to reach out to CodeWeavers this weekend.
-
-Please, show your support by reacting with `:+1:` on the top-level post. Otherwise we all get pinged.
+Branch is conflicting
