@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gn: 2020-03-09 -> 2024-05-13
-Date: Wed, 04 Sep 2024 09:25:01 +0000
-Message-ID: <221306.merged.1725441901@nixpkgs.nixlore.dev>
-In-Reply-To: <221306@nixpkgs.nixlore.dev>
-References: <221306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atlassian-confluence: 7.19.14 -> 8.5.2
+Date: Wed, 11 Sep 2024 17:16:03 +0000
+Message-ID: <221110.c2344253675@nixpkgs.nixlore.dev>
+In-Reply-To: <221110@nixpkgs.nixlore.dev>
+References: <221110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221306
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221110#issuecomment-2344253675
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as e6d3c8bf32122bebff96929232372149ddaf28c8.
+Already on master.
