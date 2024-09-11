@@ -1,15 +1,15 @@
-From: "Emantor" <Emantor@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Regression: some CIFS/SMB3 mounts broken on 22.05 / linux-5.18.8+
-Date: Sat, 31 Aug 2024 18:28:43 +0000
-Message-ID: <181016.closed.1725128923@nixpkgs.nixlore.dev>
-In-Reply-To: <181016@nixpkgs.nixlore.dev>
-References: <181016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/wireless: reimplement secrets using ext_password_backend
+Date: Wed, 11 Sep 2024 17:58:36 +0000
+Message-ID: <180872.merged.1726077516@nixpkgs.nixlore.dev>
+In-Reply-To: <180872@nixpkgs.nixlore.dev>
+References: <180872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181016
-X-GitHub-Login: Emantor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180872
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as b94f2597143d383aeed61a8f036b596d34a26dfc.
