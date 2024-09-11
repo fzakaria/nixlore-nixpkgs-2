@@ -1,24 +1,27 @@
 From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] sasquatch: 4.4 -> 4.5.1-1
-Date: Wed, 11 Sep 2024 17:06:56 +0000
-Message-ID: <219169.c2344234071@nixpkgs.nixlore.dev>
-In-Reply-To: <219169@nixpkgs.nixlore.dev>
-References: <219169@nixpkgs.nixlore.dev>
+Date: Wed, 11 Sep 2024 17:07:22 +0000
+Message-ID: <219169.rc1755185121@nixpkgs.nixlore.dev>
+In-Reply-To: <219169.patch.289411e92bbc@nixpkgs.nixlore.dev>
+References: <219169@nixpkgs.nixlore.dev> <219169.patch.289411e92bbc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219169#issuecomment-2344234071
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219169#discussion_r1755185121
 X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe there is a typo in the package @vlaci 
+> diff --git a/pkgs/by-name/sa/sasquatch/package.nix b/pkgs/by-name/sa/sasquatch/package.nix
+> @@ -0,0 +1,72 @@
+> [...]
+> +
+> +    meta = with lib; {
+> +      homepage = "https://github.com/onekey-sec/sasquatch";
+> +      description = "Set of patches to the standard unsquashfs utility (part of squashfs-tools) that attempts to add support for as many hacked-up vendor-specific SquashFS implementations as possible";
+> +      license = licenses.gpl2Plus;
+> +      maintainers = with maintainers; [ vlaci ];
+> +      platforms = platforms.unix;
+> +      mainprogram = [ (if bigEndian then "sasquatch-v4be" else "sasquatch") ];
 
-```nix
-       error: evaluation aborted with the following error message: 'Failed to evaluate sasquatch-4.5.1-4: «unknown-meta»: has an invalid meta attrset:
-         - key 'meta.mainprogram' is unrecognized; expected one of:
-         ['available', 'badPlatforms', 'branch', 'broken', 'changelog', 'description', 'downloadPage', 'executables', 'homepage', 'hydraPlatforms', 'insecure', 'isBuildPythonPackage', 'isFcitxEngine', 'isGutenprint', 'isHydraChannel', 'isIbusEngine', 'knownVulnerabilities', 'license', 'longDescription', 'mainProgram', 'maintainers', 'maxSilent', 'name', 'outputsToInstall', 'pkgConfigModules', 'platforms', 'position', 'priority', 'schedulingPriority', 'sourceProvenance', 'tag', 'tests', 'timeout', 'unfree', 'unsupported', 'version']
-       '
-```
-
-`mainprogram` -> `mainProgram`, if you can also solve the conflict and rebase the PR please ?
+`mainprogram` => `mainProgram`
