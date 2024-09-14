@@ -1,15 +1,15 @@
-From: "fndov" <fndov@users.noreply.github.com>
+From: "YoshiRulz" <YoshiRulz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: itch.io app
-Date: Fri, 09 Aug 2024 11:26:53 +0000
-Message-ID: <90233.c2277735628@nixpkgs.nixlore.dev>
-In-Reply-To: <90233@nixpkgs.nixlore.dev>
-References: <90233@nixpkgs.nixlore.dev>
+Subject: Re: Musl as default instead of glibc
+Date: Sat, 14 Sep 2024 21:42:44 +0000
+Message-ID: <90147.c2351167630@nixpkgs.nixlore.dev>
+In-Reply-To: <90147@nixpkgs.nixlore.dev>
+References: <90147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90233#issuecomment-2277735628
-X-GitHub-Login: fndov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90147#issuecomment-2351167630
+X-GitHub-Login: YoshiRulz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Having the itch game launcher on nix would be a huge win, hope this thread gets more attention. As the package is currently marked as broken :(
+@awilfox has been working on musl-based SystemD, including upstreaming patches: https://catfox.life/2024/09/05/porting-systemd-to-musl-libc-powered-linux/
