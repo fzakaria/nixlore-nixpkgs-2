@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "xdevs23" <xdevs23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: passExtensions.pass-import not working due to breaking change in pykeepass
-Date: Tue, 30 Jul 2024 10:02:00 +0000
-Message-ID: <104088.closed.1722333720@nixpkgs.nixlore.dev>
-In-Reply-To: <104088@nixpkgs.nixlore.dev>
-References: <104088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-install: don't prompt for passwords when mutableUsers = false
+Date: Sat, 14 Sep 2024 21:34:36 +0000
+Message-ID: <104343.c2351164426@nixpkgs.nixlore.dev>
+In-Reply-To: <104343@nixpkgs.nixlore.dev>
+References: <104343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104088
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104343#issuecomment-2351164426
+X-GitHub-Login: xdevs23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+:( Why did you close it?
