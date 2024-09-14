@@ -1,17 +1,19 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "TheNightmanCodeth" <TheNightmanCodeth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Enable cross-compilation between both Darwin platforms
-Date: Wed, 14 Aug 2024 04:34:31 +0000
-Message-ID: <256590.c2287836394@nixpkgs.nixlore.dev>
-In-Reply-To: <256590@nixpkgs.nixlore.dev>
-References: <256590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] swift: 5.8 -> 5.9.2
+Date: Sat, 14 Sep 2024 20:31:51 +0000
+Message-ID: <256956.c2351143479@nixpkgs.nixlore.dev>
+In-Reply-To: <256956@nixpkgs.nixlore.dev>
+References: <256956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256590#issuecomment-2287836394
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256956#issuecomment-2351143479
+X-GitHub-Login: TheNightmanCodeth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is there a link to somewhere (pr, or message board thread, or anything) to follow along with this? Just curious to see what's going on
+EDIT: sorry all -- got my branches crossed. The fix is in master.
 
-Discussions have been happening on Matrix and in other PRs. I discuss it some in https://github.com/NixOS/nixpkgs/issues/242666#issuecomment-2282854347. To help explain further and provide some background, I created a thread on Discourse: https://discourse.nixos.org/t/on-the-future-of-darwin-sdks-or-how-you-can-stop-worrying-and-put-the-sdk-in-build-inputs/50574
+Trying to get involved and help where I can, still very new so apologies if this is stupid.
+
+I'm getting `clang-15-unwrapped: error: unsupported option '-fzero-call-used-regs=used-gpr' for target 'aarch64-unknown-linux-gnu` on my machine. It looks like adding `zerocallusedregs` to `hardeningDisable` in compiler/default.nix gets me passed that, but I'm not sure if that's really the correct solution. (also not familiar enough with the syntax to refactor it to isDarwin or isAarch64-linux)
