@@ -1,15 +1,15 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchNuGet: add support for sri hashes
-Date: Tue, 20 Aug 2024 23:43:37 +0000
-Message-ID: <192656.closed.1724197417@nixpkgs.nixlore.dev>
-In-Reply-To: <192656@nixpkgs.nixlore.dev>
-References: <192656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libtool: improve cross-compilation support
+Date: Sat, 14 Sep 2024 17:44:03 +0000
+Message-ID: <192878.c2351081319@nixpkgs.nixlore.dev>
+In-Reply-To: <192878@nixpkgs.nixlore.dev>
+References: <192878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192656
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192878#issuecomment-2351081319
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pr + a eval fix https://github.com/NixOS/nixpkgs/pull/341882
