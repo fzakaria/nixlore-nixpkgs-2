@@ -1,37 +1,33 @@
 From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: ZFS snapshot dir not accessible in non-root `neededForBoot` mounts
-Date: Fri, 13 Sep 2024 08:12:12 +0000
-Message-ID: <257505.c2348313665@nixpkgs.nixlore.dev>
+Date: Sun, 15 Sep 2024 08:31:58 +0000
+Message-ID: <257505.c2351464069@nixpkgs.nixlore.dev>
 In-Reply-To: <257505@nixpkgs.nixlore.dev>
 References: <257505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257505#issuecomment-2348313665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257505#issuecomment-2351464069
 X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthiasdotsh Try with the dataset instead of the snapshot
+I did some further testing and my previous setting led to my system being broken in some weird ways, the easiest workaround I have found is to set the `mountpoint` on all my datasets:
 
 ```
-sudo mount -t zfs rpool/encrypted/safe -o remount
+$ zfs set -u mountpoint=/ rpool/root
 ```
 
-I've managed to reproduce this issue with both the legacy stage1 as well as the systemd stage1
+The `-u` flag means it'll update the `mountpoint` without unmounting/mounting anything which allows you to do it on an online system
 
-The easiest workaround for this issue is to run `mount -a -t zfs -o remount`
-
-In my personal setup I just add it as an extra command to the `zfs-mount.service`:
+Then instead I use this snippet:
 
 ```nix
 systemd.services.zfs-mount = {
   serviceConfig = {
-    ExecStart = [ "${lib.getExe' pkgs.util-linux "mount"} -a -t zfs -o remount" ];
+    ExecStart = [ "${config.boot.zfs.package}/sbin/zfs mount -a -o remount" ];
   };
 };
 ```
 
-This works with both legacy (`mountpoint=legacy`) and native (`mountpoint=/...`) ZFS datasets that have `neededForBoot = true;`
-
-cc @ElvishJerricco
+All my ZFS datasets are marked as `neededForBoot`, so I'm not sure if this will cause issues if you also have non-legacy ZFS datasets that aren't needed for boot
