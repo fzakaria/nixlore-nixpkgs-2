@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mjhoy" <mjhoy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: espanso-wayland: service start failure
-Date: Mon, 09 Sep 2024 08:08:02 +0000
-Message-ID: <249364.c2337417453@nixpkgs.nixlore.dev>
-In-Reply-To: <249364@nixpkgs.nixlore.dev>
-References: <249364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] top-level/impure.nix: fix overlay directory check
+Date: Wed, 18 Sep 2024 10:32:30 +0000
+Message-ID: <249165.c2358110224@nixpkgs.nixlore.dev>
+In-Reply-To: <249165@nixpkgs.nixlore.dev>
+References: <249165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249364#issuecomment-2337417453
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249165#issuecomment-2358110224
+X-GitHub-Login: mjhoy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/espanso-daemon-problem/35309/27
+Wondering if this has since been fixed? I just installed nix 2.18.5, and have a symlink at `~/.config/nixpkgs/overlays.nix`, and everything appears to work.
