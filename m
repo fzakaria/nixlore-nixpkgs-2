@@ -1,15 +1,17 @@
-From: "telometto" <telometto@users.noreply.github.com>
+From: "twz123" <twz123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Transmission service fails to start inside a container
-Date: Mon, 09 Sep 2024 21:14:23 +0000
-Message-ID: <258793.c2339102604@nixpkgs.nixlore.dev>
-In-Reply-To: <258793@nixpkgs.nixlore.dev>
-References: <258793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k0s: init at 1.30.4+k0s.0
+Date: Wed, 18 Sep 2024 08:00:07 +0000
+Message-ID: <258846.c2357772239@nixpkgs.nixlore.dev>
+In-Reply-To: <258846@nixpkgs.nixlore.dev>
+References: <258846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258793#issuecomment-2339102604
-X-GitHub-Login: telometto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258846#issuecomment-2357772239
+X-GitHub-Login: twz123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is actually still an issue and it isn't limited to containers. Adding the params that @aorith posted, unfortunately, does not work for me ;/
+> Need to update this to the current version first 🙈
+
+Done.
