@@ -1,19 +1,15 @@
-From: "samos667" <samos667@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Microsoft Intune Portal
-Date: Tue, 09 Jul 2024 11:29:26 +0000
-Message-ID: <196237.c2217405111@nixpkgs.nixlore.dev>
-In-Reply-To: <196237@nixpkgs.nixlore.dev>
-References: <196237@nixpkgs.nixlore.dev>
+Subject: Re: denoPackages: init
+Date: Thu, 19 Sep 2024 18:40:23 +0000
+Message-ID: <196124.c2361912964@nixpkgs.nixlore.dev>
+In-Reply-To: <196124@nixpkgs.nixlore.dev>
+References: <196124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196237#issuecomment-2217405111
-X-GitHub-Login: samos667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196124#issuecomment-2361912964
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @samos667  Any update on packaging mdatp? I would be really interested, since my work requires it.
-
-Nah sorry I've not look more into this subject.
-
-So I use Ubuntu at work (with home manager)
+I believe work is currently being put towards https://github.com/NixOS/nixpkgs/pull/326003
