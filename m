@@ -1,15 +1,15 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] agdaPackages.generics: Init at 1.0.1
-Date: Mon, 01 Jul 2024 15:11:41 +0000
-Message-ID: <153757.merged.1719846701@nixpkgs.nixlore.dev>
-In-Reply-To: <153757@nixpkgs.nixlore.dev>
-References: <153757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [DRAFT] nocodb: init at 0.84.1
+Date: Thu, 19 Sep 2024 12:03:17 +0000
+Message-ID: <153749.c2360803633@nixpkgs.nixlore.dev>
+In-Reply-To: <153749@nixpkgs.nixlore.dev>
+References: <153749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153757
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153749#issuecomment-2360803633
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a28173cf76309e2da256a8f505e6b6a5eba5d845.
+Is this still underway?
