@@ -1,19 +1,21 @@
-From: "TheNightmanCodeth" <TheNightmanCodeth@users.noreply.github.com>
+From: "yash-garg" <yash-garg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] swift: 5.8 -> 5.9.2
-Date: Sat, 14 Sep 2024 20:31:51 +0000
-Message-ID: <256956.c2351143479@nixpkgs.nixlore.dev>
-In-Reply-To: <256956@nixpkgs.nixlore.dev>
-References: <256956@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Paisa
+Date: Thu, 19 Sep 2024 07:36:11 +0000
+Message-ID: <256801.c2360216221@nixpkgs.nixlore.dev>
+In-Reply-To: <256801@nixpkgs.nixlore.dev>
+References: <256801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256956#issuecomment-2351143479
-X-GitHub-Login: TheNightmanCodeth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256801#issuecomment-2360216221
+X-GitHub-Login: yash-garg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-EDIT: sorry all -- got my branches crossed. The fix is in master.
+> I tried packaging this, but the dev has overridden quite a lot of node stuff, and my nix-fu isn't strong enough to decipher it.
+> 
+> I also tried to create a service in my own system flake, but apparently my nix skills are so bad I'm not even able to use the package from its flake.
+> 
+> I could, however, clone the repo and run the server via cli. It works very well, and I can create a gist for the same, if someone can point me how to use a package from another flake without overlay. My attempts on following usual flake guides haven't been successful.
 
-Trying to get involved and help where I can, still very new so apologies if this is stupid.
-
-I'm getting `clang-15-unwrapped: error: unsupported option '-fzero-call-used-regs=used-gpr' for target 'aarch64-unknown-linux-gnu` on my machine. It looks like adding `zerocallusedregs` to `hardeningDisable` in compiler/default.nix gets me passed that, but I'm not sure if that's really the correct solution. (also not familiar enough with the syntax to refactor it to isDarwin or isAarch64-linux)
+I've added a systemd service in my [config](https://github.com/Yash-Garg/dotfiles/commit/330e563867242cc0d646e93937a916343eebd26d) for this, seems to work fine.
