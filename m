@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] GH Action: merge staging(-next) periodically
-Date: Fri, 20 Sep 2024 00:14:12 +0000
-Message-ID: <105153.c2362459324@nixpkgs.nixlore.dev>
-In-Reply-To: <105153@nixpkgs.nixlore.dev>
-References: <105153@nixpkgs.nixlore.dev>
+Subject: Re: ThinLinc
+Date: Fri, 20 Sep 2024 11:39:23 +0000
+Message-ID: <105399.c2363529139@nixpkgs.nixlore.dev>
+In-Reply-To: <105399@nixpkgs.nixlore.dev>
+References: <105399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105153#issuecomment-2362459324
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105399#issuecomment-2363529139
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Periodic merge from `staging-next` into `staging` has [failed](https://github.com/NixOS/nixpkgs/actions/runs/10950832540).
+Fixed in #342516
