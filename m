@@ -1,31 +1,41 @@
-From: "luochen1990" <luochen1990@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/mysql: replace initialDatabases, ensureDatabases, and ensureUsers options with activationScripts option
-Date: Sat, 21 Sep 2024 01:45:09 +0000
-Message-ID: <107342.c2364867383@nixpkgs.nixlore.dev>
+Date: Sat, 21 Sep 2024 10:53:44 +0000
+Message-ID: <107342.c2365142721@nixpkgs.nixlore.dev>
 In-Reply-To: <107342@nixpkgs.nixlore.dev>
 References: <107342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107342#issuecomment-2364867383
-X-GitHub-Login: luochen1990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107342#issuecomment-2365142721
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Currently, all attempts to extend the ensureDatabase options have led to scenarios where a user's configuration.nix could very easily not match the reality of what the database actually looks like.
+> database operation libraries in different programming languages provide similar ensure* operations
 
-That's true. However, we also notice that many database operation libraries in different programming languages provide similar ensure* operations, and they have not removed these operations just because of this difficulty.
+Not sure which tools you're talking about specifically, but let's not forget that we follow a declarative paradigm and changing options with nothing happening afterwards will be pretty unintuitive.
 
-> If you provision a database for matrix-synapse with the ensureDatabases option, I believe the collation or encoding will be incorrect
+Like, it was already a surprise to people when the very first nextcloud module had configuration parameters that couldn't be changed after first install and this module has way less users than the postgresql module.
 
-This is the same issue as above, and it won't be a problem as long as we don't consider extending the `ensureDatabases` option to be a difficult task.
+> and it won't be a problem as long as we don't consider extending the ensureDatabases option to be a difficult task.
 
-In fact, we already have a PR: https://github.com/NixOS/nixpkgs/pull/339977
+I'm afraid I don't understand what you want to say here.
 
-> Separate the execution of the SQL in the activationScripts option from the postgresql/mysql systemd service so that a full restart of postgresql/mysql is not required every time someone alters activationScripts - which is a significant advantage over simply tacking more snippets onto the .postStart of the database systemd units
+Yes, I do think it's a non-trivial task. Yes, it caused pain for the maintainers during the past two releases.
 
-Very good idea! But in fact, I think it's just an implementation issue, and it has nothing to do with how the options are designed. We can definitely do this on the existing options.
+> If not, we can throw an error and refuse to start, prompting the user to manually adjust the relevant options. 
 
-> We delve deeper and deeper into the rabbit hole of managing state, which we shouldn't do. Hence, we end up in a position where configuration.nix no longer reflects the state of your system.
+I think it's way too harsh to break the entire DB server if a single database is having problems.
 
-Ensuring state consistency declaratively is indeed challenging, but this does not mean there are no simplified ways to handle it. In fact, by looking at various database libraries across different languages, we can find many approaches rather than a binary choice. For example, we can assert that the current state of the library (if it already exists) is consistent with the declared options. If not, we can throw an error and refuse to start, prompting the user to manually adjust the relevant options. This sacrifices some availability during upgrades to enhance data consistency. Which I think will be a good balance.
+> But in fact, I think it's just an implementation issue, and it has nothing to do with how the options are designed.
+
+What's the improvement if the semantics of the options is the exact same, the code is just executed at a different time?
+
+---
+
+The core issue we have is that users and databases are not configuration, but data in case of database software. So our current tooling is limited here, unfortunately.
+
+There are ideas laid out https://github.com/NixOS/nixpkgs/issues/206467. My preference is to have useful tooling for state-management in NixOS in general. Not some ad-hoc solution hacked down in the prestart hook that has the potential of confusing users and being a pain to maintainers.
+
+While I have rough plans for it, I don't know if I get to that soonish. If anybody is faster, feel free!
