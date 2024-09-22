@@ -1,29 +1,17 @@
-From: "claes" <claes@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Kodi on flatpak show the wrong localtime
-Date: Sun, 22 Sep 2024 10:05:16 +0000
-Message-ID: <238386.c2366518992@nixpkgs.nixlore.dev>
+Date: Sun, 22 Sep 2024 10:22:04 +0000
+Message-ID: <238386.c2366605413@nixpkgs.nixlore.dev>
 In-Reply-To: <238386@nixpkgs.nixlore.dev>
 References: <238386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238386#issuecomment-2366518992
-X-GitHub-Login: claes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238386#issuecomment-2366605413
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1.  No it is not
+Good, now we'll have another patch dedicated to Nixpkgs.
 
-2. Yes it is
-
-
-```
-./result/bin/flatpak enter $(pidof /app/lib/kodi/kodi.bin) bash
-bash-5.2$ set |grep -i foo
-FOO_BAR=bar
-bash-5.2$ ls /etc/profile
-ls: cannot access '/etc/profile': No such file or directory
-bash-5.2$ set |grep -i foo
-FOO_BAR=bar
-
-```
+https://github.com/NixOS/nixpkgs/blob/3f423168c9cf47ac94483ea0491ca6cc28f73c9a/nixos/modules/config/locale.nix#L73
