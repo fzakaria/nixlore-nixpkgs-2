@@ -1,19 +1,15 @@
-From: "MagicRB" <MagicRB@users.noreply.github.com>
+From: "al3xtjames" <al3xtjames@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: X-server crashes on updating xrandr config using muxless nvidia card with external screen
-Date: Sun, 25 Aug 2024 16:44:48 +0000
-Message-ID: <199024.c2308920698@nixpkgs.nixlore.dev>
-In-Reply-To: <199024@nixpkgs.nixlore.dev>
-References: <199024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scons.setupHook: enable parallel builds by default
+Date: Mon, 23 Sep 2024 23:13:18 +0000
+Message-ID: <198704.c2369741623@nixpkgs.nixlore.dev>
+In-Reply-To: <198704@nixpkgs.nixlore.dev>
+References: <198704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199024#issuecomment-2308920698
-X-GitHub-Login: MagicRB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198704#issuecomment-2369741623
+X-GitHub-Login: al3xtjames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > It seems like the nvidia driver mamages to get dybamically linked with a library which it should not be linked with, then proceeds to somehow call into it and segfaults.
-> 
-> @MagicRB what library is this, also do you have more details (email, issue, prs)?
-
-It links to `libwfb` and the segfaults occurs in `wfbFreePixmap` iirc. Ive communicate with a person from nvidia and he asked a collegue and theyve said its an "us" problem and not their fault. We're linking `nvidia_drv.so` incorrectly
+Here's a rebased version of this PR (mostly untested): https://github.com/al3xtjames/nixpkgs/commit/d3f5408d1f2b0c3b455f59c551d06091e8f915ae
