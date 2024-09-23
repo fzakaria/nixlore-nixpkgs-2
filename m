@@ -1,25 +1,55 @@
-From: "inmaldrerah" <inmaldrerah@users.noreply.github.com>
+From: "howyay" <howyay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: NetworkManager's nm-online kills nixos-rebuild
-Date: Wed, 21 Aug 2024 07:21:58 +0000
-Message-ID: <180175.c2301321572@nixpkgs.nixlore.dev>
+Date: Mon, 23 Sep 2024 07:16:38 +0000
+Message-ID: <180175.c2367400297@nixpkgs.nixlore.dev>
 In-Reply-To: <180175@nixpkgs.nixlore.dev>
 References: <180175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180175#issuecomment-2301321572
-X-GitHub-Login: inmaldrerah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180175#issuecomment-2367400297
+X-GitHub-Login: howyay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `After` should be applied in reverse when stopping/restarting.
+> I noted that `tailscaled.service` is restarted before `NetworkManager.service` and `NetworkManager-wait-online.service`.
+> 
+> ```
+> restarting the following units: home-manager-inme.service, home-manager-root.service, nix-daemon.service, polkit.service, systemd-journald.service, tailscaled.service
+> starting the following units: NetworkManager-wait-online.service, NetworkManager.service, audit.service, bluetooth.service, kmod-static-nodes.service, logrotate-checkconf.service, mount-pstore.service, network-local-commands.service, network-setup.service, persist-\x27-nix-persist-etc-machine\x2did\x27.service, persist-\x27-nix-persist-home-inme-.bash_history\x27.service, persist-\x27-nix-persist-home-inme-.gitconfig\x27.service, persist-\x27-nix-persist-home-inme-.repo_.gitconfig.json\x27.service, power-profiles-daemon.service, resolvconf.service, rtkit-daemon.service, systemd-hostnamed.service, systemd-modules-load.service, systemd-oomd.socket, systemd-sysctl.service, systemd-timesyncd.service, systemd-udevd-control.socket, systemd-udevd-kernel.socket, systemd-update-done.service, systemd-vconsole-setup.service, waydroid-container.service, wpa_supplicant.service
+> ```
+> 
+> Also confirmed in journalctl:
+> 
+> ```
+> May 28 07:26:58 thinkbook-16-plus-nixos systemd[1]: Started Tailscale node agent.
+> ░░ Subject: A start job for unit tailscaled.service has finished successfully
+> ░░ Defined-By: systemd
+> ░░ Support: https://lists.freedesktop.org/mailman/listinfo/systemd-devel
+> ░░ 
+> ░░ A start job for unit tailscaled.service has finished successfully.
+> ░░ 
+> ░░ The job identifier is 3587.
+> ...
+> May 28 07:26:58 thinkbook-16-plus-nixos systemd[1]: Starting Network Manager...
+> ░░ Subject: A start job for unit NetworkManager.service has begun execution
+> ░░ Defined-By: systemd
+> ░░ Support: https://lists.freedesktop.org/mailman/listinfo/systemd-devel
+> ░░ 
+> ░░ A start job for unit NetworkManager.service has begun execution.
+> ░░ 
+> ░░ The job identifier is 3744.
+> ...
+> May 28 07:26:58 thinkbook-16-plus-nixos systemd[1]: Starting Network Manager Wait Online...
+> ░░ Subject: A start job for unit NetworkManager-wait-online.service has begun execution
+> ░░ Defined-By: systemd
+> ░░ Support: https://lists.freedesktop.org/mailman/listinfo/systemd-devel
+> ░░ 
+> ░░ A start job for unit NetworkManager-wait-online.service has begun execution.
+> ░░ 
+> ░░ The job identifier is 3743.
+> ```
+> 
+> And if I `systemctl stop tailscaled` before `nixos-rebuild switch`, `tailscaled.service` will be started after `NetworkManager.service` is started, and then `NetworkManager-wait-online.service` will exit gracefully.
 
-It seems currently [the switching script (the Perl version)](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/system/activation/switch-to-configuration.pl#L938) doesn't have such mechanisms, neither does [the Rust version](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/sw/switch-to-configuration-ng/src/main.rs#L1763). For the Perl script, it just `systemctl restart`s and then `systemctl start`s. Meanwhile the Rust version seems to be [waiting](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/sw/switch-to-configuration-ng/src/main.rs#L1785) all `restart` threads to finish before starting the `start` threads.
-
-A probable solution to this is to use combine these two commands into one `systemctl restart`, as stopped services will just get started on `systemctl restart`, and systemctl/systemd should be able (?) to resolve these Before/After relations if we invoke the command in one go. That doesn't work. I don't know how to edit the Perl script. For the rust version, maybe removing that `block_on_jobs` and changing accordingly will be sufficient.
-
-—— in case this is really the cause of the problem.
-
-Edit: It seems I've made an over-complicated assumption.
-
-Edit 2: It seems the problem is not solved, so maybe this would help?
+Thank you for this observation - adding `systemd.services.tailscaled.after = ["NetworkManager-wait-online.service"]` seem to have solved the issue for me
