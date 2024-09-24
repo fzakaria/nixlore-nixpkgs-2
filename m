@@ -1,15 +1,15 @@
-From: "Oh-noodles" <Oh-noodles@users.noreply.github.com>
+From: "srounce" <srounce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: AstrillVPN
-Date: Thu, 15 Aug 2024 09:18:11 +0000
-Message-ID: <247071.c2290951295@nixpkgs.nixlore.dev>
-In-Reply-To: <247071@nixpkgs.nixlore.dev>
-References: <247071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/netbird-server: init module
+Date: Tue, 24 Sep 2024 14:09:27 +0000
+Message-ID: <247118.c2371415818@nixpkgs.nixlore.dev>
+In-Reply-To: <247118@nixpkgs.nixlore.dev>
+References: <247118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247071#issuecomment-2290951295
-X-GitHub-Login: Oh-noodles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247118#issuecomment-2371415818
+X-GitHub-Login: srounce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@egr-smart 你的中文很棒！But apologizing for my poor English, haha😄.  Hope you don't give up NixOS.  I'm currently trying to enjoy a consistent environment among NixOS, Mac(Nix-Darwin), and Windows(NixOS-WSL). Generally satisfied, I think. Feel free to contact me whenever you want. Chinese, culture, or tech(not a master, but willing to share).
+@Tom-Hubrecht I'm currently using this module and I'm curious why a Coturn submodule was added when a [Coturn module already existed](https://github.com/NixOS/nixpkgs/commits/master/nixos/modules/services/networking/coturn.nix) in NixOS? If I'm already using the other one should I point to that instead or should I run an instance from each module?
