@@ -1,15 +1,15 @@
-From: "jaymehta-g" <jaymehta-g@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: sublime4 failed to build , caused by openssl_1_1 being marked insecure
-Date: Fri, 20 Sep 2024 15:39:27 +0000
-Message-ID: <239615.c2364011699@nixpkgs.nixlore.dev>
-In-Reply-To: <239615@nixpkgs.nixlore.dev>
-References: <239615@nixpkgs.nixlore.dev>
+Subject: Re: Module request: Nushell configuration
+Date: Wed, 25 Sep 2024 18:14:54 +0000
+Message-ID: <193880.c2374838665@nixpkgs.nixlore.dev>
+In-Reply-To: <193880@nixpkgs.nixlore.dev>
+References: <193880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239615#issuecomment-2364011699
-X-GitHub-Login: jaymehta-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193880#issuecomment-2374838665
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Strangely, setting the allow unfree and allow insecure env vars and running with nix-shell lets me use sublime4 just fine
+Still would be nice to have this :3
