@@ -1,18 +1,15 @@
-From: "tripleo1" <tripleo1@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fernflower
-Date: Sun, 08 Sep 2024 19:51:29 +0000
-Message-ID: <208672.c2336803948@nixpkgs.nixlore.dev>
-In-Reply-To: <208672@nixpkgs.nixlore.dev>
-References: <208672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] clickup: init at 3.1.2
+Date: Wed, 25 Sep 2024 07:33:45 +0000
+Message-ID: <208733.c2373286626@nixpkgs.nixlore.dev>
+In-Reply-To: <208733@nixpkgs.nixlore.dev>
+References: <208733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208672#issuecomment-2336803948
-X-GitHub-Login: tripleo1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208733#issuecomment-2373286626
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been fuddling around with other things.
-
-It seems pretty simple, I'll try to (find and) update my previous work.
-PS: vineflower (and others) noted.
+Superseeded by #316502, but that only added a linux build. Feel free to open another PR for darwin.
