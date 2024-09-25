@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/xdg/autostart: add xdg.autostart.packages
-Date: Wed, 25 Sep 2024 15:22:40 +0000
-Message-ID: <252508.rc1775445305@nixpkgs.nixlore.dev>
+Date: Wed, 25 Sep 2024 15:28:19 +0000
+Message-ID: <252508.rc1775454410@nixpkgs.nixlore.dev>
 In-Reply-To: <252508.rc1555919277@nixpkgs.nixlore.dev>
 References: <252508@nixpkgs.nixlore.dev> <252508.rc1555919277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252508#discussion_r1775445305
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252508#discussion_r1775454410
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    xdg.autostart.packages = lib.mkOption {
 > +      type = with lib.types; listOf package;
 
-Actually, looks like there is already `pkgs.makeAutostartItem { name = "firefox"; package = pkgs.firefox; }`.
+Ah, I didn't know that there is such a function. :)
