@@ -1,17 +1,17 @@
-From: "mannp" <mannp@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: kitchenowl-backend
-Date: Wed, 18 Sep 2024 16:07:22 +0000
-Message-ID: <240554.c2358874996@nixpkgs.nixlore.dev>
-In-Reply-To: <240554@nixpkgs.nixlore.dev>
-References: <240554@nixpkgs.nixlore.dev>
+Subject: Re: JetBrains applications/products installed using JetBrains Toolbox won't start
+Date: Thu, 26 Sep 2024 08:38:17 +0000
+Message-ID: <240444.c2376313565@nixpkgs.nixlore.dev>
+In-Reply-To: <240444@nixpkgs.nixlore.dev>
+References: <240444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/240554#issuecomment-2358874996
-X-GitHub-Login: mannp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/240444#issuecomment-2376313565
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> mlxtend uses a to old version of scikit-learn which results in me being unable to package it when running the tests. I have a kitchenowl running without the tests, but not sure that is a good/working idea
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Thanks for creating the module @kloenk I have been trying to get it working to use myself 👍🏻
+https://discourse.nixos.org/t/latest-intellij-idea-ultimate/43103/10
