@@ -1,13 +1,13 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "x80486" <x80486@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/systemd: A volatile `/` (i.e. on a tmpfs) does not work with the systemd initrd and 9p mounts
-Date: Thu, 26 Sep 2024 03:11:10 +0000
-Message-ID: <240175.closed.1727320270@nixpkgs.nixlore.dev>
-In-Reply-To: <240175@nixpkgs.nixlore.dev>
-References: <240175@nixpkgs.nixlore.dev>
+Subject: Re: SmartGit Flatpak unable to access Nix Store
+Date: Fri, 27 Sep 2024 02:21:39 +0000
+Message-ID: <240240.closed.1727403699@nixpkgs.nixlore.dev>
+In-Reply-To: <240240@nixpkgs.nixlore.dev>
+References: <240240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/240175
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/240240
+X-GitHub-Login: x80486
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
