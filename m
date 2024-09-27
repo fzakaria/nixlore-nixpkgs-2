@@ -1,15 +1,17 @@
-From: "zarelit" <zarelit@users.noreply.github.com>
+From: "alpmestan" <alpmestan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] syncthing: add support for untrusted devices
-Date: Sun, 15 Sep 2024 21:57:43 +0000
-Message-ID: <205653.c2351805209@nixpkgs.nixlore.dev>
-In-Reply-To: <205653@nixpkgs.nixlore.dev>
-References: <205653@nixpkgs.nixlore.dev>
+Subject: Re: d2 fails to generate PNG images
+Date: Fri, 27 Sep 2024 07:24:05 +0000
+Message-ID: <206055.c2378588918@nixpkgs.nixlore.dev>
+In-Reply-To: <206055@nixpkgs.nixlore.dev>
+References: <206055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205653#issuecomment-2351805209
-X-GitHub-Login: zarelit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206055#issuecomment-2378588918
+X-GitHub-Login: alpmestan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New one is here: #342138 , thanks @h33p
+Hello.
+
+@wentasah Did you ever figure out a workaround?
