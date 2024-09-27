@@ -1,17 +1,15 @@
-From: "adam248" <adam248@users.noreply.github.com>
+From: "tim-tx" <tim-tx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Passbolt
-Date: Sun, 22 Sep 2024 13:49:24 +0000
-Message-ID: <227484.c2366797541@nixpkgs.nixlore.dev>
-In-Reply-To: <227484@nixpkgs.nixlore.dev>
-References: <227484@nixpkgs.nixlore.dev>
+Subject: Re: cannot find a GRUB drive for /dev/sda1. Check your device.map.
+Date: Fri, 27 Sep 2024 12:50:02 +0000
+Message-ID: <227296.c2379208544@nixpkgs.nixlore.dev>
+In-Reply-To: <227296@nixpkgs.nixlore.dev>
+References: <227296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227484#issuecomment-2366797541
-X-GitHub-Login: adam248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227296#issuecomment-2379208544
+X-GitHub-Login: tim-tx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have reached out to the passbolt community to see if any dev is willing to come over here and discuss.
-
-https://community.passbolt.com/t/unique-problem-packaging-trouble-for-nixos/10856
+I ran into this when accidentally trying to deploy to host A a configuration for host B. The GRUB device/partition in the error indeed did not exist on host A.
