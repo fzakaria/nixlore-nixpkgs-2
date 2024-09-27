@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "colonelpanic8" <colonelpanic8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] icomoon-feather-ttf: init at 1.0
-Date: Thu, 16 May 2024 23:22:14 +0000
-Message-ID: <173917.c2116365383@nixpkgs.nixlore.dev>
-In-Reply-To: <173917@nixpkgs.nixlore.dev>
-References: <173917@nixpkgs.nixlore.dev>
+Subject: Re: nvidia-docker error: "ldconfig failed with error code: 1: unknown"
+Date: Fri, 27 Sep 2024 23:08:43 +0000
+Message-ID: <173953.c2380259513@nixpkgs.nixlore.dev>
+In-Reply-To: <173953@nixpkgs.nixlore.dev>
+References: <173953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173917#issuecomment-2116365383
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/173953#issuecomment-2380259513
+X-GitHub-Login: colonelpanic8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+This only applies if you're trying to access your gpu in the "old" way. With CDI, you should run your image with:
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3951
+```
+docker run --rm --device=nvidia.com/gpu=all -it image-name:latest bash
+```
+
+if you're using nixos, you can enable support for this with   `hardware.nvidia-container-toolkit.enable = true;`. You will no longer need   `virtualisation.docker.enableNvidia = true;`
