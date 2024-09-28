@@ -1,15 +1,15 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchurl: use certificate from NIX_SSL_CERT_FILE
-Date: Sat, 24 Aug 2024 01:32:12 +0000
-Message-ID: <259179.closed.1724463132@nixpkgs.nixlore.dev>
-In-Reply-To: <259179@nixpkgs.nixlore.dev>
-References: <259179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plrust: init at 1.2.6
+Date: Sat, 28 Sep 2024 08:13:19 +0000
+Message-ID: <259146.c2380561877@nixpkgs.nixlore.dev>
+In-Reply-To: <259146@nixpkgs.nixlore.dev>
+References: <259146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259179
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259146#issuecomment-2380561877
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I'll close this for now as I'm not gonna work on it further. Thanks for the suggestion, I think that would have lead to a solution.
