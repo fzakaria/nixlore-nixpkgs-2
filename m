@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "girlmaya" <girlmaya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Visual studio code (vscode) only show a blank window after a recent update
-Date: Wed, 11 Sep 2024 19:09:58 +0000
-Message-ID: <259929.closed.1726081798@nixpkgs.nixlore.dev>
-In-Reply-To: <259929@nixpkgs.nixlore.dev>
-References: <259929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maloja: init at 3.1.5
+Date: Sat, 28 Sep 2024 21:43:09 +0000
+Message-ID: <260046.c2380977980@nixpkgs.nixlore.dev>
+In-Reply-To: <260046@nixpkgs.nixlore.dev>
+References: <260046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259929
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260046#issuecomment-2380977980
+X-GitHub-Login: girlmaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@avh4 Do you still plan on continuing this?
