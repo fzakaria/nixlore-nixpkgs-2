@@ -1,12 +1,12 @@
 From: "auchter" <auchter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] himitsu-keyring: init at 0.1.0
+Subject: Re: [PATCH 0/1] hiprompt-gtk-py: init at unstable-2022-06-17
 Date: Sun, 29 Sep 2024 13:30:11 +0000
-Message-ID: <178747.closed.1727616611@nixpkgs.nixlore.dev>
-In-Reply-To: <178747@nixpkgs.nixlore.dev>
-References: <178747@nixpkgs.nixlore.dev>
+Message-ID: <179022.closed.1727616611@nixpkgs.nixlore.dev>
+In-Reply-To: <179022@nixpkgs.nixlore.dev>
+References: <179022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178747
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179022
 X-GitHub-Login: auchter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
