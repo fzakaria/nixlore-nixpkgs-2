@@ -1,15 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xscreensaver warning
-Date: Fri, 24 Nov 2023 11:53:01 +0000
-Message-ID: <130218.closed.1700826781@nixpkgs.nixlore.dev>
-In-Reply-To: <130218@nixpkgs.nixlore.dev>
-References: <130218@nixpkgs.nixlore.dev>
+Subject: Re: buildRustCrate: nondeterministic across different values of NIX_BUILD_CORES
+Date: Sun, 29 Sep 2024 13:45:39 +0000
+Message-ID: <130309.c2381363700@nixpkgs.nixlore.dev>
+In-Reply-To: <130309@nixpkgs.nixlore.dev>
+References: <130309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130218
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130309#issuecomment-2381363700
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/crate2nix-setting-codegenunits-for-all-crates/53014/4
