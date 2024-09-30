@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lib.systems: fix rustTarget for WASI
-Date: Mon, 30 Sep 2024 18:45:36 +0000
-Message-ID: <146274.rc1781595764@nixpkgs.nixlore.dev>
+Date: Mon, 30 Sep 2024 19:18:15 +0000
+Message-ID: <146274.rc1781629259@nixpkgs.nixlore.dev>
 In-Reply-To: <146274.rc1780647482@nixpkgs.nixlore.dev>
 References: <146274@nixpkgs.nixlore.dev> <146274.rc1780647482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146274#discussion_r1781595764
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146274#discussion_r1781629259
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +              if final.isWasi
 > +              then "${cpu_}-wasi"
 
-We might want to go to p2 at some point, but we should definitely stick to p1 at the moment, because p2 is still tier 3.
+Updated.
