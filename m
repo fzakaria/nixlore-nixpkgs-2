@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lib.systems: fix rustTarget for WASI
-Date: Mon, 30 Sep 2024 08:24:36 +0000
-Message-ID: <146274.rc1780647482@nixpkgs.nixlore.dev>
-In-Reply-To: <146274.patch.19327eee10c3@nixpkgs.nixlore.dev>
-References: <146274@nixpkgs.nixlore.dev> <146274.patch.19327eee10c3@nixpkgs.nixlore.dev>
+Date: Mon, 30 Sep 2024 08:38:25 +0000
+Message-ID: <146274.rc1780667777@nixpkgs.nixlore.dev>
+In-Reply-To: <146274.rc1780647482@nixpkgs.nixlore.dev>
+References: <146274@nixpkgs.nixlore.dev> <146274.rc1780647482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146274#discussion_r1780647482
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146274#discussion_r1780667777
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +              if final.isWasi
 > +              then "${cpu_}-wasi"
 
-Shouldn't this be wasip1 or wasip2? wasm32-wasi is [deprecated](https://blog.rust-lang.org/2024/04/09/updates-to-rusts-wasi-targets.html).
+Oh I didn't know it until now. Thanks for the info.
+
+It seems that we do not have WASI ABI version in the platform configuration, so we cannot know if the user mean p1 or p2. I guess for compatibility, we should by default use `wasm32-wasip1`?
