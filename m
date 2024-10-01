@@ -1,16 +1,15 @@
-From: "coffandro" <coffandro@users.noreply.github.com>
+From: "m-bdf" <m-bdf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: WinApps
-Date: Thu, 12 Sep 2024 15:07:32 +0000
-Message-ID: <226025.c2346563669@nixpkgs.nixlore.dev>
-In-Reply-To: <226025@nixpkgs.nixlore.dev>
-References: <226025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/oomd: monitor some slices by default
+Date: Tue, 01 Oct 2024 20:06:25 +0000
+Message-ID: <225747.c2386963085@nixpkgs.nixlore.dev>
+In-Reply-To: <225747@nixpkgs.nixlore.dev>
+References: <225747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226025#issuecomment-2346563669
-X-GitHub-Login: coffandro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225747#issuecomment-2386963085
+X-GitHub-Login: m-bdf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems to already be underway
-https://github.com/winapps-org/winapps/tree/feat-nix-packaging?tab=readme-ov-file
+Implemented in #273921.
