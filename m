@@ -1,17 +1,26 @@
-From: "crabdancing" <crabdancing@users.noreply.github.com>
+From: "vendion" <vendion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Planka
-Date: Sun, 29 Sep 2024 12:42:37 +0000
-Message-ID: <238500.c2381342900@nixpkgs.nixlore.dev>
-In-Reply-To: <238500@nixpkgs.nixlore.dev>
-References: <238500@nixpkgs.nixlore.dev>
+Subject: Re: Steam fails to launch on unstable
+Date: Tue, 01 Oct 2024 12:15:25 +0000
+Message-ID: <238101.c2385620014@nixpkgs.nixlore.dev>
+In-Reply-To: <238101@nixpkgs.nixlore.dev>
+References: <238101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238500#issuecomment-2381342900
-X-GitHub-Login: crabdancing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238101#issuecomment-2385620014
+X-GitHub-Login: vendion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@JustAlternate I set it up and it's working. Thanks for sharing. It just sucks because upstream hasn't added configurations for lots of stuff, so you kind of end up _needing_ to patch it to customize hardly anything about your deployment. Nix is much better at this than docker, as with docker you have to do a imperative rebuild process & manually point the deployment entypoint at the new image, but with Nix a custom package can just be built from another upstream package on the fly.
+I'm running into a similar problem, for me of the workarounds suggested here they sometimes work, but it is so inconsistent I can't be certain.
 
-(I also like using Nix for other reasons, e.g. true reproducibility, etc).
+Workarounds I tried:
+1. Launching steam with `steam -vgui`
+2. Launching steam with `steam --reset`
+3. Removing `$HOME/.cache/nvidia/GLCache` directory, then launching steam.
+4. Launching steam with `steam -no-cef-sandbox`
+5. Overriding the steam package as suggested in https://github.com/NixOS/nixpkgs/issues/238101#issuecomment-1627838797
+
+Log:
+
+[steam.txt](https://github.com/user-attachments/files/17209052/steam.txt)
