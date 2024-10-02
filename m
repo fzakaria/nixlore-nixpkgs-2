@@ -2,14 +2,14 @@ From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openswitcher: init at 0.5.0 (packaging not working yet, help requested)
 Date: Wed, 02 Oct 2024 16:43:01 +0000
-Message-ID: <163789.c2389130872@nixpkgs.nixlore.dev>
+Message-ID: <163789.closed.1727887381@nixpkgs.nixlore.dev>
 In-Reply-To: <163789@nixpkgs.nixlore.dev>
 References: <163789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163789#issuecomment-2389130872
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163789
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Superseded by https://github.com/NixOS/nixpkgs/pull/278287
+Closed without merging.
