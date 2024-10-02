@@ -1,27 +1,15 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] fuse: split outputs and clean up
-Date: Mon, 30 Sep 2024 19:27:24 +0000
-Message-ID: <209128.rc1781638193@nixpkgs.nixlore.dev>
-In-Reply-To: <209128.rc1781132127@nixpkgs.nixlore.dev>
-References: <209128@nixpkgs.nixlore.dev> <209128.rc1781132127@nixpkgs.nixlore.dev>
+Date: Wed, 02 Oct 2024 18:02:53 +0000
+Message-ID: <209128.merged.1727892173@nixpkgs.nixlore.dev>
+In-Reply-To: <209128@nixpkgs.nixlore.dev>
+References: <209128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209128#discussion_r1781638193
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209128
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/fuse/common.nix b/pkgs/os-specific/linux/fuse/common.nix
-> @@ -23,73 +33,97 @@ in stdenv.mkDerivation rec {
-> [...]
-> +
-> +  preConfigure =
-> +    ''
-> +      substituteInPlace lib/mount_util.c \
-> +        --replace "/bin/mount" "${lib.getBin util-linux}/bin/mount" \
-> +        --replace "/bin/umount" "${lib.getBin util-linux}/bin/umount"
-> +      substituteInPlace util/mount.fuse.c \
-> +        --replace "/bin/sh" "${runtimeShell}"
-
-Fixed.
+Merged into staging as 5a0b6741b816ba11862616f0541e39006cd8c365.
