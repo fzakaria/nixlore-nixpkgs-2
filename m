@@ -1,15 +1,15 @@
-From: "stephen-huan" <stephen-huan@users.noreply.github.com>
+From: "dylanmtaylor" <dylanmtaylor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] mozc: init at unstable-2024-02-09, fcitx5-mozc: 2.26.4220.102 -> unstable-2024-02-09
-Date: Thu, 12 Sep 2024 00:37:17 +0000
-Message-ID: <251706.c2345030350@nixpkgs.nixlore.dev>
-In-Reply-To: <251706@nixpkgs.nixlore.dev>
-References: <251706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] aws-workspaces: 4.6.0.4187 -> 2023.0.4395
+Date: Wed, 02 Oct 2024 23:48:45 +0000
+Message-ID: <251976.closed.1727912925@nixpkgs.nixlore.dev>
+In-Reply-To: <251976@nixpkgs.nixlore.dev>
+References: <251976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251706#issuecomment-2345030350
-X-GitHub-Login: stephen-huan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251976
+X-GitHub-Login: dylanmtaylor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The split into `mozcdic-ut`, `mozc`, `mozc-ut` sounds good. https://github.com/NixOS/nixpkgs/pull/314248 is actually more fine-grain than that (it further splits `mozcdic-ut` into its requisite dictionaries, but this is mostly for ease of auto-update). I'm not sure whether it will be merged soon though, it's still marked as draft.
+Closed without merging.
