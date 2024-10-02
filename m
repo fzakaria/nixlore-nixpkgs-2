@@ -1,17 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python: don't use keep for hooks, so they will be spliced
-Date: Sun, 15 Sep 2024 18:38:54 +0000
-Message-ID: <228139.c2351739970@nixpkgs.nixlore.dev>
-In-Reply-To: <228139@nixpkgs.nixlore.dev>
-References: <228139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] systemd-lock-handler: init at 2.4.1
+Date: Wed, 02 Oct 2024 20:28:09 +0000
+Message-ID: <228063.c2389638441@nixpkgs.nixlore.dev>
+In-Reply-To: <228063@nixpkgs.nixlore.dev>
+References: <228063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228139#issuecomment-2351739970
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228063#issuecomment-2389638441
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah idk what's going on, doesn't work
-
-hostHost not always correct, maybe the conditional needs tweaking
+Superseded by https://github.com/NixOS/nixpkgs/pull/259196
