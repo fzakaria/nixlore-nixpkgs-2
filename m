@@ -1,15 +1,16 @@
-From: "kjeremy" <kjeremy@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3: fix overriding of interpreters, closes #163639
-Date: Thu, 19 Sep 2024 18:50:29 +0000
-Message-ID: <169475.c2361930024@nixpkgs.nixlore.dev>
-In-Reply-To: <169475@nixpkgs.nixlore.dev>
-References: <169475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] piv-agent: init at 0.18.0
+Date: Wed, 02 Oct 2024 17:05:04 +0000
+Message-ID: <169340.c2389178661@nixpkgs.nixlore.dev>
+In-Reply-To: <169340@nixpkgs.nixlore.dev>
+References: <169340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169475#issuecomment-2361930024
-X-GitHub-Login: kjeremy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169340#issuecomment-2389178661
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@adisbladis I'm not really familiar with python development but the memory usage is killing me. Maybe I could tackle this if I had some guidance.
+Superseded by https://github.com/NixOS/nixpkgs/pull/302264
+Currently the merged package has no maintainers, lacks install checks and meta attributes, feel free to address those in another PR
