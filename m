@@ -1,17 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: `bootstrapFiles` should be updated periodically to avoid arcane bugs in stale binaries
-Date: Wed, 02 Oct 2024 10:21:26 +0000
-Message-ID: <253713.c2388295774@nixpkgs.nixlore.dev>
+Date: Wed, 02 Oct 2024 21:30:26 +0000
+Message-ID: <253713.c2389729278@nixpkgs.nixlore.dev>
 In-Reply-To: <253713@nixpkgs.nixlore.dev>
 References: <253713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253713#issuecomment-2388295774
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253713#issuecomment-2389729278
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, just re-discovered this in my open tabs.
+Yeah, the refresher part should be ready and have basic docs in https://github.com/NixOS/nixpkgs/tree/master/maintainers/scripts/bootstrap-files. It explains how to update individual targets.
 
-From what I can see, we have the necessary tooling, so the only thing missing is the process to do this periodically, correct? At least I didn't find anything in the release wiki about making sure this happens on each release.
+I would say it's a good enough state. It's a bit scary to update all the targets in one go without much testing. Let's leave individual target updates as a manual procedure when the need arises.
