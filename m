@@ -1,17 +1,15 @@
-From: "rypervenche" <rypervenche@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] procps4: Init at 4.0.4
-Date: Fri, 06 Sep 2024 00:39:25 +0000
-Message-ID: <256065.c2332965502@nixpkgs.nixlore.dev>
-In-Reply-To: <256065@nixpkgs.nixlore.dev>
-References: <256065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skia: init at aseprite-m71
+Date: Wed, 02 Oct 2024 20:08:52 +0000
+Message-ID: <256169.c2389584805@nixpkgs.nixlore.dev>
+In-Reply-To: <256169@nixpkgs.nixlore.dev>
+References: <256169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256065#issuecomment-2332965502
-X-GitHub-Login: rypervenche
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256169#issuecomment-2389584805
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ajs124 @iblech
-
-Any update on this? It looks like it got forgotten. Thanks :)
+Superseded by https://github.com/NixOS/nixpkgs/pull/317258 (https://github.com/NixOS/nixpkgs/pull/317258/commits/e329e660bb118da12c305419d3f5eb2fc72fd0f0)
