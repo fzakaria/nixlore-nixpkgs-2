@@ -1,15 +1,15 @@
-From: "mrene" <mrene@users.noreply.github.com>
+From: "reinux" <reinux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter: add wrapper to run command line with grammar sources
-Date: Sun, 29 Sep 2024 17:41:53 +0000
-Message-ID: <217216.closed.1727631713@nixpkgs.nixlore.dev>
-In-Reply-To: <217216@nixpkgs.nixlore.dev>
-References: <217216@nixpkgs.nixlore.dev>
+Subject: Re: buildFHSEnv: binaries with capabilities cannot make use of them
+Date: Thu, 03 Oct 2024 02:08:31 +0000
+Message-ID: <217119.c2390357584@nixpkgs.nixlore.dev>
+In-Reply-To: <217119@nixpkgs.nixlore.dev>
+References: <217119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217216
-X-GitHub-Login: mrene
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217119#issuecomment-2390357584
+X-GitHub-Login: reinux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Landed here from the [wiki](https://wiki.nixos.org/wiki/VR). The kernel patch that's at the end of the article mentions amdgpu, but is there any equivalent for nvidia? I tried this anyway and it didn't do anything.
