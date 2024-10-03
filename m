@@ -1,15 +1,15 @@
-From: "reinux" <reinux@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildFHSEnv: binaries with capabilities cannot make use of them
-Date: Thu, 03 Oct 2024 02:08:31 +0000
-Message-ID: <217119.c2390357584@nixpkgs.nixlore.dev>
-In-Reply-To: <217119@nixpkgs.nixlore.dev>
-References: <217119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] RFC: Migrate all Rust packages to `importCargoLock`
+Date: Thu, 03 Oct 2024 02:12:43 +0000
+Message-ID: <217084.c2390361623@nixpkgs.nixlore.dev>
+In-Reply-To: <217084@nixpkgs.nixlore.dev>
+References: <217084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217119#issuecomment-2390357584
-X-GitHub-Login: reinux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217084#issuecomment-2390361623
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Landed here from the [wiki](https://wiki.nixos.org/wiki/VR). The kernel patch that's at the end of the article mentions amdgpu, but is there any equivalent for nvidia? I tried this anyway and it didn't do anything.
+Superseded by #221716 and #333702.
