@@ -1,15 +1,15 @@
-From: "ocfox" <ocfox@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kindletool: init at 1.6.5
-Date: Sun, 29 Sep 2024 07:54:33 +0000
-Message-ID: <257403.closed.1727596473@nixpkgs.nixlore.dev>
-In-Reply-To: <257403@nixpkgs.nixlore.dev>
-References: <257403@nixpkgs.nixlore.dev>
+Subject: Re: ZFS snapshot dir not accessible in non-root `neededForBoot` mounts
+Date: Thu, 03 Oct 2024 03:44:04 +0000
+Message-ID: <257505.c2390455544@nixpkgs.nixlore.dev>
+In-Reply-To: <257505@nixpkgs.nixlore.dev>
+References: <257505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257403
-X-GitHub-Login: ocfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257505#issuecomment-2390455544
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+~~For what it’s worth, this *seems* to not be a problem with `boot.initrd.systemd.enable = true` (I haven’t A/B tested it yet, but I recently changed and no longer have that problem—or a lot of other issues tbh.)~~
