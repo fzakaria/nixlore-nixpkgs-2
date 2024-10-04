@@ -1,13 +1,13 @@
-From: "natsukagami" <natsukagami@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ttaenc: init at 3.4.1
-Date: Fri, 04 Oct 2024 16:50:48 +0000
-Message-ID: <238757.rc1787987808@nixpkgs.nixlore.dev>
+Date: Fri, 04 Oct 2024 17:58:33 +0000
+Message-ID: <238757.rc1788096953@nixpkgs.nixlore.dev>
 In-Reply-To: <238757.rc1787822204@nixpkgs.nixlore.dev>
 References: <238757@nixpkgs.nixlore.dev> <238757.rc1787822204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238757#discussion_r1787987808
-X-GitHub-Login: natsukagami
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238757#discussion_r1788096953
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    install -dm755 "$out/share/doc/${finalAttrs.name}"
 > +    install -m644 "ChangeLog-${finalAttrs.version}" README "$out/share/doc/${finalAttrs.name}"
 
-Didn't know that, looks cool! Would it keep the latter files at 0644 permission?
+Good point actually. The default `umask` should enforce 644 but it isn't explicit. In that regards yours is better.
