@@ -2,14 +2,14 @@ From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package request: raffi
 Date: Sat, 05 Oct 2024 17:29:31 +0000
-Message-ID: <259795.c2395125633@nixpkgs.nixlore.dev>
+Message-ID: <259795.closed.1728149371@nixpkgs.nixlore.dev>
 In-Reply-To: <259795@nixpkgs.nixlore.dev>
 References: <259795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259795#issuecomment-2395125633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259795
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed by https://github.com/NixOS/nixpkgs/pull/324393
+Closed.
