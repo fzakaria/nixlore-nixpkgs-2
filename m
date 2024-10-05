@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] playwright: fix firefox
-Date: Wed, 02 Oct 2024 22:42:15 +0000
-Message-ID: <197899.closed.1727908935@nixpkgs.nixlore.dev>
-In-Reply-To: <197899@nixpkgs.nixlore.dev>
-References: <197899@nixpkgs.nixlore.dev>
+Subject: Re: INI format doesn't support nested sections
+Date: Sat, 05 Oct 2024 14:07:08 +0000
+Message-ID: <197598.c2395070388@nixpkgs.nixlore.dev>
+In-Reply-To: <197598@nixpkgs.nixlore.dev>
+References: <197598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197899
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197598#issuecomment-2395070388
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I wanted to use the ini generator to build mediagoblins config file but that is apparently not possible because of the use of sub- and subsubsections.
+
+https://git.sr.ht/~mediagoblin/mediagoblin/tree/master/item/mediagoblin.example.ini#L75-77
