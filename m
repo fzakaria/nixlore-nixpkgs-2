@@ -1,15 +1,15 @@
-From: "girlmaya" <girlmaya@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maloja: init at 3.1.5
-Date: Sat, 28 Sep 2024 21:43:09 +0000
-Message-ID: <260046.c2380977980@nixpkgs.nixlore.dev>
-In-Reply-To: <260046@nixpkgs.nixlore.dev>
-References: <260046@nixpkgs.nixlore.dev>
+Subject: Re: Package request: raffi
+Date: Sat, 05 Oct 2024 17:29:31 +0000
+Message-ID: <259795.c2395125633@nixpkgs.nixlore.dev>
+In-Reply-To: <259795@nixpkgs.nixlore.dev>
+References: <259795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260046#issuecomment-2380977980
-X-GitHub-Login: girlmaya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259795#issuecomment-2395125633
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@avh4 Do you still plan on continuing this?
+Fixed by https://github.com/NixOS/nixpkgs/pull/324393
