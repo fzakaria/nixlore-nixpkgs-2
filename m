@@ -1,15 +1,15 @@
-From: "mrshmllow" <mrshmllow@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/wireless: reimplement secrets using ext_password_backend
-Date: Wed, 02 Oct 2024 01:17:48 +0000
-Message-ID: <180872.c2387452336@nixpkgs.nixlore.dev>
-In-Reply-To: <180872@nixpkgs.nixlore.dev>
-References: <180872@nixpkgs.nixlore.dev>
+Subject: Re: Cross compiling to x86_64-darwin from aarch64-darwin seems broken
+Date: Sun, 06 Oct 2024 21:10:42 +0000
+Message-ID: <180771.c2395586604@nixpkgs.nixlore.dev>
+In-Reply-To: <180771@nixpkgs.nixlore.dev>
+References: <180771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180872#issuecomment-2387452336
-X-GitHub-Login: mrshmllow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180771#issuecomment-2395586604
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This appears to of broken `identity`, in other words you can only use secrets for `password`. I cant put wireless stuff in my config without exposing details id rather not
+https://github.com/NixOS/nixpkgs/pull/346043 contains the new Darwin SDK work that includes cross-compilation support from Darwin to Darwin (either architecture).
