@@ -1,15 +1,15 @@
-From: "TonyBostonTB" <TonyBostonTB@users.noreply.github.com>
+From: "Cryolitia" <Cryolitia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: paperless-ng mail-fetching broken
-Date: Mon, 23 Sep 2024 13:26:45 +0000
-Message-ID: <160376.c2368245293@nixpkgs.nixlore.dev>
-In-Reply-To: <160376@nixpkgs.nixlore.dev>
-References: <160376@nixpkgs.nixlore.dev>
+Subject: Re: Cannot chroot to a different CPU architecture using `boot.binfmt.emulatedSystems`
+Date: Sun, 06 Oct 2024 04:20:42 +0000
+Message-ID: <160300.c2395287773@nixpkgs.nixlore.dev>
+In-Reply-To: <160300@nixpkgs.nixlore.dev>
+References: <160300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160376#issuecomment-2368245293
-X-GitHub-Login: TonyBostonTB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160300#issuecomment-2395287773
+X-GitHub-Login: Cryolitia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This can obviously be closed.
+It has been fixed in #334859 , please just set `boot.binfmt.preferStaticEmulators = true;`
