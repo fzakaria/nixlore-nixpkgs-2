@@ -1,15 +1,16 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgsStatic.buildPackages.haskell.compiler.ghc96 fail to build
-Date: Wed, 25 Sep 2024 11:32:34 +0000
-Message-ID: <208959.c2373827983@nixpkgs.nixlore.dev>
-In-Reply-To: <208959@nixpkgs.nixlore.dev>
-References: <208959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dhcpcd: enable sandboxing options
+Date: Sun, 06 Oct 2024 20:48:09 +0000
+Message-ID: <208780.c2395580311@nixpkgs.nixlore.dev>
+In-Reply-To: <208780@nixpkgs.nixlore.dev>
+References: <208780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208959#issuecomment-2373827983
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208780#issuecomment-2395580311
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#275304 remains.
+Rebased PR.
+What is needed to get this PR merged?
