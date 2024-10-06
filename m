@@ -1,15 +1,15 @@
-From: "hqurve" <hqurve@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPlugins.Nvim-R: init at 2021-12-04
-Date: Fri, 23 Aug 2024 12:45:07 +0000
-Message-ID: <151850.closed.1724417107@nixpkgs.nixlore.dev>
-In-Reply-To: <151850@nixpkgs.nixlore.dev>
-References: <151850@nixpkgs.nixlore.dev>
+Subject: Re: Recent dhcpcd update breaks dhcpcd if Graphene's hardened_malloc is used
+Date: Sun, 06 Oct 2024 20:17:53 +0000
+Message-ID: <151696.c2395571828@nixpkgs.nixlore.dev>
+In-Reply-To: <151696@nixpkgs.nixlore.dev>
+References: <151696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151850
-X-GitHub-Login: hqurve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151696#issuecomment-2395571828
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+The `dhcpcd` package version `10.0.0` and later now supports `jemalloc` and `mimalloc` memory allocators.
