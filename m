@@ -1,17 +1,15 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "natsukagami" <natsukagami@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ttaenc: init at 3.4.1
-Date: Fri, 04 Oct 2024 18:36:36 +0000
-Message-ID: <238757.r2348863393@nixpkgs.nixlore.dev>
+Date: Sun, 06 Oct 2024 16:33:02 +0000
+Message-ID: <238757.c2395500079@nixpkgs.nixlore.dev>
 In-Reply-To: <238757@nixpkgs.nixlore.dev>
 References: <238757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238757#pullrequestreview-2348863393
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238757#issuecomment-2395500079
+X-GitHub-Login: natsukagami
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Frontear <Frontear@users.noreply.github.com>
+Some patches introduced to make it compile on darwin, tested by a friend
