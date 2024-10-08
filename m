@@ -1,15 +1,16 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dhcpcd: enable sandboxing options
-Date: Tue, 08 Oct 2024 10:10:20 +0000
-Message-ID: <208780.c2399431590@nixpkgs.nixlore.dev>
+Date: Tue, 08 Oct 2024 12:49:18 +0000
+Message-ID: <208780.c2399757175@nixpkgs.nixlore.dev>
 In-Reply-To: <208780@nixpkgs.nixlore.dev>
 References: <208780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208780#issuecomment-2399431590
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208780#issuecomment-2399757175
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+FYI, this clashes with https://github.com/NixOS/nixpkgs/pull/336988
+(right now in merge from master to staging-next)
