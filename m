@@ -1,15 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "Denperidge" <Denperidge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] 010-editor: init at 12.0.1
-Date: Wed, 31 Jul 2024 15:16:02 +0000
-Message-ID: <145896.c2260768892@nixpkgs.nixlore.dev>
-In-Reply-To: <145896@nixpkgs.nixlore.dev>
-References: <145896@nixpkgs.nixlore.dev>
+Subject: Re: yarn sets $NODE env variable to the node version from nix which breaks some usages
+Date: Tue, 08 Oct 2024 12:36:49 +0000
+Message-ID: <145634.c2399728476@nixpkgs.nixlore.dev>
+In-Reply-To: <145634@nixpkgs.nixlore.dev>
+References: <145634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145896#issuecomment-2260768892
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145634#issuecomment-2399728476
+X-GitHub-Login: Denperidge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wasn't aware of this PR when I made my attempt, but I got `010editor` 14.0.1 working in https://github.com/NixOS/nixpkgs/pull/331313
+Adding that the bug is still affecting things in NixOS 24.05 sadly
