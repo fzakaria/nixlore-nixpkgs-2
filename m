@@ -1,15 +1,16 @@
-From: "FlafyDev" <FlafyDev@users.noreply.github.com>
+From: "patmuk" <patmuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: ```flutter build ios``` fails
-Date: Mon, 23 Sep 2024 15:52:56 +0000
-Message-ID: <243448.c2368706394@nixpkgs.nixlore.dev>
+Date: Wed, 09 Oct 2024 17:35:04 +0000
+Message-ID: <243448.c2402909855@nixpkgs.nixlore.dev>
 In-Reply-To: <243448@nixpkgs.nixlore.dev>
 References: <243448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243448#issuecomment-2368706394
-X-GitHub-Login: FlafyDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243448#issuecomment-2402909855
+X-GitHub-Login: patmuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closing since https://github.com/NixOS/nixpkgs/pull/341470 got merged
+Sorry for being late - I can confirm it working on a Silicon Mac.
+Many thanks for fixing this issue!
