@@ -1,31 +1,30 @@
-From: "anpin" <anpin@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dotnet: adding runtimeId to hooks for fsproj
-Date: Thu, 10 Oct 2024 12:43:02 +0000
-Message-ID: <248650.c2404986689@nixpkgs.nixlore.dev>
+Date: Thu, 10 Oct 2024 12:57:39 +0000
+Message-ID: <248650.c2405018533@nixpkgs.nixlore.dev>
 In-Reply-To: <248650@nixpkgs.nixlore.dev>
 References: <248650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248650#issuecomment-2404986689
-X-GitHub-Login: anpin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248650#issuecomment-2405018533
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Are there any examples of something pointing at a directory? I thought it would always be either a solution or project file.
+The docs (https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-build) say:
 
-not in the nixpkgs AFAIK, but there are  lists like this
-https://github.com/NixOS/nixpkgs/blob/625857e854b58757a9df4f049343d0c8edd433b3/pkgs/applications/science/logic/dafny/default.nix#L45-L52
+> PROJECT | SOLUTION
+>
+> The project or solution file to build. If a project or solution file isn't specified, MSBuild searches the current working directory for a file that has a file extension that ends in either proj or sln and uses that file.
 
-which could be reduced to 
-```
-projectFile = [
-    "Source/Dafny"
-    "Source/DafnyRuntime"
-    "Source/DafnyLanguageServer"
-  ];
-```
+However it also does appear to accept a directory, which it will search in the same way it describes searching the current working directory.
 
-> Perhaps it would be better to reverse the check and do it when the target is _not_ a solution?
+If it's searching a directory and more than one of *.sln *.*proj exists, it'll fail.
 
-That makes s lot of sense actually
+So maybe in that case it would be simplest to just omit the runtime if it's either:
+
+1. a path *.sln
+2. a path to a directory containing *.sln
+
+Building solutions is probably more of a special case anyway, and often needs to be avoided due to https://learn.microsoft.com/en-us/dotnet/core/compatibility/sdk/7.0/solution-level-output-no-longer-valid.
