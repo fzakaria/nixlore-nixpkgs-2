@@ -1,15 +1,15 @@
-From: "Ashvith10" <Ashvith10@users.noreply.github.com>
+From: "dani0854" <dani0854@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: o3de
-Date: Wed, 09 Oct 2024 12:21:40 +0000
-Message-ID: <255307.reopened.1728476500@nixpkgs.nixlore.dev>
-In-Reply-To: <255307@nixpkgs.nixlore.dev>
-References: <255307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gfn-electron: init at 2.0.0
+Date: Thu, 10 Oct 2024 22:05:35 +0000
+Message-ID: <255489.c2406122406@nixpkgs.nixlore.dev>
+In-Reply-To: <255489@nixpkgs.nixlore.dev>
+References: <255489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255307
-X-GitHub-Login: Ashvith10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255489#issuecomment-2406122406
+X-GitHub-Login: dani0854
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closing since I have not been using gfn-electron it for a while
