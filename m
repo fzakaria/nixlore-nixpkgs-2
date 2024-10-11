@@ -1,15 +1,15 @@
-From: "tobiasBora" <tobiasBora@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Graphic Tablet VEIKK Linux Driver
-Date: Tue, 10 Sep 2024 14:23:19 +0000
-Message-ID: <90581.c2340981931@nixpkgs.nixlore.dev>
-In-Reply-To: <90581@nixpkgs.nixlore.dev>
-References: <90581@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 85: xar-1.6.1: 2 advisories [9.8]
+Date: Fri, 11 Oct 2024 16:42:19 +0000
+Message-ID: <91021.c2407774223@nixpkgs.nixlore.dev>
+In-Reply-To: <91021@nixpkgs.nixlore.dev>
+References: <91021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90581#issuecomment-2340981931
-X-GitHub-Login: tobiasBora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91021#issuecomment-2407774223
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, I thought you meant it was possible to have it configured "in live" by the user… but this option is also interesting, I guess it allows some sort of declarative configuration.
+Both appear to have been fixed by @tie in https://github.com/NixOS/nixpkgs/pull/329721, but confirmation would be appreciated.
