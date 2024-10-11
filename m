@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: Add option to pre-compress assets
-Date: Wed, 28 Aug 2024 07:46:29 +0000
-Message-ID: <239198.c2314572753@nixpkgs.nixlore.dev>
-In-Reply-To: <239198@nixpkgs.nixlore.dev>
-References: <239198@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: Wezterm (x86-64 darwin)
+Date: Fri, 11 Oct 2024 12:39:52 +0000
+Message-ID: <239384.c2407331075@nixpkgs.nixlore.dev>
+In-Reply-To: <239384@nixpkgs.nixlore.dev>
+References: <239384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239198#issuecomment-2314572753
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239384#issuecomment-2407331075
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Linked PR got merged
+The Darwin refactor has been merged into staging. Wezterm should be fixed on staging.
