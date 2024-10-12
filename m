@@ -1,22 +1,15 @@
-From: "MatthiasvB" <MatthiasvB@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: VMware guest additions support for aarch64
-Date: Sun, 22 Sep 2024 19:48:13 +0000
-Message-ID: <147650.c2366936106@nixpkgs.nixlore.dev>
-In-Reply-To: <147650@nixpkgs.nixlore.dev>
-References: <147650@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 108: gmp-4.3.2: 1 advisory [7.5]
+Date: Sat, 12 Oct 2024 02:39:52 +0000
+Message-ID: <147873.c2408315550@nixpkgs.nixlore.dev>
+In-Reply-To: <147873@nixpkgs.nixlore.dev>
+References: <147873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147650#issuecomment-2366936106
-X-GitHub-Login: MatthiasvB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147873#issuecomment-2408315550
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-> I just used my own local vmware-guest.nix (disabling the system one), in which I made the two changes that are in kjeremy's PR ^
-
-Could you elaborate how you did that? The furthest I got still gives me
-
-```
-error: The option `services.vmwareGuest' in `/nix/store/qkzr5clkyq7j6n43qs5ff73in6c3wacv-source/nixos/modules/virtualisation/vmware-guest.nix' is already declared in `/nix/store/cvxbahsifpmhwv5asdb1kanp9kdz71cq-source/hostSpecific/m-nix-vm/guest-system-fixed.nix'.
-```
+Patched later by https://github.com/NixOS/nixpkgs/pull/149488, but **4.3.1 is still vulnerable**.
