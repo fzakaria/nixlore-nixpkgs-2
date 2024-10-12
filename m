@@ -1,17 +1,27 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] csh: init at 20230828
-Date: Sat, 12 Oct 2024 05:14:40 +0000
-Message-ID: <260470.c2408395075@nixpkgs.nixlore.dev>
-In-Reply-To: <260470@nixpkgs.nixlore.dev>
-References: <260470@nixpkgs.nixlore.dev>
+Date: Sat, 12 Oct 2024 05:15:50 +0000
+Message-ID: <260470.rc1797602556@nixpkgs.nixlore.dev>
+In-Reply-To: <260470.rc1359801884@nixpkgs.nixlore.dev>
+References: <260470@nixpkgs.nixlore.dev> <260470.rc1359801884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260470#issuecomment-2408395075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260470#discussion_r1797602556
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @Artturin are you still against adding this? I personally think it could be nice to have, if nothing else, for historically purposes, but if you're against it I'd be fine with just closing it.
+> diff --git a/pkgs/by-name/cs/csh/package.nix b/pkgs/by-name/cs/csh/package.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +  lib,
+> +  stdenvNoCC,
+> +  fetchurl,
+> +  autoPatchelfHook,
+> +  libbsd,
+> +}: let
+> +  inherit (stdenvNoCC.hostPlatform) system;
+> +  selectSystem = attrs: attrs.${system} or (throw "Unsupported system: ${system}");
 
-I don't think we should add software for simply historical reasons when there's a compatible replacement . Remember that storage and compute cost money.
+For future reference `throw "csh: Unsupported...`
