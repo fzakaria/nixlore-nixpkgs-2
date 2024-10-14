@@ -1,15 +1,16 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "JohanLeirnes" <JohanLeirnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: denoPackages: init
-Date: Thu, 19 Sep 2024 18:40:23 +0000
-Message-ID: <196124.c2361912964@nixpkgs.nixlore.dev>
-In-Reply-To: <196124@nixpkgs.nixlore.dev>
-References: <196124@nixpkgs.nixlore.dev>
+Subject: Re: Microsoft Intune Portal
+Date: Mon, 14 Oct 2024 07:30:30 +0000
+Message-ID: <196237.c2410275643@nixpkgs.nixlore.dev>
+In-Reply-To: <196237@nixpkgs.nixlore.dev>
+References: <196237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196124#issuecomment-2361912964
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196237#issuecomment-2410275643
+X-GitHub-Login: JohanLeirnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe work is currently being put towards https://github.com/NixOS/nixpkgs/pull/326003
+Isnt this covered here?
+https://github.com/NixOS/nixpkgs/blob/nixos-24.05/pkgs/by-name/in/intune-portal/package.nix
