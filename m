@@ -1,19 +1,44 @@
-From: "mrexodia" <mrexodia@users.noreply.github.com>
+From: "badele" <badele@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] cmake: make check-pc-files hook also check .cmake files
-Date: Thu, 08 Aug 2024 22:43:44 +0000
-Message-ID: <247474.c2276802851@nixpkgs.nixlore.dev>
-In-Reply-To: <247474@nixpkgs.nixlore.dev>
-References: <247474@nixpkgs.nixlore.dev>
+Subject: Re: nixos-option crashes when used to list every option in NixOS
+Date: Mon, 14 Oct 2024 21:00:15 +0000
+Message-ID: <247255.c2412336405@nixpkgs.nixlore.dev>
+In-Reply-To: <247255@nixpkgs.nixlore.dev>
+References: <247255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247474#issuecomment-2276802851
-X-GitHub-Login: mrexodia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247255#issuecomment-2412336405
+X-GitHub-Login: badele
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@chayleaf
+I have same issue
 
-> Leaving aside whether this should be reconsidered like Fedora did
+```text
+terminate called after throwing an instance of 'nix::ThrownError'
+  what():  error:
+       … while evaluating the attribute 'options'
 
-Do you have any links to discussions they had from that time? The fix proposed by the hook is to use `CMAKE_INSTALL_FULL_LIBDIR`, but this appears to conflict with how Meson is doing it (at least according to this post: https://www.bassi.io/articles/2018/03/15/pkg-config-and-paths/). It is also breaking the ability for pkg-config (and `<package>Config.cmake` files) to be relocatable, so it seems like a confusing solution to me...
+         at /home/badele/.nix-defexpr/channels/nixpkgs/nixos/default.nix:15:17:
+
+           14| {
+           15|   inherit (eval) pkgs config options;
+             |                 ^
+           16|
+
+       … while evaluating the attribute 'options'
+
+         at /home/badele/.nix-defexpr/channels/nixpkgs/lib/modules.nix:319:9:
+
+          318|         _type = "configuration";
+          319|         options = checked options;
+             |         ^
+          320|         config = checked (removeAttrs config [ "_module" ]);
+
+       (stack trace truncated; use '--show-trace' to show the full trace)
+
+       error: file 'nixos-config' was not found in the Nix search path (add it using $NIX_PATH or -I)
+
+       at «none»:0: (source not available)
+[1]    52351 IOT instruction (core dumped)  nixos-option
+```
