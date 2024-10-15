@@ -1,20 +1,30 @@
-From: "alberand" <alberand@users.noreply.github.com>
+From: "bleetube" <bleetube@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: TandoorRecipes: failing to save images (to sql database)
-Date: Mon, 23 Sep 2024 11:11:29 +0000
-Message-ID: <200219.c2367904315@nixpkgs.nixlore.dev>
-In-Reply-To: <200219@nixpkgs.nixlore.dev>
-References: <200219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] changedetection-io: 0.39.20.4 -> 0.39.21.1
+Date: Tue, 15 Oct 2024 23:55:25 +0000
+Message-ID: <200114.rc1802140386@nixpkgs.nixlore.dev>
+In-Reply-To: <200114.patch.677d6f1623b1@nixpkgs.nixlore.dev>
+References: <200114@nixpkgs.nixlore.dev> <200114.patch.677d6f1623b1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200219#issuecomment-2367904315
-X-GitHub-Login: alberand
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200114#discussion_r1802140386
+X-GitHub-Login: bleetube
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doesn't work for me too. Haven't tried to obtain debug log yet. But I see that Django is looking for some images which aren't there. So, I suppose they are in DB but not saved to disk.
+> diff --git a/nixos/modules/services/web-apps/changedetection-io.nix b/nixos/modules/services/web-apps/changedetection-io.nix
+> @@ -138,7 +138,8 @@ in
+>            StateDirectory = mkIf defaultStateDir "changedetection-io";
+>            StateDirectoryMode = mkIf defaultStateDir "0750";
+>            WorkingDirectory = cfg.datastorePath;
+> -          Environment = lib.optional (cfg.baseURL != null) "BASE_URL=${cfg.baseURL}"
+> +          Environment = [ "HIDE_REFERER=true" ]
+
+The `HIDE_REFERER` value set here breaks this app when I run it behind a proxy. I have to override it back to false using the `environmentFile` option.  Otherwise changedetection-io returns an error `The referrer header is missing`:
 ```
-Sep 23 13:02:41 nixxy gunicorn[18623]: WARNING:django.request:Not Found: /media/recipes/9c8a7033-b86e-4e27-96fb-78626a80bd79_1.jpg
-Sep 23 13:02:45 nixxy gunicorn[18623]: WARNING:django.request:Not Found: /media/recipes/9c8a7033-b86e-4e27-96fb-78626a80bd79_1.jpg
-Sep 23 13:02:50 nixxy gunicorn[18623]: WARNING:django.request:Not Found: /media/recipes/63ca95d7-0199-41c9-b515-3462acf814d1_1.jpg
+<!doctype html>
+<html lang=en>
+<title>400 Bad Request</title>
+<h1>Bad Request</h1>
+<p>The referrer header is missing.</p>
 ```
