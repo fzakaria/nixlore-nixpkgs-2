@@ -1,36 +1,43 @@
-From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
+From: "hgl" <hgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: keyring-pass
-Date: Wed, 02 Oct 2024 07:38:20 +0000
-Message-ID: <241660.c2387818538@nixpkgs.nixlore.dev>
-In-Reply-To: <241660@nixpkgs.nixlore.dev>
-References: <241660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/nftables: add redirect for /etc/hosts to checkRuleset
+Date: Tue, 15 Oct 2024 09:15:59 +0000
+Message-ID: <241680.c2413342175@nixpkgs.nixlore.dev>
+In-Reply-To: <241680@nixpkgs.nixlore.dev>
+References: <241680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241660#issuecomment-2387818538
-X-GitHub-Login: Freed-Wu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241680#issuecomment-2413342175
+X-GitHub-Login: hgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Recently looks test failed?
+I wonder if this option can be used for `include`s? I tried something like this
+
+```nix
+networking.nftables.tables.foo.content = ''
+  include "/var/lib/foo/foo.nft"
+'';
+
+
+networking.nftables.checkRulesetRedirects = {
+  "/var/lib/foo/foo.nft" = ./foo.nft;
+};
 ```
-Running phase: pythonCatchConflictsPhase
-Traceback (most recent call last):
-  File "/nix/store/ycp9b1sllqhkj4rlcmrhppw8919hf9h5-python3.12-keyring-25.4.0/bin/.keyring-wrapped", line 9, in <module>
-    sys.exit(main())
-             ^^^^^^
-  File "/nix/store/ycp9b1sllqhkj4rlcmrhppw8919hf9h5-python3.12-keyring-25.4.0/lib/python3.12/site-packages/keyring/cli.py", line 219, in main
-    return cli.run(argv)
-           ^^^^^^^^^^^^^
-  File "/nix/store/ycp9b1sllqhkj4rlcmrhppw8919hf9h5-python3.12-keyring-25.4.0/lib/python3.12/site-packages/keyring/cli.py", line 120, in run
-    return method()
-           ^^^^^^^^
-  File "/nix/store/ycp9b1sllqhkj4rlcmrhppw8919hf9h5-python3.12-keyring-25.4.0/lib/python3.12/site-packages/keyring/cli.py", line 132, in do_get
-    getattr(self, f'_emit_{self.output_format}')(credential)
-  File "/nix/store/ycp9b1sllqhkj4rlcmrhppw8919hf9h5-python3.12-keyring-25.4.0/lib/python3.12/site-packages/keyring/cli.py", line 140, in _emit_plain
-    if credential.username:
-       ^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/ycp9b1sllqhkj4rlcmrhppw8919hf9h5-python3.12-keyring-25.4.0/lib/python3.12/site-packages/keyring/credentials.py", line 39, in username
-    raise ValueError("Anonymous credential has no username")
-ValueError: Anonymous credential has no username
+and build failed with
+
 ```
+ruleset.conf:99:3-33: Error: File not found: /var/lib/foo/foo.nft
+  include "/var/lib/foo/foo.nft"
+  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+```
+I can't directly include the store file because this file needs to be updated periodically at runtime.
+
+
+I also tried
+```
+networking.nftables.checkRulesetRedirects = {
+  "/var/lib/foo" = ./;
+};
+```
+Same error.
