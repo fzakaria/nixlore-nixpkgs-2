@@ -1,17 +1,17 @@
 From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.pandoc: init at 2.4
-Date: Wed, 16 Oct 2024 18:29:48 +0000
-Message-ID: <222053.rc1803609004@nixpkgs.nixlore.dev>
-In-Reply-To: <222053.patch.efaace431d3d@nixpkgs.nixlore.dev>
-References: <222053@nixpkgs.nixlore.dev> <222053.patch.efaace431d3d@nixpkgs.nixlore.dev>
+Date: Wed, 16 Oct 2024 18:29:51 +0000
+Message-ID: <222053.r2373334789@nixpkgs.nixlore.dev>
+In-Reply-To: <222053@nixpkgs.nixlore.dev>
+References: <222053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222053#discussion_r1803609004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222053#pullrequestreview-2373334789
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pandoc/default.nix b/pkgs/development/python-modules/pandoc/default.nix
+Changes requested.
 
-Please use `nixfmt-rfc-style`.
+Commit message should be `python312Packages.pandoc: init at 2.3` in order to invoke ofborg.
