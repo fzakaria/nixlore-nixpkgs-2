@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: NetworkManager's nm-online kills nixos-rebuild
-Date: Tue, 15 Oct 2024 04:31:57 +0000
-Message-ID: <180175.c2412874568@nixpkgs.nixlore.dev>
+Date: Wed, 16 Oct 2024 11:15:43 +0000
+Message-ID: <180175.c2416504334@nixpkgs.nixlore.dev>
 In-Reply-To: <180175@nixpkgs.nixlore.dev>
 References: <180175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180175#issuecomment-2412874568
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180175#issuecomment-2416504334
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/rebuild-error-failed-to-start-network-manager-wait-online/41977/5
+Just ran into this again with tailscaled.
