@@ -1,15 +1,15 @@
-From: "anmonteiro" <anmonteiro@users.noreply.github.com>
+From: "aviallon" <aviallon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/kubernetes: add metrics port to dns addon service
-Date: Fri, 27 Sep 2024 11:09:04 +0000
-Message-ID: <101396.reopened.1727435344@nixpkgs.nixlore.dev>
-In-Reply-To: <101396@nixpkgs.nixlore.dev>
-References: <101396@nixpkgs.nixlore.dev>
+Subject: Re: Update macOS SDK
+Date: Thu, 17 Oct 2024 07:58:45 +0000
+Message-ID: <101229.c2418832666@nixpkgs.nixlore.dev>
+In-Reply-To: <101229@nixpkgs.nixlore.dev>
+References: <101229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101396
-X-GitHub-Login: anmonteiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101229#issuecomment-2418832666
+X-GitHub-Login: aviallon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed by https://github.com/NixOS/nixpkgs/pull/346043
