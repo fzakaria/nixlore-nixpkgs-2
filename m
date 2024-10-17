@@ -1,15 +1,17 @@
-From: "warmdarksea" <warmdarksea@users.noreply.github.com>
+From: "partisani" <partisani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aliyun-fcli: init at 1.0.3
-Date: Fri, 11 Oct 2024 17:59:18 +0000
-Message-ID: <142809.closed.1728669558@nixpkgs.nixlore.dev>
-In-Reply-To: <142809@nixpkgs.nixlore.dev>
-References: <142809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nerd-font-patcher: init at 2.1.0
+Date: Thu, 17 Oct 2024 16:32:47 +0000
+Message-ID: <142695.c2420004997@nixpkgs.nixlore.dev>
+In-Reply-To: <142695@nixpkgs.nixlore.dev>
+References: <142695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142809
-X-GitHub-Login: warmdarksea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142695#issuecomment-2420004997
+X-GitHub-Login: partisani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+~~Sadly, it does not work and every single time anything changes the font rebuilds~~
+
+EDIT: If you use the derivation described in the `iosevka-muse` repository, then change the `src` value to the `src` of the font (for example: `src = iosevka-homemade.src;`)
