@@ -1,15 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dhcpcd: enable sandboxing options
-Date: Tue, 08 Oct 2024 16:00:23 +0000
-Message-ID: <208780.c2400242165@nixpkgs.nixlore.dev>
-In-Reply-To: <208780@nixpkgs.nixlore.dev>
-References: <208780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/activation-script: add option to diff system on user activation
+Date: Thu, 17 Oct 2024 23:35:11 +0000
+Message-ID: <208902.closed.1729208111@nixpkgs.nixlore.dev>
+In-Reply-To: <208902@nixpkgs.nixlore.dev>
+References: <208902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208780#issuecomment-2400242165
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208902
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I didn't know about the other PR :(
+Closed without merging.
