@@ -1,23 +1,18 @@
-From: "Jappie3" <Jappie3@users.noreply.github.com>
+From: "archie-judd" <archie-judd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Tracking Issue: Intel MIPI/IPU6 webcam-support
-Date: Thu, 17 Oct 2024 08:09:43 +0000
-Message-ID: <225743.c2418857822@nixpkgs.nixlore.dev>
+Date: Fri, 18 Oct 2024 10:13:17 +0000
+Message-ID: <225743.c2422083914@nixpkgs.nixlore.dev>
 In-Reply-To: <225743@nixpkgs.nixlore.dev>
 References: <225743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225743#issuecomment-2418857822
-X-GitHub-Login: Jappie3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225743#issuecomment-2422083914
+X-GitHub-Login: archie-judd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-correction: turns out I don't know the architecture of my laptop's CPU
-
-reporting success 🎉 
-webcam works in OBS & Chromium, no luck in Firefox
-see my previous comment for device info
-
+Unfortunately this didn't work for me on Thinkpad X1 Carbon 12th Gen, Meteor lake (tried chromium and firefox).
 ```nix
 ipu6 = {
   enable = true;
