@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] durdraw: init at 0.20.2, ansilove: init at 4.2.0, libansilove: init at 1.4.1
-Date: Thu, 08 Aug 2024 18:32:41 +0000
-Message-ID: <235730.c2276426248@nixpkgs.nixlore.dev>
-In-Reply-To: <235730@nixpkgs.nixlore.dev>
-References: <235730@nixpkgs.nixlore.dev>
+Subject: Re: pgmodeler: missing desktop icon
+Date: Sat, 19 Oct 2024 21:20:17 +0000
+Message-ID: <235717.c2424216121@nixpkgs.nixlore.dev>
+In-Reply-To: <235717@nixpkgs.nixlore.dev>
+References: <235717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235730#issuecomment-2276426248
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235717#issuecomment-2424216121
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-durdraw [v0.27.1](https://github.com/cmang/durdraw/releases/tag/0.27.1) is available. And merge when!!
+PR: #349868
