@@ -1,19 +1,15 @@
-From: "flyfloh" <flyfloh@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pixelfed nixos module can't serve images
-Date: Wed, 16 Oct 2024 16:51:37 +0000
-Message-ID: <235147.c2417390076@nixpkgs.nixlore.dev>
-In-Reply-To: <235147@nixpkgs.nixlore.dev>
-References: <235147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP: virt-v2v: init at 2.3.4
+Date: Sun, 20 Oct 2024 10:07:55 +0000
+Message-ID: <235432.c2424800730@nixpkgs.nixlore.dev>
+In-Reply-To: <235432@nixpkgs.nixlore.dev>
+References: <235432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235147#issuecomment-2417390076
-X-GitHub-Login: flyfloh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235432#issuecomment-2424800730
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> May confirm, that this still reproduces on v0.11.13.
-> 
-> I am new to hosting Pixelfed, so the following might not come as a surprise for some, but restarting `pixelfed-data-setup.service` manually solves the problem.
-
-I have the same behavior on v.012.3 :-(
+https://github.com/NixOS/nixpkgs/pull/346205 was merged :tada:
