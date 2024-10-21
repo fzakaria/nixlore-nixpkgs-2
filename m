@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "michaelwoelk" <michaelwoelk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: current system in binfmt.emulatedSystems breaks with Too many levels of symbolic links
-Date: Wed, 15 May 2024 06:58:13 +0000
-Message-ID: <218465.closed.1715756293@nixpkgs.nixlore.dev>
-In-Reply-To: <218465@nixpkgs.nixlore.dev>
-References: <218465@nixpkgs.nixlore.dev>
+Subject: Re: awsvpnclient
+Date: Mon, 21 Oct 2024 13:14:41 +0000
+Message-ID: <218244.c2426651203@nixpkgs.nixlore.dev>
+In-Reply-To: <218244@nixpkgs.nixlore.dev>
+References: <218244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218465
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218244#issuecomment-2426651203
+X-GitHub-Login: michaelwoelk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I need to install ubuntu for this. Please integrate this into nixos soon!
