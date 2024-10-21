@@ -1,15 +1,15 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Adding contour to `enableAllTerminfo` breaks aarch64
-Date: Thu, 03 Oct 2024 17:00:58 +0000
-Message-ID: <258515.closed.1727974858@nixpkgs.nixlore.dev>
-In-Reply-To: <258515@nixpkgs.nixlore.dev>
-References: <258515@nixpkgs.nixlore.dev>
+Subject: Re: vokoscreen fails to record
+Date: Mon, 21 Oct 2024 13:38:13 +0000
+Message-ID: <258103.c2426713926@nixpkgs.nixlore.dev>
+In-Reply-To: <258103@nixpkgs.nixlore.dev>
+References: <258103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258515
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258103#issuecomment-2426713926
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Recording works in `vokoscreen-ng`. Perhaps we can just drop the old `vokoscreen`?
