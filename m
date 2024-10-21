@@ -1,15 +1,15 @@
-From: "chakibchemso" <chakibchemso@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: freedownloadmanager
-Date: Sun, 06 Oct 2024 00:39:39 +0000
-Message-ID: <225020.c2395241946@nixpkgs.nixlore.dev>
-In-Reply-To: <225020@nixpkgs.nixlore.dev>
-References: <225020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] singularity-tools: refactor and add definition-based image buider
+Date: Mon, 21 Oct 2024 16:05:06 +0000
+Message-ID: <224636.c2427104927@nixpkgs.nixlore.dev>
+In-Reply-To: <224636@nixpkgs.nixlore.dev>
+References: <224636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225020#issuecomment-2395241946
-X-GitHub-Login: chakibchemso
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224636#issuecomment-2427104927
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hello?
+Right now it seems like the contents of `.singularity.d/runscript.sh are overwritten by singularity/apptainer
