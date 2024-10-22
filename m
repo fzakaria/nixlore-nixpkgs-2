@@ -1,17 +1,27 @@
-From: "oskardotglobal" <oskardotglobal@users.noreply.github.com>
+From: "unode" <unode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: WinApps
-Date: Tue, 22 Oct 2024 13:31:32 +0000
-Message-ID: <226025.c2429298795@nixpkgs.nixlore.dev>
-In-Reply-To: <226025@nixpkgs.nixlore.dev>
-References: <226025@nixpkgs.nixlore.dev>
+Subject: Re: Tracking Issue: Intel MIPI/IPU6 webcam-support
+Date: Tue, 22 Oct 2024 14:24:48 +0000
+Message-ID: <225743.c2429437779@nixpkgs.nixlore.dev>
+In-Reply-To: <225743@nixpkgs.nixlore.dev>
+References: <225743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226025#issuecomment-2429298795
-X-GitHub-Login: oskardotglobal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225743#issuecomment-2429437779
+X-GitHub-Login: unode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, author of that PR and maintainer here. Please use the flake from that PR (and feel free to review). Since we do not have tagged versions yet, this will probably not end up in nixpkgs quite yet. As for the licensing, we have resolved our issues and are now on AGPLv3. 
+Reporting partial success - working on Zoom but very temperamental (unstable, shuts itself off, freezes frequently, refuses to start after working) so not yet reliable.
 
-We are trying to rewrite though, as WinApps is currently a bit of a messy codebase. Feel free to contribute.
+Thinkpad Carbon X1 - 11th gen (Raptor Lake)
+
+```
+hardware.ipu6 = {
+  enable = true;
+  platform = "ipu6ep";
+};
+boot.kernelPackages = pkgs.linuxPackages_latest; # actually 6.11.4
+```
+
+with the patch linked by @matejc
