@@ -1,17 +1,17 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: open-policy-agent: build wasm file from source
-Date: Fri, 11 Oct 2024 08:59:21 +0000
-Message-ID: <243822.c2406956963@nixpkgs.nixlore.dev>
-In-Reply-To: <243822@nixpkgs.nixlore.dev>
-References: <243822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/supplicant: Always provide a first configuration file argument
+Date: Wed, 23 Oct 2024 07:15:14 +0000
+Message-ID: <243747.r2387533075@nixpkgs.nixlore.dev>
+In-Reply-To: <243747@nixpkgs.nixlore.dev>
+References: <243747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243822#issuecomment-2406956963
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243747#pullrequestreview-2387533075
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the ping. I had no idea this ticket was raised.
+Approved.
 
-All sounds good to me. I'll put it on my backlog for improving at some point.
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
