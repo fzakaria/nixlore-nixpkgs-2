@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "lifeashansen" <lifeashansen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] python310Packages.paddlepaddle: init at 2.5.0
-Date: Fri, 18 Oct 2024 04:04:35 +0000
-Message-ID: <250115.r2376939446@nixpkgs.nixlore.dev>
-In-Reply-To: <250115@nixpkgs.nixlore.dev>
-References: <250115@nixpkgs.nixlore.dev>
+Subject: Re: Bottles: Doesn't complete setup when installed
+Date: Wed, 23 Oct 2024 20:07:47 +0000
+Message-ID: <250159.c2433337495@nixpkgs.nixlore.dev>
+In-Reply-To: <250159@nixpkgs.nixlore.dev>
+References: <250159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250115#pullrequestreview-2376939446
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250159#issuecomment-2433337495
+X-GitHub-Login: lifeashansen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`meta.sourceProvenance` missing
+Fixed this by installing vulkan-tools which has most dependencies of bottles then rebooted
