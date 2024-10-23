@@ -1,73 +1,24 @@
-From: "BastianAsmussen" <BastianAsmussen@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Docker Desktop
-Date: Fri, 06 Sep 2024 20:37:08 +0000
-Message-ID: <228972.c2334774435@nixpkgs.nixlore.dev>
-In-Reply-To: <228972@nixpkgs.nixlore.dev>
-References: <228972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mfcl8690cdw: bump to latest driver version
+Date: Wed, 23 Oct 2024 07:22:28 +0000
+Message-ID: <228853.r2387548684@nixpkgs.nixlore.dev>
+In-Reply-To: <228853@nixpkgs.nixlore.dev>
+References: <228853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228972#issuecomment-2334774435
-X-GitHub-Login: BastianAsmussen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228853#pullrequestreview-2387548684
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been looking into this a bit and I've come up with this so far (`pkgs/by-name/do/docker-desktop/package.nix`):
-```nix
-{ stdenv
-, fetchurl
-, autoPatchelfHook
-, makeWrapper
-, dpkg
-, libseccomp
-, libcap_ng
-, alsa-lib
-, nss
-, gtk3
-, mesa
-, lib
-,
-}:
-stdenv.mkDerivation rec {
-  pname = "docker-desktop";
-  version = "4.34.0";
-  revision = 165256;
+Approved.
 
-  src = fetchurl {
-    url = "https://desktop.docker.com/linux/main/amd64/${toString revision}/${pname}-amd64.deb?utm_source=nixpkgs";
-    sha256 = "sha256-qFepUUftBj7GgM2ZIiY8GjhAy16RRPjg2oW1pgbSYYk=";
-  };
+Result of `nixpkgs-review pr 228853` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  nativeBuildInputs = [
-    dpkg
-    autoPatchelfHook
-    makeWrapper
-  ];
+  2 packages built:
 
-  buildInputs = [
-    libseccomp
-    libcap_ng
-    alsa-lib
-    nss
-    gtk3
-    mesa
-  ];
+- mfcl8690cdwcupswrapper
+- mfcl8690cdwlpr
 
-  sourceRoot = ".";
-  unpackPhase = ''
-    ${dpkg}/bin/dpkg-deb -x $src .
-  '';
-
-  installPhase = ''
-    runHook preInstall
-
-    mkdir -p $out
-    cp -r * $out
-
-    runHook postInstall
-  '';
-```
-
-It has a few errors though, mainly that it doesn't configure the [systemd service](https://docs.docker.com/desktop/install/debian/#launch-docker-desktop).
-
-I'm still a little new to contributing to nixpkgs, any help would be very much appreciated! :)
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
