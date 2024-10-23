@@ -1,15 +1,15 @@
-From: "minionflo" <minionflo@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: element-desktop-1.11.33 crashes on startup with Wayland
-Date: Tue, 22 Oct 2024 09:53:05 +0000
-Message-ID: <238416.c2428823942@nixpkgs.nixlore.dev>
-In-Reply-To: <238416@nixpkgs.nixlore.dev>
-References: <238416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fakeroute: 0.2 -> 0.3
+Date: Wed, 23 Oct 2024 07:24:22 +0000
+Message-ID: <238347.c2431132547@nixpkgs.nixlore.dev>
+In-Reply-To: <238347@nixpkgs.nixlore.dev>
+References: <238347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238416#issuecomment-2428823942
-X-GitHub-Login: minionflo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238347#issuecomment-2431132547
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-any updates on this? im having the same errors
+is the git repo dead?
