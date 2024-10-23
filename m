@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Niols" <Niols@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/borgbackup: don't exit with code 1 on warnings
-Date: Tue, 13 Aug 2024 00:39:10 +0000
-Message-ID: <201969.closed.1723509550@nixpkgs.nixlore.dev>
-In-Reply-To: <201969@nixpkgs.nixlore.dev>
-References: <201969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] timidity: add enableVorbis option
+Date: Wed, 23 Oct 2024 11:16:57 +0000
+Message-ID: <201828.c2431773425@nixpkgs.nixlore.dev>
+In-Reply-To: <201828@nixpkgs.nixlore.dev>
+References: <201828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201969
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201828#issuecomment-2431773425
+X-GitHub-Login: Niols
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I see I have been letting this PR wither for more than a year; no more! I added the passthru tests as per your request, I hope I did it correctly. I also rebased to a more recent version of `master`.
