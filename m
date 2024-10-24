@@ -1,8 +1,8 @@
 From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package request: edgedriver
-Date: Thu, 24 Oct 2024 17:15:59 +0000
-Message-ID: <222021.closed.1729790159@nixpkgs.nixlore.dev>
+Date: Thu, 24 Oct 2024 17:16:08 +0000
+Message-ID: <222021.closed.1729790168@nixpkgs.nixlore.dev>
 In-Reply-To: <222021@nixpkgs.nixlore.dev>
 References: <222021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed as not planned.
