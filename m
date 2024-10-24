@@ -1,19 +1,21 @@
-From: "inmaldrerah" <inmaldrerah@users.noreply.github.com>
+From: "supermarin" <supermarin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: NetworkManager's nm-online kills nixos-rebuild
-Date: Thu, 24 Oct 2024 07:21:28 +0000
-Message-ID: <180175.c2434493691@nixpkgs.nixlore.dev>
+Date: Thu, 24 Oct 2024 18:15:51 +0000
+Message-ID: <180175.c2436052017@nixpkgs.nixlore.dev>
 In-Reply-To: <180175@nixpkgs.nixlore.dev>
 References: <180175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180175#issuecomment-2434493691
-X-GitHub-Login: inmaldrerah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180175#issuecomment-2436052017
+X-GitHub-Login: supermarin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe [this](https://github.com/NixOS/nixpkgs/pull/337667/commits/c52df39ef87b337afaa040a128df9014bb96cf9c) would help? (I closed because earlier I thought it was obsolete)
+I can try testing with it.
+Think the repro steps are:
+1. Have a system with Tailscale and NM-wait-online 
+2. Disable nm-wait-online with the hack above
+3. Put nm-wait-online back in
 
-And I've made a small flake version for testing purpose: https://github.com/inmaldrerah/nixos-extensions
-
-At least last time I used this, I didn't have to `systemd stop tailscaled` beforehand when tailscale was updated.
+On the next rebuild it should get stuck. I'll try this later today and report back if it reproduces consistently. Note: the Tailscale fix was backported to 24.05 so need to pin nixpkgs to a commit prior to that
