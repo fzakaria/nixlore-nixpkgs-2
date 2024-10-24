@@ -1,15 +1,17 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: vulkan-tools fails to cross-compile
-Date: Sat, 19 Oct 2024 21:39:33 +0000
-Message-ID: <232484.closed.1729373973@nixpkgs.nixlore.dev>
-In-Reply-To: <232484@nixpkgs.nixlore.dev>
-References: <232484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kube-bench: add warning of kube-bench's impending retirement
+Date: Thu, 24 Oct 2024 06:39:44 +0000
+Message-ID: <232200.r2391449289@nixpkgs.nixlore.dev>
+In-Reply-To: <232200@nixpkgs.nixlore.dev>
+References: <232200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232200#pullrequestreview-2391449289
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
