@@ -1,13 +1,13 @@
-From: "tennox" <tennox@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] task-keeper: init at 0.12.2
-Date: Thu, 24 Oct 2024 18:53:02 +0000
-Message-ID: <236516.rc1815559912@nixpkgs.nixlore.dev>
+Date: Thu, 24 Oct 2024 20:24:08 +0000
+Message-ID: <236516.rc1815653770@nixpkgs.nixlore.dev>
 In-Reply-To: <236516.rc1814456486@nixpkgs.nixlore.dev>
 References: <236516@nixpkgs.nixlore.dev> <236516.rc1814456486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236516#discussion_r1815559912
-X-GitHub-Login: tennox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236516#discussion_r1815653770
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  cargoLock = {
 > +    lockFile = "${src}/Cargo.lock";
 
-Why? Isn't it deterministic because it is referenced by git commit and hash?
-I am using [my fork](https://github.com/linux-china/task-keeper/pull/5) as the source repo which has the lockfile... 🤔
+I think it's because `lockFile` can't be evaluated without downloading the source. This sort of trickery isn't allowed in nixpkgs. See https://github.com/NixOS/nixpkgs/tree/master/pkgs#import-from-derivation
