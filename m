@@ -1,15 +1,19 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "inmaldrerah" <inmaldrerah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: NetworkManager's nm-online kills nixos-rebuild
-Date: Wed, 16 Oct 2024 17:04:55 +0000
-Message-ID: <180175.c2417420750@nixpkgs.nixlore.dev>
+Date: Thu, 24 Oct 2024 07:21:28 +0000
+Message-ID: <180175.c2434493691@nixpkgs.nixlore.dev>
 In-Reply-To: <180175@nixpkgs.nixlore.dev>
 References: <180175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180175#issuecomment-2417420750
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180175#issuecomment-2434493691
+X-GitHub-Login: inmaldrerah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-An idea I had on this is that we could perhaps hack around this using a systemd unit that `Conflicts` the units which appear to block nm-online.target such as tailscaled. It'd be `Require`d by the nm-online target and we'd then have another target which wants all those units and is wanted by the network-online target but `After` the nm-online target.
+Maybe [this](https://github.com/NixOS/nixpkgs/pull/337667/commits/c52df39ef87b337afaa040a128df9014bb96cf9c) would help? (I closed because earlier I thought it was obsolete)
+
+And I've made a small flake version for testing purpose: https://github.com/inmaldrerah/nixos-extensions
+
+At least last time I used this, I didn't have to `systemd stop tailscaled` beforehand when tailscale was updated.
