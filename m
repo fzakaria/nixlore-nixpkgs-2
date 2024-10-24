@@ -1,17 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pandoc: init at 2.4
-Date: Wed, 16 Oct 2024 18:29:51 +0000
-Message-ID: <222053.r2373334789@nixpkgs.nixlore.dev>
-In-Reply-To: <222053@nixpkgs.nixlore.dev>
-References: <222053@nixpkgs.nixlore.dev>
+Subject: Re: Package request: edgedriver
+Date: Thu, 24 Oct 2024 17:15:57 +0000
+Message-ID: <222021.c2435888108@nixpkgs.nixlore.dev>
+In-Reply-To: <222021@nixpkgs.nixlore.dev>
+References: <222021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222053#pullrequestreview-2373334789
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222021#issuecomment-2435888108
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Commit message should be `python312Packages.pandoc: init at 2.3` in order to invoke ofborg.
+Duplicate of #192050
