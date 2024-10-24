@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/mastodon: sync nginx configuration with upstream's recommendation
-Date: Thu, 24 Oct 2024 22:59:50 +0000
-Message-ID: <198130.rc1815791373@nixpkgs.nixlore.dev>
-In-Reply-To: <198130.patch.a920a83c0bca@nixpkgs.nixlore.dev>
-References: <198130@nixpkgs.nixlore.dev> <198130.patch.a920a83c0bca@nixpkgs.nixlore.dev>
+Date: Thu, 24 Oct 2024 23:14:31 +0000
+Message-ID: <198130.rc1815799117@nixpkgs.nixlore.dev>
+In-Reply-To: <198130.rc1815791373@nixpkgs.nixlore.dev>
+References: <198130@nixpkgs.nixlore.dev> <198130.rc1815791373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198130#discussion_r1815791373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198130#discussion_r1815799117
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,9 @@ Content-Transfer-Encoding: 8bit
 > +  nginxProxyHeaders = ''
 > +    proxy_set_header Host $host;
 
-I've must have messed up something while testing and didn't really test fully. This line broke my setup because it contained the host of the instance twice seperated by `, `. This is probably because we have a haproxy with proxy procotol infront of it.
+With proxy protocol I needed to set the following to fix the above error
+
+```suggestion
+    proxy_set_header Host $proxy_protocol_addr;
+```
+not idea how to solve this generic 😅
