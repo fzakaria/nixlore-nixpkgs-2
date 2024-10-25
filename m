@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/mastodon: sync nginx configuration with upstream's recommendation
-Date: Fri, 25 Oct 2024 05:40:56 +0000
-Message-ID: <198130.rc1816027326@nixpkgs.nixlore.dev>
+Date: Fri, 25 Oct 2024 06:38:20 +0000
+Message-ID: <198130.rc1816086123@nixpkgs.nixlore.dev>
 In-Reply-To: <198130.rc1815791373@nixpkgs.nixlore.dev>
 References: <198130@nixpkgs.nixlore.dev> <198130.rc1815791373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198130#discussion_r1816027326
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198130#discussion_r1816086123
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  nginxProxyHeaders = ''
 > +    proxy_set_header Host $host;
 
-Actually there is no haproxy in front of the mastodon, it has it's own IP. Not sure how the list of domains is getting into the headers.
+Run the nginx server in debug mode?
