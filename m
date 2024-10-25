@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/mastodon: sync nginx configuration with upstream's recommendation
-Date: Thu, 24 Oct 2024 23:14:31 +0000
-Message-ID: <198130.rc1815799117@nixpkgs.nixlore.dev>
+Date: Fri, 25 Oct 2024 05:00:29 +0000
+Message-ID: <198130.rc1815997819@nixpkgs.nixlore.dev>
 In-Reply-To: <198130.rc1815791373@nixpkgs.nixlore.dev>
 References: <198130@nixpkgs.nixlore.dev> <198130.rc1815791373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198130#discussion_r1815799117
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198130#discussion_r1815997819
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,9 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  nginxProxyHeaders = ''
 > +    proxy_set_header Host $host;
 
-With proxy protocol I needed to set the following to fix the above error
-
-```suggestion
-    proxy_set_header Host $proxy_protocol_addr;
-```
-not idea how to solve this generic 😅
+Add an additional parameter that only changes this value?
