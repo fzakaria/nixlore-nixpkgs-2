@@ -1,13 +1,13 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/mastodon: sync nginx configuration with upstream's recommendation
-Date: Fri, 25 Oct 2024 18:31:45 +0000
-Message-ID: <198130.rc1817185262@nixpkgs.nixlore.dev>
+Date: Sat, 26 Oct 2024 12:01:45 +0000
+Message-ID: <198130.rc1817839409@nixpkgs.nixlore.dev>
 In-Reply-To: <198130.rc1815791373@nixpkgs.nixlore.dev>
 References: <198130@nixpkgs.nixlore.dev> <198130.rc1815791373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198130#discussion_r1817185262
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198130#discussion_r1817839409
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,11 @@ Content-Transfer-Encoding: 8bit
 > +  nginxProxyHeaders = ''
 > +    proxy_set_header Host $host;
 
-Option `recommendedProxySettings` disabled?
+> Run the nginx server in debug mode?
+
+That will probably generate a ton of output I cannot parse /:
+
+
+> Option recommendedProxySettings disabled?
+
+It's on everywhere and here, too.
