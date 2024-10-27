@@ -1,15 +1,17 @@
-From: "mikatammi" <mikatammi@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libguestfs-appliance: Add aarch64-linux to meta.platforms
-Date: Fri, 25 Oct 2024 21:52:25 +0000
-Message-ID: <239077.closed.1729893145@nixpkgs.nixlore.dev>
-In-Reply-To: <239077@nixpkgs.nixlore.dev>
-References: <239077@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: Wezterm (x86-64 darwin)
+Date: Sun, 27 Oct 2024 03:51:15 +0000
+Message-ID: <239384.c2439830423@nixpkgs.nixlore.dev>
+In-Reply-To: <239384@nixpkgs.nixlore.dev>
+References: <239384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239077
-X-GitHub-Login: mikatammi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239384#issuecomment-2439830423
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+And to confirm: Wezterm build successfully on x86_64-darwin.
+
+https://hydra.nixos.org/build/276152619
