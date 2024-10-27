@@ -1,15 +1,15 @@
 From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 85: minidjvu-0.8: 5 advisories [6.5]
-Date: Sun, 13 Oct 2024 18:47:15 +0000
-Message-ID: <90896.c2409083776@nixpkgs.nixlore.dev>
-In-Reply-To: <90896@nixpkgs.nixlore.dev>
-References: <90896@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 85: xar-1.6.1: 2 advisories [9.8]
+Date: Sun, 27 Oct 2024 07:16:54 +0000
+Message-ID: <91021.closed.1730013414@nixpkgs.nixlore.dev>
+In-Reply-To: <91021@nixpkgs.nixlore.dev>
+References: <91021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90896#issuecomment-2409083776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91021
 X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream appears to be dead. There is a slightly more active fork at https://github.com/trufanov-nok/minidjvu-mod, but I'm not sure these issues are resolved there.
+Closed.
