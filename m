@@ -1,15 +1,15 @@
-From: "ahmedelgabri" <ahmedelgabri@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: yarn sets $NODE env variable to the node version from nix which breaks some usages
-Date: Tue, 08 Oct 2024 15:20:14 +0000
-Message-ID: <145634.closed.1728400814@nixpkgs.nixlore.dev>
-In-Reply-To: <145634@nixpkgs.nixlore.dev>
-References: <145634@nixpkgs.nixlore.dev>
+Subject: Re: Can't change a cursor theme in KDE (Wayland)
+Date: Sun, 27 Oct 2024 09:24:08 +0000
+Message-ID: <145844.c2439923008@nixpkgs.nixlore.dev>
+In-Reply-To: <145844@nixpkgs.nixlore.dev>
+References: <145844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145634
-X-GitHub-Login: ahmedelgabri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145844#issuecomment-2439923008
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Works for me. You may need to restart your session for it to apply fully.
