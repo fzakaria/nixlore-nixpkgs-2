@@ -1,15 +1,15 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docs: Clarify how to provide technical details/metadata
-Date: Fri, 25 Oct 2024 08:12:44 +0000
-Message-ID: <259880.merged.1729843964@nixpkgs.nixlore.dev>
-In-Reply-To: <259880@nixpkgs.nixlore.dev>
-References: <259880@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: exodus
+Date: Mon, 28 Oct 2024 06:56:54 +0000
+Message-ID: <259735.c2440700109@nixpkgs.nixlore.dev>
+In-Reply-To: <259735@nixpkgs.nixlore.dev>
+References: <259735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259880
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259735#issuecomment-2440700109
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 54e4669c75de7a7ccf442e4a6e4d358ca08ebd91.
+Duplicate of https://github.com/NixOS/nixpkgs/issues/313548. Some workarounds (such as `nix-prefetch-url`) are listed there.
