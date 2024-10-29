@@ -1,15 +1,17 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: Wezterm (x86-64 darwin)
-Date: Mon, 28 Oct 2024 00:02:52 +0000
-Message-ID: <239384.c2440230311@nixpkgs.nixlore.dev>
-In-Reply-To: <239384@nixpkgs.nixlore.dev>
-References: <239384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] r128gain: 1.0.3 -> 1.0.7
+Date: Tue, 29 Oct 2024 22:06:49 +0000
+Message-ID: <239196.r2403166320@nixpkgs.nixlore.dev>
+In-Reply-To: <239196@nixpkgs.nixlore.dev>
+References: <239196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239384#issuecomment-2440230311
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239196#pullrequestreview-2403166320
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It probably should wait until staging-next is merged into master, though that’s likely not far off from now.
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
