@@ -1,20 +1,35 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "xsteadfastx" <xsteadfastx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `-iframework` wrongly passed to certain targets of GCC on Darwin host
-Date: Wed, 23 Oct 2024 02:53:44 +0000
-Message-ID: <257258.c2430721214@nixpkgs.nixlore.dev>
-In-Reply-To: <257258@nixpkgs.nixlore.dev>
-References: <257258@nixpkgs.nixlore.dev>
+Subject: Re: nixpkgs.dockerTools: missing /tmp
+Date: Tue, 29 Oct 2024 08:44:48 +0000
+Message-ID: <257172.c2443589411@nixpkgs.nixlore.dev>
+In-Reply-To: <257172@nixpkgs.nixlore.dev>
+References: <257172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257258#issuecomment-2430721214
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257172#issuecomment-2443589411
+X-GitHub-Login: xsteadfastx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is still relevant. Similar issues (some same cause, some with different cause):
+> @roberth Thank you for reviewing #301755!
+> 
+> After some experiments, I've found that the following simple snippet just does the trick.
+> 
+> ```nix
+> let
+>   tmp = pkgs.runCommand "tmp" { } ''
+>     mkdir $out
+>     mkdir -m 1777 $out/tmp
+>   '';
+> in
+> dockerTools.buildLayeredImage {
+>   contents = [
+>     tmp
+>   ];
+> }
+> ```
+> 
+> Do you think it makes sense to add such a trivial derivation under `pkgs.dockerTools`? (a bikeshed problem: should it be named as `tmp`, `tmpdir`, or `tmpDir`?)
 
-- https://github.com/NixOS/nixpkgs/issues/339245
-- https://github.com/NixOS/nixpkgs/issues/283466 (User spliced in the `pkgsCross` by hand, so user error but same symptom)
-- https://github.com/NixOS/nixpkgs/issues/248206 (same as above)
-- https://github.com/NixOS/nixpkgs/issues/48205 (same as above)
+why this doesnt work with `dockerTools.streamLayeredImage`? `/tmp` doesnt get created and i wonder why. with `buildLayeredImage` it works fine.
