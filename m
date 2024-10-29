@@ -1,17 +1,15 @@
-From: "HJF9w" <HJF9w@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libvirtd.service is restarted when activating the system config?
-Date: Wed, 07 Aug 2024 18:30:06 +0000
-Message-ID: <92764.c2274080081@nixpkgs.nixlore.dev>
-In-Reply-To: <92764@nixpkgs.nixlore.dev>
-References: <92764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: adding labels doesn't require commit rights
+Date: Tue, 29 Oct 2024 08:29:31 +0000
+Message-ID: <92941.closed.1730190571@nixpkgs.nixlore.dev>
+In-Reply-To: <92941@nixpkgs.nixlore.dev>
+References: <92941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92764#issuecomment-2274080081
-X-GitHub-Login: HJF9w
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92941
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same, it's not really a Problem, but still annoying, especially because the socket exists for this reason. 
-
-Has someone found a workaround?
+Closed without merging.
