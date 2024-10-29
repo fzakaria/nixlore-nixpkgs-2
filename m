@@ -1,17 +1,29 @@
-From: "wb666greene" <wb666greene@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openvino with UHD Graphics 600 error "GPU program build failed!"
-Date: Sun, 04 Aug 2024 16:27:42 +0000
-Message-ID: <245597.c2267597598@nixpkgs.nixlore.dev>
-In-Reply-To: <245597@nixpkgs.nixlore.dev>
-References: <245597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hosts-bl: init at 0-unstable-2024-11-17
+Date: Tue, 29 Oct 2024 17:34:25 +0000
+Message-ID: <245669.rc1821282478@nixpkgs.nixlore.dev>
+In-Reply-To: <245669@nixpkgs.nixlore.dev>
+References: <245669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245597#issuecomment-2267597598
-X-GitHub-Login: wb666greene
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245669#discussion_r1821282478
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm having the same "[GPU] clWaitForEvents, error code: -14" issue using the GPU on an N4020 with UHD graphics running openvino 2024.2 on Ubuntu 22.04.
+> diff --git a/pkgs/tools/networking/hosts-bl/default.nix b/pkgs/tools/networking/hosts-bl/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +    owner = "ScriptTiger";
+> +    repo = pname;
+> +    rev = "b8efebe4748ccd043eccc3df37725a16338451de";
+> +    sha256 = "sha256-iBNsn9iM/6SuDWJTrEUDEYp1KdH/Ca2ibx1q4loN7Zo=";
+> +  };
+> +
+> +  meta = {
+> +    description = "Simple tool to handle hosts file black lists";
 
-Funny thing is, this system was running Ubuntu 20.04 and openvino 2021.3 and the GPU worked fine.
+Please add:
+homepage = "https://github.com/ScriptTiger/Hosts-BL"
+mainProgram = "Hosts-BL"
