@@ -1,24 +1,30 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mfcl8690cdw: bump to latest driver version
-Date: Wed, 23 Oct 2024 07:22:28 +0000
-Message-ID: <228853.r2387548684@nixpkgs.nixlore.dev>
-In-Reply-To: <228853@nixpkgs.nixlore.dev>
-References: <228853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-codeartifact-proxy: init at 0.5.1
+Date: Tue, 29 Oct 2024 15:26:32 +0000
+Message-ID: <228654.rc1821038499@nixpkgs.nixlore.dev>
+In-Reply-To: <228654@nixpkgs.nixlore.dev>
+References: <228654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228853#pullrequestreview-2387548684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228654#discussion_r1821038499
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/servers/aws-codeartifact-proxy/default.nix b/pkgs/servers/aws-codeartifact-proxy/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +  version = "0.4.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "sktan";
+> +    repo = "aws-codeartifact-proxy";
+> +    rev = "v${version}";
+> +    hash = "sha256-mHXqwH6C6jUighkeRUu4H30z0o+Y0Zh7aE6foGZ2gKY=";
+> +  } + "/src";
 
-Result of `nixpkgs-review pr 228853` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- mfcl8690cdwcupswrapper
-- mfcl8690cdwlpr
-
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+```suggestion
+  };
+```
+`sourceRoot` would be preferred I think
