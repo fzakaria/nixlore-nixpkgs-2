@@ -1,30 +1,16 @@
-From: "xsteadfastx" <xsteadfastx@users.noreply.github.com>
+From: "flandweber" <flandweber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixpkgs.dockerTools: missing /tmp
-Date: Wed, 30 Oct 2024 09:27:13 +0000
-Message-ID: <257172.c2446312915@nixpkgs.nixlore.dev>
-In-Reply-To: <257172@nixpkgs.nixlore.dev>
-References: <257172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [RFC] fetchFromGitHub: normalize the revision to be consistent with fetchgit when fetchzip is used
+Date: Wed, 30 Oct 2024 11:35:49 +0000
+Message-ID: <257099.c2446754481@nixpkgs.nixlore.dev>
+In-Reply-To: <257099@nixpkgs.nixlore.dev>
+References: <257099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257172#issuecomment-2446312915
-X-GitHub-Login: xsteadfastx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257099#issuecomment-2446754481
+X-GitHub-Login: flandweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Di, 29. Okt 02:35, Mirko Lenz wrote:
-> AFAIK `buildLayeredImage` uses `streamLayerredImage` internally (it even exposes `passthru.stream`), so that is quite strange... I don't have a clue as to why that happens, sorry!
-> 
-> I personally use the following snippet and it works for both ways of constructing an image, maybe it is helpful for you too:
-> 
-> ```nix
-> dockerTools.buildLayeredImage {
->   contents = [...];
->   extraCommands = ''
->     mkdir -m 1777 tmp
->   '';
-> }
-> ```
-
-thanks for your help. im trying this out. im a beginner so any help is
-really great. thanks :)
+I don't feel strongly on this, but my intuition is that it's bad enough that commit hashes and references are passed as the same argument. I don't think this should be made less explicit.
+Though of course you are right to push for consistency in behavior.
