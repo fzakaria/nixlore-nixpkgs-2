@@ -1,15 +1,15 @@
-From: "keysmashes" <keysmashes@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: discord: krisp module doesn't load
-Date: Thu, 10 Oct 2024 18:55:38 +0000
-Message-ID: <195512.c2405826500@nixpkgs.nixlore.dev>
-In-Reply-To: <195512@nixpkgs.nixlore.dev>
-References: <195512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vikunja-desktop: init at 0.24.6
+Date: Thu, 31 Oct 2024 12:29:03 +0000
+Message-ID: <195231.c2449730671@nixpkgs.nixlore.dev>
+In-Reply-To: <195231@nixpkgs.nixlore.dev>
+References: <195231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195512#issuecomment-2405826500
-X-GitHub-Login: keysmashes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195231#issuecomment-2449730671
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-broke again with v0.0.70, now fixed: https://github.com/sersorrel/sys/commit/7806b21ce74ef7953c3d38edb0116cc9d0851302
+I would love to see progress on this, but I have little to no clue about the problem.
