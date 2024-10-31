@@ -1,16 +1,15 @@
-From: "flandweber" <flandweber@users.noreply.github.com>
+From: "JeffLabonte" <JeffLabonte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [RFC] fetchFromGitHub: normalize the revision to be consistent with fetchgit when fetchzip is used
-Date: Wed, 30 Oct 2024 11:35:49 +0000
-Message-ID: <257099.c2446754481@nixpkgs.nixlore.dev>
-In-Reply-To: <257099@nixpkgs.nixlore.dev>
-References: <257099@nixpkgs.nixlore.dev>
+Subject: Re: Package request: mojo
+Date: Thu, 31 Oct 2024 14:38:05 +0000
+Message-ID: <257274.c2450052422@nixpkgs.nixlore.dev>
+In-Reply-To: <257274@nixpkgs.nixlore.dev>
+References: <257274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257099#issuecomment-2446754481
-X-GitHub-Login: flandweber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257274#issuecomment-2450052422
+X-GitHub-Login: JeffLabonte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't feel strongly on this, but my intuition is that it's bad enough that commit hashes and references are passed as the same argument. I don't think this should be made less explicit.
-Though of course you are right to push for consistency in behavior.
+The licence of Mojo is now Apache 2.
