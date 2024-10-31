@@ -1,19 +1,15 @@
-From: "MartinRamm" <MartinRamm@users.noreply.github.com>
+From: "tymscar" <tymscar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_doesn=E2=80=99t_boot:_symbol_grub=5Fis=5Fshim=5Flock?= =?utf-8?q?=5Fenabled_not_found?=
-Date: Tue, 29 Oct 2024 19:34:33 +0000
-Message-ID: <243026.c2445168017@nixpkgs.nixlore.dev>
-In-Reply-To: <243026@nixpkgs.nixlore.dev>
-References: <243026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains: add support for plugins on darwin
+Date: Thu, 31 Oct 2024 10:51:09 +0000
+Message-ID: <242562.c2449565075@nixpkgs.nixlore.dev>
+In-Reply-To: <242562@nixpkgs.nixlore.dev>
+References: <242562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243026#issuecomment-2445168017
-X-GitHub-Login: MartinRamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242562#issuecomment-2449565075
+X-GitHub-Login: tymscar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ran into this problem when upgrading from 23.05 to 24.05 on a Thinkpad P14S Gen 2.
-
-Solved by booting from a live disk and following the instructions of [re-ynd's comment](https://github.com/NixOS/nixpkgs/issues/243026#issuecomment-1666838456). I tried skipping step 2 (emptying `/boot`), but it turns out this is required.
-
-I struggled with the correct mount commands and correct parameters to `nixos-enter`, this worked for me: https://gist.github.com/MartinRamm/bb5e60885bb7f0bfc2ce07d1c527fba9
+If there any update on this? Seems to still be broken on darwin
