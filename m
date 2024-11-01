@@ -1,16 +1,15 @@
-From: "spector700" <spector700@users.noreply.github.com>
+From: "CodePidgy" <CodePidgy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Refactor platformio fix ide
-Date: Fri, 01 Nov 2024 20:58:01 +0000
-Message-ID: <237313.c2452580934@nixpkgs.nixlore.dev>
+Date: Fri, 01 Nov 2024 21:39:30 +0000
+Message-ID: <237313.c2452627580@nixpkgs.nixlore.dev>
 In-Reply-To: <237313@nixpkgs.nixlore.dev>
 References: <237313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237313#issuecomment-2452580934
-X-GitHub-Login: spector700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237313#issuecomment-2452627580
+X-GitHub-Login: CodePidgy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ppenguin I can not get the example shell to work, is there a way to do this?
-Also, I'm trying to use the Arduino framework for the esp32, but it can never find Arduino.h. I don't know if this issue is related.
+I also could never get it to work, but that could very well be due to my inexperience with Nix. I never asked as I was too nervous and StackOverflow has ruined my confidence in stuff like this. I also never really wanted to use it in a shell, but rather have it so that when I rebuild it simply installs this PR instead of pulling the current version, this is really important to me but I don't understand Nix enough to have implemented it after reading through the documentation on how to implement it like this. My current Nix config is public on my profile if curious
