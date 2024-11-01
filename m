@@ -1,15 +1,15 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] GH Action: merge staging(-next) periodically
-Date: Thu, 31 Oct 2024 00:17:29 +0000
-Message-ID: <105153.c2448721057@nixpkgs.nixlore.dev>
+Date: Fri, 01 Nov 2024 00:16:32 +0000
+Message-ID: <105153.c2451055210@nixpkgs.nixlore.dev>
 In-Reply-To: <105153@nixpkgs.nixlore.dev>
 References: <105153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105153#issuecomment-2448721057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105153#issuecomment-2451055210
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Periodic merge from `staging-next-24.05` into `staging-24.05` has [failed](https://github.com/NixOS/nixpkgs/actions/runs/11603715946).
+Periodic merge from `staging-next` into `staging` has [failed](https://github.com/NixOS/nixpkgs/actions/runs/11621866840).
