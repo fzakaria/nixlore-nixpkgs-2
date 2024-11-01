@@ -1,34 +1,19 @@
-From: "poliorcetics" <poliorcetics@users.noreply.github.com>
+From: "Mikilio" <Mikilio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: coreutils not on scope at install-grub.pl
-Date: Thu, 31 Oct 2024 13:43:38 +0000
-Message-ID: <241356.c2449877153@nixpkgs.nixlore.dev>
+Date: Fri, 01 Nov 2024 21:41:20 +0000
+Message-ID: <241356.c2452629476@nixpkgs.nixlore.dev>
 In-Reply-To: <241356@nixpkgs.nixlore.dev>
 References: <241356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241356#issuecomment-2449877153
-X-GitHub-Login: poliorcetics
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241356#issuecomment-2452629476
+X-GitHub-Login: Mikilio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm having the same issue with `mount` and not `rmdir`: there was previously an issue for it there: https://github.com/NixOS/nixpkgs/issues/220211, and it seems I am encountering it again
+I feel like there is not much interest to fix this installation method as for most people it's easier to install using from a bootable installer instead. I don't think this issue will gain that much attention any time soon, and the best thing to do is probably to ensure that this issue is discoverable, that it's installation method is not well-supported, and that the workaround to this gets highlighted.
 
-I tried writing a patch for it (adding an `echo "POLIORCETICS: going to call 'mount'` inside the call to `nixos-enter`)
-```nix
-    overlays = [
-      (final: super: {
-        nixos-install-tools = super.nixos-install-tools.overrideAttrs (prev: {
-          patches = (prev.patches or [ ]) ++ [ ./nixos-install.patch ];
-        });
-      })
-    ];
-```
+Instead of trying to fix this, I probably still recommend using a NixOS installer image.
 
-but that didn't pick up the patch
-
-The error I'm getting looks like this:
-```installing the boot loader...
-setting up /etc...
-/nix/var/nix/profiles/system/sw/bin/bash: line 7: mount: command not found
-/nix/var/nix/profiles/system/sw/bin/bash: line 8: mount: command not found```
+I would welcome any ideas on how to achieve the above.
