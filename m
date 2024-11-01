@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "TeofilC" <TeofilC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ifcfg: init at 0.23
-Date: Tue, 29 Oct 2024 08:18:01 +0000
-Message-ID: <164515.closed.1730189881@nixpkgs.nixlore.dev>
-In-Reply-To: <164515@nixpkgs.nixlore.dev>
-References: <164515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] services.prometheus.exporters.gitlab-ci-pipelines: init module
+Date: Fri, 01 Nov 2024 16:15:56 +0000
+Message-ID: <164284.closed.1730477756@nixpkgs.nixlore.dev>
+In-Reply-To: <164284@nixpkgs.nixlore.dev>
+References: <164284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164515
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164284
+X-GitHub-Login: TeofilC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
