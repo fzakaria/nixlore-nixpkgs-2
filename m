@@ -1,13 +1,13 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "tennox" <tennox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] task-keeper: init at 0.12.2
-Date: Thu, 24 Oct 2024 20:24:08 +0000
-Message-ID: <236516.rc1815653770@nixpkgs.nixlore.dev>
+Date: Fri, 01 Nov 2024 17:18:55 +0000
+Message-ID: <236516.rc1826091996@nixpkgs.nixlore.dev>
 In-Reply-To: <236516.rc1814456486@nixpkgs.nixlore.dev>
 References: <236516@nixpkgs.nixlore.dev> <236516.rc1814456486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236516#discussion_r1815653770
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236516#discussion_r1826091996
+X-GitHub-Login: tennox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +  cargoLock = {
 > +    lockFile = "${src}/Cargo.lock";
 
-I think it's because `lockFile` can't be evaluated without downloading the source. This sort of trickery isn't allowed in nixpkgs. See https://github.com/NixOS/nixpkgs/tree/master/pkgs#import-from-derivation
+Alright, thanks for the explanation - I've [committed](https://github.com/NixOS/nixpkgs/pull/236516/commits/aef94e6b6b8cc62510cbaa9445b16850c9c9d051) to nixpkgs & set `lockFile = "${./.}/Cargo.lock";`.
+This works for me now:
+`nix-build --option allow-import-from-derivation false -A task-keeper`
+
+I've also updated to most recent version & bumped my PR to the upstream repo to commit Cargo.lock to there.
