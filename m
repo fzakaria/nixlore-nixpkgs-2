@@ -1,15 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: collectd cannot be installed on non x86_64-linux because of xen
-Date: Tue, 27 Aug 2024 16:04:55 +0000
-Message-ID: <148961.closed.1724774695@nixpkgs.nixlore.dev>
-In-Reply-To: <148961@nixpkgs.nixlore.dev>
-References: <148961@nixpkgs.nixlore.dev>
+Subject: Re: Invalid syntax in the tt-rss module definition
+Date: Sat, 02 Nov 2024 16:40:21 +0000
+Message-ID: <148694.c2453043362@nixpkgs.nixlore.dev>
+In-Reply-To: <148694@nixpkgs.nixlore.dev>
+References: <148694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148961
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148694#issuecomment-2453043362
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This was fixed in #148696, thank you.
