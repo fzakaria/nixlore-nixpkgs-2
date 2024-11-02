@@ -1,15 +1,20 @@
-From: "sofiedotcafe" <sofiedotcafe@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: COSMIC Desktop Environment
-Date: Wed, 23 Oct 2024 13:31:42 +0000
-Message-ID: <259641.c2432195880@nixpkgs.nixlore.dev>
-In-Reply-To: <259641@nixpkgs.nixlore.dev>
-References: <259641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sparrow-wifi: init at 0-unstable-2024-07-25
+Date: Sat, 02 Nov 2024 13:54:52 +0000
+Message-ID: <259584.rc1826573456@nixpkgs.nixlore.dev>
+In-Reply-To: <259584.patch.0678e168f451@nixpkgs.nixlore.dev>
+References: <259584@nixpkgs.nixlore.dev> <259584.patch.0678e168f451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259641#issuecomment-2432195880
-X-GitHub-Login: sofiedotcafe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259584#discussion_r1826573456
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nyabinary Hey, we made a new pull request for `cosmic-player` due to some fork whoopsies at my end. Could you update the description to change the PR to #350710?
+> diff --git a/pkgs/by-name/sp/sparrow-wifi/package.nix b/pkgs/by-name/sp/sparrow-wifi/package.nix
+> @@ -0,0 +1,151 @@
+> +{ lib
+> +, python3
+
+Please reformat with the new formatter.
