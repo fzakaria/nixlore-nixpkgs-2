@@ -1,15 +1,36 @@
-From: "CodePidgy" <CodePidgy@users.noreply.github.com>
+From: "ppenguin" <ppenguin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Refactor platformio fix ide
-Date: Fri, 01 Nov 2024 21:39:30 +0000
-Message-ID: <237313.c2452627580@nixpkgs.nixlore.dev>
+Date: Sat, 02 Nov 2024 17:23:23 +0000
+Message-ID: <237313.c2453054408@nixpkgs.nixlore.dev>
 In-Reply-To: <237313@nixpkgs.nixlore.dev>
 References: <237313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237313#issuecomment-2452627580
-X-GitHub-Login: CodePidgy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237313#issuecomment-2453054408
+X-GitHub-Login: ppenguin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also could never get it to work, but that could very well be due to my inexperience with Nix. I never asked as I was too nervous and StackOverflow has ruined my confidence in stuff like this. I also never really wanted to use it in a shell, but rather have it so that when I rebuild it simply installs this PR instead of pulling the current version, this is really important to me but I don't understand Nix enough to have implemented it after reading through the documentation on how to implement it like this. My current Nix config is public on my profile if curious
+@spector700 @CodePidgy 
+
+I made a quick&dirty fix in my env flake: https://github.com/ppenguin/nixenvs/blob/main/dev/devshell-pio-arduino-fhs.nix
+
+I'm short on time to do it well, also I haven't really tested it, but `avrdude` and `pio` run in the shell and `code` starts the `pio` plugin.
+
+Run int like so:
+`.envrc`
+```sh
+#!/usr/bin/env bash
+
+PRJROOT="$(git rev-parse --show-toplevel)"
+FLAKE=github:ppenguin/nixenvs
+
+# avoid a "load loop" of direnv when the new fhs env is entered
+# https://github.com/direnv/direnv/issues/992
+if [ -z "$IN_NIX_SHELL" ]; then
+	use flake $FLAKE\#pio-arduino-fhs
+fi
+
+export PRJROOT
+```
