@@ -1,15 +1,15 @@
-From: "ilylily" <ilylily@users.noreply.github.com>
+From: "zimward" <zimward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Tracking] ROCm packages
-Date: Sat, 26 Oct 2024 20:42:06 +0000
-Message-ID: <197885.c2439730654@nixpkgs.nixlore.dev>
-In-Reply-To: <197885@nixpkgs.nixlore.dev>
-References: <197885@nixpkgs.nixlore.dev>
+Subject: Re: Portmod does not build mods for Fallout: New Vegas.
+Date: Sat, 02 Nov 2024 03:20:17 +0000
+Message-ID: <197624.c2452829191@nixpkgs.nixlore.dev>
+In-Reply-To: <197624@nixpkgs.nixlore.dev>
+References: <197624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197885#issuecomment-2439730654
-X-GitHub-Login: ilylily
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197624#issuecomment-2452829191
+X-GitHub-Login: zimward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@DerDennisOP @AngryLoki i think you'll actually also need ROCm/rocMLIR#1542 (closes ROCm/rocMLIR#1500). similar patch in a nearby file
+Is this still relevant? If so #353324 should definitely contain the patches mentioned above.
