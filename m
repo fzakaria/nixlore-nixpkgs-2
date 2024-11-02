@@ -1,27 +1,27 @@
 From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] r128gain: 1.0.3 -> 1.0.7
-Date: Sat, 02 Nov 2024 15:18:31 +0000
-Message-ID: <239196.c2453020966@nixpkgs.nixlore.dev>
-In-Reply-To: <239196@nixpkgs.nixlore.dev>
-References: <239196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] OpenVPN: allow passing credentials with file
+Date: Sat, 02 Nov 2024 15:19:20 +0000
+Message-ID: <239268.rc1826587029@nixpkgs.nixlore.dev>
+In-Reply-To: <239268.patch.3fcece8b72ea@nixpkgs.nixlore.dev>
+References: <239268@nixpkgs.nixlore.dev> <239268.patch.3fcece8b72ea@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239196#issuecomment-2453020966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239268#discussion_r1826587029
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/networking/openvpn.nix b/nixos/modules/services/networking/openvpn.nix
+> @@ -39,20 +39,30 @@ let
+> [...]
+> +      authUserPassUnsafeOption = optionalString (cfg.authUserPass != null) "auth-user-pass ${pkgs.writeText "openvpn-credentials-${name}" ''
+> +            ${cfg.authUserPass.username}
+> +            ${cfg.authUserPass.password}
+> +      ''}";
+> +
+> +      authUserPassFileOption = optionalString (cfg.authUserPassFile != null) "auth-user-pass ${cfg.authUserPassFile}";
+> +
+> +      authUserPassOption = if (authUserPassFileOption != "") then authUserPassFileOption else authUserPassUnsafeOption;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 239196`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- r128gain
-- r128gain.dist
+If you add an assertion that only one of these options can be set (i.e. `cfg.authUserPass -> !cfg.authUserPassFile && cfg.authUserPassFile -> !cfg.authUserPass`) you could just add both `authUserPassUnsafeOption` and `authUserPassFileOption` to the result, as at least one of them will always be an empty string
