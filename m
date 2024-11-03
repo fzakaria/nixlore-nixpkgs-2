@@ -1,15 +1,15 @@
-From: "Raymond-Reddingtonjr" <Raymond-Reddingtonjr@users.noreply.github.com>
+From: "tyriis" <tyriis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: NetworkMiner
-Date: Sun, 27 Oct 2024 11:30:08 +0000
-Message-ID: <233414.c2439976119@nixpkgs.nixlore.dev>
-In-Reply-To: <233414@nixpkgs.nixlore.dev>
-References: <233414@nixpkgs.nixlore.dev>
+Subject: Re: Package request: tabby
+Date: Sun, 03 Nov 2024 11:57:02 +0000
+Message-ID: <233509.c2453400149@nixpkgs.nixlore.dev>
+In-Reply-To: <233509@nixpkgs.nixlore.dev>
+References: <233509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233414#issuecomment-2439976119
-X-GitHub-Login: Raymond-Reddingtonjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233509#issuecomment-2453400149
+X-GitHub-Login: tyriis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there a docker image made for network miner?
+@Th1nkK1D thank you for taking your time and digging into it, sad to see that it is not possible yet :/
