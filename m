@@ -1,27 +1,33 @@
-From: "shivaraj-bh" <shivaraj-bh@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Postgrest Service
-Date: Mon, 21 Oct 2024 05:06:17 +0000
-Message-ID: <191201.rc1808108445@nixpkgs.nixlore.dev>
-In-Reply-To: <191201.rc1089526049@nixpkgs.nixlore.dev>
-References: <191201@nixpkgs.nixlore.dev> <191201.rc1089526049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.consul2: init at 0.1.5
+Date: Sun, 03 Nov 2024 11:41:45 +0000
+Message-ID: <191068.rc1826962835@nixpkgs.nixlore.dev>
+In-Reply-To: <191068.patch.96480216ec4c@nixpkgs.nixlore.dev>
+References: <191068@nixpkgs.nixlore.dev> <191068.patch.96480216ec4c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191201#discussion_r1808108445
-X-GitHub-Login: shivaraj-bh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191068#discussion_r1826962835
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/postgrest.nix b/nixos/modules/services/networking/postgrest.nix
-> @@ -0,0 +1,114 @@
+> diff --git a/pkgs/development/python-modules/consul2/default.nix b/pkgs/development/python-modules/consul2/default.nix
+> @@ -0,0 +1,32 @@
 > [...]
-> +in {
-> +  options.services.postgrest = {
-> +    enable = lib.mkEnableOption (mdDoc "postgrest");
+> +  # Some tests require Consul binaries.
+> +  doCheck = false;
 > +
-> +    dbURI = mkOption {
-> +      type = types.nullOr types.str;
-> +      default = null;
-> +      example = "postgres://username:password@localhost:5432/books";
+> +  meta = with lib; {
+> +    description = "Extended Python client for Consul";
+> +    homepage = "https://github.com/poppyred/python-consul2";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ jakubgs ];
 
-It is possible, the socket dir path must be `%2F` separated instead of `/`. I recently did this in https://github.com/juspay/todo-app/blob/76b5a56c7811b79ff6556be1c8cd79b62f12432b/nix/services/postgrest.nix#L21-L24
+```suggestion
+  meta = {
+    description = "Extended Python client for Consul";
+    homepage = "https://github.com/poppyred/python-consul2";
+    license = lib.licenses.mit;
+    maintainers = with lib.maintainers; [ jakubgs ];
+```
