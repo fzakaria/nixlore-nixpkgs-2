@@ -1,30 +1,38 @@
-From: "AndrewKvalheim" <AndrewKvalheim@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `Audacity` playback cursor doesn't get updated when running under Wayland
-Date: Thu, 31 Oct 2024 18:06:42 +0000
-Message-ID: <238910.c2450518026@nixpkgs.nixlore.dev>
-In-Reply-To: <238910@nixpkgs.nixlore.dev>
-References: <238910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ttaenc: init at 3.4.1
+Date: Sun, 03 Nov 2024 12:25:52 +0000
+Message-ID: <238757.rc1826970837@nixpkgs.nixlore.dev>
+In-Reply-To: <238757.patch.c609f1e37134@nixpkgs.nixlore.dev>
+References: <238757@nixpkgs.nixlore.dev> <238757.patch.c609f1e37134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238910#issuecomment-2450518026
-X-GitHub-Login: AndrewKvalheim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238757#discussion_r1826970837
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can add something like these—
+> diff --git a/pkgs/by-name/tt/ttaenc/package.nix b/pkgs/by-name/tt/ttaenc/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +    homepage = "https://sourceforge.net/projects/tta/";
+> +    license = with licenses; [
+> +      gpl3Only
+> +      lgpl3Only
+> +    ];
+> +    platforms = platforms.all;
+> +    mainProgram = "ttaenc";
+> +    maintainers = with maintainers; [ natsukagami ];
 
-https://github.com/NixOS/nixpkgs/blob/e99719836d6a3aff0cf4b601339427e2cd91404c/pkgs/by-name/gm/gmrun/package.nix#L29-L32
-
-https://github.com/NixOS/nixpkgs/blob/e99719836d6a3aff0cf4b601339427e2cd91404c/pkgs/applications/graphics/viewnior/default.nix#L49-L53
-
-—with an override:
-
-```nix
-# Work around NixOS/nixpkgs#238910
-audacity = pkgs.audacity.overrideAttrs (a: {
-  preFixup = a.preFixup or "" + ''
-    gappsWrapperArgs+=(--set-default GDK_BACKEND x11)
-  '';
-});
+```suggestion
+  meta = {
+    description = "Lossless compressor for multichannel 8, 16 and 24 bits audio data, with the ability of password data protection";
+    homepage = "https://sourceforge.net/projects/tta/";
+    license = with lib.licenses; [
+      gpl3Only
+      lgpl3Only
+    ];
+    platforms = lib.platforms.all;
+    mainProgram = "ttaenc";
+    maintainers = with lib.maintainers; [ natsukagami ];
 ```
