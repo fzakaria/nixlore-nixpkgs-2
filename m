@@ -1,32 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moonfire-nvr: init at 0.7.6
-Date: Wed, 30 Oct 2024 22:29:04 +0000
-Message-ID: <243261.rc1823527702@nixpkgs.nixlore.dev>
-In-Reply-To: <243261.rc1434611593@nixpkgs.nixlore.dev>
-References: <243261@nixpkgs.nixlore.dev> <243261.rc1434611593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dragonflydb: 0.1.0 -> 1.6.1; fix build
+Date: Sun, 03 Nov 2024 20:04:48 +0000
+Message-ID: <243300.c2453560261@nixpkgs.nixlore.dev>
+In-Reply-To: <243300@nixpkgs.nixlore.dev>
+References: <243300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243261#discussion_r1823527702
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243300#issuecomment-2453560261
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/moonfire-nvr/default.nix b/pkgs/misc/moonfire-nvr/default.nix
-> @@ -0,0 +1,81 @@
-> [...]
-> +  buildInputs = [
-> +    ncurses
-> +    sqlite
-> +  ];
-> +
-> +  postInstall = ''
-> +    mkdir -p $out/lib/ui
-> +    ln -s ${ui} $out/lib/ui
-
-I suspect it should be:
-
-```sh
-    mkdir -p $out/lib
-    ln -s ${ui} $out/lib/ui
-```
+@batonac you can always try to build on top of this PR. If you manage to get it working, you can open another PR here.
