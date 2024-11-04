@@ -1,15 +1,16 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.locust: init at 2.14.1
-Date: Sat, 02 Nov 2024 18:12:56 +0000
-Message-ID: <199746.closed.1730571176@nixpkgs.nixlore.dev>
-In-Reply-To: <199746@nixpkgs.nixlore.dev>
-References: <199746@nixpkgs.nixlore.dev>
+Subject: Re: Remove log4j 1.x
+Date: Mon, 04 Nov 2024 00:29:29 +0000
+Message-ID: <199936.c2453646832@nixpkgs.nixlore.dev>
+In-Reply-To: <199936@nixpkgs.nixlore.dev>
+References: <199936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199746
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199936#issuecomment-2453646832
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I can only find one usage of log4j v1 in Nixpkgs:
+https://github.com/NixOS/nixpkgs/blob/b90f2b68c376117634e41be866624d87cadeacc2/pkgs/by-name/mu/mucommander/deps.json#L1088-L1091
