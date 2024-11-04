@@ -1,15 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calligra: 3.2.1 -> 3.2.1-unstable-2023-05-28
-Date: Fri, 27 Sep 2024 20:17:25 +0000
-Message-ID: <234745.closed.1727468245@nixpkgs.nixlore.dev>
-In-Reply-To: <234745@nixpkgs.nixlore.dev>
-References: <234745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib.extendMkDerivation: init
+Date: Mon, 04 Nov 2024 12:56:39 +0000
+Message-ID: <234651.c2454648519@nixpkgs.nixlore.dev>
+In-Reply-To: <234651@nixpkgs.nixlore.dev>
+References: <234651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234745
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234651#issuecomment-2454648519
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Should probably target this for 25.05 (there a merge conflict anyways)
