@@ -1,15 +1,21 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellPackages not deterministic
-Date: Wed, 25 Sep 2024 22:22:09 +0000
-Message-ID: <151347.c2375370776@nixpkgs.nixlore.dev>
-In-Reply-To: <151347@nixpkgs.nixlore.dev>
-References: <151347@nixpkgs.nixlore.dev>
+Subject: Re: Standardize "Mavenization" for all Gradle Builds
+Date: Mon, 04 Nov 2024 00:25:05 +0000
+Message-ID: <151524.c2453643625@nixpkgs.nixlore.dev>
+In-Reply-To: <151524@nixpkgs.nixlore.dev>
+References: <151524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151347#issuecomment-2375370776
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151524#issuecomment-2453643625
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-9.12 will be closer or have determinism with a special flag: <https://gitlab.haskell.org/ghc/ghc/-/issues/12935#note_583525>. Going to be interesting how viable it's going to be to enable it globally.
+> "Mavenizing" a Gradle cache
+
+What does this entail?
+
+> When you search for ["mavenize" (6 hits)](https://github.com/NixOS/nixpkgs/search?q=mavenize) or ["mavenizes" (8 hits)](https://github.com/NixOS/nixpkgs/search?q=mavenizes) in Nixpkgs you'll find duplicated code.
+
+I can no longer find any hits for these queries.
