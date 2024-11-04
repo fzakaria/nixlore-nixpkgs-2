@@ -1,15 +1,16 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "xronin01" <xronin01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CertificateError: hostname 'translate.google.com' doesn't match either of '*.safezone.mcafee.com', 'safezone.mcafee.com'
-Date: Sun, 20 Oct 2024 10:14:30 +0000
-Message-ID: <213412.closed.1729419270@nixpkgs.nixlore.dev>
-In-Reply-To: <213412@nixpkgs.nixlore.dev>
-References: <213412@nixpkgs.nixlore.dev>
+Subject: Re: Package request: xdg-desktop-portal-termfilechooser
+Date: Mon, 04 Nov 2024 23:48:09 +0000
+Message-ID: <213438.c2455934641@nixpkgs.nixlore.dev>
+In-Reply-To: <213438@nixpkgs.nixlore.dev>
+References: <213438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213412
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213438#issuecomment-2455934641
+X-GitHub-Login: xronin01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+an updated fork here
+https://github.com/boydaihungst/xdg-desktop-portal-termfilechooser
