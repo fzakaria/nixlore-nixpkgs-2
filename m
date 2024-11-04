@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_swt:_4.5=E2=86=92_4.33?=
-Date: Sun, 20 Oct 2024 17:02:34 +0000
-Message-ID: <219771.closed.1729443754@nixpkgs.nixlore.dev>
-In-Reply-To: <219771@nixpkgs.nixlore.dev>
-References: <219771@nixpkgs.nixlore.dev>
+Subject: Re: Segmentation fault running Android emulator provided by androidenv.composeAndroidPackages
+Date: Mon, 04 Nov 2024 23:21:00 +0000
+Message-ID: <219745.c2455899580@nixpkgs.nixlore.dev>
+In-Reply-To: <219745@nixpkgs.nixlore.dev>
+References: <219745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219771
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219745#issuecomment-2455899580
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/how-to-extend-environment-variables-in-modules/55492/9
