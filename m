@@ -1,15 +1,29 @@
-From: "devurandom" <devurandom@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd initrd decryption prompt times out after 90 seconds
-Date: Fri, 18 Oct 2024 08:33:22 +0000
-Message-ID: <250003.c2421831117@nixpkgs.nixlore.dev>
-In-Reply-To: <250003@nixpkgs.nixlore.dev>
-References: <250003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conan_1: init at 1.63.0
+Date: Tue, 05 Nov 2024 14:46:48 +0000
+Message-ID: <250020.rc1829486561@nixpkgs.nixlore.dev>
+In-Reply-To: <250020.patch.d9927855d84c@nixpkgs.nixlore.dev>
+References: <250020@nixpkgs.nixlore.dev> <250020.patch.d9927855d84c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250003#issuecomment-2421831117
-X-GitHub-Login: devurandom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250020#discussion_r1829486561
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had read https://github.com/NixOS/nixpkgs/issues/344920#issuecomment-2380315041 and indeed meant "disable the timeouts altogether by default" when I wrote "this".  Thanks!
+> diff --git a/pkgs/by-name/co/conan_1/package.nix b/pkgs/by-name/co/conan_1/package.nix
+> @@ -0,0 +1,194 @@
+> [...]
+> +    pyjwt
+> +    pyyaml
+> +    semver
+> +    requests
+> +    six
+> +    tqdm
+> +    urllib3
+> +  ] ++ lib.optionals stdenv.isDarwin [
+
+```suggestion
+  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
+```
