@@ -1,17 +1,17 @@
-From: "PointerDilemma" <PointerDilemma@users.noreply.github.com>
+From: "NovaViper" <NovaViper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/howdy: init
-Date: Sun, 03 Nov 2024 20:50:27 +0000
-Message-ID: <216245.c2453572845@nixpkgs.nixlore.dev>
+Date: Tue, 05 Nov 2024 14:52:42 +0000
+Message-ID: <216245.c2457385221@nixpkgs.nixlore.dev>
 In-Reply-To: <216245@nixpkgs.nixlore.dev>
 References: <216245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216245#issuecomment-2453572845
-X-GitHub-Login: PointerDilemma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216245#issuecomment-2457385221
+X-GitHub-Login: NovaViper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fufexan sorry, forgot to update the the patch in the issue.
-use this one. tested it. 
-[patch.txt](https://github.com/user-attachments/files/17612022/patch.txt)
+Hey I just got Howdy back on my system again and now im noticing the IR sensor no longer blinks 😭 
+
+Also I notice when it tries to search for my configs, it says `etc/linux-enable-ir-emitter/pci-0000:00:14.0-usb-0:6:1.2-video-index0.ini` instead of `/etc/linux-enable-ir-emitter/pci-0000:00:14.0-usb-0:6:1.2-video-index0.ini`
