@@ -1,27 +1,15 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] freefem: init at unstable-2023-02-27
-Date: Tue, 05 Nov 2024 15:02:24 +0000
-Message-ID: <214155.rc1829514631@nixpkgs.nixlore.dev>
-In-Reply-To: <214155.patch.f8c7fb46d699@nixpkgs.nixlore.dev>
-References: <214155@nixpkgs.nixlore.dev> <214155.patch.f8c7fb46d699@nixpkgs.nixlore.dev>
+Date: Tue, 05 Nov 2024 15:02:27 +0000
+Message-ID: <214155.r2415896548@nixpkgs.nixlore.dev>
+In-Reply-To: <214155@nixpkgs.nixlore.dev>
+References: <214155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214155#discussion_r1829514631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214155#pullrequestreview-2415896548
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/physics/freefem/3rdparty.nix b/pkgs/applications/science/physics/freefem/3rdparty.nix
-> @@ -0,0 +1,227 @@
-> [...]
-> +    {
-> +        name = "tetgen1.5.1-beta1.tar.gz";
-> +        url = "http://www.tetgen.org/1.5/src/tetgen1.5.1-beta1.tar.gz";
-> +        sha256 = "0wdnsmagrjv3pcw15z898zg4i9wk2z0x9cpvjlcgpry469s8cdjs";
-> +    }
-> +    {
-> +        name = "mmg.zip";
-> +        url = "https://github.com/prj-/mmg/archive/1e26c551fdb969b38da46389bb0d95a35eb70d9d.zip";
-
-This download is no longer available.
+Changes requested.
