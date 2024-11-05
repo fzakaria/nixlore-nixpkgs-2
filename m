@@ -1,36 +1,30 @@
-From: "ppenguin" <ppenguin@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Refactor platformio fix ide
-Date: Sat, 02 Nov 2024 17:23:23 +0000
-Message-ID: <237313.c2453054408@nixpkgs.nixlore.dev>
-In-Reply-To: <237313@nixpkgs.nixlore.dev>
-References: <237313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oregano: init at 0.84.43
+Date: Tue, 05 Nov 2024 15:00:04 +0000
+Message-ID: <237470.rc1829510700@nixpkgs.nixlore.dev>
+In-Reply-To: <237470.r2415889828@nixpkgs.nixlore.dev>
+References: <237470@nixpkgs.nixlore.dev> <237470.r2415889828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237313#issuecomment-2453054408
-X-GitHub-Login: ppenguin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237470#discussion_r1829510700
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@spector700 @CodePidgy 
+> diff --git a/pkgs/applications/science/electronics/oregano/default.nix b/pkgs/applications/science/electronics/oregano/default.nix
+> @@ -0,0 +1,74 @@
+> [...]
+> +, intltool
+> +, libxml2
+> +, lib
+> +, makeWrapper
+> +, ngspice
+> +, perl
+> +, pkg-config
+> +, python3
 
-I made a quick&dirty fix in my env flake: https://github.com/ppenguin/nixenvs/blob/main/dev/devshell-pio-arduino-fhs.nix
-
-I'm short on time to do it well, also I haven't really tested it, but `avrdude` and `pio` run in the shell and `code` starts the `pio` plugin.
-
-Run int like so:
-`.envrc`
-```sh
-#!/usr/bin/env bash
-
-PRJROOT="$(git rev-parse --show-toplevel)"
-FLAKE=github:ppenguin/nixenvs
-
-# avoid a "load loop" of direnv when the new fhs env is entered
-# https://github.com/direnv/direnv/issues/992
-if [ -z "$IN_NIX_SHELL" ]; then
-	use flake $FLAKE\#pio-arduino-fhs
-fi
-
-export PRJROOT
+```suggestion
+, python310
 ```
+Doesn't work with later versions.
