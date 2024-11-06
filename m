@@ -1,15 +1,24 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: Wezterm (x86-64 darwin)
-Date: Mon, 04 Nov 2024 05:53:10 +0000
-Message-ID: <239384.c2453875047@nixpkgs.nixlore.dev>
-In-Reply-To: <239384@nixpkgs.nixlore.dev>
-References: <239384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] OpenVPN: allow passing credentials with file
+Date: Wed, 06 Nov 2024 00:18:22 +0000
+Message-ID: <239268.rc1830237589@nixpkgs.nixlore.dev>
+In-Reply-To: <239268.patch.3fcece8b72ea@nixpkgs.nixlore.dev>
+References: <239268@nixpkgs.nixlore.dev> <239268.patch.3fcece8b72ea@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239384#issuecomment-2453875047
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239268#discussion_r1830237589
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Never mind it’s stuck because of Transmission apparently and nobody noticed. Will try to fix. (Edit: Uh never mind I think `darwin-tested` doesn’t actually block the channel or something.)
+> diff --git a/nixos/modules/services/networking/openvpn.nix b/nixos/modules/services/networking/openvpn.nix
+> @@ -181,6 +191,12 @@ in
+>              '';
+>            };
+>  
+> +          authUserPassFile = mkOption {
+> +            default = null;
+> +            description = lib.mdDoc ''Specify a file path to use as `auth-user-pass ''${authUserPass}`. File will not be included in the nix store unless you specify it as a path `authUserFile = ./myauthfile`'';
+
+We don't use mdDoc anymore
