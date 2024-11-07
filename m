@@ -1,15 +1,15 @@
-From: "ItsOleks" <ItsOleks@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Packaging request: olympus
-Date: Thu, 07 Nov 2024 16:00:41 +0000
-Message-ID: <162887.c2462609413@nixpkgs.nixlore.dev>
+Date: Thu, 07 Nov 2024 16:19:17 +0000
+Message-ID: <162887.c2462655372@nixpkgs.nixlore.dev>
 In-Reply-To: <162887@nixpkgs.nixlore.dev>
 References: <162887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162887#issuecomment-2462609413
-X-GitHub-Login: ItsOleks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162887#issuecomment-2462655372
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey does angone have any progress on this?
+There is a linked PR, best to check in there
