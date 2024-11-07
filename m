@@ -1,15 +1,17 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Failed to realize renderer of type 'GskGLRenderer' for surface 'GdkWaylandToplevel' on non-NixOS systems
-Date: Tue, 29 Oct 2024 12:10:23 +0000
-Message-ID: <244459.c2444036161@nixpkgs.nixlore.dev>
-In-Reply-To: <244459@nixpkgs.nixlore.dev>
-References: <244459@nixpkgs.nixlore.dev>
+Subject: Re: Package request: nekoray
+Date: Thu, 07 Nov 2024 01:06:50 +0000
+Message-ID: <244451.c2461112661@nixpkgs.nixlore.dev>
+In-Reply-To: <244451@nixpkgs.nixlore.dev>
+References: <244451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244459#issuecomment-2444036161
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244451#issuecomment-2461112661
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you! Yeah, I was now trying to get on the beta. But it's tedious. 😊
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/help-setting-up-v2ray-no-outbound-connection/55626/1
