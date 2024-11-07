@@ -1,17 +1,28 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: nekoray
-Date: Thu, 07 Nov 2024 01:06:50 +0000
-Message-ID: <244451.c2461112661@nixpkgs.nixlore.dev>
-In-Reply-To: <244451@nixpkgs.nixlore.dev>
-References: <244451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] whisparr: init at 2.0.0.548 + nixos/whisparr: initial commit
+Date: Thu, 07 Nov 2024 16:37:21 +0000
+Message-ID: <244172.rc1833001396@nixpkgs.nixlore.dev>
+In-Reply-To: <244172.patch.d6d7fe94d446@nixpkgs.nixlore.dev>
+References: <244172@nixpkgs.nixlore.dev> <244172.patch.d6d7fe94d446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244451#issuecomment-2461112661
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244172#discussion_r1833001396
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/services/misc/whisparr.nix b/nixos/modules/services/misc/whisparr.nix
+> @@ -0,0 +1,81 @@
+> +{
+> +  config,
+> +  pkgs,
+> +  lib,
+> +  ...
+> +}:
+> +
+> +with lib;
 
-https://discourse.nixos.org/t/help-setting-up-v2ray-no-outbound-connection/55626/1
+```suggestion
+```
+Use specific inherit or add `lib.` below
