@@ -1,19 +1,17 @@
-From: "pwaller" <pwaller@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] llvmPackages_*.clang: bind linker on compiling clang
-Date: Fri, 08 Nov 2024 11:19:49 +0000
-Message-ID: <220595.c2464459432@nixpkgs.nixlore.dev>
+Date: Fri, 08 Nov 2024 14:01:53 +0000
+Message-ID: <220595.c2464841682@nixpkgs.nixlore.dev>
 In-Reply-To: <220595@nixpkgs.nixlore.dev>
 References: <220595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220595#issuecomment-2464459432
-X-GitHub-Login: pwaller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220595#issuecomment-2464841682
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gcc, unlike clang, is not a cross compiler by default. So it's already rebuilding if you need a different target. I don't see the sense of trying to make these have an equivalent implementation.
+Darwin should be a lot easier to handle since https://github.com/NixOS/nixpkgs/pull/346043 was merged, but I would also advocate for rejecting this PR. As part of that work, I made Darwin mostly build LLVM using the LLVM bootstrap. Once @emilazy’s and @paparodeo’s work to increase the minimum SDK and update Darwin to clang 19 lands, I plan to finish that work on the LLVM bootstrap. Darwin will build LLVM using LLVM bintools including the linker (LLD). Having to build clang again to use ld64 for the rest of the Darwin bootstrap doesn’t make sense.
 
-By "Avoiding clang rebuilds", I don't mean over time, I mean, between targets. So, if I want to cross compile to an exotic target in an exotic configuration, if you have things like this in the description of the clang build, it is necessary to rebuild clang before you even start. If you just have to rebuild a clang wrapper, it is instant. So the user experience for building for their exotic target is substantially better, and it means they can use an existing compiler build from cache.nixos.org.
-
-And it's not just the rebuild cost, but it's also the storage cost. If I'm building for multiple targets, I'd much rather have one clang build than many lying around.
+One change I would support (because it affects Darwin cross-compilation) is making clang try `<target-prefix>-ld` first before trying `ld` unprefixed, especially when `-target` is specified. That would allow https://github.com/NixOS/nixpkgs/commit/3e5acdacdd54b1c8d9c254d6cc722cef7b01aef8 to be reverted.
