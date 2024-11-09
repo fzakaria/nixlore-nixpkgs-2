@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clilol: init at 1.0.4
-Date: Thu, 07 Nov 2024 16:35:44 +0000
-Message-ID: <240994.r2421528284@nixpkgs.nixlore.dev>
-In-Reply-To: <240994@nixpkgs.nixlore.dev>
-References: <240994@nixpkgs.nixlore.dev>
+Subject: Re: Package request: joern
+Date: Sat, 09 Nov 2024 23:38:57 +0000
+Message-ID: <240700.c2466505117@nixpkgs.nixlore.dev>
+In-Reply-To: <240700@nixpkgs.nixlore.dev>
+References: <240700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240994#pullrequestreview-2421528284
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/240700#issuecomment-2466505117
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Ideally we'd build from source, but appears fine for now. SBT doesn't have any build helpers in Nixpkgs as far as I can tell.
