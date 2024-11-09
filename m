@@ -1,15 +1,15 @@
-From: "Septias" <Septias@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Module request: Nushell configuration
-Date: Wed, 23 Oct 2024 12:55:55 +0000
-Message-ID: <193880.c2432064588@nixpkgs.nixlore.dev>
-In-Reply-To: <193880@nixpkgs.nixlore.dev>
-References: <193880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] technic-launcher: init at 1.6.56
+Date: Sat, 09 Nov 2024 18:40:35 +0000
+Message-ID: <239652.c2466406589@nixpkgs.nixlore.dev>
+In-Reply-To: <239652@nixpkgs.nixlore.dev>
+References: <239652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193880#issuecomment-2432064588
-X-GitHub-Login: Septias
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239652#issuecomment-2466406589
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While this is not a nixos module you can find a quite extensive module for home manager: https://home-manager-options.extranix.com/?query=nushell&release=release-24.05
+I no longer use this software, and I don't think I could adequately maintain it. If anyone is interested, feel free to take this PR and update it to use the newest version of the software and latest best practices.
