@@ -1,15 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fm: init at unstable-2022-06-08
-Date: Wed, 02 Oct 2024 13:30:12 +0000
-Message-ID: <193730.closed.1727875812@nixpkgs.nixlore.dev>
-In-Reply-To: <193730@nixpkgs.nixlore.dev>
-References: <193730@nixpkgs.nixlore.dev>
+Subject: Re: ELAN Annotation Software
+Date: Sat, 09 Nov 2024 23:03:03 +0000
+Message-ID: <194016.c2466491245@nixpkgs.nixlore.dev>
+In-Reply-To: <194016@nixpkgs.nixlore.dev>
+References: <194016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193730
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194016#issuecomment-2466491245
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+If you're still interested in tackling this, we have a `maven.buildMavenPackage` which should make this fairly simple to package: https://nixos.org/manual/nixpkgs/unstable/#maven-buildmavenpackage
