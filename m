@@ -1,15 +1,15 @@
-From: "michaelwoelk" <michaelwoelk@users.noreply.github.com>
+From: "sivizius" <sivizius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: awsvpnclient
-Date: Mon, 21 Oct 2024 13:14:41 +0000
-Message-ID: <218244.c2426651203@nixpkgs.nixlore.dev>
-In-Reply-To: <218244@nixpkgs.nixlore.dev>
-References: <218244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] testkube: init at 1.10.40
+Date: Sun, 10 Nov 2024 04:51:15 +0000
+Message-ID: <218462.c2466584473@nixpkgs.nixlore.dev>
+In-Reply-To: <218462@nixpkgs.nixlore.dev>
+References: <218462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218244#issuecomment-2426651203
-X-GitHub-Login: michaelwoelk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218462#issuecomment-2466584473
+X-GitHub-Login: sivizius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I need to install ubuntu for this. Please integrate this into nixos soon!
+Obsolete by https://github.com/NixOS/nixpkgs/pull/353751
