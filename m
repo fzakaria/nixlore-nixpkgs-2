@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "zentag" <zentag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enabling `fprintd` prevents authentication with password in graphical applications
-Date: Thu, 31 Oct 2024 21:35:24 +0000
-Message-ID: <171136.c2450853863@nixpkgs.nixlore.dev>
-In-Reply-To: <171136@nixpkgs.nixlore.dev>
-References: <171136@nixpkgs.nixlore.dev>
+Subject: Re: Fusion 360 through wine
+Date: Sun, 10 Nov 2024 19:37:00 +0000
+Message-ID: <171182.c2466864805@nixpkgs.nixlore.dev>
+In-Reply-To: <171182@nixpkgs.nixlore.dev>
+References: <171182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171136#issuecomment-2450853863
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171182#issuecomment-2466864805
+X-GitHub-Login: zentag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/what-do-you-want-from-pam-security-pam-in-nixos/33265/18
+This issue is essential to my use of nixos. I'd rather switch operating systems if this issue isn't resolved.
