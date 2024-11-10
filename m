@@ -1,17 +1,15 @@
-From: "adrian-gierakowski" <adrian-gierakowski@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] pkgs.dockertools.buildLayeredImage: customisable layering strategy
-Date: Sun, 10 Nov 2024 08:49:16 +0000
-Message-ID: <122608.c2466644595@nixpkgs.nixlore.dev>
+Date: Sun, 10 Nov 2024 14:01:14 +0000
+Message-ID: <122608.c2466748135@nixpkgs.nixlore.dev>
 In-Reply-To: <122608@nixpkgs.nixlore.dev>
 References: <122608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122608#issuecomment-2466644595
-X-GitHub-Login: adrian-gierakowski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122608#issuecomment-2466748135
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @roberth!
-
-Would you be willing to nominate me, or support my self-nomination, to be added as docketTools maintainer and committer [here](https://github.com/NixOS/nixpkgs-committers/issues/50)? I’d be happy to iterate on this to make further improvements and eventually stabilise the interface. Thanks!
+I will, but if anyone would only look at the numbers, they may disagree. I can trust you because we've talked directly and you've shown professionalism etc, but that won't apply to others, so it's probably best to wait a bit. Until then, ping me so I can check a couple of things and merge for you. These won't necessarily be in-depth reviews, or very large diffs, so that's two reasons why it will be much much quicker, especially compared to this one.
