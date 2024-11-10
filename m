@@ -1,15 +1,25 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: deprecate toplevel {build,host,target}Platform
-Date: Mon, 21 Oct 2024 18:18:47 +0000
-Message-ID: <209816.c2427411300@nixpkgs.nixlore.dev>
-In-Reply-To: <209816@nixpkgs.nixlore.dev>
-References: <209816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xbar: init at 2.1.7-beta
+Date: Sun, 10 Nov 2024 19:33:36 +0000
+Message-ID: <209794.rc1835766503@nixpkgs.nixlore.dev>
+In-Reply-To: <209794.patch.c304abf7cf0e@nixpkgs.nixlore.dev>
+References: <209794@nixpkgs.nixlore.dev> <209794.patch.c304abf7cf0e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209816#issuecomment-2427411300
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209794#discussion_r1835766503
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The attrs in splice.nix weren't removed https://github.com/NixOS/nixpkgs/pull/350299
+> diff --git a/pkgs/by-name/xb/xbar/package.nix b/pkgs/by-name/xb/xbar/package.nix
+> @@ -0,0 +1,39 @@
+> +{
+> +  lib,
+> +  stdenvNoCC,
+> +  fetchurl,
+> +  undmg,
+> +  ...
+
+```suggestion
+```
