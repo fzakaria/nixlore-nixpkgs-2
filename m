@@ -1,23 +1,23 @@
-From: "johnjameswhitman" <johnjameswhitman@users.noreply.github.com>
+From: "priegger" <priegger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: FR: oci-containers.nix should fetch latest version of a container when :latest tag is selected
-Date: Mon, 11 Nov 2024 00:54:57 +0000
-Message-ID: <172765.c2467034524@nixpkgs.nixlore.dev>
+Date: Mon, 11 Nov 2024 09:45:22 +0000
+Message-ID: <172765.c2467683567@nixpkgs.nixlore.dev>
 In-Reply-To: <172765@nixpkgs.nixlore.dev>
 References: <172765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172765#issuecomment-2467034524
-X-GitHub-Login: johnjameswhitman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172765#issuecomment-2467683567
+X-GitHub-Login: priegger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm also wondering about `podman auto-update`. It seems like the timer and service are present (e.g. run `systemctl show podman-auto-update.timer`), but if I try to enable it I get an error:
+@johnjameswhitman : You can do this:
 
-```shell
-$ sudo systemctl enable podman-auto-update.timer
-
-Failed to enable unit: File /etc/systemd/system/timers.target.wants/podman-auto-update.timer: Read-only file system
+```
+systemd.timers.podman-auto-update.wantedBy = [ "multi-user.target" ];
 ```
 
-The error isn't too surprising if it's trying to link something in `/nix/store`. You could manually recreate the timer and service in your config, but I figure there should be a way to just enable units and timers that come with a package.
+You can also change  e.g. the timerConfig.OnCalendar that way. Not 100% though if this is correct. It might also need to be timers.target instead. The unit is available from the podman package and you can enable it using nixos options.
+
+Note: I never used it, since I run rootless podman containers and would need the podman-auto-update to run as the user, too. I never got that to work.
