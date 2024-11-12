@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 111: slic3r-1.3.0: 2 advisories [5.5]
-Date: Sat, 02 Nov 2024 18:48:26 +0000
-Message-ID: <160711.c2453092750@nixpkgs.nixlore.dev>
-In-Reply-To: <160711@nixpkgs.nixlore.dev>
-References: <160711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/binfmt: Add support for using statically-linked QEMU
+Date: Tue, 12 Nov 2024 17:27:48 +0000
+Message-ID: <160802.c2471151060@nixpkgs.nixlore.dev>
+In-Reply-To: <160802@nixpkgs.nixlore.dev>
+References: <160802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160711#issuecomment-2453092750
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160802#issuecomment-2471151060
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we should remove Slic3r and use PrusaSlicer instead: https://github.com/slic3r/Slic3r/issues/5175
+Superseded by #334859 (and previously #300070)
