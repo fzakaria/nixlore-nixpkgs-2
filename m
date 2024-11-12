@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] README: use relative links to `CONTRIBUTING.md`
-Date: Mon, 11 Nov 2024 20:38:27 +0000
-Message-ID: <211584.c2468983059@nixpkgs.nixlore.dev>
+Date: Tue, 12 Nov 2024 04:50:02 +0000
+Message-ID: <211584.r2428568347@nixpkgs.nixlore.dev>
 In-Reply-To: <211584@nixpkgs.nixlore.dev>
 References: <211584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211584#issuecomment-2468983059
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211584#pullrequestreview-2428568347
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2110
+Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
