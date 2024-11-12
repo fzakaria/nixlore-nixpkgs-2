@@ -1,15 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "usul0184" <usul0184@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Clang uses incorrect target triple when building IR/bitcode
-Date: Fri, 11 Oct 2024 14:50:15 +0000
-Message-ID: <259386.c2407578547@nixpkgs.nixlore.dev>
-In-Reply-To: <259386@nixpkgs.nixlore.dev>
-References: <259386@nixpkgs.nixlore.dev>
+Subject: Re: nixos/syncoid: replicating to multiple targets fails due to denied permission
+Date: Tue, 12 Nov 2024 04:08:54 +0000
+Message-ID: <259390.c2469551209@nixpkgs.nixlore.dev>
+In-Reply-To: <259390@nixpkgs.nixlore.dev>
+References: <259390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259386#issuecomment-2407578547
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259390#issuecomment-2469551209
+X-GitHub-Login: usul0184
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll try reproducing this based on @aykevl's list of commands for reproducing it. If it turns out this doesn't emit the wrong triple then I'll close it. And that theoretical about CC wrapper is true, it does check if the target is specified.
+NixOS newbie here.  Is there a workaround to this?  Or is it just generally impossible to replicate to multiple targets?  Thanks!
