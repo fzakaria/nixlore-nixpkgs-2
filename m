@@ -1,15 +1,17 @@
-From: "louis-thevenet" <louis-thevenet@users.noreply.github.com>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/howdy: init
-Date: Thu, 07 Nov 2024 06:17:22 +0000
-Message-ID: <216245.c2461414423@nixpkgs.nixlore.dev>
-In-Reply-To: <216245@nixpkgs.nixlore.dev>
-References: <216245@nixpkgs.nixlore.dev>
+Subject: Re: broken "kernel.features" in linuxManualConfig
+Date: Tue, 12 Nov 2024 13:46:18 +0000
+Message-ID: <216529.c2470572178@nixpkgs.nixlore.dev>
+In-Reply-To: <216529@nixpkgs.nixlore.dev>
+References: <216529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216245#issuecomment-2461414423
-X-GitHub-Login: louis-thevenet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216529#issuecomment-2470572178
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tried it yesterday, still have the same behavior
+> Now that #288154 is merged, can this be closed?
+
+I don't think it does. I just ran into the same issue.
