@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "techhazard" <techhazard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] OpenVPN: allow passing credentials with file
-Date: Wed, 06 Nov 2024 00:18:22 +0000
-Message-ID: <239268.rc1830237589@nixpkgs.nixlore.dev>
-In-Reply-To: <239268.patch.3fcece8b72ea@nixpkgs.nixlore.dev>
-References: <239268@nixpkgs.nixlore.dev> <239268.patch.3fcece8b72ea@nixpkgs.nixlore.dev>
+Date: Tue, 12 Nov 2024 15:27:03 +0000
+Message-ID: <239268.rc1838303627@nixpkgs.nixlore.dev>
+In-Reply-To: <239268.rc1830237589@nixpkgs.nixlore.dev>
+References: <239268@nixpkgs.nixlore.dev> <239268.rc1830237589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239268#discussion_r1830237589
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239268#discussion_r1838303627
+X-GitHub-Login: techhazard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,6 @@ Content-Transfer-Encoding: 8bit
 > +            default = null;
 > +            description = lib.mdDoc ''Specify a file path to use as `auth-user-pass ''${authUserPass}`. File will not be included in the nix store unless you specify it as a path `authUserFile = ./myauthfile`'';
 
-We don't use mdDoc anymore
+This only tells me what I shouldn't do, not what I should do :(
+
+What's the replacement?
