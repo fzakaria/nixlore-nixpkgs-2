@@ -1,12 +1,12 @@
 From: "techhazard" <techhazard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] OpenVPN: allow passing credentials with file
-Date: Tue, 12 Nov 2024 15:27:03 +0000
-Message-ID: <239268.rc1838303627@nixpkgs.nixlore.dev>
-In-Reply-To: <239268.rc1830237589@nixpkgs.nixlore.dev>
-References: <239268@nixpkgs.nixlore.dev> <239268.rc1830237589@nixpkgs.nixlore.dev>
+Date: Tue, 12 Nov 2024 15:28:17 +0000
+Message-ID: <239268.rc1838305968@nixpkgs.nixlore.dev>
+In-Reply-To: <239268.rc1826586495@nixpkgs.nixlore.dev>
+References: <239268@nixpkgs.nixlore.dev> <239268.rc1826586495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239268#discussion_r1838303627
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239268#discussion_r1838305968
 X-GitHub-Login: techhazard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +20,6 @@ Content-Transfer-Encoding: 8bit
 > +          authUserPassFile = mkOption {
 > +            default = null;
 > +            description = lib.mdDoc ''Specify a file path to use as `auth-user-pass ''${authUserPass}`. File will not be included in the nix store unless you specify it as a path `authUserFile = ./myauthfile`'';
+> +            type = types.nullOr types.str;
 
-This only tells me what I shouldn't do, not what I should do :(
-
-What's the replacement?
+Doesn't that mean that it will be a path of the type that will be included in the store? I specifically mean to avoid that, because it will contain credentials.
