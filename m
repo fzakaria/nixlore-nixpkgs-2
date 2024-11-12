@@ -1,15 +1,15 @@
-From: "tyriis" <tyriis@users.noreply.github.com>
+From: "vlaci" <vlaci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: tabby
-Date: Sun, 03 Nov 2024 11:57:02 +0000
-Message-ID: <233509.c2453400149@nixpkgs.nixlore.dev>
-In-Reply-To: <233509@nixpkgs.nixlore.dev>
-References: <233509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ubi_reader: 0.8.5 -> 0.8.9
+Date: Tue, 12 Nov 2024 08:34:55 +0000
+Message-ID: <233481.c2469899063@nixpkgs.nixlore.dev>
+In-Reply-To: <233481@nixpkgs.nixlore.dev>
+References: <233481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233509#issuecomment-2453400149
-X-GitHub-Login: tyriis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233481#issuecomment-2469899063
+X-GitHub-Login: vlaci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Th1nkK1D thank you for taking your time and digging into it, sad to see that it is not possible yet :/
+Closing in favor of #349029
