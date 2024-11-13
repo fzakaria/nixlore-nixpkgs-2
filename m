@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains: add support for plugins on darwin
-Date: Fri, 01 Nov 2024 00:01:31 +0000
-Message-ID: <242562.merged.1730419291@nixpkgs.nixlore.dev>
-In-Reply-To: <242562@nixpkgs.nixlore.dev>
-References: <242562@nixpkgs.nixlore.dev>
+Subject: Re: foundationdb java client native library missing
+Date: Wed, 13 Nov 2024 03:17:15 +0000
+Message-ID: <242576.c2472285694@nixpkgs.nixlore.dev>
+In-Reply-To: <242576@nixpkgs.nixlore.dev>
+References: <242576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242562
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242576#issuecomment-2472285694
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4765af7624d36c325c2c50b69e3612636959faa8.
+cc @lostnet @thoughtpolice as maintainers of foundationdb
