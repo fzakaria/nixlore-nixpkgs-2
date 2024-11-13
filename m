@@ -1,15 +1,15 @@
-From: "musjj" <musjj@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] mozc: init at unstable-2024-02-09, fcitx5-mozc: 2.26.4220.102 -> unstable-2024-02-09
-Date: Sat, 05 Oct 2024 14:35:29 +0000
-Message-ID: <251706.closed.1728138929@nixpkgs.nixlore.dev>
-In-Reply-To: <251706@nixpkgs.nixlore.dev>
-References: <251706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgweather: enable introspection on cross builds
+Date: Wed, 13 Nov 2024 19:47:26 +0000
+Message-ID: <251956.merged.1731527246@nixpkgs.nixlore.dev>
+In-Reply-To: <251956@nixpkgs.nixlore.dev>
+References: <251956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251706
-X-GitHub-Login: musjj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251956
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as d13c9db8c31172de7dc424ca7d78fb08ed2dcc40.
