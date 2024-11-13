@@ -1,15 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "tylerstyle" <tylerstyle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] segger-jlink: init at 794a, nrfconnect: init at 4.3.0, nrf-command-line-tools: init at 10.23.2
-Date: Tue, 05 Nov 2024 18:09:13 +0000
-Message-ID: <255185.c2457853253@nixpkgs.nixlore.dev>
-In-Reply-To: <255185@nixpkgs.nixlore.dev>
-References: <255185@nixpkgs.nixlore.dev>
+Subject: Re: Package request: guymager
+Date: Wed, 13 Nov 2024 12:12:17 +0000
+Message-ID: <255285.c2473438286@nixpkgs.nixlore.dev>
+In-Reply-To: <255285@nixpkgs.nixlore.dev>
+References: <255285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255185#issuecomment-2457853253
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255285#issuecomment-2473438286
+X-GitHub-Login: tylerstyle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’ve opened https://github.com/NixOS/nixpkgs/pull/353880 to revert this, per https://github.com/NixOS/nixpkgs/pull/214195#issuecomment-2457822890.
+Package is being merged into 24.05 as we speak.
+
+https://github.com/NixOS/nixpkgs/pull/278529
