@@ -1,13 +1,13 @@
-From: "techhazard" <techhazard@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] OpenVPN: allow passing credentials with file
-Date: Tue, 12 Nov 2024 15:33:10 +0000
-Message-ID: <239268.rc1838314492@nixpkgs.nixlore.dev>
-In-Reply-To: <239268.rc1826586495@nixpkgs.nixlore.dev>
-References: <239268@nixpkgs.nixlore.dev> <239268.rc1826586495@nixpkgs.nixlore.dev>
+Date: Thu, 14 Nov 2024 19:51:20 +0000
+Message-ID: <239268.rc1842809767@nixpkgs.nixlore.dev>
+In-Reply-To: <239268.rc1830237589@nixpkgs.nixlore.dev>
+References: <239268@nixpkgs.nixlore.dev> <239268.rc1830237589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239268#discussion_r1838314492
-X-GitHub-Login: techhazard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239268#discussion_r1842809767
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,6 +20,7 @@ Content-Transfer-Encoding: 8bit
 > +          authUserPassFile = mkOption {
 > +            default = null;
 > +            description = lib.mdDoc ''Specify a file path to use as `auth-user-pass ''${authUserPass}`. File will not be included in the nix store unless you specify it as a path `authUserFile = ./myauthfile`'';
-> +            type = types.nullOr types.str;
 
-Apparrently not :)
+> What's the replacement?
+
+Just a literal string. lib.mdDoc just return the value you pass it now, so it's effectively a no-op. Documentation is now assumed to be markdown.
