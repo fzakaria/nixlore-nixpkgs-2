@@ -1,19 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv: option to determine SOURCE_DATE_EPOCH in fetchers
-Date: Wed, 06 Nov 2024 09:17:05 +0000
-Message-ID: <256270.c2459088586@nixpkgs.nixlore.dev>
-In-Reply-To: <256270@nixpkgs.nixlore.dev>
-References: <256270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zing: init at 24.03.0.0
+Date: Thu, 14 Nov 2024 17:18:22 +0000
+Message-ID: <256354.c2476995194@nixpkgs.nixlore.dev>
+In-Reply-To: <256354@nixpkgs.nixlore.dev>
+References: <256354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256270#issuecomment-2459088586
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256354#issuecomment-2476995194
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It looks great. Is there any problem other than merge conflicts to prevent it from becoming an open PR?
-
-Thanks! As mentioned in the issue text and the comments, this change still needs tests.
-
-Also, some people mentioned that a possible downside of this change is that it means fetching the same source from different places (e.g. from a tarball or from version control) now would produce a different output/hash. I suspect this "par for the course" because this is *already* the case in the majority of situations, especially when passing non-default options to various fetchers - but it might be good to double-check that is indeed the case.
+@NixOS/java: are we interested in having zing?
