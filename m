@@ -1,16 +1,19 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "gitmeED331" <gitmeED331@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Remove log4j 1.x
-Date: Mon, 04 Nov 2024 00:29:29 +0000
-Message-ID: <199936.c2453646832@nixpkgs.nixlore.dev>
-In-Reply-To: <199936@nixpkgs.nixlore.dev>
-References: <199936@nixpkgs.nixlore.dev>
+Subject: Re: Deezer
+Date: Fri, 15 Nov 2024 03:03:48 +0000
+Message-ID: <199763.c2477860587@nixpkgs.nixlore.dev>
+In-Reply-To: <199763@nixpkgs.nixlore.dev>
+References: <199763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199936#issuecomment-2453646832
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199763#issuecomment-2477860587
+X-GitHub-Login: gitmeED331
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can only find one usage of log4j v1 in Nixpkgs:
-https://github.com/NixOS/nixpkgs/blob/b90f2b68c376117634e41be866624d87cadeacc2/pkgs/by-name/mu/mucommander/deps.json#L1088-L1091
+I would recommend looking at how [Deezer-enhanced](https://aur.archlinux.org/packages/deezer-enhanced-git)  is done as it has some additional, much needed improvements (such as exposing the name as "deezer" to mpris rather than "chromium").
+
+> edit: another approach could be to use this as an upstream repo https://github.com/aunetx/deezer-linux it seems on first look to also include a build tarball step, but i am not really sure if that plays nice with the nix eco system (as we still should replace the bundled electron with ours). 
+
+I tried this, it does not work, will not load/open.
