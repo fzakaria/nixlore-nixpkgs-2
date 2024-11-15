@@ -1,15 +1,15 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "fliiiix" <fliiiix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages: Add pyocclient and dash bootstrap components
-Date: Wed, 24 Jul 2024 09:27:18 +0000
-Message-ID: <177038.closed.1721813238@nixpkgs.nixlore.dev>
-In-Reply-To: <177038@nixpkgs.nixlore.dev>
-References: <177038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchFromGitLab: support for private repositories
+Date: Fri, 15 Nov 2024 07:15:01 +0000
+Message-ID: <176950.c2478111626@nixpkgs.nixlore.dev>
+In-Reply-To: <176950@nixpkgs.nixlore.dev>
+References: <176950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177038
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176950#issuecomment-2478111626
+X-GitHub-Login: fliiiix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Is there a reason this pr is still in draft?
