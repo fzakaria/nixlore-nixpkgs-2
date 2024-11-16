@@ -1,15 +1,19 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "alienman5k" <alienman5k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-artwork: add nineish solarized wallpapers
-Date: Tue, 29 Oct 2024 21:59:00 +0000
-Message-ID: <247055.closed.1730239140@nixpkgs.nixlore.dev>
-In-Reply-To: <247055@nixpkgs.nixlore.dev>
-References: <247055@nixpkgs.nixlore.dev>
+Subject: Re: Disable test timeouts in meson check globally
+Date: Sat, 16 Nov 2024 17:31:11 +0000
+Message-ID: <247024.c2480677022@nixpkgs.nixlore.dev>
+In-Reply-To: <247024@nixpkgs.nixlore.dev>
+References: <247024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247055
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247024#issuecomment-2480677022
+X-GitHub-Login: alienman5k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> > I'm running into the same issue. Is there currently a workaround?
+> 
+> @szh `mesonCheckFlags = [ "--timeout-multiplier" "0" ];`
+
+Where is this setting supposed to be set? Should I override an existing package that is failing (p11-kit) and add this attribute?
