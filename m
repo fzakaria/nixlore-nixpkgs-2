@@ -1,15 +1,15 @@
-From: "TeofilC" <TeofilC@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services.prometheus.exporters.gitlab-ci-pipelines: init module
-Date: Fri, 01 Nov 2024 16:15:56 +0000
-Message-ID: <164284.closed.1730477756@nixpkgs.nixlore.dev>
-In-Reply-To: <164284@nixpkgs.nixlore.dev>
-References: <164284@nixpkgs.nixlore.dev>
+Subject: Re: Ocaml dune and dune subpackages coherence
+Date: Sat, 16 Nov 2024 15:33:50 +0000
+Message-ID: <164287.c2480618063@nixpkgs.nixlore.dev>
+In-Reply-To: <164287@nixpkgs.nixlore.dev>
+References: <164287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164284
-X-GitHub-Login: TeofilC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/164287#issuecomment-2480618063
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I guess this was fixed @AllanBlanchard
