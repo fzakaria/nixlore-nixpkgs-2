@@ -1,15 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] epub-thumbnailer: init unstable-2022-02-10
-Date: Wed, 02 Oct 2024 13:22:36 +0000
-Message-ID: <169883.closed.1727875356@nixpkgs.nixlore.dev>
-In-Reply-To: <169883@nixpkgs.nixlore.dev>
-References: <169883@nixpkgs.nixlore.dev>
+Subject: Re: mono: LLVM backend
+Date: Sat, 16 Nov 2024 17:14:35 +0000
+Message-ID: <169995.c2480671036@nixpkgs.nixlore.dev>
+In-Reply-To: <169995@nixpkgs.nixlore.dev>
+References: <169995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169883
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169995#issuecomment-2480671036
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Still a thing in 2024
