@@ -1,15 +1,20 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cross compiling to x86_64-darwin from aarch64-darwin seems broken
-Date: Sat, 16 Nov 2024 21:46:36 +0000
-Message-ID: <180771.c2480819442@nixpkgs.nixlore.dev>
-In-Reply-To: <180771@nixpkgs.nixlore.dev>
-References: <180771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pymodes: init at 2.11
+Date: Sun, 17 Nov 2024 17:51:32 +0000
+Message-ID: <180829.rc1845548892@nixpkgs.nixlore.dev>
+In-Reply-To: <180829.patch.80114324a7a3@nixpkgs.nixlore.dev>
+References: <180829@nixpkgs.nixlore.dev> <180829.patch.80114324a7a3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180771#issuecomment-2480819442
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180829#discussion_r1845548892
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, it’s a Rust in nixpkgs implementation issue. For some reason, it’s trying to link object files from different architectures when it shouldn’t be doing that.
+> diff --git a/pkgs/development/python-modules/pymodes/default.nix b/pkgs/development/python-modules/pymodes/default.nix
+> @@ -0,0 +1,36 @@
+> +{ lib
+> +, stdenv
+
+Please format with the new formatter.
