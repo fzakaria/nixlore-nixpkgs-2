@@ -1,15 +1,20 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_s2geometry:_0.9.0_=E2=86=92_0.11.1,_enable_on_d?= =?utf-8?q?arwin?=
-Date: Thu, 07 Nov 2024 12:10:43 +0000
-Message-ID: <203123.c2462079226@nixpkgs.nixlore.dev>
-In-Reply-To: <203123@nixpkgs.nixlore.dev>
-References: <203123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsForQt5.bonsai: init at 2.2.0
+Date: Sun, 17 Nov 2024 17:52:33 +0000
+Message-ID: <203479.rc1845549088@nixpkgs.nixlore.dev>
+In-Reply-To: <203479.patch.8599b74810cc@nixpkgs.nixlore.dev>
+References: <203479@nixpkgs.nixlore.dev> <203479.patch.8599b74810cc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203123#issuecomment-2462079226
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203479#discussion_r1845549088
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done in #351558
+> diff --git a/pkgs/applications/maui/bonsai.nix b/pkgs/applications/maui/bonsai.nix
+> @@ -0,0 +1,42 @@
+> +{ lib
+> +, mkDerivation
+
+Please format with the new formatter.
