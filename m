@@ -1,15 +1,20 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: foundationdb java client native library missing
-Date: Wed, 13 Nov 2024 03:17:15 +0000
-Message-ID: <242576.c2472285694@nixpkgs.nixlore.dev>
-In-Reply-To: <242576@nixpkgs.nixlore.dev>
-References: <242576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mprime-primenet: init at 30.19
+Date: Sun, 17 Nov 2024 17:42:51 +0000
+Message-ID: <242600.rc1845547384@nixpkgs.nixlore.dev>
+In-Reply-To: <242600.patch.c34cb0963d91@nixpkgs.nixlore.dev>
+References: <242600@nixpkgs.nixlore.dev> <242600.patch.c34cb0963d91@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242576#issuecomment-2472285694
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242600#discussion_r1845547384
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @lostnet @thoughtpolice as maintainers of foundationdb
+> diff --git a/pkgs/by-name/mp/mprime-primenet/package.nix b/pkgs/by-name/mp/mprime-primenet/package.nix
+> @@ -0,0 +1,81 @@
+> +{ lib
+> +, stdenv
+
+Please format with the new formatter.
