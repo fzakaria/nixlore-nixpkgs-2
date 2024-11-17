@@ -1,15 +1,20 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rustPlatform.buildRustPackage: support `finalAttrs` style
-Date: Sun, 18 Aug 2024 18:00:40 +0000
-Message-ID: <194475.c2295342521@nixpkgs.nixlore.dev>
-In-Reply-To: <194475@nixpkgs.nixlore.dev>
-References: <194475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nututils: init at unstable-2020-11-06
+Date: Sun, 17 Nov 2024 16:17:26 +0000
+Message-ID: <194103.rc1845512863@nixpkgs.nixlore.dev>
+In-Reply-To: <194103.patch.09592fee8053@nixpkgs.nixlore.dev>
+References: <194103@nixpkgs.nixlore.dev> <194103.patch.09592fee8053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194475#issuecomment-2295342521
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194103#discussion_r1845512863
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should probably get to this, considering the ``finalAttrs`` style is starting to be enforced a lot more.
+> diff --git a/pkgs/by-name/nu/nututils/package.nix b/pkgs/by-name/nu/nututils/package.nix
+> @@ -0,0 +1,28 @@
+> +{ stdenv
+> +, lib
+
+Please format with the new formatter.
