@@ -1,15 +1,20 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: llvm_15 (and others)
-Date: Wed, 13 Nov 2024 19:49:55 +0000
-Message-ID: <260304.closed.1731527395@nixpkgs.nixlore.dev>
-In-Reply-To: <260304@nixpkgs.nixlore.dev>
-References: <260304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtcqs: init at 0.6.2
+Date: Sun, 17 Nov 2024 16:35:56 +0000
+Message-ID: <260371.rc1845519890@nixpkgs.nixlore.dev>
+In-Reply-To: <260371.patch.75bc05018a71@nixpkgs.nixlore.dev>
+References: <260371@nixpkgs.nixlore.dev> <260371.patch.75bc05018a71@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260304
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260371#discussion_r1845519890
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/rt/rtcqs/package.nix b/pkgs/by-name/rt/rtcqs/package.nix
+> @@ -0,0 +1,31 @@
+> +{ lib
+> +, fetchPypi
+
+Please format with the new formatter.
