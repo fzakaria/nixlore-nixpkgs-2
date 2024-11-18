@@ -1,87 +1,29 @@
-From: "raj-magesh" <raj-magesh@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pulse Secure Connect VPN client (aka Ivanti Secure Access Client)
-Date: Thu, 14 Nov 2024 00:24:17 +0000
-Message-ID: <193434.c2475094827@nixpkgs.nixlore.dev>
-In-Reply-To: <193434@nixpkgs.nixlore.dev>
-References: <193434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] inkscape-extensions.living_hinge: init at unstable-2020-01-21
+Date: Mon, 18 Nov 2024 13:37:41 +0000
+Message-ID: <193431.rc1846599969@nixpkgs.nixlore.dev>
+In-Reply-To: <193431.patch.04836fa52f85@nixpkgs.nixlore.dev>
+References: <193431@nixpkgs.nixlore.dev> <193431.patch.04836fa52f85@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193434#issuecomment-2475094827
-X-GitHub-Login: raj-magesh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193431#discussion_r1846599969
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dmadisetti
+> diff --git a/pkgs/applications/graphics/inkscape/extensions.nix b/pkgs/applications/graphics/inkscape/extensions.nix
+> @@ -8,6 +8,38 @@
+> [...]
+> +      cp -p *.inx *.py "$out/share/inkscape/extensions/"
+> +      find "$out/share/inkscape/extensions/" -name "*.py" -exec chmod +x {} \;
+> +
+> +      runHook postInstall
+> +    '';
+> +
+> +    meta = with lib; {
+> +      description = "This is an extension for creating living hinges in Inkscape.";
 
-> is this a misconfiguration I wonder?
-
-Shhh, I really don't want them to patch it if it is (:D) It's so convenient to just ProxyJump in.
-
-I'm not a Nix expert but someone suggested this on a Discourse thread and I see it in my dotfiles (though I haven't used it in a long while), so:
-```
-{
-  pkgs,
-  lib,
-  ...
-}: let
-  pulse-cookie = pkgs.python3.pkgs.buildPythonApplication rec {
-    pname = "pulse-cookie";
-    version = "1.0";
-
-    src = pkgs.fetchPypi {
-      inherit pname version;
-      sha256 = "sha256-ZURSXfChq2k8ktKO6nc6AuVaAMS3eOcFkiKahpq4ebU=";
-    };
-
-    propagatedBuildInputs = [
-      pkgs.python3.pkgs.pyqt6
-      pkgs.python3.pkgs.pyqt6-webengine
-      pkgs.python3.pkgs.setuptools
-      pkgs.python3.pkgs.setuptools_scm
-    ];
-
-    preBuild = ''
-      cat > setup.py << EOF
-      from setuptools import setup
-
-      # with open('requirements.txt') as f:
-      #     install_requires = f.read().splitlines()
-
-      setup(
-        name='pulse-cookie',
-        packages=['pulse_cookie'],
-        package_dir={"": 'src'},
-        version='1.0',
-        author='Raj Magesh Gauthaman',
-        description='wrapper around openconnect allowing user to log in through a webkit window for mfa',
-        install_requires=[
-          'PyQt6-WebEngine',
-        ],
-        entry_points={
-          'console_scripts': ['get-pulse-cookie=pulse_cookie._cli:main']
-        },
-      )
-      EOF
-    '';
-
-    meta = with lib; {
-      homepage = "https://pypi.org/project/pulse-cookie/";
-      description = "wrapper around openconnect allowing user to log in through a webkit window for mfa";
-      license = licenses.gpl3;
-    };
-  };
-  start-pulse-vpn = pkgs.writeShellScriptBin "start-pulse-vpn" ''
-    HOST=https://vpn.jh.edu/Linux
-    DSID=$(${pulse-cookie}/bin/get-pulse-cookie -n DSID $HOST)
-    sudo ${pkgs.openconnect}/bin/openconnect --protocol nc -C DSID=$DSID $HOST
-  '';
-in {
-  environment.systemPackages = with pkgs; [
-    openconnect
-    start-pulse-vpn
-    qt6.qtwebengine
-    qt6.qtwayland
-  ];
-}
+```suggestion
+      description = "Extension for creating living hinges in Inkscape";
 ```
