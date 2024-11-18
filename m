@@ -1,22 +1,32 @@
-From: "Daholli" <Daholli@users.noreply.github.com>
+From: "sydneymeyer" <sydneymeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Raspberry Pi 5 support
-Date: Mon, 18 Nov 2024 22:04:01 +0000
-Message-ID: <260754.c2484227266@nixpkgs.nixlore.dev>
+Date: Mon, 18 Nov 2024 22:40:28 +0000
+Message-ID: <260754.c2484283267@nixpkgs.nixlore.dev>
 In-Reply-To: <260754@nixpkgs.nixlore.dev>
 References: <260754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260754#issuecomment-2484227266
-X-GitHub-Login: Daholli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260754#issuecomment-2484283267
+X-GitHub-Login: sydneymeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @Daholli I'm running my RPi5 for a while on NixOS now, booting from UEFI [1] with the vendor 6.6 LTS kernel [2] from @leo60228's nix-rpi5 flake [3].
-> 
-> [1] https://github.com/worproject/rpi5-uefi
-> [2] https://github.com/raspberrypi/linux/releases/tag/stable_20241008
-> [3] https://gitlab.com/vriska/nix-rpi5
-> 
+The only issue i remember was somewhere between the switch from 6.1 LTS to 6.6 LTS, the kernel panicked in stage 1 with the DTB bundled with the 0.3 release of rpi-uefi. I copied over the one built from the nix flake and the system booted again.
 
-I am just so confused by setting up the uefi-bootloader, supposedly there should be a menu/loading bar, but neither of them show up for me, I was just wondering if anyone else ran into that issue
+But that was obviously after UEFI initialized the HW, etc.
+
+For initial setup, i followed [this](https://github.com/NixOS/nixpkgs/issues/260754#issuecomment-1908664693) comment from @RyanGibb, more or less (gptfdisk), but basically, it's just GPT with a FAT32 partition and extracting the files from the latest rpi5-uefi release zip-file onto it. 
+
+The last thing i could think of is a different bootloader?
+
+rpi-eeprom-update
+BOOTLOADER: up to date
+   CURRENT: Fri Feb 16 03:28:41 PM UTC 2024 (1708097321)
+    LATEST: Fri Feb 16 03:28:41 PM UTC 2024 (1708097321)
+   RELEASE: default (/nix/store/62bvhy29i92qb1v2zvvq9ra3j859s7j8-raspberrypi-eeprom-2024.02.16-2712/lib/firmware/raspberrypi/bootloader-2712/default)
+            Use raspi-config to change the release.
+
+I don't know if the rpi-eeprom-update output is indeed correct, though, considering i'm not running RaspberryPi OS.
+
+Admittedly, i haven't _seen_ (via HDMI) my Pi booting for quite a while now, so i can't tell if it's still working, but i'm about to switch to the 24.11 Beta and i'll wire up HDMI for the next reboot and have a peak.
