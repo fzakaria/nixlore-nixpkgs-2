@@ -1,15 +1,20 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgweather: enable introspection on cross builds
-Date: Wed, 13 Nov 2024 19:47:26 +0000
-Message-ID: <251956.merged.1731527246@nixpkgs.nixlore.dev>
-In-Reply-To: <251956@nixpkgs.nixlore.dev>
-References: <251956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haraka: init at 3.0.2
+Date: Mon, 18 Nov 2024 13:33:06 +0000
+Message-ID: <251994.rc1846591058@nixpkgs.nixlore.dev>
+In-Reply-To: <251994.patch.52dd08467afd@nixpkgs.nixlore.dev>
+References: <251994@nixpkgs.nixlore.dev> <251994.patch.52dd08467afd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251956
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251994#discussion_r1846591058
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d13c9db8c31172de7dc424ca7d78fb08ed2dcc40.
+> diff --git a/pkgs/by-name/ha/haraka/package.nix b/pkgs/by-name/ha/haraka/package.nix
+> @@ -0,0 +1,36 @@
+> +{ lib
+> +, buildNpmPackage
+
+Please format with the new formatter.
