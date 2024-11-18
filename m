@@ -1,15 +1,20 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Documentation: Add UML diagrams
-Date: Mon, 29 Jul 2024 19:55:40 +0000
-Message-ID: <192058.closed.1722282940@nixpkgs.nixlore.dev>
-In-Reply-To: <192058@nixpkgs.nixlore.dev>
-References: <192058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pyvows: init at 3.0.0
+Date: Mon, 18 Nov 2024 13:36:41 +0000
+Message-ID: <192081.rc1846597487@nixpkgs.nixlore.dev>
+In-Reply-To: <192081.patch.add622aa3c47@nixpkgs.nixlore.dev>
+References: <192081@nixpkgs.nixlore.dev> <192081.patch.add622aa3c47@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192058
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192081#discussion_r1846597487
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/python-modules/pyvows/default.nix b/pkgs/development/python-modules/pyvows/default.nix
+> @@ -0,0 +1,34 @@
+> +{ lib
+> +, buildPythonPackage
+
+Please format with the new formatter.
