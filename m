@@ -1,26 +1,22 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] OpenVPN: allow passing credentials with file
-Date: Thu, 14 Nov 2024 19:51:20 +0000
-Message-ID: <239268.rc1842809767@nixpkgs.nixlore.dev>
-In-Reply-To: <239268.rc1830237589@nixpkgs.nixlore.dev>
-References: <239268@nixpkgs.nixlore.dev> <239268.rc1830237589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3_regc: init at 3.10.11
+Date: Mon, 18 Nov 2024 13:29:06 +0000
+Message-ID: <239436.rc1846585584@nixpkgs.nixlore.dev>
+In-Reply-To: <239436.patch.67a002915d04@nixpkgs.nixlore.dev>
+References: <239436@nixpkgs.nixlore.dev> <239436.patch.67a002915d04@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239268#discussion_r1842809767
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239436#discussion_r1846585584
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/openvpn.nix b/nixos/modules/services/networking/openvpn.nix
-> @@ -181,6 +191,12 @@ in
->              '';
->            };
->  
-> +          authUserPassFile = mkOption {
-> +            default = null;
-> +            description = lib.mdDoc ''Specify a file path to use as `auth-user-pass ''${authUserPass}`. File will not be included in the nix store unless you specify it as a path `authUserFile = ./myauthfile`'';
+> diff --git a/pkgs/development/interpreters/python/regcpython/3-10.nix b/pkgs/development/interpreters/python/regcpython/3-10.nix
+> @@ -0,0 +1,31 @@
+> +{ config, lib, pkgs, ... }:
 
-> What's the replacement?
-
-Just a literal string. lib.mdDoc just return the value you pass it now, so it's effectively a no-op. Documentation is now assumed to be markdown.
+```suggestion
+{ config, lib }:
+```
+Also please format with the new formatter.
