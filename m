@@ -1,15 +1,15 @@
-From: "emberdart" <emberdart@users.noreply.github.com>
+From: "Daholli" <Daholli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: no linuxKernel.packages.linux_latest
-Date: Sun, 10 Nov 2024 22:34:52 +0000
-Message-ID: <260636.c2466965839@nixpkgs.nixlore.dev>
-In-Reply-To: <260636@nixpkgs.nixlore.dev>
-References: <260636@nixpkgs.nixlore.dev>
+Subject: Re: Raspberry Pi 5 support
+Date: Mon, 18 Nov 2024 21:47:48 +0000
+Message-ID: <260754.c2484200082@nixpkgs.nixlore.dev>
+In-Reply-To: <260754@nixpkgs.nixlore.dev>
+References: <260754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260636#issuecomment-2466965839
-X-GitHub-Login: emberdart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260754#issuecomment-2484200082
+X-GitHub-Login: Daholli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Strangely, whilst I didn't see it in the searchable list, a meta component did exist so I could just do `kernelPackages = pkgs.linuxPackages_latest;` in my config at the time. Is there a new recommended way to do it?
+Has anyone gotten this to work recently? I've tried multiple times to get the uefi bootloader to install but it just leads to black screens. The pi works I've installed Debian on it and it works like a charm, but I do want to have nixos on it
