@@ -1,15 +1,30 @@
-From: "adrian-gierakowski" <adrian-gierakowski@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] pkgs.dockertools.buildLayeredImage: customisable layering strategy
-Date: Mon, 11 Nov 2024 09:06:44 +0000
-Message-ID: <122608.c2467602988@nixpkgs.nixlore.dev>
-In-Reply-To: <122608@nixpkgs.nixlore.dev>
-References: <122608@nixpkgs.nixlore.dev>
+Date: Mon, 18 Nov 2024 08:29:25 +0000
+Message-ID: <122608.rc1846077556@nixpkgs.nixlore.dev>
+In-Reply-To: <122608.patch.266283bec3ae@nixpkgs.nixlore.dev>
+References: <122608@nixpkgs.nixlore.dev> <122608.patch.266283bec3ae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122608#issuecomment-2467602988
-X-GitHub-Login: adrian-gierakowski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122608#discussion_r1846077556
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tomberek I don't see your message, but just sent you one on matrix as well (found you on #users:nixos.org)
+> diff --git a/pkgs/build-support/docker/make-layers.nix b/pkgs/build-support/docker/make-layers.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +    __structuredAttrs = true;
+> +    # graph, exclude_paths and pipeline are expected by the
+> +    # flatten_references_graph executable.
+> +    exportReferencesGraph.graph = closureRoots;
+> +    exclude_paths = excludePaths;
+> +    inherit pipeline;
+> +    # builder cannot refer to derivation outputs
+> +    PATH = "${coreutils}/bin:${flattenReferencesGraph}/bin:${jq}/bin";
+
+
+```suggestion
+    PATH = lib.makeBinPath [ buildPackages.coreutils buildPackages.flattenReferencesGraph buildPackages.jq ];
+```
