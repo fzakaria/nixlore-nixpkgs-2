@@ -1,21 +1,21 @@
-From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
+From: "c31io" <c31io@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Passbolt
-Date: Thu, 14 Nov 2024 08:25:21 +0000
-Message-ID: <227484.c2475703472@nixpkgs.nixlore.dev>
-In-Reply-To: <227484@nixpkgs.nixlore.dev>
-References: <227484@nixpkgs.nixlore.dev>
+Subject: Re: tuxguitar fails to start
+Date: Tue, 19 Nov 2024 08:37:02 +0000
+Message-ID: <227206.c2485037207@nixpkgs.nixlore.dev>
+In-Reply-To: <227206@nixpkgs.nixlore.dev>
+References: <227206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227484#issuecomment-2475703472
-X-GitHub-Login: AkechiShiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227206#issuecomment-2485037207
+X-GitHub-Login: c31io
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm not sure but on my side I had to change the hashes @DasenB
-
-Maybe build using an empty hash and you should see it will fail with a new hash.
-
-EDIT : Moved details/errors and logs to the PR
-
-EDIT 2 : @adam248 I've made some progress but I doubt I can do more without help from passbolt devs on the last comment I've left in the PR.
+Failed to start on unstable. Error message:
+```
+which: no java in (/run/wrappers/bin:/home/c31io/.nix-profile/bin:/nix/profile/bin:/home/c31io/.local/state/nix/profile/bin:/etc/profiles/per-user/c31io/bin:/nix/var/nix/profiles/default/bin:/run/current-system/sw/bin)
+/nix/store/63liy12zpnqrn27ddk9dcv0w0x5c2jcw-tuxguitar-1.6.4/bin/.tuxguitar-wrapped: line 20: -Xmx512m: command not found
+```
+Program wrapper is breached by a `which java` introduced in version ~1.6.1~1.6.0:
+https://github.com/helge17/tuxguitar/blob/1.6.4/desktop/build-scripts/common-resources/common-linux/tuxguitar.sh
