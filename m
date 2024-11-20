@@ -1,13 +1,13 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "jfvillablanca" <jfvillablanca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rtcqs: init at 0.6.2
-Date: Wed, 20 Nov 2024 08:06:21 +0000
-Message-ID: <260371.rc1849800041@nixpkgs.nixlore.dev>
-In-Reply-To: <260371.patch.75bc05018a71@nixpkgs.nixlore.dev>
-References: <260371@nixpkgs.nixlore.dev> <260371.patch.75bc05018a71@nixpkgs.nixlore.dev>
+Date: Wed, 20 Nov 2024 12:44:54 +0000
+Message-ID: <260371.rc1850255249@nixpkgs.nixlore.dev>
+In-Reply-To: <260371.rc1849800041@nixpkgs.nixlore.dev>
+References: <260371@nixpkgs.nixlore.dev> <260371.rc1849800041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260371#discussion_r1849800041
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260371#discussion_r1850255249
+X-GitHub-Login: jfvillablanca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    tkinter
 > +    pysimplegui
 
-pysimplegui was removed: #342332
+yeah, what do you recommend to override this? `rtcqs` only requires `pysimplegui` `v4.60.5`
