@@ -1,15 +1,27 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rtcqs: init at 0.6.2
-Date: Sun, 17 Nov 2024 16:36:11 +0000
-Message-ID: <260371.r2441085186@nixpkgs.nixlore.dev>
-In-Reply-To: <260371@nixpkgs.nixlore.dev>
-References: <260371@nixpkgs.nixlore.dev>
+Date: Wed, 20 Nov 2024 08:06:21 +0000
+Message-ID: <260371.rc1849800041@nixpkgs.nixlore.dev>
+In-Reply-To: <260371.patch.75bc05018a71@nixpkgs.nixlore.dev>
+References: <260371@nixpkgs.nixlore.dev> <260371.patch.75bc05018a71@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260371#pullrequestreview-2441085186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260371#discussion_r1849800041
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/rt/rtcqs/package.nix b/pkgs/by-name/rt/rtcqs/package.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +    inherit pname version;
+> +    hash = "sha256-DfeV9kGhdMf6hZ1iNJ0L3HUn7m8c1gRK5cjtJNUAvJI=";
+> +  };
+> +
+> +  build-system = with python3.pkgs; [ setuptools ];
+> +  dependencies = with python3.pkgs; [
+> +    tkinter
+> +    pysimplegui
+
+pysimplegui was removed: #342332
