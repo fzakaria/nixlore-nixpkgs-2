@@ -1,13 +1,13 @@
-From: "jfvillablanca" <jfvillablanca@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rtcqs: init at 0.6.2
-Date: Wed, 20 Nov 2024 12:44:54 +0000
-Message-ID: <260371.rc1850255249@nixpkgs.nixlore.dev>
+Date: Wed, 20 Nov 2024 16:52:18 +0000
+Message-ID: <260371.rc1850674972@nixpkgs.nixlore.dev>
 In-Reply-To: <260371.rc1849800041@nixpkgs.nixlore.dev>
 References: <260371@nixpkgs.nixlore.dev> <260371.rc1849800041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260371#discussion_r1850255249
-X-GitHub-Login: jfvillablanca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260371#discussion_r1850674972
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    tkinter
 > +    pysimplegui
 
-yeah, what do you recommend to override this? `rtcqs` only requires `pysimplegui` `v4.60.5`
+I suppose you can restore the package (`git revert 04926621bbe0ce44d0d410115eaf7aac5f952270`), then revert the upgrade to version 5 too. I don't think there were any concerns with version 4.X of the package.
+
+Would be best to add an update scripts that does not update to version 5.
