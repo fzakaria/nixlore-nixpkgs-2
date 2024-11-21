@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "DCsunset" <DCsunset@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pymodes: init at 2.11
-Date: Sun, 17 Nov 2024 17:51:34 +0000
-Message-ID: <180829.r2441114023@nixpkgs.nixlore.dev>
-In-Reply-To: <180829@nixpkgs.nixlore.dev>
-References: <180829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/wireless: reimplement secrets using ext_password_backend
+Date: Thu, 21 Nov 2024 02:21:37 +0000
+Message-ID: <180872.c2489930750@nixpkgs.nixlore.dev>
+In-Reply-To: <180872@nixpkgs.nixlore.dev>
+References: <180872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180829#pullrequestreview-2441114023
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180872#issuecomment-2489930750
+X-GitHub-Login: DCsunset
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I just discovered another issue using this new approach: when using `psk=ext:password` with `sae_password_id`, it failed to connect to the AP. But it works fine if I use `sae_password` with a string (without the external file).
+
+This seems to be an upstream issue, but I just want to mention it here as the previous `environmentFile` approach works in such scenario (and it is a more general approach that is widely used in other modules too)
