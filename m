@@ -1,15 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mono: LLVM backend
-Date: Sat, 16 Nov 2024 17:14:35 +0000
-Message-ID: <169995.c2480671036@nixpkgs.nixlore.dev>
-In-Reply-To: <169995@nixpkgs.nixlore.dev>
-References: <169995@nixpkgs.nixlore.dev>
+Subject: Re: rabbitmq-java-client: out of date
+Date: Thu, 21 Nov 2024 19:47:26 +0000
+Message-ID: <169644.c2492123009@nixpkgs.nixlore.dev>
+In-Reply-To: <169644@nixpkgs.nixlore.dev>
+References: <169644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169995#issuecomment-2480671036
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169644#issuecomment-2492123009
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still a thing in 2024
+This isn't as simple as it appears. It now depends on a Python module; it is available in `rabbitmq-server`'s `src`, but it is not installed into that derivation.
