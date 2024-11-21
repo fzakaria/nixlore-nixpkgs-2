@@ -1,15 +1,17 @@
-From: "peigongdsd" <peigongdsd@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Tracking Issue: Intel MIPI/IPU6 webcam-support
-Date: Thu, 21 Nov 2024 05:24:11 +0000
-Message-ID: <225743.c2490107231@nixpkgs.nixlore.dev>
+Date: Thu, 21 Nov 2024 10:50:59 +0000
+Message-ID: <225743.c2490781712@nixpkgs.nixlore.dev>
 In-Reply-To: <225743@nixpkgs.nixlore.dev>
 References: <225743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225743#issuecomment-2490107231
-X-GitHub-Login: peigongdsd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225743#issuecomment-2490781712
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And here is a patch if you're experincing random kernel panic after enabling the ipu6 kernel module, try this patch https://github.com/intel/ipu6-drivers/issues/282#issuecomment-2455297268
+Thanks for the pach! I've been plagued by random kernel panics for a while , this hopefully fixes it :-)
+
+As for the "disable pipewire camera support", I turned off "media.webrtc.camera.allow-pipewire" in about:config, and it entirely broke all webcams. Am I toggling the wrong setting?
