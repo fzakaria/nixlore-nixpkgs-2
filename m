@@ -1,22 +1,24 @@
-From: "smultar" <smultar@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cockpit: init at 284
-Date: Tue, 19 Nov 2024 12:06:19 +0000
-Message-ID: <209192.c2485535706@nixpkgs.nixlore.dev>
-In-Reply-To: <209192@nixpkgs.nixlore.dev>
-References: <209192@nixpkgs.nixlore.dev>
+Subject: Re: [Packaging requests] CrossOver
+Date: Thu, 21 Nov 2024 16:54:02 +0000
+Message-ID: <209545.c2491770320@nixpkgs.nixlore.dev>
+In-Reply-To: <209545@nixpkgs.nixlore.dev>
+References: <209545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209192#issuecomment-2485535706
-X-GitHub-Login: smultar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209545#issuecomment-2491770320
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I've tested your latest version and it seems to be working well. Thanks for working on this!
-> > By the way, what would the proper way be to get support for managing virtual machines? Would that require a separate package to be made?
-> 
-> This is implemented by a third party plug-in [1]. I added the line that allows cockpit to find external plug-ins so implementing this is a matter of packaging that plug-in too and add it to `environment.systemPackages`.
-> 
-> [1] https://github.com/cockpit-project/cockpit-machines
+Hi, 
+for crossover I managed to do better via a FHS and I was even able to install and launch wine applications without steam-run.
+But I need time to think if I make a PR it is because I am sure that it could bring something currently in all my tests I could not activate the license.
 
-I tried following this, however I'm met with an empty operating system list, when trying to create a new vm
+PS : A review would be better in PR.
+But honestly I don't have a solution for the license part yet.
+I don't like the idea of ​​using flatpak so I would like to find a solution.
+But I don't have it yet I think some people could help us on this point and have much better idea or approach than me.
+
+Best Regards
