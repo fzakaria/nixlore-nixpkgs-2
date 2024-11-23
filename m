@@ -1,43 +1,31 @@
-From: "dfrazao" <dfrazao@users.noreply.github.com>
+From: "jtara1" <jtara1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: virtualisation.docker.rootless.daemon.settings is not working
-Date: Fri, 22 Nov 2024 15:35:30 +0000
-Message-ID: <258141.c2494039918@nixpkgs.nixlore.dev>
+Date: Sat, 23 Nov 2024 01:53:47 +0000
+Message-ID: <258141.c2495206063@nixpkgs.nixlore.dev>
 In-Reply-To: <258141@nixpkgs.nixlore.dev>
 References: <258141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258141#issuecomment-2494039918
-X-GitHub-Login: dfrazao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258141#issuecomment-2495206063
+X-GitHub-Login: jtara1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm having this exact same issue. 
-This is my docker config:
-```
-  # Docker
-  virtualisation = {
-    docker = {
-      enable = true;
-      autoPrune = {
-        enable = true;
-        dates = "weekly";
-      };
-      rootless = {
-        enable = true;
-        setSocketVariable = true;
-        daemon.settings = {
-          ipv6 = false;
-          hosts = [
-            "unix:///run/user/1000/docker.sock"
-            "tcp://0.0.0.0:2375"
-          ];
-        };
-      };
-    };
-  };
+I don't use docker TCP API. I think I briefly tried a while ago then found an alternative solution for what I was doing.
+
+I'd check the logs and the daemon.json that got loaded according to the systemd service.
+
+```shell
+systemctl # query for docker in systemd services, sockets, etc.
+/docker
+q
+
+# Look at details. Is it started and running without error? Are there errors in the logs?
+systemctl status docker.service
+q
+conf=/nix/store/4i8frvnixstorehash-daemon.json
+cat $conf
 ```
 
-but the daemon just returns an empty object.
-
-@jtara1 do you have any advice?
+Is daemon.json matching what's defined in nix module?
