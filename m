@@ -1,19 +1,15 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chromium: added patch for declarative extension installation
-Date: Thu, 21 Nov 2024 23:16:36 +0000
-Message-ID: <188086.c2492546821@nixpkgs.nixlore.dev>
-In-Reply-To: <188086@nixpkgs.nixlore.dev>
-References: <188086@nixpkgs.nixlore.dev>
+Subject: Re: Document how to package `.deb` or `.rpm`
+Date: Sat, 23 Nov 2024 10:30:39 +0000
+Message-ID: <188392.c2495431600@nixpkgs.nixlore.dev>
+In-Reply-To: <188392@nixpkgs.nixlore.dev>
+References: <188392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188086#issuecomment-2492546821
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188392#issuecomment-2495431600
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do you have any references for the layout of the directory?
-
-https://developer.chrome.com/docs/extensions/how-to/distribute/install-extensions#preference-linux
-
-**EDIT** but also, have you tried replicating the layout from `~/.config/chromium/Default/Extensions`? i.e. `<ext-id>/<ext-version>/<content>`?
+Relatedly: `fetchzip` should support unpacking `.deb` and `.rpm` files
