@@ -1,21 +1,15 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Packaging requests] CrossOver
-Date: Fri, 22 Nov 2024 09:59:32 +0000
-Message-ID: <209545.c2493373039@nixpkgs.nixlore.dev>
-In-Reply-To: <209545@nixpkgs.nixlore.dev>
-References: <209545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rubyPackages.fast_excel: add initial support
+Date: Sun, 24 Nov 2024 18:18:46 +0000
+Message-ID: <209186.r2456767108@nixpkgs.nixlore.dev>
+In-Reply-To: <209186@nixpkgs.nixlore.dev>
+References: <209186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209545#issuecomment-2493373039
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209186#pullrequestreview-2456767108
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, @shymega 
-Sorry my English is not very good.
-I think we misunderstood each other.
-What I'm saying is that it would be interesting to have feedback from people who would have a better approach to propose than mine.
-And then to do a PR then Review.
-
-Best Regards
+Please squash your commits and make sure the commit message follows CONTRIBUTING.md. LGTM otherwise
