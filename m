@@ -1,15 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "asokol123" <asokol123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: add section about new lines in mkDerivation
-Date: Thu, 17 Oct 2024 23:34:51 +0000
-Message-ID: <156713.closed.1729208091@nixpkgs.nixlore.dev>
-In-Reply-To: <156713@nixpkgs.nixlore.dev>
-References: <156713@nixpkgs.nixlore.dev>
+Subject: Re: Improve logging when running fetchUrl
+Date: Sun, 24 Nov 2024 16:18:55 +0000
+Message-ID: <156930.c2496092666@nixpkgs.nixlore.dev>
+In-Reply-To: <156930@nixpkgs.nixlore.dev>
+References: <156930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156713
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156930#issuecomment-2496092666
+X-GitHub-Login: asokol123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Is there any plans or updates here?
+It's open for almost 3 years.
