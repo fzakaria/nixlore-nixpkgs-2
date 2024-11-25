@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/activation-script: add option to diff system on user activation
-Date: Thu, 17 Oct 2024 23:35:11 +0000
-Message-ID: <208902.closed.1729208111@nixpkgs.nixlore.dev>
-In-Reply-To: <208902@nixpkgs.nixlore.dev>
-References: <208902@nixpkgs.nixlore.dev>
+Subject: Re: spyglass - personal search engine in Rust
+Date: Mon, 25 Nov 2024 07:39:09 +0000
+Message-ID: <208977.c2497105889@nixpkgs.nixlore.dev>
+In-Reply-To: <208977@nixpkgs.nixlore.dev>
+References: <208977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208902
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208977#issuecomment-2497105889
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Repo moved to org. New link: https://github.com/spyglass-search/spyglass
+Homepage: https://docs.spyglass.fyi
+License: AGPL-3.0
