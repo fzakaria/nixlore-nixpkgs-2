@@ -1,16 +1,15 @@
-From: "asokol123" <asokol123@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Improve logging when running fetchUrl
-Date: Sun, 24 Nov 2024 16:18:55 +0000
-Message-ID: <156930.c2496092666@nixpkgs.nixlore.dev>
-In-Reply-To: <156930@nixpkgs.nixlore.dev>
-References: <156930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/iso-image: fix isoImage.grubTheme = null; logic
+Date: Mon, 25 Nov 2024 22:39:02 +0000
+Message-ID: <156754.merged.1732574342@nixpkgs.nixlore.dev>
+In-Reply-To: <156754@nixpkgs.nixlore.dev>
+References: <156754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156930#issuecomment-2496092666
-X-GitHub-Login: asokol123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156754
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there any plans or updates here?
-It's open for almost 3 years.
+Merged into master as fa4b9638fa6d889d422fd8ee0e5337ba0c3ce678.
