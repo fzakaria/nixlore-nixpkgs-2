@@ -1,90 +1,19 @@
-From: "r17x" <r17x@users.noreply.github.com>
+From: "NetaliDev" <NetaliDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] xbar: init at 2.1.7-beta
-Date: Tue, 26 Nov 2024 06:30:29 +0000
-Message-ID: <209794.c2499772919@nixpkgs.nixlore.dev>
+Date: Tue, 26 Nov 2024 10:50:50 +0000
+Message-ID: <209794.c2500287682@nixpkgs.nixlore.dev>
 In-Reply-To: <209794@nixpkgs.nixlore.dev>
 References: <209794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209794#issuecomment-2499772919
-X-GitHub-Login: r17x
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209794#issuecomment-2500287682
+X-GitHub-Login: NetaliDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NetaliDev Don't worries. Let's make it build from source. 
+Okay, I have also tried to build it from source and I gave up. I can't even build it outside a derivation by running the provided build scripts. And even if we could build it: I bet that macOS will complain because it is not signed.
 
-```nix
-{
-  lib,
-  fetchFromGitHub,
-  buildGoModule,
-  wails,
-  pkg-config,
-  autoPatchelfHook,
-}:
+I've never had anything to do with macOS packaging under Nix, but when I grep for `undmg` in the nixpkgs, I find many macOS apps that could actually be built from source, but are simply unpacked as binary packages and I would also suspect that the signatures are a reason for this, but I'm not sure.
 
-let
-  version = "2.1.7-beta";
-  src = fetchFromGitHub {
-    owner = "matryer";
-    repo = "xbar";
-    rev = "v${version}";
-    sha256 = "sha256-RiTJgMqj5CRykvLCsqdioP8iB+aO8BQMm71KQ3WB75k=";
-  };
-
-in
-
-buildGoModule {
-  name = "xbar";
-  pname = "xbar";
-
-  inherit src;
-  vendorHash = null;
-  modRoot = "app";
-  goDeps = src + "/app/go.sum";
-
-  nativeBuildInputs = [
-    wails
-    pkg-config
-    autoPatchelfHook
-  ];
-
-  patchPhase = ''
-    echo -n "v${version}" > .version
-  '';
-
-  buildPhase = ''
-    runHook preBuild
-    wails build -m -s -trimpath -skipbindings  -o xbar
-    runHook postBuild
-  '';
-
-  installPhase = ''
-    runHook preInstall
-
-    mkdir -p $out/Applications
-    cp -R $out/xbar $out/Applications/xbar.app
-
-    runHook postInstall
-  '';
-
-  meta = {
-    description = "Put the output from any script or program into your macOS Menu Bar (the BitBar reboot)";
-    homepage = "https://xbarapp.com/";
-    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-    platforms = lib.platforms.darwin;
-    maintainers = with lib.maintainers; [ r17x ];
-    license = lib.licenses.mit;
-  };
-}
-```
-
-Anyway, I have try to build from source, got an error with `buildGoModule`. I think, I missed something
-
-```log
-       >                To ignore the vendor directory, use -mod=readonly or -mod=mod.
-       >                 To sync the vendor directory, run:
-       >                     go mod vendor
-
-```
+Anyway, if all the other apps are allowed to exist as binary packages, this one should be able to as well, so let's just go with the binary package.
