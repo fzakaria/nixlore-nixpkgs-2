@@ -1,25 +1,25 @@
-From: "Daholli" <Daholli@users.noreply.github.com>
+From: "sydneymeyer" <sydneymeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Raspberry Pi 5 support
-Date: Mon, 25 Nov 2024 21:31:36 +0000
-Message-ID: <260754.c2499078457@nixpkgs.nixlore.dev>
+Date: Tue, 26 Nov 2024 13:53:10 +0000
+Message-ID: <260754.c2500863117@nixpkgs.nixlore.dev>
 In-Reply-To: <260754@nixpkgs.nixlore.dev>
 References: <260754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260754#issuecomment-2499078457
-X-GitHub-Login: Daholli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260754#issuecomment-2500863117
+X-GitHub-Login: sydneymeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> IMO, the whole platform is a nightmare, truly can understand the decision this time not to maintain for the RPI5.
->
-> [This](https://github.com/NixOS/nixpkgs/issues/260754#issuecomment-1936211154) comment also mentions the apparently necessary step to make sure the esp flag were to be set on the FAT32 partition, but i guess, that's depends on the different partitioning tools used.
->
-> Furthermore, trying to disable the "force_turbo" option from the config.txt (perhaps an issue with your specific chip?). But that last one kind of illustrates the kind of perplexity of facing atm.
->
-> Also, i believe there is a newer stepping of the SoC getting produced, but i think it's only the 2GB version as of now.
+@Daholli Thanks for sharing, and speedy recovery!
 
-Yeah between being sick and this nightmare I finally got it to work today, unfortunately I was also plagued by webkitgtk cache-misses. Finally got it to work with [this](https://git.christophhollizeck.dev/Daholli/nixos-config/pulls/10/files#diff-17a95fc4674a4945f5611622072f48d68eb24433), sadly not uefi, but at least I got the raspberry-pi-nix flake properly integrated into my existing config.
+Perhaps of interest to people considering going down the UEFI/NixOS/downstream kernel route:
 
-@sydneymeyer thanks a lot for all your effort in trying to help me figure this out <3
+Raspberry's kernel has the whole ACPI subsystem disabled (or rather not enabled) in comparison to a generic NixOS aarch64 kernel, and therefore all the modules that depend on it, like e.g. tpm-*, which is a dependency of systemd in initrd.
+
+I noticed that their kernel disables support for the memory cgroup controller by default.
+
+Furthermore, i failed at booting a VM with cloud-hypervisor, because the RPi5's SoC generic interrupt controller does not support (or perhaps is not licensed to?) message signaled interrupts, a requirement for virtio-pci.
+
+I also have the RPi5 Active Cooler attached, which goes nuts if not properly initialized, and most of the accesories (like ethernet) are hanging now off the new RP1 chip, but otherwise i might perhaps wait until more support for the RPi5 has been upstreamed, considering i'm not interested/comfortable in maintaining a fork until then.
