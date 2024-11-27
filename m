@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pymodes: init at 2.11
-Date: Wed, 27 Nov 2024 09:44:35 +0000
-Message-ID: <180829.closed.1732700675@nixpkgs.nixlore.dev>
-In-Reply-To: <180829@nixpkgs.nixlore.dev>
-References: <180829@nixpkgs.nixlore.dev>
+Subject: Re: LuaLaTeX luaotfload fails to find a font
+Date: Wed, 27 Nov 2024 14:53:50 +0000
+Message-ID: <180639.c2504080472@nixpkgs.nixlore.dev>
+In-Reply-To: <180639@nixpkgs.nixlore.dev>
+References: <180639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180829
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180639#issuecomment-2504080472
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/lualatex-doesnt-work-in-development-since-update-to-texlive2024/56668/2
