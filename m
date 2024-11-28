@@ -1,17 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: some PRs made by backport action aren't checked automatically
-Date: Sun, 03 Nov 2024 02:52:57 +0000
-Message-ID: <148482.c2453271835@nixpkgs.nixlore.dev>
+Date: Thu, 28 Nov 2024 15:22:43 +0000
+Message-ID: <148482.c2506357493@nixpkgs.nixlore.dev>
 In-Reply-To: <148482@nixpkgs.nixlore.dev>
 References: <148482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148482#issuecomment-2453271835
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148482#issuecomment-2506357493
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anyways for this issue, @NixOS/ofborg-maintainers should have been pinged. 
+GitHub Actions will not run for PRs created by GitHub Actions to prevent an infinite recursion scenario.
 
-EDIT: Looks like it's been four ours as of this edit, and https://github.com/NixOS/nixpkgs/pull/353231 hasn't been evalled nor showing eval pending.
+Wondering if that could be sidestepped with a GitHub App.
