@@ -1,45 +1,15 @@
-From: "anpin" <anpin@users.noreply.github.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnet: adding runtimeId to hooks for fsproj
-Date: Thu, 10 Oct 2024 13:00:57 +0000
-Message-ID: <248650.c2405031729@nixpkgs.nixlore.dev>
-In-Reply-To: <248650@nixpkgs.nixlore.dev>
-References: <248650@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: vmware-horizon-client
+Date: Fri, 29 Nov 2024 10:19:26 +0000
+Message-ID: <249051.c2507504153@nixpkgs.nixlore.dev>
+In-Reply-To: <249051@nixpkgs.nixlore.dev>
+References: <249051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248650#issuecomment-2405031729
-X-GitHub-Login: anpin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249051#issuecomment-2507504153
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-however, checking if the `projectFile` is not a `*.sln` would disallow one to use a folder with `*.sln` inside, which is valid way to build a solution in the dotnet cli 
-
-For example 
-
-```console
-> tree -L 1 projects/restore-with-lock
-projects/restore-with-lock
-├── Cli
-├── deps.nix
-├── Directory.Build.props
-├── flake.lock
-├── flake.nix
-├── LICENSE
-├── README.md
-├── restore-with-lock.sln
-└── shell.nix
-
-2 directories, 8 files
-> dotnet build projects/restore-with-lock
-MSBuild version 17.9.8+b34f75857 for .NET
-  Determining projects to restore...
-  All projects are up-to-date for restore.
-  Cli -> /home/a/projects/restore-with-lock/Cli/bin/Debug/net8.0/Cli.dll
-
-Build succeeded.
-    0 Warning(s)
-    0 Error(s)
-
-Time Elapsed 00:00:03.24
-```
-EDIT: (posted this comment before reading @corngood reply)
+Just stumbling across this issue again. Is it still an issue?
