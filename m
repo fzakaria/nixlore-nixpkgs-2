@@ -1,15 +1,15 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "dezren39" <dezren39@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter.withPlugins: fix for macOS
-Date: Sat, 16 Nov 2024 21:14:40 +0000
-Message-ID: <154786.closed.1731791680@nixpkgs.nixlore.dev>
-In-Reply-To: <154786@nixpkgs.nixlore.dev>
-References: <154786@nixpkgs.nixlore.dev>
+Subject: Re: Support pluggable ethernet devices (avoid "Timed out while waiting for device")
+Date: Fri, 29 Nov 2024 07:17:33 +0000
+Message-ID: <154737.c2507220045@nixpkgs.nixlore.dev>
+In-Reply-To: <154737@nixpkgs.nixlore.dev>
+References: <154737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154786
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154737#issuecomment-2507220045
+X-GitHub-Login: dezren39
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+this issue persists. is there something that can be done in the meantime?
