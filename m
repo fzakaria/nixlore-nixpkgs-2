@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc: Split `mkdir` mode into `chmod` command for clarity
-Date: Fri, 01 Nov 2024 03:09:52 +0000
-Message-ID: <236740.merged.1730430592@nixpkgs.nixlore.dev>
-In-Reply-To: <236740@nixpkgs.nixlore.dev>
-References: <236740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild: Fix ShellCheck issue
+Date: Sat, 30 Nov 2024 11:46:14 +0000
+Message-ID: <236752.r2470891978@nixpkgs.nixlore.dev>
+In-Reply-To: <236752@nixpkgs.nixlore.dev>
+References: <236752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236740
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236752#pullrequestreview-2470891978
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 11874eccfaf5c71cfbbeb186e22e92a8c00d9cae.
+Approved.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
