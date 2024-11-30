@@ -1,13 +1,13 @@
-From: "johnrichardrinehart" <johnrichardrinehart@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] fix replaceStdenv evaluation: avoid infinite recursion
-Date: Sat, 30 Nov 2024 20:01:45 +0000
-Message-ID: <144747.rc1864464599@nixpkgs.nixlore.dev>
+Date: Sat, 30 Nov 2024 21:39:56 +0000
+Message-ID: <144747.rc1864560115@nixpkgs.nixlore.dev>
 In-Reply-To: <144747.rc1064122990@nixpkgs.nixlore.dev>
 References: <144747@nixpkgs.nixlore.dev> <144747.rc1064122990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144747#discussion_r1864464599
-X-GitHub-Login: johnrichardrinehart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144747#discussion_r1864560115
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +              preBuild = "touch Makefile.in"; # avoid automake
 > +            });
 
-As someone who just used this patch: I'd defer to the simpler user-facing API (i.e. not asking the user to predicate behavior on whether or not `fetchurl` needed to be rebuilt). If I understand correctly, you're (@trofi) recommending some support to prevent users from needing to rebuild some things in some particular cases. However, in the case that you're doing so much work that you're rebuilding `fetchurl` you're probably okay paying the price to rebuild `fetchpatch` et al.
+I don't worry about the rebuilds. The problem happened here because the overlay introduced a dependency cycle which was not there initially. The change is a workaround for a specific case of newly introduced loop.
+
+It's a workaround I don't feel good about: conditionally disabling `autoreconf` on `coreutils` is not great. It would be easier to accept the change if it was a change that strips (or adds) some dependencies unconditionally.
+
+If others think this change is reasonable to break this particular loop type then so be it. I still think it's the overlay user's responsibility to untangle new dependency cycles they introduce.
+
+And to state the obvious: i'm not an authority on `stdenv` (or anything in `nixpkgs`).
