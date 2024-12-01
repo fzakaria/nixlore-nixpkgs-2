@@ -1,21 +1,23 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Improved submodule `name` passing
-Date: Fri, 01 Nov 2024 13:24:03 +0000
-Message-ID: <97378.c2451867531@nixpkgs.nixlore.dev>
-In-Reply-To: <97378@nixpkgs.nixlore.dev>
-References: <97378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/packetbeat: Add packetbeat module
+Date: Sun, 01 Dec 2024 10:05:06 +0000
+Message-ID: <97152.rc1864808156@nixpkgs.nixlore.dev>
+In-Reply-To: <97152.patch.e4fd8ffa5444@nixpkgs.nixlore.dev>
+References: <97152@nixpkgs.nixlore.dev> <97152.patch.e4fd8ffa5444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97378#issuecomment-2451867531
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97152#discussion_r1864808156
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Granted, this does not work for directly nested `attrsOf (attrsOf submodule)` but that's a code smell anyway
+> diff --git a/nixos/modules/services/logging/packetbeat.nix b/nixos/modules/services/logging/packetbeat.nix
+> @@ -0,0 +1,289 @@
+> +{ config, lib, pkgs, ... }:
+> +
+> +with lib;
 
-Since we have `attrTag` now, the same problem applies there, but `attrsOf (attrTag ts)` is not a code smell.
-
-I do think we should use the lexical scope for this, so that we don't need to invent an ad hoc naming system for these "name" variables.
-Concretely this means something like `attrsWith { itemType = name: submodule { options.foo = mkOption { default = name; }; }; } `
-- See https://github.com/NixOS/nixpkgs/issues/351888
+```suggestion
+```
+Use specific inherits or add `lib.`.
