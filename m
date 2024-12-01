@@ -1,17 +1,19 @@
-From: "sjamaan" <sjamaan@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] librem-ec-acpi-dkms: init at 0.9.1
-Date: Tue, 29 Oct 2024 10:30:39 +0000
-Message-ID: <134856.c2443834329@nixpkgs.nixlore.dev>
-In-Reply-To: <134856@nixpkgs.nixlore.dev>
-References: <134856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aggregateModules: Use `out` output of modules
+Date: Sun, 01 Dec 2024 09:49:47 +0000
+Message-ID: <134942.r2471351622@nixpkgs.nixlore.dev>
+In-Reply-To: <134942@nixpkgs.nixlore.dev>
+References: <134942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134856#issuecomment-2443834329
-X-GitHub-Login: sjamaan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134942#pullrequestreview-2471351622
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @sjamaan Could you copy this or #132706 and make a new PR for it, since you have the hardware?
+Approved.
 
-Here you go: https://github.com/NixOS/nixpkgs/pull/352070
+Seems reasonable
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
