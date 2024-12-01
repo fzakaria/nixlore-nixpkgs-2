@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cross-compiling Nix to aarch64-darwin fails with infinite recursion
-Date: Thu, 31 Oct 2024 07:18:08 +0000
-Message-ID: <126829.closed.1730359088@nixpkgs.nixlore.dev>
-In-Reply-To: <126829@nixpkgs.nixlore.dev>
-References: <126829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/top-level/release.nix: include ocamlPackages in nixpkgs:trunk again
+Date: Sun, 01 Dec 2024 09:57:06 +0000
+Message-ID: <126934.r2471353071@nixpkgs.nixlore.dev>
+In-Reply-To: <126934@nixpkgs.nixlore.dev>
+References: <126934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126829
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126934#pullrequestreview-2471353071
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
