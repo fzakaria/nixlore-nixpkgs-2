@@ -1,15 +1,17 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] around: init at 0.64.51
-Date: Thu, 24 Oct 2024 06:38:24 +0000
-Message-ID: <225002.closed.1729751904@nixpkgs.nixlore.dev>
-In-Reply-To: <225002@nixpkgs.nixlore.dev>
-References: <225002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] xmrig-cuda: init at 6.17.0; add CUDA options to xmrig
+Date: Sun, 01 Dec 2024 22:01:43 +0000
+Message-ID: <224848.rc1865029179@nixpkgs.nixlore.dev>
+In-Reply-To: <224848.patch.6b7ccec01cd0@nixpkgs.nixlore.dev>
+References: <224848@nixpkgs.nixlore.dev> <224848.patch.6b7ccec01cd0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224848#discussion_r1865029179
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/applications/misc/xmrig/xmrig-cuda.nix b/pkgs/applications/misc/xmrig/xmrig-cuda.nix
+
+This should go in pkgs/by-name, if you are still interested in adding the package.
