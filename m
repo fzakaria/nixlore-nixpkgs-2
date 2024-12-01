@@ -1,15 +1,17 @@
-From: "DCsunset" <DCsunset@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: vite-node
-Date: Fri, 29 Nov 2024 20:21:53 +0000
-Message-ID: <245799.c2508596369@nixpkgs.nixlore.dev>
-In-Reply-To: <245799@nixpkgs.nixlore.dev>
-References: <245799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel_6.updater: add more comments
+Date: Sun, 01 Dec 2024 07:47:14 +0000
+Message-ID: <245856.r2471329847@nixpkgs.nixlore.dev>
+In-Reply-To: <245856@nixpkgs.nixlore.dev>
+References: <245856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245799#issuecomment-2508596369
-X-GitHub-Login: DCsunset
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245856#pullrequestreview-2471329847
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No I don't think so. `vite-node` is included in the repo `vitest` instead of `vite`.
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
