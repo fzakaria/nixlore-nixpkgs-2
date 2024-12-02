@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clang compiling assembly assumes that it is x64
-Date: Fri, 29 Apr 2022 04:24:13 +0000
-Message-ID: <118506.c1112863744@nixpkgs.nixlore.dev>
-In-Reply-To: <118506@nixpkgs.nixlore.dev>
-References: <118506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Refactor julia 1.6
+Date: Mon, 02 Dec 2024 19:14:10 +0000
+Message-ID: <118483.c2512520057@nixpkgs.nixlore.dev>
+In-Reply-To: <118483@nixpkgs.nixlore.dev>
+References: <118483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118506#issuecomment-1112863744
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118483#issuecomment-2512520057
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+julia_16 has been dropped and this is no longer relevant.
