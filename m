@@ -1,15 +1,15 @@
-From: "auchter" <auchter@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hiprompt-gtk-py: init at unstable-2022-06-17
-Date: Sun, 29 Sep 2024 13:30:11 +0000
-Message-ID: <179022.closed.1727616611@nixpkgs.nixlore.dev>
-In-Reply-To: <179022@nixpkgs.nixlore.dev>
-References: <179022@nixpkgs.nixlore.dev>
+Subject: Re: Libjpeg build fails on mingw due to `__attribute__((weak))` patch
+Date: Mon, 02 Dec 2024 17:59:58 +0000
+Message-ID: <178863.c2512300904@nixpkgs.nixlore.dev>
+In-Reply-To: <178863@nixpkgs.nixlore.dev>
+References: <178863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179022
-X-GitHub-Login: auchter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/178863#issuecomment-2512300904
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+builds fine for me now.
