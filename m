@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: package wkhtmltopdf wants a patched qt
-Date: Wed, 17 Jul 2024 10:51:48 +0000
-Message-ID: <112926.closed.1721213508@nixpkgs.nixlore.dev>
-In-Reply-To: <112926@nixpkgs.nixlore.dev>
-References: <112926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib.systems: add mips-embedded
+Date: Mon, 02 Dec 2024 15:54:11 +0000
+Message-ID: <112627.c2511912657@nixpkgs.nixlore.dev>
+In-Reply-To: <112627@nixpkgs.nixlore.dev>
+References: <112627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112926
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112627#issuecomment-2511912657
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Fixed by #240825.
