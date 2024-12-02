@@ -1,15 +1,17 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: vmware-horizon-client
-Date: Fri, 29 Nov 2024 10:19:26 +0000
-Message-ID: <249051.c2507504153@nixpkgs.nixlore.dev>
-In-Reply-To: <249051@nixpkgs.nixlore.dev>
-References: <249051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/moodle: add missing plugin types
+Date: Mon, 02 Dec 2024 06:13:40 +0000
+Message-ID: <248696.r2471817093@nixpkgs.nixlore.dev>
+In-Reply-To: <248696@nixpkgs.nixlore.dev>
+References: <248696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249051#issuecomment-2507504153
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248696#pullrequestreview-2471817093
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just stumbling across this issue again. Is it still an issue?
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
