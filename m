@@ -1,13 +1,13 @@
-From: "simoneruffini" <simoneruffini@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bootcommander: init at 1.17.00, libopenblt: init at 1.17.00
-Date: Tue, 03 Dec 2024 17:30:14 +0000
-Message-ID: <243137.rc1868135883@nixpkgs.nixlore.dev>
+Date: Tue, 03 Dec 2024 21:24:22 +0000
+Message-ID: <243137.rc1868385883@nixpkgs.nixlore.dev>
 In-Reply-To: <243137.rc1868119730@nixpkgs.nixlore.dev>
 References: <243137@nixpkgs.nixlore.dev> <243137.rc1868119730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243137#discussion_r1868135883
-X-GitHub-Login: simoneruffini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243137#discussion_r1868385883
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    repo = "openblt";
 > +    rev = "openblt_v0${lib.replaceStrings [ "." ] [ "" ] version}"; # will break at version 10.x.x
 
-why? its working fine without that?
+To disambiguate from branches and other refs
