@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Shutdown hangs for ~ 90s waiting for s6-svscan
-Date: Tue, 05 Nov 2024 15:44:21 +0000
-Message-ID: <182916.closed.1730821461@nixpkgs.nixlore.dev>
-In-Reply-To: <182916@nixpkgs.nixlore.dev>
-References: <182916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [DRAFT] appleseed: 2.0.5-beta -> 2.1.0-beta
+Date: Wed, 04 Dec 2024 20:06:06 +0000
+Message-ID: <182690.c2518454865@nixpkgs.nixlore.dev>
+In-Reply-To: <182690@nixpkgs.nixlore.dev>
+References: <182690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182916
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182690#issuecomment-2518454865
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+appleseed has been removed from nixpkgs.
