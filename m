@@ -1,15 +1,17 @@
-From: "ferrine" <ferrine@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enabling pyobjc on python3Packages
-Date: Fri, 15 Nov 2024 09:12:26 +0000
-Message-ID: <101360.c2478303402@nixpkgs.nixlore.dev>
-In-Reply-To: <101360@nixpkgs.nixlore.dev>
-References: <101360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kubernetes: add metrics port to dns addon service
+Date: Wed, 04 Dec 2024 18:04:29 +0000
+Message-ID: <101396.r2479511026@nixpkgs.nixlore.dev>
+In-Reply-To: <101396@nixpkgs.nixlore.dev>
+References: <101396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101360#issuecomment-2478303402
-X-GitHub-Login: ferrine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101396#pullrequestreview-2479511026
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not yet, did not find time to come back this week. There was an update recently that makes it easier to build pyobjc, so it is coming soon
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
