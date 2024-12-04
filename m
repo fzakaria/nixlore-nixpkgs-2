@@ -1,17 +1,17 @@
-From: "Skallwar" <Skallwar@users.noreply.github.com>
+From: "msgilligan" <msgilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: gccrs
-Date: Mon, 02 Sep 2024 12:54:34 +0000
-Message-ID: <237636.c2324695357@nixpkgs.nixlore.dev>
-In-Reply-To: <237636@nixpkgs.nixlore.dev>
-References: <237636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/tee-supplicant: add tee-supplicant module (and more)
+Date: Wed, 04 Dec 2024 18:45:16 +0000
+Message-ID: <237613.c2518261092@nixpkgs.nixlore.dev>
+In-Reply-To: <237613@nixpkgs.nixlore.dev>
+References: <237613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237636#issuecomment-2324695357
-X-GitHub-Login: Skallwar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237613#issuecomment-2518261092
+X-GitHub-Login: msgilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is this closed?
+Is anyone else interested in reviving this PR?
 
-Not really since #332738 track the up-streamed gcc version not the one on [github](https://github.com/Rust-GCC/gccrs)
+@jmbaur ?
