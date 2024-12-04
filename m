@@ -1,17 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmuxPlugins.sensible: unstable-2017-09-05 -> unstable-2022-08-14
-Date: Sun, 01 Dec 2024 09:30:20 +0000
-Message-ID: <191517.r2471347712@nixpkgs.nixlore.dev>
-In-Reply-To: <191517@nixpkgs.nixlore.dev>
-References: <191517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.consul2: init at 0.1.5
+Date: Wed, 04 Dec 2024 19:30:57 +0000
+Message-ID: <191068.c2518388748@nixpkgs.nixlore.dev>
+In-Reply-To: <191068@nixpkgs.nixlore.dev>
+References: <191068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191517#pullrequestreview-2471347712
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191068#issuecomment-2518388748
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+Upstream project archived.
