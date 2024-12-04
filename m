@@ -1,17 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "ilsubyeega" <ilsubyeega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/top-level/release.nix: include ocamlPackages in nixpkgs:trunk again
-Date: Sun, 01 Dec 2024 09:57:06 +0000
-Message-ID: <126934.r2471353071@nixpkgs.nixlore.dev>
-In-Reply-To: <126934@nixpkgs.nixlore.dev>
-References: <126934@nixpkgs.nixlore.dev>
+Subject: Re: Excessively long environment variables in kde plasma
+Date: Wed, 04 Dec 2024 03:58:13 +0000
+Message-ID: <126590.c2516134318@nixpkgs.nixlore.dev>
+In-Reply-To: <126590@nixpkgs.nixlore.dev>
+References: <126590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126934#pullrequestreview-2471353071
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126590#issuecomment-2516134318
+X-GitHub-Login: ilsubyeega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+Is there a workaround (less overhead?) to test this? Seems some program(almost kde based) has long startup time
