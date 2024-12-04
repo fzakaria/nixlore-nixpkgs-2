@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] `inputDerivation`: support `structuredAttrs`
-Date: Tue, 03 Dec 2024 19:26:12 +0000
-Message-ID: <215173.closed.1733253972@nixpkgs.nixlore.dev>
-In-Reply-To: <215173@nixpkgs.nixlore.dev>
-References: <215173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python310Packages.bokeh: Build from source & enable tests
+Date: Wed, 04 Dec 2024 19:45:01 +0000
+Message-ID: <215406.c2518417079@nixpkgs.nixlore.dev>
+In-Reply-To: <215406@nixpkgs.nixlore.dev>
+References: <215406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215173
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215406#issuecomment-2518417079
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Tests are enabled in https://github.com/NixOS/nixpkgs/pull/252993
