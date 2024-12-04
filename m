@@ -1,15 +1,23 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "uncenter" <uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: on Darwin build machine, cross compiling to iOS simulator host fails with infinite recursion
-Date: Mon, 02 Dec 2024 17:57:16 +0000
-Message-ID: <177557.closed.1733162236@nixpkgs.nixlore.dev>
+Date: Wed, 04 Dec 2024 18:17:49 +0000
+Message-ID: <177557.c2518198591@nixpkgs.nixlore.dev>
 In-Reply-To: <177557@nixpkgs.nixlore.dev>
 References: <177557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177557
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177557#issuecomment-2518198591
+X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> > pkgsCross.iphone64-simulator.hello
+> 
+> This now fails with:
+> 
+> ```
+> error: Unsupported sdk: 14.3
+> ```
+
+How do you resolve this?
