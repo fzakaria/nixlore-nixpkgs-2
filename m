@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rubyPackages.fast_excel: add initial support
-Date: Sun, 24 Nov 2024 18:18:46 +0000
-Message-ID: <209186.r2456767108@nixpkgs.nixlore.dev>
-In-Reply-To: <209186@nixpkgs.nixlore.dev>
-References: <209186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.lookatme: reintroduce at 2.5.0
+Date: Wed, 04 Dec 2024 19:28:14 +0000
+Message-ID: <209302.c2518383956@nixpkgs.nixlore.dev>
+In-Reply-To: <209302@nixpkgs.nixlore.dev>
+References: <209302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209186#pullrequestreview-2456767108
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209302#issuecomment-2518383956
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please squash your commits and make sure the commit message follows CONTRIBUTING.md. LGTM otherwise
+Upstream project no longer actively maintained.
