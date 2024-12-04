@@ -1,15 +1,15 @@
-From: "sivizius" <sivizius@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] map-machine: init at unstable-2022-10-26
-Date: Sun, 10 Nov 2024 05:03:13 +0000
-Message-ID: <198459.c2466588247@nixpkgs.nixlore.dev>
-In-Reply-To: <198459@nixpkgs.nixlore.dev>
-References: <198459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mastodon: sync nginx configuration with upstream's recommendation
+Date: Wed, 04 Dec 2024 09:48:19 +0000
+Message-ID: <198130.c2516724660@nixpkgs.nixlore.dev>
+In-Reply-To: <198130@nixpkgs.nixlore.dev>
+References: <198130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198459#issuecomment-2466588247
-X-GitHub-Login: sivizius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198130#issuecomment-2516724660
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Obsolete by https://github.com/NixOS/nixpkgs/pull/305602
+cc @erictapen
