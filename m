@@ -1,17 +1,31 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnome: check for package exclusions by name for default program modules
-Date: Sun, 01 Dec 2024 14:51:27 +0000
-Message-ID: <247036.c2509801977@nixpkgs.nixlore.dev>
-In-Reply-To: <247036@nixpkgs.nixlore.dev>
-References: <247036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] doc: Document disabling cargo phases in Rust builds
+Date: Wed, 04 Dec 2024 06:21:51 +0000
+Message-ID: <247035.rc1868782249@nixpkgs.nixlore.dev>
+In-Reply-To: <247035.patch.0b55a4f0d4da@nixpkgs.nixlore.dev>
+References: <247035@nixpkgs.nixlore.dev> <247035.patch.0b55a4f0d4da@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247036#issuecomment-2509801977
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247035#discussion_r1868782249
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I lost track of this.
+> diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
+> @@ -397,9 +397,13 @@ In this scenario, the `checkPhase` will be ran in `debug` mode as well.
+> [...]
+>  In these cases, it's recommended to override the `buildPhase`/`installPhase`/`checkPhase`.
+> -
+>  Otherwise, some steps may fail because of the modified directory structure of `target/`.
+>  
+> +If you want to run hooks from other build systems, instead of overriding the phases,
+> +you can set `dontCargoBuild`/`dontCargoInstall`/`dontCargoCheck` to `true` to
+> +use the [default phases from `stdenv`](#sec-stdenv-phases), which execute make
+> +targets and can be controlled by various variables in the derivation.
 
-It definitely makes sense to have the `notExcluded` match the behaviour of `utils.removePackagesByName`.
+```suggestion
+If you have to use build system other than cargo, instead of overriding the phases,
+you can set `dontCargoBuild`/`dontCargoInstall`/`dontCargoCheck` to `true` to
+use the [default phases from `stdenv`](#sec-stdenv-phases).
+```
