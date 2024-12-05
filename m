@@ -1,15 +1,17 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] python3Packages.{altgraph,pyinstaller-hooks-contrib,macholib,PyInstaller,keyboard}: init at {0.17,2021.2,1.14,4.3,0.13.5}
-Date: Thu, 14 Nov 2024 00:53:03 +0000
-Message-ID: <129344.c2475125660@nixpkgs.nixlore.dev>
-In-Reply-To: <129344@nixpkgs.nixlore.dev>
-References: <129344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cupsd: Allow major upgrades of gutenprint with cups-genppdupdate.
+Date: Thu, 05 Dec 2024 16:27:04 +0000
+Message-ID: <129337.r2482236182@nixpkgs.nixlore.dev>
+In-Reply-To: <129337@nixpkgs.nixlore.dev>
+References: <129337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129344#issuecomment-2475125660
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129337#pullrequestreview-2482236182
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have publised the macholib package.
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
