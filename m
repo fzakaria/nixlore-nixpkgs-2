@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Jegp" <Jegp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pycom-fwtool: init at 1.16.5
-Date: Thu, 24 Oct 2024 06:25:20 +0000
-Message-ID: <184051.r2391411841@nixpkgs.nixlore.dev>
-In-Reply-To: <184051@nixpkgs.nixlore.dev>
-References: <184051@nixpkgs.nixlore.dev>
+Subject: Re: Zoom-us renders a black screen on Wayland
+Date: Thu, 05 Dec 2024 16:29:51 +0000
+Message-ID: <183657.c2520841806@nixpkgs.nixlore.dev>
+In-Reply-To: <183657@nixpkgs.nixlore.dev>
+References: <183657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184051#pullrequestreview-2391411841
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/183657#issuecomment-2520841806
+X-GitHub-Login: Jegp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM overall
+I suggest closing this for now, thanks for the help :)
