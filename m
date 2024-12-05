@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wraith-master: init at 1.2.1
-Date: Tue, 29 Oct 2024 08:17:43 +0000
-Message-ID: <169361.closed.1730189863@nixpkgs.nixlore.dev>
-In-Reply-To: <169361@nixpkgs.nixlore.dev>
-References: <169361@nixpkgs.nixlore.dev>
+Subject: Re: Using ZFS on desktop with stock kernel is bad experience
+Date: Thu, 05 Dec 2024 15:41:16 +0000
+Message-ID: <169457.c2520662361@nixpkgs.nixlore.dev>
+In-Reply-To: <169457@nixpkgs.nixlore.dev>
+References: <169457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169361
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169457#issuecomment-2520662361
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/zfs-yes-or-not/57032/6
