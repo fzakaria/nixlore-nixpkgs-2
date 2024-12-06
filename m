@@ -1,15 +1,15 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "twz123" <twz123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openjfx17: missing libjfxwebkit.so
-Date: Mon, 04 Nov 2024 03:00:05 +0000
-Message-ID: <183157.c2453743815@nixpkgs.nixlore.dev>
-In-Reply-To: <183157@nixpkgs.nixlore.dev>
-References: <183157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnome-commander: init at 1.14.3
+Date: Fri, 06 Dec 2024 23:09:11 +0000
+Message-ID: <183362.closed.1733526551@nixpkgs.nixlore.dev>
+In-Reply-To: <183362@nixpkgs.nixlore.dev>
+References: <183362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/183157#issuecomment-2453743815
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183362
+X-GitHub-Login: twz123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can reproduce this. I'm wondering if this was intended by upstream?
+Closed without merging.
