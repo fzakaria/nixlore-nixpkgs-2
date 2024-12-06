@@ -1,13 +1,13 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lib.extendMkDerivation: init
-Date: Fri, 06 Dec 2024 15:59:33 +0000
-Message-ID: <234651.rc1873564083@nixpkgs.nixlore.dev>
+Date: Fri, 06 Dec 2024 16:00:46 +0000
+Message-ID: <234651.rc1873568369@nixpkgs.nixlore.dev>
 In-Reply-To: <234651.rc1866101056@nixpkgs.nixlore.dev>
 References: <234651@nixpkgs.nixlore.dev> <234651.rc1866101056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234651#discussion_r1873564083
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234651#discussion_r1873568369
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    `extendMkDerivation` takes an extra attribute set to confgure its behaviour.
 
-This made me realise I do not know whether there is consensus on whether a specific spelling is prefered for things like behavior vs. behaviour?
+I'm fine with either, actually. "Confgure" was the actual spelling fix. 😀
