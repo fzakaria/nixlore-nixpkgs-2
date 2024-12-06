@@ -1,15 +1,15 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pr-template: Move contributor instructions to CONTRIBUTING.md
-Date: Thu, 28 Nov 2024 20:41:32 +0000
-Message-ID: <238019.closed.1732826492@nixpkgs.nixlore.dev>
-In-Reply-To: <238019@nixpkgs.nixlore.dev>
-References: <238019@nixpkgs.nixlore.dev>
+Subject: Re: emacsWithPackages' clearing of EMACSLOADPATH breaks emacs-async
+Date: Fri, 06 Dec 2024 14:25:17 +0000
+Message-ID: <237855.c2523363958@nixpkgs.nixlore.dev>
+In-Reply-To: <237855@nixpkgs.nixlore.dev>
+References: <237855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238019
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237855#issuecomment-2523363958
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+fixed by https://github.com/NixOS/nixpkgs/pull/361145
