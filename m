@@ -1,17 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] timoni: fix update script files output path
-Date: Sat, 30 Nov 2024 22:46:43 +0000
-Message-ID: <255855.r2471211335@nixpkgs.nixlore.dev>
-In-Reply-To: <255855@nixpkgs.nixlore.dev>
-References: <255855@nixpkgs.nixlore.dev>
+Subject: Re: Secure Boot support
+Date: Fri, 06 Dec 2024 17:49:16 +0000
+Message-ID: <255643.c2523847262@nixpkgs.nixlore.dev>
+In-Reply-To: <255643@nixpkgs.nixlore.dev>
+References: <255643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255855#pullrequestreview-2471211335
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255643#issuecomment-2523847262
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Duplicate of https://github.com/NixOS/nixpkgs/issues/42127
 
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+(Closed this way as completed paints the wrong picture)
