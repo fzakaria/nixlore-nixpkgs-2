@@ -1,27 +1,27 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lib.extendMkDerivation: init
-Date: Tue, 03 Dec 2024 19:22:12 +0000
-Message-ID: <234651.rc1868272037@nixpkgs.nixlore.dev>
-In-Reply-To: <234651.rc1866213523@nixpkgs.nixlore.dev>
-References: <234651@nixpkgs.nixlore.dev> <234651.rc1866213523@nixpkgs.nixlore.dev>
+Date: Fri, 06 Dec 2024 15:59:33 +0000
+Message-ID: <234651.rc1873564083@nixpkgs.nixlore.dev>
+In-Reply-To: <234651.rc1866101056@nixpkgs.nixlore.dev>
+References: <234651@nixpkgs.nixlore.dev> <234651.rc1866101056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234651#discussion_r1868272037
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234651#discussion_r1873564083
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/build-helpers/fixed-point-arguments.chapter.md b/doc/build-helpers/fixed-point-arguments.chapter.md
-> @@ -0,0 +1,185 @@
+> diff --git a/lib/customisation.nix b/lib/customisation.nix
+> @@ -661,4 +662,196 @@ rec {
 > [...]
+> +    or when it is passed an overlay-style function in `overrideAttrs`.
 > +
-> +  # No need of `args //` here.
-> +  # The whole set of input arguments is passed in advance.
-> +  {
-> +    # Attributes to update
-> +    inherit preferLocalBuild allowSubstitute;
-> +  }
-> +)
+> +    Instead of composing new `stdenv.mkDerivation`-like build helpers
+> +    using normal function composition,
+> +    `extendMkDerivation` makes sure that the returned build helper
+> +    supports such first class recursion like `mkDerivation` does.
+> +
+> +    `extendMkDerivation` takes an extra attribute set to confgure its behaviour.
 
-IIRC, they were formatted with nixfmt-rfc-style months ago. The formatter may have changed a bit. I'll format it again.
+This made me realise I do not know whether there is consensus on whether a specific spelling is prefered for things like behavior vs. behaviour?
