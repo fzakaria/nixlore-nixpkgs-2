@@ -1,18 +1,41 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "gcoremans" <gcoremans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: shotcut: GLib-GIO-ERROR: Settings schema 'org.gtk.Settings.ColorChooser' is not installed
-Date: Wed, 27 Nov 2024 18:20:17 +0000
-Message-ID: <154150.c2504538852@nixpkgs.nixlore.dev>
-In-Reply-To: <154150@nixpkgs.nixlore.dev>
-References: <154150@nixpkgs.nixlore.dev>
+Subject: Re: Building a NixOS system with the linux_rpi* kernels fails with `Module ... not found in directory`
+Date: Sun, 08 Dec 2024 01:28:24 +0000
+Message-ID: <154163.c2525370849@nixpkgs.nixlore.dev>
+In-Reply-To: <154163@nixpkgs.nixlore.dev>
+References: <154163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154150#issuecomment-2504538852
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154163#issuecomment-2525370849
+X-GitHub-Login: gcoremans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this still an issue? I couldn't reproduce it with `env -i HOME="$HOME" DISPLAY="$DISPLAY" WAYLAND_DISPLAY="$WAYLAND_DISPLAY" XDG_RUNTIME_DIR="$XDG_RUNTIME_DIR" QT_QPA_PLATFORM="xcb" ./result/bin/shotcut`
+I'm running into a different error when attempting to crosscompile the linux_rpi2 kernel from x86_64 to armv7l:
 
-If it still is in then add `--prefix XDG_DATA_DIRS : "${gtk3}/share/gsettings-schemas/${gtk3.name}/"` 
-to https://github.com/NixOS/nixpkgs/blob/a3a67865fbbd5309e4f90d48b68a05da26434e18/pkgs/by-name/sh/shotcut/package.nix#L60
+```
+  CC [M]  drivers/iio/adc/vf610_adc.o
+  CC [M]  drivers/iio/adc/viperboard_adc.o
+  CC [M]  drivers/iio/adc/xilinx-xadc-core.o
+  CC [M]  drivers/iio/adc/xilinx-xadc-events.o
+  CC [M]  drivers/iio/adc/sd_adc_modulator.o
+  LD [M]  drivers/iio/industrialio.o
+  LD [M]  drivers/iio/pressure/bmp280.o
+  LD [M]  drivers/iio/pressure/st_pressure.o
+  LD [M]  drivers/iio/adc/xilinx-xadc.o
+  AR      built-in.a
+  AR      vmlinux.a
+  LD      vmlinux.o
+  OBJCOPY modules.builtin.modinfo
+  GEN     modules.builtin
+  GEN     .vmlinux.objs
+  MODPOST Module.symvers
+ERROR: modpost: "__aeabi_uldivmod" [drivers/pwm/pwm-rp1.ko] undefined!
+ERROR: modpost: "__aeabi_uldivmod" [drivers/media/platform/raspberrypi/rp1_cfe/rp1-cfe.ko] undefined!
+ERROR: modpost: "__aeabi_ldivmod" [drivers/media/platform/raspberrypi/rp1_cfe/rp1-cfe.ko] undefined!
+make[1]: *** [../scripts/Makefile.modpost:126: Module.symvers] Error 1
+make: *** [../Makefile:1966: modpost] Error 2
+```
+
+I do not know if this is the same issue or a different bug affecting the linux_rpi2 kernel, as the suggested overlay posted here does not resolve it.
