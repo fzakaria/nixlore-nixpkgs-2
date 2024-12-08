@@ -1,15 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_calligra_3.2.1_=E2=86=92_3.3.0?=
-Date: Fri, 27 Sep 2024 20:18:25 +0000
-Message-ID: <232868.closed.1727468305@nixpkgs.nixlore.dev>
-In-Reply-To: <232868@nixpkgs.nixlore.dev>
-References: <232868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ivpn: 3.10.15 -> 3.14.2
+Date: Sun, 08 Dec 2024 12:44:57 +0000
+Message-ID: <232801.closed.1733661897@nixpkgs.nixlore.dev>
+In-Reply-To: <232801@nixpkgs.nixlore.dev>
+References: <232801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232868
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232801
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
