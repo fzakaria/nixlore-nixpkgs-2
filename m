@@ -1,15 +1,15 @@
-From: "tecosaur" <tecosaur@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Module Request - Kopia
-Date: Thu, 21 Nov 2024 06:43:14 +0000
-Message-ID: <163024.c2490197233@nixpkgs.nixlore.dev>
-In-Reply-To: <163024@nixpkgs.nixlore.dev>
-References: <163024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] antsimulator: 3.1 -> 4.2
+Date: Sun, 08 Dec 2024 12:44:55 +0000
+Message-ID: <162690.closed.1733661895@nixpkgs.nixlore.dev>
+In-Reply-To: <162690@nixpkgs.nixlore.dev>
+References: <162690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163024#issuecomment-2490197233
-X-GitHub-Login: tecosaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162690
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Brilliant, I think that's the last piece!
+Closed without merging.
