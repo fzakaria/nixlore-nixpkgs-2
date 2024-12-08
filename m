@@ -1,15 +1,15 @@
-From: "anmonteiro" <anmonteiro@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.janeStreet: add v0.16 of packages
-Date: Wed, 04 Dec 2024 04:11:45 +0000
-Message-ID: <230267.closed.1733285505@nixpkgs.nixlore.dev>
-In-Reply-To: <230267@nixpkgs.nixlore.dev>
-References: <230267@nixpkgs.nixlore.dev>
+Subject: Re: Can't run webpack
+Date: Sun, 08 Dec 2024 21:47:58 +0000
+Message-ID: <230090.c2526397450@nixpkgs.nixlore.dev>
+In-Reply-To: <230090@nixpkgs.nixlore.dev>
+References: <230090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230267
-X-GitHub-Login: anmonteiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230090#issuecomment-2526397450
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Please try using the new `webpack-cli` package in nixpkgs, and open a new issue if there are problems!
