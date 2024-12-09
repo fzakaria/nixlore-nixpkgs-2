@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgs.path is very slow (20x slower hello package)
-Date: Fri, 06 Dec 2024 09:34:20 +0000
-Message-ID: <256640.closed.1733477660@nixpkgs.nixlore.dev>
-In-Reply-To: <256640@nixpkgs.nixlore.dev>
-References: <256640@nixpkgs.nixlore.dev>
+Subject: Re: Documentation: Consider Adding `metadata.keywords`
+Date: Mon, 09 Dec 2024 22:46:53 +0000
+Message-ID: <257032.c2529699111@nixpkgs.nixlore.dev>
+In-Reply-To: <257032@nixpkgs.nixlore.dev>
+References: <257032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256640
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257032#issuecomment-2529699111
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/searching-for-localai-doesn-t-return-the-localai-package/52355/7
