@@ -1,18 +1,20 @@
-From: "jaredmontoya" <jaredmontoya@users.noreply.github.com>
+From: "askeladd123" <askeladd123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Module request: Nushell configuration
-Date: Thu, 05 Dec 2024 13:48:36 +0000
-Message-ID: <193880.c2520378770@nixpkgs.nixlore.dev>
+Date: Mon, 09 Dec 2024 23:31:41 +0000
+Message-ID: <193880.c2529781619@nixpkgs.nixlore.dev>
 In-Reply-To: <193880@nixpkgs.nixlore.dev>
 References: <193880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193880#issuecomment-2520378770
-X-GitHub-Login: jaredmontoya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193880#issuecomment-2529781619
+X-GitHub-Login: askeladd123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was working on bringing support for loading environment scripts meant for bash into nushell.
-more information about that here: https://github.com/nix-community/home-manager/issues/4313
+@lychronicity 
+> Yes, this has already been brought up, along with working configurations.  There is even one such configuration on the unofficial NixOS Wiki, including a fix for the $PATH issue.  However, I think the other comments here (including myself) show that there is still sufficient interest in an actual NixOS module on par with `programs.fish`.
 
-But currently progress is stalled because https://github.com/NixOS/nixpkgs/pull/358950 is not getting merged due to ofborg not finishing darwin checks for more than 9 days: https://github.com/NixOS/nixpkgs/pull/358950/checks?check_run_id=33519605117.
+Do you have a link for this? I couldn't find it. A configuration where Nushell is default user shell and has correct PATH / binaries.
+
+**edit**: the reason Nushell as default shell did not have correct binaries in my case was home manager.
