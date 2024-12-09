@@ -1,15 +1,15 @@
-From: "mahyarmirrashed" <mahyarmirrashed@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package request: spamton-shimeji
-Date: Wed, 20 Nov 2024 06:46:25 +0000
-Message-ID: <259667.c2487631860@nixpkgs.nixlore.dev>
+Date: Mon, 09 Dec 2024 22:34:07 +0000
+Message-ID: <259667.c2529679180@nixpkgs.nixlore.dev>
 In-Reply-To: <259667@nixpkgs.nixlore.dev>
 References: <259667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259667#issuecomment-2487631860
-X-GitHub-Login: mahyarmirrashed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259667#issuecomment-2529679180
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd be comfortable trying my hand at this when I get more skilled with Nix.
+I'm confused. Are we packaging the spamton-shimeji fork or the original? (I assume you mean the former as the latter is literally 12-year-old abandonware)
