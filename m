@@ -1,22 +1,17 @@
-From: "eliasp" <eliasp@users.noreply.github.com>
+From: "Majiir" <Majiir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/wireguard-networkd: init
-Date: Tue, 10 Dec 2024 14:09:40 +0000
-Message-ID: <259092.c2531741833@nixpkgs.nixlore.dev>
+Date: Tue, 10 Dec 2024 16:20:31 +0000
+Message-ID: <259092.c2532198165@nixpkgs.nixlore.dev>
 In-Reply-To: <259092@nixpkgs.nixlore.dev>
 References: <259092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259092#issuecomment-2531741833
-X-GitHub-Login: eliasp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259092#issuecomment-2532198165
+X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wouldn't it make more sense in general, not only limited to `stateVersion < 25.05` to:
-- configure the private key as credential for `systemd-networkd.service`, e.g. `LoadCredential=wg-${name}-private-key:${privateKeyFile}`
-- point `PrivateKey=` of the WireGuard `.netdev` to the credential using the `@` prefix: `PrivateKey=@wg-${name}-private-key`
+Yes, I'll add credentials support. It wasn't in the original PR since networkd only added credential support for Wireguard recently.
 
-This should:
-- ensure the credential's permissions don't need to be manually adjusted for `systemd-networkd`'s user to be able to read it
-- work independent of the stateVersion
-- use the most secure "channel" for filesystem-based service credentials there currently is, since permissions can be kept to a minimum
+I'd prefer this over a `stateVersion` check. But if this is causing trouble in the meantime, we can default `networking.wireguard.useNetworkd` to `false` until it's ready to be enabled by default.
