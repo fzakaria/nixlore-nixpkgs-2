@@ -1,19 +1,19 @@
-From: "sifmelcara" <sifmelcara@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] beeref: init at 0.2.0, python3Packages.rectangle-packer: init at 2.0.1
-Date: Sat, 30 Nov 2024 23:23:46 +0000
-Message-ID: <195301.c2509475405@nixpkgs.nixlore.dev>
-In-Reply-To: <195301@nixpkgs.nixlore.dev>
-References: <195301@nixpkgs.nixlore.dev>
+Subject: Re: Missing GNOME Circle apps
+Date: Wed, 11 Dec 2024 06:17:59 +0000
+Message-ID: <195280.c2533733409@nixpkgs.nixlore.dev>
+In-Reply-To: <195280@nixpkgs.nixlore.dev>
+References: <195280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195301#issuecomment-2509475405
-X-GitHub-Login: sifmelcara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195280#issuecomment-2533733409
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Hi, I'm not interested in this at this moment, please feel free to pick it up.
-> 
-> only read this now… does this still apply?
+Would there be any interest in forming a team around these apps?
 
-Yes. This PR was created in 2022 so it's quite outdated,  I saw you opened #324581 , feel free to tag me for review when it's ready!
+Given the activity here, the amount of apps in the circle now (with more being added all the time), and their usually massive similarities, I was thinking it could be good to have alongside the core GNOME team -- sorta like what they do upstream :p
+
+cc @Aleksanaa, since I've seen you active around the GTK/libadwaita stuff
