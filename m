@@ -1,13 +1,13 @@
-From: "Majiir" <Majiir@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/generations-dir: Improve symlinking in `/boot`
-Date: Thu, 12 Dec 2024 00:24:56 +0000
-Message-ID: <198728.rc1881194503@nixpkgs.nixlore.dev>
+Date: Thu, 12 Dec 2024 08:41:28 +0000
+Message-ID: <198728.rc1881610239@nixpkgs.nixlore.dev>
 In-Reply-To: <198728.rc1879436910@nixpkgs.nixlore.dev>
 References: <198728@nixpkgs.nixlore.dev> <198728.rc1879436910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198728#discussion_r1881194503
-X-GitHub-Login: Majiir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198728#discussion_r1881610239
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      # versions of generations-dir.
 > +      if test -d $defaultdir -a ! -L $defaultdir; then
 
-The delete is required. If `$defaultdir` is not deleted, then the following `ln` would error out with `ln: default: cannot overwrite directory`.
-
-Further up, there is an unconditional `rm -Rf /boot/system*`. The updates are already destructive and not atomic. Improvements in those areas would be nice, but is it a blocker?
-
-Is the concern that users are storing files in `/boot/default` other than those created by `generationsDir`? If so, then what kind of warning would help? At this point in the script, we either finish setting up `/boot` or the user is left with an unbootable system.
+It's always hard to tell what is in scope of the bootloader script. IMO if there's an existing directory that contains anything but the files we're about to put there, we should just abort.
