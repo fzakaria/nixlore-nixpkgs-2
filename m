@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Spyder crash: ModuleNotFoundError: No module named 'zmq'
-Date: Sat, 02 Nov 2024 23:32:21 +0000
-Message-ID: <205497.closed.1730590341@nixpkgs.nixlore.dev>
-In-Reply-To: <205497@nixpkgs.nixlore.dev>
-References: <205497@nixpkgs.nixlore.dev>
+Subject: Re: patched rox-filer from jun7
+Date: Thu, 12 Dec 2024 07:42:13 +0000
+Message-ID: <205105.c2538035410@nixpkgs.nixlore.dev>
+In-Reply-To: <205105@nixpkgs.nixlore.dev>
+References: <205105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205497
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205105#issuecomment-2538035410
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Pinging package maintainer @proteansec. Considering that the original ROX-Filer has had no releases since 2014, should we switch `rox-filer` to use a maintained fork?
