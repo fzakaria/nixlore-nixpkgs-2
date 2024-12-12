@@ -1,15 +1,15 @@
-From: "programmingehablinux" <programmingehablinux@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ulauncher does not show installed apps
-Date: Thu, 26 Sep 2024 14:22:35 +0000
-Message-ID: <214668.c2377124008@nixpkgs.nixlore.dev>
-In-Reply-To: <214668@nixpkgs.nixlore.dev>
-References: <214668@nixpkgs.nixlore.dev>
+Subject: Re: Request for actively maintained fork of WordNet
+Date: Thu, 12 Dec 2024 07:28:14 +0000
+Message-ID: <214940.c2538013521@nixpkgs.nixlore.dev>
+In-Reply-To: <214940@nixpkgs.nixlore.dev>
+References: <214940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214668#issuecomment-2377124008
-X-GitHub-Login: programmingehablinux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214940#issuecomment-2538013521
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After I learned that I can run Ulauncher from the terminal by typing 'ulauncher', I don’t remember where I read that, but it works. I used this to create a shortcut, and it works well, even though the app doesn’t appear with other apps.
+The package is unmaintained. The closest thing it has to a maintainer is @trofi.
