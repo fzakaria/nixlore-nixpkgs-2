@@ -1,17 +1,32 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: prismlauncher: OpenAL fails to initialize, no audio in-game
-Date: Sun, 01 Dec 2024 11:02:57 +0000
-Message-ID: <206378.c2509694119@nixpkgs.nixlore.dev>
-In-Reply-To: <206378@nixpkgs.nixlore.dev>
-References: <206378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openxr-hpp: init at 1.0.26
+Date: Fri, 13 Dec 2024 18:41:36 +0000
+Message-ID: <206491.rc1884342074@nixpkgs.nixlore.dev>
+In-Reply-To: <206491.patch.9a0066b97318@nixpkgs.nixlore.dev>
+References: <206491@nixpkgs.nixlore.dev> <206491.patch.9a0066b97318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206378#issuecomment-2509694119
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206491#discussion_r1884342074
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd recommend you create shells for each of your projects, or alternatively create shells for each kind of project. The big advantage of Nix is that you don't need to have all your development dependencies installed globally. Many people create a Nix Flake in every project that is tailored to the specific use case. That way, you have a portable and reproducible development environment.
+> diff --git a/pkgs/development/libraries/openxr-hpp/default.nix b/pkgs/development/libraries/openxr-hpp/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +
+> +  doCheck = true;
+> +  checkInputs = [ gtest ];
+> +
+> +  meta = with lib; {
+> +    description = "Open-Source OpenXR C++ language projection";
+> +    homepage = "https://github.com/KhronosGroup/OpenXR-Hpp";
+> +    license = licenses.asl20;
 
-You can also integrate these devShells into your usual shell/IDE using https://github.com/nix-community/nix-direnv.
+Let's add changelog:
+
+```suggestion
+    changelog = "https://github.com/KhronosGroup/OpenXR-Hpp/releases/tag/release-${version}";
+    license = licenses.asl20;
+```
