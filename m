@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sublime4: Reintroduce libredirect to fix pkexec invocations
-Date: Tue, 10 Dec 2024 16:37:33 +0000
-Message-ID: <124160.c2532240094@nixpkgs.nixlore.dev>
-In-Reply-To: <124160@nixpkgs.nixlore.dev>
-References: <124160@nixpkgs.nixlore.dev>
+Subject: Re: Package the Keyboard Layout Editor software
+Date: Sun, 15 Dec 2024 14:00:36 +0000
+Message-ID: <124134.closed.1734271236@nixpkgs.nixlore.dev>
+In-Reply-To: <124134@nixpkgs.nixlore.dev>
+References: <124134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124160#issuecomment-2532240094
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124134
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/how-to-override-a-nested-derivation/57227/1
+Closed.
