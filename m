@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add TerminusDB
-Date: Fri, 01 Nov 2024 09:55:57 +0000
-Message-ID: <200913.closed.1730454957@nixpkgs.nixlore.dev>
-In-Reply-To: <200913@nixpkgs.nixlore.dev>
-References: <200913@nixpkgs.nixlore.dev>
+Subject: Re: chrootenv fails with main: execvp(*argv, argv): No such file or directory
+Date: Sun, 15 Dec 2024 19:11:13 +0000
+Message-ID: <200721.c2544008267@nixpkgs.nixlore.dev>
+In-Reply-To: <200721@nixpkgs.nixlore.dev>
+References: <200721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200913
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200721#issuecomment-2544008267
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Yeah frankly we should drop `chrootenv` completely in favor of `bubblewrap`...
