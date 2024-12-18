@@ -1,15 +1,17 @@
-From: "twz123" <twz123@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnome-commander: init at 1.14.3
-Date: Fri, 06 Dec 2024 23:09:11 +0000
-Message-ID: <183362.closed.1733526551@nixpkgs.nixlore.dev>
-In-Reply-To: <183362@nixpkgs.nixlore.dev>
-References: <183362@nixpkgs.nixlore.dev>
+Subject: Re: rustPlatform.importCargoLock fails with git dependencies of the same package and version
+Date: Wed, 18 Dec 2024 20:35:02 +0000
+Message-ID: <183344.c2552220343@nixpkgs.nixlore.dev>
+In-Reply-To: <183344@nixpkgs.nixlore.dev>
+References: <183344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183362
-X-GitHub-Login: twz123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/183344#issuecomment-2552220343
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/cannot-build-package-of-rust-application-ln-failed-to-create-symbolic-link-permission-denied/57587/2
