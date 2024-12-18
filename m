@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kmicklas" <kmicklas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchFromGitLab: support for private repositories
-Date: Thu, 05 Dec 2024 12:13:06 +0000
-Message-ID: <176950.c2520151949@nixpkgs.nixlore.dev>
-In-Reply-To: <176950@nixpkgs.nixlore.dev>
-References: <176950@nixpkgs.nixlore.dev>
+Subject: Re: Feature request - services.zfs.autoSnapshot.enable: warn if no datasets are set up
+Date: Wed, 18 Dec 2024 20:00:35 +0000
+Message-ID: <176636.c2552163239@nixpkgs.nixlore.dev>
+In-Reply-To: <176636@nixpkgs.nixlore.dev>
+References: <176636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176950#issuecomment-2520151949
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176636#issuecomment-2552163239
+X-GitHub-Login: kmicklas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-First of all it is still a draft
+While we're at it, can we also get the documentation to point to how/where to add `com.sun:auto-snapshot`? It's certainly not obvious.
