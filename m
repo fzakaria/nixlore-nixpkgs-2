@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib/systems/parse.nix: mkSkeletonFromList: improve error message
-Date: Thu, 12 Dec 2024 17:30:47 +0000
-Message-ID: <211213.merged.1734024647@nixpkgs.nixlore.dev>
-In-Reply-To: <211213@nixpkgs.nixlore.dev>
-References: <211213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.captcha: init at 0.4
+Date: Thu, 19 Dec 2024 02:25:54 +0000
+Message-ID: <211528.closed.1734575154@nixpkgs.nixlore.dev>
+In-Reply-To: <211528@nixpkgs.nixlore.dev>
+References: <211528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211213
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211528
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fc31945f1e81ae72a666945b1162f8bae84796e3.
+Closed without merging.
