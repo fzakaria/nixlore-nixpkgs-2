@@ -1,15 +1,15 @@
-From: "yl3dy" <yl3dy@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pymanopt: incompatibility with scipy >=1.10
-Date: Fri, 22 Nov 2024 19:21:06 +0000
-Message-ID: <233629.closed.1732303266@nixpkgs.nixlore.dev>
-In-Reply-To: <233629@nixpkgs.nixlore.dev>
-References: <233629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsForQt5.libopenshot: fix intel darwin build
+Date: Thu, 19 Dec 2024 02:38:44 +0000
+Message-ID: <233699.closed.1734575924@nixpkgs.nixlore.dev>
+In-Reply-To: <233699@nixpkgs.nixlore.dev>
+References: <233699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233629
-X-GitHub-Login: yl3dy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233699
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
