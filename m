@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NANOVNA 0.4.0 not building on NIXOS unstable 22.11pre400958.762b0033295 (Raccoon)
-Date: Mon, 02 Dec 2024 18:14:33 +0000
-Message-ID: <187850.closed.1733163273@nixpkgs.nixlore.dev>
-In-Reply-To: <187850@nixpkgs.nixlore.dev>
-References: <187850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pdoc3: Fix failing tests
+Date: Thu, 19 Dec 2024 01:55:07 +0000
+Message-ID: <187709.closed.1734573307@nixpkgs.nixlore.dev>
+In-Reply-To: <187709@nixpkgs.nixlore.dev>
+References: <187709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187850
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187709
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
