@@ -1,15 +1,15 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Microsoft Intune Portal
-Date: Mon, 14 Oct 2024 16:15:27 +0000
-Message-ID: <196237.closed.1728922527@nixpkgs.nixlore.dev>
-In-Reply-To: <196237@nixpkgs.nixlore.dev>
-References: <196237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fira-code: add static fonts
+Date: Thu, 19 Dec 2024 02:05:17 +0000
+Message-ID: <196087.closed.1734573917@nixpkgs.nixlore.dev>
+In-Reply-To: <196087@nixpkgs.nixlore.dev>
+References: <196087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196237
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196087
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
