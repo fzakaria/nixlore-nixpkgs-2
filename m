@@ -1,13 +1,13 @@
-From: "jcumming" <jcumming@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shntool: add patch for WAVE Extensible Format support, for 24 bit flac files
-Date: Tue, 10 Dec 2024 05:51:19 +0000
-Message-ID: <245895.closed.1733809879@nixpkgs.nixlore.dev>
-In-Reply-To: <245895@nixpkgs.nixlore.dev>
-References: <245895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/autorandr: add matchEdid option
+Date: Thu, 19 Dec 2024 09:24:17 +0000
+Message-ID: <245779.closed.1734600257@nixpkgs.nixlore.dev>
+In-Reply-To: <245779@nixpkgs.nixlore.dev>
+References: <245779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245895
-X-GitHub-Login: jcumming
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245779
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
