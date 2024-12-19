@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: `pkgsCross.aarch64-multiplatform.jdk11.override { enableGnome2 = false; }`
-Date: Wed, 04 Dec 2024 11:43:48 +0000
-Message-ID: <217703.c2517099209@nixpkgs.nixlore.dev>
-In-Reply-To: <217703@nixpkgs.nixlore.dev>
-References: <217703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] brewtarget: 2.3.1 -> 3.0.6
+Date: Thu, 19 Dec 2024 02:28:18 +0000
+Message-ID: <217648.closed.1734575298@nixpkgs.nixlore.dev>
+In-Reply-To: <217648@nixpkgs.nixlore.dev>
+References: <217648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217703#issuecomment-2517099209
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217648
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/crosscompiling-kodi-to-armv7-fails/56968/3
+Closed without merging.
