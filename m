@@ -1,15 +1,15 @@
-From: "puffnfresh" <puffnfresh@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: df location
-Date: Wed, 27 Nov 2024 23:14:50 +0000
-Message-ID: <99387.closed.1732749290@nixpkgs.nixlore.dev>
-In-Reply-To: <99387@nixpkgs.nixlore.dev>
-References: <99387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/samba: Requires shares to be mounted
+Date: Thu, 19 Dec 2024 08:59:11 +0000
+Message-ID: <99065.closed.1734598751@nixpkgs.nixlore.dev>
+In-Reply-To: <99065@nixpkgs.nixlore.dev>
+References: <99065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99387
-X-GitHub-Login: puffnfresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99065
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
