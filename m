@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/wrappers: make mount have the +s bit.
-Date: Tue, 16 Jul 2024 15:42:37 +0000
-Message-ID: <95444.c2231265637@nixpkgs.nixlore.dev>
-In-Reply-To: <95444@nixpkgs.nixlore.dev>
-References: <95444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncurses: Enable --with-termlib
+Date: Sat, 21 Dec 2024 01:40:53 +0000
+Message-ID: <95141.closed.1734745253@nixpkgs.nixlore.dev>
+In-Reply-To: <95141@nixpkgs.nixlore.dev>
+References: <95141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95444#issuecomment-2231265637
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95141
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/cant-mount-samba-share-as-a-user/49171/1
+Closed without merging.
