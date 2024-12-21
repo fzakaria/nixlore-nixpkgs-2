@@ -1,13 +1,13 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amazon-ec2-utils: Merge with / replace ec2-utils
-Date: Wed, 04 Dec 2024 20:10:22 +0000
-Message-ID: <110930.closed.1733343022@nixpkgs.nixlore.dev>
-In-Reply-To: <110930@nixpkgs.nixlore.dev>
-References: <110930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] darwin.xnu: update and restructure
+Date: Sat, 21 Dec 2024 11:28:46 +0000
+Message-ID: <110840.closed.1734780526@nixpkgs.nixlore.dev>
+In-Reply-To: <110840@nixpkgs.nixlore.dev>
+References: <110840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110930
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110840
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
