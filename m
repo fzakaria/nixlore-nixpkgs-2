@@ -1,15 +1,15 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cura needs updated to 5.1
-Date: Sun, 22 Dec 2024 18:16:35 +0000
-Message-ID: <186570.c2558544799@nixpkgs.nixlore.dev>
-In-Reply-To: <186570@nixpkgs.nixlore.dev>
-References: <186570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pip-build-hook.sh: support enableParallelBuilding
+Date: Mon, 23 Dec 2024 18:13:49 +0000
+Message-ID: <186874.c2560120637@nixpkgs.nixlore.dev>
+In-Reply-To: <186874@nixpkgs.nixlore.dev>
+References: <186874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186570#issuecomment-2558544799
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186874#issuecomment-2560120637
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, you can add me. Wanted to upstream the package myself too.
+Closing due to lack of response for years.
