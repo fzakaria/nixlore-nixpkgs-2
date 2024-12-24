@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] meshtastic: fix version and add to all-packages
-Date: Thu, 19 Dec 2024 09:06:43 +0000
-Message-ID: <209394.closed.1734599203@nixpkgs.nixlore.dev>
-In-Reply-To: <209394@nixpkgs.nixlore.dev>
-References: <209394@nixpkgs.nixlore.dev>
+Subject: Re: [Packaging requests] CrossOver
+Date: Tue, 24 Dec 2024 19:31:35 +0000
+Message-ID: <209545.c2561364474@nixpkgs.nixlore.dev>
+In-Reply-To: <209545@nixpkgs.nixlore.dev>
+References: <209545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209394
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209545#issuecomment-2561364474
+X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Yes, this is what I'm after here. PR ready or not, having it as a draft allows others to help.
