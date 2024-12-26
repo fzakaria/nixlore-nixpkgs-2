@@ -1,19 +1,29 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "dot-file" <dot-file@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild fails cross-build a flake
-Date: Wed, 18 Dec 2024 20:47:44 +0000
-Message-ID: <166499.c2552239632@nixpkgs.nixlore.dev>
-In-Reply-To: <166499@nixpkgs.nixlore.dev>
-References: <166499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xash3d: init at 0.19.2
+Date: Thu, 26 Dec 2024 13:45:03 +0000
+Message-ID: <166081.rc1897933352@nixpkgs.nixlore.dev>
+In-Reply-To: <166081.rc838029269@nixpkgs.nixlore.dev>
+References: <166081@nixpkgs.nixlore.dev> <166081.rc838029269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166499#issuecomment-2552239632
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166081#discussion_r1897933352
+X-GitHub-Login: dot-file
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There is one case that this may still be an issue, and this would be if the user selects a Flake that is incompatible with the current system architecture, and the build works (e.g: it is already in Nix store) but the system can't run the resulting binary. I think this case is really unlikely to happen, but it may still be good to check the system architecture to be sure.
+> diff --git a/pkgs/games/xash3d/default.nix b/pkgs/games/xash3d/default.nix
+> @@ -0,0 +1,99 @@
+> [...]
+> +, cmake
+> +, pkg-config
+> +, SDL2
+> +, fontconfig
+> +, fetchgit
+> +, python3
+> +}:
+> +{ valve ? throw ''type valve directory for example nix-env --argstr valve "/home/max/valve" -iA xash3d'' } @ args:
 
-#366271 should fix this case. It is different from #166502 since we simply try to `exec` the new binary and capture the exception if it fails, but I think it is a simpler solution.
+> valve folder should be in the same directory where is xash3d located. 
 
-Technically in #366271 it means we will still run a `nixos-rebuild-ng` for a different architecture if the current system supports it (e.g.: via `boot.binfmt.emulatedSystems`), that may result in slower evaluation because we are using a Nix for another architecture. But I kind feel that this shouldn't be a big issue, and `--fast` will still work as expect.
+You can just set the XASH3D_BASEDIR variable. To make execution easier you can make a wrapper script that will load this variable from a config file and then run xash3d
