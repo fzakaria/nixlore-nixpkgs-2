@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] scanservjs: init at 2.27.1; nixos/scanservjs: init
-Date: Thu, 12 Dec 2024 16:01:22 +0000
-Message-ID: <249806.merged.1734019282@nixpkgs.nixlore.dev>
-In-Reply-To: <249806@nixpkgs.nixlore.dev>
-References: <249806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Pkg/swiftlint
+Date: Sun, 29 Dec 2024 15:30:50 +0000
+Message-ID: <250032.c2564759640@nixpkgs.nixlore.dev>
+In-Reply-To: <250032@nixpkgs.nixlore.dev>
+References: <250032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249806
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250032#issuecomment-2564759640
+X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a324bb35bc2b5e66e11bb0dc7850c75e786c290.
+SwiftLint was added in #318906
