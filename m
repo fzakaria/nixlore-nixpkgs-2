@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `webdav` package is no longer maintained upstream
-Date: Sat, 14 Dec 2024 00:47:48 +0000
-Message-ID: <208310.closed.1734137268@nixpkgs.nixlore.dev>
-In-Reply-To: <208310@nixpkgs.nixlore.dev>
-References: <208310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/mattermost: Clean up, modernize, support MySQL, support mmctl, and support plugin building
+Date: Mon, 30 Dec 2024 18:17:53 +0000
+Message-ID: <208181.c2565785596@nixpkgs.nixlore.dev>
+In-Reply-To: <208181@nixpkgs.nixlore.dev>
+References: <208181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208310
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208181#issuecomment-2565785596
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+ARM issues resolved, there was one more broken test suite that was also broken on x86. Ready to go!
