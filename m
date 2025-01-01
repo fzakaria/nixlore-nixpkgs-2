@@ -1,29 +1,25 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "meain" <meain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtcqs: init at 0.6.2
-Date: Wed, 20 Nov 2024 16:52:18 +0000
-Message-ID: <260371.rc1850674972@nixpkgs.nixlore.dev>
-In-Reply-To: <260371.rc1849800041@nixpkgs.nixlore.dev>
-References: <260371@nixpkgs.nixlore.dev> <260371.rc1849800041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wsl: init at 4.5.0
+Date: Wed, 01 Jan 2025 04:11:36 +0000
+Message-ID: <260388.c2566837347@nixpkgs.nixlore.dev>
+In-Reply-To: <260388@nixpkgs.nixlore.dev>
+References: <260388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260371#discussion_r1850674972
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260388#issuecomment-2566837347
+X-GitHub-Login: meain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rt/rtcqs/package.nix b/pkgs/by-name/rt/rtcqs/package.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +    inherit pname version;
-> +    hash = "sha256-DfeV9kGhdMf6hZ1iNJ0L3HUn7m8c1gRK5cjtJNUAvJI=";
-> +  };
-> +
-> +  build-system = with python3.pkgs; [ setuptools ];
-> +  dependencies = with python3.pkgs; [
-> +    tkinter
-> +    pysimplegui
+> Result of `nixpkgs-review pr 260388` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> 1 package failed to build:
+> 
+> 
+> ```
+> wsl> Running phase: checkPhase
+> wsl> panic: runtime error: invalid memory address or nil pointer dereference [recovered]
+> wsl>    panic: runtime error: invalid memory address or nil pointer dereference
+> ```
 
-I suppose you can restore the package (`git revert 04926621bbe0ce44d0d410115eaf7aac5f952270`), then revert the upgrade to version 5 too. I don't think there were any concerns with version 4.X of the package.
-
-Would be best to add an update scripts that does not update to version 5.
+I've bumped it to a newer version. I have tested this on darwin m series and seems to build now.
