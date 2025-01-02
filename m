@@ -1,70 +1,56 @@
 From: "mfrischknecht" <mfrischknecht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: PAM authentication for nginx not working on NixOS
-Date: Thu, 02 Jan 2025 04:54:33 +0000
-Message-ID: <117578.c2567285674@nixpkgs.nixlore.dev>
+Date: Thu, 02 Jan 2025 15:45:04 +0000
+Message-ID: <117578.c2567975407@nixpkgs.nixlore.dev>
 In-Reply-To: <117578@nixpkgs.nixlore.dev>
 References: <117578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117578#issuecomment-2567285674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117578#issuecomment-2567975407
 X-GitHub-Login: mfrischknecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-TL;DR: I have a way to reproduce the issue with `pamtester`, but I don't have a solution. I'd be glad about any input from people who know more PAM and systemd Voodoo than me :)
+After some further experiments, I have an update on the problem @DavHau and I are facing:
 
-Like @DavHau, I also just ran into this issue. I used the [workaround ](https://github.com/NixOS/nixpkgs/issues/117578#issuecomment-808150962) mentioned by @jluttine (which worked a while ago), but that broke for me, too.
+After bisecting all possible capabilities, I found that these changes allow NGINX to use PAM again:
 
-Now, I don't know enough about how PAM actually operates on a nitty gritty details level (and/or what changed in either Systemd or the NixOS integration that broke the NGINX-Auth further), and the things I tried to fiddle with didn't work out at all. I have, however, succeeded in adapting @DavHau's test command into something that actually reproduces the problem (i.e. the failure) on my machine. For that, have a look at this script: https://gist.github.com/mfrischknecht/79fbd792109428b580321c4aeb7e6799
-
-In order to directly run the test, make sure that `pamtester` is in `environment.systemPackages` (including it in the command turned out to be way too complicated) and run `sudo ./test.sh run nginx <pam_service> <user>`.
-
-For me, for example, the output looks something like this (obviously, behind `Password:`, I had to type in my password):
 ```
-[manuel@apps:~/source/nginx-pam]$ sudo ./test.sh run nginx nginx_manuel manuel
-Running as unit: test-pamtester.service; invocation ID: 1a9e4988f4454a7e915356c57d42f1a1
-Press ^] three times within 1s to disconnect TTY.
-Password:
-pamtester: Authentication failure
-Finished with result: exit-code
-Main processes terminated with: code=exited, status=1/FAILURE
-Service runtime: 3.927s
-CPU time consumed: 29ms
-Memory peak: 1.9M
-
-Log:
-Jan 02 05:42:42 apps systemd[1]: Started /run/current-system/sw/bin/pamtester nginx_manuel manuel authenticate.
-Jan 02 05:42:42 apps pamtester[3051719]: pam_succeed_if(nginx_manuel:auth): requirement "user = manuel" was met by user "manuel"
-Jan 02 05:42:42 apps pamtester[3051719]: pam_unix(nginx_manuel:auth): username [manuel] obtained
-Jan 02 05:42:44 apps pamtester[3051719]: pam_unix(nginx_manuel:auth): authentication failure; logname= uid=60 euid=60 tty= ruser= rhost=  user=manuel
-Jan 02 05:42:46 apps systemd[1]: test-pamtester.service: Main process exited, code=exited, status=1/FAILURE
-Jan 02 05:42:46 apps systemd[1]: test-pamtester.service: Failed with result 'exit-code'.
+CapabilityBoundingSet = lib.mkForce [ "CAP_SETUID" /* on top of: */ "CAP_NET_BIND_SERVICE" "CAP_SYS_RESOURCE" ];
+AmbientCapabilities   = lib.mkForce [ "CAP_SETUID" /* on top of: */ "CAP_NET_BIND_SERVICE" "CAP_SYS_RESOURCE" ];
 ```
-Switching out the `run` command into `print`, the script simply prints out the underlying `systemd-run` CLI command that simulates the PAM auth attempt using the systemd properties of `nginx.service`.
+
+Now, I don't think this is a satisfactory solution, as it effectively gives `nginx` sudo rights, so I tried to find out why this should now suddenly be necessary. I traced `setuid` calls using `bpftrace`, and indeed, `nginx` attempts `setuid(0)` for each auth request:
+
+```
+[nix-shell:/home/manuel/source/nginx-pam]# cat trace.bt
+#!/usr/bin/env bpftrace
+
+tracepoint:syscalls:sys_enter_setuid
+{
+        $target_uid = args->uid;
+        time("%H:%M:%S  ");
+        printf("%-6d %-6d %-16s %-6d\n", uid, pid, comm, $target_uid);
+        printf("%s\n\n", ustack);
+}
+
+[nix-shell:/home/manuel/source/nginx-pam]# ./trace.bt
+Attaching 1 probe...
+15:43:10  60     3109281 nginx            0
+
+        0x7fe5feee4e08
+```
 
 ---
 
-Now, the interesting thing: For me, like for @DavHau, this succeeds:
-```
-[manuel@apps:~/source/nginx-pam]$ sudo -u nginx pamtester nginx_manuel manuel authenticate
-Password:
-pamtester: successfully authenticated
-```
-...while the `systemd-run` version doesn't. Except: If I'm running `./test.sh print`, copy the command, and remove the `--property=User=nginx` argument (i.e. I run the test as `root` instead of the `nginx` user), it works; so I assume the reason really is some restriction imposed by systemd, but I have no idea which one.
+After some searching on GitHub, I found this change here:
+https://github.com/linux-pam/linux-pam/commit/b3020da7da384d769f27a8713257fbe1001878be
 
----
+*If* I am reading this right, this change has altered the behavior of `pam_unix.so` such that it now _always_ attempts to verify passwords using a `unix_chkpwd` helper, which _always_ involves `setuid(0)` *UNLESS* the password check has been explicitly built into `pam_unix.so`; see here:
+https://github.com/linux-pam/linux-pam/commit/b3020da7da384d769f27a8713257fbe1001878be#diff-d7ff6757d4f74b58323438695015c2f71e3d30c90033a14daae54e4b38faacafR254
 
-As for the systemd unit, I tried adding various combinations of the following additional settings, which also didn't help at all:
-```
-PrivateTmp = lib.mkForce false;
-ReadWritePaths = lib.mkForce [ "/tmp" ];
+...if `HELPER_COMPILE` is defined, then this code would not return `PAM_UNIX_RUN_HELPER`, but wind straight through to the bottom, returning `PAM_SUCCESS`, meaning that the password check would be attempted in the calling process directly, see:
+https://github.com/linux-pam/linux-pam/blob/8c2bb459417f363bb6a8ad54081ba671d039a8f6/modules/pam_unix/support.c#L768
 
-ProtectSystem = lib.mkForce false;
-PrivateUsers = lib.mkForce false;
-ReadOnlyPaths = lib.mkForce [ "/etc/pam.d" "/etc/shadow" ];
-
-CapabilityBoundingSet = lib.mkForce [ "CAP_DAC_READ_SEARCH" /* on top of: */ "CAP_NET_BIND_SERVICE" "CAP_SYS_RESOURCE" ];
-AmbientCapabilities   = lib.mkForce [ "CAP_DAC_READ_SEARCH" /* on top of: */ "CAP_NET_BIND_SERVICE" "CAP_SYS_RESOURCE" ];
-```
-Edit: And no, I obviously don't think that any of these are a good idea, but I had hoped that they allow me to get a coarse idea of what's wrong. I.e. if `CAP_DAC_*` worked, I'd assume the problem is file permission related.
+So, my understanding so far is that our problems stem mainly from the fact that `pam_unix.so` will attempt to run a password checking binary at all times now, unless we switch to a different build of PAM where `HELPER_COMPILE` has been set. I haven't figured out how the Nixpkgs build of PAM works exactly, though, so I don't know how easy this is to patch in.
