@@ -1,15 +1,26 @@
-From: "revuwa" <revuwa@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: RigelEngine (re-implementation of the game Duke Nukem II)
-Date: Tue, 03 Dec 2024 19:09:14 +0000
-Message-ID: <189620.c2515371853@nixpkgs.nixlore.dev>
-In-Reply-To: <189620@nixpkgs.nixlore.dev>
-References: <189620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rush: look for rush.rc in /etc
+Date: Sat, 04 Jan 2025 16:42:55 +0000
+Message-ID: <189915.c2571351856@nixpkgs.nixlore.dev>
+In-Reply-To: <189915@nixpkgs.nixlore.dev>
+References: <189915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189620#issuecomment-2515371853
-X-GitHub-Login: revuwa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189915#issuecomment-2571351856
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks a lot to all of you 💕
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 189915`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rush
