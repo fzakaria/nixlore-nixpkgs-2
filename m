@@ -1,13 +1,13 @@
-From: "ctheune" <ctheune@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Provide NixOS module option to enable the paperless exporter.
-Date: Sat, 04 Jan 2025 09:47:45 +0000
-Message-ID: <242084.rc1902957197@nixpkgs.nixlore.dev>
+Date: Sat, 04 Jan 2025 11:57:48 +0000
+Message-ID: <242084.rc1903087745@nixpkgs.nixlore.dev>
 In-Reply-To: <242084.rc1900915594@nixpkgs.nixlore.dev>
 References: <242084@nixpkgs.nixlore.dev> <242084.rc1900915594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242084#discussion_r1902957197
-X-GitHub-Login: ctheune
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242084#discussion_r1903087745
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +          "--compare-checksums" = true;
 > +          "--delete" = true;
 
-Unfortunately the mkOptionDefault ended up with values that weren't properly processed by the module system and turning them into a CLI stumbled over them still being attrsets instead of their actual values.
-
-I decided to go down a different route to avoid the submodule by just using `//` to mix in the user values.
+The type of `exporter.options` should be `with lib.types; attrsOf anything` so that attrsets are merged at the attribute level.
+Otherwise, multiple definitions of `exporter.options` are merged with `//` and the merge result is unpredictable (depends on definition evaluation order).
