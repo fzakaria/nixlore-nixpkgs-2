@@ -1,29 +1,21 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Provide NixOS module option to enable the paperless exporter.
-Date: Sat, 04 Jan 2025 21:45:49 +0000
-Message-ID: <242084.rc1903157461@nixpkgs.nixlore.dev>
-In-Reply-To: <242084.patch.865ab911551b@nixpkgs.nixlore.dev>
-References: <242084@nixpkgs.nixlore.dev> <242084.patch.865ab911551b@nixpkgs.nixlore.dev>
+Date: Sat, 04 Jan 2025 21:51:25 +0000
+Message-ID: <242084.r2530795125@nixpkgs.nixlore.dev>
+In-Reply-To: <242084@nixpkgs.nixlore.dev>
+References: <242084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242084#discussion_r1903157461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242084#pullrequestreview-2530795125
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
-> @@ -252,9 +252,60 @@ in
-> [...]
-> +    exporter = {
-> +
-> +      enable = lib.mkEnableOption "regular automatic document exports";
-> +
-> +      directory = lib.mkOption {
-> +        type = lib.types.str;
-> +        default = cfg.dataDir + "/exports";
-> +        defaultText = "\${dataDir}/exports";
+Approved.
 
-Nit: Any specific reason this is export***s*** (plural) by default?
+Migrated my config over to this and it was a breeze.
 
-I always used `export` and was confused by this.
+https://github.com/Atemu/nixos-config/commit/c34c9e9335a719f98da82a070adcfa3e5381c6f6
+
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>
