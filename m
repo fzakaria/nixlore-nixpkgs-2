@@ -1,13 +1,13 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "ctheune" <ctheune@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Provide NixOS module option to enable the paperless exporter.
-Date: Sat, 04 Jan 2025 13:11:22 +0000
-Message-ID: <242084.rc1903097367@nixpkgs.nixlore.dev>
+Date: Sat, 04 Jan 2025 15:32:21 +0000
+Message-ID: <242084.rc1903115380@nixpkgs.nixlore.dev>
 In-Reply-To: <242084.rc1903090225@nixpkgs.nixlore.dev>
 References: <242084@nixpkgs.nixlore.dev> <242084.rc1903090225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242084#discussion_r1903097367
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242084#discussion_r1903115380
+X-GitHub-Login: ctheune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +      onCalendar = lib.mkOption {
 
-I don't see a clear preference in that distribution.
-
-I agree that we should standardise one name but I don't think we should do that as part of this PR.
+Yeah, there's arguments in all kinds of directions here and I agree that standardizing this should be separate. I'll keep it as is.
