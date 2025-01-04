@@ -1,13 +1,13 @@
-From: "ctheune" <ctheune@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Provide NixOS module option to enable the paperless exporter.
-Date: Sat, 04 Jan 2025 18:11:23 +0000
-Message-ID: <242084.rc1903134350@nixpkgs.nixlore.dev>
+Date: Sat, 04 Jan 2025 18:50:22 +0000
+Message-ID: <242084.rc1903138766@nixpkgs.nixlore.dev>
 In-Reply-To: <242084.rc1900915594@nixpkgs.nixlore.dev>
 References: <242084@nixpkgs.nixlore.dev> <242084.rc1900915594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242084#discussion_r1903134350
-X-GitHub-Login: ctheune
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242084#discussion_r1903138766
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          "--compare-checksums" = true;
 > +          "--delete" = true;
 
-> @ctheune, yes (with `mkOptionDefault` instead of `mkDefault`). Because most importantly, the `apply` approach breaks this use case:
-
-Hmm. My test was satisfied with `mkDefault`, however, to apply `mkOptionDefault` I had to adapt it a bit further and use `v.default` instead of `v`. 
-
-I've committed the current state with `mkOptionDefault`.
+(You forgot to push.)
