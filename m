@@ -1,21 +1,27 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "ctheune" <ctheune@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Provide NixOS module option to enable the paperless exporter.
-Date: Sat, 04 Jan 2025 21:51:25 +0000
-Message-ID: <242084.r2530795125@nixpkgs.nixlore.dev>
-In-Reply-To: <242084@nixpkgs.nixlore.dev>
-References: <242084@nixpkgs.nixlore.dev>
+Date: Sun, 05 Jan 2025 06:28:01 +0000
+Message-ID: <242084.rc1903205356@nixpkgs.nixlore.dev>
+In-Reply-To: <242084.rc1900915594@nixpkgs.nixlore.dev>
+References: <242084@nixpkgs.nixlore.dev> <242084.rc1900915594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242084#pullrequestreview-2530795125
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242084#discussion_r1903205356
+X-GitHub-Login: ctheune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
+> @@ -252,9 +252,59 @@ in
+> [...]
+> +
+> +      options = lib.mkOption {
+> +         type = lib.types.attrs;
+> +         default = {
+> +          "no-progress-bar" = true;
+> +          "--no-color" = true;
+> +          "--compare-checksums" = true;
+> +          "--delete" = true;
 
-Migrated my config over to this and it was a breeze.
-
-https://github.com/Atemu/nixos-config/commit/c34c9e9335a719f98da82a070adcfa3e5381c6f6
-
-Reviewed-by: Atemu <Atemu@users.noreply.github.com>
+Apparently so, yeah ... thanks for the reminder! Here it is.
