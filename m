@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Clarifying edits to cross-compilation docs
-Date: Sun, 05 Jan 2025 15:07:48 +0000
-Message-ID: <127115.c2571657130@nixpkgs.nixlore.dev>
+Date: Mon, 06 Jan 2025 00:21:27 +0000
+Message-ID: <127115.r2531008171@nixpkgs.nixlore.dev>
 In-Reply-To: <127115@nixpkgs.nixlore.dev>
 References: <127115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127115#issuecomment-2571657130
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127115#pullrequestreview-2531008171
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, cross-qa-emulation needs to go in `doc/redirects.json`.
+Approved.
+
+Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
