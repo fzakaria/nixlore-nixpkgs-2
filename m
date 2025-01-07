@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix the vim updater when adding new plugins
-Date: Mon, 06 Jan 2025 09:46:23 +0000
-Message-ID: <234296.closed.1736156783@nixpkgs.nixlore.dev>
-In-Reply-To: <234296@nixpkgs.nixlore.dev>
-References: <234296@nixpkgs.nixlore.dev>
+Subject: Re: gnome-shell crashes on login
+Date: Tue, 07 Jan 2025 08:27:38 +0000
+Message-ID: <234265.c2574668224@nixpkgs.nixlore.dev>
+In-Reply-To: <234265@nixpkgs.nixlore.dev>
+References: <234265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234296
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/234265#issuecomment-2574668224
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/gnome-keyring-slow-start/58364/3
