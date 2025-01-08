@@ -1,15 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flake.nix: provide nixpkgs used to build nixos to modules
-Date: Fri, 20 Dec 2024 15:28:52 +0000
-Message-ID: <224471.closed.1734708532@nixpkgs.nixlore.dev>
-In-Reply-To: <224471@nixpkgs.nixlore.dev>
-References: <224471@nixpkgs.nixlore.dev>
+Subject: Re: wine64: wine64-preloader crashes intermittently on macOS 13.3
+Date: Wed, 08 Jan 2025 17:45:50 +0000
+Message-ID: <224209.c2578263168@nixpkgs.nixlore.dev>
+In-Reply-To: <224209@nixpkgs.nixlore.dev>
+References: <224209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224471
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224209#issuecomment-2578263168
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closing this because the linked pr was merged, re-open if it should still be open.
