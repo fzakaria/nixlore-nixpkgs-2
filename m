@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "leg7" <leg7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ttaenc: init at 3.4.1
-Date: Thu, 19 Dec 2024 02:11:22 +0000
-Message-ID: <238757.c2552627396@nixpkgs.nixlore.dev>
-In-Reply-To: <238757@nixpkgs.nixlore.dev>
-References: <238757@nixpkgs.nixlore.dev>
+Subject: Re: Tinycc package does not get packages added to search paths
+Date: Thu, 09 Jan 2025 13:34:06 +0000
+Message-ID: <238713.c2580169732@nixpkgs.nixlore.dev>
+In-Reply-To: <238713@nixpkgs.nixlore.dev>
+References: <238713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238757#issuecomment-2552627396
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238713#issuecomment-2580169732
+X-GitHub-Login: leg7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #366402
+Any updates on this? It makes tcc completetly unusable for anything non trivial.
