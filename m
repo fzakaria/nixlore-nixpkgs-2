@@ -1,17 +1,19 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] stdenv: option to determine SOURCE_DATE_EPOCH in fetchers
-Date: Thu, 09 Jan 2025 12:59:22 +0000
-Message-ID: <256270.c2580095425@nixpkgs.nixlore.dev>
+Date: Thu, 09 Jan 2025 13:07:31 +0000
+Message-ID: <256270.c2580113445@nixpkgs.nixlore.dev>
 In-Reply-To: <256270@nixpkgs.nixlore.dev>
 References: <256270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256270#issuecomment-2580095425
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256270#issuecomment-2580113445
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree that it'd be at least okay to have this too but I really wouldn't want people to rely on this when better alternatives exist tbh.
+> I really wouldn't want people to rely on this when better alternatives exist tbh.
 
-Ideally though, you should never need to manually touch packages to update them anyways and should always have an automated updater do it for you. In that case it doesn't matter whether it's 2, 3 or more fields you need to touch because the script will just do it for you.
+This we can agree on, of course!
+
+Currently, I think there are still cases where using the `SOURCE_DATE_EPOCH` attribute is not 'better': it adds a bit of noise and doesn't change when you `overrideAttrs` the `src` of a derivation. I do see the appeal when the package is updated via an automated updater anyway, but I suspect there's still quite a lot of packages that don't have those.
