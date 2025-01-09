@@ -1,15 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] stdenv: option to determine SOURCE_DATE_EPOCH in fetchers
-Date: Thu, 09 Jan 2025 12:18:24 +0000
-Message-ID: <256270.c2580017944@nixpkgs.nixlore.dev>
+Date: Thu, 09 Jan 2025 12:27:35 +0000
+Message-ID: <256270.c2580034742@nixpkgs.nixlore.dev>
 In-Reply-To: <256270@nixpkgs.nixlore.dev>
 References: <256270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256270#issuecomment-2580017944
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256270#issuecomment-2580034742
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@raboof I take it you still want to go ahead with this rather than https://github.com/NixOS/nixpkgs/pull/358569?
+To be honest I hadn't noticed #358569 yet :facepalm:
+
+I think it's not either-or: #358569 seems nice for projects that use `update-source-version`, but I still see value in the approach sketched out in this PR as well: I don't think we should tell people to 'manually' update SOURCE_DATE_EPOCH attributes in package definitions.
