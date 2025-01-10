@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "NovaViper" <NovaViper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-slint: init at 2023-07-30
-Date: Wed, 08 Jan 2025 17:41:04 +0000
-Message-ID: <246224.closed.1736358064@nixpkgs.nixlore.dev>
-In-Reply-To: <246224@nixpkgs.nixlore.dev>
-References: <246224@nixpkgs.nixlore.dev>
+Subject: Re: Prusa-Slicer Printables.com integration is broken
+Date: Fri, 10 Jan 2025 04:24:27 +0000
+Message-ID: <246261.c2581715390@nixpkgs.nixlore.dev>
+In-Reply-To: <246261@nixpkgs.nixlore.dev>
+References: <246261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246224
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246261#issuecomment-2581715390
+X-GitHub-Login: NovaViper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Was the printables integration issue addressed? It still seems to be broken unfortunately even with 2.9.0 😢
