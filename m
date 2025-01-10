@@ -1,15 +1,15 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pip-build-hook.sh: support enableParallelBuilding
-Date: Mon, 23 Dec 2024 18:13:49 +0000
-Message-ID: <186874.closed.1734977629@nixpkgs.nixlore.dev>
-In-Reply-To: <186874@nixpkgs.nixlore.dev>
-References: <186874@nixpkgs.nixlore.dev>
+Subject: Re: cura needs updated to 5.1
+Date: Fri, 10 Jan 2025 11:44:47 +0000
+Message-ID: <186570.c2582516691@nixpkgs.nixlore.dev>
+In-Reply-To: <186570@nixpkgs.nixlore.dev>
+References: <186570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186874
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186570#issuecomment-2582516691
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+There is #372614 now.
