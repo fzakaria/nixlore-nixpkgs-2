@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [DRAFT] appleseed: 2.0.5-beta -> 2.1.0-beta
-Date: Wed, 04 Dec 2024 20:06:06 +0000
-Message-ID: <182690.closed.1733342766@nixpkgs.nixlore.dev>
-In-Reply-To: <182690@nixpkgs.nixlore.dev>
-References: <182690@nixpkgs.nixlore.dev>
+Subject: Re: nox crash on NixOS 22.05
+Date: Sat, 11 Jan 2025 22:32:27 +0000
+Message-ID: <182871.c2585466517@nixpkgs.nixlore.dev>
+In-Reply-To: <182871@nixpkgs.nixlore.dev>
+References: <182871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182690
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182871#issuecomment-2585466517
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Seems to be fixed in recent nixpkgs - should this be closed?
