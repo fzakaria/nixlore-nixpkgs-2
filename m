@@ -1,15 +1,15 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SHA Sum of Ideamaker no longer correct
-Date: Fri, 13 Dec 2024 06:19:20 +0000
-Message-ID: <121185.closed.1734070760@nixpkgs.nixlore.dev>
-In-Reply-To: <121185@nixpkgs.nixlore.dev>
-References: <121185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github/workflows/format-comment: init
+Date: Sat, 11 Jan 2025 11:27:09 +0000
+Message-ID: <121379.c2585209506@nixpkgs.nixlore.dev>
+In-Reply-To: <121379@nixpkgs.nixlore.dev>
+References: <121379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121185
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121379#issuecomment-2585209506
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+I don't think we need this anymore with the full tree formatted soon and nixfmt ci checks in place. Closing, feel free to re-open, if you disagree.
