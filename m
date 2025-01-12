@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rush: look for rush.rc in /etc
-Date: Sat, 04 Jan 2025 16:43:08 +0000
-Message-ID: <189915.merged.1736008988@nixpkgs.nixlore.dev>
-In-Reply-To: <189915@nixpkgs.nixlore.dev>
-References: <189915@nixpkgs.nixlore.dev>
+Subject: Re: Feature Request: Diffing NixOS systems
+Date: Sun, 12 Jan 2025 09:57:13 +0000
+Message-ID: <190033.c2585666601@nixpkgs.nixlore.dev>
+In-Reply-To: <190033@nixpkgs.nixlore.dev>
+References: <190033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189915
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190033#issuecomment-2585666601
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b25a2b5ff462a7d198bdf12461d8b1c18563f7af.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/diffing-module-system-configurations/58682/1
