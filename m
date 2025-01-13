@@ -1,15 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Issue with maturinBuildHook during cross-compilation
-Date: Tue, 31 Dec 2024 14:36:52 +0000
-Message-ID: <115601.c2566500918@nixpkgs.nixlore.dev>
-In-Reply-To: <115601@nixpkgs.nixlore.dev>
-References: <115601@nixpkgs.nixlore.dev>
+Subject: Re: Virt-Manager: Can't use UEFI in QEMU
+Date: Mon, 13 Jan 2025 21:49:51 +0000
+Message-ID: <115996.closed.1736804991@nixpkgs.nixlore.dev>
+In-Reply-To: <115996@nixpkgs.nixlore.dev>
+References: <115996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115601#issuecomment-2566500918
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115996
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://nixpk.gs/pr-tracker.html?pr=365540
+Closed.
