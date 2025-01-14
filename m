@@ -1,15 +1,15 @@
-From: "apraga" <apraga@users.noreply.github.com>
+From: "justDeeevin" <justDeeevin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Multiqc : init at 1.15
-Date: Sun, 05 Jan 2025 09:54:03 +0000
-Message-ID: <249329.closed.1736070843@nixpkgs.nixlore.dev>
-In-Reply-To: <249329@nixpkgs.nixlore.dev>
-References: <249329@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Fooocus
+Date: Tue, 14 Jan 2025 16:06:26 +0000
+Message-ID: <249155.c2590363723@nixpkgs.nixlore.dev>
+In-Reply-To: <249155@nixpkgs.nixlore.dev>
+References: <249155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249329
-X-GitHub-Login: apraga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249155#issuecomment-2590363723
+X-GitHub-Login: justDeeevin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I tried to take a stab at this but I can't determine what build system the app uses (if any).
