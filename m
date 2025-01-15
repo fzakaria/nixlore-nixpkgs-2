@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "graywolf" <graywolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Secure Boot support
-Date: Fri, 06 Dec 2024 17:49:16 +0000
-Message-ID: <255643.closed.1733507356@nixpkgs.nixlore.dev>
-In-Reply-To: <255643@nixpkgs.nixlore.dev>
-References: <255643@nixpkgs.nixlore.dev>
+Subject: Re: opensmtpd's offline enqueuing not working due to permission issue
+Date: Wed, 15 Jan 2025 00:40:30 +0000
+Message-ID: <255691.c2591394793@nixpkgs.nixlore.dev>
+In-Reply-To: <255691@nixpkgs.nixlore.dev>
+References: <255691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255643
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255691#issuecomment-2591394793
+X-GitHub-Login: graywolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Did anyone manage to find a solution for this?
