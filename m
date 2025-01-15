@@ -1,15 +1,15 @@
-From: "StefanSchroeder" <StefanSchroeder@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] ttfsample: init at 0.3.0
-Date: Sat, 28 Dec 2024 14:03:02 +0000
-Message-ID: <234661.closed.1735394582@nixpkgs.nixlore.dev>
-In-Reply-To: <234661@nixpkgs.nixlore.dev>
-References: <234661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib.extendMkDerivation: init
+Date: Wed, 15 Jan 2025 12:18:27 +0000
+Message-ID: <234651.c2592646548@nixpkgs.nixlore.dev>
+In-Reply-To: <234651@nixpkgs.nixlore.dev>
+References: <234651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234661
-X-GitHub-Login: StefanSchroeder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234651#issuecomment-2592646548
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+So what is the status for this?
