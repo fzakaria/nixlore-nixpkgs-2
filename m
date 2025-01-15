@@ -1,12 +1,12 @@
 From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lib.extendMkDerivation: init
-Date: Wed, 15 Jan 2025 15:48:04 +0000
-Message-ID: <234651.rc1916894440@nixpkgs.nixlore.dev>
-In-Reply-To: <234651.rc1916806029@nixpkgs.nixlore.dev>
-References: <234651@nixpkgs.nixlore.dev> <234651.rc1916806029@nixpkgs.nixlore.dev>
+Date: Wed, 15 Jan 2025 16:01:12 +0000
+Message-ID: <234651.rc1916924678@nixpkgs.nixlore.dev>
+In-Reply-To: <234651.rc1916804872@nixpkgs.nixlore.dev>
+References: <234651@nixpkgs.nixlore.dev> <234651.rc1916804872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234651#discussion_r1916894440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234651#discussion_r1916924678
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,17 +15,23 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/lib/customisation.nix b/lib/customisation.nix
 > @@ -730,4 +732,198 @@ rec {
 > [...]
-> +    :::
-> +  */
-> +  extendMkDerivation =
-> +    {
-> +      transformDrv ? id,
-> +      inheritFunctionArgs ? true,
-> +    }:
-> +    mkDerivationBase: attrsOverlay:
+> +    : `transformDrv`: Function to apply to the result derivation (default to `lib.id`)
+> +
+> +    `mkDerivationBase`
+> +    : Base build helper, the `mkDerivation`-like build helper to extend
+> +
+> +    `attrsOverlay`
+> +    : An overlay of attribute set, like the one taken by [overrideAttrs](#sec-pkg-overrideAttrs).
+> +    : It is the implementation detail of the result build helper.
 
-> As a matter of function design, I'm interested in why you chose to have the `transformDrv` and `inheritFunctionArgs` be part of an initial attrset argument and not the `mkDerivationBase` and `attrsOverlay` as well.
+> Since the function returned by calling this argument is added to the functionArgs, is this "implementation detail" not true?
 
-There's originally no `transformDrv` and `inheritFunctionArgs`, so the positional arguments makes perfect sense.
+Maybe it should be the "implementation" instead of the "implementation detail."
 
-It makes sense to place the base build helper inside the attribute set and make it parallel to the other two options. However, specifying the overlay in the attribute set would introduce an extra indentation to a large block of code, so I'm unsure if it's a good idea.
+> If it is declared with the attribute set argument syntax (`{ ... }`) it **must** include a `...` to accept arbitrary names in the provided attrset, and it **must** provide a default for all its other arguments.
+
+I think this requirement would hold only when `inheritFunctionArgs = true`. Functions with attribute-set-like set patterns without ellipsis still show their arguments via `lib.functionArgs`.
+
+> I'd like to have a nicer name for this "inner function", but my attempts to name it are pretty unsuccessful. Maybe "inner overlay extension function"?
+
+That is one of the two hard things in computer science :laughing: The idea of calling it an "attribute overlay" comes from `overrideAttrs`, which now accepts an extension (overlay) that would be applied to the attribute set passing to `mkDerivation`.
