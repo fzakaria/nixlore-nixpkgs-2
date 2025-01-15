@@ -1,12 +1,12 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lib.extendMkDerivation: init
-Date: Wed, 15 Jan 2025 14:57:26 +0000
-Message-ID: <234651.rc1916804872@nixpkgs.nixlore.dev>
+Date: Wed, 15 Jan 2025 14:58:08 +0000
+Message-ID: <234651.rc1916806029@nixpkgs.nixlore.dev>
 In-Reply-To: <234651.patch.2439ead79150@nixpkgs.nixlore.dev>
 References: <234651@nixpkgs.nixlore.dev> <234651.patch.2439ead79150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234651#discussion_r1916804872
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234651#discussion_r1916806029
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,20 +15,49 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/lib/customisation.nix b/lib/customisation.nix
 > @@ -730,4 +732,198 @@ rec {
 > [...]
-> +    : `transformDrv`: Function to apply to the result derivation (default to `lib.id`)
-> +
-> +    `mkDerivationBase`
-> +    : Base build helper, the `mkDerivation`-like build helper to extend
-> +
-> +    `attrsOverlay`
-> +    : An overlay of attribute set, like the one taken by [overrideAttrs](#sec-pkg-overrideAttrs).
-> +    : It is the implementation detail of the result build helper.
+> +    :::
+> +  */
+> +  extendMkDerivation =
+> +    {
+> +      transformDrv ? id,
+> +      inheritFunctionArgs ? true,
+> +    }:
+> +    mkDerivationBase: attrsOverlay:
 
-Since the function returned by calling this argument is added to the functionArgs, is this "implementation detail" note true?
+This is not blocking feedback, just a curious question.
 
-There are a couple important properties of the the function returned by calling this argument:
+As a matter of function design, I'm interested in why you chose to have the `transformDrv` and `inheritFunctionArgs` be part of an initial attrset argument and not the `mkDerivationBase` and `attrsOverlay` as well.
 
-1. It must be a function of one argument, which is an attrset.
-2. If it is declared with the attribute set argument syntax (`{ ... }`) it **must** include a `...` to accept arbitrary names in the provided attrset, and it **must** provide a default for all its other arguments.
+```suggestion
+{
+  mkDerivationBase,
+  attrsOverlay,
+  transformDrv ? id,
+  inheritFunctionArgs ? true,
+}:
+```
 
-I'd like to have a nicer name for this "inner function", but my attempts to name it are pretty unsuccessful. Maybe "inner overlay extension function"?
+The call sites in the docs, tests, and repl all have this "awkwardness" about them where there are `{ }` parameters passed.
+
+Let's look at what `mkLocalDerivation` would look like in this style...
+
+```
+mkLocalDerivation = lib.extendMkDerivation {
+  mkDerivationBase = pkgs.stdenv.mkDerivation;
+  attrsOverlay =
+    finalAttrs:
+    {
+      preferLocalBuild ? true,
+      allowSubstitute ? false,
+      ...
+    }:
+    {
+      inherit preferLocalBuild allowSubstitute;
+    };
+};
+```
+
+To me, this would suggest that the function argument names could also be improved:
+
+1. `mkDerivationBase` => `constructDrv` (paralleling `transformDrv`) 
+2. `attrsOverlay` => `extendDrv` (paralleling `lib.makeExtensible` and this function's name.)
