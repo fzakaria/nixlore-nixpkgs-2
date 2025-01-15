@@ -1,13 +1,13 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lib.extendMkDerivation: init
-Date: Wed, 15 Jan 2025 16:31:21 +0000
-Message-ID: <234651.rc1916985724@nixpkgs.nixlore.dev>
+Date: Wed, 15 Jan 2025 17:13:31 +0000
+Message-ID: <234651.rc1917049121@nixpkgs.nixlore.dev>
 In-Reply-To: <234651.rc1916806029@nixpkgs.nixlore.dev>
 References: <234651@nixpkgs.nixlore.dev> <234651.rc1916806029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234651#discussion_r1916985724
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234651#discussion_r1917049121
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,61 +24,26 @@ Content-Transfer-Encoding: 8bit
 > +    }:
 > +    mkDerivationBase: attrsOverlay:
 
-> However, specifying the overlay in the attribute set would introduce an extra indentation to a large block of code, so I'm unsure if it's a good idea.
+But the second example isn't how `nixfmt` formats it. It's substantially shorter.
 
-Here I mean:
+```
+{ lib, stdenv }:
 
-```nix
-{
-  lib,
-  stdenv,
-}:
-lib.extendMkDerivation
-  {
-    constructDrv = stdenv.mkDerivation;
-    inheritFunctionArgs = true;
-    transformDrv = lib.id;
-  }
-  (
+lib.extendMkDerivation {
+  constructDrv = stdenv.mkDerivation;
+  inheritFunctionArgs = true;
+  transformDrv = lib.id;
+  extendDrv =
     finalAttrs:
     {
       preferLocalBuild ? true,
       allowSubstitute ? false,
       ...
-    }@args:
+    }:
     {
-      inherit
-        preferLocalBuild
-        allowSubstitute
-        ;
-    }
-  )
+      inherit preferLocalBuild allowSubstitute;
+    };
+}
 ```
 
-and
-
-```nix
-{
-  lib,
-  stdenv,
-}:
-lib.extendMkDerivation
-  {
-    constructDrv = stdenv.mkDerivation;
-    inheritFunctionArgs = true;
-    transformDrv = lib.id;
-    extendDrv =
-      finalAttrs:
-      {
-        preferLocalBuild ? true,
-        allowSubstitute ? false,
-        ...
-      }@args:
-      {
-        inherit
-          preferLocalBuild
-          allowSubstitute
-          ;
-      };
-  }
-```
+Most of the vertical space is taken up with the `extendDrv` argument in both cases, but I don't see a negative effect in indentation from naming it. What do you think?
