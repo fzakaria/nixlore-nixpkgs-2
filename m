@@ -1,12 +1,12 @@
 From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lib.extendMkDerivation: init
-Date: Thu, 16 Jan 2025 00:31:54 +0000
-Message-ID: <234651.rc1917507788@nixpkgs.nixlore.dev>
+Date: Thu, 16 Jan 2025 08:19:15 +0000
+Message-ID: <234651.rc1917932681@nixpkgs.nixlore.dev>
 In-Reply-To: <234651.rc1916804872@nixpkgs.nixlore.dev>
 References: <234651@nixpkgs.nixlore.dev> <234651.rc1916804872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234651#discussion_r1917507788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234651#discussion_r1917932681
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,70 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    : An overlay of attribute set, like the one taken by [overrideAttrs](#sec-pkg-overrideAttrs).
 > +    : It is the implementation detail of the result build helper.
 
-Here's a working implementation of a `writeTextFile`-like build helper:
-```nix
-{
-  lib ? import <nixpkgs/lib>,
-  stdenvNoCC ? (import <nixpkgs> { }).stdenvNoCC,
-}:
-lib.extendMkDerivation {
-  constructDrv = stdenvNoCC.mkDerivation;
-  extendArgs =
-    finalAttrs:
-    {
-      name,
-      text,
-      destination ? "",
-      executable ? false,
-      derivationArgs ? { },
-    }:
-    let
-      baseName = baseNameOf finalAttrs.destination;
-    in
-    {
-      inherit
-        executable
-        destination
-        ;
-      target = (placeholder "out") + finalAttrs.destination;
-      dontUnpack = true;
-      dontPatch = true;
-      dontConfigure = true;
-      dontBuild = true;
-      installPhase = ''
-        runHook preInstall
-        mkdir -p "$(dirname "$target")"
+@philiptaron I name the overlay `extendArgs`, to emphasize that it's an "extension" (that's how the `lib.fixedPoints` functions called an overlay) to apply to the fixed-point arguments (`finalAttrs: { ... }`), and to distinguish from (the notorious) `lib.extendDerivation`.
 
-        if [[ -e "$textPath" ]]; then
-          mv "$textPath" "$target"
-        else
-          echo -n "$text" > "$target"
-        fi
-        if [[ -n "''${executable-}" ]]; then
-          chmod +x "$target"
-        fi
-        runHook postInstall
-      '';
-      dontFixup = true;
-      doInstallCheck = true;
-      installCheckPhase = ''
-        runHook preInstallCheck
-        runHook postInstallCheck
-      '';
-      dontDist = true;
-    }
-    // derivationArgs
-    // {
-      passAsFile = [ "text" ] ++ derivationArgs.passAsFile or [ ];
-      meta =
-        lib.optionalAttrs (finalAttrs.executable && finalAttrs.destination == "/bin/${baseName}") {
-          mainProgram = baseName;
-        }
-        // derivationArgs.meta or { };
-    };
-  inheritFunctionArgs = false;
-  removedArgNames = [
-    "derivationArgs"
-  ];
-}
-```
+By the way, should we rename the `removedArgNames` attribute? I'm out of naming ideas for this one.
