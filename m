@@ -1,29 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "kolaente" <kolaente@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vikunja-desktop: init at 0.24.6
-Date: Fri, 17 Jan 2025 16:10:15 +0000
-Message-ID: <195231.c2598695001@nixpkgs.nixlore.dev>
+Date: Fri, 17 Jan 2025 16:41:11 +0000
+Message-ID: <195231.c2598758761@nixpkgs.nixlore.dev>
 In-Reply-To: <195231@nixpkgs.nixlore.dev>
 References: <195231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195231#issuecomment-2598695001
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195231#issuecomment-2598758761
+X-GitHub-Login: kolaente
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Starts like that:
+@mweinelt Looks like you didn't [enable cors](https://vikunja.io/docs/config-options/#0--cors) for your instance.
 
-![image](https://github.com/user-attachments/assets/d415f0b1-0a12-4d8a-a10b-1ad6c73728bf)
+If you only want to allow connections from Vikunja desktop, you need to enable at least `http://localhost:45735` (if that port is taken, it will try `port++` until it finds one that's free). Since you're using openid auth, you'll need to make sure that the provider allows redirects back to that host as well.
 
-Entering my instance (https://todo.darmstadt.ccc.de/api/v1) and clicking `CHANGE`. No visual feedback.
-
-For each click on `CHANGE` I see a successful HTTP request against the API, but it will not proceed.
-
-```
-"GET /api/v1/info HTTP/2.0" 200 424 "http://127.0.0.1:45735/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) vikunja-desktop/0.24.6 Chrome/130.0.6723.170 Electron/33.3.1 Safari/537.36"
-```
-
-Edit: Okay, the display changed to this now:
-
-![image](https://github.com/user-attachments/assets/a20a1b61-afa5-4603-8c96-d36e513ce530)
+I was able to verify that the desktop app works with [the demo](https://try.vikunja.io).
