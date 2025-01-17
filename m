@@ -1,8 +1,8 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: python-prctl
-Date: Fri, 17 Jan 2025 21:11:04 +0000
-Message-ID: <236443.closed.1737148264@nixpkgs.nixlore.dev>
+Date: Fri, 17 Jan 2025 21:11:05 +0000
+Message-ID: <236443.closed.1737148265@nixpkgs.nixlore.dev>
 In-Reply-To: <236443@nixpkgs.nixlore.dev>
 References: <236443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
