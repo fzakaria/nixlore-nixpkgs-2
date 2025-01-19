@@ -1,15 +1,17 @@
-From: "Ulrick28" <Ulrick28@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: o3de
-Date: Tue, 14 Jan 2025 01:16:26 +0000
-Message-ID: <255307.c2588550923@nixpkgs.nixlore.dev>
-In-Reply-To: <255307@nixpkgs.nixlore.dev>
-References: <255307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] nixos/pam: assemble rules from modular configuration
+Date: Sun, 19 Jan 2025 15:57:58 +0000
+Message-ID: <255547.c2600921633@nixpkgs.nixlore.dev>
+In-Reply-To: <255547@nixpkgs.nixlore.dev>
+References: <255547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255307#issuecomment-2588550923
-X-GitHub-Login: Ulrick28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255547#issuecomment-2600921633
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What do we gain by putting resources into supporting Nix? Apologies for my naivety here.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/what-do-you-want-from-pam-security-pam-in-nixos/33265/19
