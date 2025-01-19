@@ -1,17 +1,17 @@
-From: "noizu" <noizu@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kubernetes etcd does not start correctly
-Date: Tue, 19 Nov 2024 07:30:49 +0000
-Message-ID: <124037.c2484892577@nixpkgs.nixlore.dev>
-In-Reply-To: <124037@nixpkgs.nixlore.dev>
-References: <124037@nixpkgs.nixlore.dev>
+Subject: Re: NixOS on Raspberry Pi 4 Model B | bluetoothctl issue: No default controller available
+Date: Sun, 19 Jan 2025 16:23:25 +0000
+Message-ID: <123725.c2600930294@nixpkgs.nixlore.dev>
+In-Reply-To: <123725@nixpkgs.nixlore.dev>
+References: <123725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124037#issuecomment-2484892577
-X-GitHub-Login: noizu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123725#issuecomment-2600930294
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Declaring the kubernetes group and adding my user to it resolved the pem generation issue for me. 
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-users.users.keith.extraGroups = ["docker" "kubernetes"];
+https://discourse.nixos.org/t/getting-bluetooth-to-work-on-pi-4b/59063/1
