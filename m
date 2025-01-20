@@ -1,22 +1,22 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: haskellPackages.gi-adwaita build stuck
-Date: Wed, 25 Dec 2024 19:10:06 +0000
-Message-ID: <164686.c2561979521@nixpkgs.nixlore.dev>
+Date: Mon, 20 Jan 2025 22:39:43 +0000
+Message-ID: <164686.c2603317996@nixpkgs.nixlore.dev>
 In-Reply-To: <164686@nixpkgs.nixlore.dev>
 References: <164686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/164686#issuecomment-2561979521
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/164686#issuecomment-2603317996
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gi-adwaita does take the `gi-g{t,d}k_4` versions as an input, so in theory it should work. Does this issue still occur, has someone retried the build?
-
+Builds for me in current [`haskell-updates`](https://github.com/NixOS/nixpkgs/commit/082968c085a74f3bfdade3fb6553155d22dd4767)
 ```
-  gi-adwaita = super.gi-adwaita.override {
-    gi-gdk = self.gi-gdk_4;
-    gi-gtk = self.gi-gtk_4;
-  };
+$ git rev-parse HEAD
+082968c085a74f3bfdade3fb6553155d22dd4767
+
+$ nix-build -A haskellPackages.gi-adwaita
+/nix/store/ngvm2xqkrj98xpljnj6r1sz44dwrbmva-gi-adwaita-1.0.8
 ```
