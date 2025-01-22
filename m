@@ -1,8 +1,8 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gruvbox-material-icons-gtk: init at unstable-2021-07-25
-Date: Thu, 19 Dec 2024 01:55:00 +0000
-Message-ID: <188402.closed.1734573300@nixpkgs.nixlore.dev>
+Date: Wed, 22 Jan 2025 23:10:19 +0000
+Message-ID: <188402.reopened.1737587419@nixpkgs.nixlore.dev>
 In-Reply-To: <188402@nixpkgs.nixlore.dev>
 References: <188402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
