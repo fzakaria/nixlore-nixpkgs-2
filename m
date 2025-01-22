@@ -1,8 +1,8 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] etesync: remove
-Date: Thu, 19 Dec 2024 01:15:11 +0000
-Message-ID: <134343.closed.1734570911@nixpkgs.nixlore.dev>
+Date: Wed, 22 Jan 2025 23:06:43 +0000
+Message-ID: <134343.reopened.1737587203@nixpkgs.nixlore.dev>
 In-Reply-To: <134343@nixpkgs.nixlore.dev>
 References: <134343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
