@@ -1,15 +1,15 @@
-From: "alberand" <alberand@users.noreply.github.com>
+From: "zmitchell" <zmitchell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ccache doesn't work for linux kernel
-Date: Fri, 06 Dec 2024 11:55:51 +0000
-Message-ID: <153343.c2523045904@nixpkgs.nixlore.dev>
-In-Reply-To: <153343@nixpkgs.nixlore.dev>
-References: <153343@nixpkgs.nixlore.dev>
+Subject: Re: [Packaging request] NocoDB
+Date: Sat, 25 Jan 2025 05:35:30 +0000
+Message-ID: <153512.c2613792903@nixpkgs.nixlore.dev>
+In-Reply-To: <153512@nixpkgs.nixlore.dev>
+References: <153512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153343#issuecomment-2523045904
-X-GitHub-Login: alberand
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153512#issuecomment-2613792903
+X-GitHub-Login: zmitchell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aviallon I did in `preConfigure` phase of derivation not in the shell.
+Just FYI they provide Nix expressions for the package itself and a NixOS module, as well as a flake that exposes both. At this particular moment it seems to be broken though: https://github.com/nocodb/nocodb/issues/10339
