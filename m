@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python installed by `nixpkgs#conda` requires `libffi.so.6` which is not present.
-Date: Sat, 02 Nov 2024 16:55:37 +0000
-Message-ID: <157860.closed.1730566537@nixpkgs.nixlore.dev>
-In-Reply-To: <157860@nixpkgs.nixlore.dev>
-References: <157860@nixpkgs.nixlore.dev>
+Subject: Re: Remove end-of-life spidermonkey versions (78, 91, 102, 115, 128, 140)
+Date: Sat, 25 Jan 2025 01:29:03 +0000
+Message-ID: <157874.c2613706609@nixpkgs.nixlore.dev>
+In-Reply-To: <157874@nixpkgs.nixlore.dev>
+References: <157874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157860
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157874#issuecomment-2613706609
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+For NixOS 25.05 I'm removing Python 3.9 (EOL 2025-11), which (according to `spidermonkey/common.nix`) is a build dependency of Spidermonkey 78.
+
+The only consumer left is 0ad.
