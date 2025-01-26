@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "theoparis" <theoparis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulsarctl: 2.11.1.3 -> 4.0.0.4
-Date: Sat, 07 Dec 2024 20:54:12 +0000
-Message-ID: <242222.merged.1733604852@nixpkgs.nixlore.dev>
-In-Reply-To: <242222@nixpkgs.nixlore.dev>
-References: <242222@nixpkgs.nixlore.dev>
+Subject: Re: Package request: JetBrains Fleet
+Date: Sun, 26 Jan 2025 05:53:30 +0000
+Message-ID: <242322.c2614224993@nixpkgs.nixlore.dev>
+In-Reply-To: <242322@nixpkgs.nixlore.dev>
+References: <242322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242222
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242322#issuecomment-2614224993
+X-GitHub-Login: theoparis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b3281241647d6353fd54a9265aa2fe50290629b4.
+Unfortunately jetbrains-toolbox doesn't work on aarch64 (Asahi Linux).
