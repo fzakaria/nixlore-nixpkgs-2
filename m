@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "DCsunset" <DCsunset@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hosts-bl: init at 0-unstable-2024-11-17
-Date: Fri, 20 Dec 2024 11:24:38 +0000
-Message-ID: <245669.merged.1734693878@nixpkgs.nixlore.dev>
-In-Reply-To: <245669@nixpkgs.nixlore.dev>
-References: <245669@nixpkgs.nixlore.dev>
+Subject: Re: Package request: vite-node
+Date: Sun, 26 Jan 2025 15:09:13 +0000
+Message-ID: <245799.c2614462383@nixpkgs.nixlore.dev>
+In-Reply-To: <245799@nixpkgs.nixlore.dev>
+References: <245799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245669
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245799#issuecomment-2614462383
+X-GitHub-Login: DCsunset
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 94cddaa48121c9ae114ef33f30b34416ca48e894.
+Node.js now supports `--experimental-strip-types`. So the vite-node may not be necessary for development anymore.
