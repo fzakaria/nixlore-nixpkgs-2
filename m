@@ -1,8 +1,8 @@
 From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] init: Chromium headless-shell at stable (110.0.5481.77)
-Date: Mon, 27 Jan 2025 20:20:42 +0000
-Message-ID: <216085.closed.1738009242@nixpkgs.nixlore.dev>
+Date: Mon, 27 Jan 2025 20:22:25 +0000
+Message-ID: <216085.reopened.1738009345@nixpkgs.nixlore.dev>
 In-Reply-To: <216085@nixpkgs.nixlore.dev>
 References: <216085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
