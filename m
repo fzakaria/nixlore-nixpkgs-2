@@ -1,15 +1,17 @@
-From: "schnusch" <schnusch@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/xandikos: use systemd socket activation
-Date: Tue, 28 Jan 2025 00:45:45 +0000
-Message-ID: <253634.c2617327116@nixpkgs.nixlore.dev>
+Date: Tue, 28 Jan 2025 00:51:32 +0000
+Message-ID: <253634.c2617342428@nixpkgs.nixlore.dev>
 In-Reply-To: <253634@nixpkgs.nixlore.dev>
 References: <253634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253634#issuecomment-2617327116
-X-GitHub-Login: schnusch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253634#issuecomment-2617342428
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping @0x4A6F
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5143
