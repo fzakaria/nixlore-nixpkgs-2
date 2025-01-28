@@ -1,17 +1,19 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "DJManas" <DJManas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc: pass --with-build-sysroot=/
-Date: Fri, 27 Dec 2024 17:52:52 +0000
-Message-ID: <181943.c2563910788@nixpkgs.nixlore.dev>
-In-Reply-To: <181943@nixpkgs.nixlore.dev>
-References: <181943@nixpkgs.nixlore.dev>
+Subject: Re: Flameshot clipboard doesn't work in sway.
+Date: Tue, 28 Jan 2025 21:39:14 +0000
+Message-ID: <181759.c2620109916@nixpkgs.nixlore.dev>
+In-Reply-To: <181759@nixpkgs.nixlore.dev>
+References: <181759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181943#issuecomment-2563910788
-X-GitHub-Login: zhaofengli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181759#issuecomment-2620109916
+X-GitHub-Login: DJManas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Out of curiosity: how do you populate the sysroot? Do you use symlinks to /nix/store? Or something more heavyweight?
+There are more issues of flameshot not taking pictures under wayland. In one theme I stated, that installing wl-clipboard package containing wl-paste/wl-copy, solved my issue, but not 100%. There is only one situation, when the flameshot is not taking picture. When I have windows launched under qemu, connected through libvirt to display it. Then I have to save screenshot first, not copy it.
 
-My use case is to use a dump of the glibc headers and `.so`s from a vendor SDK (yup, very cursed indeed 😛). For a nixpkgs solution, I imagine symlinks would suffice for `--with-build-sysroot=`. On the cc-wrapper side, we can start off by generating a sysroot per platform, but this can be extended to allow composing multiple target platforms (imagine `clang --target aarch64-unknown-linux-gnu` just working).
+sway 1.10.1
+flameshot 12.1.0 wayland flag enabled
+Gentoo linux
