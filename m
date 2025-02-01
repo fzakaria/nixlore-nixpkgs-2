@@ -1,17 +1,17 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lib.extendMkDerivation: init
-Date: Fri, 24 Jan 2025 12:21:21 +0000
-Message-ID: <234651.c2612399895@nixpkgs.nixlore.dev>
+Date: Sat, 01 Feb 2025 09:19:49 +0000
+Message-ID: <234651.c2628871517@nixpkgs.nixlore.dev>
 In-Reply-To: <234651@nixpkgs.nixlore.dev>
 References: <234651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234651#issuecomment-2612399895
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234651#issuecomment-2628871517
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@PerchunPak The transition from `overridePythonAttrs` to `overrideAttrs` is at #376372, and `buildPython* (finalAttrs: { ... })` at #271387.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-#375921 helps shorten the diffs of the above two PRs. Reviews and feedback are welcome!
+https://discourse.nixos.org/t/avoid-rec-expresions-in-nixpkgs/8293/19
