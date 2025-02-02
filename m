@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "mschwaig" <mschwaig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bigloo: 4.4b -> 4.5b
-Date: Sun, 08 Dec 2024 12:44:56 +0000
-Message-ID: <221388.closed.1733661896@nixpkgs.nixlore.dev>
-In-Reply-To: <221388@nixpkgs.nixlore.dev>
-References: <221388@nixpkgs.nixlore.dev>
+Subject: Re: Documentation: Comment in default configuration.nix uses "nix search" incorrectly
+Date: Sun, 02 Feb 2025 12:29:37 +0000
+Message-ID: <221340.c2629376494@nixpkgs.nixlore.dev>
+In-Reply-To: <221340@nixpkgs.nixlore.dev>
+References: <221340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221388
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221340#issuecomment-2629376494
+X-GitHub-Login: mschwaig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I opened a PR to fix this, because I saw people run into it on social media: https://bsky.app/profile/racc.at/post/3lh3isjazvk2a
