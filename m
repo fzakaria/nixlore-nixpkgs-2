@@ -1,13 +1,13 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "dani0854" <dani0854@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sparrow-wifi: init at 0-unstable-2024-07-25
-Date: Sat, 01 Feb 2025 17:21:35 +0000
-Message-ID: <259584.rc1938310769@nixpkgs.nixlore.dev>
+Date: Mon, 03 Feb 2025 21:00:12 +0000
+Message-ID: <259584.rc1940017078@nixpkgs.nixlore.dev>
 In-Reply-To: <259584.rc1923667623@nixpkgs.nixlore.dev>
 References: <259584@nixpkgs.nixlore.dev> <259584.rc1923667623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259584#discussion_r1938310769
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259584#discussion_r1940017078
+X-GitHub-Login: dani0854
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +      --prefix PATH ':' "$program_PATH"
 > +      --prefix PYTHONPATH ':' "$program_PYTHONPATH"
 
-I would try: `ln -s "$out"/lib/sparrow-wifi/sparrowwifiagent.py "$out"/bin/sparrowwifiagent`
-After adding `(python3.withPackages (ps: dependencies))` to `buildInputs`. That way the scripts will have the right shebang, hopefully.
+But it will still have to be wrapped with QT args, and PATH, at which point it would become even more complicated. Setting a custom python.withPackages will only solve PYTHONPATH wrapping.
+
+Perhaps adding a small `pyproject.toml` would be much simpler, or wrapping it manually as I have done in this PR.
