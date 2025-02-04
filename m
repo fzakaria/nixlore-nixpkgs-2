@@ -1,19 +1,41 @@
-From: "egrieco" <egrieco@users.noreply.github.com>
+From: "srfsh" <srfsh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Opensnitch Rules
-Date: Wed, 15 Jan 2025 20:21:00 +0000
-Message-ID: <223913.c2593856397@nixpkgs.nixlore.dev>
-In-Reply-To: <223913@nixpkgs.nixlore.dev>
-References: <223913@nixpkgs.nixlore.dev>
+Subject: Re: virsh cannot start default network due to iptables error
+Date: Tue, 04 Feb 2025 16:46:46 +0000
+Message-ID: <223594.c2634523328@nixpkgs.nixlore.dev>
+In-Reply-To: <223594@nixpkgs.nixlore.dev>
+References: <223594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223913#issuecomment-2593856397
-X-GitHub-Login: egrieco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223594#issuecomment-2634523328
+X-GitHub-Login: srfsh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Isn't the data field a duplication of list field? It would be tedious to manage lots of rules.
+I confirm that setting `security.lockKernelModules` to false fixes the issue. This is set to true by including the hardening profile. 
+ 
+Before I rebooted into my new generation with `security.lockKernelModules` set to false, I had saved the output of `lsmod`. This is to compare it against what I might get when the new system has booted with loadable modules.
 
-I had wondered the same thing when I initially looked at Nix based configuration of OpenSnitch.
+Right after I have booted, I got the difference of:
+- nf_nat
+- nft_chain_nat
+- overlay
+- snd_hrtimer
+- snd_seq
+- snd_seq_dummy
+- xfrm_algo
+- xfrm_user
+- xt_addrtype
+- xt_MASQUERADE
 
-Further, if configuring via Nix, is it still possible to add and exit "runtime" rules? It seems that configuring Firefox preferences via Nix puts it into "managed" mode and disallows editing of config except through Nix.
+When I had ran the famous `virsh net-start default` that's been on the internet, I got:
+- ipt_REJECT
+- nf_reject_ipv4
+- xt_CHECKSUM
+
+And finally, when I started the vm, I got these:
+- vhost
+- vhost_iotlb
+- vhost_net
+
+I don't have the time and intention to test which of these contribute to the issue right now. I just needed to test something quick in a vm, and I'm okay with turning loadable kernels off for a while until I am done. I hope this is useful to anyone on the far corners of the internetz.
