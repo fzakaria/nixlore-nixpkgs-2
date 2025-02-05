@@ -1,32 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "nezia1" <nezia1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Replace gnome-keyring ssh-agent by gcr
-Date: Fri, 31 Jan 2025 23:16:43 +0000
-Message-ID: <140824.c2628552481@nixpkgs.nixlore.dev>
+Date: Wed, 05 Feb 2025 21:58:23 +0000
+Message-ID: <140824.c2638112442@nixpkgs.nixlore.dev>
 In-Reply-To: <140824@nixpkgs.nixlore.dev>
 References: <140824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140824#issuecomment-2628552481
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140824#issuecomment-2638112442
+X-GitHub-Login: nezia1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Certificate viewer is just one feature of gcr. Ssh agent is another one.
+I'm currently taking a look at this. The thing I'm mostly wondering about is, do we need a whole new module for this? Can we not make this an option in the `gnome-keyring` or `ssh` module?
 
-On Fri, 31 Jan 2025, 23:18 Álvaro Castillo, ***@***.***>
-wrote:
+I managed to make `gcr_4` build with `ssh_agent`, however this somehow removes the `gcr-viewer-gtk4` binary. No clue if that's breaking or not, but it does seem like a weird choice at first for it to be the only output of `gcr_4` so I assume probably not.
 
-> I didn't fully understand when you mentioned GCR, because GCR is a
-> certificate viewer
-> (/nix/store/4y6crjrin0rnj9bnnjwg79ki3c8blkc1-gcr-4.3.0-bin/bin/gcr-viewer-gtk4).
->
-> —
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/issues/140824#issuecomment-2628494078>,
-> or unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AAFMEYYYFBGFFPDBYXMHF3L2NPZFFAVCNFSM6AAAAABTHQFJH2VHI2DSMVQWIX3LMV43OSLTON2WKQ3PNVWWK3TUHMZDMMRYGQ4TIMBXHA>
-> .
-> You are receiving this because you authored the thread.Message ID:
-> ***@***.***>
->
+EDIT: Given that this is not completely ready yet, this definitely could be an option in `gnome-keyring` itself. Just not sure how everything would look like.
