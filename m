@@ -1,15 +1,15 @@
-From: "kuruczgy" <kuruczgy@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edk2-uefi-shell: fix build when sandboxing is disabled on x86_64-darwin
-Date: Tue, 10 Dec 2024 21:35:33 +0000
-Message-ID: <201095.c2532940095@nixpkgs.nixlore.dev>
-In-Reply-To: <201095@nixpkgs.nixlore.dev>
-References: <201095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bladebit: init at 2.0.1
+Date: Thu, 06 Feb 2025 11:25:55 +0000
+Message-ID: <201542.c2639556379@nixpkgs.nixlore.dev>
+In-Reply-To: <201542@nixpkgs.nixlore.dev>
+References: <201542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201095#issuecomment-2532940095
-X-GitHub-Login: kuruczgy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201542#issuecomment-2639556379
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bisected to bef3f40f05fbea6154967ff638d4e194f1a7d251, I guess the new version somehow exposed this issue? Anyway, I will stop spamming this old PR now and submit the fix.
+Marking as draft due to merge conflicts. Please rebase if still relevant. Otherwise feel free to close the PR.
