@@ -1,15 +1,15 @@
-From: "lavenderdotpet" <lavenderdotpet@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: LatencyFleX
-Date: Sun, 02 Feb 2025 10:50:31 +0000
-Message-ID: <244776.c2629342579@nixpkgs.nixlore.dev>
-In-Reply-To: <244776@nixpkgs.nixlore.dev>
-References: <244776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Init unixODBCDrivers.msodbcsql17 darwin
+Date: Thu, 06 Feb 2025 10:21:08 +0000
+Message-ID: <244648.c2639404616@nixpkgs.nixlore.dev>
+In-Reply-To: <244648@nixpkgs.nixlore.dev>
+References: <244648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244776#issuecomment-2629342579
-X-GitHub-Login: lavenderdotpet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244648#issuecomment-2639404616
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-any update on this?
+If you are still interested in this PR, please review [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md) since a lot has changed since 2023. Otherwise feel free to close it.
