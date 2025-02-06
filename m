@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: racket-minimal: closure size is too large
-Date: Sat, 11 Jan 2025 21:42:45 +0000
-Message-ID: <246902.closed.1736631765@nixpkgs.nixlore.dev>
-In-Reply-To: <246902@nixpkgs.nixlore.dev>
-References: <246902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dcm: init at 1.9.0
+Date: Thu, 06 Feb 2025 10:29:10 +0000
+Message-ID: <247027.c2639426423@nixpkgs.nixlore.dev>
+In-Reply-To: <247027@nixpkgs.nixlore.dev>
+References: <247027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246902
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247027#issuecomment-2639426423
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Thanks for contributing! If you're still interested in this PR, please review [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md) since a lot has changed since 2023. Otherwise feel free to close it.
