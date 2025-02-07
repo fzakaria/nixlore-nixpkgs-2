@@ -1,15 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Source-based FreeTube
-Date: Sun, 02 Feb 2025 21:06:58 +0000
-Message-ID: <242516.closed.1738530418@nixpkgs.nixlore.dev>
-In-Reply-To: <242516@nixpkgs.nixlore.dev>
-References: <242516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boswars: init at 2.8
+Date: Fri, 07 Feb 2025 15:06:22 +0000
+Message-ID: <242488.c2643197765@nixpkgs.nixlore.dev>
+In-Reply-To: <242488@nixpkgs.nixlore.dev>
+References: <242488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242516
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242488#issuecomment-2643197765
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closing due to inactivity. Feel free to re-open and rebase or create a new PR if this is still relevant to you.
