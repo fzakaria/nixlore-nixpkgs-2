@@ -1,15 +1,15 @@
-From: "nbdd0121" <nbdd0121@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clamav service doesn't create its state dir
-Date: Mon, 20 Jan 2025 16:59:10 +0000
-Message-ID: <187992.closed.1737392350@nixpkgs.nixlore.dev>
-In-Reply-To: <187992@nixpkgs.nixlore.dev>
-References: <187992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python3-otr: init at 2.0.1
+Date: Fri, 07 Feb 2025 14:29:57 +0000
+Message-ID: <188015.c2643099712@nixpkgs.nixlore.dev>
+In-Reply-To: <188015@nixpkgs.nixlore.dev>
+References: <188015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187992
-X-GitHub-Login: nbdd0121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188015#issuecomment-2643099712
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closing due to lack of response. Feel free to create a new PR if this is still relevant to you.
