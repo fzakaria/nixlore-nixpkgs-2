@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/documentation: Link Devhelp files
-Date: Sun, 01 Dec 2024 09:25:40 +0000
-Message-ID: <218123.merged.1733045140@nixpkgs.nixlore.dev>
-In-Reply-To: <218123@nixpkgs.nixlore.dev>
-References: <218123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paper desktop environment: init at 0.2.1
+Date: Fri, 07 Feb 2025 14:48:36 +0000
+Message-ID: <218112.c2643145257@nixpkgs.nixlore.dev>
+In-Reply-To: <218112@nixpkgs.nixlore.dev>
+References: <218112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218123
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218112#issuecomment-2643145257
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 32ad523bd59f723978f4a4327f56672b73981e34.
+Closing due to lack of response. Feel free to create a new PR if this is still relevant to you.
