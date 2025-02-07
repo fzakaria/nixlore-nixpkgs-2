@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] privatebin: init at 1.5.2; nixos/privatebin: init, nixosTests.privatebin: init, pbincli: init at 0.3.5
-Date: Sun, 02 Feb 2025 22:19:05 +0000
-Message-ID: <234287.closed.1738534745@nixpkgs.nixlore.dev>
-In-Reply-To: <234287@nixpkgs.nixlore.dev>
-References: <234287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] urlwatch: add dependencies
+Date: Fri, 07 Feb 2025 14:54:54 +0000
+Message-ID: <234318.c2643168449@nixpkgs.nixlore.dev>
+In-Reply-To: <234318@nixpkgs.nixlore.dev>
+References: <234318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234287
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234318#issuecomment-2643168449
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closing due to inactivity. Feel free to re-open and rebase or create a new PR if this is still relevant to you.
