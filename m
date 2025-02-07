@@ -1,20 +1,15 @@
-From: "apraga" <apraga@users.noreply.github.com>
+From: "reinux" <reinux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `python310Packages.apache-beam` build failure on x86_64-linux as of `cf73a86c`
-Date: Sat, 25 Jan 2025 22:24:39 +0000
-Message-ID: <248445.c2614118760@nixpkgs.nixlore.dev>
-In-Reply-To: <248445@nixpkgs.nixlore.dev>
-References: <248445@nixpkgs.nixlore.dev>
+Subject: Re: port forwarding not working, trying to forward to a libvirtd VM
+Date: Fri, 07 Feb 2025 22:20:21 +0000
+Message-ID: <248346.c2644233371@nixpkgs.nixlore.dev>
+In-Reply-To: <248346@nixpkgs.nixlore.dev>
+References: <248346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248445#issuecomment-2614118760
-X-GitHub-Login: apraga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248346#issuecomment-2644233371
+X-GitHub-Login: reinux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using latest from upstream (2.62.0) without the patch for dill, the error is
-```bash
- RuntimeError: Could not locate yaml docs in /build/source/website/www/site/content/en/documentation/sdks or /build/source/sdks/python/apache_beam/yaml/docs.
-``` 
-[Diff for reference](https://github.com/user-attachments/files/18548233/beam-diff.txt)
-@ndl if you have any idea, that would be great !
+I'm currently trying to figure this out as well. For starters, I think internalInterface should be the physical interface and externalInterface should be the virtual interface. That at least gets nmap to report the port as being open.
