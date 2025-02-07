@@ -1,15 +1,15 @@
 From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Package mwptools
-Date: Thu, 06 Feb 2025 10:46:07 +0000
-Message-ID: <166862.c2639463838@nixpkgs.nixlore.dev>
-In-Reply-To: <166862@nixpkgs.nixlore.dev>
-References: <166862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hp-uld: init at 1.00.39.12_00.15
+Date: Fri, 07 Feb 2025 15:17:10 +0000
+Message-ID: <166794.c2643223093@nixpkgs.nixlore.dev>
+In-Reply-To: <166794@nixpkgs.nixlore.dev>
+References: <166794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166862#issuecomment-2639463838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166794#issuecomment-2643223093
 X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you are still interested in this PR, please review [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md) since a lot has changed since 2022. Otherwise feel free to close it.
+Closing due to lack of response. Feel free to re-open and rebase or create a new PR if this is still relevant to you.
