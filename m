@@ -1,15 +1,15 @@
-From: "NetaliDev" <NetaliDev@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xbar: init at 2.1.7-beta
-Date: Tue, 26 Nov 2024 11:05:34 +0000
-Message-ID: <209794.merged.1732619134@nixpkgs.nixlore.dev>
-In-Reply-To: <209794@nixpkgs.nixlore.dev>
-References: <209794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add 'cookbook', a simple recipe hoster
+Date: Fri, 07 Feb 2025 14:46:15 +0000
+Message-ID: <209725.c2643139475@nixpkgs.nixlore.dev>
+In-Reply-To: <209725@nixpkgs.nixlore.dev>
+References: <209725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209794
-X-GitHub-Login: NetaliDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209725#issuecomment-2643139475
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dafe47b3c8bb54c65e5a28bcad88894e4bb6a6e0.
+Closing due to inactivity. Feel free to re-open and rebase or create a new PR if this is still relevant to you.
