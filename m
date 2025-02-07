@@ -1,29 +1,17 @@
 From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] open-jtalk: init at 1.11
-Date: Fri, 07 Feb 2025 20:00:21 +0000
-Message-ID: <203607.rc1947117544@nixpkgs.nixlore.dev>
-In-Reply-To: <203607.patch.9965c1492255@nixpkgs.nixlore.dev>
-References: <203607@nixpkgs.nixlore.dev> <203607.patch.9965c1492255@nixpkgs.nixlore.dev>
+Date: Fri, 07 Feb 2025 20:00:44 +0000
+Message-ID: <203607.rc1947117961@nixpkgs.nixlore.dev>
+In-Reply-To: <203607.patch.a9f96e7e4e20@nixpkgs.nixlore.dev>
+References: <203607@nixpkgs.nixlore.dev> <203607.patch.a9f96e7e4e20@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203607#discussion_r1947117544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203607#discussion_r1947117961
 X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ht/hts-engine/package.nix b/pkgs/by-name/ht/hts-engine/package.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +    sha256 = "sha256-4hMr5YYNj7SkYL52ZFTP18PiHPZ7UJxI4YBP6rFJaPc=";
-> +  };
-> +
-> +  meta = with lib; {
-> +    description = "HMM-based speech synthesis engine";
-> +    homepage = "https://hts-engine.sourceforge.net/";
-> +    license = licenses.bsd3;
-> +    maintainers = with maintainers; [ yorwba ];
+> diff --git a/pkgs/by-name/ht/hts-voice-nitech-jp-atr503-m001/package.nix b/pkgs/by-name/ht/hts-voice-nitech-jp-atr503-m001/package.nix
 
-```suggestion
-    maintainers = with lib.maintainers; [ yorwba ];
-```
+Same suggestions apply to this file.
