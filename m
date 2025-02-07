@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/signald: automatically migrate db
-Date: Mon, 02 Dec 2024 13:55:57 +0000
-Message-ID: <202923.merged.1733147757@nixpkgs.nixlore.dev>
-In-Reply-To: <202923@nixpkgs.nixlore.dev>
-References: <202923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.porto: init at 0.0.2
+Date: Fri, 07 Feb 2025 14:57:44 +0000
+Message-ID: <202996.c2643175984@nixpkgs.nixlore.dev>
+In-Reply-To: <202996@nixpkgs.nixlore.dev>
+References: <202996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202923
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202996#issuecomment-2643175984
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1294e798cbc17d22951f00fb907a8562548a6645.
+Closing due to inactivity. Feel free to re-open and rebase or create a new PR if this is still relevant to you.
