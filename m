@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Remove end-of-life spidermonkey versions (78, 91, 102, 115, 128, 140)
-Date: Mon, 03 Feb 2025 15:33:10 +0000
-Message-ID: <157874.c2631342870@nixpkgs.nixlore.dev>
-In-Reply-To: <157874@nixpkgs.nixlore.dev>
-References: <157874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] levuaska-gtk-theme: init at 1.0
+Date: Fri, 07 Feb 2025 15:35:21 +0000
+Message-ID: <157654.c2643264212@nixpkgs.nixlore.dev>
+In-Reply-To: <157654@nixpkgs.nixlore.dev>
+References: <157654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157874#issuecomment-2631342870
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157654#issuecomment-2643264212
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The last bump of 0ad updated the spidermonkey dep and 78 is going to be dropped in #378962
+Closing since author is inactive. Feel free to re-open and rebase or create a new PR if this is still relevant to you.
