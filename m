@@ -1,15 +1,15 @@
-From: "WhiteBlackGoose" <WhiteBlackGoose@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-help fails to detect browsers/opens in LibreOffice instead
-Date: Mon, 25 Nov 2024 15:27:19 +0000
-Message-ID: <168847.c2498330227@nixpkgs.nixlore.dev>
-In-Reply-To: <168847@nixpkgs.nixlore.dev>
-References: <168847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] profile-sync-daemon-user: init at 4d067f2 and add package option to profile-sync-daemon
+Date: Sat, 08 Feb 2025 01:42:51 +0000
+Message-ID: <168790.c2644417173@nixpkgs.nixlore.dev>
+In-Reply-To: <168790@nixpkgs.nixlore.dev>
+References: <168790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168847#issuecomment-2498330227
-X-GitHub-Login: WhiteBlackGoose
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168790#issuecomment-2644417173
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It opens in the Tor Browser for me, despite html set to firefox
+Closing due to inactivity. Feel free to re-open and rebase or create a new PR if this is still relevant to you.
