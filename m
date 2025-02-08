@@ -1,23 +1,24 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "xdadrm" <xdadrm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neocmakelsp: init at 0.5.18
-Date: Thu, 02 Jan 2025 11:42:52 +0000
-Message-ID: <237210.c2567648250@nixpkgs.nixlore.dev>
-In-Reply-To: <237210@nixpkgs.nixlore.dev>
-References: <237210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Refactor platformio fix ide
+Date: Sat, 08 Feb 2025 16:29:43 +0000
+Message-ID: <237313.c2645827251@nixpkgs.nixlore.dev>
+In-Reply-To: <237313@nixpkgs.nixlore.dev>
+References: <237313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237210#issuecomment-2567648250
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237313#issuecomment-2645827251
+X-GitHub-Login: xdadrm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> neocmakelsp's shell completions are missing: [neocmakelsp/neocmakelsp#38](https://github.com/neocmakelsp/neocmakelsp/issues/38)
-> 
-> ```shell
-> neocmakelsp gen-completions bash/zsh/fish
-> ```
-> 
-> Can we add it? @wineee @multivac61
+In case someone else wants to run platformio, platformio-ide with  vscodium - I've created a flake that combines  @ppenguin 's PR , @delan 's wiki and notes and a little patching of the platform-ide extension to make it work with vscodium. I use that to compile Tasmota and work on some small esp32 & Arduino projects.
 
-Can you test  https://github.com/NixOS/nixpkgs/pull/370200?
+[xdadrm/nixos_use_platformio_patformio-ide_and_vscode](https://github.com/xdadrm/nixos_use_platformio_patformio-ide_and_vscode)
+
+```bash
+git clone https://github.com/xdadrm/nixos_use_platformio_patformio-ide_and_vscode.git
+cd nixos_use_platformio_patformio-ide_and_vscode
+nix develop --build
+codium .
+```
