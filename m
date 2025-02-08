@@ -1,15 +1,15 @@
 From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sblg: init at 0.5.11
-Date: Thu, 06 Feb 2025 12:21:45 +0000
-Message-ID: <224803.closed.1738844505@nixpkgs.nixlore.dev>
-In-Reply-To: <224803@nixpkgs.nixlore.dev>
-References: <224803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] init coc-sources vimPlugins
+Date: Sat, 08 Feb 2025 02:00:20 +0000
+Message-ID: <224676.c2644426810@nixpkgs.nixlore.dev>
+In-Reply-To: <224676@nixpkgs.nixlore.dev>
+References: <224676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224676#issuecomment-2644426810
 X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closing due to inactivity. Feel free to re-open and rebase or create a new PR if this is still relevant to you.
