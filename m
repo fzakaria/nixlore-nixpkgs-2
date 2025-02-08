@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pantheon: investigate wayland session support
-Date: Sun, 12 Jan 2025 10:12:35 +0000
-Message-ID: <237954.closed.1736676755@nixpkgs.nixlore.dev>
-In-Reply-To: <237954@nixpkgs.nixlore.dev>
-References: <237954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] connect-kak: move bin directory
+Date: Sat, 08 Feb 2025 00:26:06 +0000
+Message-ID: <237837.c2644368923@nixpkgs.nixlore.dev>
+In-Reply-To: <237837@nixpkgs.nixlore.dev>
+References: <237837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237954
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237837#issuecomment-2644368923
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closing due to inactivity. Feel free to re-open and rebase or create a new PR if this is still relevant to you.
