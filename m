@@ -1,15 +1,15 @@
-From: "tobiasBora" <tobiasBora@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_'=C3=A7'_character_does_not_work_anymore_on_"US,_intl.,_wit?= =?utf-8?q?h_dead_keys"_keyboard_layout?=
-Date: Wed, 22 Jan 2025 16:38:58 +0000
-Message-ID: <239415.c2607732648@nixpkgs.nixlore.dev>
-In-Reply-To: <239415@nixpkgs.nixlore.dev>
-References: <239415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pilfer: init at 0.3.3
+Date: Sat, 08 Feb 2025 01:05:11 +0000
+Message-ID: <239258.c2644397755@nixpkgs.nixlore.dev>
+In-Reply-To: <239258@nixpkgs.nixlore.dev>
+References: <239258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239415#issuecomment-2607732648
-X-GitHub-Login: tobiasBora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239258#issuecomment-2644397755
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On a different NixOs computer (installed maybe 1.5 years ago?), I was able to get cedilla with US intl (tried with KDE plasma 5, x11) with `AltGr+comma (,) + c`, as described in https://superuser.com/a/1076106/770292. Is it not enough or not working for you? AltGr may just be the right Alt on your keyboard.
+Interesting project! Upstream seems unmaintained though. Feel free to create a new PR later if further development occurs.
