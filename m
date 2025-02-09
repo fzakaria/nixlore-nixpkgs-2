@@ -1,15 +1,21 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "XBagon" <XBagon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud25Packages.apps.recognize: init at 3.3.6
-Date: Mon, 16 Dec 2024 21:53:51 +0000
-Message-ID: <211631.closed.1734386031@nixpkgs.nixlore.dev>
-In-Reply-To: <211631@nixpkgs.nixlore.dev>
-References: <211631@nixpkgs.nixlore.dev>
+Subject: Re: Build rustdesk with Flutter GUI
+Date: Sun, 09 Feb 2025 21:36:52 +0000
+Message-ID: <211751.c2646611624@nixpkgs.nixlore.dev>
+In-Reply-To: <211751@nixpkgs.nixlore.dev>
+References: <211751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211631
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211751#issuecomment-2646611624
+X-GitHub-Login: XBagon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> I like to mention, that there might be good reasons to not provide Ruskdesk at all.
+> 
+> https://www.reddit.com/r/selfhosted/comments/14kjvkg/community_consensus_on_rustdesk_with_all_the/
+> 
+> https://news.ycombinator.com/item?id=39256493
+
+Does this at least sufficiently address this issue? https://github.com/rustdesk/rustdesk/discussions/6444#discussioncomment-12039260
