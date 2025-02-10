@@ -1,20 +1,25 @@
 From: "yeus" <yeus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: yed: cannot build derivation "cannot find zipfile directory"
-Date: Mon, 10 Feb 2025 05:57:29 +0000
-Message-ID: <107756.c2646987578@nixpkgs.nixlore.dev>
+Date: Mon, 10 Feb 2025 06:49:26 +0000
+Message-ID: <107756.c2647089433@nixpkgs.nixlore.dev>
 In-Reply-To: <107756@nixpkgs.nixlore.dev>
 References: <107756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107756#issuecomment-2646987578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107756#issuecomment-2647089433
 X-GitHub-Login: yeus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-little update:
+and here is a workaround for these situations..   But it wold be great, if we could somehow automate this?
 
-I checked their webpage and as soon as yed published a new version of their software, they remove the download ink for the old software which then forwards to their homepage. Thats why nix complains about "not a zip file". Its probably just the html or something like that from the yed homepage.
-
-
-@abbradar is there a way to make this more future proof?  Like add an explicit version number to the package we can use to adapt the download link or something like that?
+```
+  myyed = pkgs-unstable.yed.overrideDerivation (old: rec {
+    version = "3.25.1";
+    src = pkgs-unstable.fetchzip {
+      url = "https://www.yworks.com/resources/yed/demo/yEd-3.25.1.zip";
+      sha256 = "sha256-CDciM2IW+nocbFMVmTXMWh2eYcDAMZ+lxsg/Rb7KRgo=";
+    };
+  });
+```
