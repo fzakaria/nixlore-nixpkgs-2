@@ -1,19 +1,19 @@
-From: "gro-david" <gro-david@users.noreply.github.com>
+From: "dzoidbrg" <dzoidbrg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: MCreator
-Date: Mon, 10 Feb 2025 06:05:36 +0000
-Message-ID: <147479.c2646997695@nixpkgs.nixlore.dev>
+Date: Mon, 10 Feb 2025 21:18:16 +0000
+Message-ID: <147479.c2649262558@nixpkgs.nixlore.dev>
 In-Reply-To: <147479@nixpkgs.nixlore.dev>
 References: <147479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147479#issuecomment-2646997695
-X-GitHub-Login: gro-david
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147479#issuecomment-2649262558
+X-GitHub-Login: dzoidbrg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Oh I’ll try testing it out. I always run it through distrobox so I never tried.On Feb 10, 2025, at 07:06, Dávid Groniewsky ***@***.***> wrote:﻿
 @dzoidbrg Did the flake that @MathiasSven provided work for you? For me it does not seem to even install, I opened an issue in his repo, but maybe you could help. This is the output:
-```
 warning: not writing modified lock file of flake 'github:MathiasSven/MCreatorFlake':
 • Added input 'mcreator-releases':
     'https://api.github.com/repos/MCreator/MCreator/releases?narHash=sha256-jcM73K/kOXXP7ZKrIx6GZVRhccnB8LCIJV6NXsdvwMQ%3D'
@@ -37,4 +37,6 @@ error:
        (stack trace truncated; use '--show-trace' to show the full, detailed trace)
 
        error: expected a list but found null: null
-```
+
+
+—Reply to this email directly, view it on GitHub, or unsubscribe.You are receiving this because you were mentioned.Message ID: ***@***.***>
