@@ -1,13 +1,13 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] readexe: init at 0.1.3
-Date: Tue, 11 Feb 2025 17:44:35 +0000
-Message-ID: <247799.rc1951310227@nixpkgs.nixlore.dev>
+Date: Tue, 11 Feb 2025 21:43:46 +0000
+Message-ID: <247799.rc1951651705@nixpkgs.nixlore.dev>
 In-Reply-To: <247799.rc1950894285@nixpkgs.nixlore.dev>
 References: <247799@nixpkgs.nixlore.dev> <247799.rc1950894285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247799#discussion_r1951310227
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247799#discussion_r1951651705
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  meta = with lib; {
 
-Not a blocker but may be changed [treewide](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+treewide+%22remove+with+lib%22) later. See https://github.com/NixOS/nixpkgs/issues/292468#issuecomment-2016454242 for reasoning
+i'm inclined to leave it as-is, which i find more readable and doesn't have the `version` footgun described in that comment
+especially since the treewide change you linked also links to an open opposing PR,
+keeping it conventional and solvable by whatever treewide solution ends up being implemented seems preferable
