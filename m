@@ -1,15 +1,28 @@
-From: "harryfinbow" <harryfinbow@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Buildstream (1 and 2)
-Date: Tue, 11 Feb 2025 10:50:10 +0000
-Message-ID: <248000.c2650442255@nixpkgs.nixlore.dev>
-In-Reply-To: <248000@nixpkgs.nixlore.dev>
-References: <248000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] readexe: init at 0.1.3
+Date: Tue, 11 Feb 2025 13:42:57 +0000
+Message-ID: <247799.rc1950879157@nixpkgs.nixlore.dev>
+In-Reply-To: <247799.patch.1e68e18065db@nixpkgs.nixlore.dev>
+References: <247799@nixpkgs.nixlore.dev> <247799.patch.1e68e18065db@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248000#issuecomment-2650442255
-X-GitHub-Login: harryfinbow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247799#discussion_r1950879157
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@shymega Just wanted to say that I have been sucessfully using your fork for the last few weeks and was just wondering if you were planning on upstreaming the Buildstream packages at any point in the near future (as it would simplify my flake 😁)?
+> diff --git a/pkgs/by-name/re/readexe/package.nix b/pkgs/by-name/re/readexe/package.nix
+> @@ -0,0 +1,30 @@
+> +{
+> +  lib,
+> +  stdenv,
+> +  fetchFromGitHub,
+> +  autoreconfHook,
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+
+```suggestion
+stdenv.mkDerivation (finalAttrs: {
+```
