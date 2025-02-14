@@ -1,15 +1,15 @@
-From: "2dChan" <2dChan@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tinycc package does not get packages added to search paths
-Date: Wed, 29 Jan 2025 15:22:03 +0000
-Message-ID: <238713.c2621954466@nixpkgs.nixlore.dev>
-In-Reply-To: <238713@nixpkgs.nixlore.dev>
-References: <238713@nixpkgs.nixlore.dev>
+Subject: Re: `Audacity` playback cursor doesn't get updated when running under Wayland
+Date: Fri, 14 Feb 2025 11:40:13 +0000
+Message-ID: <238910.closed.1739533213@nixpkgs.nixlore.dev>
+In-Reply-To: <238910@nixpkgs.nixlore.dev>
+References: <238910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238713#issuecomment-2621954466
-X-GitHub-Login: 2dChan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238910
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I try to compile with tinycc, no updates
+Closed.
