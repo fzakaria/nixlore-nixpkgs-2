@@ -1,15 +1,20 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "cameronfyfe" <cameronfyfe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mprime-primenet: init at 30.19
-Date: Sun, 17 Nov 2024 17:43:40 +0000
-Message-ID: <242600.r2441112597@nixpkgs.nixlore.dev>
-In-Reply-To: <242600@nixpkgs.nixlore.dev>
-References: <242600@nixpkgs.nixlore.dev>
+Date: Fri, 14 Feb 2025 19:04:15 +0000
+Message-ID: <242600.rc1956602707@nixpkgs.nixlore.dev>
+In-Reply-To: <242600.rc1845547384@nixpkgs.nixlore.dev>
+References: <242600@nixpkgs.nixlore.dev> <242600.rc1845547384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242600#pullrequestreview-2441112597
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242600#discussion_r1956602707
+X-GitHub-Login: cameronfyfe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/mp/mprime-primenet/package.nix b/pkgs/by-name/mp/mprime-primenet/package.nix
+> @@ -0,0 +1,81 @@
+> +{ lib
+> +, stdenv
+
+Done
