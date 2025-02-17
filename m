@@ -1,17 +1,27 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] integrity-scrub: init at 0.6.5
-Date: Sat, 15 Feb 2025 22:31:30 +0000
-Message-ID: <152517.c2661130917@nixpkgs.nixlore.dev>
-In-Reply-To: <152517@nixpkgs.nixlore.dev>
-References: <152517@nixpkgs.nixlore.dev>
+Date: Mon, 17 Feb 2025 07:35:23 +0000
+Message-ID: <152517.rc1957744302@nixpkgs.nixlore.dev>
+In-Reply-To: <152517.patch.7265adea9902@nixpkgs.nixlore.dev>
+References: <152517@nixpkgs.nixlore.dev> <152517.patch.7265adea9902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152517#issuecomment-2661130917
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152517#discussion_r1957744302
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If you still care about this package, please give it a rebase and I can review it afterwards.
+> diff --git a/pkgs/by-name/in/integrity-scrub/package.nix b/pkgs/by-name/in/integrity-scrub/package.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  env.RUSTC_BOOTSTRAP = true;
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    homepage = "https://github.com/illdefined/integrity-scrub";
+> +    description = "Scrub dm-integrity devices";
+> +    license = lib.licenses.cc0;
 
-I very much do, but it does unfortunately on a number of nightly Rust features, which cannot be used in nixpkgs. I’ll see if I can fix that and then update the PR accordingly.
+The repository doesn't seem to specify this license, it doesn't specify any at all.
