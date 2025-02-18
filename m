@@ -1,15 +1,15 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "BlitDev" <BlitDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Pynn: Init at 0.10.1
-Date: Sat, 08 Feb 2025 00:56:10 +0000
-Message-ID: <218851.closed.1738976170@nixpkgs.nixlore.dev>
-In-Reply-To: <218851@nixpkgs.nixlore.dev>
-References: <218851@nixpkgs.nixlore.dev>
+Subject: Re: Bellsoft Liberica JDK/JRE
+Date: Tue, 18 Feb 2025 06:58:58 +0000
+Message-ID: <218777.c2664769172@nixpkgs.nixlore.dev>
+In-Reply-To: <218777@nixpkgs.nixlore.dev>
+References: <218777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218851
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218777#issuecomment-2664769172
+X-GitHub-Login: BlitDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+It's very important to me too. OracleJRE8 support was dropped, and now I have no way to play old Minecraft with mods using packages from the repos because of the lack of **JavaFX**
