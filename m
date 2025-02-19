@@ -1,26 +1,21 @@
-From: "alberand" <alberand@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ccache doesn't work for linux kernel
-Date: Fri, 31 Jan 2025 10:11:55 +0000
-Message-ID: <153343.c2626834875@nixpkgs.nixlore.dev>
-In-Reply-To: <153343@nixpkgs.nixlore.dev>
-References: <153343@nixpkgs.nixlore.dev>
+Subject: Re: Package/module request: Ghostfolio
+Date: Wed, 19 Feb 2025 14:22:16 +0000
+Message-ID: <153490.c2668802246@nixpkgs.nixlore.dev>
+In-Reply-To: <153490@nixpkgs.nixlore.dev>
+References: <153490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153343#issuecomment-2626834875
-X-GitHub-Login: alberand
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153490#issuecomment-2668802246
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, apparently I was missing `export CCACHE_SLOPPINESS=random_seed`. This gets rid of `-frandom-seed=<str>` for gcc. The <str> is the last part of the derivation hash which would be different for every new kernel. This is actually mentioned above https://github.com/NixOS/nixpkgs/issues/153343#issuecomment-1254656444 :D Now ccache seems to work for kernel builds.
+@peperunas please  test the package in #383390
 
-My ccache env:
+The minimum deployment environment is to start a redis server and a postgresql database.
 ```
-export CCACHE_DEBUG=1
-export CCACHE_MAXSIZE=10G # I suppose won't have any effect
-export CCACHE_DEBUGDIR=/var/cache/ccache/ccache-debug-5 # isn't necessary
-export CCACHE_DIR=/var/cache/ccache/
-export CCACHE_SLOPPINESS=random_seed
-export KBUILD_BUILD_TIMESTAMP=""
-export SOURCE_DATE_EPOCH=0 # isn't necessary
+DATABASE_URL='postgresql://ghostfolio:password@127.0.0.1:5432/ghostfolio' ACCESS_TOKEN_SALT=randomsalt JWT_SECRET_KEY=randomjwt ghostfolio
 ```
+You may need to init the db through `prisma db push` and the [schema](https://github.com/ghostfolio/ghostfolio/blob/main/prisma/schema.prisma).
