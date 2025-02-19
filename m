@@ -1,15 +1,15 @@
-From: "akirak" <akirak@users.noreply.github.com>
+From: "edgar-vincent" <edgar-vincent@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter-grammars: Add mermaid
-Date: Tue, 31 Dec 2024 13:36:46 +0000
-Message-ID: <257010.closed.1735652206@nixpkgs.nixlore.dev>
-In-Reply-To: <257010@nixpkgs.nixlore.dev>
-References: <257010@nixpkgs.nixlore.dev>
+Subject: Re: pulseaudio package missing config directory
+Date: Wed, 19 Feb 2025 15:52:29 +0000
+Message-ID: <256965.c2669056650@nixpkgs.nixlore.dev>
+In-Reply-To: <256965@nixpkgs.nixlore.dev>
+References: <256965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257010
-X-GitHub-Login: akirak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256965#issuecomment-2669056650
+X-GitHub-Login: edgar-vincent
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Is this still relevant? Could you provide the configuration you use that causes the bug?
