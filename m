@@ -1,15 +1,16 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "1nv0k32" <1nv0k32@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.great_expectations: init at 0.15.3
-Date: Tue, 11 Feb 2025 23:47:12 +0000
-Message-ID: <171214.closed.1739317632@nixpkgs.nixlore.dev>
-In-Reply-To: <171214@nixpkgs.nixlore.dev>
-References: <171214@nixpkgs.nixlore.dev>
+Subject: Re: Enabling `fprintd` prevents authentication with password in graphical applications
+Date: Wed, 19 Feb 2025 16:47:44 +0000
+Message-ID: <171136.c2669201622@nixpkgs.nixlore.dev>
+In-Reply-To: <171136@nixpkgs.nixlore.dev>
+References: <171136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171214
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171136#issuecomment-2669201622
+X-GitHub-Login: 1nv0k32
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
++1 just to keep the issue alive.
+Can anyone give me a bit of direction, I would like to solve the issue.
