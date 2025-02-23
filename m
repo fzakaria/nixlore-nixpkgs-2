@@ -1,15 +1,24 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "laurentS" <laurentS@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Enforce that package argument defaults are applied, cleans up optional dependency convention
-Date: Sun, 22 Sep 2024 00:43:46 +0000
-Message-ID: <131271.c2365382029@nixpkgs.nixlore.dev>
-In-Reply-To: <131271@nixpkgs.nixlore.dev>
-References: <131271@nixpkgs.nixlore.dev>
+Subject: Re: Byobu doesn't work
+Date: Sun, 23 Feb 2025 02:47:41 +0000
+Message-ID: <131353.c2676523451@nixpkgs.nixlore.dev>
+In-Reply-To: <131353@nixpkgs.nixlore.dev>
+References: <131353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131271#issuecomment-2365382029
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131353#issuecomment-2676523451
+X-GitHub-Login: laurentS
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Aleksanaa Iirc I pretty much copied what I did here: https://github.com/NixOS/nix/pull/4154#issuecomment-713094602
+> `byobu-enable` and `bobu-launcher-install` (which seem to do the same thing) don't work currently, and instead immediately close the SSH connection. Changing the command installed in `.profile` from `byobu-launcher` to just `byobu` seems to work fine.
+
+Since it's the second time I lock myself out of my server with this, here's how I fixed my ssh access after accidentally running `byobu-enable` at the prompt 🤦 :
+```nix
+  system.activationScripts.repair-byobu = {
+    text = ''
+      ${pkgs.gnused}/bin/sed -i 's/byobu-launch/byobu/' /root/.profile
+    '';
+  };
+```
