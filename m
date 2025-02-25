@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-option does not support flakes
-Date: Wed, 05 Feb 2025 16:28:08 +0000
-Message-ID: <97855.closed.1738772888@nixpkgs.nixlore.dev>
-In-Reply-To: <97855@nixpkgs.nixlore.dev>
-References: <97855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx-sso: add environmentfile config load
+Date: Tue, 25 Feb 2025 12:49:33 +0000
+Message-ID: <98001.closed.1740487773@nixpkgs.nixlore.dev>
+In-Reply-To: <98001@nixpkgs.nixlore.dev>
+References: <98001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97855
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98001
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
