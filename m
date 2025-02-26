@@ -1,15 +1,17 @@
-From: "yshui" <yshui@users.noreply.github.com>
+From: "mschwaig" <mschwaig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [Tracking] ROCm packages
-Date: Mon, 03 Feb 2025 13:30:22 +0000
-Message-ID: <197885.c2631013564@nixpkgs.nixlore.dev>
+Date: Wed, 26 Feb 2025 16:24:33 +0000
+Message-ID: <197885.c2685563290@nixpkgs.nixlore.dev>
 In-Reply-To: <197885@nixpkgs.nixlore.dev>
 References: <197885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197885#issuecomment-2631013564
-X-GitHub-Login: yshui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197885#issuecomment-2685563290
+X-GitHub-Login: mschwaig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LunNova nice! looking forward to it.
+I have opened an issue about updating the list of ROCm maintainers: https://github.com/NixOS/nixpkgs/issues/385288
+
+The point is to add active contributors and remove inactive ones.
