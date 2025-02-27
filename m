@@ -1,17 +1,17 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgsCross.mingw32.stdenv.cc provides slightly incomplete linking environment: `cannot find -lmcfgthread`
-Date: Sat, 27 Jul 2024 17:53:56 +0000
-Message-ID: <156343.c2254213267@nixpkgs.nixlore.dev>
-In-Reply-To: <156343@nixpkgs.nixlore.dev>
-References: <156343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kernel: rtw89 is part of newer kernels
+Date: Thu, 27 Feb 2025 06:36:27 +0000
+Message-ID: <156069.c2687041250@nixpkgs.nixlore.dev>
+In-Reply-To: <156069@nixpkgs.nixlore.dev>
+References: <156069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156343#issuecomment-2254213267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156069#issuecomment-2687041250
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-https://discourse.nixos.org/t/statically-compiling-a-windows-binary-with-mingw-that-needs-pthreads/49729/1
+https://discourse.nixos.org/t/wifi-driver-rtl89-not-found/60937/1
