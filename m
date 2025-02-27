@@ -1,15 +1,17 @@
-From: "no-ej" <no-ej@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: RFP: Video DownloadHelper Companion App (vdhcoapp)
-Date: Thu, 09 Jan 2025 17:41:14 +0000
-Message-ID: <112046.c2580904337@nixpkgs.nixlore.dev>
-In-Reply-To: <112046@nixpkgs.nixlore.dev>
-References: <112046@nixpkgs.nixlore.dev>
+Subject: Re: Docker bypasses NixOS firewall exposing ports on the external interface
+Date: Thu, 27 Feb 2025 02:27:56 +0000
+Message-ID: <111852.c2686695559@nixpkgs.nixlore.dev>
+In-Reply-To: <111852@nixpkgs.nixlore.dev>
+References: <111852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112046#issuecomment-2580904337
-X-GitHub-Login: no-ej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111852#issuecomment-2686695559
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does it work only with Firefox or can it work with forks like Librewolf and Floorp?
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/docker-network-isolation-not-working-properly/60929/1
