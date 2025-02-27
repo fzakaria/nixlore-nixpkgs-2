@@ -1,17 +1,15 @@
-From: "daniels" <daniels@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ruby: jit support
-Date: Sun, 03 Nov 2024 21:24:48 +0000
-Message-ID: <125260.c2453581916@nixpkgs.nixlore.dev>
-In-Reply-To: <125260@nixpkgs.nixlore.dev>
-References: <125260@nixpkgs.nixlore.dev>
+Subject: Re: [21.05] (KDE Plasma) Network connections page just doesn't open
+Date: Thu, 27 Feb 2025 12:52:04 +0000
+Message-ID: <125545.c2687875538@nixpkgs.nixlore.dev>
+In-Reply-To: <125545@nixpkgs.nixlore.dev>
+References: <125545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125260#issuecomment-2453581916
-X-GitHub-Login: daniels
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125545#issuecomment-2687875538
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, @doronbehar, I've disabled with `yjitSupport = false`, and it works well enough. But yes, I wish this was available in the binary cache. It's not like I believe the binary cache should provide every conceivable configuration, but as the difference is this huge I think it might be called for in this case.
-
-(For me the required rebuild hits three times - I build for aarch64-darwin, aarch64-linux, and x86_64-linux on my machine.)
+This got fixed by now and only happens when updating KDE. Please reboot after such cases.
