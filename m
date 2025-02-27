@@ -2,16 +2,14 @@ From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] nixos/dolphin: init
 Date: Thu, 27 Feb 2025 16:16:27 +0000
-Message-ID: <255675.c2688448266@nixpkgs.nixlore.dev>
+Message-ID: <255675.closed.1740672987@nixpkgs.nixlore.dev>
 In-Reply-To: <255675@nixpkgs.nixlore.dev>
 References: <255675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255675#issuecomment-2688448266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255675
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closing as stale.
-
-Also I don't like the approach here. It would be nicer to just install the styles globally and adjust the default package to properly support this.
+Closed without merging.
