@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "goertzenator" <goertzenator@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add descriptions and homepages to packages missing them
-Date: Tue, 03 Sep 2024 21:47:28 +0000
-Message-ID: <235941.closed.1725400048@nixpkgs.nixlore.dev>
-In-Reply-To: <235941@nixpkgs.nixlore.dev>
-References: <235941@nixpkgs.nixlore.dev>
+Subject: Re: Lutris wines can't open browser links with KIO Client
+Date: Fri, 28 Feb 2025 23:05:31 +0000
+Message-ID: <235995.c2691692624@nixpkgs.nixlore.dev>
+In-Reply-To: <235995@nixpkgs.nixlore.dev>
+References: <235995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235941
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235995#issuecomment-2691692624
+X-GitHub-Login: goertzenator
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I just had this issue trying to login with Cursor (AI editor) which requires a browser.  Chrome didn't work at all, but after installing Firefox and setting it as the default browser I was able to login.
