@@ -1,13 +1,13 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/grub: generate BLS entries
-Date: Sat, 01 Mar 2025 09:02:56 +0000
-Message-ID: <95901.rc1976369709@nixpkgs.nixlore.dev>
+Date: Sat, 01 Mar 2025 09:15:54 +0000
+Message-ID: <95901.rc1976371310@nixpkgs.nixlore.dev>
 In-Reply-To: <95901.rc1976310525@nixpkgs.nixlore.dev>
 References: <95901@nixpkgs.nixlore.dev> <95901.rc1976310525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95901#discussion_r1976369709
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95901#discussion_r1976371310
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,13 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +        $copied{"$bootPath/kernels/$initrd"} = 1;
 > +    }
 
-This is working around a bug in systemd, of course it's not "correct" according to the BLS spec.
-See what I wrote in the issue I linked:
+I understand the reasoning for this. It's still highly suspect, and should probably not be considered proper BLS.
 
-> systemctl kexec expects the paths of the kernel and initrd to be relative to /run/boot-loader-entries/ and fails with File not found. Without an ESP I would expect the path to be absolute (relative to /), given the [updated specification](https://uapi-group.org/specifications/specs/boot_loader_specification/#type-1-boot-loader-entry-keys) even says:
+And yes, it does have to do with `copyKernels`. Try it out. I did. If you make an EFI system with `/boot` on the root fs and `efiSysMountPoint = "/efi";` or something similar, this will produce a broken result that does not work. The BLS files will point to files that should be in the boot tree, but are not, because you disabled creating these symlinks in the boot tree for EFI systems.
 
-> linux specifies the Linux kernel image to execute. The value is a path relative to the root of the file system containing the boot entry snippet itself.
-
-> Additionally, why must this not be an EFI setup to take this code path? You can still do copyKernels = false; on an EFI system, if $bootPath is on the root fs and efiSysMountPoint is something else.
-
-It's unrelated to `copyKernels`: it has to do with linking the entries to `/run/boot-loader-entries` on non-EFI systems to expose the entries to systemd. In this (edge) case the BLS taken literally says to interpret paths relative to `/`, while `systemd` interprets them relative to `/run/boot-loader-entries`.
+IMO the feature simply shouldn't work without `copyKernels` enabled, because like I said, these symlinks don't make sense in the context of BLS. The fact that it doesn't work with `copyKernels` disabled on EFI systems is just something else that's wrong.
