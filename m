@@ -1,22 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/grub: generate BLS entries
-Date: Sat, 01 Mar 2025 07:04:43 +0000
-Message-ID: <95901.rc1976338435@nixpkgs.nixlore.dev>
-In-Reply-To: <95901.rc1976312321@nixpkgs.nixlore.dev>
-References: <95901@nixpkgs.nixlore.dev> <95901.rc1976312321@nixpkgs.nixlore.dev>
+Date: Sat, 01 Mar 2025 08:51:04 +0000
+Message-ID: <95901.c2692076823@nixpkgs.nixlore.dev>
+In-Reply-To: <95901@nixpkgs.nixlore.dev>
+References: <95901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95901#discussion_r1976338435
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95901#issuecomment-2692076823
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/grub/grub.nix b/nixos/modules/system/boot/loader/grub/grub.nix
-> @@ -756,6 +760,16 @@ in
->  
->        environment.systemPackages = mkIf (grub != null) [ grub ];
->  
-> +      # Link /boot under /run/boot-loder-entries to make
+> Finally, @rnhmjoj, this PR touches a system critical component. It had been inactive for years. It hadn't been reviewed in years. And you didn't request any reviews when you recently restarted work on it. Yet you self-merged it anyway. That is out of line and IMO grounds for removal of the commit bit.
 
-typo: laoder -> loader
+You're right. If I have to defend myself, I've become increasingly frustrated with how slow NixOS is moving lately, ragarding both pushing new features or getting feedback. It seems the only way to get some comments is by accidentally breaking someone's setup...
