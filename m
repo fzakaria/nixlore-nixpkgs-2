@@ -1,30 +1,17 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.pyvows: init at 3.0.0
-Date: Fri, 21 Feb 2025 22:33:11 +0000
-Message-ID: <192081.rc1966281770@nixpkgs.nixlore.dev>
-In-Reply-To: <192081.patch.add622aa3c47@nixpkgs.nixlore.dev>
-References: <192081@nixpkgs.nixlore.dev> <192081.patch.add622aa3c47@nixpkgs.nixlore.dev>
+Date: Sun, 02 Mar 2025 15:19:35 +0000
+Message-ID: <192081.r2652752447@nixpkgs.nixlore.dev>
+In-Reply-To: <192081@nixpkgs.nixlore.dev>
+References: <192081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192081#discussion_r1966281770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192081#pullrequestreview-2652752447
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyvows/default.nix b/pkgs/development/python-modules/pyvows/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +  preggy,
-> +  python,
-> +  pythonOlder,
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "pyvows";
-> +  version = "3.0.0";
+Approved.
 
-```suggestion
-  version = "3.0.0";
-  pyproject = true;
-```
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
