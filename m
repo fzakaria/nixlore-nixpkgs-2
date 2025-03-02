@@ -1,15 +1,15 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "programmerlexi" <programmerlexi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] libcoro: init version 0.6
-Date: Fri, 07 Feb 2025 15:25:27 +0000
-Message-ID: <194669.closed.1738941927@nixpkgs.nixlore.dev>
-In-Reply-To: <194669@nixpkgs.nixlore.dev>
-References: <194669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] limine: init at 4.20230120.0
+Date: Sun, 02 Mar 2025 09:46:07 +0000
+Message-ID: <194841.c2692648786@nixpkgs.nixlore.dev>
+In-Reply-To: <194841@nixpkgs.nixlore.dev>
+References: <194841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194669
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194841#issuecomment-2692648786
+X-GitHub-Login: programmerlexi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@48cf may i use this to make a new limine nixos module?
