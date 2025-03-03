@@ -1,15 +1,15 @@
-From: "BerriJ" <BerriJ@users.noreply.github.com>
+From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation: should nix.settings.trusted-users warn about root-equivalency?
-Date: Sat, 22 Feb 2025 21:37:25 +0000
-Message-ID: <231408.c2676413493@nixpkgs.nixlore.dev>
-In-Reply-To: <231408@nixpkgs.nixlore.dev>
-References: <231408@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Nginx-njs
+Date: Mon, 03 Mar 2025 11:29:11 +0000
+Message-ID: <231212.c2694066982@nixpkgs.nixlore.dev>
+In-Reply-To: <231212@nixpkgs.nixlore.dev>
+References: <231212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231408#issuecomment-2676413493
-X-GitHub-Login: BerriJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231212#issuecomment-2694066982
+X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On that note: [nix-health](https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=nix-health) checks if the user is in Trusted Users and complains if not. (Without explaining anything).
+This is already packaged as `nginxModules.njs`, however it currently is broken: #386685
