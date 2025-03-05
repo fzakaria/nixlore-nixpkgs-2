@@ -1,15 +1,15 @@
-From: "luzpaz" <luzpaz@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_timeline_2.6.0_=E2=86=92_2.9.0?=
-Date: Wed, 19 Feb 2025 13:55:26 +0000
-Message-ID: <253411.c2668729238@nixpkgs.nixlore.dev>
-In-Reply-To: <253411@nixpkgs.nixlore.dev>
-References: <253411@nixpkgs.nixlore.dev>
+Subject: Re: sshuttle doesn't find `netstat`
+Date: Wed, 05 Mar 2025 22:32:49 +0000
+Message-ID: <253398.c2702228524@nixpkgs.nixlore.dev>
+In-Reply-To: <253398@nixpkgs.nixlore.dev>
+References: <253398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253411#issuecomment-2668729238
-X-GitHub-Login: luzpaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253398#issuecomment-2702228524
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-v2.10.0 released
+I stopped using sshuttle
