@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS on Raspberry Pi 4 Model B | bluetoothctl issue: No default controller available
-Date: Sun, 19 Jan 2025 16:23:25 +0000
-Message-ID: <123725.c2600930294@nixpkgs.nixlore.dev>
-In-Reply-To: <123725@nixpkgs.nixlore.dev>
-References: <123725@nixpkgs.nixlore.dev>
+Subject: Re: lens becomes unresponsive when trying to download logs.
+Date: Wed, 05 Mar 2025 22:34:14 +0000
+Message-ID: <123688.c2702230656@nixpkgs.nixlore.dev>
+In-Reply-To: <123688@nixpkgs.nixlore.dev>
+References: <123688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123725#issuecomment-2600930294
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123688#issuecomment-2702230656
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/getting-bluetooth-to-work-on-pi-4b/59063/1
+between the openlens -> lens -> mandatory login, I 've become quite proficient with k9s which is a lovely software. closing this
