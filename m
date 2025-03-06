@@ -1,15 +1,15 @@
-From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: electron,google-chrome: Ozone/Wayland is broken
-Date: Mon, 18 Nov 2024 11:31:50 +0000
-Message-ID: <158175.c2482779280@nixpkgs.nixlore.dev>
-In-Reply-To: <158175@nixpkgs.nixlore.dev>
-References: <158175@nixpkgs.nixlore.dev>
+Subject: Re: Dovecot utilities not usable from Nix store; must be installed in /etc
+Date: Thu, 06 Mar 2025 17:14:00 +0000
+Message-ID: <158182.c2704454682@nixpkgs.nixlore.dev>
+In-Reply-To: <158182@nixpkgs.nixlore.dev>
+References: <158182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158175#issuecomment-2482779280
-X-GitHub-Login: FlorianFranzen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158182#issuecomment-2704454682
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@primeos Does this still need a fix or can this issue be closed?
+Does PR #387642 fix this issue?
