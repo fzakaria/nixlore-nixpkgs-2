@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ace: 7.0.11 -> 8.0.1
-Date: Sun, 08 Dec 2024 12:44:56 +0000
-Message-ID: <221557.closed.1733661896@nixpkgs.nixlore.dev>
-In-Reply-To: <221557@nixpkgs.nixlore.dev>
-References: <221557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] init: lib.{collect',flattenAttrs}
+Date: Fri, 07 Mar 2025 00:00:29 +0000
+Message-ID: <221608.c2705203352@nixpkgs.nixlore.dev>
+In-Reply-To: <221608@nixpkgs.nixlore.dev>
+References: <221608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221557
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221608#issuecomment-2705203352
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+See #387760 for a flexible and hopefully more efficient implementation.
