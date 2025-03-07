@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package/module request: Ghostfolio
-Date: Wed, 05 Mar 2025 16:33:38 +0000
-Message-ID: <153490.closed.1741192418@nixpkgs.nixlore.dev>
-In-Reply-To: <153490@nixpkgs.nixlore.dev>
-References: <153490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssh_gssapi, openssh_hpn: remove self (aneeshusa) from maintainers
+Date: Fri, 07 Mar 2025 20:22:35 +0000
+Message-ID: <153359.c2707349081@nixpkgs.nixlore.dev>
+In-Reply-To: <153359@nixpkgs.nixlore.dev>
+References: <153359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153490
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153359#issuecomment-2707349081
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I talked to Aneesh at Planet Nix 2025 and we swapped maintainership. I rebased the PR and will merge.
