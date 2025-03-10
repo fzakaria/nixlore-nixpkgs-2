@@ -1,43 +1,15 @@
-From: "xbwwj" <xbwwj@users.noreply.github.com>
+From: "viperML" <viperML@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: c++ not working in mkShell with spaces in paths
-Date: Tue, 11 Feb 2025 15:14:09 +0000
-Message-ID: <177952.c2651119400@nixpkgs.nixlore.dev>
-In-Reply-To: <177952@nixpkgs.nixlore.dev>
-References: <177952@nixpkgs.nixlore.dev>
+Subject: Re: Beat singularity-tools up to shape
+Date: Mon, 10 Mar 2025 11:39:55 +0000
+Message-ID: <177908.c2710296418@nixpkgs.nixlore.dev>
+In-Reply-To: <177908@nixpkgs.nixlore.dev>
+References: <177908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177952#issuecomment-2651119400
-X-GitHub-Login: xbwwj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177908#issuecomment-2710296418
+X-GitHub-Login: viperML
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@stereomato 
-I have just found a user-side workaround.
-
-As the rpath is simply prefixed with `-rpath $out/lib`,
-
-https://github.com/NixOS/nixpkgs/blob/b4744ad4dac6759775c19367afd19ceb6a0a6e49/pkgs/stdenv/generic/setup.sh#L510-L514
-
-You can revert this rpath setting by either
-
-1. running this manually after `nix develop`.
-
-```bash
-export NIX_LDFLAGS="${NIX_LDFLAGS/-rpath $out\/lib /}"  # the bash substitution
-```
-
-2. or automate this with `shellHook`:
-
-```nix
-pkgs.mkShell {
-  buildInputs = [ sqlite ];
-  shellHook = ''
-    export NIX_LDFLAGS="''${NIX_LDFLAGS/-rpath $out\/lib /}"
-  ''
-};
-```
-
----
-
-But I think the ultimate solution is to add an option to disable rpath setting in dev shells, see #173025
+Guix is able to generate to generate `*.sqsh` images directly without QEMU. As far as I know, this is an alternative (older?) format to the `.sif`: https://apptainer.org/docs/user/main/cli/apptainer_shell.html
