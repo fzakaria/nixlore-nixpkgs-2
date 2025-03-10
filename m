@@ -1,13 +1,13 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bigeye-cli: init at 0.3.42
-Date: Fri, 07 Feb 2025 15:12:42 +0000
-Message-ID: <255043.closed.1738941162@nixpkgs.nixlore.dev>
-In-Reply-To: <255043@nixpkgs.nixlore.dev>
-References: <255043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zsh-histdb: init at unstable-2022-01-18
+Date: Mon, 10 Mar 2025 21:16:49 +0000
+Message-ID: <254662.closed.1741641409@nixpkgs.nixlore.dev>
+In-Reply-To: <254662@nixpkgs.nixlore.dev>
+References: <254662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255043
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254662
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
