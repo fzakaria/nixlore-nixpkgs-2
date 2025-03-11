@@ -1,17 +1,19 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] git: patch in completion scripts references to environment utilities
-Date: Fri, 07 Mar 2025 21:22:44 +0000
-Message-ID: <224474.c2707486079@nixpkgs.nixlore.dev>
-In-Reply-To: <224474@nixpkgs.nixlore.dev>
-References: <224474@nixpkgs.nixlore.dev>
+Subject: Re: sipsak: repo discontinued
+Date: Tue, 11 Mar 2025 14:47:16 +0000
+Message-ID: <224058.c2714610973@nixpkgs.nixlore.dev>
+In-Reply-To: <224058@nixpkgs.nixlore.dev>
+References: <224058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224474#issuecomment-2707486079
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224058#issuecomment-2714610973
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> patsh should be able to handle this, though it wouldn't work for `gitMinimal` because patsh depends on it through `rustPlatform.importCargoLock`
+bump
 
-@figsoda The last time I tried `patsh`, it doesn't work for commands after pipes (`|`).
+This is confirmed by other packaging repos: (latest version of [nils-ohlmeier/sipsak](https://github.com/nils-ohlmeier/sipsak) is 0.9.8.1)
+
+[![Packaging status](https://repology.org/badge/vertical-allrepos/sipsak.svg?columns=3)](https://repology.org/project/sipsak/versions)
