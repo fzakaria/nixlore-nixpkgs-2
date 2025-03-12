@@ -1,17 +1,25 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zfs: reduce closure size
-Date: Wed, 12 Mar 2025 21:27:23 +0000
-Message-ID: <170460.c2719171225@nixpkgs.nixlore.dev>
-In-Reply-To: <170460@nixpkgs.nixlore.dev>
-References: <170460@nixpkgs.nixlore.dev>
+Date: Wed, 12 Mar 2025 22:12:31 +0000
+Message-ID: <170460.rc1992367546@nixpkgs.nixlore.dev>
+In-Reply-To: <170460.rc1992318641@nixpkgs.nixlore.dev>
+References: <170460@nixpkgs.nixlore.dev> <170460.rc1992318641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170460#issuecomment-2719171225
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170460#discussion_r1992367546
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> But what is the user experience if you try and add samba shares? Do users have to take extra steps?
+> diff --git a/pkgs/os-specific/linux/zfs/generic.nix b/pkgs/os-specific/linux/zfs/generic.nix
+> @@ -112,7 +112,7 @@ let
+>                enablePython = old.enablePython or true && enablePython;
+>              })
+>            }/bin/exportfs"
+> -          substituteInPlace ./lib/libshare/smb.h        --replace-fail "/usr/bin/net"            "${samba}/bin/net"
+> +          substituteInPlace ./lib/libshare/smb.h        --replace-fail "/usr/bin/net"            "/run/current-system/sw/bin/net"
 
-`environment.packages = [ pkgs.samba ];` will be needed, I believe.
+> The `samba` param at the top of the drv should be removed, though, as it’s unused.
+
+Fixed!
