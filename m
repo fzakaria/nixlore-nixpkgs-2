@@ -1,19 +1,17 @@
-From: "marcoziti" <marcoziti@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation: epub export for nixos-render-docs
-Date: Thu, 20 Feb 2025 09:51:00 +0000
-Message-ID: <237234.c2670990039@nixpkgs.nixlore.dev>
-In-Reply-To: <237234@nixpkgs.nixlore.dev>
-References: <237234@nixpkgs.nixlore.dev>
+Subject: Re: `substituteAll` is a terrible function and we need to stop using it / fix it
+Date: Wed, 12 Mar 2025 14:44:53 +0000
+Message-ID: <237216.c2718138994@nixpkgs.nixlore.dev>
+In-Reply-To: <237216@nixpkgs.nixlore.dev>
+References: <237216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237234#issuecomment-2670990039
-X-GitHub-Login: marcoziti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237216#issuecomment-2718138994
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
+> Now ban use of it
 
-Nix-pill has make epub output a part of their official code. Epub is definitely a more user friendly format particularly to read on ebook reader devices.
-
-Personally, I think all nix official doc shall support epub output.
+Yes, and as a first step mention in the docs that it should not be used, and suggest `replaceVarWith` and friends.
