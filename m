@@ -1,15 +1,15 @@
 From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/mastodon: sync nginx configuration with upstream's recommendation
-Date: Mon, 10 Mar 2025 18:46:50 +0000
-Message-ID: <198130.c2711516660@nixpkgs.nixlore.dev>
+Date: Thu, 13 Mar 2025 16:36:10 +0000
+Message-ID: <198130.c2721922414@nixpkgs.nixlore.dev>
 In-Reply-To: <198130@nixpkgs.nixlore.dev>
 References: <198130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198130#issuecomment-2711516660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198130#issuecomment-2721922414
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @erictapen
+@SuperSandro2000 checked this configurations on your instance?
