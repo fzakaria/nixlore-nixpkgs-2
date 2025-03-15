@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.jurigged: init at 0.4.1
-Date: Sun, 02 Feb 2025 21:40:40 +0000
-Message-ID: <156598.c2629567206@nixpkgs.nixlore.dev>
-In-Reply-To: <156598@nixpkgs.nixlore.dev>
-References: <156598@nixpkgs.nixlore.dev>
+Subject: Re: Improve logging when running fetchUrl
+Date: Sat, 15 Mar 2025 01:50:31 +0000
+Message-ID: <156930.c2726110487@nixpkgs.nixlore.dev>
+In-Reply-To: <156930@nixpkgs.nixlore.dev>
+References: <156930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156598#issuecomment-2629567206
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156930#issuecomment-2726110487
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review. I didn't finish this at the time because `watchdog` was broken on darwin. This is now resubmitted in #378941.
+apparently it was discussed upstream in https://github.com/NixOS/nix/issues/8379 but not much was resolved
