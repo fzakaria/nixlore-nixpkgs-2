@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: plasma: Doesn't install packages needed for Info Center
-Date: Sun, 16 Mar 2025 16:36:35 +0000
-Message-ID: <168320.closed.1742142995@nixpkgs.nixlore.dev>
+Date: Sun, 16 Mar 2025 16:41:01 +0000
+Message-ID: <168320.c2727534708@nixpkgs.nixlore.dev>
 In-Reply-To: <168320@nixpkgs.nixlore.dev>
 References: <168320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168320
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168320#issuecomment-2727534708
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+It was actually fixed by #324357.
