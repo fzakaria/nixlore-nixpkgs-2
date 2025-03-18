@@ -1,17 +1,15 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `substituteAll` is a terrible function and we need to stop using it / fix it
-Date: Wed, 12 Mar 2025 14:44:53 +0000
-Message-ID: <237216.c2718138994@nixpkgs.nixlore.dev>
-In-Reply-To: <237216@nixpkgs.nixlore.dev>
-References: <237216@nixpkgs.nixlore.dev>
+Subject: Re: Package request: gimp-devel
+Date: Tue, 18 Mar 2025 10:53:08 +0000
+Message-ID: <237229.c2732678191@nixpkgs.nixlore.dev>
+In-Reply-To: <237229@nixpkgs.nixlore.dev>
+References: <237229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237216#issuecomment-2718138994
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237229#issuecomment-2732678191
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Now ban use of it
-
-Yes, and as a first step mention in the docs that it should not be used, and suggest `replaceVarWith` and friends.
+Also we do not package development versions normally and with the release of 3.0 this is obsolete.
