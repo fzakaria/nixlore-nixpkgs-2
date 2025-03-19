@@ -1,15 +1,15 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "midischwarz12" <midischwarz12@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: VirtualBox won't build with extensionPack
-Date: Wed, 19 Mar 2025 00:56:07 +0000
-Message-ID: <163831.closed.1742345767@nixpkgs.nixlore.dev>
-In-Reply-To: <163831@nixpkgs.nixlore.dev>
-References: <163831@nixpkgs.nixlore.dev>
+Subject: Re: Getting segmentation fault on running lxappearance
+Date: Wed, 19 Mar 2025 04:39:55 +0000
+Message-ID: <163760.c2735307660@nixpkgs.nixlore.dev>
+In-Reply-To: <163760@nixpkgs.nixlore.dev>
+References: <163760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163831
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163760#issuecomment-2735307660
+X-GitHub-Login: midischwarz12
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Confirmed on `rofi` as well.
