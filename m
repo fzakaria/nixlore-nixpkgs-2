@@ -1,15 +1,16 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "emberdart" <emberdart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-shell -p haskellPackages.ghcup fails
-Date: Tue, 15 Oct 2024 10:02:14 +0000
-Message-ID: <212716.c2413450137@nixpkgs.nixlore.dev>
-In-Reply-To: <212716@nixpkgs.nixlore.dev>
-References: <212716@nixpkgs.nixlore.dev>
+Subject: Re: rpcemu
+Date: Tue, 25 Mar 2025 00:12:31 +0000
+Message-ID: <212790.c2749702904@nixpkgs.nixlore.dev>
+In-Reply-To: <212790@nixpkgs.nixlore.dev>
+References: <212790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212716#issuecomment-2413450137
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212790#issuecomment-2749702904
+X-GitHub-Login: emberdart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As soon as it is a viable option I am happy to fix and maintain ghcup. Having a unified experience, especially for beginners, is important.
+Nor could I, now that I return to it.
+I also only see the rpcemu-interpreter rather than recompiler file. Something to do with it, perhaps?
