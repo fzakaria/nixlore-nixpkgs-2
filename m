@@ -1,17 +1,15 @@
-From: "9999years" <9999years@users.noreply.github.com>
+From: "xsteadfastx" <xsteadfastx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python `optional-dependencies` build-time support
-Date: Mon, 24 Mar 2025 23:09:58 +0000
-Message-ID: <202948.c2749597100@nixpkgs.nixlore.dev>
-In-Reply-To: <202948@nixpkgs.nixlore.dev>
-References: <202948@nixpkgs.nixlore.dev>
+Subject: Re: golangci-lint does not play nice in a check derviation
+Date: Tue, 25 Mar 2025 07:47:53 +0000
+Message-ID: <202614.c2750373200@nixpkgs.nixlore.dev>
+In-Reply-To: <202614@nixpkgs.nixlore.dev>
+References: <202614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202948#issuecomment-2749597100
-X-GitHub-Login: 9999years
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202614#issuecomment-2750373200
+X-GitHub-Login: xsteadfastx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`extras_requires` is still referenced in the documentation for `optional-dependencies`, but it's gone from Nixpkgs + the rest of the manual.
-
-I have a `pyproject.toml` that lists development dependencies in an `optional-dependencies` list, and it's not clear how to build them into a `mkPythonEditablePackage`.
+tried it today... nothing changed.
