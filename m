@@ -1,15 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] GH Action: merge staging(-next) periodically
-Date: Mon, 24 Mar 2025 00:19:48 +0000
-Message-ID: <105153.c2746577410@nixpkgs.nixlore.dev>
+Date: Tue, 25 Mar 2025 00:19:35 +0000
+Message-ID: <105153.c2749712938@nixpkgs.nixlore.dev>
 In-Reply-To: <105153@nixpkgs.nixlore.dev>
 References: <105153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105153#issuecomment-2746577410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105153#issuecomment-2749712938
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Periodic merge from `master staging` into `haskell-updates` has [failed](https://github.com/NixOS/nixpkgs/actions/runs/14024472582).
+Periodic merge from `master staging` into `haskell-updates` has [failed](https://github.com/NixOS/nixpkgs/actions/runs/14048651779).
