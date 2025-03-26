@@ -1,15 +1,15 @@
-From: "KFearsoff" <KFearsoff@users.noreply.github.com>
+From: "TheButlah" <TheButlah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Allow linking Nginx modules dynamically
-Date: Fri, 14 Mar 2025 19:21:01 +0000
-Message-ID: <258260.c2725561854@nixpkgs.nixlore.dev>
-In-Reply-To: <258260@nixpkgs.nixlore.dev>
-References: <258260@nixpkgs.nixlore.dev>
+Subject: Re: 1password op commandline no longer works since desktop app integration was introduced
+Date: Wed, 26 Mar 2025 02:02:10 +0000
+Message-ID: <258139.c2753050807@nixpkgs.nixlore.dev>
+In-Reply-To: <258139@nixpkgs.nixlore.dev>
+References: <258139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258260#issuecomment-2725561854
-X-GitHub-Login: KFearsoff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258139#issuecomment-2753050807
+X-GitHub-Login: TheButlah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I haven't looked into it further, so that's a "no" from me.
+Is there a way to do this for standalone home-manager users?
