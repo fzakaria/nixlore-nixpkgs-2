@@ -1,15 +1,31 @@
 From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Improve logging when running fetchUrl
-Date: Sat, 29 Mar 2025 07:50:05 +0000
-Message-ID: <156930.c2763217607@nixpkgs.nixlore.dev>
+Date: Sat, 29 Mar 2025 08:17:43 +0000
+Message-ID: <156930.c2763228833@nixpkgs.nixlore.dev>
 In-Reply-To: <156930@nixpkgs.nixlore.dev>
 References: <156930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156930#issuecomment-2763217607
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156930#issuecomment-2763228833
 X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-About the best I could find was a to use something like `curl --location --silent  https://archive.org/download/ut-goty/UT_GOTY_CD1.iso | pv --interval 2 > /dev/null` to get regular updates on the transferred amount. That is missing the information about the total download size, but might still be better than what we have currently.
+Looking at the heart of the download script
+
+```shell
+while [ $curlexit -eq 18 ]; do
+     # keep this inside an if statement, since on failure it doesn't abort the script
+     if "${curl[@]}" -C - --fail "$url" --output "$downloadedFile"; then
+        success=1
+        break
+     else
+        curlexit=$?;
+     fi
+  done
+```
+
+Curl needs access to the downloaded file for `-C -` download continuations to work. That rules out fancy piping. :-(
+
+About the only option left would be to run the actual curl in the background, and then monitor the downloaded file periodically and report on its progress. That is way more complicated to get right though.
