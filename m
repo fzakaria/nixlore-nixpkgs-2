@@ -1,15 +1,16 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "ixxie" <ixxie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freeimage: add patch for CVE-2021-33367
-Date: Fri, 21 Mar 2025 14:13:50 +0000
-Message-ID: <225150.closed.1742566430@nixpkgs.nixlore.dev>
-In-Reply-To: <225150@nixpkgs.nixlore.dev>
-References: <225150@nixpkgs.nixlore.dev>
+Subject: Re: google-fonts breaks emoji on swaywm
+Date: Mon, 31 Mar 2025 21:17:08 +0000
+Message-ID: <225541.c2767419563@nixpkgs.nixlore.dev>
+In-Reply-To: <225541@nixpkgs.nixlore.dev>
+References: <225541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225150
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225541#issuecomment-2767419563
+X-GitHub-Login: ixxie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I believe this is not related to Sway as such: 
+- https://github.com/NixOS/nixpkgs/issues/395019
