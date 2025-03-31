@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Plymouth not showing on reboot or shutdown
-Date: Mon, 31 Mar 2025 14:31:47 +0000
-Message-ID: <191620.c2766431905@nixpkgs.nixlore.dev>
+Date: Mon, 31 Mar 2025 14:35:03 +0000
+Message-ID: <191620.c2766441924@nixpkgs.nixlore.dev>
 In-Reply-To: <191620@nixpkgs.nixlore.dev>
 References: <191620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191620#issuecomment-2766431905
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191620#issuecomment-2766441924
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So this is a problem of the breeze theme?
+> Do you have any filesystems mounted via eg luks that nixos isn't aware off and that isn't in the fstab?
 
-
-
-> But the error still shows before the computer shuts down.
-
-Do you have any filesystems mounted via eg luks that nixos isn't aware off and that isn't in the fstab?
-
-> No matter what theme I set
-
-Did you try setting none, so not setting the option at all?
-
-What graphics system do you have?
+No. And the filesystem it's complaining about is the root filesystem. I found this: https://gitlab.freedesktop.org/plymouth/plymouth/-/issues/88. I can confirm that once I enabled plymouth then `/var/log/boot.log` started being written to.
