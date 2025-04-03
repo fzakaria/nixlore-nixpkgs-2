@@ -1,24 +1,25 @@
-From: "wrenix" <wrenix@users.noreply.github.com>
+From: "bendi-github" <bendi-github@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Tracking: COSMIC Desktop Environment
-Date: Wed, 19 Mar 2025 23:30:14 +0000
-Message-ID: <259641.c2738510898@nixpkgs.nixlore.dev>
+Date: Thu, 03 Apr 2025 16:58:07 +0000
+Message-ID: <259641.c2776417021@nixpkgs.nixlore.dev>
 In-Reply-To: <259641@nixpkgs.nixlore.dev>
 References: <259641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259641#issuecomment-2738510898
-X-GitHub-Login: wrenix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259641#issuecomment-2776417021
+X-GitHub-Login: bendi-github
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Track of non updated packages to version alpha.6:
- - [x] cosmic-comp #391787
- - [x] cosmic-panel #391940
- - [x] cosmic-greeter #391093
- - [x] cosmic-session #392291
- - [x] cosmic-applets #391521
- - [x] cosmic-protocols ? #391628
- - [x] cosmic-workspaces-epoch #391943
+I wanted to try out the new cosmic PR today and noticed that my machine tried to build "cosmic-comp" from source (which failed, because I ran out of memory).
 
-Thank you @HeitorAugustoLN for the PRs
+I tested whether the package is in the cache
+As per https://wiki.nixos.org/wiki/Binary_Cache
+
+`curl https://cache.nixos.org/sw0ikccc9mqpnf5givbh9xa3nxs84dyn.narinfo`
+shows that the package is in the cache.
+
+As far as I can tell this behavior is caused by the override in the [module definition](https://github.com/thefossguy/nixpkgs/blob/64ce11200739d82a67cf73c0a43f2775f15e5809/nixos/modules/services/desktop-managers/cosmic.nix#L49)
+
+Is this intended? To me it seems like most of cosmic's users would be using the nixos module and therefore not benefit from the binary cache.
