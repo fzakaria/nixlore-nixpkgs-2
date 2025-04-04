@@ -1,15 +1,15 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "hugolgst" <hugolgst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slowcgi-portable: init at 6.5+git20210716.0fce043
-Date: Thu, 06 Feb 2025 11:53:47 +0000
-Message-ID: <210425.c2639615358@nixpkgs.nixlore.dev>
-In-Reply-To: <210425@nixpkgs.nixlore.dev>
-References: <210425@nixpkgs.nixlore.dev>
+Subject: Re: Dangerous race conditions and non-atomic procedures in luksroot.nix HMAC-SHA1 procedure leads to data loss
+Date: Fri, 04 Apr 2025 21:43:42 +0000
+Message-ID: <210329.c2779779938@nixpkgs.nixlore.dev>
+In-Reply-To: <210329@nixpkgs.nixlore.dev>
+References: <210329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210425#issuecomment-2639615358
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210329#issuecomment-2779779938
+X-GitHub-Login: hugolgst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Marking as draft due to merge conflicts. Please rebase if still relevant. Otherwise feel free to close this PR.
+@MatthewCroughan any will to pick up the PR?
