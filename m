@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_rpm_4.18.1_=E2=86=92_4.19.0?=
-Date: Tue, 01 Apr 2025 20:49:30 +0000
-Message-ID: <260559.closed.1743540570@nixpkgs.nixlore.dev>
-In-Reply-To: <260559@nixpkgs.nixlore.dev>
-References: <260559@nixpkgs.nixlore.dev>
+Subject: Re: Raspberry Pi 5 support
+Date: Fri, 04 Apr 2025 20:53:48 +0000
+Message-ID: <260754.c2779712892@nixpkgs.nixlore.dev>
+In-Reply-To: <260754@nixpkgs.nixlore.dev>
+References: <260754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260559
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260754#issuecomment-2779712892
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/what-happened-to-raspberry-pi-nix/62417/3
