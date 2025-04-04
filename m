@@ -1,16 +1,15 @@
-From: "ixxie" <ixxie@users.noreply.github.com>
+From: "tmssngr" <tmssngr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: google-fonts breaks emoji on swaywm
-Date: Mon, 31 Mar 2025 21:17:08 +0000
-Message-ID: <225541.c2767419563@nixpkgs.nixlore.dev>
-In-Reply-To: <225541@nixpkgs.nixlore.dev>
-References: <225541@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: smartgithg
+Date: Fri, 04 Apr 2025 09:04:36 +0000
+Message-ID: <225278.c2778013130@nixpkgs.nixlore.dev>
+In-Reply-To: <225278@nixpkgs.nixlore.dev>
+References: <225278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225541#issuecomment-2767419563
-X-GitHub-Login: ixxie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225278#issuecomment-2778013130
+X-GitHub-Login: tmssngr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe this is not related to Sway as such: 
-- https://github.com/NixOS/nixpkgs/issues/395019
+FYI: we usually move older versions to the "archive" directory.
