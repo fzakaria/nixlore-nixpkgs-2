@@ -1,15 +1,15 @@
-From: "luzpaz" <luzpaz@users.noreply.github.com>
+From: "PeterWang-dev" <PeterWang-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alice-vision: init at 3.0.0, add 3.1.0
-Date: Sun, 15 Dec 2024 11:28:12 +0000
-Message-ID: <256115.c2543835918@nixpkgs.nixlore.dev>
-In-Reply-To: <256115@nixpkgs.nixlore.dev>
-References: <256115@nixpkgs.nixlore.dev>
+Subject: Re: quarto does not work with vscode visual editor mode
+Date: Sat, 05 Apr 2025 02:52:07 +0000
+Message-ID: <256074.c2780158312@nixpkgs.nixlore.dev>
+In-Reply-To: <256074@nixpkgs.nixlore.dev>
+References: <256074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256115#issuecomment-2543835918
-X-GitHub-Login: luzpaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256074#issuecomment-2780158312
+X-GitHub-Login: PeterWang-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-soft bump
+Any progress on this issue?
