@@ -1,15 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "TessyJames28" <TessyJames28@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libcamera: does not build reproducibly
-Date: Thu, 27 Mar 2025 14:33:52 +0000
-Message-ID: <230289.c2758285943@nixpkgs.nixlore.dev>
-In-Reply-To: <230289@nixpkgs.nixlore.dev>
-References: <230289@nixpkgs.nixlore.dev>
+Subject: Re: gtk2: not reproducible
+Date: Sat, 05 Apr 2025 07:39:10 +0000
+Message-ID: <230277.c2780388392@nixpkgs.nixlore.dev>
+In-Reply-To: <230277@nixpkgs.nixlore.dev>
+References: <230277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230289#issuecomment-2758285943
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230277#issuecomment-2780388392
+X-GitHub-Login: TessyJames28
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removing this issue from the ISO milestone because of the workaround in #307719, but keeping it open to track fixing this 'properly'.
+Hello @raboof, I am interested in working on this issue. I will start researching on it and will communicate my findings by next week.
