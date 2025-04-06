@@ -1,28 +1,28 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nextcloud: Move objectstore options into settings
-Date: Wed, 02 Apr 2025 08:08:35 +0000
-Message-ID: <245352.rc2024300332@nixpkgs.nixlore.dev>
-In-Reply-To: <245352.patch.d4c1fd9c8fa5@nixpkgs.nixlore.dev>
-References: <245352@nixpkgs.nixlore.dev> <245352.patch.d4c1fd9c8fa5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/nextcloud: Move database options into freeForm settings
+Date: Sun, 06 Apr 2025 12:17:22 +0000
+Message-ID: <245155.rc2030135346@nixpkgs.nixlore.dev>
+In-Reply-To: <245155.patch.6e4546abeeaf@nixpkgs.nixlore.dev>
+References: <245155@nixpkgs.nixlore.dev> <245155.patch.6e4546abeeaf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245352#discussion_r2024300332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245155#discussion_r2030135346
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-> @@ -275,6 +257,53 @@ in {
-> [...]
-> +        "objectstore": {
-> +          "arguments": {
-> +            "secret": "mysecret123"
-> +          }
-> +        }
-> +      }
-> +    '')
-> +    (mkRemovedOptionModule [ "services" "nextcloud" "config" "objectstore" "sseCKeyFile" ] ''
+> diff --git a/nixos/tests/nextcloud/with-declarative-redis-and-secrets.nix b/nixos/tests/nextcloud/with-declarative-redis-and-secrets.nix
+> @@ -93,7 +92,8 @@ runTest (
+>              {
+>                "redis": {
+>                  "password": "secret"
+> -              }
+> +              },
+> +              "dbpass": "${databasePassword}"
 
-This option is btw still used in some places here breaking evaluation.
-That said, we'll probably want to load the secretsFile with LoadCredential now that the secret options for objectstore are being removed. cc @networkException
+Hmm... still not so sure if I like this approach now that we have LoadCredential in place. Sure, with stuff like sops-nix you can do templating of these secret files, but it's still a little weird.
+
+Can't we do `dbpassFile` etc. in `settings` directly and drop the key when generating the final override.config.php
+
+cc @networkException who authored the loadcredential part for opinions.
