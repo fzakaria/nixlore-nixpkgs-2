@@ -1,13 +1,13 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "networkException" <networkException@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/nextcloud: Move database options into freeForm settings
-Date: Sun, 06 Apr 2025 12:17:22 +0000
-Message-ID: <245155.rc2030135346@nixpkgs.nixlore.dev>
-In-Reply-To: <245155.patch.6e4546abeeaf@nixpkgs.nixlore.dev>
-References: <245155@nixpkgs.nixlore.dev> <245155.patch.6e4546abeeaf@nixpkgs.nixlore.dev>
+Date: Sun, 06 Apr 2025 22:04:20 +0000
+Message-ID: <245155.rc2030284011@nixpkgs.nixlore.dev>
+In-Reply-To: <245155.rc2030135346@nixpkgs.nixlore.dev>
+References: <245155@nixpkgs.nixlore.dev> <245155.rc2030135346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245155#discussion_r2030135346
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245155#discussion_r2030284011
+X-GitHub-Login: networkException
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,8 +21,10 @@ Content-Transfer-Encoding: 8bit
 > +              },
 > +              "dbpass": "${databasePassword}"
 
-Hmm... still not so sure if I like this approach now that we have LoadCredential in place. Sure, with stuff like sops-nix you can do templating of these secret files, but it's still a little weird.
+I'm very much in favor of keeping `dbpassFile`, dropping it feels like a step back.
 
-Can't we do `dbpassFile` etc. in `settings` directly and drop the key when generating the final override.config.php
+As you said templating secrets requires additional tooling at runtime (like sops). To me modules ideally just assume that people generate plain text password files.
 
-cc @networkException who authored the loadcredential part for opinions.
+One approach could be having our module generate the secret file at startup from a mapping of keys to file paths, similar to `services.forgejo.secrets`.
+
+That said it looks like I've actually missed `cfg.secretFile` entirely in my LoadCredential bringup (probably because it overlaps with `cfg.config.objectstore.s3.secretFile` :upside_down_face:), so the state of that isn't ideal as a whole currently.
