@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Syncthing service doesn't delete folders when `overrideFolders = true`, and folder IDs contain a `/`.
-Date: Sun, 06 Apr 2025 17:14:45 +0000
-Message-ID: <259748.c2781518008@nixpkgs.nixlore.dev>
+Date: Mon, 07 Apr 2025 08:00:46 +0000
+Message-ID: <259748.c2782366064@nixpkgs.nixlore.dev>
 In-Reply-To: <259748@nixpkgs.nixlore.dev>
 References: <259748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259748#issuecomment-2781518008
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259748#issuecomment-2782366064
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I still think the "correct" fix right now would be to use the PUT endpoint, which also used by the frontend. We would need to take care of some sanity checks before PUTing the data there though.
+I don't understand why is it so important for people to use `/` in their folder IDs... And I don't think that supporting this usage is worth the effort of adapting to the manual merging required by using `PUT` and not `POST`.
