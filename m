@@ -1,15 +1,15 @@
-From: "asandikci" <asandikci@users.noreply.github.com>
+From: "tmplt" <tmplt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtscrcpy: init at 1.7.0
-Date: Fri, 05 Jul 2024 13:35:49 +0000
-Message-ID: <131674.c2210892426@nixpkgs.nixlore.dev>
-In-Reply-To: <131674@nixpkgs.nixlore.dev>
-References: <131674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fmpy: init at 0.3.1
+Date: Thu, 10 Apr 2025 11:58:09 +0000
+Message-ID: <131741.c2792501956@nixpkgs.nixlore.dev>
+In-Reply-To: <131741@nixpkgs.nixlore.dev>
+References: <131741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131674#issuecomment-2210892426
-X-GitHub-Login: asandikci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131741#issuecomment-2792501956
+X-GitHub-Login: tmplt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why this PR closed? We should still need this app I guess
+The work continues in the PR linked above.
