@@ -1,15 +1,15 @@
-From: "hugolgst" <hugolgst@users.noreply.github.com>
+From: "Saiv46" <Saiv46@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/luksroot: remove useless $new_k_luks
-Date: Fri, 04 Apr 2025 21:41:30 +0000
-Message-ID: <115832.c2779777078@nixpkgs.nixlore.dev>
-In-Reply-To: <115832@nixpkgs.nixlore.dev>
-References: <115832@nixpkgs.nixlore.dev>
+Subject: Re: hci0: Direct firmware load for rtl_bt/rtl8761a_config.bin failed with error -2 on NixOS
+Date: Fri, 11 Apr 2025 14:37:17 +0000
+Message-ID: <115609.c2797105406@nixpkgs.nixlore.dev>
+In-Reply-To: <115609@nixpkgs.nixlore.dev>
+References: <115609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115832#issuecomment-2779777078
-X-GitHub-Login: hugolgst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115609#issuecomment-2797105406
+X-GitHub-Login: Saiv46
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Artturin it's been a little while but there it is
+Hi! I have the same problem with `rtl8761bu` firmware instead
