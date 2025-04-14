@@ -1,18 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Woynert" <Woynert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnutls: add some key reverse dependencies to passthru.tests
-Date: Mon, 03 Mar 2025 10:07:11 +0000
-Message-ID: <215868.c2693859338@nixpkgs.nixlore.dev>
-In-Reply-To: <215868@nixpkgs.nixlore.dev>
-References: <215868@nixpkgs.nixlore.dev>
+Subject: Re: zipalign
+Date: Mon, 14 Apr 2025 21:44:19 +0000
+Message-ID: <215861.c2803097138@nixpkgs.nixlore.dev>
+In-Reply-To: <215861@nixpkgs.nixlore.dev>
+References: <215861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215868#issuecomment-2693859338
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/215861#issuecomment-2803097138
+X-GitHub-Login: Woynert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, some have rotted I guess?
-
-- `ocamlPackages.ocamlnet`: error: ocamlnet is not available for OCaml 5.2.1
-- `haskellPackages.gnutls`: marked as broken
+For the record, one can get it in binary form by downloading the Android SDK release, which can also be downloaded through Android Studio `nix-shell -p android-studio` path `sdk/build-tools/x.x.x/zipalign`.
