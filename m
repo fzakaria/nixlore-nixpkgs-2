@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "adam248" <adam248@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging request: mvnd - The Maven Daemon
-Date: Sun, 12 Jan 2025 09:34:04 +0000
-Message-ID: <135907.closed.1736674444@nixpkgs.nixlore.dev>
-In-Reply-To: <135907@nixpkgs.nixlore.dev>
-References: <135907@nixpkgs.nixlore.dev>
+Subject: Re: Packaging request: Overseerr
+Date: Wed, 16 Apr 2025 10:44:20 +0000
+Message-ID: <135885.c2809184470@nixpkgs.nixlore.dev>
+In-Reply-To: <135885@nixpkgs.nixlore.dev>
+References: <135885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135907
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135885#issuecomment-2809184470
+X-GitHub-Login: adam248
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+does anyone know why the PR is still failing?
