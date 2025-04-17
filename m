@@ -1,15 +1,183 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "mnpqraven" <mnpqraven@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: comfyui
-Date: Wed, 09 Apr 2025 05:24:09 +0000
-Message-ID: <227006.c2788314467@nixpkgs.nixlore.dev>
-In-Reply-To: <227006@nixpkgs.nixlore.dev>
-References: <227006@nixpkgs.nixlore.dev>
+Subject: Re: Package request: `logiops`
+Date: Thu, 17 Apr 2025 16:52:15 +0000
+Message-ID: <226575.c2813539847@nixpkgs.nixlore.dev>
+In-Reply-To: <226575@nixpkgs.nixlore.dev>
+References: <226575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227006#issuecomment-2788314467
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226575#issuecomment-2813539847
+X-GitHub-Login: mnpqraven
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@TYTheBeast Try adding them first maybe? I want this too, and would love to help if you get started. If you do, feel free to ping me, or link those pull requests here.
+To anyone using a Bolt receiver (e.g. MX Master 3S) mouse and stumbled upon this PR, you will need to make a few additions to make it work.
+
+- apply a patch from PixlOne/logiops#460 to fix some nasty timeout bug with bolt adapters, you can do this with a patch overlay like down below
+- add `logiops` to the system packages, i don't know why but without this my service always exits instantly.
+
+Down below is my configuration, the systemd targets are different from @kylechui but i was just copying from the source repo and don't see any difference
+
+  nix file```
+{ pkgs, ... }:
+{
+  nixpkgs.overlays = [
+    (final: prev: {
+      logiops = prev.logiops.overrideAttrs (old: {
+        patches = (old.patches or [ ]) ++ [
+          (prev.fetchpatch {
+            url = "https://github.com/PixlOne/logiops/commit/91aa0c12175f33a4184ccaf41181b0a799f7cc55.patch";
+            hash = "sha256-A+StDD+Dp7lPWVpuYR9JR5RuvwPU/5h50B0lY8Qu7nY=";
+          })
+        ];
+      });
+    })
+  ];
+
+  environment.systemPackages = with pkgs; [
+    logiops
+  ];
+
+  # Create systemd service
+  # https://github.com/PixlOne/logiops/blob/5547f52cadd2322261b9fbdf445e954b49dfbe21/src/logid/logid.service.in
+  systemd.services.logiops = {
+    description = "Logitech Configuration Daemon";
+    startLimitIntervalSec = 0;
+    after = [ "multi-user.target" ];
+    wantedBy = [ "graphical.target" ];
+    wants = [ "multi-user.target" ];
+    serviceConfig = {
+      Type = "simple";
+      ExecStart = "${pkgs.logiops}/bin/logid -v -c /etc/logid.cfg";
+      User = "root";
+    };
+  };
+
+  # Add a `udev` rule to restart `logiops` when the mouse is connected
+  # https://github.com/PixlOne/logiops/issues/239#issuecomment-1044122412
+  services.udev.extraRules = ''
+    ACTION=="change", SUBSYSTEM=="power_supply", ATTRS{manufacturer}=="Logitech", ATTRS{model_name}=="MX Master 3S", RUN{program}="${pkgs.systemd}/bin/systemctl --no-block try-restart logiops.service"
+  '';
+
+  # Configuration for logiops
+  environment.etc."logid.cfg".text = ''
+    devices: ({
+        name: "MX Master 3S";
+        dpi: 1000;
+        smartshift:
+        {
+            on: true;
+            threshold: 5;
+            torque: 8;
+        };
+        hiresscroll:
+        {
+            hires: false;
+            invert: false;
+            target: false;
+        };
+        thumbwheel:
+        {
+            divert: true;
+            left: {
+                mode: "OnInterval";
+                interval: 3;
+                direction: "Left";
+                action =
+                {
+                    type: "Keypress";
+                    keys: ["KEY_LEFT"];
+                };
+            },
+            right: {
+                mode: "OnInterval";
+                interval: 3;
+                direction: "Right";
+                action =
+                {
+                    type: "Keypress";
+                    keys: ["KEY_RIGHT"];
+                };
+            }
+        }
+        buttons: (
+        {
+            cid: 0xc3;
+            action =
+            {
+                type: "Gestures";
+                gestures: (
+                {
+                    direction: "Up";
+                    mode: "OnRelease";
+                    action =
+                    {
+                        type: "None";
+                   };
+                },
+                {
+                    direction: "Down";
+                    mode: "OnRelease";
+                    action =
+                    {
+                        type: "None";
+                    };
+                    },
+                {
+                    direction: "Left";
+                    mode: "OnRelease";
+                    action =
+                    {
+                        type: "Keypress";
+                        keys: ["KEY_LEFTCTRL", "KEY_C"];
+                    }
+                    },
+                {
+                    direction: "Right";
+                    mode: "OnRelease";
+                    action =
+                    {
+                        type: "Keypress";
+                        keys: ["KEY_LEFTCTRL", "KEY_V"];
+                    }
+                    },
+                {
+                    direction: "None"
+                    mode: "OnRelease";
+                    action =
+                    {
+                        type: "Keypress";
+                        keys: ["KEY_ENTER"];
+                    }
+                });
+            };
+        },
+        {
+            cid: 0xc4;
+            action =
+            {
+                type: "ToggleSmartshift";
+            };
+        },
+        {
+            cid: 0x56;
+            action =
+            {
+                type: "Keypress";
+                keys: ["KEY_PAGEUP"]
+            }
+        },
+        {
+            cid: 0x53;
+            action =
+            {
+                type: "Keypress";
+                keys: ["KEY_PAGEDOWN"]
+            }
+        });
+    });
+  '';
+}
+
+   ```
