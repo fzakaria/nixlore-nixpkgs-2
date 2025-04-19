@@ -2,14 +2,14 @@ From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] airgeddon: 11.11 -> 11.41
 Date: Sat, 19 Apr 2025 20:38:12 +0000
-Message-ID: <236987.c2816858552@nixpkgs.nixlore.dev>
+Message-ID: <236987.closed.1745095092@nixpkgs.nixlore.dev>
 In-Reply-To: <236987@nixpkgs.nixlore.dev>
 References: <236987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236987#issuecomment-2816858552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236987
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done in https://github.com/NixOS/nixpkgs/commit/1c5ec4812faf9198d03c94c138fd9caf582504d8.
+Closed without merging.
