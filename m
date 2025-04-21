@@ -1,17 +1,15 @@
-From: "tobiasBora" <tobiasBora@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Graphic Tablet VEIKK Linux Driver
-Date: Mon, 07 Apr 2025 13:11:12 +0000
-Message-ID: <90581.c2783290648@nixpkgs.nixlore.dev>
-In-Reply-To: <90581@nixpkgs.nixlore.dev>
-References: <90581@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 85: qt-4.8.7: 10 advisories [9.8]
+Date: Mon, 21 Apr 2025 12:38:09 +0000
+Message-ID: <90952.closed.1745239089@nixpkgs.nixlore.dev>
+In-Reply-To: <90952@nixpkgs.nixlore.dev>
+References: <90952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90581#issuecomment-2783290648
-X-GitHub-Login: tobiasBora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90952
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently someone mentionned that opentabletdriver works for multiple tablets, and VEIKK is also mentionned here https://opentabletdriver.net/Tablets except that touchpad is not yet supported 
-
-https://discourse.nixos.org/t/xp-pen-drivers-on-linux/36114/3
+Closed as not planned.
