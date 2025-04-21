@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wrvsrx" <wrvsrx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/35] stdenv: begin work on 256b bootstrap i.e. Trusting Trust
-Date: Tue, 25 Mar 2025 15:35:08 +0000
-Message-ID: <227914.c2751682128@nixpkgs.nixlore.dev>
-In-Reply-To: <227914@nixpkgs.nixlore.dev>
-References: <227914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add baikal package
+Date: Mon, 21 Apr 2025 08:56:09 +0000
+Message-ID: <227911.c2817975333@nixpkgs.nixlore.dev>
+In-Reply-To: <227911@nixpkgs.nixlore.dev>
+References: <227911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227914#issuecomment-2751682128
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227911#issuecomment-2817975333
+X-GitHub-Login: wrvsrx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/how-nixos-and-reproducible-builds-could-have-detected-the-xz-backdoor-for-the-benefit-of-all/61956/9
+Maybe this PR shoule be closed in favour of #370473
