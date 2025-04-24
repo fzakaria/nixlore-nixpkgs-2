@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ghishadow" <ghishadow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: paperless: hardcoding ADMIN_{USER,PASSWORD} doesn't seem to work
-Date: Fri, 04 Apr 2025 15:40:05 +0000
-Message-ID: <249767.closed.1743781205@nixpkgs.nixlore.dev>
-In-Reply-To: <249767@nixpkgs.nixlore.dev>
-References: <249767@nixpkgs.nixlore.dev>
+Subject: Re: Package request: raindrop
+Date: Thu, 24 Apr 2025 13:00:37 +0000
+Message-ID: <249780.c2827543082@nixpkgs.nixlore.dev>
+In-Reply-To: <249780@nixpkgs.nixlore.dev>
+References: <249780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249767
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249780#issuecomment-2827543082
+X-GitHub-Login: ghishadow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+it is opensource https://github.com/raindropio/desktop (though without license). there is issue for not building in linux https://github.com/raindropio/desktop/issues/40
