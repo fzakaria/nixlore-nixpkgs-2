@@ -1,15 +1,36 @@
-From: "shelvacu" <shelvacu@users.noreply.github.com>
+From: "IncredibleLaser" <IncredibleLaser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glibc: Fix _CS_PATH to include default profile
-Date: Thu, 17 Apr 2025 09:07:14 +0000
-Message-ID: <94937.r2775091740@nixpkgs.nixlore.dev>
-In-Reply-To: <94937@nixpkgs.nixlore.dev>
-References: <94937@nixpkgs.nixlore.dev>
+Subject: Re: sshd: AuthorizedKeysCommand permissions problem
+Date: Fri, 25 Apr 2025 17:10:49 +0000
+Message-ID: <94653.c2830977571@nixpkgs.nixlore.dev>
+In-Reply-To: <94653@nixpkgs.nixlore.dev>
+References: <94653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94937#pullrequestreview-2775091740
-X-GitHub-Login: shelvacu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94653#issuecomment-2830977571
+X-GitHub-Login: IncredibleLaser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Still a workaround, but maybe a bit more integrated (my example is for kanidm ssh integration):
+
+```
+{ pkgs, config, ... }:
+
+let
+  aKC = "kanidm_ssh_authorizedkeys";
+in
+
+{
+  services.openssh = {
+    authorizedKeysCommand = "/run/wrappers/bin/${aKC} %u";
+    authorizedKeysCommandUser = "nobody";
+  };
+
+  security.wrappers."${aKC}" = {
+    source = "${config.services.kanidm.package}/bin/${aKC}";
+    owner = "root";
+    group = "root";
+  };
+}
+```
