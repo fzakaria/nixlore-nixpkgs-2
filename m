@@ -1,15 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "weriomat" <weriomat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zandronum update available & licensing question
-Date: Tue, 01 Apr 2025 20:38:24 +0000
-Message-ID: <195547.closed.1743539904@nixpkgs.nixlore.dev>
-In-Reply-To: <195547@nixpkgs.nixlore.dev>
-References: <195547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vikunja-desktop: init at 0.24.6
+Date: Fri, 25 Apr 2025 09:13:50 +0000
+Message-ID: <195231.rc2059869765@nixpkgs.nixlore.dev>
+In-Reply-To: <195231.patch.e52cc49453a4@nixpkgs.nixlore.dev>
+References: <195231@nixpkgs.nixlore.dev> <195231.patch.e52cc49453a4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195547
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195231#discussion_r2059869765
+X-GitHub-Login: weriomat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/vi/vikunja-desktop/package.nix b/pkgs/by-name/vi/vikunja-desktop/package.nix
+> @@ -0,0 +1,118 @@
+> [...]
+> +    ];
+> +  };
+> +
+> +  meta = with lib; {
+> +    description = "Desktop App of the Vikunja to-do list app";
+> +    homepage = "https://vikunja.io/";
+> +    license = licenses.gpl3Plus;
+> +    maintainers = with lib.maintainers; [ kolaente ];
+
+Maybe add the `mainProgram` here as well
