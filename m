@@ -1,13 +1,13 @@
-From: "networkException" <networkException@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/nextcloud: Move database options into freeForm settings
-Date: Sun, 06 Apr 2025 22:04:20 +0000
-Message-ID: <245155.rc2030284011@nixpkgs.nixlore.dev>
+Date: Sat, 26 Apr 2025 10:05:32 +0000
+Message-ID: <245155.rc2061249830@nixpkgs.nixlore.dev>
 In-Reply-To: <245155.rc2030135346@nixpkgs.nixlore.dev>
 References: <245155@nixpkgs.nixlore.dev> <245155.rc2030135346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245155#discussion_r2030284011
-X-GitHub-Login: networkException
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245155#discussion_r2061249830
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,10 +21,13 @@ Content-Transfer-Encoding: 8bit
 > +              },
 > +              "dbpass": "${databasePassword}"
 
-I'm very much in favor of keeping `dbpassFile`, dropping it feels like a step back.
+> I'm very much in favor of keeping dbpassFile, dropping it feels like a step back.
 
-As you said templating secrets requires additional tooling at runtime (like sops). To me modules ideally just assume that people generate plain text password files.
+I agree on that
 
-One approach could be having our module generate the secret file at startup from a mapping of keys to file paths, similar to `services.forgejo.secrets`.
+> That said it looks like I've actually missed cfg.secretFile entirely in my LoadCredential bringup (probably because it overlaps with cfg.config.objectstore.s3.secretFile 🙃), so the state of that isn't ideal as a whole currently.
 
-That said it looks like I've actually missed `cfg.secretFile` entirely in my LoadCredential bringup (probably because it overlaps with `cfg.config.objectstore.s3.secretFile` :upside_down_face:), so the state of that isn't ideal as a whole currently.
+Heh, me too. Would you be up for adding this as well to the LoadCredential code @networkException ? :) 
+
+@onny do you think it'd be feasible to leave out `dbpass` and add `dbpassFile` somewhere (maybe even in settings, or in something like `services.nextcloud.secrets` - so that we'd have `services.nextcloud.secrets.dbpassFile`).
+The latter only makes sense though if we do this for _all_ secrets.
