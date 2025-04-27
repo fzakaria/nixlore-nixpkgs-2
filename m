@@ -1,15 +1,15 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "ysangkok" <ysangkok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging request: MikTeX
-Date: Tue, 25 Mar 2025 06:37:42 +0000
-Message-ID: <167847.closed.1742884662@nixpkgs.nixlore.dev>
-In-Reply-To: <167847@nixpkgs.nixlore.dev>
-References: <167847@nixpkgs.nixlore.dev>
+Subject: Re: aeson 1.5 tracking issue
+Date: Sun, 27 Apr 2025 17:21:25 +0000
+Message-ID: <167859.c2833557280@nixpkgs.nixlore.dev>
+In-Reply-To: <167859@nixpkgs.nixlore.dev>
+References: <167859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167847
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167859#issuecomment-2833557280
+X-GitHub-Login: ysangkok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+How can I easily discover the packages that are still using aeson-1.5?
