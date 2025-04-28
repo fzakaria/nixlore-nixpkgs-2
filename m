@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "apteryks" <apteryks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.weconnect: init at 0.26.0, python3Packages.weconnect-mqtt: init at 0.20.0
-Date: Wed, 05 Mar 2025 00:32:26 +0000
-Message-ID: <149911.c2699350977@nixpkgs.nixlore.dev>
-In-Reply-To: <149911@nixpkgs.nixlore.dev>
-References: <149911@nixpkgs.nixlore.dev>
+Subject: Re: NIX_PATH not set after upgrade to 21.11 / 2.4 (single-user installation on ArchLinux)
+Date: Mon, 28 Apr 2025 00:38:32 +0000
+Message-ID: <149791.c2833735739@nixpkgs.nixlore.dev>
+In-Reply-To: <149791@nixpkgs.nixlore.dev>
+References: <149791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149911#issuecomment-2699350977
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149791#issuecomment-2833735739
+X-GitHub-Login: apteryks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are you sure that WeConnect-MQTT should live under python3Packages?
+Stumbled on this when using `nix-service-type` on top of Guix System.
