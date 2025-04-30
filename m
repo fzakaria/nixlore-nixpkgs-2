@@ -1,16 +1,17 @@
-From: "Arbel-arad" <Arbel-arad@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: pyroscope
-Date: Sat, 12 Apr 2025 20:52:12 +0000
-Message-ID: <252199.c2799035028@nixpkgs.nixlore.dev>
-In-Reply-To: <252199@nixpkgs.nixlore.dev>
-References: <252199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: Enable PIE by default
+Date: Wed, 30 Apr 2025 23:49:36 +0000
+Message-ID: <252310.c2843747763@nixpkgs.nixlore.dev>
+In-Reply-To: <252310@nixpkgs.nixlore.dev>
+References: <252310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252199#issuecomment-2799035028
-X-GitHub-Login: Arbel-arad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252310#issuecomment-2843747763
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-any idea why the previous PRs were closed?
-i'm considering packaging pyroscope again but there seems to be a problem with all the past attempts
+> Another option would be to just configure compilers to enable PIE by default rather than injecting `-pie` in our wrappers (and then explicitly disabling it when it’s in `hardeningDisable`). I would prefer we move in that direction in general, but of course it requires more work than this current diff.
+
+I mean yeah, anything that moves the needle it's kind of absurd we haven't enabled this yet lol,
