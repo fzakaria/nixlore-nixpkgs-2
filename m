@@ -1,15 +1,15 @@
-From: "suominen" <suominen@users.noreply.github.com>
+From: "zimward" <zimward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: logcheck
-Date: Thu, 20 Mar 2025 09:55:10 +0000
-Message-ID: <240383.c2739790920@nixpkgs.nixlore.dev>
-In-Reply-To: <240383@nixpkgs.nixlore.dev>
-References: <240383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uefitoolPackages.new-engine: A62 -> A71
+Date: Thu, 01 May 2025 11:04:07 +0000
+Message-ID: <240420.c2844650539@nixpkgs.nixlore.dev>
+In-Reply-To: <240420@nixpkgs.nixlore.dev>
+References: <240420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/240383#issuecomment-2739790920
-X-GitHub-Login: suominen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240420#issuecomment-2844650539
+X-GitHub-Login: zimward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This happens on 24.11 also.
+whats the status of this? also in the mean time upstream released version `A71`
