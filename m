@@ -1,17 +1,17 @@
-From: "omaawr" <omaawr@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ramfetch: 1.1.0 -> 1.1.0a
-Date: Tue, 15 Apr 2025 16:02:33 +0000
-Message-ID: <225754.c2806620497@nixpkgs.nixlore.dev>
-In-Reply-To: <225754@nixpkgs.nixlore.dev>
-References: <225754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "maintainers/scripts/update.nix: Remove unicode from message"
+Date: Fri, 02 May 2025 22:53:36 +0000
+Message-ID: <225965.c2848240422@nixpkgs.nixlore.dev>
+In-Reply-To: <225965@nixpkgs.nixlore.dev>
+References: <225965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225754#issuecomment-2806620497
-X-GitHub-Login: omaawr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225965#issuecomment-2848240422
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@markbeep hey so, i'm the owner of ramfetch and the reason i deleted the repository is because i kinda thought ramfetch was dead and none was using it.. (i was 11 at the time, currently 13 years old) but i decided to bring it back with a new version which is much more faster and accurate than the older ramfetch version, i would appreciate it if you can update the source to the official one (https://github.com/omardotdev/ramfetch) :)
+I'm in favor of this, but CONTRIBUTING.md needs to be updated in order to allow this style.
 
-also, thanks for making a nix package for ramfetch, i didn't know a nix package even existed at the time, once the version/source is updated i'll include the nix package in the readme and yeah.. that should be it
+EDIT: Didn't realize this was old. Sorry for the notifications!
