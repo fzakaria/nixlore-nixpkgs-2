@@ -1,17 +1,19 @@
-From: "sysop84" <sysop84@users.noreply.github.com>
+From: "ecomcodeLab" <ecomcodeLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: LibreWolf can't install addons from Mozilla if ResistFingerprinting is disabled
-Date: Fri, 02 May 2025 15:00:54 +0000
-Message-ID: <260488.c2847418508@nixpkgs.nixlore.dev>
+Date: Sat, 03 May 2025 12:05:07 +0000
+Message-ID: <260488.c2848594540@nixpkgs.nixlore.dev>
 In-Reply-To: <260488@nixpkgs.nixlore.dev>
 References: <260488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260488#issuecomment-2847418508
-X-GitHub-Login: sysop84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260488#issuecomment-2848594540
+X-GitHub-Login: ecomcodeLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Verified this problem is back in LibreWolf-138.0-2-windows-x86_64-portable. Verified problem is not present in LibreWolf-137.0.2-1-windows-x86_64-portable.
+Its Back on all of my PCS WIndows
 
-Probably a LibreWolf build issue.
+and google is not in dark mode anymore if it was set in settings global
+
+noticed that google has alsow a minimal desing. sorry i need the normal
