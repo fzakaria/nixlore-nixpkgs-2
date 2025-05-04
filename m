@@ -1,15 +1,15 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] connect-kak: move bin directory
-Date: Sat, 08 Feb 2025 00:26:06 +0000
-Message-ID: <237837.closed.1738974366@nixpkgs.nixlore.dev>
-In-Reply-To: <237837@nixpkgs.nixlore.dev>
-References: <237837@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: showoff
+Date: Sun, 04 May 2025 19:47:03 +0000
+Message-ID: <237882.c2849385848@nixpkgs.nixlore.dev>
+In-Reply-To: <237882@nixpkgs.nixlore.dev>
+References: <237882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237837
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237882#issuecomment-2849385848
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Builds fine today.
