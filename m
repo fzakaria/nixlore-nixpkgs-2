@@ -1,8 +1,8 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Runtime error: wireshark (x86_64-darwin only)
-Date: Sun, 04 May 2025 18:28:11 +0000
-Message-ID: <217303.closed.1746383291@nixpkgs.nixlore.dev>
+Date: Sun, 04 May 2025 18:28:55 +0000
+Message-ID: <217303.reopened.1746383335@nixpkgs.nixlore.dev>
 In-Reply-To: <217303@nixpkgs.nixlore.dev>
 References: <217303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.
