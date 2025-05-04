@@ -1,15 +1,15 @@
-From: "zacharyweiss" <zacharyweiss@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: BlueBubbles
-Date: Sat, 03 May 2025 04:06:57 +0000
-Message-ID: <236891.c2848415534@nixpkgs.nixlore.dev>
-In-Reply-To: <236891@nixpkgs.nixlore.dev>
-References: <236891@nixpkgs.nixlore.dev>
+Subject: Re: `python39Packages.apipkg` build failure on x86_64-linux as of `e3f7ddd4`
+Date: Sun, 04 May 2025 19:41:37 +0000
+Message-ID: <236949.c2849383859@nixpkgs.nixlore.dev>
+In-Reply-To: <236949@nixpkgs.nixlore.dev>
+References: <236949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236891#issuecomment-2848415534
-X-GitHub-Login: zacharyweiss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236949#issuecomment-2849383859
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Scratch that, I see you beat me to it! Will read through your PR and try to learn from it; thanks again
+Works on x86_64 and aarch64.
