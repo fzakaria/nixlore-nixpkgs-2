@@ -1,15 +1,15 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `python310Packages.apache-beam` build failure on x86_64-linux as of `cf73a86c`
-Date: Sun, 04 May 2025 19:59:34 +0000
-Message-ID: <248445.closed.1746388774@nixpkgs.nixlore.dev>
-In-Reply-To: <248445@nixpkgs.nixlore.dev>
-References: <248445@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: Virtualbox
+Date: Sun, 04 May 2025 20:00:03 +0000
+Message-ID: <248548.closed.1746388803@nixpkgs.nixlore.dev>
+In-Reply-To: <248548@nixpkgs.nixlore.dev>
+References: <248548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248548
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed as not planned.
