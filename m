@@ -1,15 +1,19 @@
-From: "nonetrix" <nonetrix@users.noreply.github.com>
+From: "gabyx" <gabyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam: gamescope fails to launch when used from within steam
-Date: Thu, 20 Mar 2025 06:12:58 +0000
-Message-ID: <214275.c2739318696@nixpkgs.nixlore.dev>
-In-Reply-To: <214275@nixpkgs.nixlore.dev>
-References: <214275@nixpkgs.nixlore.dev>
+Subject: Re: services.gitlab-runner.services.<name>.preBuildScript not usable for container runners
+Date: Mon, 05 May 2025 17:08:22 +0000
+Message-ID: <214323.c2851682032@nixpkgs.nixlore.dev>
+In-Reply-To: <214323@nixpkgs.nixlore.dev>
+References: <214323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214275#issuecomment-2739318696
-X-GitHub-Login: nonetrix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214323#issuecomment-2851682032
+X-GitHub-Login: gabyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm still having the socket issue?!
+The following works: ` preBuildScript = "${preBuildScript}/bin/gitlab-runner-pre-build-script";
+
+where `preBuildScript` was generated using `pkgs.writeShellScriptBin` etc.
+
+` -> Closing this issue.
