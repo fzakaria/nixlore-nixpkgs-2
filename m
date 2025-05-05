@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "artur-sannikov" <artur-sannikov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/systemd: provide a typed interface to Exec directives
-Date: Fri, 18 Apr 2025 07:02:02 +0000
-Message-ID: <154154.c2814717034@nixpkgs.nixlore.dev>
-In-Reply-To: <154154@nixpkgs.nixlore.dev>
-References: <154154@nixpkgs.nixlore.dev>
+Subject: Re: [Package Request] MultiQC
+Date: Mon, 05 May 2025 14:12:36 +0000
+Message-ID: <154234.c2851145208@nixpkgs.nixlore.dev>
+In-Reply-To: <154234@nixpkgs.nixlore.dev>
+References: <154234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154154#issuecomment-2814717034
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154234#issuecomment-2851145208
+X-GitHub-Login: artur-sannikov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still on my radar but very deprioritized. I don't have any working tree, if anyone is interested, feel free to go on it before me.
+It was added, can be closed: https://github.com/NixOS/nixpkgs/pull/372510
