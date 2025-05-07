@@ -1,28 +1,69 @@
 From: "mbleichner" <mbleichner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Excessively long environment variables in kde plasma
-Date: Wed, 07 May 2025 17:54:55 +0000
-Message-ID: <126590.c2859622299@nixpkgs.nixlore.dev>
+Date: Wed, 07 May 2025 22:43:00 +0000
+Message-ID: <126590.c2860616947@nixpkgs.nixlore.dev>
 In-Reply-To: <126590@nixpkgs.nixlore.dev>
 References: <126590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126590#issuecomment-2859622299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126590#issuecomment-2860616947
 X-GitHub-Login: mbleichner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just to add to the heap:
+As a super ugly proof of concept, I made a nixpkgs overlay that basically flattens all `XDG_DATA_DIRS` into a single directory that gets bundled into the package.
 
-I recently switched from Arch to NixOS and i noticed that using KDE feels a lot more sluggish on NixOS. For example, opening the volume controls from the systray takes between 1-3 seconds, whereas on Arch, it opens instantly.
+It takes really long to build and is probably a very inefficient approach, but it serves to show the performance impact.
+```nix
+{ config, pkgs, lib, ... }:
+let
+  plasmashell-workaround = final: prev: {
+    kdePackages = prev.kdePackages // {
+      plasma-workspace = let
+        basePkg = prev.kdePackages.plasma-workspace;
+      in pkgs.stdenv.mkDerivation {
+        name = "plasma-workspace";
+        buildInputs = [ basePkg ];
+        dontUnpack = true;
+        dontWrapQtApps = true;
+        installPhase = ''
 
-Looking at `strace -f plasmashell --replace`, it looks like KDE tries to locate some theme-related files in `/usr/share/plasma/desktoptheme`. But since on NixOS there is no such directory, instead it has to scan a ridiculous amount of packages in the Nix store. Probably the ones in `$XDG_DATA_DIRS` if I had to guess?
+          # remove duplicates in XDG_DATA_DIRS to speed up the copy process
+          export XDG_DATA_DIRS="$(awk -v RS=: '{ if (!arr[$0]++) { printf("%s%s", !ln++ ? "" : ":", $0) }}' <<< "$XDG_DATA_DIRS")"
 
-Unfortunately, modifying `$XDG_DATA_DIRS` has no effect, because it seems like the search paths are hardcoded in the binary wrapper, as can be seen in `cat /run/current-system/sw/bin/plasmashell`.
+          # copy output from base package and make it writable
+          mkdir -p $out && cp -r ${basePkg}/. $out/
+          chmod u+w $out $out/bin $out/bin/plasmashell
 
-But: if I instead run the wrapped `plasmashell` binary like this:
-```bash
-export XDG_DATA_DIRS=/run/current-system/sw/share
-/nix/store/798w8paybhmw3k8ylg4dfqc51mm3nhki-plasma-workspace-6.3.4/bin/.plasmashell-wrapped --replace
+          # copy all XDG_DATA_DIRS into a single directory
+          ( IFS=:
+            mkdir $out/xdgdata
+            for DIR in $XDG_DATA_DIRS; do
+              if [[ -d "$DIR" ]]; then
+                cp -r $DIR/. $out/xdgdata/
+                chmod -R u+w $out/xdgdata
+              fi
+            done
+          )
+
+          # create a wrapper script that replaces the original XDG_DATA_DIRS with the
+          # newly created directory and then calls the original plasmashell binary
+          cat << EOF > $out/bin/plasmashell
+          #!/bin/sh
+          export XDG_DATA_DIRS=$out/xdgdata:/run/current-system/sw/share
+          exec ${basePkg}/bin/.plasmashell-wrapped "\$@"
+          EOF
+          chmod a+x $out/bin/plasmashell
+        '';
+
+        passthru.providedSessions = basePkg.passthru.providedSessions;
+      };
+    };
+  };
+in
+{
+  nixpkgs.overlays = [ plasmashell-workaround ];
+}
 ```
-it actually respects the modified `$XDG_DATA_DIRS` and runs a lot smoother (some things look broken, though)
+For some unknown to me reason, this modified plasmashell doesn't get started automatically on boot, but needs to be run be hand (`plasmashell --replace`).
