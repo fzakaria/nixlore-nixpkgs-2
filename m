@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zsh-histdb: init at unstable-2022-01-18
-Date: Mon, 10 Mar 2025 21:16:49 +0000
-Message-ID: <254662.closed.1741641409@nixpkgs.nixlore.dev>
-In-Reply-To: <254662@nixpkgs.nixlore.dev>
-References: <254662@nixpkgs.nixlore.dev>
+Subject: Re: 1Password doesn't work on Darwin / macOS
+Date: Thu, 08 May 2025 12:49:16 +0000
+Message-ID: <254944.c2862940045@nixpkgs.nixlore.dev>
+In-Reply-To: <254944@nixpkgs.nixlore.dev>
+References: <254944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254662
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254944#issuecomment-2862940045
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I added a nix-darwin module for managing 1Password GUI that should fix this at https://github.com/nix-darwin/nix-darwin/pull/1438
+
+I also made a Nixpkgs PR to mark 1Password GUI as no longer broken at https://github.com/NixOS/nixpkgs/pull/405228
