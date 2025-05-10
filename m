@@ -1,19 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildFHSEnv: binaries with capabilities cannot make use of them
-Date: Thu, 27 Feb 2025 01:27:19 +0000
-Message-ID: <217119.c2686575930@nixpkgs.nixlore.dev>
-In-Reply-To: <217119@nixpkgs.nixlore.dev>
-References: <217119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc12: fix building foreign toolchain on aarch64-darwin
+Date: Sat, 10 May 2025 23:15:51 +0000
+Message-ID: <217058.c2869213095@nixpkgs.nixlore.dev>
+In-Reply-To: <217058@nixpkgs.nixlore.dev>
+References: <217058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217119#issuecomment-2686575930
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217058#issuecomment-2869213095
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you end up here because you maybe want to launch Steam from Lutris or Sunshine, try changing the steam command to something like:
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```
-capsh --delamb=cap_sys_admin -- -c "setsid steam steam://open/bigpicture"
-```
+https://discourse.nixos.org/t/30-pkgs-pkgscross-arm-embedded-buildpackages-gcc9-on-aarch64-darwin/64117/2
