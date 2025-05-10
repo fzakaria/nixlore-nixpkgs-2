@@ -1,84 +1,50 @@
-From: "David-Kopczynski" <David-Kopczynski@users.noreply.github.com>
+From: "davispuh" <davispuh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Monado: Using Monado and SteamVR
-Date: Sat, 12 Apr 2025 20:33:51 +0000
-Message-ID: <258196.c2799029584@nixpkgs.nixlore.dev>
-In-Reply-To: <258196@nixpkgs.nixlore.dev>
-References: <258196@nixpkgs.nixlore.dev>
+Subject: Re: Failed to set up credentials: Protocol error with systemd 254
+Date: Sat, 10 May 2025 20:06:37 +0000
+Message-ID: <258371.c2869136070@nixpkgs.nixlore.dev>
+In-Reply-To: <258371@nixpkgs.nixlore.dev>
+References: <258371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258196#issuecomment-2799029584
-X-GitHub-Login: David-Kopczynski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258371#issuecomment-2869136070
+X-GitHub-Login: davispuh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Bumping the above, I'm in the same state. I had pretty much the same issues also with a Rift S and arrived at a similar config. Monado crashes for me when launching any Steam game.
+I encountered different issue with same error message. This is completely unrelated to NixOS but this thread seems good place for future reference and others 😄
 
-I finally fixed my config and got my Rift S working! You can easily test it with Steam games (after updating the LAUNCH OPTIONS) or using `nix-shell -p openxr-loader --run "hello_xr -g Vulkan"`. However, it is very choppy on my machine... not sure if my GPU is not powerful enough (2070 Super) or the USB port flawed. Also, thaytan's repository is being actively worked on (you might need to update the hash in the future) -- *the default monado package cannot track the controller position for the Rift S*:
+Thanks to @aither64 comment above I found my issue is similar with his AppArmor profile issue.
 
-```nix
-{
-  config,
-  lib,
-  pkgs,
-  ...
-}:
-
-{
-  # Monado can be run with the following commands:
-  #   systemctl --user start monado.service
-  #   systemctl --user stop monado.{service,socket}
-  #   journalctl --user --follow --unit monado.service
-  # Games require LAUNCH OPTIONS: "env PRESSURE_VESSEL_FILESYSTEMS_RW=$XDG_RUNTIME_DIR/monado_comp_ipc %command%"
-  services.monado.enable = true;
-  services.monado.defaultRuntime = true;
-  services.monado.package =
-    with pkgs;
-    monado.overrideAttrs (
-      finalAttrs: previousAttrs: {
-        src = fetchFromGitLab {
-          domain = "gitlab.freedesktop.org";
-          owner = "thaytan";
-          repo = "monado";
-          rev = "dev-constellation-controller-tracking";
-          hash = "sha256-o9JI2vCuDHEI6MNIWjbw7HGUBsnRQo58AUtDw1XUgw8=";
-        };
-
-        patches = [ ];
-      }
-    );
-
-  systemd.user.services."monado".environment = {
-    STEAMVR_LH_ENABLE = "1";
-    XRT_COMPOSITOR_COMPUTE = "1";
-    WMR_HANDTRACKING = "0";
-
-    # Enable debugging if needed
-    XRT_DEBUG_GUI = "0";
-  };
-
-  # OpenXR discovery
-  home-manager.users."$USER".xdg.configFile."openxr/1/active_runtime.json".source =
-    "${config.services.monado.package}/share/openxr/1/openxr_monado.json";
-
-  home-manager.users."$USER".xdg.configFile."openvr/openvrpaths.vrpath".text = builtins.toJSON {
-    config = [ "${config.home-manager.users."$USER".xdg.dataHome}/Steam/config" ];
-    external_drivers = null;
-    jsonid = "vrpathreg";
-    log = [ "${config.home-manager.users."$USER".xdg.dataHome}/Steam/logs" ];
-    runtime = [ "${with pkgs; opencomposite}/lib/opencomposite" ];
-    version = 1;
-  };
-
-  # Hand tracking models (otherwise monado will crash)
-  home-manager.users."$USER".home.file.".local/share/monado/hand-tracking-models".source =
-    pkgs.fetchgit
-      {
-        url = "https://gitlab.freedesktop.org/monado/utilities/hand-tracking-models";
-        sha256 = "sha256-x/X4HyyHdQUxn3CdMbWj5cfLvV7UyQe1D01H93UCk+M=";
-        fetchLFS = true;
-      };
-}
+In my case I'm running LXC container with openSUSE on Proxmox and inside LXC `agetty` fails to start with
 ```
+container-getty@1.service: Failed to set up credentials: Protocol error
+container-getty@1.service: Failed at step CREDENTIALS spawning /sbin/agetty: Protocol error
+```
+In Proxmox dmesg I see
+```
+audit: type=1400 audit(1746902438.020:570): apparmor="DENIED" operation="mount" class="mount" info="failed flags match" error=-13 profile="lxc-101_</var/lib/lxc>" name="/dev/shm/" pid=248129 comm="(sd-mkdcreds)" fstype="ramfs" srcname="ramfs" flags="rw, nosuid, nodev, noexec"
+audit: type=1400 audit(1746902438.020:571): apparmor="DENIED" operation="mount" class="mount" info="failed flags match" error=-13 profile="lxc-101_</var/lib/lxc>" name="/dev/shm/" pid=248129 comm="(sd-mkdcreds)" flags="ro, nosuid, nodev, noexec, remount, bind"
+```
+So looks like it fails because trying to mount `/dev/shm` with different flags.
 
-ps. I am using home-manager. You might need to place the files manually at the given locations within `.config/`/`.local/` or update the `$USER`.
+One weird thing is that I have another openSUSE LXC with same software versions but it doesn't happen there.
+
+I found that in failing LXC I have
+`/run/systemd/system/service.d/zzz-lxc-service.conf`
+```
+[Service]
+ProcSubset=all
+ProtectProc=default
+ProtectControlGroups=no
+ProtectKernelTunables=no
+NoNewPrivileges=no
+LoadCredential=
+PrivateNetwork=no
+```
+So here that `LoadCredential` comes from. In working LXC this file is not present. Also in `container-getty@.service` there is `Type=idle` so it seems different thing than above issue.
+
+I figured out that LXC with `Features: nested=1` causes `zzz-lxc-service.conf` to not be present while without it's present.
+Another thing I realized is that this used work fine before updating from `systemd 254 (254.15+suse.93.g957aeb6452)` (works fine) to `systemd 254 (254.24+suse.148.g83b9060b6e)` (stuff breaks)
+
+Right now I don't know how to actually fix it other than using `nested=1` workaround.
