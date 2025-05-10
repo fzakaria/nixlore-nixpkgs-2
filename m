@@ -1,15 +1,15 @@
-From: "jgresty" <jgresty@users.noreply.github.com>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nodejs-14_x ships with broken node-gyp on darwin
-Date: Thu, 27 Mar 2025 15:20:46 +0000
-Message-ID: <206231.closed.1743088846@nixpkgs.nixlore.dev>
-In-Reply-To: <206231@nixpkgs.nixlore.dev>
-References: <206231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qFlipper: Add plugins to runpath
+Date: Sat, 10 May 2025 03:46:38 +0000
+Message-ID: <206463.c2868307427@nixpkgs.nixlore.dev>
+In-Reply-To: <206463@nixpkgs.nixlore.dev>
+References: <206463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206231
-X-GitHub-Login: jgresty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206463#issuecomment-2868307427
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Trying to minimize my diff against nixos-unstable and came back to this, and looks like it's indeed no longer needed.
