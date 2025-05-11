@@ -1,29 +1,36 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "different-error" <different-error@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: tmpreaper
-Date: Wed, 19 Feb 2025 13:09:01 +0000
-Message-ID: <220699.c2668608735@nixpkgs.nixlore.dev>
-In-Reply-To: <220699@nixpkgs.nixlore.dev>
-References: <220699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nordvpn: init at 3.15.5
+Date: Sun, 11 May 2025 19:27:22 +0000
+Message-ID: <220616.c2870061767@nixpkgs.nixlore.dev>
+In-Reply-To: <220616@nixpkgs.nixlore.dev>
+References: <220616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220699#issuecomment-2668608735
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220616#issuecomment-2870061767
+X-GitHub-Login: different-error
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, are you still interested in having this packages in nixpkgs? I saw your request by chance in https://www.youtube.com/watch?v=6Le0IbPRzOE and I couldn't help but notice it's still open...
+> I included this PR on my configuration and enabled the new service. The CLI works without errors and a VPN connection appears on the network toolbar, but nothing can reach the internet while the VPN is on.
+>
+> https://asciinema.org/a/622115
+>
+> Some logs that pop to my eye looking at `journalctl` (many of them appear dozens of times, deduplicated here):
+>
+> ```
+> Nov 20 22:08:45 lotus-notebook NetworkManager[1157]: <warn>  [1700528925.3594] platform-linux: do-add-ip6-address[3: fe80::593c:2422:ac99:5603]: failure 13 (Permission denied)Nov 20 22:08:45 lotus-notebook NetworkManager[1157]: <warn>  [1700528925.3596] platform-linux: do-add-ip6-address[3: 2804:431:cff4:4013:27e:c0b7:3e3f:d5fc]: failure 13 (Permission denied)
+> Nov 20 22:08:55 lotus-notebook NetworkManager[1157]: <warn>  [1700528935.3704] ipv6ll[ed26c579b7c34ba4,ifindex=3]: changed: no IPv6 link local address to retry after Duplicate Address Detection failures (back off)
+> Nov 20 22:08:43 lotus-notebook NetworkManager[1157]: <warn>  [1700528923.3581] l3cfg[c32dba33dea40a41,ifindex=3]: unable to configure IPv6 route: type unicast 2804:431:cff4:4013::/64 dev 3 metric 600 mss 0 rt-src ndisc
+> Nov 20 22:08:43 lotus-notebook NetworkManager[1157]: <warn>  [1700528923.3582] l3cfg[c32dba33dea40a41,ifindex=3]: unable to configure IPv6 route: type unicast fe80::/64 dev 3 metric 1024 mss 0 rt-src ipv6ll
+> Nov 20 22:08:43 lotus-notebook NetworkManager[1157]: <warn>  [1700528923.3582] l3cfg[c32dba33dea40a41,ifindex=3]: unable to configure IPv6 route: type unicast 2804:431:cff4:4013::/64 via fe80::1272:23ff:fe4d:8f9d dev 3 metric 605 mss 0 rt-src ndisc pref high
+> Nov 20 22:08:43 lotus-notebook NetworkManager[1157]: <warn>  [1700528923.3582] l3cfg[c32dba33dea40a41,ifindex=3]: unable to configure IPv6 route: type unicast ::/0 via fe80::1272:23ff:fe4d:8f9d dev 3 metric 600 mss 0 rt-src ndisc pref high
+> Nov 20 22:08:55 lotus-notebook NetworkManager[1157]: <warn>  [1700528935.3714] l3cfg[c32dba33dea40a41,ifindex=3]: unable to configure IPv6 route: type unicast fe80::1272:23ff:fe4d:8f9d/128 dev 3 metric 605 mss 0 rt-src ndisc pref high
+> Nov 20 22:09:05 lotus-notebook NetworkManager[1157]: <warn>  [1700528945.3737] l3cfg[c32dba33dea40a41,ifindex=3]: unable to configure IPv6 route: type unicast fe80::/64 dev 3 metric 1024 mss 0 rt-src ipv6ll
+> ```
+>
+> Nothing fancy in my attempt, just wired in this PR: [Fryuni/config-files@fe89e16](https://github.com/Fryuni/config-files/commit/fe89e161a48b34c6218350830d139777aeb00fe4)
+>
+> I tried disabling my encrypted DNS in case that was conflicting but had no luck, still doesn't work.
 
-I've written a derivation for it and it seems to work. I don't maintain anything in nixpkgs right now but I am willing to help you out if you are still interested. The problem is, I don't see a lot of usage in this package and it might be too niche for the [Package guidelines](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package), considering it only has 23 annual downloads on brew and 12 votes on the AUR...
-
-It has been packaged for a couple of formats before though:
-- ftp://www.oss4aix.org/SPECS/tmpreaper-1.6.13-1.spec
-- https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=tmpreaper
-- https://cgit.freebsd.org/ports/tree/sysutils/tmpreaper/Makefile
-- https://github.com/Homebrew/homebrew-core/blob/master/Formula/t/tmpreaper.rb
-- https://github.com/macports/macports-ports/blob/master/sysutils/tmpreaper/Portfile
-- https://gitlab.com/liguros/liguros-repo/-/blob/develop/app-admin/tmpreaper/tmpreaper-1.6.17.ebuild
-- https://gitlab.com/liguros/liguros-repo/-/blob/stable/app-admin/tmpreaper/tmpreaper-1.6.17.ebuild
-- https://gitweb.gentoo.org/repo/gentoo.git/tree/app-admin/tmpreaper/tmpreaper-1.6.17.ebuild
-
-Source: [repology](https://repology.org/project/tmpreaper/information)
+I usually need to `networking.firewall.enable = false;`
