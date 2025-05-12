@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: ocaml-ng.ocamlPackages_latest.ocaml-lsp
-Date: Sun, 04 May 2025 19:58:27 +0000
-Message-ID: <247681.closed.1746388707@nixpkgs.nixlore.dev>
-In-Reply-To: <247681@nixpkgs.nixlore.dev>
-References: <247681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] passim: init unstable-2023-07-31
+Date: Mon, 12 May 2025 21:50:59 +0000
+Message-ID: <247616.closed.1747086659@nixpkgs.nixlore.dev>
+In-Reply-To: <247616@nixpkgs.nixlore.dev>
+References: <247616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247681
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247616
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
