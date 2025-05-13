@@ -1,15 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "edtubbs" <edtubbs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: mba6x_bl
-Date: Sun, 04 May 2025 19:46:26 +0000
-Message-ID: <237574.closed.1746387986@nixpkgs.nixlore.dev>
-In-Reply-To: <237574@nixpkgs.nixlore.dev>
-References: <237574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/tee-supplicant: add tee-supplicant module (and more)
+Date: Tue, 13 May 2025 21:59:18 +0000
+Message-ID: <237613.r2838222341@nixpkgs.nixlore.dev>
+In-Reply-To: <237613@nixpkgs.nixlore.dev>
+References: <237613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237574
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237613#pullrequestreview-2838222341
+X-GitHub-Login: edtubbs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+ACK, built and tested with OP-TEE 4.6.0.
+
+Reviewed-by: edtubbs <edtubbs@users.noreply.github.com>
