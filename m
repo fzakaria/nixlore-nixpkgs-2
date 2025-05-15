@@ -1,15 +1,15 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Dynamically-sized EC2 image exceeds output size limit on Hydra
-Date: Tue, 08 Apr 2025 08:38:40 +0000
-Message-ID: <121354.closed.1744101520@nixpkgs.nixlore.dev>
-In-Reply-To: <121354@nixpkgs.nixlore.dev>
-References: <121354@nixpkgs.nixlore.dev>
+Subject: Re: feature request: syncthing: add support for untrusted folders
+Date: Thu, 15 May 2025 17:48:45 +0000
+Message-ID: <121286.c2884617258@nixpkgs.nixlore.dev>
+In-Reply-To: <121286@nixpkgs.nixlore.dev>
+References: <121286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121354
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121286#issuecomment-2884617258
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This is done! https://github.com/NixOS/nixpkgs/pull/383442 just landed.
