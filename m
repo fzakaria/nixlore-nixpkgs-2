@@ -1,25 +1,15 @@
-From: "SimonBaars" <SimonBaars@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mingw cross-compiler is broken when invoked outside of nix
-Date: Wed, 19 Mar 2025 20:36:06 +0000
-Message-ID: <144126.c2738044627@nixpkgs.nixlore.dev>
-In-Reply-To: <144126@nixpkgs.nixlore.dev>
-References: <144126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add support for cross compiling to ESP MCUs
+Date: Tue, 20 May 2025 23:15:47 +0000
+Message-ID: <144452.c2896039027@nixpkgs.nixlore.dev>
+In-Reply-To: <144452@nixpkgs.nixlore.dev>
+References: <144452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144126#issuecomment-2738044627
-X-GitHub-Login: SimonBaars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144452#issuecomment-2896039027
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Applying the fix from this thread worked for us: https://discourse.nixos.org/t/statically-linked-mingw-binaries/38395/3
-
-Eg, adding the following to the build block (`pkgs.pkgsCross.mingwW64.stdenv.mkDerivation`):
-
-```
-        buildInputs = [
-          (pkgs.pkgsCross.mingwW64.windows.mcfgthreads.overrideAttrs {
-            dontDisableStatic = true;
-          })
-        ];
-```
+Pinging on this again after some time, don't think we have ESP cross supported yet.
