@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pypy: fix missing LDCXXSHARED in sysconfig.get_config_vars()
-Date: Sat, 17 May 2025 17:31:44 +0000
-Message-ID: <240300.closed.1747503104@nixpkgs.nixlore.dev>
-In-Reply-To: <240300@nixpkgs.nixlore.dev>
-References: <240300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uefitoolPackages.new-engine: A62 -> A71
+Date: Tue, 20 May 2025 19:32:15 +0000
+Message-ID: <240420.merged.1747769535@nixpkgs.nixlore.dev>
+In-Reply-To: <240420@nixpkgs.nixlore.dev>
+References: <240420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240300
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240420
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 57ea4e4dff07c8e23aab44e40a61dd849494dce9.
