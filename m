@@ -1,15 +1,21 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "wrenix" <wrenix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Tracking: COSMIC Desktop Environment
-Date: Thu, 01 May 2025 14:25:32 +0000
-Message-ID: <259641.c2844944044@nixpkgs.nixlore.dev>
+Date: Wed, 21 May 2025 14:02:07 +0000
+Message-ID: <259641.c2898086036@nixpkgs.nixlore.dev>
 In-Reply-To: <259641@nixpkgs.nixlore.dev>
 References: <259641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259641#issuecomment-2844944044
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259641#issuecomment-2898086036
+X-GitHub-Login: wrenix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Notifications no, but a per maintainer overview exists for example on zh.fail.
+Hmm pinentry e.g. gpg does not work (and fallback to ncurses),
+after run following command it works:
+```
+dbus-update-activation-environment --systemd WAYLAND_DISPLAY
+```
+i believe we should that some code during `services.desktopManager.cosmic.enable`.
+Does somebody know a way?
