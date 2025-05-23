@@ -1,15 +1,15 @@
-From: "AngryAnt" <AngryAnt@users.noreply.github.com>
+From: "uncenter" <uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dgraph-alpha.service is broken
-Date: Sun, 30 Mar 2025 14:49:19 +0000
-Message-ID: <210746.c2764596684@nixpkgs.nixlore.dev>
-In-Reply-To: <210746@nixpkgs.nixlore.dev>
-References: <210746@nixpkgs.nixlore.dev>
+Subject: Re: Tree-sitter might need nodejs as a dependency?
+Date: Fri, 23 May 2025 11:23:26 +0000
+Message-ID: <210634.c2904114985@nixpkgs.nixlore.dev>
+In-Reply-To: <210634@nixpkgs.nixlore.dev>
+References: <210634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210746#issuecomment-2764596684
-X-GitHub-Login: AngryAnt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210634#issuecomment-2904114985
+X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream known issue. Tracked here: https://github.com/hypermodeinc/dgraph/issues/9027
+Is this still a problem?
