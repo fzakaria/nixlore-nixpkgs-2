@@ -1,16 +1,15 @@
-From: "overby-me" <overby-me@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: mojo
-Date: Thu, 22 May 2025 10:20:15 +0000
-Message-ID: <257274.c2900685498@nixpkgs.nixlore.dev>
-In-Reply-To: <257274@nixpkgs.nixlore.dev>
-References: <257274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/microsoft-edge: Reuse chromium tests to add tests for microsoft-edge
+Date: Fri, 23 May 2025 09:41:53 +0000
+Message-ID: <257165.c2903876031@nixpkgs.nixlore.dev>
+In-Reply-To: <257165@nixpkgs.nixlore.dev>
+References: <257165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257274#issuecomment-2900685498
-X-GitHub-Login: overby-me
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257165#issuecomment-2903876031
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SkohTV I'm afraid the license of Mojo currently prevents upstreaming it to nixpkgs:
-https://github.com/modular/modular/pull/3519#issuecomment-2896927211
+The package has been removed https://github.com/NixOS/nixpkgs/pull/407617
