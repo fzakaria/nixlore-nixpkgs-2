@@ -1,24 +1,17 @@
-From: "michaelBelsanti" <michaelBelsanti@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Tracking: COSMIC Desktop Environment
-Date: Sat, 24 May 2025 15:41:42 +0000
-Message-ID: <259641.c2906897870@nixpkgs.nixlore.dev>
+Date: Sat, 24 May 2025 16:40:24 +0000
+Message-ID: <259641.c2906920119@nixpkgs.nixlore.dev>
 In-Reply-To: <259641@nixpkgs.nixlore.dev>
 References: <259641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259641#issuecomment-2906897870
-X-GitHub-Login: michaelBelsanti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259641#issuecomment-2906920119
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I face an issue, Clicking on URL don't open default browser : I have
-> 
-> ```
-> ~$ xdg-settings get default-web-browser
-> librewolf.desktop
-> ```
-> 
-> but when I click on a URL, written in an email in Thunderbird or in a message in Element, nothing happen.
+That's the same issue as https://github.com/NixOS/nixpkgs/issues/259641#issuecomment-2898279541
 
-Can you try running 'xdg-open' with a URL and share the output?
+it should be fixed by the above solutions, the ideal one being: compositor doing it.
