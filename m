@@ -1,31 +1,36 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "Thatoo" <Thatoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Tracking: COSMIC Desktop Environment
-Date: Sat, 24 May 2025 17:30:18 +0000
-Message-ID: <259641.c2906943399@nixpkgs.nixlore.dev>
+Date: Sun, 25 May 2025 07:24:43 +0000
+Message-ID: <259641.c2907662620@nixpkgs.nixlore.dev>
 In-Reply-To: <259641@nixpkgs.nixlore.dev>
 References: <259641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259641#issuecomment-2906943399
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259641#issuecomment-2907662620
+X-GitHub-Login: Thatoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have the same problem with opening links (hadn't noticed it until now).
+> > I face an issue, Clicking on URL don't open default browser : I have
+> > ```
+> > ~$ xdg-settings get default-web-browser
+> > librewolf.desktop
+> > ```
+> >   
+> > but when I click on a URL, written in an email in Thunderbird or in a message in Element, nothing happen.
+> 
+> Can you try running 'xdg-open' with a URL and share the output?
 
-The following `.desktop` file works:
+I get : 
 ```
-[Desktop Entry]
-Version=1.0
-Type=Application
-Name=GitHub
-Comment=Open GitHub in default browser
-Exec=xdg-open https://github.com
-Icon=web-browser
-Terminal=false
-Categories=Network;WebBrowser;
-StartupNotify=true
-```
+xdg-open - opens a file or URL in the user's preferred application
 
-I have no idea why updating the `PATH` for the user's systemd session would have any impact on opening links.
+Synopsis
+
+xdg-open { file | URL }
+
+xdg-open { --help | --manual | --version }
+
+Use 'man xdg-open' or 'xdg-open --manual' for additional info.
+```
