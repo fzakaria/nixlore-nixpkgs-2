@@ -1,15 +1,15 @@
-From: "centromere" <centromere@users.noreply.github.com>
+From: "GammaScorpii" <GammaScorpii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zcash: 5.4.2 -> 5.7.0
-Date: Sat, 01 Mar 2025 10:30:09 +0000
-Message-ID: <229810.closed.1740825009@nixpkgs.nixlore.dev>
-In-Reply-To: <229810@nixpkgs.nixlore.dev>
-References: <229810@nixpkgs.nixlore.dev>
+Subject: Re: Package request: speedify
+Date: Tue, 27 May 2025 13:56:42 +0000
+Message-ID: <229933.c2912616903@nixpkgs.nixlore.dev>
+In-Reply-To: <229933@nixpkgs.nixlore.dev>
+References: <229933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229810
-X-GitHub-Login: centromere
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229933#issuecomment-2912616903
+X-GitHub-Login: GammaScorpii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Any update on this? I would kill for it. I don't know much about building and maintaining nix pkgs but I'd love to learn just to get speedify on here.
