@@ -1,27 +1,15 @@
-From: "plan5" <plan5@users.noreply.github.com>
+From: "estebank" <estebank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking Issue: Intel MIPI/IPU6 webcam-support
-Date: Tue, 20 May 2025 11:09:05 +0000
-Message-ID: <225743.c2893941431@nixpkgs.nixlore.dev>
-In-Reply-To: <225743@nixpkgs.nixlore.dev>
-References: <225743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustPlatform.cargoSetupHook: allow all lints
+Date: Wed, 28 May 2025 16:16:36 +0000
+Message-ID: <225938.c2916907824@nixpkgs.nixlore.dev>
+In-Reply-To: <225938@nixpkgs.nixlore.dev>
+References: <225938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225743#issuecomment-2893941431
-X-GitHub-Login: plan5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225938#issuecomment-2916907824
+X-GitHub-Login: estebank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure reports with occurrences of the following error in dmesg could be related to the upstream issue below:
-`GPIO type 0x12 unknown; the sensor may not work`
-
-This is the upstream issue:
-https://github.com/intel/ipu6-drivers/issues/281
-
-There are three reports (including my own) with this message.
-I've just updated to 24.05 beta and the behavior remains the same.
-
-These are the related reports: 
-https://github.com/NixOS/nixpkgs/issues/225743#issuecomment-2665308258
-https://github.com/NixOS/nixpkgs/issues/225743#issuecomment-2742997072
-https://github.com/NixOS/nixpkgs/issues/225743#issuecomment-2753566379
+Amongst some people in the Rust side, we've had discussions about annotating lints with metadata on which version they were introduced/most recently significantly modified, and then providing a way to cap lints in a version aware way. This would allow a project to say "deny *all* lints *that existed on rust 1.90* (but hard cap any lints introduced after that to warn only)". I believe this feature would work for your usecase. Sadly, I don't think I've filed an MCP/RFC for this yet and don't know how quickly the feature could be stabilized. If someone is interested on doing the work, I can help by mentoring through the process of proposing and implementing it.
