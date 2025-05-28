@@ -1,19 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv: option to determine SOURCE_DATE_EPOCH in fetchers
-Date: Thu, 09 Jan 2025 13:07:31 +0000
-Message-ID: <256270.c2580113445@nixpkgs.nixlore.dev>
-In-Reply-To: <256270@nixpkgs.nixlore.dev>
-References: <256270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adding vscoq language server
+Date: Wed, 28 May 2025 09:05:02 +0000
+Message-ID: <256515.c2915547769@nixpkgs.nixlore.dev>
+In-Reply-To: <256515@nixpkgs.nixlore.dev>
+References: <256515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256270#issuecomment-2580113445
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256515#issuecomment-2915547769
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I really wouldn't want people to rely on this when better alternatives exist tbh.
-
-This we can agree on, of course!
-
-Currently, I think there are still cases where using the `SOURCE_DATE_EPOCH` attribute is not 'better': it adds a bit of noise and doesn't change when you `overrideAttrs` the `src` of a derivation. I do see the appeal when the package is updated via an automated updater anyway, but I suspect there's still quite a lot of packages that don't have those.
+Any reason to have used a custom fetcher in this case instead of the usual `release` block and `releaseRev` mapping?
