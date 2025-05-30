@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libfprint-tod: 1.90.7+git20210222+tod1 -> 1.94.1+tod1
-Date: Sat, 19 Apr 2025 23:29:21 +0000
-Message-ID: <144843.closed.1745105361@nixpkgs.nixlore.dev>
-In-Reply-To: <144843@nixpkgs.nixlore.dev>
-References: <144843@nixpkgs.nixlore.dev>
+Subject: Re: Nohang: Package, that prevents Linux from freezing when out of memory
+Date: Fri, 30 May 2025 04:21:54 +0000
+Message-ID: <144819.c2921186795@nixpkgs.nixlore.dev>
+In-Reply-To: <144819@nixpkgs.nixlore.dev>
+References: <144819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144843
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144819#issuecomment-2921186795
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5520
