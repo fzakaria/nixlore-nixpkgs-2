@@ -1,15 +1,17 @@
-From: "craigfurman" <craigfurman@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [package request]: NordVPN
-Date: Thu, 27 Mar 2025 20:48:23 +0000
-Message-ID: <101864.c2759441496@nixpkgs.nixlore.dev>
-In-Reply-To: <101864@nixpkgs.nixlore.dev>
-References: <101864@nixpkgs.nixlore.dev>
+Subject: Re: super-productivity segfault
+Date: Fri, 30 May 2025 06:48:39 +0000
+Message-ID: <101883.c2921395475@nixpkgs.nixlore.dev>
+In-Reply-To: <101883@nixpkgs.nixlore.dev>
+References: <101883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101864#issuecomment-2759441496
-X-GitHub-Login: craigfurman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101883#issuecomment-2921395475
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That gist is really useful, thanks! For anyone struggling to upgrade to v3.20.1, I had to add libnl and libcap_ng to nativeBuildInputs (and of course the derivation parameter attribute set).
+I cannot say when this is fixed but I can see no segfaults on 4185603a477f5de110c46a3062dc8831ab29e7e0
+
+![Image](https://github.com/user-attachments/assets/404ce11d-9939-45e1-afe3-9a6ba53fd166)
