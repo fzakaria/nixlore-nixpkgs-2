@@ -1,17 +1,17 @@
-From: "michaelBelsanti" <michaelBelsanti@users.noreply.github.com>
+From: "Thatoo" <Thatoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Tracking: COSMIC Desktop Environment
-Date: Mon, 26 May 2025 17:37:37 +0000
-Message-ID: <259641.c2910335440@nixpkgs.nixlore.dev>
+Date: Fri, 30 May 2025 10:42:13 +0000
+Message-ID: <259641.c2921984434@nixpkgs.nixlore.dev>
 In-Reply-To: <259641@nixpkgs.nixlore.dev>
 References: <259641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259641#issuecomment-2910335440
-X-GitHub-Login: michaelBelsanti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259641#issuecomment-2921984434
+X-GitHub-Login: Thatoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pop-os/cosmic-settings/issues/1154
+> I face a weird issue : in some circumstances that I don't know yet (sounds random so far), after launching an app from the panel, it makes all app launchers disappear from the panel. I need to relaunch the panel to get apps back.
 
-Linking to this issue for visibility if anyone searches Nixpkgs trying to fix it. `cosmic-settings-daemon` will currently hang on shutdown if geoclue2 isn't running. You can avoid this by setting `services.geoclue2.enable = true;`
+Well, now I can say this happen when I'm using my laptop screen only. When i work with my external screens, then I don't face this issue at all. However, I don't know yet when it happens when I'm using the small screen of my laptop. For the record, I didn't face this issue when using Lily's flake.
