@@ -1,15 +1,19 @@
-From: "usmcamp0811" <usmcamp0811@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: slidev: Presentation Slides for Developers
-Date: Wed, 14 May 2025 01:45:00 +0000
-Message-ID: <198297.c2878386770@nixpkgs.nixlore.dev>
-In-Reply-To: <198297@nixpkgs.nixlore.dev>
-References: <198297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pigallery2: init at 1.9.3
+Date: Wed, 04 Jun 2025 17:56:47 +0000
+Message-ID: <198237.c2940902029@nixpkgs.nixlore.dev>
+In-Reply-To: <198237@nixpkgs.nixlore.dev>
+References: <198237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198297#issuecomment-2878386770
-X-GitHub-Login: usmcamp0811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198237#issuecomment-2940902029
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been working with Sli.dev for the past week and I have got a couple versions in my dotfiles repo, and I patched `prettier` with the `slidev` plugin. I can't get any of the newer versions of Slidev built because they are using a patched lock file and I am too ignorant in the ways of the front end to know how to freeze the lock file.
+Hi @GaetanLepage do you still plan to work on this?  If so, you can try overriding a vips-8.12.2 and add that to buildInputs, then add pkg-config to nativeBuildInputs.
+
+You can do something similar to:
+- https://git.sr.ht/~prince213/nix-packages/tree/main/item/pkgs/nodebb/default.nix#L28; and
+- https://git.sr.ht/~prince213/nix-packages/tree/main/item/pkgs/vips_8_14_5/default.nix.
