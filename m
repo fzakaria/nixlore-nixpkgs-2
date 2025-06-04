@@ -1,15 +1,17 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cffsubr: fix darwin build
-Date: Thu, 03 Apr 2025 23:25:48 +0000
-Message-ID: <253648.closed.1743722748@nixpkgs.nixlore.dev>
-In-Reply-To: <253648@nixpkgs.nixlore.dev>
-References: <253648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/jupyterhub: add automatic migrations
+Date: Wed, 04 Jun 2025 21:38:16 +0000
+Message-ID: <254013.c2941587753@nixpkgs.nixlore.dev>
+In-Reply-To: <254013@nixpkgs.nixlore.dev>
+References: <254013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253648
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254013#issuecomment-2941587753
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/jupyterhub-database-migration/65203/2
