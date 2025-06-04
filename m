@@ -1,15 +1,15 @@
-From: "iihmsunn" <iihmsunn@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Flatpak apps can't launch the default browser
-Date: Sat, 31 May 2025 02:42:18 +0000
-Message-ID: <189851.c2924056208@nixpkgs.nixlore.dev>
-In-Reply-To: <189851@nixpkgs.nixlore.dev>
-References: <189851@nixpkgs.nixlore.dev>
+Subject: Re: packaging request: AudioRelay
+Date: Wed, 04 Jun 2025 08:40:15 +0000
+Message-ID: <189814.c2939140155@nixpkgs.nixlore.dev>
+In-Reply-To: <189814@nixpkgs.nixlore.dev>
+References: <189814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189851#issuecomment-2924056208
-X-GitHub-Login: iihmsunn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189814#issuecomment-2939140155
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another thing that still caused me this issue is having the $BROWSER variable set, it overrides xdg-settings in a way that is not compatible with flatpak apparently
+I would be happy to add support for this both darwin and linux and be a maintainer of this. But I would have to work on the blackhole support first.
