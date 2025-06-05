@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "GenericNerdyUsername" <GenericNerdyUsername@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add `--target-host` to `nixos-generate-config` and `nixos-install`
-Date: Sat, 01 Feb 2025 22:54:56 +0000
-Message-ID: <217891.c2629149772@nixpkgs.nixlore.dev>
-In-Reply-To: <217891@nixpkgs.nixlore.dev>
-References: <217891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openscenegraph: switch from OCE to OCC
+Date: Thu, 05 Jun 2025 19:58:51 +0000
+Message-ID: <217709.closed.1749153531@nixpkgs.nixlore.dev>
+In-Reply-To: <217709@nixpkgs.nixlore.dev>
+References: <217709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217891#issuecomment-2629149772
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217709
+X-GitHub-Login: GenericNerdyUsername
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/is-there-a-way-to-do-nixos-install-on-remote-system/17318/7
+Closed without merging.
