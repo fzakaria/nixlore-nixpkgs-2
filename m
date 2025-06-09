@@ -1,13 +1,13 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prowlarr service: allow setting user and group
-Date: Thu, 22 May 2025 11:02:10 +0000
-Message-ID: <236428.closed.1747911730@nixpkgs.nixlore.dev>
-In-Reply-To: <236428@nixpkgs.nixlore.dev>
-References: <236428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] texlive_latest: init at 2023.20230606
+Date: Mon, 09 Jun 2025 20:49:48 +0000
+Message-ID: <236382.closed.1749502188@nixpkgs.nixlore.dev>
+In-Reply-To: <236382@nixpkgs.nixlore.dev>
+References: <236382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236428
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236382
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
