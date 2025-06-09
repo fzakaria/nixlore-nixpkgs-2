@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rspamd: version 3.1 does not build on x86 32bit
-Date: Sat, 02 Nov 2024 16:44:02 +0000
-Message-ID: <149356.closed.1730565842@nixpkgs.nixlore.dev>
-In-Reply-To: <149356@nixpkgs.nixlore.dev>
-References: <149356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixos/*: split docs build
+Date: Mon, 09 Jun 2025 19:16:17 +0000
+Message-ID: <149532.c2956735952@nixpkgs.nixlore.dev>
+In-Reply-To: <149532@nixpkgs.nixlore.dev>
+References: <149532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149356
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149532#issuecomment-2956735952
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/a-look-at-nixos-nixpkgs-evaluation-times-over-the-years/65114/20
