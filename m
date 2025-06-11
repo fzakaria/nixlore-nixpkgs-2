@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: broadcom-wl-dkms
-Date: Wed, 21 May 2025 09:17:32 +0000
-Message-ID: <155642.c2897224044@nixpkgs.nixlore.dev>
-In-Reply-To: <155642@nixpkgs.nixlore.dev>
-References: <155642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] (nixos/system/boot): make stage-2 respect `boot.initrd.verbose` flag
+Date: Wed, 11 Jun 2025 20:47:07 +0000
+Message-ID: <155622.c2964123259@nixpkgs.nixlore.dev>
+In-Reply-To: <155622@nixpkgs.nixlore.dev>
+References: <155622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155642#issuecomment-2897224044
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155622#issuecomment-2964123259
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/need-help-getting-wifi-on-macbook-with-broadcom-bcm43602-working/64562/1
+any progress..
