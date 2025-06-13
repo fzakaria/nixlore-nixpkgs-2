@@ -1,15 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "DerDennisOP" <DerDennisOP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs: reduce closure size
-Date: Thu, 20 Mar 2025 16:32:19 +0000
-Message-ID: <170460.c2741046664@nixpkgs.nixlore.dev>
-In-Reply-To: <170460@nixpkgs.nixlore.dev>
-References: <170460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] ue5: init at 5.0.1
+Date: Fri, 13 Jun 2025 18:39:22 +0000
+Message-ID: <170443.c2971273367@nixpkgs.nixlore.dev>
+In-Reply-To: <170443@nixpkgs.nixlore.dev>
+References: <170443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170460#issuecomment-2741046664
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170443#issuecomment-2971273367
+X-GitHub-Login: DerDennisOP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+@juliosueiras is this now stale?
