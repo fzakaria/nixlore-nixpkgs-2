@@ -1,17 +1,15 @@
-From: "tecosaur" <tecosaur@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Module Request - Kopia
-Date: Mon, 12 May 2025 09:25:45 +0000
-Message-ID: <163024.c2871745843@nixpkgs.nixlore.dev>
-In-Reply-To: <163024@nixpkgs.nixlore.dev>
-References: <163024@nixpkgs.nixlore.dev>
+Subject: Re: Packaging request: olympus
+Date: Fri, 13 Jun 2025 06:50:13 +0000
+Message-ID: <162887.closed.1749797413@nixpkgs.nixlore.dev>
+In-Reply-To: <162887@nixpkgs.nixlore.dev>
+References: <162887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163024#issuecomment-2871745843
-X-GitHub-Login: tecosaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162887
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @efficacy38, I think what I shared above should be mostly there. I just haven't tested it or polished it up.
-
-If you have time to give it a look, that would be brilliant!
+Closed.
