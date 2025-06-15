@@ -1,15 +1,24 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "mirror230469" <mirror230469@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Syncthing service doesn't delete folders when `overrideFolders = true`, and folder IDs contain a `/`.
-Date: Mon, 07 Apr 2025 08:00:46 +0000
-Message-ID: <259748.c2782366064@nixpkgs.nixlore.dev>
-In-Reply-To: <259748@nixpkgs.nixlore.dev>
-References: <259748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/prosody: rewrite module
+Date: Sun, 15 Jun 2025 20:00:28 +0000
+Message-ID: <260006.c2974666659@nixpkgs.nixlore.dev>
+In-Reply-To: <260006@nixpkgs.nixlore.dev>
+References: <260006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259748#issuecomment-2782366064
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260006#issuecomment-2974666659
+X-GitHub-Login: mirror230469
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't understand why is it so important for people to use `/` in their folder IDs... And I don't think that supporting this usage is worth the effort of adapting to the manual merging required by using `PUT` and not `POST`.
+This great module need to be merged. But it is complicated for me.
+
+one question
+How can I define `disco_item` in this case?
+
+https://prosody.im/doc/modules/mod_http_file_share#discovery
+
+>If, however, your component domain is not a direct subdomain (e.g. upload.example.net or upload.foo.example.org) then you will need to specifically add that the component to your VirtualHost’s disco_items so that clients can find it.
+>
+> Manual configuration to allow clients on a VirtualHost to discover an upload component that is not a direct subdomain:
