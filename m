@@ -1,15 +1,15 @@
-From: "GenericNerdyUsername" <GenericNerdyUsername@users.noreply.github.com>
+From: "Lord-Valen" <Lord-Valen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openscenegraph: switch from OCE to OCC
-Date: Thu, 05 Jun 2025 19:58:51 +0000
-Message-ID: <217709.closed.1749153531@nixpkgs.nixlore.dev>
-In-Reply-To: <217709@nixpkgs.nixlore.dev>
-References: <217709@nixpkgs.nixlore.dev>
+Subject: Re: (btrfsmaintenance) Btrfs maintenance toolbox
+Date: Sun, 15 Jun 2025 17:03:40 +0000
+Message-ID: <217983.c2974274936@nixpkgs.nixlore.dev>
+In-Reply-To: <217983@nixpkgs.nixlore.dev>
+References: <217983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217709
-X-GitHub-Login: GenericNerdyUsername
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217983#issuecomment-2974274936
+X-GitHub-Login: Lord-Valen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I think we don't actually need (nor want) the python script in here? AFAICT it is only used for SUSE because it is a zypper plugin. In that case this should be fairly trivial since the remainder is all bash scripts.
