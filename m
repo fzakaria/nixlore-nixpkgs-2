@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 85: mp3splt-2.6.2: 2 advisories [5.5]
-Date: Sun, 18 May 2025 14:24:27 +0000
-Message-ID: <90907.closed.1747578267@nixpkgs.nixlore.dev>
-In-Reply-To: <90907@nixpkgs.nixlore.dev>
-References: <90907@nixpkgs.nixlore.dev>
+Subject: Re: nixos/pam: assemble via the module system
+Date: Mon, 16 Jun 2025 23:51:16 +0000
+Message-ID: <90640.c2978496742@nixpkgs.nixlore.dev>
+In-Reply-To: <90640@nixpkgs.nixlore.dev>
+References: <90640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90907
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90640#issuecomment-2978496742
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@flokli i would suggest mission accomplished and this issue can be closed now
