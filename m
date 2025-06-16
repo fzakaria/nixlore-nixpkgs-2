@@ -1,15 +1,17 @@
-From: "IGI-111" <IGI-111@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Hardware acceleration not working on chromium based browsers
-Date: Tue, 06 May 2025 06:28:40 +0000
-Message-ID: <249152.c2853418696@nixpkgs.nixlore.dev>
-In-Reply-To: <249152@nixpkgs.nixlore.dev>
-References: <249152@nixpkgs.nixlore.dev>
+Subject: Re: espanso-wayland: service start failure
+Date: Mon, 16 Jun 2025 04:29:27 +0000
+Message-ID: <249364.c2975066902@nixpkgs.nixlore.dev>
+In-Reply-To: <249364@nixpkgs.nixlore.dev>
+References: <249364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249152#issuecomment-2853418696
-X-GitHub-Login: IGI-111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249364#issuecomment-2975066902
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/378184 seems related
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/installing-espanso/64571/4
