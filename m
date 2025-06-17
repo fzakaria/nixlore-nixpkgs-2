@@ -1,17 +1,19 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: feature request: syncthing: add support for untrusted folders
-Date: Tue, 27 May 2025 17:40:08 +0000
-Message-ID: <121286.c2913407105@nixpkgs.nixlore.dev>
-In-Reply-To: <121286@nixpkgs.nixlore.dev>
-References: <121286@nixpkgs.nixlore.dev>
+Subject: Re: fetchCargoTarball: Normalize the fetched files to make hashes more stable?
+Date: Tue, 17 Jun 2025 06:46:44 +0000
+Message-ID: <121259.c2979142357@nixpkgs.nixlore.dev>
+In-Reply-To: <121259@nixpkgs.nixlore.dev>
+References: <121259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121286#issuecomment-2913407105
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121259#issuecomment-2979142357
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good idea, @senorsmile! I've expanded the [Sync folders and remote hosts](https://wiki.nixos.org/wiki/Syncthing#Sync_folders_and_remote_hosts) docs to include an example usage of `encryptionPasswordFile`.
+> I don't see why adding lock files should be a problem. Other language frameworks dump massive package indices into nixpkgs which seems to be accepted as well. If there is a discussion going on about this, could you please share the URL? Thanks.
 
-Unfortunately, the new [`services.syncthing.settings.folders.<name>.devices.*.encryptionPasswordFile`](https://github.com/NixOS/nixpkgs/blob/fec41e7e9eee2c67e3884203ec7d736a3db91f7b/nixos/modules/services/networking/syncthing.nix#L537-L549) option doesn't seem to be documented on search.nixos.org: https://search.nixos.org/options?channel=unstable&show=services.syncthing.settings.folders.%3Cname%3E.devices&from=0&size=50&sort=relevance&type=packages&query=syncthing.
+Some years later, this topic came up again: #327064
+
+This issue was resolved in #349360 by implementing a new fetcher that doesn't use `cargo vendor`: `fetchCargoVendor`. `fetchCargoTarball` was subsequently removed in #394012.
