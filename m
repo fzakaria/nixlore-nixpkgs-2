@@ -1,27 +1,23 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Andersen98" <Andersen98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] croodle: init at 0.6.2
-Date: Mon, 09 Jun 2025 20:52:13 +0000
-Message-ID: <242287.rc2136492837@nixpkgs.nixlore.dev>
-In-Reply-To: <242287.rc1257937917@nixpkgs.nixlore.dev>
-References: <242287@nixpkgs.nixlore.dev> <242287.rc1257937917@nixpkgs.nixlore.dev>
+Subject: Re: Package request: flipperzero-firmware
+Date: Tue, 17 Jun 2025 18:43:35 +0000
+Message-ID: <242301.c2981465406@nixpkgs.nixlore.dev>
+In-Reply-To: <242301@nixpkgs.nixlore.dev>
+References: <242301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242287#discussion_r2136492837
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242301#issuecomment-2981465406
+X-GitHub-Login: Andersen98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/web-apps/croodle/default.nix b/pkgs/servers/web-apps/croodle/default.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +       */
-> +      'debug' => getenv('CROODLE__DEBUG') ?: ${lib.boolToString debug}
-> +    );
-> +  '';
-> +
-> +in
-> +
-> +stdenvNoCC.mkDerivation rec {
+Hi I'm a n00b. I have my NixOS install and I run
 
-Yes, that's precisely that.
+```
+nix-store -p qFlipper
+```
+And it doesn't work with my USB permissions or something?
+
+Is this related to the firmware? Should I get on my code boots to help with this issue?
+😭
