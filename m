@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "francisdb" <francisdb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GNOME Session Crashes with Auto-Login
-Date: Tue, 07 Jan 2025 08:15:11 +0000
-Message-ID: <103746.c2574645764@nixpkgs.nixlore.dev>
-In-Reply-To: <103746@nixpkgs.nixlore.dev>
-References: <103746@nixpkgs.nixlore.dev>
+Subject: Re: Rustup with NixOS causes an cc linker error
+Date: Wed, 18 Jun 2025 17:42:46 +0000
+Message-ID: <103642.c2985173318@nixpkgs.nixlore.dev>
+In-Reply-To: <103642@nixpkgs.nixlore.dev>
+References: <103642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103746#issuecomment-2574645764
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103642#issuecomment-2985173318
+X-GitHub-Login: francisdb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Below was enough for me to fix this issue
 
-https://discourse.nixos.org/t/gnome-keyring-slow-start/58364/2
+```nix
+  environment.systemPackages = with pkgs; [
+    rustup
+    gcc
+    ...
+  ];
+```
