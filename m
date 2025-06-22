@@ -1,19 +1,21 @@
-From: "IGJoshua" <IGJoshua@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dungeondraft: init at 1.1.0.6
-Date: Thu, 24 Apr 2025 11:45:21 +0000
-Message-ID: <253034.c2827326886@nixpkgs.nixlore.dev>
-In-Reply-To: <253034@nixpkgs.nixlore.dev>
-References: <253034@nixpkgs.nixlore.dev>
+Subject: Re: nextcloud: Empty Files on chunked uploads
+Date: Sun, 22 Jun 2025 23:42:15 +0000
+Message-ID: <252980.c2994531853@nixpkgs.nixlore.dev>
+In-Reply-To: <252980@nixpkgs.nixlore.dev>
+References: <252980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253034#issuecomment-2827326886
-X-GitHub-Login: IGJoshua
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252980#issuecomment-2994531853
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hey! I'm trying to install dungeondraft atm, may I ask why is this on hold?
+> please double-check perhaps I'm missing something
 
-Hey, it's been on hold because I had run into a roadblock with dungeondraft being built in a substantially more complex way than wonderdraft and I never got it to quite work.
+@Ma27, I double-checked, and it turns out this is just a test bug. The remote file is missing bytes 0, 10, and 13 from the local file. This is documented in `man curl`:
 
-I'll check to see if that's still true, and update this PR.
+> When `-d`, `--data` is told to read from a file like that, carriage returns, newlines and null bytes are stripped out.
+
+The fix is to just use `--data-binary`. I've opened with this feature and a (now working) test: https://github.com/NixOS/nixpkgs/pull/419120
