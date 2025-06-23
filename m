@@ -1,53 +1,161 @@
-From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
+From: "Theaninova" <Theaninova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Passbolt
-Date: Sat, 21 Jun 2025 23:12:13 +0000
-Message-ID: <227484.c2993812495@nixpkgs.nixlore.dev>
-In-Reply-To: <227484@nixpkgs.nixlore.dev>
-References: <227484@nixpkgs.nixlore.dev>
+Subject: Re: Platformio does not work with esp-idf feature
+Date: Mon, 23 Jun 2025 12:48:34 +0000
+Message-ID: <227230.c2996369093@nixpkgs.nixlore.dev>
+In-Reply-To: <227230@nixpkgs.nixlore.dev>
+References: <227230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227484#issuecomment-2993812495
-X-GitHub-Login: AkechiShiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227230#issuecomment-2996369093
+X-GitHub-Login: Theaninova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I haven't made much progress, I did patch some paths that needed to be writable to `/run/user/1000` for logs, cache files because the CLI needs them.
+> I have platformio 6.1.15 and get this same error. [@mweinelt](https://github.com/mweinelt) , is your fix in 6.1.11 overwritten with the following releases? https://github.com/platformio/platformio-core/releases
 
-I've tried again and updating to `v5.2.0` (latest release), but I still encounter the same loading error for the same plugin as for `v4.9.1`.
+Seems like there are more packages missing, and I think espidf is also using `pip` to check if all packages are present, so even if it can't install them you still need it for the whole thing to work.
 
-A plugin is said to be missing from `cakephp` plugin loading process, this is the plugin (https://github.com/lorenzo/cakephp-email-queue).
+Took me quite while to figure this one out but I finally managed to work around this issue with this overlay.
 
-I'm not sure what is wrong with the plugin loading code, it tries to load :
-- `vendor/lorenzo/cakephp-email-queue/src/Plugin.php`
-- `vendor/lorenzo/cakephp-email-queue/src/EmailQueuePlugin.php`
-- `plugins/EmailQueue`
+`flake.nix`
+```nix
+{
+  inputs = {
+    flake-utils.url = "github:numtide/flake-utils";
+    nixpkgs.url = "github:NixOS/nixpkgs";
+  };
 
-All the files above do not exist.
+  outputs =
+    {
+      self,
+      nixpkgs,
+      flake-utils,
+    }:
+    flake-utils.lib.eachDefaultSystem (
+      system:
+      let
+        pkgs = import nixpkgs {
+          inherit system;
+          overlays = [
+            (final: prev: {
+              platformio-core = prev.platformio-core.overrideAttrs (
+                finalAttrs: prevAttrs: {
+                  propagatedBuildInputs =
+                    prevAttrs.propagatedBuildInputs
+                    ++ (with prev.python3Packages; [
+                      pip
+                      rich-click
+                      pyyaml
+                      typing-extensions
+                      wheel
+                    ]);
+                  patches = [
+                    (prev.replaceVars
+                      (prev.fetchpatch {
+                        url = "https://raw.githubusercontent.com/NixOS/nixpkgs/refs/heads/master/pkgs/development/embedded/platformio/interpreter.patch";
+                        hash = "sha256-qTJCNr95S/DVSLigsFDZyy8/Ch/ziiHjGG0lHjOsRSY=";
+                      })
+                      {
+                        interpreter =
+                          (prev.python3Packages.python.withPackages (_: finalAttrs.propagatedBuildInputs)).interpreter;
+                      }
+                    )
+                  ] ++ (prev.lib.lists.drop 1 prevAttrs.patches);
+                }
+              );
+              platformio = prev.platformio.override { platformio-core = final.platformio-core; };
+            })
+          ];
+        };
+      in
+      {
+        devShell = pkgs.mkShell {
+          buildInputs = [ platformio ];
+        };
+      }
+    );
+}
+```
+If you use pioarduino <https://github.com/pioarduino> you need an additional patch for the platform package
+`platformio.ini`
+```ini
+[env]
+extra_scripts =
+  pre:patch.py
+```
+`patch.py`
+```py
+from os.path import join, isfile, dirname
+from os import listdir
+import re
 
-The only file that exists is :
-- `vendor/lorenzo/cakephp-email-queue/src/EmailQueue.php`
+Import("env")
 
-I've tried copying this file and renaming it but this doesn't seem to workaround the issue.
-The CLI errors out with 255 error code. I'm not sure if this is the proper way to fix it.
+platform = env.GetProjectOption("platform")
 
-`strace` logs showing the issue in detail :
+pattern: re.Pattern = re.compile(
+    r"^--- a\/.platformio\/([^/]+)\/([^/]+)\/(.+)$", re.MULTILINE
+)
 
-<pre lang=php>
-access("/nix/store/jwir61h9zrpascrp6wqxznzcrsdyyz1f-passbolt_api-4.9.1/vendor/composer/../lorenzo/cakephp-email-queue/src/Plugin.php", F_OK) = -1 ENOENT (No such file or directory)
-access("/nix/store/jwir61h9zrpascrp6wqxznzcrsdyyz1f-passbolt_api-4.9.1/vendor/composer/../lorenzo/cakephp-email-queue/src/EmailQueuePlugin.php", F_OK) = -1 ENOENT (No such file or directory)
-newfstatat(AT_FDCWD, "/nix/store/jwir61h9zrpascrp6wqxznzcrsdyyz1f-passbolt_api-4.9.1/vendor/composer/../cakephp/cakephp/src/Core/App.php", {st_mode=S_IFREG|0444, st_size=8178, ...}, AT_SYMLINK_NOFOLLOW) = 0
-openat(AT_FDCWD, "/nix/store/jwir61h9zrpascrp6wqxznzcrsdyyz1f-passbolt_api-4.9.1/vendor/cakephp/cakephp/src/Core/App.php", O_RDONLY) = 4
-newfstatat(4, "", {st_mode=S_IFREG|0444, st_size=8178, ...}, AT_EMPTY_PATH) = 0
-read(4, "<?php\ndeclare(strict_types=1);\n\n"..., 8178) = 8178
-close(4)                                = 0
-newfstatat(AT_FDCWD, "/nix/store/jwir61h9zrpascrp6wqxznzcrsdyyz1f-passbolt_api-4.9.1/plugins/EmailQueue", 0x7ffe56553f90, 0) = -1 ENOENT (No such file or directory)
-newfstatat(AT_FDCWD, "/nix/store/jwir61h9zrpascrp6wqxznzcrsdyyz1f-passbolt_api-4.9.1/vendor/composer/../cakephp/cakephp/src/Core/Exception/MissingPluginException.php", {st_mode=S_IFREG|0444, st_size=736, ...}, AT_SYMLINK_NOFOLLOW) = 0
-newfstatat(AT_FDCWD, "/nix/store/jwir61h9zrpascrp6wqxznzcrsdyyz1f-passbolt_api-4.9.1/vendor/composer/../cakephp/cakephp/src/Core/Exception", {st_mode=S_IFDIR|0555, st_size=4096, ...}, AT_SYMLINK_NOFOLLOW) = 0
-openat(AT_FDCWD, "/nix/store/jwir61h9zrpascrp6wqxznzcrsdyyz1f-passbolt_api-4.9.1/vendor/cakephp/cakephp/src/Core/Exception/MissingPluginException.php", O_RDONLY) = 4
-</pre>
+patch_folder = env.subst("$PROJECT_DIR/patches")
+patch_files = filter(
+    lambda f: isfile(f) and f.endswith(".patch"),
+    map(lambda f: join(patch_folder, f), listdir(patch_folder)),
+)
 
-This is the exact error, I run into when launching the CLI
-```php
-error: [Cake\Core\Exception\MissingPluginException] Plugin `EmailQueue` could not be found. in /nix/store/j44fq8vfibpbmprdlqwjjz86h4lggrh6-passbolt_api-5.2.0/vendor/cakephp/cakephp/src/Core/PluginCollection.php on line 190
+for patch in patch_files:
+    with open(patch) as f:
+        match = pattern.search(f.read())
+    assert match is not None, f"Invalid patch file: {patch}"
+    package_type = match.group(1)
+    package_name = match.group(2)
+    assert package_name, f"Invalid package name in patch file: {patch}"
+    file_path = match.group(3)
+    assert file_path, f"Invalid file path in patch file: {patch}"
+
+    try:
+        match package_type:
+            case "packages":
+                package_dir = env.PioPlatform().get_package_dir(package_name)
+            case "platforms":
+                if package_name != env.PioPlatform().name:
+                    raise KeyError("Not the current platform")
+                package_dir = dirname(env.PioPlatform().manifest_path)
+            case _:
+                assert False, f"Unsupported package type: {package_type}"
+
+    except KeyError:
+        continue
+
+    patched_file = join(package_dir, file_path)
+    assert isfile(patched_file), f"File not found: {patched_file}"
+    original_file = f"{patched_file}.orig"
+
+    if not isfile(original_file):
+        env.Execute(Copy(original_file, patched_file))
+
+    assert isfile(original_file)
+
+    env.Execute("patch --output=%s %s %s" % (patched_file, original_file, patch))
+```
+`patches/espidf.py.patch`
+```patch
+diff --git a/.platformio/platforms/espressif32/builder/frameworks/espidf.py b/.platformio/platforms/espressif32/builder/frameworks/espidf.py.orig
+index b77b733..90683d6 100644
+--- a/.platformio/platforms/espressif32/builder/frameworks/espidf.py
++++ b/.platformio/platforms/espressif32/builder/frameworks/espidf.py.orig
+@@ -47,12 +47,6 @@ from platformio.builder.tools.piolib import ProjectAsLibBuilder
+ from platformio.project.config import ProjectConfig
+ from platformio.package.version import get_original_version, pepver_to_semver
+ 
+-# Added to avoid conflicts between installed Python packages from
+-# the IDF virtual environment and PlatformIO Core
+-# Note: This workaround can be safely deleted when PlatformIO 6.1.7 is released
+-if os.environ.get("PYTHONPATH"):
+-    del os.environ["PYTHONPATH"]
+-
+ env = DefaultEnvironment()
+ env.SConscript("_embed_files.py", exports="env")
+ 
 ```
