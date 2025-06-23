@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "ibizaman" <ibizaman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: Virtualbox
-Date: Sun, 04 May 2025 20:00:03 +0000
-Message-ID: <248548.closed.1746388803@nixpkgs.nixlore.dev>
-In-Reply-To: <248548@nixpkgs.nixlore.dev>
-References: <248548@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Tube archivist
+Date: Mon, 23 Jun 2025 09:41:18 +0000
+Message-ID: <248397.c2995703737@nixpkgs.nixlore.dev>
+In-Reply-To: <248397@nixpkgs.nixlore.dev>
+References: <248397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248548
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248397#issuecomment-2995703737
+X-GitHub-Login: ibizaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Looks like redisjson requirement has been removed https://github.com/tubearchivist/tubearchivist/commit/fbd7c19a93e64225f909c336396fe9cb3f20e13f
