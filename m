@@ -1,15 +1,15 @@
-From: "telometto" <telometto@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Disabling gdm.autoSuspend still auto suspends
-Date: Mon, 02 Dec 2024 19:43:09 +0000
-Message-ID: <100390.c2512605648@nixpkgs.nixlore.dev>
-In-Reply-To: <100390@nixpkgs.nixlore.dev>
-References: <100390@nixpkgs.nixlore.dev>
+Subject: Re: Stale bot doesn't always remove the label after a comment
+Date: Tue, 24 Jun 2025 13:39:28 +0000
+Message-ID: <100477.closed.1750772368@nixpkgs.nixlore.dev>
+In-Reply-To: <100477@nixpkgs.nixlore.dev>
+References: <100477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100390#issuecomment-2512605648
-X-GitHub-Login: telometto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100477
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still not working.
+Closed.
