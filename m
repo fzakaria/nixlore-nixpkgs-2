@@ -1,17 +1,15 @@
-From: "spikespaz" <spikespaz@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pulseaudio: add hsphfpd support
-Date: Fri, 25 Apr 2025 10:54:15 +0000
-Message-ID: <103225.c2830085673@nixpkgs.nixlore.dev>
-In-Reply-To: <103225@nixpkgs.nixlore.dev>
-References: <103225@nixpkgs.nixlore.dev>
+Subject: Re: Gitea cannot use Postfix sendmail
+Date: Tue, 24 Jun 2025 09:54:31 +0000
+Message-ID: <103446.c2999617285@nixpkgs.nixlore.dev>
+In-Reply-To: <103446@nixpkgs.nixlore.dev>
+References: <103446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103225#issuecomment-2830085673
-X-GitHub-Login: spikespaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103446#issuecomment-2999617285
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this option necessary for something with modern-day PipeWire/WirePlumber/BlueZ-Monitor?
-
-I have been using an HSP headset for a while without noticing that this option is important. I wonder if it improves handling, or can be removed from NixOS outright?
+Fixed - https://github.com/NixOS/nixpkgs/pull/414965
