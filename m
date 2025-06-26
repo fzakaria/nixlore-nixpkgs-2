@@ -1,15 +1,24 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "seh" <seh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ComicTagger
-Date: Mon, 26 May 2025 17:39:28 +0000
-Message-ID: <183011.c2910337829@nixpkgs.nixlore.dev>
-In-Reply-To: <183011@nixpkgs.nixlore.dev>
-References: <183011@nixpkgs.nixlore.dev>
+Subject: Re: gke-gcloud-auth-plugin
+Date: Thu, 26 Jun 2025 19:03:23 +0000
+Message-ID: <182856.c3009621304@nixpkgs.nixlore.dev>
+In-Reply-To: <182856@nixpkgs.nixlore.dev>
+References: <182856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/183011#issuecomment-2910337829
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182856#issuecomment-3009621304
+X-GitHub-Login: seh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#361155 is now in good shape. It would be good to check if the proposed package works.
+Another way to write the same thing for your `home.packages` entry is as follows:
+```nix
+(google-cloud-sdk.withExtraComponents (
+  with google-cloud-sdk.components;
+  [
+    gke-gcloud-auth-plugin
+  ]
+))
+```
+I adapted that from @kittydoor's https://github.com/NixOS/nixpkgs/issues/377779#issue-2818823414.
