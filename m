@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] nixos/gitea: add nginx configuration
-Date: Thu, 26 Jun 2025 17:11:34 +0000
-Message-ID: <218020.rc2169518902@nixpkgs.nixlore.dev>
-In-Reply-To: <218020.rc2169399642@nixpkgs.nixlore.dev>
-References: <218020@nixpkgs.nixlore.dev> <218020.rc2169399642@nixpkgs.nixlore.dev>
+Date: Thu, 26 Jun 2025 17:33:20 +0000
+Message-ID: <218020.c3009238034@nixpkgs.nixlore.dev>
+In-Reply-To: <218020@nixpkgs.nixlore.dev>
+References: <218020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218020#discussion_r2169518902
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218020#issuecomment-3009238034
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
-> @@ -492,6 +527,76 @@ in
-> [...]
-> +          tryFiles = "$uri @gitea";
-> +          priority = 1100;
-> +
-> +          extraConfig = nginxCommonHeaders;
-> +        };
-> +
-> +        locations."^~ /avatars/" = lib.mkIf (cfg.settings.picture.AVATAR_STORAGE_TYPE == "local") {
-> +          alias = "${cfg.stateDir}/data/${cfg.settings.picture.AVATAR_UPLOAD_PATH}/";
-
-Correct, I've changed the default of AVATAR_UPLOAD_PATH to reflect that.
+Needed remove lines with `tryFiles = "$uri =404";` in nginx configuration.
