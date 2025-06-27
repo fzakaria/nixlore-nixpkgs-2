@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "hauleth" <hauleth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: RFC: Provide latest versions of some Haskell executables at the top level
-Date: Wed, 14 May 2025 16:37:41 +0000
-Message-ID: <190542.c2880876490@nixpkgs.nixlore.dev>
-In-Reply-To: <190542@nixpkgs.nixlore.dev>
-References: <190542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fetch Mix packages in buildPhase
+Date: Fri, 27 Jun 2025 11:30:03 +0000
+Message-ID: <190477.closed.1751023803@nixpkgs.nixlore.dev>
+In-Reply-To: <190477@nixpkgs.nixlore.dev>
+References: <190477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190542#issuecomment-2880876490
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190477
+X-GitHub-Login: hauleth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/packaging-prebuilt-haskell-binaries/64031/18
+Closed without merging.
