@@ -1,15 +1,15 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libclang seems to get a wrong resource root
-Date: Fri, 04 Apr 2025 21:44:54 +0000
-Message-ID: <141262.closed.1743803094@nixpkgs.nixlore.dev>
-In-Reply-To: <141262@nixpkgs.nixlore.dev>
-References: <141262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin.adv_cmds: build pkill
+Date: Sat, 28 Jun 2025 17:50:34 +0000
+Message-ID: <141159.c3015922841@nixpkgs.nixlore.dev>
+In-Reply-To: <141159@nixpkgs.nixlore.dev>
+References: <141159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141262
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141159#issuecomment-3015922841
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Not relevant anymore.
