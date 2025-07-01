@@ -1,13 +1,13 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] nixos/gitea: add nginx configuration
-Date: Sat, 28 Jun 2025 18:01:51 +0000
-Message-ID: <218020.rc2173472919@nixpkgs.nixlore.dev>
+Date: Tue, 01 Jul 2025 13:02:12 +0000
+Message-ID: <218020.rc2177550444@nixpkgs.nixlore.dev>
 In-Reply-To: <218020.rc2169590052@nixpkgs.nixlore.dev>
 References: <218020@nixpkgs.nixlore.dev> <218020.rc2169590052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218020#discussion_r2173472919
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218020#discussion_r2177550444
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +              proxyPass = "http://gitea";
 > +              recommendedProxySettings = true;
 
-I would prefer to add the minimum required parameters. And the `recommended proxy settings` option can be used to quickly configure something.
+It really makes no big difference and recommendedProxySettings is exactly the option which is meant to be used here. We don't want to micromanage those headers and run into a situation where we want to separately update them with the same changes as in nginx.
