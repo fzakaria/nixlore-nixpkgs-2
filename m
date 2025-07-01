@@ -1,16 +1,17 @@
-From: "sibeov" <sibeov@users.noreply.github.com>
+From: "ahydronous" <ahydronous@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Engineering apps
-Date: Sat, 19 Apr 2025 17:51:45 +0000
-Message-ID: <164019.c2816803522@nixpkgs.nixlore.dev>
-In-Reply-To: <164019@nixpkgs.nixlore.dev>
-References: <164019@nixpkgs.nixlore.dev>
+Subject: Re: gnome.nautilus: No thumbnails for heic/heif files
+Date: Tue, 01 Jul 2025 07:28:25 +0000
+Message-ID: <164021.c3022280549@nixpkgs.nixlore.dev>
+In-Reply-To: <164021@nixpkgs.nixlore.dev>
+References: <164021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/164019#issuecomment-2816803522
-X-GitHub-Login: sibeov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/164021#issuecomment-3022280549
+X-GitHub-Login: ahydronous
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/issues/164019#:~:text=Redmine%20RE,unix%2C%20linux%2C%20darwin
-I don't know if this is relevant but Redmine has a deprecation notice on its github repo page.
+> It would be possible to add it to Nautilus but it is not clear to me how common these file types are and if the increased closure size is worth it. We already had people complaining about our Nautilus package being bloated by GStreamer.
+
+Not sure if you're still working on this @jtojnar but both iOS and Android shoot pictures in .heic, so they are incredibly, incredibly common. It would make sense to include it by default and give people an opt-out if they really want to shrink their Nautilus by a few mb.
