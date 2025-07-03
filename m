@@ -1,15 +1,15 @@
-From: "benjajaja" <benjajaja@users.noreply.github.com>
+From: "3nprob" <3nprob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pista: init at 0.1.5-unstable-2023-02-20
-Date: Fri, 27 Jun 2025 08:02:12 +0000
-Message-ID: <184768.closed.1751011332@nixpkgs.nixlore.dev>
-In-Reply-To: <184768@nixpkgs.nixlore.dev>
-References: <184768@nixpkgs.nixlore.dev>
+Subject: Re: fetchYarnDeps: Can not find versions shadowed by derivations
+Date: Thu, 03 Jul 2025 20:50:57 +0000
+Message-ID: <184965.closed.1751575857@nixpkgs.nixlore.dev>
+In-Reply-To: <184965@nixpkgs.nixlore.dev>
+References: <184965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184768
-X-GitHub-Login: benjajaja
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/184965
+X-GitHub-Login: 3nprob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
