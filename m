@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "WeetHet" <WeetHet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Get rid of GitHub's CODEOWNERS feature (and replace it)
-Date: Mon, 25 Nov 2024 20:48:36 +0000
-Message-ID: <143441.closed.1732567716@nixpkgs.nixlore.dev>
-In-Reply-To: <143441@nixpkgs.nixlore.dev>
-References: <143441@nixpkgs.nixlore.dev>
+Subject: Re: REQUEST: Add the Taichi Python package
+Date: Fri, 04 Jul 2025 11:25:50 +0000
+Message-ID: <143181.c3035723237@nixpkgs.nixlore.dev>
+In-Reply-To: <143181@nixpkgs.nixlore.dev>
+References: <143181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143441
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143181#issuecomment-3035723237
+X-GitHub-Login: WeetHet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Not stale
