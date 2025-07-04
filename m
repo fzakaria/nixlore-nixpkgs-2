@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "LeviVanDerMaas" <LeviVanDerMaas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nextcloud: config is seemingly garbage-collected
-Date: Wed, 02 Apr 2025 08:52:30 +0000
-Message-ID: <169733.closed.1743583950@nixpkgs.nixlore.dev>
-In-Reply-To: <169733@nixpkgs.nixlore.dev>
-References: <169733@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild test leaves around result link with a flake configuration
+Date: Fri, 04 Jul 2025 18:46:40 +0000
+Message-ID: <170000.c3037054668@nixpkgs.nixlore.dev>
+In-Reply-To: <170000@nixpkgs.nixlore.dev>
+References: <170000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169733
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170000#issuecomment-3037054668
+X-GitHub-Login: LeviVanDerMaas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Is this happening again for anyone else? This is happening again for me, at least as far back as nixpkgs unstable commit 30a61f056ac492e3b7cdcb69c1e6abdcf00e39cf
