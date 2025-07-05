@@ -1,15 +1,19 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] coqPackages_8_{5,6}: drop
-Date: Wed, 28 May 2025 08:58:02 +0000
-Message-ID: <222692.c2915525246@nixpkgs.nixlore.dev>
+Date: Sat, 05 Jul 2025 09:52:43 +0000
+Message-ID: <222692.r2989710060@nixpkgs.nixlore.dev>
 In-Reply-To: <222692@nixpkgs.nixlore.dev>
 References: <222692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222692#issuecomment-2915525246
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222692#pullrequestreview-2989710060
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't mind removing these two versions of Coq if it helps clean up some no longer used versions of OCaml. Users that absolutely need very old Coq versions can always go back in time using the right nixpkgs commit anyway (e.g., with https://lazamar.co.uk/nix-versions/?channel=nixpkgs-unstable&package=coq_8_6).
+Approved.
+
+Seems like there were no objections in principal here.
+
+Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
