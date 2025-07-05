@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "adam248" <adam248@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gitx-bin: init at 0.23
-Date: Mon, 09 Jun 2025 20:49:36 +0000
-Message-ID: <225130.closed.1749502176@nixpkgs.nixlore.dev>
-In-Reply-To: <225130@nixpkgs.nixlore.dev>
-References: <225130@nixpkgs.nixlore.dev>
+Subject: Re: Package request: LinVst
+Date: Sat, 05 Jul 2025 08:52:21 +0000
+Message-ID: <225533.c3038546002@nixpkgs.nixlore.dev>
+In-Reply-To: <225533@nixpkgs.nixlore.dev>
+References: <225533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225130
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225533#issuecomment-3038546002
+X-GitHub-Login: adam248
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I no longer need this and Package request issues are not welcome anymore on nixpkgs on top of this. Closing...
