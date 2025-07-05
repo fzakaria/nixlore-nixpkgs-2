@@ -1,26 +1,53 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "adamzwakk" <adamzwakk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/gitea: add nginx configuration
-Date: Wed, 02 Jul 2025 11:20:02 +0000
-Message-ID: <218020.rc2179797859@nixpkgs.nixlore.dev>
-In-Reply-To: <218020.rc2169362929@nixpkgs.nixlore.dev>
-References: <218020@nixpkgs.nixlore.dev> <218020.rc2169362929@nixpkgs.nixlore.dev>
+Subject: Re: Packaging Request: Vuescan
+Date: Sat, 05 Jul 2025 01:09:04 +0000
+Message-ID: <217996.c3037555319@nixpkgs.nixlore.dev>
+In-Reply-To: <217996@nixpkgs.nixlore.dev>
+References: <217996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218020#discussion_r2179797859
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217996#issuecomment-3037555319
+X-GitHub-Login: adamzwakk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
-> @@ -444,6 +472,13 @@ in
->          COOKIE_NAME = lib.mkDefault "session";
->        };
->  
-> +      picture = mkIf cfg.configureNginx {
-> +        AVATAR_STORAGE_TYPE = lib.mkDefault "local";
-> +        AVATAR_UPLOAD_PATH = lib.mkDefault "avatars";
-> +        REPOSITORY_AVATAR_STORAGE_TYPE = lib.mkDefault "local";
-> +        REPOSITORY_AVATAR_UPLOAD_PATH = lib.mkDefault "repo-avatars";
+@RobbieJennings Thanks so much! Changing to use the gt-x820 with your example seems to have done it!
 
-The page returns a 403 error.
+```
+{ lib, stdenv, fetchurl, autoPatchelfHook, rpm, cpio }:
+
+let
+  pname = "epson-v-600-plugin";
+  version = "2.30.4";
+in stdenv.mkDerivation rec {
+  name = "${pname}-${version}";
+
+  src = fetchurl {
+    urls = [
+      "https://download2.ebz.epson.net/iscan/plugin/gt-x820/rpm/x64/iscan-gt-x820-bundle-2.30.4.x64.rpm.tar.gz"
+    ];
+    sha256 = "sha256-Y2R9rGjia/7lvXUQjMak3w/duEU6HjusLWPep9tRi+4=";
+  };
+
+  nativeBuildInputs = [ autoPatchelfHook rpm ];
+
+  installPhase = ''
+    cd plugins
+    ${rpm}/bin/rpm2cpio iscan-plugin-gt-x820-*.x86_64.rpm | ${cpio}/bin/cpio -idmv
+    mkdir -p $out/share
+    mkdir -p $out/lib
+    cp -r usr/share/* $out/share
+    cp -r usr/lib64/* $out/lib
+  '';
+
+  meta = with lib; {
+    homepage = "https://download.ebz.epson.net/dsc/search/01/search/searchModule";
+    description = "plugin files for epson perfection v600 scanner";
+    license = licenses.epson;
+    platforms = platforms.linux;
+  };
+}
+```
+
+Everything else is basically the same with just renaming some references to this file. I've done a test scan and seems good! I really only used distrobox for this so now I can just remove the container. Thanks again!
