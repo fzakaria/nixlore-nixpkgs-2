@@ -1,15 +1,15 @@
-From: "isitreallyalive" <isitreallyalive@users.noreply.github.com>
+From: "leana8959" <leana8959@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: sudo-rs tracking issue
-Date: Sun, 06 Jul 2025 00:19:53 +0000
-Message-ID: <253465.c3040476690@nixpkgs.nixlore.dev>
+Date: Sun, 06 Jul 2025 06:40:28 +0000
+Message-ID: <253465.c3041012013@nixpkgs.nixlore.dev>
 In-Reply-To: <253465@nixpkgs.nixlore.dev>
 References: <253465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253465#issuecomment-3040476690
-X-GitHub-Login: isitreallyalive
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253465#issuecomment-3041012013
+X-GitHub-Login: leana8959
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't believe this is a known issue, or at least I can't find any mention of it. Perhaps report it upstream?
+Hmm, I asked here because the error message makes me wonder if NixOS is causing this by how the setuid binaries are wrapped. Could this be the case ?
