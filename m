@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] PHP extension scrypt: init at 2.0.1
-Date: Mon, 09 Jun 2025 21:08:14 +0000
-Message-ID: <241689.closed.1749503294@nixpkgs.nixlore.dev>
-In-Reply-To: <241689@nixpkgs.nixlore.dev>
-References: <241689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nitrocli: init at 0.9.0
+Date: Wed, 09 Jul 2025 13:28:33 +0000
+Message-ID: <241785.c3052681312@nixpkgs.nixlore.dev>
+In-Reply-To: <241785@nixpkgs.nixlore.dev>
+References: <241785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241689
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241785#issuecomment-3052681312
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Done in #371166.
