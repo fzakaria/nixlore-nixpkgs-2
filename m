@@ -1,15 +1,15 @@
-From: "Gerg-L" <Gerg-L@users.noreply.github.com>
+From: "de11n" <de11n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/systemd-boot: Add mirroredBoots
-Date: Wed, 09 Apr 2025 13:01:43 +0000
-Message-ID: <246897.c2789629239@nixpkgs.nixlore.dev>
-In-Reply-To: <246897@nixpkgs.nixlore.dev>
-References: <246897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.scikit-learn: fix tests
+Date: Thu, 10 Jul 2025 20:31:38 +0000
+Message-ID: <247030.closed.1752179498@nixpkgs.nixlore.dev>
+In-Reply-To: <247030@nixpkgs.nixlore.dev>
+References: <247030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246897#issuecomment-2789629239
-X-GitHub-Login: Gerg-L
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247030
+X-GitHub-Login: de11n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm currently using lanzaboote so i don't care enough to fight with the systemd-boot python script (not great at python) so if someone else wishes to open a new PR feel free
+Closed without merging.
