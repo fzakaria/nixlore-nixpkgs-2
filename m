@@ -1,50 +1,30 @@
-From: "xhalo32" <xhalo32@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: perftest
-Date: Sat, 17 May 2025 16:22:39 +0000
-Message-ID: <229181.c2888479761@nixpkgs.nixlore.dev>
-In-Reply-To: <229181@nixpkgs.nixlore.dev>
-References: <229181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arrow-cpp: 11.0.0 -> 12.0.0
+Date: Thu, 10 Jul 2025 11:55:11 +0000
+Message-ID: <229356.rc2197513606@nixpkgs.nixlore.dev>
+In-Reply-To: <229356.patch.6dc70934843d@nixpkgs.nixlore.dev>
+References: <229356@nixpkgs.nixlore.dev> <229356.patch.6dc70934843d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229181#issuecomment-2888479761
-X-GitHub-Login: xhalo32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229356#discussion_r2197513606
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The hash has mysteriously changed to `sha256-TRIJYbe+9K/6wIq5bPU5vfND8enYfrzRJRKbb4jWlMc=`...
+> diff --git a/pkgs/development/python-modules/pyarrow/default.nix b/pkgs/development/python-modules/pyarrow/default.nix
+> @@ -106,6 +97,9 @@ buildPythonPackage rec {
+>    '';
+>  
+>    pytestFlagsArray = [
+> +    # A couple of tests are missing fixture imports, luckily pytest offers a
+> +    # clean solution.
+> +    "--fixtures pyarrow/tests/conftest.py"
 
-Here's a one-liner to build a standalone package:
-1. Save the derivation script to a file, e.g. `default.nix`. It should e.g. include the following:
-```nix
-{ stdenv, fetchFromGitHub, libtool, automake, autoconf, rdma-core, pciutils }:
-stdenv.mkDerivation rec {
-  pname = "perftest";
-  version = "24.04.0-0.41";
+The `--fixtures` flag take no argument option, but only set `showfixtures` variable as `True`.
 
-  src = fetchFromGitHub {
-    owner = "linux-rdma";
-    repo = "${pname}";
-    rev = "${version}";
-    hash = "sha256-TRIJYbe+9K/6wIq5bPU5vfND8enYfrzRJRKbb4jWlMc=";
-  };
+https://github.com/pytest-dev/pytest/blob/1d7d63555e431d4562bcacbdc97038b0613d20ba/src/_pytest/fixtures.py#L1448-L1456
 
-  nativeBuildInputs = [
-    libtool
-    automake
-    autoconf
-  ];
+`pytest --fixtures pyarrow/tests/conftest.py` is essentially equivalent to `pytest pyarrow/tests/conftest.py --fixtures`, which will only collect and run tests inside `pyarrow/tests/conftest.py`. This seems contradicting to the `--deselect` flags below.
 
-  buildInputs = [
-    rdma-core.dev
-    pciutils
-  ];
-
-  configurePhase = ''
-    ./autogen.sh
-    ./configure --prefix $out
-  '';
-}
-```
-2. Run `nix-build -E '(import <nixpkgs> {}).callPackage ./default.nix {}'`
-3. The result is now stored in `result`, e.g. `result/bin/ib_write_bw`
+@tobim Is that what you intend to do with this line?
