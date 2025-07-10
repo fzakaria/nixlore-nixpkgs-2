@@ -1,17 +1,29 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Engelsystem default values cannot be overridden
-Date: Sun, 22 Jun 2025 21:27:03 +0000
-Message-ID: <244360.c2994462244@nixpkgs.nixlore.dev>
-In-Reply-To: <244360@nixpkgs.nixlore.dev>
-References: <244360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pyradiomics: init at 3.1.0
+Date: Thu, 10 Jul 2025 18:21:34 +0000
+Message-ID: <244537.rc2198401110@nixpkgs.nixlore.dev>
+In-Reply-To: <244537.patch.237e4da744e9@nixpkgs.nixlore.dev>
+References: <244537@nixpkgs.nixlore.dev> <244537.patch.237e4da744e9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244360#issuecomment-2994462244
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244537#discussion_r2198401110
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is because upstream merges configs on top of each other, which works for simple types, but lists and arrays will be merged to death. Setting values to `null` to prevent them leaking in from the default configuration is utterly confusing.
+> diff --git a/pkgs/development/python-modules/pyradiomics/default.nix b/pkgs/development/python-modules/pyradiomics/default.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +    "lung1_shape2D-original_shape2D"
+> +    "lung2_shape2D-original_shape2D"
+> +  ];
+> +  # note the above elements of disabledTests are patterns, not exact tests,
+> +  # so simply setting `disabledTests` does not suffice:
+> +  pytestFlagsArray = [
+> +    "-k '${toString (lib.intersperse "and" (lib.forEach disabledTests (t: "not ${t}")))}'"
+> +  ];
 
-https://github.com/engelsystem/engelsystem/issues/1544
+Hi! I'm authoring a tree-wide change to deprecate `pytestFlagsArray` with `(enabled|disabled)(TestPaths|TestMarks|Tests)` and `pytestFlags`.
+
+What does it mean by saying those elements are "patterns" instead of "exact tests"? The `pytestCheckHook` has been using `-k "not test1 or not test2"` to handle `disabledTests` even before the introduction of `pytestFlags`.
