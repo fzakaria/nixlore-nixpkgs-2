@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: The backport bot tries to backport a second time if labels are updated
-Date: Thu, 26 Jun 2025 13:24:48 +0000
-Message-ID: <237699.closed.1750944288@nixpkgs.nixlore.dev>
-In-Reply-To: <237699@nixpkgs.nixlore.dev>
-References: <237699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/tee-supplicant: add tee-supplicant module (and more)
+Date: Thu, 10 Jul 2025 23:35:46 +0000
+Message-ID: <237613.r3007751130@nixpkgs.nixlore.dev>
+In-Reply-To: <237613@nixpkgs.nixlore.dev>
+References: <237613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237699
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237613#pullrequestreview-3007751130
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>
