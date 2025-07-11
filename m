@@ -1,23 +1,32 @@
-From: "glwbr" <glwbr@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_'=C3=A7'_character_does_not_work_anymore_on_"US,_intl.,_wit?= =?utf-8?q?h_dead_keys"_keyboard_layout?=
-Date: Tue, 18 Feb 2025 15:49:30 +0000
-Message-ID: <239415.c2666114915@nixpkgs.nixlore.dev>
-In-Reply-To: <239415@nixpkgs.nixlore.dev>
-References: <239415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud: Add option to pre-compress assets
+Date: Fri, 11 Jul 2025 14:01:16 +0000
+Message-ID: <239198.c3062458532@nixpkgs.nixlore.dev>
+In-Reply-To: <239198@nixpkgs.nixlore.dev>
+References: <239198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239415#issuecomment-2666114915
-X-GitHub-Login: glwbr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239198#issuecomment-3062458532
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I always used this in my configuration and seems to works fine:
-> 
-> https://github.com/thiagokokada/nix-configs/blob/a00e8aa50e6e5786e1d533389c100aca41800417/modules/nixos/desktop/locale.nix#L12-L14
-> 
-> Keep in mind that I use `us-intl` instead and don't care too much about the dead keys (e.g.: Alt Gr).
-> 
-> Edit: this works fine for both X11 (i3) and Wayland (Hyprland/Sway).
+I've used the following in my config:
 
-Changing the `LC_CTYPE` worked for me `´ + c`
+```nix
+      package = let
+        # hacks around hardcoded caBundle override from
+        # https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/web-apps/nextcloud.nix#L13-L15
+        pkg = (pkgs.compressDrvWeb (pkgs.nextcloud31.override {
+          inherit (config.security.pki) caBundle;
+        }) {
+          extraFindOperands = ''-not -iregex ".*(\/apps\/.*\/l10n\/).*"'';
+        }).overrideAttrs ({ passthru, ...}: {
+          passthru = passthru // {
+            override = _: pkg;
+          };
+        });
+      in
+        pkg;
+```
