@@ -1,21 +1,25 @@
-From: "immae" <immae@users.noreply.github.com>
+From: "guibou" <guibou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Tracking Issue: Intel MIPI/IPU6 webcam-support
-Date: Sat, 12 Jul 2025 08:14:45 +0000
-Message-ID: <225743.c3064926044@nixpkgs.nixlore.dev>
+Date: Sat, 12 Jul 2025 11:48:06 +0000
+Message-ID: <225743.c3065121779@nixpkgs.nixlore.dev>
 In-Reply-To: <225743@nixpkgs.nixlore.dev>
 References: <225743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225743#issuecomment-3064926044
-X-GitHub-Login: immae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225743#issuecomment-3065121779
+X-GitHub-Login: guibou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@CyberT3C With your suggestion I managed to have the camera kind-of-work (but not enough yet):
-- The camera is detected in pipewire (I use qpwgraph to visualize it)
-- but I have to disable the ~20 v4l2 devices to keep only the libcamera one
-- With that change I managed to get a camera working with a dedicated software ("snapshot"), which is using pipewire
-- But firefox doesn’t seem to connect to pipewire at all (in spite of `media.webrtc.camera.allow-pipewire` in about:config being set to true), and same for chromium (I didn’t insist too long on that one since I’m not using it usually)
+For the record, using the same laptop as @immae and following @CyberT3C instructions, I still have nothing at all.
 
-It seems like the issue is on firefox (installed via home-manager `programs.firefox.enable = true`) side but I don’t know what I did wrong here
+However I still have a surprising message in dmesg:
+
+```
+[   27.233583] ivsc_ace intel_vsc-5db76cf6-0a68-4ed6-9b78-0361635e2447: switch camera to host failed: -110
+```
+
+That I'm having since a long time, a time where I know that @immae on similar laptop was having a working camera, so my bet is that there is still something broken (or stuck) at the hardware level.
+
+*edit*: some notes about this specific dmesg error appears on this issue: https://bugzilla.redhat.com/show_bug.cgi?id=2324683
