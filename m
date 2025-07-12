@@ -1,31 +1,17 @@
-From: "ItsLiyua" <ItsLiyua@users.noreply.github.com>
+From: "yellowbean" <yellowbean@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: request: xdg-desktop-portal-gtk variant that doesn't pull in GSD/networkmanager/etc
-Date: Sat, 05 Jul 2025 07:25:58 +0000
-Message-ID: <229702.c3038346341@nixpkgs.nixlore.dev>
-In-Reply-To: <229702@nixpkgs.nixlore.dev>
-References: <229702@nixpkgs.nixlore.dev>
+Subject: Re: Package request: SimpleX chat smp server
+Date: Sat, 12 Jul 2025 16:24:59 +0000
+Message-ID: <229843.c3065819743@nixpkgs.nixlore.dev>
+In-Reply-To: <229843@nixpkgs.nixlore.dev>
+References: <229843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229702#issuecomment-3038346341
-X-GitHub-Login: ItsLiyua
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229843#issuecomment-3065819743
+X-GitHub-Login: yellowbean
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I asked on reddit and this overlay seems to remove most of the gnome dependencies from `xdg-desktop-portal-gtk`:
+> Nixpkgs
 
-```nix
-{
-  nixpkgs.overlays = [
-    (final: prev: {
-      xdg-desktop-portal-gtk = prev.xdg-desktop-portal-gtk.overrideAttrs (old: {
-        buildInputs =
-          old.buildInputs
-          |> builtins.filter (e: e != prev.gnome-desktop)
-          |> builtins.filter (e: e != prev.gnome-settings-daemon);
-        mesonFlags = [ "-Dwallpaper=disabled" ];
-      });
-    })
-  ];
-}
-```
+Hi, @cdepillabout , is there a way to track the process ? like when the package in Hackage is being ported to "unstable" ,or stable "25.05" ?  I just uploaded a package in Hackage but wondering if that would be ported to nixpkgs or it may be left out for some reason.
