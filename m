@@ -1,15 +1,17 @@
 From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] WIP: GCC with separated runtime libraries
-Date: Fri, 13 Jun 2025 16:04:41 +0000
-Message-ID: <132343.closed.1749830681@nixpkgs.nixlore.dev>
-In-Reply-To: <132343@nixpkgs.nixlore.dev>
-References: <132343@nixpkgs.nixlore.dev>
+Subject: Re: New GCC packaging -- separating compilers from runtime libraries
+Date: Thu, 17 Jul 2025 03:00:34 +0000
+Message-ID: <132340.c3082279467@nixpkgs.nixlore.dev>
+In-Reply-To: <132340@nixpkgs.nixlore.dev>
+References: <132340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132340#issuecomment-3082279467
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+We have it now! But we can keep this open until it's the default.
+
+CC @RossComputerGuy
