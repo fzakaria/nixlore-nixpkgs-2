@@ -1,28 +1,19 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/mastodon: sync nginx configuration with upstream's recommendation
-Date: Fri, 11 Jul 2025 06:58:30 +0000
-Message-ID: <198130.rc2199814160@nixpkgs.nixlore.dev>
-In-Reply-To: <198130.rc2195653295@nixpkgs.nixlore.dev>
-References: <198130@nixpkgs.nixlore.dev> <198130.rc2195653295@nixpkgs.nixlore.dev>
+Date: Thu, 17 Jul 2025 19:17:56 +0000
+Message-ID: <198130.c3085196598@nixpkgs.nixlore.dev>
+In-Reply-To: <198130@nixpkgs.nixlore.dev>
+References: <198130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198130#discussion_r2199814160
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198130#issuecomment-3085196598
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
-> @@ -1063,44 +1086,191 @@ in
-> [...]
-> +                add_header Cache-Control 'public, max-age=2419200, immutable';
-> +                add_header Content-Security-Policy "default-src 'none'; form-action 'none'";
-> +                add_header X-Content-Type-Options 'nosniff';
-> +                ${nginxCommonHeaders}
-> +              '';
-> +            };
-> +
-> +            locations."^~ /api/v1/streaming/" = {
+I've tested a modified version of this PR on our Mastodon server, it works without problems so far.
+My goal was to stick as close to the [upstream nginx config](https://github.com/mastodon/mastodon/blob/v4.4.1/dist/nginx.conf) as possible. It's possible that goal does not align with what's planned in this PR.
+https://github.com/Izorkin/nixpkgs/compare/update-mastodon-nginx...teutat3s:mastodon-nginx-config
 
-Or add option `auto-redirect`
-https://en.angie.software/angie/docs/configuration/modules/http/#auto-redirect
+EDIT: Feel free to cherry-pick my changes.
