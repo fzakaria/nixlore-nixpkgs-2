@@ -1,21 +1,34 @@
-From: "senpro-ingwersenk" <senpro-ingwersenk@users.noreply.github.com>
+From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Raspberry Pi 5 support
-Date: Fri, 18 Jul 2025 05:44:35 +0000
-Message-ID: <260754.c3086975048@nixpkgs.nixlore.dev>
+Date: Fri, 18 Jul 2025 08:40:44 +0000
+Message-ID: <260754.c3088546301@nixpkgs.nixlore.dev>
 In-Reply-To: <260754@nixpkgs.nixlore.dev>
 References: <260754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260754#issuecomment-3086975048
-X-GitHub-Login: senpro-ingwersenk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260754#issuecomment-3088546301
+X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good morning @tobiasBora !
+Well flake can simply import the `configuration.nix`, for instance by replacing the example in the doc:
+```
+      imports = with nixos-raspberrypi.nixosModules; [
+        raspberry-pi-5.base
+        raspberry-pi-5.display-vc4
+        raspberry-pi-5.bluetooth
+      ];
+```
+with
+```
+      imports = with nixos-raspberrypi.nixosModules; [
+        raspberry-pi-5.base
+        raspberry-pi-5.display-vc4
+        raspberry-pi-5.bluetooth
+        ./configuration.nix # <--- this line matters
+      ];
+```
+and after the first installation (that sets the hostname, which helps flake to know which derivation to choose from, so make sure to have both `nixosConfigurations.yourhostname` and `networking.hostName = "yourhostname";`), you can just run `sudo nixos-rebuild switch` and only edit `configuration.nix` like in a non-flake system.
 
-Thank you for the details! I have never worked with flakes, at all, since we've "established" working with `configuration.nix` so far (basically, burn the sd-image, log in via keyboard and monitor, pick up the IP, then SSH in and do the remaining setup by modifying `configuration.nix`). My goal would be to try and replicate this. But, for testing purposes, I'll give this method a shot!
-
-Yesterday, I used SkiffOS to build an image with the `pi/5,core/nixos` configuration. 7 gigs strong and boots up. Just haven't had the chance to do much else; recently moved desks and still need to put down some ethernet here. x) So I am looking into options and alternatives...and hoping that the pi5 will, eventually, see the same support as the pi4, which was _basically_ plug-and-play (though I did add nixos-hardware - just to be safe).
-
-Gonna give this image a shot and see how far I can get. Again, thanks for the many pointers and instructions! Much appreciated. =)
+EDIT: and I don't know if burning the final system on an sd card is supported… you can definitely burn the installation image, but then you run with the installer and I'm not sure how easy it is to switch back to a non-installer image…
