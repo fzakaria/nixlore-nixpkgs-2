@@ -1,33 +1,26 @@
 From: "mrdev023" <mrdev023@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] ue5: init at 5.0.1
-Date: Wed, 16 Jul 2025 11:11:17 +0000
-Message-ID: <170443.c3078088282@nixpkgs.nixlore.dev>
+Date: Sat, 19 Jul 2025 13:35:07 +0000
+Message-ID: <170443.c3092355478@nixpkgs.nixlore.dev>
 In-Reply-To: <170443@nixpkgs.nixlore.dev>
 References: <170443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170443#issuecomment-3078088282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170443#issuecomment-3092355478
 X-GitHub-Login: mrdev023
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Sorry for the late, i was busy with another project. Someone know how cdn-deps.nix and nuget-deps.nix is generated ? What's the tool name ?
-> 
-> for nuget deps:
-> 
-> > When packaging a new application, you need to fetch its dependencies. Create an empty deps.nix, set nugetDeps = ./deps.nix, then run nix-build -A package.fetch-deps to generate a script that will build the lockfile for you.
-> 
-> in case of nixpkgs its `nix build .#packagename.fetch-deps`
-> 
-> it will drop a script you should run, provide a path to it like so:
-> 
-> `./result ./.../deps.nix`
-> 
-> you should use .json format instead for nuget deps if possible tho, nix format is deprecated the process is the same just use .json instead of nix
-> 
-> also make sure the empty file is staged in git, otherwise it wont work
-> 
-> if you cannot use that (might not work here as the deps are fetched manually instead of using buildDotnetModule), theres a manual method described in nixpkgs docs
+@griffi-gh I can't use .fetch-deps  see https://github.com/NixOS/nixpkgs/pull/170443#issuecomment-1110086051 
 
-Thx ^^
+Someone know how cdn-deps is generated ? Because, i think it's use as workaround to avoid run "./Engine/Binaries/DotNET/GitDependencies/linux-x64/GitDependencies". Because it need network access
+
+I got this logs 
+
+```
+> MSBuild version 17.8.27+3ab07f0cf for .NET
+       > /nix/store/n8ghp59l3nh9sbkzwljgh085hq3jvh07-dotnet-sdk-8.0.117/share/dotnet/sdk/8.0.117/NuGet.targets(156,5): error : Unable to load the service index for source https://api.nuget.org/v3/index.json. [/build/UnrealEngine-5.6.0-release/Engine/Source/Programs/UnrealBuildTool/UnrealBuildTool.csproj]
+       > /nix/store/n8ghp59l3nh9sbkzwljgh085hq3jvh07-dotnet-sdk-8.0.117/share/dotnet/sdk/8.0.117/NuGet.targets(156,5): error :   Resource temporarily unavailable (api.nuget.org:443) [/build/UnrealEngine-5.6.0-release/Engine/Source/Programs/UnrealBuildTool/UnrealBuildTool.csproj]
+       > /nix/store/n8ghp59l3nh9sbkzwljgh085hq3jvh07-dotnet-sdk-8.0.117/share/dotnet/sdk/8.0.117/NuGet.targets(156,5): error :   Resource temporarily unavailable [/build/UnrealEngine-5.6.0-release/Engine/Source/Programs/UnrealBuildTool/UnrealBuildTool.csproj]
+```
