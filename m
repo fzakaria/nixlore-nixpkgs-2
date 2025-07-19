@@ -1,24 +1,31 @@
-From: "offray" <offray@users.noreply.github.com>
+From: "Endle" <Endle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gephi can't initialize graph window
-Date: Wed, 09 Apr 2025 22:09:31 +0000
-Message-ID: <202025.c2791095290@nixpkgs.nixlore.dev>
-In-Reply-To: <202025@nixpkgs.nixlore.dev>
-References: <202025@nixpkgs.nixlore.dev>
+Subject: Re: Packaging request for redis-commander (Redis management tool in Node.js)
+Date: Sat, 19 Jul 2025 16:07:21 +0000
+Message-ID: <202039.c3092430316@nixpkgs.nixlore.dev>
+In-Reply-To: <202039@nixpkgs.nixlore.dev>
+References: <202039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202025#issuecomment-2791095290
-X-GitHub-Login: offray
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202039#issuecomment-3092430316
+X-GitHub-Login: Endle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> nix shell nixpkgs#xorg.libXxf86vm nixpkgs#gephi
-> nix run github:nix-community/nixGL --impure -- gephi
+> here is a draft, not tested
+> 
+> [milahu/nur-packages@93e8f80](https://github.com/milahu/nur-packages/commit/93e8f80a4accfdacd86711cdbff9c26945c58149)
 
-This was the solution that worked for me finally, after testing the previous ones. 
+Thank you for providing a NUR file for it. Unfortunately [npmlock2nix](https://github.com/nix-community/npmlock2nix) is no longer available
 
-I'm a newbie on NixOS and after decades using other GNU/Linux distros I feel like a newbie again, but it's a pretty empowering experience, despite of "glitches" and its uniqueness. And finding threads like this one makes a huge difference. I was pretty well located in the first search results and it shows the vitality of the Nix community.
+https://github.com/nix-community/npmlock2nix/issues/194
 
-Now I'm wondering if there is a way to change `configuration.nix` (not using flakes yet) to make Gephi available declaratively, without this imperative steps.
+While I can still run it with https://github.com/NixOS/nixpkgs/issues/202039#issuecomment-1321167062
 
-Thanks,
+```
+# Redis server already running
+nix-shell -p nodejs 
+npm i redis-commander
+node_modules/redis-commander/bin/redis-commander.js --redis-port xxx
+firefox http://127.0.0.1:8081
+```
