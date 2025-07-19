@@ -1,13 +1,13 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] arrow-cpp: 11.0.0 -> 12.0.0
-Date: Sun, 13 Jul 2025 11:23:55 +0000
-Message-ID: <229356.rc2203355265@nixpkgs.nixlore.dev>
+Date: Sat, 19 Jul 2025 09:04:25 +0000
+Message-ID: <229356.rc2217249857@nixpkgs.nixlore.dev>
 In-Reply-To: <229356.rc2197513606@nixpkgs.nixlore.dev>
 References: <229356@nixpkgs.nixlore.dev> <229356.rc2197513606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229356#discussion_r2203355265
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229356#discussion_r2217249857
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    # clean solution.
 > +    "--fixtures pyarrow/tests/conftest.py"
 
-The tree-wide changes are now in PR #424782. Afterward, `python3Packages.pyarrow` will be the only Python package that still uses `pytestFlagsArray`. Since apache/arrow seems to be preparing for the 21.0.0 release, we could hopefully get rid of `pytestFlagsArray` from Nixpkgs soon.
+Done in https://github.com/NixOS/nixpkgs/pull/426611.
