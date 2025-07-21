@@ -1,23 +1,17 @@
-From: "Andersen98" <Andersen98@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: flipperzero-firmware
-Date: Tue, 17 Jun 2025 18:43:35 +0000
-Message-ID: <242301.c2981465406@nixpkgs.nixlore.dev>
-In-Reply-To: <242301@nixpkgs.nixlore.dev>
-References: <242301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipmicfg: fix broken pkg: 1.34.0 -> 1.34.2
+Date: Mon, 21 Jul 2025 22:50:10 +0000
+Message-ID: <242521.c3099729750@nixpkgs.nixlore.dev>
+In-Reply-To: <242521@nixpkgs.nixlore.dev>
+References: <242521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242301#issuecomment-2981465406
-X-GitHub-Login: Andersen98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242521#issuecomment-3099729750
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi I'm a n00b. I have my NixOS install and I run
+Uh if anyone has a copy of the .zip that would be greatly appreciated. It seems that the download is gone for good now
 
-```
-nix-store -p qFlipper
-```
-And it doesn't work with my USB permissions or something?
-
-Is this related to the firmware? Should I get on my code boots to help with this issue?
-😭
+EDIT: Never mind I found that https://www.supermicro.com/Bios/sw_download/897/IPMICFG_1.36.0_build.250225.zip is online
