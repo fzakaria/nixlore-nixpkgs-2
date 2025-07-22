@@ -1,15 +1,16 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "andreyplus" <andreyplus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] xcrysden: 1.6.2
-Date: Mon, 09 Jun 2025 21:07:42 +0000
-Message-ID: <218239.closed.1749503262@nixpkgs.nixlore.dev>
-In-Reply-To: <218239@nixpkgs.nixlore.dev>
-References: <218239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glew: fix cmake's FindGLEW.cmake by adding more cmake target properties (fixes flightgear)
+Date: Tue, 22 Jul 2025 17:00:47 +0000
+Message-ID: <218352.c3103891349@nixpkgs.nixlore.dev>
+In-Reply-To: <218352@nixpkgs.nixlore.dev>
+References: <218352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218239
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218352#issuecomment-3103891349
+X-GitHub-Login: andreyplus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@Mic92 this breaks my project
+https://github.com/NixOS/nixpkgs/issues/427693
