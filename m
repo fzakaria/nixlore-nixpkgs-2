@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mightyiam" <mightyiam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: NixOS always imports all modules
-Date: Wed, 11 Jun 2025 18:04:52 +0000
-Message-ID: <137168.c2963722988@nixpkgs.nixlore.dev>
+Date: Tue, 22 Jul 2025 06:55:40 +0000
+Message-ID: <137168.c3101335603@nixpkgs.nixlore.dev>
 In-Reply-To: <137168@nixpkgs.nixlore.dev>
 References: <137168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137168#issuecomment-2963722988
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137168#issuecomment-3101335603
+X-GitHub-Login: mightyiam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Sorry for the low-effort-ness of this comment. Just throwing a thought that probably had occcurred to some of the people involved but nontheless: perhaps the module system could have some new strict mode in which
 
-https://discourse.nixos.org/t/a-look-at-nixos-nixpkgs-evaluation-times-over-the-years/65114/37
+> a module that provides a definition for an option must either declare that option or import a module that declares that option
