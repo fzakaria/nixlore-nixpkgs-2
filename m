@@ -1,15 +1,15 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "bn-jbischko" <bn-jbischko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mkRenamedOptionModule doesn't work in submodules
-Date: Tue, 03 Jun 2025 17:24:26 +0000
-Message-ID: <96006.c2936402575@nixpkgs.nixlore.dev>
-In-Reply-To: <96006@nixpkgs.nixlore.dev>
-References: <96006@nixpkgs.nixlore.dev>
+Subject: Re: mutableUsers=false and root.hashedPassword is set, yet nixos-install prompts for password:
+Date: Thu, 24 Jul 2025 11:40:28 +0000
+Message-ID: <95778.c3113129515@nixpkgs.nixlore.dev>
+In-Reply-To: <95778@nixpkgs.nixlore.dev>
+References: <95778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96006#issuecomment-2936402575
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95778#issuecomment-3113129515
+X-GitHub-Login: bn-jbischko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Its a pitty this requires a warnings option. Would be much nicer if it where native behavior of the module system. Just an idea thats been in my head for a while.
+Can we prioritize this, please. It's still not fixed.
