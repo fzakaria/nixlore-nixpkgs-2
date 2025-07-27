@@ -1,15 +1,15 @@
-From: "alarsyo" <alarsyo@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: setting xorg keyboard layout doesn't work anymore with linux latest kernel 5.12
-Date: Fri, 21 Feb 2025 19:49:45 +0000
-Message-ID: <126423.closed.1740167385@nixpkgs.nixlore.dev>
-In-Reply-To: <126423@nixpkgs.nixlore.dev>
-References: <126423@nixpkgs.nixlore.dev>
+Subject: Re: Packaging request: sqlitestudio
+Date: Sun, 27 Jul 2025 04:12:37 +0000
+Message-ID: <126536.c3123864055@nixpkgs.nixlore.dev>
+In-Reply-To: <126536@nixpkgs.nixlore.dev>
+References: <126536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126423
-X-GitHub-Login: alarsyo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126536#issuecomment-3123864055
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Close as sqlitestudio is packaged.
