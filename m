@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages_8_{5,6}: drop
-Date: Mon, 21 Jul 2025 16:25:41 +0000
-Message-ID: <222692.merged.1753115141@nixpkgs.nixlore.dev>
-In-Reply-To: <222692@nixpkgs.nixlore.dev>
-References: <222692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prosody module: add mod_pubsub
+Date: Thu, 31 Jul 2025 12:34:32 +0000
+Message-ID: <222916.c3139785316@nixpkgs.nixlore.dev>
+In-Reply-To: <222916@nixpkgs.nixlore.dev>
+References: <222916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222692
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222916#issuecomment-3139785316
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as de67f60d384be53bbd18ddd1438a9d3dea25e06e.
+How do we want to proceed here? First rebase and then? Merge as is?
