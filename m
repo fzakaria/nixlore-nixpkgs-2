@@ -1,18 +1,53 @@
-From: "Xyz00777" <Xyz00777@users.noreply.github.com>
+From: "Paolumaya" <Paolumaya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/howdy: init
-Date: Mon, 28 Jul 2025 21:35:43 +0000
-Message-ID: <216245.c3129950665@nixpkgs.nixlore.dev>
+Date: Fri, 01 Aug 2025 19:33:05 +0000
+Message-ID: <216245.c3145572977@nixpkgs.nixlore.dev>
 In-Reply-To: <216245@nixpkgs.nixlore.dev>
 References: <216245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216245#issuecomment-3129950665
-X-GitHub-Login: Xyz00777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216245#issuecomment-3145572977
+X-GitHub-Login: Paolumaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hoi hoi, i was abel to add my face now too :)
-but it looks like something is missing, because it dont come up when i want to use it for sudo or login... maybe relevant, im using kde plasma
+This is what I have so far with that, based on examples from arch wiki. It allows you to login from SDDM (possibly other greeters?) using either a password or howdy (to use howdy, you have to press enter on the password prompt) but I couldn't figure out how to use howdy with the cli or the KDE session lock screen.
 
-i would also recommend to implement an option like "security.pam.services.<namw>.fprintAuth" to be able to disable it for specific things. like i disabled my fingerprint reader for the first login for security and i would otherwise have a 30sec timeout even when i used my password...
+```
+{
+...
+
+security.pam.services = {
+    login = {
+      enable = true;
+      rules = {
+        auth = {
+          # was recommended by the arch wiki to continue to allow passwd auth in UIs.
+          pam-unix = {
+            enable = true;
+            control = "sufficient";
+            modulePath = "${pkgs.linux-pam}/lib/security/pam_unix.so";
+            settings = {
+              "try_first_pass" = true;
+              "likeauth" = true;
+              "nullok" = true;
+            };
+            order = config.security.pam.services.su.rules.auth.unix.order - 100;
+          };
+          pam-howdy = {
+            enable = true;
+            control = "sufficient";
+            modulePath = "${pkgs-howdy.howdy}/lib/security/pam_howdy.so";
+            order = config.security.pam.services.su.rules.auth.unix.order - 90;
+          };
+        };
+      };
+    };
+  };
+
+...
+}
+```
+
+EDIT: `security.pam.howdyAuth = true;` should achieve a similar effect, though that should also be on by default. It did not appear to work when I tried it.
