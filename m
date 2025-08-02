@@ -1,15 +1,15 @@
-From: "shymega" <shymega@users.noreply.github.com>
+From: "Fethbita" <Fethbita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Buildstream (1 and 2)
-Date: Mon, 28 Jul 2025 23:51:17 +0000
-Message-ID: <248000.c3130148322@nixpkgs.nixlore.dev>
-In-Reply-To: <248000@nixpkgs.nixlore.dev>
-References: <248000@nixpkgs.nixlore.dev>
+Subject: Re: Package request: chromium darwin support
+Date: Sat, 02 Aug 2025 12:43:26 +0000
+Message-ID: <247855.c3146482810@nixpkgs.nixlore.dev>
+In-Reply-To: <247855@nixpkgs.nixlore.dev>
+References: <247855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248000#issuecomment-3130148322
-X-GitHub-Login: shymega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247855#issuecomment-3146482810
+X-GitHub-Login: Fethbita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@palfrey Did the latest PRs fix your issue with Buildstream/Buildbox?
+This would be great as mermaid-cli does not run on darwin since chromium is missing. https://github.com/NixOS/nixpkgs/issues/335148
