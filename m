@@ -1,27 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "frsrblch" <frsrblch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2023-03-04
-Date: Sun, 13 Jul 2025 10:58:28 +0000
-Message-ID: <219444.rc2203338471@nixpkgs.nixlore.dev>
-In-Reply-To: <219444.rc2198810734@nixpkgs.nixlore.dev>
-References: <219444@nixpkgs.nixlore.dev> <219444.rc2198810734@nixpkgs.nixlore.dev>
+Subject: Re: KDE Wallet in Plasma Graphical ISO obstructs wireless setup
+Date: Sun, 03 Aug 2025 19:13:33 +0000
+Message-ID: <219346.c3148642608@nixpkgs.nixlore.dev>
+In-Reply-To: <219346@nixpkgs.nixlore.dev>
+References: <219346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219444#discussion_r2203338471
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219346#issuecomment-3148642608
+X-GitHub-Login: frsrblch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/watchdog/default.nix b/pkgs/development/python-modules/watchdog/default.nix
-> @@ -32,37 +32,62 @@ buildPythonPackage rec {
-> [...]
-> +    "--deselect=tests/test_skip_repeats_queue.py::test_eventlet_monkey_patching"
-> +    "--deselect=tests/test_fsevents.py::test_recursive_check_accepts_relative_paths"
-> +    # fsevents:fsevents.py:318 Unhandled exception in FSEventsEmitter
-> +    "--deselect=tests/test_fsevents.py::test_watchdog_recursive"
-> +    # SystemError: Cannot start fsevents stream. Use a kqueue or polling observer...
-> +    "--deselect=tests/test_fsevents.py::test_add_watch_twice"
-> +    # fsevents:fsevents.py:318 Unhandled exception in FSEventsEmitter
-> +    "--deselect=ests/test_fsevents.py::test_recursive_check_accepts_relative_paths"
-
-Addressed in PR #424799. Please take a look.
+I ran into this as well. I could not connect to wireless to install NixOS using Plasma. If you want to install NixOS Plasma, you will need to boot using Gnome to connect to wireless and run the installer. Once Plasma was installed, there were no issues connecting to wireless.
