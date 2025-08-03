@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "esclear" <esclear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nitrocli: init at 0.9.0
-Date: Wed, 09 Jul 2025 13:28:34 +0000
-Message-ID: <241785.closed.1752067714@nixpkgs.nixlore.dev>
-In-Reply-To: <241785@nixpkgs.nixlore.dev>
-References: <241785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] epson-tm-m30ii: init at 3.0.0.0
+Date: Sun, 03 Aug 2025 19:34:32 +0000
+Message-ID: <241780.closed.1754249672@nixpkgs.nixlore.dev>
+In-Reply-To: <241780@nixpkgs.nixlore.dev>
+References: <241780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241785
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241780
+X-GitHub-Login: esclear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
