@@ -1,15 +1,17 @@
-From: "locnide" <locnide@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloudcompare: add draco io plugin
-Date: Thu, 24 Jul 2025 20:53:57 +0000
-Message-ID: <254102.c3114910562@nixpkgs.nixlore.dev>
-In-Reply-To: <254102@nixpkgs.nixlore.dev>
-References: <254102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/flake: set up NIX_PATH and system flake registry automatically
+Date: Sun, 03 Aug 2025 22:17:31 +0000
+Message-ID: <254405.c3148734775@nixpkgs.nixlore.dev>
+In-Reply-To: <254405@nixpkgs.nixlore.dev>
+References: <254405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254102#issuecomment-3114910562
-X-GitHub-Login: locnide
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254405#issuecomment-3148734775
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not using cloudcompare anymore. Clsing this PR for now
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/nix-copying-a-store-path-into-the-store/60409/16
