@@ -1,21 +1,29 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] root: Add ShellCheck pre-commit configuration
-Date: Mon, 04 Aug 2025 18:23:37 +0000
-Message-ID: <146608.c3151900877@nixpkgs.nixlore.dev>
+Date: Tue, 05 Aug 2025 00:27:08 +0000
+Message-ID: <146608.c3152875329@nixpkgs.nixlore.dev>
 In-Reply-To: <146608@nixpkgs.nixlore.dev>
 References: <146608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146608#issuecomment-3151900877
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146608#issuecomment-3152875329
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If you blindly commit you're risking committing something where a check failed. If you decide to implement that, you'll have to know which tool behaves with 100% guarante of only formatting when it fails, which they don't.
+> Not sure I follow
 
-Not sure I follow. When I run `treefmt`, it will fix everything it can and *only* fail with exit code != 0 if any problem remains that is not auto-fixable.
+I think the issue isn't about whether something is auto-fixable or not, but about whether anything occurred at all.
 
-The same thing will happen to the pre-commit hook: It will fix everything it can automatically, but if there's something that needs to be taken care of manually, it will fail, thus stopping the commit. No risk to commit something that would fail treefmt.
+If the pre-commit hook changed something, then the author should review the new diff and manually stage the new changes before committing. Just because something was changed automatically, doesn't necessarily mean it should be part of the current commit.
 
-Yes, tools need to behave in a certain sane way, but the requirements are pretty simple, see https://treefmt.com/v2.3/reference/formatter-spec/
+I don't have a solid example to hand, but it feels like committing with a partially staged diff (`git add --patch`) is one example that could result in potentially incorrect (or premature) treefmt results?
+
+Another example my be cases where there are more than one acceptable formats. `treefmt` may default to one, but the author should review and consider if they prefer another. E.g. single-line vs multi-line lists.
+
+---
+
+As for `pre-commit` and `git-hooks.nix`, I'm also not a huge fan. Although it seems to be somewhat of a defacto standard.
+
+If we could implement our own hooks with minimal effort and maintenance, that would be my preference. But I won't block using pre-commit as an initial starting point.
