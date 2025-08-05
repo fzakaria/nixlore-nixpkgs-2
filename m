@@ -1,17 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] root: Add ShellCheck pre-commit configuration
-Date: Tue, 05 Aug 2025 14:33:06 +0000
-Message-ID: <146608.c3155484581@nixpkgs.nixlore.dev>
+Date: Tue, 05 Aug 2025 14:35:59 +0000
+Message-ID: <146608.c3155495451@nixpkgs.nixlore.dev>
 In-Reply-To: <146608@nixpkgs.nixlore.dev>
 References: <146608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146608#issuecomment-3155484581
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146608#issuecomment-3155495451
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'd personally trust pre-commit here, because the tool went through many iterations over the years, so the experiernce you get isn't some random guys opinion :)
-
-I do understand that, sure. At the same time, I have used an internal tool based on git-format-staged with auto-commit for 5+ years more than successfully.
+I've [made the PR](https://github.com/cachix/git-hooks.nix/pull/610) so you can individually opt out of git hooks, for those that want to run things manually.
