@@ -1,15 +1,15 @@
-From: "powerofthe69" <powerofthe69@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: discord: krisp module doesn't load
-Date: Tue, 22 Jul 2025 17:20:34 +0000
-Message-ID: <195512.c3103951772@nixpkgs.nixlore.dev>
-In-Reply-To: <195512@nixpkgs.nixlore.dev>
-References: <195512@nixpkgs.nixlore.dev>
+Subject: Re: Missing GNOME Circle apps
+Date: Wed, 06 Aug 2025 08:15:14 +0000
+Message-ID: <195280.c3158091314@nixpkgs.nixlore.dev>
+In-Reply-To: <195280@nixpkgs.nixlore.dev>
+References: <195280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195512#issuecomment-3103951772
-X-GitHub-Login: powerofthe69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195280#issuecomment-3158091314
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Have you remembered to / been able to make any progress cleaning this up? @samschlegel
+closing as there is a GNOME Circle team now and i don't feel like updating this manually anymore.
