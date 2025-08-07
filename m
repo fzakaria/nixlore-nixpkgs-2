@@ -1,15 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/libretranslate: init
-Date: Sun, 27 Jul 2025 20:10:20 +0000
-Message-ID: <243050.c3124700005@nixpkgs.nixlore.dev>
-In-Reply-To: <243050@nixpkgs.nixlore.dev>
-References: <243050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CONTRIBUTING: Put emphasis on switch to draft PR
+Date: Thu, 07 Aug 2025 09:21:52 +0000
+Message-ID: <242745.c3163269182@nixpkgs.nixlore.dev>
+In-Reply-To: <242745@nixpkgs.nixlore.dev>
+References: <242745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243050#issuecomment-3124700005
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242745#issuecomment-3163269182
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Not required anymore today.
