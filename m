@@ -1,33 +1,17 @@
-From: "stefankreutz" <stefankreutz@users.noreply.github.com>
+From: "alois31" <alois31@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Miniflux: Permissions in systemd service make it difficult to use UNIX sockets
-Date: Wed, 09 Jul 2025 19:11:26 +0000
-Message-ID: <177284.c3053725193@nixpkgs.nixlore.dev>
-In-Reply-To: <177284@nixpkgs.nixlore.dev>
-References: <177284@nixpkgs.nixlore.dev>
+Subject: Re: Building static-linux-musl binary with clang: gcc_eh library not found
+Date: Fri, 08 Aug 2025 05:03:46 +0000
+Message-ID: <177129.c3166587020@nixpkgs.nixlore.dev>
+In-Reply-To: <177129@nixpkgs.nixlore.dev>
+References: <177129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177284#issuecomment-3053725193
-X-GitHub-Login: stefankreutz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177129#issuecomment-3166587020
+X-GitHub-Login: alois31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alternatively, you can enable [experimental systemd socket activation for Miniflux](https://github.com/miniflux/website/blob/c0f1501c3713b34de1540fe79d79bcb4043054c9/content/docs/howto.md#systemd-socket-activation-). This way, you can specify the group and mode of the socket file.
+> I just hit this. The nixpkgs clang derivation already patches the source to switch from `lgcc_s` to `lgcc_eh` when `stdenv.hostPlatform.isMusl` is true. I'm not sure why it's looking at `hostPlatform` instead of `targetPlatform` though.
 
-```
-  systemd.services.miniflux = {
-    requires = [ "miniflux.socket" ];
-    after = [ "miniflux.socket" ];
-    serviceConfig.NonBlocking = true;
-  };
-  systemd.sockets.miniflux = {
-    description = "Miniflux socket";
-    wantedBy = [ "sockets.target" ];
-    listenStreams = [ "/run/miniflux.sock" ];
-    socketConfig = {
-      SocketGroup = "caddy";
-      SocketMode = "0660";
-      NoDelay = true;
-    };
-  };
-```
+According to https://github.com/NixOS/nixpkgs/pull/35195 which introduced the code, it was to fix native compilation. Although I'm not sure where this actually helps, as `pkgsStatic` is cross (and I don't think a native static package set is bootstrapped), while the dynamically linked `pkgsMusl` (which is native) does seem to have `libgcc_s.so`.
