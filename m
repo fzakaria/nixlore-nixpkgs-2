@@ -1,22 +1,20 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "codethief" <codethief@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild switch fails when targeting aarch64 from x86 machines
-Date: Thu, 15 May 2025 08:08:21 +0000
-Message-ID: <177873.c2882954290@nixpkgs.nixlore.dev>
-In-Reply-To: <177873@nixpkgs.nixlore.dev>
-References: <177873@nixpkgs.nixlore.dev>
+Subject: Re: Nautilus doesn't know how to open files, unless launched from terminal first
+Date: Fri, 08 Aug 2025 13:38:14 +0000
+Message-ID: <177900.c3167947983@nixpkgs.nixlore.dev>
+In-Reply-To: <177900@nixpkgs.nixlore.dev>
+References: <177900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177873#issuecomment-2882954290
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177900#issuecomment-3167947983
+X-GitHub-Login: codethief
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should probably make `--fast` the default behavior.
+Not stale. I'm having the same issue.
 
-Building the new Nix first might have made more sense in the early days, but for the past decade or so, Nixpkgs has required a lenient minimum version, so there shouldn't be a need to update Nix *before* building and switching, unless the configuration expression was already updated to use new features.
-It doesn't even truly work for the store layer / daemon when using `nixos-rebuild build` without `sudo`, nor does it work for remote builders, and it's unaware of the deployer host type (this issue).
+I tried enabling [`services.xserver.updateDbusEnvironment`](https://nixos.org/manual/nixos/unstable/options.html#opt-services.xserver.updateDbusEnvironment) as per https://discourse.nixos.org/t/nautilus-not-working-properly-due-to-missing-path-in-dbus/38824/6 but that didn't do the trick, either.
 
-I can see some utility in having a `--use-new-nix` flag to make that easier to run with a new Nix on the local machine for the local machine, but it'd be rare to have to use it.
 
-Alternatively, we could make the NixOS configuration system aware of the deployer host type, generalizing [this](https://github.com/NixOS/nixpkgs/pull/370444/files#r2033818230), so that `nixos-rebuild` can build a Nix that fits the platform where `nixos-rebuild` is run, but it'd still be a weird default behavior, as I just described.
+**EDIT:** I finally managed to make things work by running `dbus-update-activation-environment` as part of `services.xserver.displayManager.sessionCommands` like [so](https://github.com/NixOS/nixpkgs/issues/177555#issuecomment-1895240117). Looks like the issue was that I'm using an `.xsession` file (see https://github.com/NixOS/nixpkgs/issues/174099#issuecomment-1201697954).
