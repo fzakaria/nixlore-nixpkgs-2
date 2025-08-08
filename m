@@ -1,12 +1,12 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: wtools
-Date: Fri, 08 Aug 2025 12:53:22 +0000
-Message-ID: <248127.closed.1754657602@nixpkgs.nixlore.dev>
-In-Reply-To: <248127@nixpkgs.nixlore.dev>
-References: <248127@nixpkgs.nixlore.dev>
+Subject: Re: Investigate waf issues
+Date: Fri, 08 Aug 2025 20:21:05 +0000
+Message-ID: <248425.closed.1754684465@nixpkgs.nixlore.dev>
+In-Reply-To: <248425@nixpkgs.nixlore.dev>
+References: <248425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248425
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
