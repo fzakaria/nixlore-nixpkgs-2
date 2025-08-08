@@ -1,40 +1,24 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Screen resize not working in QEMU/KVM Plasma guest
-Date: Fri, 25 Jul 2025 11:49:55 +0000
-Message-ID: <239490.c3117498193@nixpkgs.nixlore.dev>
-In-Reply-To: <239490@nixpkgs.nixlore.dev>
-References: <239490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud: Add option to pre-compress assets
+Date: Fri, 08 Aug 2025 22:26:45 +0000
+Message-ID: <239198.c3169445606@nixpkgs.nixlore.dev>
+In-Reply-To: <239198@nixpkgs.nixlore.dev>
+References: <239198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239490#issuecomment-3117498193
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239198#issuecomment-3169445606
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This used to work for me in a NixOS VM with these options:
-```nix
-  services.spice-vdagentd.enable = true;
-  services.xserver.displayManager.sessionCommands =
-    ''
-      # start the per-session agent
-      spice-vdagent
-    '';
+I finally got time to look at this PR again. `compressDrvWeb` definitely makes things simpler. I however have my doubts about the correct integration into nextcloud.
+- Applying the compression at the nixos module is easy but misses my point opening this PR – the compressed version would not be built by hydra. ❌
+- Unconditionally wrapping around the package(s) annoys people changing something with the packages, as this always requires a rebuild with compression. ❌
+- The proposed solution, moving the compressed artifacts into `passthru` leads to doubts on my side. Wouldn't people get confused if they change the package, but when forgetting to turn off compression, still get served unmodified assets? A detection/warning in that case would be good. Otherwise, this solution is doable. ❓️
+- Another method I considered: Adding `pkgs.nextcloud31-compressed` package next to `pkgs.nextcloud31` (and for v30). This way, people changing stuff either use the uncompressed version anyway, or also trigger a recompress on the compressed version. In some way, this is the best of all worlds. The only downside I see: Cluttering the pkgs namespace and a tiny additional maintenance effort when new major versions are added. ❓️
 
-  virtualisation.qemu.options =
-    [ "-vga qxl"
-      "-display spice-app,gl=on"
-      "-spice seamless-migration=on,gl=on"
-      "-device virtio-serial -chardev spicevmc,id=vdagent,debug=0,name=vdagent"
-      "-device virtserialport,chardev=vdagent,name=com.redhat.spice.0"
-    ];
-```
-and selecting the "automatically resize guest display" option in `spicy` (or `remote-viewer`).
+I get the feeling that @SuperSandro2000's overriding of `passthru.override` serves an important purpose, but I don't quite get what.
 
-The last time I used this feature was around 2023, now it doesn't work anymore. If I roll everything back to NixOS 22.05 and run `spice-vdagentd` in debug mode I see
-```
-spice-vdagentd: invalid message size for VDAgentMonitorsConfig
-```
-So it looks like there some sort of incompatibility between the SPICE client and QEMU. Maybe different versions of `spice-protocol` are being used?
-
-Instead, on NixOS 25.05 I see nothing at all being exchanged betwen host and guest when the window is resize (checked with `strace`). Very strange.
+I made a new experimental draft at https://github.com/NixOS/nixpkgs/pull/432093. My remaining issue is that using `passthru.compressed`, a new derivation is used and the base derivation arguments cannot easily be overridden.
+I also tried experimenting with `lib.extendDerivation`, but that didn't really help either.
