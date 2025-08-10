@@ -1,17 +1,25 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ja1den" <ja1den@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nautilus doesn't know how to open files, unless launched from terminal first
-Date: Fri, 08 Aug 2025 14:25:22 +0000
-Message-ID: <177900.c3168135849@nixpkgs.nixlore.dev>
-In-Reply-To: <177900@nixpkgs.nixlore.dev>
-References: <177900@nixpkgs.nixlore.dev>
+Subject: Re: c++ not working in mkShell with spaces in paths
+Date: Sun, 10 Aug 2025 05:28:07 +0000
+Message-ID: <177952.c3172381779@nixpkgs.nixlore.dev>
+In-Reply-To: <177952@nixpkgs.nixlore.dev>
+References: <177952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177900#issuecomment-3168135849
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177952#issuecomment-3172381779
+X-GitHub-Login: ja1den
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+It's possible to disable setting `-rpath` using `NIX_NO_SELF_RPATH`.
 
-https://discourse.nixos.org/t/nautilus-not-working-properly-due-to-missing-path-in-dbus/38824/11
+For example:
+
+```nix
+pkgs.mkShell {
+  # ...
+
+  "NIX_NO_SELF_RPATH" = true;
+}
+```
