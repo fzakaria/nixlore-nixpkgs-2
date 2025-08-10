@@ -1,17 +1,25 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "gilbertoferreira" <gilbertoferreira@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] secretive: init at 2.3.0
-Date: Wed, 25 Jun 2025 20:17:35 +0000
-Message-ID: <231030.c3006024263@nixpkgs.nixlore.dev>
-In-Reply-To: <231030@nixpkgs.nixlore.dev>
-References: <231030@nixpkgs.nixlore.dev>
+Subject: Re: NetworkManager + fortisslvpn can no longer connect after update
+Date: Sun, 10 Aug 2025 02:06:37 +0000
+Message-ID: <231038.c3172300183@nixpkgs.nixlore.dev>
+In-Reply-To: <231038@nixpkgs.nixlore.dev>
+References: <231038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231030#issuecomment-3006024263
-X-GitHub-Login: zhaofengli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231038#issuecomment-3172300183
+X-GitHub-Login: gilbertoferreira
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Lassulus I think having more binary repacks clutters the package set and they are better left downstream with solutions such as [brew-nix](https://github.com/BatteredBunny/brew-nix) and [nix-homebrew](https://github.com/zhaofengli/nix-homebrew). In the case of Secretive, we also cannot build it with Nix and directly use the Nix-built artifacts due to signing requirements.
+> Folks. Its better to use `openconnect` instead of `openfortivpn`:
+> 
+> 1. CLI way:
+> 
+> echo $vpn_password | sudo openconnect --prot=your-gateway.domain.net:443 -u user@domain.net --passwd-on-stdin
+> 3. GUI way (NetworkManager): chose `openconnect`
+>    ![image](https://github.com/NixOS/nixpkgs/assets/54742172/0421726a-f62d-42a7-b0fb-5eccbea8503f)
+>    ![image](https://github.com/NixOS/nixpkgs/assets/54742172/87b97f4b-5c88-4140-a4f1-6d3ba9709843)
 
-Additionally, GUI apps built with Nix do not interact well with the macOS security model where permissions are attached to the signing identities of apps. Normally, app bundles should contain all non-system dependencies (libraries and resources like JavaScript code) required for the apps to function and notarized bundles are protected so even root processes (including nix-daemon) cannot tamper with them without special permissions. It is difficult to achieve the same trust model with Nix.
+Works as a charm... 
+Thank you...
