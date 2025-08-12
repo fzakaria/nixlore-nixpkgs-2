@@ -1,105 +1,129 @@
-From: "artur-sannikov" <artur-sannikov@users.noreply.github.com>
+From: "SoarinFerret" <SoarinFerret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Meshcentral agent
-Date: Tue, 03 Jun 2025 08:22:11 +0000
-Message-ID: <167527.c2934092765@nixpkgs.nixlore.dev>
+Date: Tue, 12 Aug 2025 07:28:33 +0000
+Message-ID: <167527.c3178058115@nixpkgs.nixlore.dev>
 In-Reply-To: <167527@nixpkgs.nixlore.dev>
 References: <167527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167527#issuecomment-2934092765
-X-GitHub-Login: artur-sannikov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167527#issuecomment-3178058115
+X-GitHub-Login: SoarinFerret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If I just use `nix-init`, I get his file
-```nix
+Here is the module I built for myself - this does not build the remote desktop functionality since I am on wayland, and I primarily use this on servers. I may look into getting this packaged in nixpkgs, but there are a few limitations:
+
+* have to disable hardening otherwise we get buffer overflow error during runtime
+* have to copy binary out of nix cache since the db *has* to run in same directory as executable (not the working directory, unfortunately)
+
+Hopefully someone with more time can look at this more and can overcome some of the issues.
+
+```
+{ config, pkgs, lib, fetchFromGitHub, types, systemd, ... }:
+
+with lib;
+
+let
+
+    cfg = config.services.meshcentral-agent;
+
+    agent = pkgs.stdenv.mkDerivation {
+      pname = "meshagent";
+      version = "2025-03-19";
+      hardeningDisable = [ "fortify" "pie" "relro" ]; # Disable hardening for due to buffer overflow issues
+
+      src = pkgs.fetchFromGitHub {
+        owner = "Ylianst";
+        repo = "MeshAgent";
+        rev = "add1d7fef3b341a3474fbce86cdab54ddcde2af9"; # or a release tag like "v0.9.99"
+        sha256 = "sha256-eqtGH4R5FnT8bSrzmNKS47+0D+dx123njO3Wj1wus9g=";
+      };
+
+      nativeBuildInputs = [ pkgs.gnumake ];
+      buildInputs = [
+        pkgs.openssl
+        pkgs.zlib
+        pkgs.libunwind
+      ];
+
+      buildPhase = ''
+        make -f makefile linux ARCHID=6 KVM=0 -j8
+      '';
+
+      installPhase = ''
+        mkdir -p $out/bin
+        cp meshagent_x86-64 $out/bin/meshagent
+      '';
+    };
+
+    # create meshagent.msh file using the provided configuration
+    meshagentConfig = pkgs.writeText "meshagent.msh"
+        ''
+        MeshName=${cfg.meshName}
+        MeshType=2
+        MeshID=${cfg.meshId}
+        ServerID=${cfg.serverId}
+        MeshServer=${cfg.meshServer}
+        InstallFlags=2
+        webSocketMaskOverride=0
+        disableUpdate=1
+        noUpdateCoreModule=1
+        '';
+
+    setupScript = pkgs.writeShellScript "meshagent-setup" ''
+        #!/usr/bin/env bash
+        mkdir -p /var/lib/meshagent
+        cp ${agent}/bin/meshagent /var/lib/meshagent/meshagent
+        cp ${meshagentConfig} /var/lib/meshagent/meshagent.msh
+        '';
+in
 {
-  lib,
-  stdenv,
-  fetchFromGitHub,
-}:
 
-stdenv.mkDerivation rec {
-  pname = "mesh-agent";
-  version = "1.1.0";
-
-  src = fetchFromGitHub {
-    owner = "Ylianst";
-    repo = "MeshAgent";
-    rev = "MeshCentral_v${version}";
-    hash = "sha256-mppTMYUT+aSj2j4NNAiyimO8hEozHEIrmqNKaucnn6U=";
+  options = {
+    services.meshcentral-agent = {
+      enable = mkEnableOption "MeshCentral Agent";
+      meshName = mkOption {
+        type = lib.types.str;
+        example = "Servers";
+        description = "The name of the MeshCentral Mesh / group to be stored in.";
+      };
+      meshId = mkOption {
+        type = lib.types.str;
+        example = "0xAAAAAAAAAAAAAAAAAABBBBBBBBBBBBCCCCCCCCCC";
+        description = "The Mesh ID for the MeshCentral server.";
+      };
+      serverId = mkOption {
+        type = lib.types.str;
+        example = "AAAAAAAAAAAAABBBBBBBBBBBBCCCCCCCCCCC";
+        description = "The Server ID for the MeshCentral server.";
+      };
+      meshServer = mkOption {
+        type = lib.types.str;
+        example = "wss://mesh.example.com:443/agent.ashx";
+        description = "The WebSocket server URL for the MeshCentral agent.";
+      };
+    };
   };
 
-  meta = {
-    description = "MeshAgent used along with MeshCentral to remotely manage computers. Many variations of the background management agent are included as binaries in the MeshCentral project";
-    homepage = "https://github.com/Ylianst/MeshAgent";
-    license = lib.licenses.unfree; # FIXME: nix-init did not find a license
-    maintainers = with lib.maintainers; [ ];
-    mainProgram = "mesh-agent";
-    platforms = lib.platforms.all;
+  config = mkIf cfg.enable {
+    systemd.services.meshcentral-agent = {
+      description = "MeshCentral Agent";
+      after = [ "network.target" ];
+      serviceConfig = {
+        ExecStartPre = "${pkgs.bash}/bin/bash ${setupScript}";
+          ExecStart = "${pkgs.bash}/bin/bash -lc '/var/lib/meshagent/meshagent run'";
+          Restart = "on-failure";
+          RestartSec = "5s";
+          User = "root";
+          StandardOutput = "journal";
+          StandardError = "journal";
+      };
+      wantedBy = [ "multi-user.target" ];
+    };
+    # Ensure the agent binary is available
+    environment.systemPackages = [ agent ];
   };
+
 }
-```
-Then I build it:
-```
-nix-build -E 'with import <nixpkgs> {}; callPackage ./default.nix {}'
-```
-The relevant errors:
-```
-
-meshcore/agentcore.c:2023:71: error: 'MESH_AGENTID' undeclared (first use in this function); did you mean 'MESH_AGENT_PTR'?
- 2023 |                 ILibDuktape_CreateReadonlyProperty_int(ctx, "ARCHID", MESH_AGENTID);
-      |                                                                       ^~~~~~~~~~~~
-./microscript/ILibDuktape_Helpers.h:215:92: note: in definition of macro 'ILibDuktape_CreateReadonlyProperty_int'
-  215 | #define ILibDuktape_CreateReadonlyProperty_int(ctx, propName, propValue) duk_push_int(ctx, propValue);ILibDuktape_CreateReadonlyProperty_SetEnumerable(ctx, propName, 1)
-      |                                                                                            ^~~~~~~~~
-meshcore/agentcore.c:2023:71: note: each undeclared identifier is reported only once for each function it appears in
- 2023 |                 ILibDuktape_CreateReadonlyProperty_int(ctx, "ARCHID", MESH_AGENTID);
-      |                                                                       ^~~~~~~~~~~~
-./microscript/ILibDuktape_Helpers.h:215:92: note: in definition of macro 'ILibDuktape_CreateReadonlyProperty_int'
-  215 | #define ILibDuktape_CreateReadonlyProperty_int(ctx, propName, propValue) duk_push_int(ctx, propValue);ILibDuktape_CreateReadonlyProperty_SetEnumerable(ctx, propName, 1)
-      |                                                                                            ^~~~~~~~~
-In file included from ./microstack/ILibParsers.h:81,
-                 from meshcore/agentcore.h:32,
-                 from meshcore/agentcore.c:27:
-meshcore/agentcore.c: In function 'MeshServer_SendAgentInfo':
-meshcore/agentcore.c:2662:31: error: 'MESH_AGENTID' undeclared (first use in this function); did you mean 'MESH_AGENT_PTR'?
- 2662 |         info->agentId = htonl(MESH_AGENTID);
-      |                               ^~~~~~~~~~~~
-meshcore/agentcore.c: In function 'MeshAgent_Create':
-meshcore/agentcore.c:4488:45: error: 'MESH_AGENTID' undeclared (first use in this function); did you mean 'MESH_AGENT_PTR'?
- 4488 |         retVal->agentID = (AgentIdentifiers)MESH_AGENTID;
-      |                                             ^~~~~~~~~~~~
-      |                                             MESH_AGENT_PTR
-make: *** [<builtin>: meshcore/agentcore.o] Error 1
-error: builder for '/nix/store/nr80vg49wqcyr35c2ld3d5jl4fdijzn3-mesh-agent-1.1.0.drv' failed with exit code 2;
-       last 25 log lines:
-       > meshcore/agentcore.c:2023:71: error: 'MESH_AGENTID' undeclared (first use in this function); did you mean 'MESH_AGENT_PTR'?
-       >  2023 |                 ILibDuktape_CreateReadonlyProperty_int(ctx, "ARCHID", MESH_AGENTID);
-       >       |                                                                       ^~~~~~~~~~~~
-       > ./microscript/ILibDuktape_Helpers.h:215:92: note: in definition of macro 'ILibDuktape_CreateReadonlyProperty_int'
-       >   215 | #define ILibDuktape_CreateReadonlyProperty_int(ctx, propName, propValue) duk_push_int(ctx, propValue);ILibDuktape_CreateReadonlyProperty_SetEnumerable(ctx, propName, 1)
-       >       |                                                                                            ^~~~~~~~~
-       > meshcore/agentcore.c:2023:71: note: each undeclared identifier is reported only once for each function it appears in
-       >  2023 |                 ILibDuktape_CreateReadonlyProperty_int(ctx, "ARCHID", MESH_AGENTID);
-       >       |                                                                       ^~~~~~~~~~~~
-       > ./microscript/ILibDuktape_Helpers.h:215:92: note: in definition of macro 'ILibDuktape_CreateReadonlyProperty_int'
-       >   215 | #define ILibDuktape_CreateReadonlyProperty_int(ctx, propName, propValue) duk_push_int(ctx, propValue);ILibDuktape_CreateReadonlyProperty_SetEnumerable(ctx, propName, 1)
-       >       |                                                                                            ^~~~~~~~~
-       > In file included from ./microstack/ILibParsers.h:81,
-       >                  from meshcore/agentcore.h:32,
-       >                  from meshcore/agentcore.c:27:
-       > meshcore/agentcore.c: In function 'MeshServer_SendAgentInfo':
-       > meshcore/agentcore.c:2662:31: error: 'MESH_AGENTID' undeclared (first use in this function); did you mean 'MESH_AGENT_PTR'?
-       >  2662 |         info->agentId = htonl(MESH_AGENTID);
-       >       |                               ^~~~~~~~~~~~
-       > meshcore/agentcore.c: In function 'MeshAgent_Create':
-       > meshcore/agentcore.c:4488:45: error: 'MESH_AGENTID' undeclared (first use in this function); did you mean 'MESH_AGENT_PTR'?
-       >  4488 |         retVal->agentID = (AgentIdentifiers)MESH_AGENTID;
-       >       |                                             ^~~~~~~~~~~~
-       >       |                                             MESH_AGENT_PTR
-       > make: *** [<builtin>: meshcore/agentcore.o] Error 1
-       For full logs, run:
-         nix log /nix/store/nr80vg49wqcyr35c2ld3d5jl4fdijzn3-mesh-agent-1.1.0.drv
 ```
