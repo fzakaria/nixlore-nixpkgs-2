@@ -1,15 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mold: wrap so it can find system libraries
-Date: Tue, 15 Jul 2025 22:36:00 +0000
-Message-ID: <257158.c3075957016@nixpkgs.nixlore.dev>
-In-Reply-To: <257158@nixpkgs.nixlore.dev>
-References: <257158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ubootBananaPim2Zero: init at 2023.07.02
+Date: Wed, 13 Aug 2025 11:10:49 +0000
+Message-ID: <257388.merged.1755083449@nixpkgs.nixlore.dev>
+In-Reply-To: <257388@nixpkgs.nixlore.dev>
+References: <257388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257158#issuecomment-3075957016
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257388
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For reference, I highlighted why `mold-wrapped` is better in many cases than `stdenvAdapters.useMoldLinker` [here](https://github.com/NixOS/nixpkgs/issues/215260#issuecomment-3067161637).
+Merged into master as a0289c3231a2761678cbb4fc531ade3c06bdce90.
