@@ -1,15 +1,15 @@
-From: "DoomHammer" <DoomHammer@users.noreply.github.com>
+From: "socksy" <socksy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Picamera2
-Date: Tue, 12 Aug 2025 19:49:52 +0000
-Message-ID: <230426.c3180795532@nixpkgs.nixlore.dev>
-In-Reply-To: <230426@nixpkgs.nixlore.dev>
-References: <230426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] akkoma-frontends-/masto-fe: init at unstable-2023-04-14
+Date: Wed, 13 Aug 2025 09:17:49 +0000
+Message-ID: <230179.closed.1755076669@nixpkgs.nixlore.dev>
+In-Reply-To: <230179@nixpkgs.nixlore.dev>
+References: <230179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230426#issuecomment-3180795532
-X-GitHub-Login: DoomHammer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230179
+X-GitHub-Login: socksy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems to be gone. @Faeranne are there any forks/backups?
+Closed without merging.
