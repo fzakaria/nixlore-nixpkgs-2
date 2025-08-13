@@ -1,15 +1,15 @@
-From: "jtbx" <jtbx@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dlang-dfmt: init at 0.15.2
-Date: Sun, 06 Jul 2025 20:14:28 +0000
-Message-ID: <259614.closed.1751832868@nixpkgs.nixlore.dev>
-In-Reply-To: <259614@nixpkgs.nixlore.dev>
-References: <259614@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: COSMIC Desktop Environment
+Date: Wed, 13 Aug 2025 18:51:13 +0000
+Message-ID: <259641.c3185095815@nixpkgs.nixlore.dev>
+In-Reply-To: <259641@nixpkgs.nixlore.dev>
+References: <259641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259614
-X-GitHub-Login: jtbx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259641#issuecomment-3185095815
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Sorry for the late reply--yes.
