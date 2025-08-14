@@ -1,16 +1,15 @@
-From: "VikSh404" <VikSh404@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `sudo nixos-rebuild edit` doesn't use default editor
-Date: Sun, 22 Jun 2025 07:47:26 +0000
-Message-ID: <232558.c2994013152@nixpkgs.nixlore.dev>
-In-Reply-To: <232558@nixpkgs.nixlore.dev>
-References: <232558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] system/boot/kexec: enable prepare-kexec at startup
+Date: Thu, 14 Aug 2025 08:18:21 +0000
+Message-ID: <232660.c3187436486@nixpkgs.nixlore.dev>
+In-Reply-To: <232660@nixpkgs.nixlore.dev>
+References: <232660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232558#issuecomment-2994013152
-X-GitHub-Login: VikSh404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232660#issuecomment-3187436486
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The same issue. Installed the latest version of the Nixos on a new laptop and my previous config didn't work correctly related to default editor. 
-`sudo nixos-rebuild edit`, `sudo visudo` etc. are using nano.
+I read the above comment as "agreed on rejection", thus closing. If my interpretation is wrong, feel free to re-open.
