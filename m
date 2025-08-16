@@ -1,15 +1,15 @@
-From: "adam248" <adam248@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: LinVst
-Date: Sat, 05 Jul 2025 08:52:31 +0000
-Message-ID: <225533.closed.1751705551@nixpkgs.nixlore.dev>
-In-Reply-To: <225533@nixpkgs.nixlore.dev>
-References: <225533@nixpkgs.nixlore.dev>
+Subject: Re: systemd-based initrd: missing kernel modules for fs with type "auto"
+Date: Sat, 16 Aug 2025 20:05:26 +0000
+Message-ID: <225352.c3193881146@nixpkgs.nixlore.dev>
+In-Reply-To: <225352@nixpkgs.nixlore.dev>
+References: <225352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225533
-X-GitHub-Login: adam248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225352#issuecomment-3193881146
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I don't think there's a bug here at all. With `fsType = "auto"`, we can't know which file systems to enable in initrd to support it. You can manually enable extra file systems with stuff like `boot.initrd.supportedFilesystems = [ "ext4" "btrfs" ];`
