@@ -1,15 +1,15 @@
-From: "esclear" <esclear@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] epson-tm-m30ii: init at 3.0.0.0
-Date: Sun, 03 Aug 2025 19:34:32 +0000
-Message-ID: <241780.closed.1754249672@nixpkgs.nixlore.dev>
-In-Reply-To: <241780@nixpkgs.nixlore.dev>
-References: <241780@nixpkgs.nixlore.dev>
+Subject: Re: Package request: pip-cache
+Date: Sun, 17 Aug 2025 14:16:05 +0000
+Message-ID: <241691.closed.1755440165@nixpkgs.nixlore.dev>
+In-Reply-To: <241691@nixpkgs.nixlore.dev>
+References: <241691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241780
-X-GitHub-Login: esclear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241691
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed as not planned.
