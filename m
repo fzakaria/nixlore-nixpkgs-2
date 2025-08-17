@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Tracking Issue] `__structuredAttrs` TODOs and FIXMEs
-Date: Tue, 15 Jul 2025 20:25:44 +0000
-Message-ID: <205690.c3075439880@nixpkgs.nixlore.dev>
-In-Reply-To: <205690@nixpkgs.nixlore.dev>
-References: <205690@nixpkgs.nixlore.dev>
+Subject: Re: [Package Request] cattr
+Date: Sun, 17 Aug 2025 14:02:11 +0000
+Message-ID: <205852.closed.1755439331@nixpkgs.nixlore.dev>
+In-Reply-To: <205852@nixpkgs.nixlore.dev>
+References: <205852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205690#issuecomment-3075439880
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205852
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Throw this one on the pile: https://github.com/NixOS/nixpkgs/pull/425561
+Closed as not planned.
