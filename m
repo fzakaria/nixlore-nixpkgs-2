@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: BlenderXR
+Subject: Re: Package request: kirby.nvim
 Date: Sun, 17 Aug 2025 14:11:24 +0000
-Message-ID: <237114.closed.1755439884@nixpkgs.nixlore.dev>
-In-Reply-To: <237114@nixpkgs.nixlore.dev>
-References: <237114@nixpkgs.nixlore.dev>
+Message-ID: <237421.closed.1755439884@nixpkgs.nixlore.dev>
+In-Reply-To: <237421@nixpkgs.nixlore.dev>
+References: <237421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237421
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
