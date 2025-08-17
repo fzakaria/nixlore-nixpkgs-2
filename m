@@ -1,15 +1,15 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] profile-sync-daemon: fix sync before sleep
-Date: Fri, 06 Jun 2025 21:40:58 +0000
-Message-ID: <149959.closed.1749246058@nixpkgs.nixlore.dev>
-In-Reply-To: <149959@nixpkgs.nixlore.dev>
-References: <149959@nixpkgs.nixlore.dev>
+Subject: Re: tools-osx
+Date: Sun, 17 Aug 2025 13:57:27 +0000
+Message-ID: <149988.closed.1755439047@nixpkgs.nixlore.dev>
+In-Reply-To: <149988@nixpkgs.nixlore.dev>
+References: <149988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149959
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149988
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed as not planned.
