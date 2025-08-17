@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberry Pi 3B+ does not boot with latest kernel from 21.11
-Date: Thu, 19 Dec 2024 09:06:11 +0000
-Message-ID: <162435.closed.1734599171@nixpkgs.nixlore.dev>
-In-Reply-To: <162435@nixpkgs.nixlore.dev>
-References: <162435@nixpkgs.nixlore.dev>
+Subject: Re: PowerTunnel - censorship circumvention proxy server
+Date: Sun, 17 Aug 2025 13:57:29 +0000
+Message-ID: <162100.closed.1755439049@nixpkgs.nixlore.dev>
+In-Reply-To: <162100@nixpkgs.nixlore.dev>
+References: <162100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162435
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162100
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed as not planned.
