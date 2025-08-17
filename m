@@ -1,15 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_projectM_3.1.12_=E2=86=92_4.0.0?=
-Date: Mon, 10 Mar 2025 21:22:13 +0000
-Message-ID: <233856.closed.1741641733@nixpkgs.nixlore.dev>
-In-Reply-To: <233856@nixpkgs.nixlore.dev>
-References: <233856@nixpkgs.nixlore.dev>
+Subject: Re: Package request: iscan-gt-s600-100 (epkowa Perfect V100 Photo)
+Date: Sun, 17 Aug 2025 14:11:22 +0000
+Message-ID: <234044.closed.1755439882@nixpkgs.nixlore.dev>
+In-Reply-To: <234044@nixpkgs.nixlore.dev>
+References: <234044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233856
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/234044
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed as not planned.
