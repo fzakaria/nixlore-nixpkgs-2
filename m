@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] botan2: refactor
-Date: Sun, 27 Jul 2025 16:39:15 +0000
-Message-ID: <179301.closed.1753634355@nixpkgs.nixlore.dev>
-In-Reply-To: <179301@nixpkgs.nixlore.dev>
-References: <179301@nixpkgs.nixlore.dev>
+Subject: Re: vscode plugin michaelgriscom.leadermode
+Date: Sun, 17 Aug 2025 14:00:06 +0000
+Message-ID: <179252.closed.1755439206@nixpkgs.nixlore.dev>
+In-Reply-To: <179252@nixpkgs.nixlore.dev>
+References: <179252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179301
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179252
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed as not planned.
