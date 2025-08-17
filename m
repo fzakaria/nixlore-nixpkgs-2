@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking issue: remove overuses of `with lib;`
-Date: Mon, 11 Aug 2025 00:40:23 +0000
-Message-ID: <208242.c3173014292@nixpkgs.nixlore.dev>
-In-Reply-To: <208242@nixpkgs.nixlore.dev>
-References: <208242@nixpkgs.nixlore.dev>
+Subject: Re: authpass
+Date: Sun, 17 Aug 2025 14:02:12 +0000
+Message-ID: <208272.closed.1755439332@nixpkgs.nixlore.dev>
+In-Reply-To: <208272@nixpkgs.nixlore.dev>
+References: <208272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208242#issuecomment-3173014292
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208272
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, we're leaving this open.
+Closed as not planned.
