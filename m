@@ -1,19 +1,15 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gow: init at 0-unstable-2025-03-28
-Date: Tue, 24 Jun 2025 13:10:35 +0000
-Message-ID: <238561.r2953774987@nixpkgs.nixlore.dev>
-In-Reply-To: <238561@nixpkgs.nixlore.dev>
-References: <238561@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Folia
+Date: Sun, 17 Aug 2025 14:16:01 +0000
+Message-ID: <238623.closed.1755440161@nixpkgs.nixlore.dev>
+In-Reply-To: <238623@nixpkgs.nixlore.dev>
+References: <238623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238561#pullrequestreview-2953774987
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238623
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Just one unused import, otherwise lgtm.
-
-Reviewed-by: nagy <nagy@users.noreply.github.com>
+Closed as not planned.
