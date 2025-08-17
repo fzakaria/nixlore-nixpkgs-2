@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Wi-Fi bridging solutions
+Subject: Re: Package request: manpages-l10n
 Date: Sun, 17 Aug 2025 14:16:06 +0000
-Message-ID: <241991.closed.1755440166@nixpkgs.nixlore.dev>
-In-Reply-To: <241991@nixpkgs.nixlore.dev>
-References: <241991@nixpkgs.nixlore.dev>
+Message-ID: <242021.closed.1755440166@nixpkgs.nixlore.dev>
+In-Reply-To: <242021@nixpkgs.nixlore.dev>
+References: <242021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242021
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
