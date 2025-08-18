@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging requests: TaskLite
-Date: Mon, 18 Aug 2025 12:19:39 +0000
-Message-ID: <162211.c3196453009@nixpkgs.nixlore.dev>
-In-Reply-To: <162211@nixpkgs.nixlore.dev>
-References: <162211@nixpkgs.nixlore.dev>
+Subject: Re: PowerTunnel - censorship circumvention proxy server
+Date: Mon, 18 Aug 2025 12:19:41 +0000
+Message-ID: <162100.c3196453479@nixpkgs.nixlore.dev>
+In-Reply-To: <162100@nixpkgs.nixlore.dev>
+References: <162100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162211#issuecomment-3196453009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162100#issuecomment-3196453479
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
