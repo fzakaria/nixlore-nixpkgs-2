@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: perl-reply
-Date: Mon, 18 Aug 2025 11:34:06 +0000
-Message-ID: <223851.c3196279660@nixpkgs.nixlore.dev>
-In-Reply-To: <223851@nixpkgs.nixlore.dev>
-References: <223851@nixpkgs.nixlore.dev>
+Subject: Re: Package request: electronim
+Date: Mon, 18 Aug 2025 11:34:08 +0000
+Message-ID: <223811.c3196279737@nixpkgs.nixlore.dev>
+In-Reply-To: <223811@nixpkgs.nixlore.dev>
+References: <223811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223851#issuecomment-3196279660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223811#issuecomment-3196279737
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
