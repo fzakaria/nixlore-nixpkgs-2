@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Mediator
-Date: Mon, 18 Aug 2025 11:32:14 +0000
-Message-ID: <246051.c3196273639@nixpkgs.nixlore.dev>
-In-Reply-To: <246051@nixpkgs.nixlore.dev>
-References: <246051@nixpkgs.nixlore.dev>
+Subject: Re: Package request: ProfanityFE
+Date: Mon, 18 Aug 2025 11:32:15 +0000
+Message-ID: <246006.c3196273715@nixpkgs.nixlore.dev>
+In-Reply-To: <246006@nixpkgs.nixlore.dev>
+References: <246006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246051#issuecomment-3196273639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246006#issuecomment-3196273715
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
