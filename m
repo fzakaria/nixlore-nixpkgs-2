@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: TerosHDL
-Date: Mon, 18 Aug 2025 11:35:50 +0000
-Message-ID: <198349.c3196284890@nixpkgs.nixlore.dev>
-In-Reply-To: <198349@nixpkgs.nixlore.dev>
-References: <198349@nixpkgs.nixlore.dev>
+Subject: Re: wclip: a clipboard manager for wayland inspired by xclip
+Date: Mon, 18 Aug 2025 11:35:52 +0000
+Message-ID: <198300.c3196284990@nixpkgs.nixlore.dev>
+In-Reply-To: <198300@nixpkgs.nixlore.dev>
+References: <198300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198349#issuecomment-3196284890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198300#issuecomment-3196284990
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
