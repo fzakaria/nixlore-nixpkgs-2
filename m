@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: iKVM: A .Net Java Runtime
-Date: Mon, 18 Aug 2025 11:34:35 +0000
-Message-ID: <216362.c3196281061@nixpkgs.nixlore.dev>
-In-Reply-To: <216362@nixpkgs.nixlore.dev>
-References: <216362@nixpkgs.nixlore.dev>
+Subject: Re: Package request: fawkes
+Date: Mon, 18 Aug 2025 11:34:37 +0000
+Message-ID: <216069.c3196281179@nixpkgs.nixlore.dev>
+In-Reply-To: <216069@nixpkgs.nixlore.dev>
+References: <216069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216362#issuecomment-3196281061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216069#issuecomment-3196281179
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
