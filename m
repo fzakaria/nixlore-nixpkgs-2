@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: srb2dl
-Date: Mon, 18 Aug 2025 11:32:02 +0000
-Message-ID: <249335.c3196273048@nixpkgs.nixlore.dev>
-In-Reply-To: <249335@nixpkgs.nixlore.dev>
-References: <249335@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Valet Linux
+Date: Mon, 18 Aug 2025 11:32:03 +0000
+Message-ID: <249100.c3196273134@nixpkgs.nixlore.dev>
+In-Reply-To: <249100@nixpkgs.nixlore.dev>
+References: <249100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249335#issuecomment-3196273048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249100#issuecomment-3196273134
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
