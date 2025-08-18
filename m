@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Duplicacy Web Edition
-Date: Mon, 18 Aug 2025 11:32:58 +0000
-Message-ID: <239435.c3196275824@nixpkgs.nixlore.dev>
-In-Reply-To: <239435@nixpkgs.nixlore.dev>
-References: <239435@nixpkgs.nixlore.dev>
+Subject: Re: Package request: bluecherry
+Date: Mon, 18 Aug 2025 11:32:59 +0000
+Message-ID: <239299.c3196275901@nixpkgs.nixlore.dev>
+In-Reply-To: <239299@nixpkgs.nixlore.dev>
+References: <239299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239435#issuecomment-3196275824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239299#issuecomment-3196275901
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
