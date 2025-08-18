@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add Maitreya
-Date: Mon, 18 Aug 2025 11:35:05 +0000
-Message-ID: <212084.c3196282565@nixpkgs.nixlore.dev>
-In-Reply-To: <212084@nixpkgs.nixlore.dev>
-References: <212084@nixpkgs.nixlore.dev>
+Subject: Re: Add Mapollage
+Date: Mon, 18 Aug 2025 11:35:07 +0000
+Message-ID: <212074.c3196282641@nixpkgs.nixlore.dev>
+In-Reply-To: <212074@nixpkgs.nixlore.dev>
+References: <212074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212084#issuecomment-3196282565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212074#issuecomment-3196282641
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
