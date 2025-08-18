@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: add exifcleaner by szTheory
-Date: Mon, 18 Aug 2025 11:34:53 +0000
-Message-ID: <213491.c3196281996@nixpkgs.nixlore.dev>
-In-Reply-To: <213491@nixpkgs.nixlore.dev>
-References: <213491@nixpkgs.nixlore.dev>
+Subject: Re: Add Rhythmbox-Random-Album-Player
+Date: Mon, 18 Aug 2025 11:34:54 +0000
+Message-ID: <213459.c3196282064@nixpkgs.nixlore.dev>
+In-Reply-To: <213459@nixpkgs.nixlore.dev>
+References: <213459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213491#issuecomment-3196281996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213459#issuecomment-3196282064
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
