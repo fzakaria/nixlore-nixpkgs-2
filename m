@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: pros-cli
-Date: Mon, 18 Aug 2025 11:33:28 +0000
-Message-ID: <232747.c3196277751@nixpkgs.nixlore.dev>
-In-Reply-To: <232747@nixpkgs.nixlore.dev>
-References: <232747@nixpkgs.nixlore.dev>
+Subject: Re: Package request: lab3d-sdl
+Date: Mon, 18 Aug 2025 11:33:30 +0000
+Message-ID: <232639.c3196277822@nixpkgs.nixlore.dev>
+In-Reply-To: <232639@nixpkgs.nixlore.dev>
+References: <232639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232747#issuecomment-3196277751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232639#issuecomment-3196277822
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
