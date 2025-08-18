@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: rl_custom_isearch
-Date: Mon, 18 Aug 2025 11:32:29 +0000
-Message-ID: <243893.c3196274351@nixpkgs.nixlore.dev>
-In-Reply-To: <243893@nixpkgs.nixlore.dev>
-References: <243893@nixpkgs.nixlore.dev>
+Subject: Re: Package request: visurf
+Date: Mon, 18 Aug 2025 11:32:31 +0000
+Message-ID: <243711.c3196274426@nixpkgs.nixlore.dev>
+In-Reply-To: <243711@nixpkgs.nixlore.dev>
+References: <243711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243893#issuecomment-3196274351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243711#issuecomment-3196274426
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
