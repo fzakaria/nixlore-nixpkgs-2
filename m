@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SMhasher - non-cryptographic hash functions test suite
-Date: Mon, 18 Aug 2025 11:34:23 +0000
-Message-ID: <218000.c3196280435@nixpkgs.nixlore.dev>
-In-Reply-To: <218000@nixpkgs.nixlore.dev>
-References: <218000@nixpkgs.nixlore.dev>
+Subject: Re: Please add WeekToDo organizer. It is a jewel.
+Date: Mon, 18 Aug 2025 11:34:25 +0000
+Message-ID: <217901.c3196280509@nixpkgs.nixlore.dev>
+In-Reply-To: <217901@nixpkgs.nixlore.dev>
+References: <217901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218000#issuecomment-3196280435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217901#issuecomment-3196280509
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
