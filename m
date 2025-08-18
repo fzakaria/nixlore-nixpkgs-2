@@ -1,30 +1,19 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd initrd decryption prompt times out after 90 seconds
-Date: Sun, 17 Aug 2025 22:52:27 +0000
-Message-ID: <250003.c3194704372@nixpkgs.nixlore.dev>
-In-Reply-To: <250003@nixpkgs.nixlore.dev>
-References: <250003@nixpkgs.nixlore.dev>
+Subject: Re: Package request: sourcery-analytics
+Date: Mon, 18 Aug 2025 11:31:55 +0000
+Message-ID: <250005.c3196272743@nixpkgs.nixlore.dev>
+In-Reply-To: <250005@nixpkgs.nixlore.dev>
+References: <250005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250003#issuecomment-3194704372
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250005#issuecomment-3196272743
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jbiel ZFS is different, it has its own timeout for importing the pool. Unfortunately I don't think we have a way to configure that timeout right now. You can fix it by setting:
+Thanks for opening this package request. Unfortunately, in order to mitigate the unsustainable growth of unmaintained packages, Nixpkgs is no longer using package requests to coordinate new package additions.
 
-```
-boot.initrd.systemd.services.zfs-import-rpool = {
-  after = [ "cryptsetup.target" ];
-  wants = [ "cryptsetup.target" ];
-};
-```
+This change has the benefit of decreasing future maintainer burden on the long term, and was implemented after several contributors reached a consensus. You can read more about this on Pull Request [391926](https://www.github.com/NixOS/nixpkgs/issues/391926) and Issue [425040](https://www.github.com/NixOS/nixpkgs/issues/425040).
 
-The solution using `boot.initrd.systemd.settings.Manager.DefaultDeviceTimeoutSec` wouldn't help in the ZFS case, because ZFS is not using the systemd device timeout; like I said it has its own separate timeout. But for the sake of completeness, the `settings` option style is new in unstable; on 25.05 it would be:
-
-```
-boot.initrd.systemd.extraConfig = ''
-  DefaultDeviceTmeoutSec=infinity
-'';
-```
+That said, **we encourage you to [contribute](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package) this package as a Pull Request yourself** - should you need any help during packaging, feel free to reach out on [Matrix](https://matrix.to/#/#dev:nixos.org) or [Discourse](https://discourse.nixos.org/c/dev/14). You are also welcome to open custom _Tracking_ issues if you would like the assistance of other volunteers in packaging a software ecosystem.
