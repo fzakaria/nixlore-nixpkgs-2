@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: mate-window-applets
-Date: Mon, 18 Aug 2025 11:34:32 +0000
-Message-ID: <216521.c3196280829@nixpkgs.nixlore.dev>
-In-Reply-To: <216521@nixpkgs.nixlore.dev>
-References: <216521@nixpkgs.nixlore.dev>
+Subject: Re: Package request: mate-dock-applet
+Date: Mon, 18 Aug 2025 11:34:33 +0000
+Message-ID: <216519.c3196280919@nixpkgs.nixlore.dev>
+In-Reply-To: <216519@nixpkgs.nixlore.dev>
+References: <216519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216521#issuecomment-3196280829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216519#issuecomment-3196280919
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
