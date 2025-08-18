@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add rhythmbox-plugins-open-containing-folder
-Date: Mon, 18 Aug 2025 11:34:58 +0000
-Message-ID: <213456.c3196282242@nixpkgs.nixlore.dev>
-In-Reply-To: <213456@nixpkgs.nixlore.dev>
-References: <213456@nixpkgs.nixlore.dev>
+Subject: Re: Bobarr
+Date: Mon, 18 Aug 2025 11:35:00 +0000
+Message-ID: <213253.c3196282334@nixpkgs.nixlore.dev>
+In-Reply-To: <213253@nixpkgs.nixlore.dev>
+References: <213253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213456#issuecomment-3196282242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213253#issuecomment-3196282334
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
