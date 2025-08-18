@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add Carnet
-Date: Mon, 18 Aug 2025 11:35:03 +0000
-Message-ID: <212155.c3196282491@nixpkgs.nixlore.dev>
-In-Reply-To: <212155@nixpkgs.nixlore.dev>
-References: <212155@nixpkgs.nixlore.dev>
+Subject: Re: Add Maitreya
+Date: Mon, 18 Aug 2025 11:35:05 +0000
+Message-ID: <212084.c3196282565@nixpkgs.nixlore.dev>
+In-Reply-To: <212084@nixpkgs.nixlore.dev>
+References: <212084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212155#issuecomment-3196282491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212084#issuecomment-3196282565
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
