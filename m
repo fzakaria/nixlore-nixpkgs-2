@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: spyder-terminal
-Date: Mon, 18 Aug 2025 11:34:40 +0000
-Message-ID: <214111.c3196281398@nixpkgs.nixlore.dev>
-In-Reply-To: <214111@nixpkgs.nixlore.dev>
-References: <214111@nixpkgs.nixlore.dev>
+Subject: Re: spyder-unittest
+Date: Mon, 18 Aug 2025 11:34:43 +0000
+Message-ID: <214100.c3196281515@nixpkgs.nixlore.dev>
+In-Reply-To: <214100@nixpkgs.nixlore.dev>
+References: <214100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214111#issuecomment-3196281398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214100#issuecomment-3196281515
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
