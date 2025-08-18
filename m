@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Module Request - FauxPilot
-Date: Mon, 18 Aug 2025 11:36:15 +0000
-Message-ID: <188999.c3196286203@nixpkgs.nixlore.dev>
-In-Reply-To: <188999@nixpkgs.nixlore.dev>
-References: <188999@nixpkgs.nixlore.dev>
+Subject: Re: Dozer
+Date: Mon, 18 Aug 2025 11:36:17 +0000
+Message-ID: <188879.c3196286295@nixpkgs.nixlore.dev>
+In-Reply-To: <188879@nixpkgs.nixlore.dev>
+References: <188879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188999#issuecomment-3196286203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188879#issuecomment-3196286295
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
