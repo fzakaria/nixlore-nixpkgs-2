@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python-for-android
-Date: Mon, 18 Aug 2025 11:35:21 +0000
-Message-ID: <208989.c3196283296@nixpkgs.nixlore.dev>
-In-Reply-To: <208989@nixpkgs.nixlore.dev>
-References: <208989@nixpkgs.nixlore.dev>
+Subject: Re: Ingnomia
+Date: Mon, 18 Aug 2025 11:35:22 +0000
+Message-ID: <208760.c3196283398@nixpkgs.nixlore.dev>
+In-Reply-To: <208760@nixpkgs.nixlore.dev>
+References: <208760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208989#issuecomment-3196283296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208760#issuecomment-3196283398
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
