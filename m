@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Photonix
-Date: Mon, 18 Aug 2025 11:35:15 +0000
-Message-ID: <210286.c3196283017@nixpkgs.nixlore.dev>
-In-Reply-To: <210286@nixpkgs.nixlore.dev>
-References: <210286@nixpkgs.nixlore.dev>
+Subject: Re: SuperNote Tool
+Date: Mon, 18 Aug 2025 11:35:17 +0000
+Message-ID: <210229.c3196283104@nixpkgs.nixlore.dev>
+In-Reply-To: <210229@nixpkgs.nixlore.dev>
+References: <210229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210286#issuecomment-3196283017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210229#issuecomment-3196283104
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
