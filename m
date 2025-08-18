@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: pystencils
-Date: Mon, 18 Aug 2025 11:33:23 +0000
-Message-ID: <233168.c3196277485@nixpkgs.nixlore.dev>
-In-Reply-To: <233168@nixpkgs.nixlore.dev>
-References: <233168@nixpkgs.nixlore.dev>
+Subject: Re: Package request: lbmpy
+Date: Mon, 18 Aug 2025 11:33:25 +0000
+Message-ID: <233164.c3196277581@nixpkgs.nixlore.dev>
+In-Reply-To: <233164@nixpkgs.nixlore.dev>
+References: <233164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233168#issuecomment-3196277485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233164#issuecomment-3196277581
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
