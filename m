@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: eidlv-pintool
-Date: Mon, 18 Aug 2025 12:19:13 +0000
-Message-ID: <181519.c3196451327@nixpkgs.nixlore.dev>
-In-Reply-To: <181519@nixpkgs.nixlore.dev>
-References: <181519@nixpkgs.nixlore.dev>
+Subject: Re: netstat-nat
+Date: Mon, 18 Aug 2025 12:19:15 +0000
+Message-ID: <181462.c3196451541@nixpkgs.nixlore.dev>
+In-Reply-To: <181462@nixpkgs.nixlore.dev>
+References: <181462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181519#issuecomment-3196451327
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181462#issuecomment-3196451541
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
