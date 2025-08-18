@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: ProfanityFE
-Date: Mon, 18 Aug 2025 11:32:15 +0000
-Message-ID: <246006.c3196273715@nixpkgs.nixlore.dev>
-In-Reply-To: <246006@nixpkgs.nixlore.dev>
-References: <246006@nixpkgs.nixlore.dev>
+Subject: Re: Package request: vim-vyper
+Date: Mon, 18 Aug 2025 11:32:17 +0000
+Message-ID: <245832.c3196273791@nixpkgs.nixlore.dev>
+In-Reply-To: <245832@nixpkgs.nixlore.dev>
+References: <245832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246006#issuecomment-3196273715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245832#issuecomment-3196273791
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
