@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add Mapollage
-Date: Mon, 18 Aug 2025 11:35:07 +0000
-Message-ID: <212074.c3196282641@nixpkgs.nixlore.dev>
-In-Reply-To: <212074@nixpkgs.nixlore.dev>
-References: <212074@nixpkgs.nixlore.dev>
+Subject: Re: Add anylogic-ple
+Date: Mon, 18 Aug 2025 11:35:08 +0000
+Message-ID: <212060.c3196282727@nixpkgs.nixlore.dev>
+In-Reply-To: <212060@nixpkgs.nixlore.dev>
+References: <212060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212074#issuecomment-3196282641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212060#issuecomment-3196282727
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
