@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Garden
-Date: Mon, 18 Aug 2025 11:35:36 +0000
-Message-ID: <202326.c3196284108@nixpkgs.nixlore.dev>
-In-Reply-To: <202326@nixpkgs.nixlore.dev>
-References: <202326@nixpkgs.nixlore.dev>
+Subject: Re: Epicyon
+Date: Mon, 18 Aug 2025 11:35:38 +0000
+Message-ID: <202149.c3196284205@nixpkgs.nixlore.dev>
+In-Reply-To: <202149@nixpkgs.nixlore.dev>
+References: <202149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202326#issuecomment-3196284108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202149#issuecomment-3196284205
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
