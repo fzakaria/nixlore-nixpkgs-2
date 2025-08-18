@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add rhythmbox-tray-icon
-Date: Mon, 18 Aug 2025 11:34:56 +0000
-Message-ID: <213457.c3196282158@nixpkgs.nixlore.dev>
-In-Reply-To: <213457@nixpkgs.nixlore.dev>
-References: <213457@nixpkgs.nixlore.dev>
+Subject: Re: Add rhythmbox-plugins-open-containing-folder
+Date: Mon, 18 Aug 2025 11:34:58 +0000
+Message-ID: <213456.c3196282242@nixpkgs.nixlore.dev>
+In-Reply-To: <213456@nixpkgs.nixlore.dev>
+References: <213456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213457#issuecomment-3196282158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213456#issuecomment-3196282242
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
