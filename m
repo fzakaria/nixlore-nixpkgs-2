@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package Request: XOD
-Date: Mon, 18 Aug 2025 11:36:19 +0000
-Message-ID: <188353.c3196286380@nixpkgs.nixlore.dev>
-In-Reply-To: <188353@nixpkgs.nixlore.dev>
-References: <188353@nixpkgs.nixlore.dev>
+Subject: Re: Package `asTounding`
+Date: Mon, 18 Aug 2025 11:36:21 +0000
+Message-ID: <188315.c3196286486@nixpkgs.nixlore.dev>
+In-Reply-To: <188315@nixpkgs.nixlore.dev>
+References: <188315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188353#issuecomment-3196286380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188315#issuecomment-3196286486
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
