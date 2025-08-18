@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: blazegraph
-Date: Mon, 18 Aug 2025 11:33:56 +0000
-Message-ID: <224888.c3196279112@nixpkgs.nixlore.dev>
-In-Reply-To: <224888@nixpkgs.nixlore.dev>
-References: <224888@nixpkgs.nixlore.dev>
+Subject: Re: Package request: abrowser
+Date: Mon, 18 Aug 2025 11:33:57 +0000
+Message-ID: <224849.c3196279209@nixpkgs.nixlore.dev>
+In-Reply-To: <224849@nixpkgs.nixlore.dev>
+References: <224849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224888#issuecomment-3196279112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224849#issuecomment-3196279209
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
