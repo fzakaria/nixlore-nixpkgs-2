@@ -1,19 +1,29 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "hustlerone" <hustlerone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: BOOKXNOTE PRO
-Date: Mon, 18 Aug 2025 11:31:58 +0000
-Message-ID: <249882.c3196272883@nixpkgs.nixlore.dev>
-In-Reply-To: <249882@nixpkgs.nixlore.dev>
-References: <249882@nixpkgs.nixlore.dev>
+Subject: Re: systemd initrd decryption prompt times out after 90 seconds
+Date: Mon, 18 Aug 2025 20:07:06 +0000
+Message-ID: <250003.c3198258950@nixpkgs.nixlore.dev>
+In-Reply-To: <250003@nixpkgs.nixlore.dev>
+References: <250003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249882#issuecomment-3196272883
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250003#issuecomment-3198258950
+X-GitHub-Login: hustlerone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for opening this package request. Unfortunately, in order to mitigate the unsustainable growth of unmaintained packages, Nixpkgs is no longer using package requests to coordinate new package additions.
+> > `fileSystems."/".options = [ "x-systemd.device-timeout=infinity"];`
+> 
+> Unfortunately this does not work for me on NixOS 25.05. I still get a timeout and panic (`You are in emergency mode ... Press enter to continue`) if the LUKS passphrase for the root is not unlocked within ~90 seconds. My rootfs is RAID 1 via ZFS on LUKS volumes, and I'm using `systemd-boot` for the ability to unlock LUKS via SSH.
 
-This change has the benefit of decreasing future maintainer burden on the long term, and was implemented after several contributors reached a consensus. You can read more about this on Pull Request [391926](https://www.github.com/NixOS/nixpkgs/issues/391926) and Issue [425040](https://www.github.com/NixOS/nixpkgs/issues/425040).
+> ```
+>        error: The option `boot.initrd.systemd.settings' does not exist. Definition values:
+>        - In `/etc/nixos/configuration.nix':
+>            {
+>              Manager = {
+>                DefaultDeviceTimeoutSec = "infinity";
+>              };
+>            }
+> ```
 
-That said, **we encourage you to [contribute](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package) this package as a Pull Request yourself** - should you need any help during packaging, feel free to reach out on [Matrix](https://matrix.to/#/#dev:nixos.org) or [Discourse](https://discourse.nixos.org/c/dev/14). You are also welcome to open custom _Tracking_ issues if you would like the assistance of other volunteers in packaging a software ecosystem.
+Sorry, this is for unstable. In 25.11 you can't do `boot.initrd.systemd.extraConfig` anymore. Use said deprecated attrset on 25.05
