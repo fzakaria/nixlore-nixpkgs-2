@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Kairos
-Date: Mon, 18 Aug 2025 11:32:20 +0000
-Message-ID: <245308.c3196273952@nixpkgs.nixlore.dev>
-In-Reply-To: <245308@nixpkgs.nixlore.dev>
-References: <245308@nixpkgs.nixlore.dev>
+Subject: Re: Package request: DiskerNet
+Date: Mon, 18 Aug 2025 11:32:22 +0000
+Message-ID: <245206.c3196274018@nixpkgs.nixlore.dev>
+In-Reply-To: <245206@nixpkgs.nixlore.dev>
+References: <245206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245308#issuecomment-3196273952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245206#issuecomment-3196274018
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
