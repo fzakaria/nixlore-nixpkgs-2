@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: redex
-Date: Mon, 18 Aug 2025 11:35:40 +0000
-Message-ID: <201325.c3196284303@nixpkgs.nixlore.dev>
-In-Reply-To: <201325@nixpkgs.nixlore.dev>
-References: <201325@nixpkgs.nixlore.dev>
+Subject: Re: Slick-edit
+Date: Mon, 18 Aug 2025 11:35:42 +0000
+Message-ID: <201251.c3196284373@nixpkgs.nixlore.dev>
+In-Reply-To: <201251@nixpkgs.nixlore.dev>
+References: <201251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201325#issuecomment-3196284303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201251#issuecomment-3196284373
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
