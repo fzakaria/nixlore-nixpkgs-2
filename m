@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Xplico
-Date: Mon, 18 Aug 2025 11:35:45 +0000
-Message-ID: <199876.c3196284541@nixpkgs.nixlore.dev>
-In-Reply-To: <199876@nixpkgs.nixlore.dev>
-References: <199876@nixpkgs.nixlore.dev>
+Subject: Re: Grand Perspective
+Date: Mon, 18 Aug 2025 11:35:47 +0000
+Message-ID: <199728.c3196284688@nixpkgs.nixlore.dev>
+In-Reply-To: <199728@nixpkgs.nixlore.dev>
+References: <199728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199876#issuecomment-3196284541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199728#issuecomment-3196284688
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
