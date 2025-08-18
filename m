@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hashrat - run multiple hash algorithms on files
-Date: Mon, 18 Aug 2025 11:35:57 +0000
-Message-ID: <195995.c3196285288@nixpkgs.nixlore.dev>
-In-Reply-To: <195995@nixpkgs.nixlore.dev>
-References: <195995@nixpkgs.nixlore.dev>
+Subject: Re: Packaging Request: maProc
+Date: Mon, 18 Aug 2025 11:35:59 +0000
+Message-ID: <195605.c3196285374@nixpkgs.nixlore.dev>
+In-Reply-To: <195605@nixpkgs.nixlore.dev>
+References: <195605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195995#issuecomment-3196285288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195605#issuecomment-3196285374
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
