@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: OpenSA (Swarm Assault [game] remake based on OpenRA)
-Date: Mon, 18 Aug 2025 11:32:54 +0000
-Message-ID: <239764.c3196275680@nixpkgs.nixlore.dev>
-In-Reply-To: <239764@nixpkgs.nixlore.dev>
-References: <239764@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Sonic-CD ("11-Decompilation", game)
+Date: Mon, 18 Aug 2025 11:32:56 +0000
+Message-ID: <239760.c3196275754@nixpkgs.nixlore.dev>
+In-Reply-To: <239760@nixpkgs.nixlore.dev>
+References: <239760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239764#issuecomment-3196275680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239760#issuecomment-3196275754
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
