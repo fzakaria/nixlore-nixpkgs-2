@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Impervious Browser
-Date: Mon, 18 Aug 2025 11:31:45 +0000
-Message-ID: <253018.c3196272272@nixpkgs.nixlore.dev>
-In-Reply-To: <253018@nixpkgs.nixlore.dev>
-References: <253018@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Cronopete
+Date: Mon, 18 Aug 2025 11:31:47 +0000
+Message-ID: <252826.c3196272352@nixpkgs.nixlore.dev>
+In-Reply-To: <252826@nixpkgs.nixlore.dev>
+References: <252826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253018#issuecomment-3196272272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252826#issuecomment-3196272352
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
