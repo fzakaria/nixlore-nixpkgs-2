@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python-starlark-go
-Date: Mon, 18 Aug 2025 11:34:46 +0000
-Message-ID: <214027.c3196281685@nixpkgs.nixlore.dev>
-In-Reply-To: <214027@nixpkgs.nixlore.dev>
-References: <214027@nixpkgs.nixlore.dev>
+Subject: Re: Packaging request for globjects
+Date: Mon, 18 Aug 2025 11:34:48 +0000
+Message-ID: <213986.c3196281775@nixpkgs.nixlore.dev>
+In-Reply-To: <213986@nixpkgs.nixlore.dev>
+References: <213986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214027#issuecomment-3196281685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213986#issuecomment-3196281775
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
