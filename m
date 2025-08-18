@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: blastshield
-Date: Mon, 18 Aug 2025 11:31:57 +0000
-Message-ID: <249983.c3196272808@nixpkgs.nixlore.dev>
-In-Reply-To: <249983@nixpkgs.nixlore.dev>
-References: <249983@nixpkgs.nixlore.dev>
+Subject: Re: Package request: BOOKXNOTE PRO
+Date: Mon, 18 Aug 2025 11:31:58 +0000
+Message-ID: <249882.c3196272883@nixpkgs.nixlore.dev>
+In-Reply-To: <249882@nixpkgs.nixlore.dev>
+References: <249882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249983#issuecomment-3196272808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249882#issuecomment-3196272883
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
