@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: InterNetNews
-Date: Mon, 18 Aug 2025 11:32:09 +0000
-Message-ID: <247996.c3196273360@nixpkgs.nixlore.dev>
-In-Reply-To: <247996@nixpkgs.nixlore.dev>
-References: <247996@nixpkgs.nixlore.dev>
+Subject: Re: Package request: render-cli
+Date: Mon, 18 Aug 2025 11:32:10 +0000
+Message-ID: <247802.c3196273457@nixpkgs.nixlore.dev>
+In-Reply-To: <247802@nixpkgs.nixlore.dev>
+References: <247802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247996#issuecomment-3196273360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247802#issuecomment-3196273457
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
