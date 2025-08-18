@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: emacsPackages/doom-snippets
-Date: Mon, 18 Aug 2025 11:32:36 +0000
-Message-ID: <242880.c3196274687@nixpkgs.nixlore.dev>
-In-Reply-To: <242880@nixpkgs.nixlore.dev>
-References: <242880@nixpkgs.nixlore.dev>
+Subject: Re: Package request: emacsPackages.app-launcher
+Date: Mon, 18 Aug 2025 11:32:37 +0000
+Message-ID: <242788.c3196274787@nixpkgs.nixlore.dev>
+In-Reply-To: <242788@nixpkgs.nixlore.dev>
+References: <242788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242880#issuecomment-3196274687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242788#issuecomment-3196274787
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
