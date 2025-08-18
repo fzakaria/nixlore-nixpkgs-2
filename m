@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: getscreenme
-Date: Mon, 18 Aug 2025 11:32:32 +0000
-Message-ID: <243332.c3196274496@nixpkgs.nixlore.dev>
-In-Reply-To: <243332@nixpkgs.nixlore.dev>
-References: <243332@nixpkgs.nixlore.dev>
+Subject: Re: Package request: python311Packages.CLinters
+Date: Mon, 18 Aug 2025 11:32:34 +0000
+Message-ID: <243143.c3196274599@nixpkgs.nixlore.dev>
+In-Reply-To: <243143@nixpkgs.nixlore.dev>
+References: <243143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243332#issuecomment-3196274496
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243143#issuecomment-3196274599
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
