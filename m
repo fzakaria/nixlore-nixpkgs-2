@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: MyGNUHealth
-Date: Mon, 18 Aug 2025 12:19:53 +0000
-Message-ID: <150509.c3196455399@nixpkgs.nixlore.dev>
-In-Reply-To: <150509@nixpkgs.nixlore.dev>
-References: <150509@nixpkgs.nixlore.dev>
+Subject: Re: Yag: Ansible-based package manager for games and other stuff.
+Date: Mon, 18 Aug 2025 12:19:54 +0000
+Message-ID: <150283.c3196455505@nixpkgs.nixlore.dev>
+In-Reply-To: <150283@nixpkgs.nixlore.dev>
+References: <150283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150509#issuecomment-3196455399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150283#issuecomment-3196455505
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
