@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Lexurgy
-Date: Mon, 18 Aug 2025 12:19:18 +0000
-Message-ID: <178043.c3196451846@nixpkgs.nixlore.dev>
-In-Reply-To: <178043@nixpkgs.nixlore.dev>
-References: <178043@nixpkgs.nixlore.dev>
+Subject: Re: pendulums
+Date: Mon, 18 Aug 2025 12:19:20 +0000
+Message-ID: <177893.c3196451963@nixpkgs.nixlore.dev>
+In-Reply-To: <177893@nixpkgs.nixlore.dev>
+References: <177893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/178043#issuecomment-3196451846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177893#issuecomment-3196451963
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
