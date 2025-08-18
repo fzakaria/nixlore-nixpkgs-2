@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging request for globjects
-Date: Mon, 18 Aug 2025 11:34:48 +0000
-Message-ID: <213986.c3196281775@nixpkgs.nixlore.dev>
-In-Reply-To: <213986@nixpkgs.nixlore.dev>
-References: <213986@nixpkgs.nixlore.dev>
+Subject: Re: Package request: pyrebase
+Date: Mon, 18 Aug 2025 11:34:49 +0000
+Message-ID: <213819.c3196281834@nixpkgs.nixlore.dev>
+In-Reply-To: <213819@nixpkgs.nixlore.dev>
+References: <213819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213986#issuecomment-3196281775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213819#issuecomment-3196281834
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
