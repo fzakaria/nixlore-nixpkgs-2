@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: torrserver
-Date: Mon, 18 Aug 2025 11:34:11 +0000
-Message-ID: <222332.c3196279898@nixpkgs.nixlore.dev>
-In-Reply-To: <222332@nixpkgs.nixlore.dev>
-References: <222332@nixpkgs.nixlore.dev>
+Subject: Re: Parsr: Pdfs&Images -> Markdown
+Date: Mon, 18 Aug 2025 11:34:13 +0000
+Message-ID: <222076.c3196279968@nixpkgs.nixlore.dev>
+In-Reply-To: <222076@nixpkgs.nixlore.dev>
+References: <222076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222332#issuecomment-3196279898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222076#issuecomment-3196279968
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
