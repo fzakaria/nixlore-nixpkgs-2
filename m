@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Canvas
-Date: Mon, 18 Aug 2025 11:33:16 +0000
-Message-ID: <235706.c3196277019@nixpkgs.nixlore.dev>
-In-Reply-To: <235706@nixpkgs.nixlore.dev>
-References: <235706@nixpkgs.nixlore.dev>
+Subject: Re: Package request: arcdps Log Manager
+Date: Mon, 18 Aug 2025 11:33:18 +0000
+Message-ID: <235637.c3196277147@nixpkgs.nixlore.dev>
+In-Reply-To: <235637@nixpkgs.nixlore.dev>
+References: <235637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235706#issuecomment-3196277019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235637#issuecomment-3196277147
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
