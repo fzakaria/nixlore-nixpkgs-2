@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: srb2srv
-Date: Mon, 18 Aug 2025 11:32:00 +0000
-Message-ID: <249336.c3196272954@nixpkgs.nixlore.dev>
-In-Reply-To: <249336@nixpkgs.nixlore.dev>
-References: <249336@nixpkgs.nixlore.dev>
+Subject: Re: Package request: srb2dl
+Date: Mon, 18 Aug 2025 11:32:02 +0000
+Message-ID: <249335.c3196273048@nixpkgs.nixlore.dev>
+In-Reply-To: <249335@nixpkgs.nixlore.dev>
+References: <249335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249336#issuecomment-3196272954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249335#issuecomment-3196273048
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
