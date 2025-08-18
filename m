@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Goptables
-Date: Mon, 18 Aug 2025 11:33:20 +0000
-Message-ID: <235048.c3196277290@nixpkgs.nixlore.dev>
-In-Reply-To: <235048@nixpkgs.nixlore.dev>
-References: <235048@nixpkgs.nixlore.dev>
+Subject: Re: Package request: MMOCR
+Date: Mon, 18 Aug 2025 11:33:22 +0000
+Message-ID: <234746.c3196277387@nixpkgs.nixlore.dev>
+In-Reply-To: <234746@nixpkgs.nixlore.dev>
+References: <234746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235048#issuecomment-3196277290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/234746#issuecomment-3196277387
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
