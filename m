@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pendulums
-Date: Mon, 18 Aug 2025 12:19:20 +0000
-Message-ID: <177893.c3196451963@nixpkgs.nixlore.dev>
-In-Reply-To: <177893@nixpkgs.nixlore.dev>
-References: <177893@nixpkgs.nixlore.dev>
+Subject: Re: kaktree
+Date: Mon, 18 Aug 2025 12:19:22 +0000
+Message-ID: <177559.c3196452052@nixpkgs.nixlore.dev>
+In-Reply-To: <177559@nixpkgs.nixlore.dev>
+References: <177559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177893#issuecomment-3196451963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177559#issuecomment-3196452052
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
