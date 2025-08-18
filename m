@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: sourcery-analytics
-Date: Mon, 18 Aug 2025 11:31:55 +0000
-Message-ID: <250005.c3196272743@nixpkgs.nixlore.dev>
-In-Reply-To: <250005@nixpkgs.nixlore.dev>
-References: <250005@nixpkgs.nixlore.dev>
+Subject: Re: Package request: blastshield
+Date: Mon, 18 Aug 2025 11:31:57 +0000
+Message-ID: <249983.c3196272808@nixpkgs.nixlore.dev>
+In-Reply-To: <249983@nixpkgs.nixlore.dev>
+References: <249983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250005#issuecomment-3196272743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249983#issuecomment-3196272808
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
