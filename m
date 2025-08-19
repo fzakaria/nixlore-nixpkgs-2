@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkShell: exclude inputsFrom from merged inputs
-Date: Thu, 19 Jun 2025 08:35:57 +0000
-Message-ID: <137005.c2987220743@nixpkgs.nixlore.dev>
-In-Reply-To: <137005@nixpkgs.nixlore.dev>
-References: <137005@nixpkgs.nixlore.dev>
+Subject: Re: Megasync: autostart doesn't work
+Date: Tue, 19 Aug 2025 15:33:12 +0000
+Message-ID: <136778.c3201244941@nixpkgs.nixlore.dev>
+In-Reply-To: <136778@nixpkgs.nixlore.dev>
+References: <136778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137005#issuecomment-2987220743
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136778#issuecomment-3201244941
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Closing this issue as we were unable to reproduce it with the latest build. If you're still experiencing this, please open a new issue with updated information.
 
-https://discourse.nixos.org/t/mkshell-vs-large-source/65757/3
+Thank you for reporting!
