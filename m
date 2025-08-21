@@ -1,21 +1,15 @@
-From: "peterablehmann" <peterablehmann@users.noreply.github.com>
+From: "TechnoStrife" <TechnoStrife@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package racadm
-Date: Tue, 05 Aug 2025 17:44:26 +0000
-Message-ID: <209943.c3156046879@nixpkgs.nixlore.dev>
-In-Reply-To: <209943@nixpkgs.nixlore.dev>
-References: <209943@nixpkgs.nixlore.dev>
+Subject: Re: smartctl_exporter ignores nvme devices by default
+Date: Thu, 21 Aug 2025 08:13:22 +0000
+Message-ID: <210041.c3209492281@nixpkgs.nixlore.dev>
+In-Reply-To: <210041@nixpkgs.nixlore.dev>
+References: <210041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209943#issuecomment-3156046879
-X-GitHub-Login: peterablehmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210041#issuecomment-3209492281
+X-GitHub-Login: TechnoStrife
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using downloads.dell.com instead of dl.dell.com works.
-```
-~# curl https://downloads.dell.com/FOLDER08637461M/1/DellEMC-iDRACTools-Web-LX-10.3.0.0-4945_A00.tar.gz --output racadm.tar.gz
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-100 13.1M  100 13.1M    0     0  79.9M      0 --:--:-- --:--:-- --:--:-- 80.1M
-```
+In case someone still finds this issue, make sure to reboot the machine so that new udev ACL rules (introduced by #333961) can be applied to the drives.
