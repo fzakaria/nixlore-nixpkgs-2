@@ -1,19 +1,21 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: render-cli
-Date: Mon, 18 Aug 2025 11:32:10 +0000
-Message-ID: <247802.c3196273457@nixpkgs.nixlore.dev>
-In-Reply-To: <247802@nixpkgs.nixlore.dev>
-References: <247802@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Buildstream (1 and 2)
+Date: Thu, 21 Aug 2025 16:19:38 +0000
+Message-ID: <248000.c3211282382@nixpkgs.nixlore.dev>
+In-Reply-To: <248000@nixpkgs.nixlore.dev>
+References: <248000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247802#issuecomment-3196273457
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248000#issuecomment-3211282382
+X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for opening this package request. Unfortunately, in order to mitigate the unsustainable growth of unmaintained packages, Nixpkgs is no longer using package requests to coordinate new package additions.
+All pending Buildstream/Buildbox PRs have been merged and backported.
 
-This change has the benefit of decreasing future maintainer burden on the long term, and was implemented after several contributors reached a consensus. You can read more about this on Pull Request [391926](https://www.github.com/NixOS/nixpkgs/issues/391926) and Issue [425040](https://www.github.com/NixOS/nixpkgs/issues/425040).
+https://github.com/NixOS/nixpkgs/pull/421920 is on its way to 25.05 channels.
 
-That said, **we encourage you to [contribute](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package) this package as a Pull Request yourself** - should you need any help during packaging, feel free to reach out on [Matrix](https://matrix.to/#/#dev:nixos.org) or [Discourse](https://discourse.nixos.org/c/dev/14). You are also welcome to open custom _Tracking_ issues if you would like the assistance of other volunteers in packaging a software ecosystem.
+The next step is to add Buildstream v2.6.0 once its released, but that's not strictly required for this issue to be marked as complete. Therefore, I will now close this issue as done, and thank everyone for being patient whilst it was being worked on.
+
+Thank you!
