@@ -1,20 +1,17 @@
-From: "Soveu" <Soveu@users.noreply.github.com>
+From: "psychosis448" <psychosis448@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GNOME Session Crashes with Auto-Login
-Date: Wed, 06 Aug 2025 10:00:15 +0000
-Message-ID: <103746.c3158958974@nixpkgs.nixlore.dev>
-In-Reply-To: <103746@nixpkgs.nixlore.dev>
-References: <103746@nixpkgs.nixlore.dev>
+Subject: Re: Configure Docker proxy without configuring proxy for entire system
+Date: Fri, 22 Aug 2025 20:26:39 +0000
+Message-ID: <103559.c3215534996@nixpkgs.nixlore.dev>
+In-Reply-To: <103559@nixpkgs.nixlore.dev>
+References: <103559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103746#issuecomment-3158958974
-X-GitHub-Login: Soveu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103559#issuecomment-3215534996
+X-GitHub-Login: psychosis448
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can confirm, that the newest nixos-unstable does not need this workaround:
-```nix
-  # Workaround for GNOME autologin: https://github.com/NixOS/nixpkgs/issues/103746#issuecomment-945091229
-  systemd.services."getty@tty1".enable = false;
-  systemd.services."autovt@tty1".enable = false;
-```
+You can use `virtualisation.docker.daemon.settings` to configure the docker daemon settings.
+
+All configuration options: https://docs.docker.com/reference/cli/dockerd/#on-linux
