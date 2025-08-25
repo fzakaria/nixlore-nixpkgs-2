@@ -1,19 +1,21 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Customised Workspaces
-Date: Mon, 18 Aug 2025 11:32:46 +0000
-Message-ID: <241279.c3196275266@nixpkgs.nixlore.dev>
-In-Reply-To: <241279@nixpkgs.nixlore.dev>
-References: <241279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] contributing: lower changelog to should
+Date: Mon, 25 Aug 2025 15:08:01 +0000
+Message-ID: <241475.r3151917233@nixpkgs.nixlore.dev>
+In-Reply-To: <241475@nixpkgs.nixlore.dev>
+References: <241475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241279#issuecomment-3196275266
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241475#pullrequestreview-3151917233
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for opening this package request. Unfortunately, in order to mitigate the unsustainable growth of unmaintained packages, Nixpkgs is no longer using package requests to coordinate new package additions.
+> I disagree with this change as well and would rather like to try to _enforce_ changelog links more, via CI.
 
-This change has the benefit of decreasing future maintainer burden on the long term, and was implemented after several contributors reached a consensus. You can read more about this on Pull Request [391926](https://www.github.com/NixOS/nixpkgs/issues/391926) and Issue [425040](https://www.github.com/NixOS/nixpkgs/issues/425040).
+I'd like to add to this. I think that we **EITHER** strictly enforce this or make it a should. It shouldn't be a hard requirement, but then not actually a requirement unless a reviewer is feeling like today it's gonna be a rule, tomorrow not.
 
-That said, **we encourage you to [contribute](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package) this package as a Pull Request yourself** - should you need any help during packaging, feel free to reach out on [Matrix](https://matrix.to/#/#dev:nixos.org) or [Discourse](https://discourse.nixos.org/c/dev/14). You are also welcome to open custom _Tracking_ issues if you would like the assistance of other volunteers in packaging a software ecosystem.
+It's like with formatting really, either it's strictly defined and tooled in CI so there isn't gonna be a possibility for bikeshedding, or it's simply not required. Exclude the middle ground, remove the grey area!
+
+And if we want to make it a hard rule, we only do so after or while making a CI check for it :P (which is something I would be perfectly fine with)
