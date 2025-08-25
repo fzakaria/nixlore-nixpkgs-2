@@ -1,15 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/howdy: init
-Date: Sat, 23 Aug 2025 08:45:21 +0000
-Message-ID: <216245.c3216578649@nixpkgs.nixlore.dev>
-In-Reply-To: <216245@nixpkgs.nixlore.dev>
-References: <216245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Meshroom
+Date: Mon, 25 Aug 2025 08:26:28 +0000
+Message-ID: <216403.c3219310434@nixpkgs.nixlore.dev>
+In-Reply-To: <216403@nixpkgs.nixlore.dev>
+References: <216403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216245#issuecomment-3216578649
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216403#issuecomment-3219310434
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, according to `systemd.exec(5)`, it's actually `LogsDirectory`, not `LogDirectory`
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5798
