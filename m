@@ -1,17 +1,17 @@
-From: "Munksgaard" <Munksgaard@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Vite
-Date: Mon, 25 Aug 2025 06:44:19 +0000
-Message-ID: <180966.c3219034144@nixpkgs.nixlore.dev>
-In-Reply-To: <180966@nixpkgs.nixlore.dev>
-References: <180966@nixpkgs.nixlore.dev>
+Subject: Re: Plasma: Wayland applications don't follow GTK theme
+Date: Tue, 26 Aug 2025 21:46:38 +0000
+Message-ID: <180720.c3225830235@nixpkgs.nixlore.dev>
+In-Reply-To: <180720@nixpkgs.nixlore.dev>
+References: <180720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180966#issuecomment-3219034144
-X-GitHub-Login: Munksgaard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180720#issuecomment-3225830235
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is anyone working on this?
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I doubt it.
+https://discourse.nixos.org/t/mismatching-qt-versions-between-home-manager-and-system-nixpkgs/68543/1
