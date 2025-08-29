@@ -1,19 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "fidgetingbits" <fidgetingbits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging request: Argos Translate GUI
-Date: Mon, 18 Aug 2025 11:31:52 +0000
-Message-ID: <250854.c3196272586@nixpkgs.nixlore.dev>
-In-Reply-To: <250854@nixpkgs.nixlore.dev>
-References: <250854@nixpkgs.nixlore.dev>
+Subject: Re: Unable to export drawio diagram using the CLI
+Date: Fri, 29 Aug 2025 07:13:31 +0000
+Message-ID: <250986.c3235988147@nixpkgs.nixlore.dev>
+In-Reply-To: <250986@nixpkgs.nixlore.dev>
+References: <250986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250854#issuecomment-3196272586
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250986#issuecomment-3235988147
+X-GitHub-Login: fidgetingbits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for opening this package request. Unfortunately, in order to mitigate the unsustainable growth of unmaintained packages, Nixpkgs is no longer using package requests to coordinate new package additions.
-
-This change has the benefit of decreasing future maintainer burden on the long term, and was implemented after several contributors reached a consensus. You can read more about this on Pull Request [391926](https://www.github.com/NixOS/nixpkgs/issues/391926) and Issue [425040](https://www.github.com/NixOS/nixpkgs/issues/425040).
-
-That said, **we encourage you to [contribute](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package) this package as a Pull Request yourself** - should you need any help during packaging, feel free to reach out on [Matrix](https://matrix.to/#/#dev:nixos.org) or [Discourse](https://discourse.nixos.org/c/dev/14). You are also welcome to open custom _Tracking_ issues if you would like the assistance of other volunteers in packaging a software ecosystem.
+I just ran into this running a script I use to drive drawio headless and although I can live with `env -u WAYLAND_DISPLAY` for now, I wonder if the `drawio-headless` package should explicitly unset this variable for now? Since it's meant to be run headless there shouldn't be any negative effect if `WAYLAND_DISPLAY` is unset right? At least until someone can figure out what the actual underlying problem is and fix it properly?
