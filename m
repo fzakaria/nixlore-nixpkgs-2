@@ -1,17 +1,24 @@
-From: "emberdart" <emberdart@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rpcemu
-Date: Thu, 27 Mar 2025 20:41:12 +0000
-Message-ID: <212790.c2759427936@nixpkgs.nixlore.dev>
-In-Reply-To: <212790@nixpkgs.nixlore.dev>
-References: <212790@nixpkgs.nixlore.dev>
+Subject: Re: [Packaging Request] VTuber Webcam
+Date: Sat, 30 Aug 2025 06:57:01 +0000
+Message-ID: <212681.c3239012772@nixpkgs.nixlore.dev>
+In-Reply-To: <212681@nixpkgs.nixlore.dev>
+References: <212681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212790#issuecomment-2759427936
-X-GitHub-Login: emberdart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212681#issuecomment-3239012772
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Aha, it seems that the distribution packaged for "other systems" (i.e. non windows) in rpcemu did not include the poduleroms directory with the hostfs driver. Copy the windows distribution's directory from its zip file into the root of your extracted directory. This is clearly their oversight, not the packager's.
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-cc @daemonspudguy
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14
