@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Bubblejail
-Date: Sat, 30 Aug 2025 06:56:18 +0000
-Message-ID: <253256.c3239012290@nixpkgs.nixlore.dev>
-In-Reply-To: <253256@nixpkgs.nixlore.dev>
-References: <253256@nixpkgs.nixlore.dev>
+Subject: Re: Package request: jpterm (jupyter lab in the terminal)
+Date: Sat, 30 Aug 2025 06:56:19 +0000
+Message-ID: <253210.c3239012303@nixpkgs.nixlore.dev>
+In-Reply-To: <253210@nixpkgs.nixlore.dev>
+References: <253210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253256#issuecomment-3239012290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253210#issuecomment-3239012303
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
