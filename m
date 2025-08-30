@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add docfetcher
+Subject: Re: Add nyrna
 Date: Sat, 30 Aug 2025 06:57:04 +0000
-Message-ID: <212073.c3239012807@nixpkgs.nixlore.dev>
-In-Reply-To: <212073@nixpkgs.nixlore.dev>
-References: <212073@nixpkgs.nixlore.dev>
+Message-ID: <212079.c3239012804@nixpkgs.nixlore.dev>
+In-Reply-To: <212079@nixpkgs.nixlore.dev>
+References: <212079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212073#issuecomment-3239012807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212079#issuecomment-3239012804
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
