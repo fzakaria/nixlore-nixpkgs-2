@@ -1,15 +1,24 @@
-From: "fidgetingbits" <fidgetingbits@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to export drawio diagram using the CLI
-Date: Fri, 29 Aug 2025 07:13:31 +0000
-Message-ID: <250986.c3235988147@nixpkgs.nixlore.dev>
-In-Reply-To: <250986@nixpkgs.nixlore.dev>
-References: <250986@nixpkgs.nixlore.dev>
+Subject: Re: User-mode Linux (UML)
+Date: Sat, 30 Aug 2025 06:56:22 +0000
+Message-ID: <250692.c3239012333@nixpkgs.nixlore.dev>
+In-Reply-To: <250692@nixpkgs.nixlore.dev>
+References: <250692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250986#issuecomment-3235988147
-X-GitHub-Login: fidgetingbits
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250692#issuecomment-3239012333
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just ran into this running a script I use to drive drawio headless and although I can live with `env -u WAYLAND_DISPLAY` for now, I wonder if the `drawio-headless` package should explicitly unset this variable for now? Since it's meant to be run headless there shouldn't be any negative effect if `WAYLAND_DISPLAY` is unset right? At least until someone can figure out what the actual underlying problem is and fix it properly?
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
+
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14
