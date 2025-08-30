@@ -1,19 +1,21 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: jekyll-paginate-v2
-Date: Mon, 18 Aug 2025 11:35:49 +0000
-Message-ID: <198570.c3196284804@nixpkgs.nixlore.dev>
-In-Reply-To: <198570@nixpkgs.nixlore.dev>
-References: <198570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gnome: let nautilus show audio/video properties
+Date: Sat, 30 Aug 2025 23:07:59 +0000
+Message-ID: <198617.c3239596392@nixpkgs.nixlore.dev>
+In-Reply-To: <198617@nixpkgs.nixlore.dev>
+References: <198617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198570#issuecomment-3196284804
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198617#issuecomment-3239596392
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for opening this package request. Unfortunately, in order to mitigate the unsustainable growth of unmaintained packages, Nixpkgs is no longer using package requests to coordinate new package additions.
+> I don't understand why yet, but this patch seems to cause pulseaudio to fail creating a gstreamer capsfilter in nixos 22.11: https://github.com/NixOS/nixpkgs/issues/203919
+> [...]
+> After too much debugging, I eventually found that on nixos-22.11, pulseaudio.service starts the _unwrapped_ binary:
+> [...]
+> This is a regression compared to nixos-22.05 [which runs the _wrapped_ binary]:
 
-This change has the benefit of decreasing future maintainer burden on the long term, and was implemented after several contributors reached a consensus. You can read more about this on Pull Request [391926](https://www.github.com/NixOS/nixpkgs/issues/391926) and Issue [425040](https://www.github.com/NixOS/nixpkgs/issues/425040).
-
-That said, **we encourage you to [contribute](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package) this package as a Pull Request yourself** - should you need any help during packaging, feel free to reach out on [Matrix](https://matrix.to/#/#dev:nixos.org) or [Discourse](https://discourse.nixos.org/c/dev/14). You are also welcome to open custom _Tracking_ issues if you would like the assistance of other volunteers in packaging a software ecosystem.
+For the archive, the regression I thought was due to this PR was due to pulseaudio, and it was fixed in c26ff1ed9badf9ec4e5c572a755985360f682010.
