@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: breadboard
-Date: Sat, 30 Aug 2025 06:56:57 +0000
-Message-ID: <230395.c3239012717@nixpkgs.nixlore.dev>
-In-Reply-To: <230395@nixpkgs.nixlore.dev>
-References: <230395@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Proxmox Backup Server
+Date: Sat, 30 Aug 2025 06:56:58 +0000
+Message-ID: <230147.c3239012725@nixpkgs.nixlore.dev>
+In-Reply-To: <230147@nixpkgs.nixlore.dev>
+References: <230147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230395#issuecomment-3239012717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230147#issuecomment-3239012725
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
