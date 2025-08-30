@@ -1,15 +1,24 @@
-From: "LittleKingsguard" <LittleKingsguard@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mozilla VPN does not remember login after reboots
-Date: Wed, 20 Aug 2025 22:36:30 +0000
-Message-ID: <248953.c3208276760@nixpkgs.nixlore.dev>
-In-Reply-To: <248953@nixpkgs.nixlore.dev>
-References: <248953@nixpkgs.nixlore.dev>
+Subject: Re: Package request: creusot
+Date: Sat, 30 Aug 2025 06:56:23 +0000
+Message-ID: <248769.c3239012345@nixpkgs.nixlore.dev>
+In-Reply-To: <248769@nixpkgs.nixlore.dev>
+References: <248769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248953#issuecomment-3208276760
-X-GitHub-Login: LittleKingsguard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248769#issuecomment-3239012345
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still doesn't work, and it doesn't remember the encryption key either so it asks me for GPG wallet password every time too.
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
+
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14
