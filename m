@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: stremio-service
-Date: Sat, 30 Aug 2025 06:56:50 +0000
-Message-ID: <238550.c3239012633@nixpkgs.nixlore.dev>
-In-Reply-To: <238550@nixpkgs.nixlore.dev>
-References: <238550@nixpkgs.nixlore.dev>
+Subject: Re: Package request: plrust
+Date: Sat, 30 Aug 2025 06:56:51 +0000
+Message-ID: <238360.c3239012655@nixpkgs.nixlore.dev>
+In-Reply-To: <238360@nixpkgs.nixlore.dev>
+References: <238360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238550#issuecomment-3239012633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238360#issuecomment-3239012655
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
