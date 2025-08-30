@@ -1,15 +1,24 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Platformio does not work with esp-idf feature
-Date: Sat, 02 Aug 2025 14:43:33 +0000
-Message-ID: <227230.closed.1754145813@nixpkgs.nixlore.dev>
-In-Reply-To: <227230@nixpkgs.nixlore.dev>
-References: <227230@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Hidamari
+Date: Sat, 30 Aug 2025 06:56:59 +0000
+Message-ID: <227443.c3239012738@nixpkgs.nixlore.dev>
+In-Reply-To: <227443@nixpkgs.nixlore.dev>
+References: <227443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227230
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227443#issuecomment-3239012738
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
+
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14
