@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: bigcapital
-Date: Sat, 30 Aug 2025 06:56:42 +0000
-Message-ID: <241285.c3239012544@nixpkgs.nixlore.dev>
-In-Reply-To: <241285@nixpkgs.nixlore.dev>
-References: <241285@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Berty messenger
+Date: Sat, 30 Aug 2025 06:56:43 +0000
+Message-ID: <241116.c3239012557@nixpkgs.nixlore.dev>
+In-Reply-To: <241116@nixpkgs.nixlore.dev>
+References: <241116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241285#issuecomment-3239012544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241116#issuecomment-3239012557
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
