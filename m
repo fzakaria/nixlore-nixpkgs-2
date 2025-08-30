@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Splashtop Business Access
-Date: Sat, 30 Aug 2025 06:56:26 +0000
-Message-ID: <245409.c3239012370@nixpkgs.nixlore.dev>
-In-Reply-To: <245409@nixpkgs.nixlore.dev>
-References: <245409@nixpkgs.nixlore.dev>
+Subject: Re: Package request: `razer-laptop-control`
+Date: Sat, 30 Aug 2025 06:56:27 +0000
+Message-ID: <245261.c3239012379@nixpkgs.nixlore.dev>
+In-Reply-To: <245261@nixpkgs.nixlore.dev>
+References: <245261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245409#issuecomment-3239012370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245261#issuecomment-3239012379
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
