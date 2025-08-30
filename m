@@ -1,19 +1,24 @@
-From: "jerrygreen" <jerrygreen@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Module request: Nushell configuration
-Date: Sun, 24 Aug 2025 09:32:48 +0000
-Message-ID: <193880.c3217972476@nixpkgs.nixlore.dev>
-In-Reply-To: <193880@nixpkgs.nixlore.dev>
-References: <193880@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Generals-Alpha (recreates C&C: Generals on OpenRA engine)
+Date: Sat, 30 Aug 2025 06:56:46 +0000
+Message-ID: <239778.c3239012585@nixpkgs.nixlore.dev>
+In-Reply-To: <239778@nixpkgs.nixlore.dev>
+References: <239778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193880#issuecomment-3217972476
-X-GitHub-Login: jerrygreen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239778#issuecomment-3239012585
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ability to set some aliases would be great to see, something like:
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-```
-programs.nu.shellAliases = { ... }
-```
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14
