@@ -1,21 +1,24 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] contributing: lower changelog to should
-Date: Mon, 25 Aug 2025 15:08:01 +0000
-Message-ID: <241475.r3151917233@nixpkgs.nixlore.dev>
-In-Reply-To: <241475@nixpkgs.nixlore.dev>
-References: <241475@nixpkgs.nixlore.dev>
+Subject: Re: Package request: notifiarr
+Date: Sat, 30 Aug 2025 06:56:40 +0000
+Message-ID: <241367.c3239012530@nixpkgs.nixlore.dev>
+In-Reply-To: <241367@nixpkgs.nixlore.dev>
+References: <241367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241475#pullrequestreview-3151917233
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241367#issuecomment-3239012530
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I disagree with this change as well and would rather like to try to _enforce_ changelog links more, via CI.
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-I'd like to add to this. I think that we **EITHER** strictly enforce this or make it a should. It shouldn't be a hard requirement, but then not actually a requirement unless a reviewer is feeling like today it's gonna be a rule, tomorrow not.
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
 
-It's like with formatting really, either it's strictly defined and tooled in CI so there isn't gonna be a possibility for bikeshedding, or it's simply not required. Exclude the middle ground, remove the grey area!
-
-And if we want to make it a hard rule, we only do so after or while making a CI check for it :P (which is something I would be perfectly fine with)
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14
