@@ -1,19 +1,24 @@
-From: "RavingGrob" <RavingGrob@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: kitchenowl-backend
-Date: Tue, 29 Jul 2025 03:01:44 +0000
-Message-ID: <240554.c3130446228@nixpkgs.nixlore.dev>
-In-Reply-To: <240554@nixpkgs.nixlore.dev>
-References: <240554@nixpkgs.nixlore.dev>
+Subject: Re: Package request: kitchenowl
+Date: Sat, 30 Aug 2025 06:56:45 +0000
+Message-ID: <240552.c3239012577@nixpkgs.nixlore.dev>
+In-Reply-To: <240552@nixpkgs.nixlore.dev>
+References: <240552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/240554#issuecomment-3130446228
-X-GitHub-Login: RavingGrob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/240552#issuecomment-3239012577
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, so it looks like the source URL provided has been archived. 
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-The [new one](https://github.com/TomBursch/kitchenowl/tree/main/backend) is much more up to date, and has since been refactored. 
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
 
-Would this affect the feasibility of packaging this for Nix?
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14
