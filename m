@@ -1,17 +1,24 @@
-From: "Naitrate" <Naitrate@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging Request: Ryzen Controller
-Date: Tue, 08 Oct 2024 18:29:13 +0000
-Message-ID: <125690.c2400546822@nixpkgs.nixlore.dev>
-In-Reply-To: <125690@nixpkgs.nixlore.dev>
-References: <125690@nixpkgs.nixlore.dev>
+Subject: Re: Kenta Cho (ABA games)'s games
+Date: Sat, 30 Aug 2025 07:03:42 +0000
+Message-ID: <125691.c3239016860@nixpkgs.nixlore.dev>
+In-Reply-To: <125691@nixpkgs.nixlore.dev>
+References: <125691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125690#issuecomment-2400546822
-X-GitHub-Login: Naitrate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125691#issuecomment-3239016860
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The guy who maintained this project has deprecated it and recommends a different software instead. Is this issue still relevant?
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-The issue is that the software they recommend is Windows only (Universal x86 Tuning Utility).
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14
