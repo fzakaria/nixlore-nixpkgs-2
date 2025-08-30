@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: typestudio
-Date: Sat, 30 Aug 2025 06:56:35 +0000
-Message-ID: <243007.c3239012466@nixpkgs.nixlore.dev>
-In-Reply-To: <243007@nixpkgs.nixlore.dev>
-References: <243007@nixpkgs.nixlore.dev>
+Subject: Re: Package request: lightdm-webkit2-greeter
+Date: Sat, 30 Aug 2025 06:56:36 +0000
+Message-ID: <242872.c3239012478@nixpkgs.nixlore.dev>
+In-Reply-To: <242872@nixpkgs.nixlore.dev>
+References: <242872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243007#issuecomment-3239012466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242872#issuecomment-3239012478
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
