@@ -1,24 +1,24 @@
-From: "laurentS" <laurentS@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Byobu doesn't work
-Date: Sun, 23 Feb 2025 02:47:41 +0000
-Message-ID: <131353.c2676523451@nixpkgs.nixlore.dev>
-In-Reply-To: <131353@nixpkgs.nixlore.dev>
-References: <131353@nixpkgs.nixlore.dev>
+Subject: Re: Package Request: Wraith Master
+Date: Sat, 30 Aug 2025 07:03:41 +0000
+Message-ID: <131519.c3239016843@nixpkgs.nixlore.dev>
+In-Reply-To: <131519@nixpkgs.nixlore.dev>
+References: <131519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131353#issuecomment-2676523451
-X-GitHub-Login: laurentS
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131519#issuecomment-3239016843
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `byobu-enable` and `bobu-launcher-install` (which seem to do the same thing) don't work currently, and instead immediately close the SSH connection. Changing the command installed in `.profile` from `byobu-launcher` to just `byobu` seems to work fine.
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-Since it's the second time I lock myself out of my server with this, here's how I fixed my ssh access after accidentally running `byobu-enable` at the prompt 🤦 :
-```nix
-  system.activationScripts.repair-byobu = {
-    text = ''
-      ${pkgs.gnused}/bin/sed -i 's/byobu-launch/byobu/' /root/.profile
-    '';
-  };
-```
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14
