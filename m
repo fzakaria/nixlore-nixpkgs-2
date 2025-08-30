@@ -1,15 +1,24 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/prosody: rewrite module
-Date: Fri, 01 Aug 2025 04:10:55 +0000
-Message-ID: <260006.c3142106197@nixpkgs.nixlore.dev>
-In-Reply-To: <260006@nixpkgs.nixlore.dev>
-References: <260006@nixpkgs.nixlore.dev>
+Subject: Re: Package request: AnonSurf
+Date: Sat, 30 Aug 2025 06:56:10 +0000
+Message-ID: <260040.c3239012173@nixpkgs.nixlore.dev>
+In-Reply-To: <260040@nixpkgs.nixlore.dev>
+References: <260040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260006#issuecomment-3142106197
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260040#issuecomment-3239012173
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for looking into this @SuperSandro2000 as I really think this will help a lot of folks out & will also help with adoption (especially in light of the current zeitgeist of criticizing Matrix).
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
+
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14
