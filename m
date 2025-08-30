@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: fzf-tab-completion
-Date: Sat, 30 Aug 2025 06:56:31 +0000
-Message-ID: <243895.c3239012418@nixpkgs.nixlore.dev>
-In-Reply-To: <243895@nixpkgs.nixlore.dev>
-References: <243895@nixpkgs.nixlore.dev>
+Subject: Re: Package request: cacti
+Date: Sat, 30 Aug 2025 06:56:32 +0000
+Message-ID: <243655.c3239012436@nixpkgs.nixlore.dev>
+In-Reply-To: <243655@nixpkgs.nixlore.dev>
+References: <243655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243895#issuecomment-3239012418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243655#issuecomment-3239012436
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
