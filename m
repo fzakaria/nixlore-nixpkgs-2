@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: `razer-laptop-control`
-Date: Sat, 30 Aug 2025 06:56:27 +0000
-Message-ID: <245261.c3239012379@nixpkgs.nixlore.dev>
-In-Reply-To: <245261@nixpkgs.nixlore.dev>
-References: <245261@nixpkgs.nixlore.dev>
+Subject: Re: Package request: build123d
+Date: Sat, 30 Aug 2025 06:56:28 +0000
+Message-ID: <245258.c3239012386@nixpkgs.nixlore.dev>
+In-Reply-To: <245258@nixpkgs.nixlore.dev>
+References: <245258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245261#issuecomment-3239012379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245258#issuecomment-3239012386
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
