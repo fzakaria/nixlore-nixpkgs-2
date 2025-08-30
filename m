@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: ifupdown-ng
+Subject: Re: Package request: jellyfin-vue
 Date: Sat, 30 Aug 2025 06:56:52 +0000
-Message-ID: <238159.c3239012663@nixpkgs.nixlore.dev>
-In-Reply-To: <238159@nixpkgs.nixlore.dev>
-References: <238159@nixpkgs.nixlore.dev>
+Message-ID: <238295.c3239012659@nixpkgs.nixlore.dev>
+In-Reply-To: <238295@nixpkgs.nixlore.dev>
+References: <238295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238159#issuecomment-3239012663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238295#issuecomment-3239012659
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
