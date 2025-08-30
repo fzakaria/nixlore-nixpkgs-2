@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: cacti
+Subject: Re: Package request: Unnamed SDVX clone
 Date: Sat, 30 Aug 2025 06:56:32 +0000
-Message-ID: <243655.c3239012436@nixpkgs.nixlore.dev>
-In-Reply-To: <243655@nixpkgs.nixlore.dev>
-References: <243655@nixpkgs.nixlore.dev>
+Message-ID: <243805.c3239012426@nixpkgs.nixlore.dev>
+In-Reply-To: <243805@nixpkgs.nixlore.dev>
+References: <243805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243655#issuecomment-3239012436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243805#issuecomment-3239012426
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
