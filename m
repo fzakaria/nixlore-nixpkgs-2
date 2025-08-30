@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Sejda
-Date: Sat, 30 Aug 2025 07:03:51 +0000
-Message-ID: <222879.closed.1756537431@nixpkgs.nixlore.dev>
-In-Reply-To: <222879@nixpkgs.nixlore.dev>
-References: <222879@nixpkgs.nixlore.dev>
+Subject: Re: Package request: bash-debug-adapter
+Date: Sat, 30 Aug 2025 07:03:53 +0000
+Message-ID: <222711.closed.1756537433@nixpkgs.nixlore.dev>
+In-Reply-To: <222711@nixpkgs.nixlore.dev>
+References: <222711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222879
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222711
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
