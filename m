@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tachidesk-JUI
+Subject: Re: Package request: Crafty Controller
 Date: Sat, 30 Aug 2025 06:57:03 +0000
-Message-ID: <212232.c3239012799@nixpkgs.nixlore.dev>
-In-Reply-To: <212232@nixpkgs.nixlore.dev>
-References: <212232@nixpkgs.nixlore.dev>
+Message-ID: <212543.c3239012790@nixpkgs.nixlore.dev>
+In-Reply-To: <212543@nixpkgs.nixlore.dev>
+References: <212543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212232#issuecomment-3239012799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212543#issuecomment-3239012790
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
