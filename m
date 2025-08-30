@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Berty messenger
-Date: Sat, 30 Aug 2025 06:56:43 +0000
-Message-ID: <241116.c3239012557@nixpkgs.nixlore.dev>
-In-Reply-To: <241116@nixpkgs.nixlore.dev>
-References: <241116@nixpkgs.nixlore.dev>
+Subject: Re: Package request: open-assistant
+Date: Sat, 30 Aug 2025 06:56:44 +0000
+Message-ID: <241065.c3239012565@nixpkgs.nixlore.dev>
+In-Reply-To: <241065@nixpkgs.nixlore.dev>
+References: <241065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241116#issuecomment-3239012557
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241065#issuecomment-3239012565
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
