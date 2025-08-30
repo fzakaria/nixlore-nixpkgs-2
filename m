@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: biome
+Subject: Re: Package request: slint vscode plugin
 Date: Sat, 30 Aug 2025 07:02:48 +0000
-Message-ID: <226777.c3239016279@nixpkgs.nixlore.dev>
-In-Reply-To: <226777@nixpkgs.nixlore.dev>
-References: <226777@nixpkgs.nixlore.dev>
+Message-ID: <226826.c3239016273@nixpkgs.nixlore.dev>
+In-Reply-To: <226826@nixpkgs.nixlore.dev>
+References: <226826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226777#issuecomment-3239016279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226826#issuecomment-3239016273
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
