@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Gazou OCR
+Subject: Re: Package request: bigcapital
 Date: Sat, 30 Aug 2025 06:56:42 +0000
-Message-ID: <241155.c3239012549@nixpkgs.nixlore.dev>
-In-Reply-To: <241155@nixpkgs.nixlore.dev>
-References: <241155@nixpkgs.nixlore.dev>
+Message-ID: <241285.c3239012544@nixpkgs.nixlore.dev>
+In-Reply-To: <241285@nixpkgs.nixlore.dev>
+References: <241285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241155#issuecomment-3239012549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241285#issuecomment-3239012544
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
