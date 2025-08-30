@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: directus
+Subject: Re: Package request: pagure
 Date: Sat, 30 Aug 2025 06:56:11 +0000
-Message-ID: <258557.c3239012187@nixpkgs.nixlore.dev>
-In-Reply-To: <258557@nixpkgs.nixlore.dev>
-References: <258557@nixpkgs.nixlore.dev>
+Message-ID: <258578.c3239012178@nixpkgs.nixlore.dev>
+In-Reply-To: <258578@nixpkgs.nixlore.dev>
+References: <258578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258557#issuecomment-3239012187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258578#issuecomment-3239012178
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
