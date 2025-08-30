@@ -1,17 +1,24 @@
-From: "hehongbo" <hehongbo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grub2_pvgrub_image: fix evaluation on armv7l-linux and riscv{32,64}-linux
-Date: Wed, 06 Aug 2025 03:35:41 +0000
-Message-ID: <213612.c3157291316@nixpkgs.nixlore.dev>
-In-Reply-To: <213612@nixpkgs.nixlore.dev>
-References: <213612@nixpkgs.nixlore.dev>
+Subject: Re: add UsTaxes
+Date: Sat, 30 Aug 2025 06:57:00 +0000
+Message-ID: <213629.c3239012758@nixpkgs.nixlore.dev>
+In-Reply-To: <213629@nixpkgs.nixlore.dev>
+References: <213629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213612#issuecomment-3157291316
-X-GitHub-Login: hehongbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213629#issuecomment-3239012758
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's not because of a lack of supported platforms declaration, it's because `meta.platforms` was declared incorrectly in the first place. While this fixed the evaluation error on ARM and RISC-V, we should make it clear that only two x86 platforms are supported in PvGrub, and simply adding unsupported platforms to fix evaluation errors is misleading.
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-See #374753, and my [comment](https://github.com/NixOS/nixpkgs/pull/374753#issuecomment-3157282211) underneath.
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14
