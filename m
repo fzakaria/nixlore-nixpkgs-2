@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Minosoft
+Subject: Re: Package request: ttf-croscore
 Date: Sat, 30 Aug 2025 06:56:53 +0000
-Message-ID: <237956.c3239012671@nixpkgs.nixlore.dev>
-In-Reply-To: <237956@nixpkgs.nixlore.dev>
-References: <237956@nixpkgs.nixlore.dev>
+Message-ID: <238047.c3239012666@nixpkgs.nixlore.dev>
+In-Reply-To: <238047@nixpkgs.nixlore.dev>
+References: <238047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237956#issuecomment-3239012671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238047#issuecomment-3239012666
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
