@@ -1,15 +1,24 @@
-From: "TechnoStrife" <TechnoStrife@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: smartctl_exporter ignores nvme devices by default
-Date: Thu, 21 Aug 2025 08:13:22 +0000
-Message-ID: <210041.c3209492281@nixpkgs.nixlore.dev>
-In-Reply-To: <210041@nixpkgs.nixlore.dev>
-References: <210041@nixpkgs.nixlore.dev>
+Subject: Re: Packaging Request: meta hermit (deterministic scheduling containers)
+Date: Sat, 30 Aug 2025 07:03:02 +0000
+Message-ID: <209892.c3239016439@nixpkgs.nixlore.dev>
+In-Reply-To: <209892@nixpkgs.nixlore.dev>
+References: <209892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210041#issuecomment-3209492281
-X-GitHub-Login: TechnoStrife
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209892#issuecomment-3239016439
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In case someone still finds this issue, make sure to reboot the machine so that new udev ACL rules (introduced by #333961) can be applied to the drives.
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
+
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14
