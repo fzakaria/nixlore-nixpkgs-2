@@ -1,17 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "ibizaman" <ibizaman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: RFC: `ensure`-style options in NixOS modules
-Date: Sat, 30 Aug 2025 12:53:49 +0000
-Message-ID: <206467.c3239246108@nixpkgs.nixlore.dev>
+Date: Sun, 31 Aug 2025 19:43:38 +0000
+Message-ID: <206467.c3240368050@nixpkgs.nixlore.dev>
 In-Reply-To: <206467@nixpkgs.nixlore.dev>
 References: <206467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206467#issuecomment-3239246108
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206467#issuecomment-3240368050
+X-GitHub-Login: ibizaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I wanted to get some opinions on if we should add these ensure* options here in nixpkgs or if they should be kept downstream. Do they indeed fall into what we want the future of state management in Nix to be?
+@Ma27 Sorry I don't have all the context but, assuming we can take a fresh start and we live in a universe with spherical cows, what behavior would you want from this kind of options?
 
-Given the experiences I had with ensure* in postgresql, I'm strongly opposed.
+(Note also [aanderse's comment](https://github.com/NixOS/nixpkgs/pull/425923#issuecomment-3236723198) stating the options I used are not exactly _ensure_ options although TBH I'm not sure what that means).
