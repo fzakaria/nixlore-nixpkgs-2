@@ -1,28 +1,21 @@
-From: "Sepero" <Sepero@users.noreply.github.com>
+From: "psionic-k" <psionic-k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Module request: config.zswap
-Date: Sun, 15 Jun 2025 08:45:44 +0000
-Message-ID: <119244.c2973595590@nixpkgs.nixlore.dev>
+Date: Mon, 01 Sep 2025 06:38:11 +0000
+Message-ID: <119244.c3241039873@nixpkgs.nixlore.dev>
 In-Reply-To: <119244@nixpkgs.nixlore.dev>
 References: <119244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119244#issuecomment-2973595590
-X-GitHub-Login: Sepero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119244#issuecomment-3241039873
+X-GitHub-Login: psionic-k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thoughts on how we might want to move forward?
+All I can say is that having a parameter called `zramSwap` that is all about zram and not about zswap is kind of misleading.  I'm just going to state this with blind confidence to hopefully get it wrong again in order to illustrate that there seems to be two things we're talking about with a blurry set of named options that only apply to just one thing.
 
-My preference:
-Do nothing and document it on the wiki on how to configure it via boot.kernelParams https://wiki.nixos.org/wiki/Swap#Zswap_swap_cache.
+It would seem that zram is subtype of zswap, but no.  zram supports a lot of options that zswap does not, such as recompression.  While zram in NixOS has a backing device option, configuring this to write idle pages to the backing device is a bit mysterious and has lead me to several OOMs while attempting to verify that I have a working setup (I do not).
 
-It would be good to include the solution by @oxalica to the Wiki.
-```
-{
-  systemd.tmpfiles.settings."zswap" = {
-    "/sys/module/zswap/parameters/enabled"."w-".argument = "1";
-    "/sys/module/zswap/parameters/zpool"."w-".argument = "zsmalloc"; # Already the default algo for new kernels.
-  };
-}
-```
+Most of the strangeness can probably be traced back to the kernel.  At first glance, I just assumed that compressed pages would be swapped to disk in their compressed form.  Everything I can read (and I hope it's just wrong) indicates that the pages are first decompressed and then swapped.  This stuff is not incredibly new, but seems to have gotten stuck in development limbo at the kernel level.
+
+I really don't want to be dramatic, but to anyone considering changes, I would set my expectations to "this is catastrophically ambiguous for users" so that the extreme changes and depredations that are necessary can proceed.
