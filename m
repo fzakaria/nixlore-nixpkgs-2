@@ -1,58 +1,24 @@
-From: "oblique" <oblique@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Empty (but defined) bridges.*.interfaces = [ ] doesn't trigger restart of `network-setup` service on config switch
-Date: Mon, 07 Apr 2025 16:10:20 +0000
-Message-ID: <98311.c2783889632@nixpkgs.nixlore.dev>
-In-Reply-To: <98311@nixpkgs.nixlore.dev>
-References: <98311@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Shuvit
+Date: Tue, 02 Sep 2025 15:39:04 +0000
+Message-ID: <98543.c3245863051@nixpkgs.nixlore.dev>
+In-Reply-To: <98543@nixpkgs.nixlore.dev>
+References: <98543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98311#issuecomment-2783889632
-X-GitHub-Login: oblique
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98543#issuecomment-3245863051
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It turns out the workaround I wrote above doesn't always work and I don't understand why.
-However I found a proper solution. The empty `interfaces` is supported when `useNetworkd` is enabled.
-This is my config:
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-```nix
-  networking = {
-    useNetworkd = true;
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
 
-    bridges = {
-      containers0.interfaces = [ ];
-    };
-
-    interfaces = {
-      eth0.ipv4.addresses = [
-        {
-          address = "192.168.0.2";
-          prefixLength = 24;
-        }
-      ];
-
-      containers0.ipv4.addresses = [
-        {
-          address = "10.10.10.1";
-          prefixLength = 24;
-        }
-      ];
-    };
-
-    defaultGateway = {
-      address = "192.168.0.1";
-      interface = "eth0";
-    };
-
-    nameservers = [ "192.168.0.1" ];
-
-    nat = {
-      enable = true;
-      internalInterfaces = [ "containers0" ];
-      externalInterface = "eth0";
-    };
-
-    firewall.enable = true;
-  };
-```
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14
