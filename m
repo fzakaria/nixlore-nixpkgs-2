@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add memkind
-Date: Tue, 02 Sep 2025 15:38:16 +0000
-Message-ID: <138014.c3245860544@nixpkgs.nixlore.dev>
-In-Reply-To: <138014@nixpkgs.nixlore.dev>
-References: <138014@nixpkgs.nixlore.dev>
+Subject: Re: packaging request: PSScriptAnalyzer
+Date: Tue, 02 Sep 2025 15:38:17 +0000
+Message-ID: <137967.c3245860600@nixpkgs.nixlore.dev>
+In-Reply-To: <137967@nixpkgs.nixlore.dev>
+References: <137967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138014#issuecomment-3245860544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137967#issuecomment-3245860600
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
