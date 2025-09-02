@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: cinc-client
-Date: Tue, 02 Sep 2025 15:29:52 +0000
-Message-ID: <226773.c3245831003@nixpkgs.nixlore.dev>
-In-Reply-To: <226773@nixpkgs.nixlore.dev>
-References: <226773@nixpkgs.nixlore.dev>
+Subject: Re: Package request: cinc-auditor
+Date: Tue, 02 Sep 2025 15:29:53 +0000
+Message-ID: <226772.c3245831089@nixpkgs.nixlore.dev>
+In-Reply-To: <226772@nixpkgs.nixlore.dev>
+References: <226772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226773#issuecomment-3245831003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226772#issuecomment-3245831089
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
