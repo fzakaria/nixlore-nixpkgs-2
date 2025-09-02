@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package iDRAC Service Module
-Date: Tue, 02 Sep 2025 15:35:35 +0000
-Message-ID: <209944.closed.1756827335@nixpkgs.nixlore.dev>
-In-Reply-To: <209944@nixpkgs.nixlore.dev>
-References: <209944@nixpkgs.nixlore.dev>
+Subject: Re: Init JoyShockMapper at v3.4.0
+Date: Tue, 02 Sep 2025 15:35:36 +0000
+Message-ID: <209810.closed.1756827336@nixpkgs.nixlore.dev>
+In-Reply-To: <209810@nixpkgs.nixlore.dev>
+References: <209810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209810
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
