@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pigallery2
+Subject: Re: Celestron packaging requests
 Date: Tue, 02 Sep 2025 15:30:50 +0000
-Message-ID: <185658.c3245834495@nixpkgs.nixlore.dev>
-In-Reply-To: <185658@nixpkgs.nixlore.dev>
-References: <185658@nixpkgs.nixlore.dev>
+Message-ID: <185799.c3245834461@nixpkgs.nixlore.dev>
+In-Reply-To: <185799@nixpkgs.nixlore.dev>
+References: <185799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185658#issuecomment-3245834495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185799#issuecomment-3245834461
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
