@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Openlitespeed
-Date: Tue, 02 Sep 2025 15:34:56 +0000
-Message-ID: <244542.closed.1756827296@nixpkgs.nixlore.dev>
-In-Reply-To: <244542@nixpkgs.nixlore.dev>
-References: <244542@nixpkgs.nixlore.dev>
+Subject: Re: Package request: envoy darwin support
+Date: Tue, 02 Sep 2025 15:34:57 +0000
+Message-ID: <244183.closed.1756827297@nixpkgs.nixlore.dev>
+In-Reply-To: <244183@nixpkgs.nixlore.dev>
+References: <244183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244183
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
