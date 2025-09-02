@@ -1,19 +1,24 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_linux_package_set_=E2=80=93_hardened_kernels_re?= =?utf-8?q?lated_clean_up?=
-Date: Mon, 14 Jul 2025 20:56:09 +0000
-Message-ID: <137993.c3070958240@nixpkgs.nixlore.dev>
-In-Reply-To: <137993@nixpkgs.nixlore.dev>
-References: <137993@nixpkgs.nixlore.dev>
+Subject: Re: Add memkind
+Date: Tue, 02 Sep 2025 15:38:16 +0000
+Message-ID: <138014.c3245860544@nixpkgs.nixlore.dev>
+In-Reply-To: <138014@nixpkgs.nixlore.dev>
+References: <138014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137993#issuecomment-3070958240
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138014#issuecomment-3245860544
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 👎 from me.
-> 
-> After 5ish years I still stumble upon `linuxKernel.kernels.X` et al. every single time and this is pretty frustrating. I'd like to not have another way of "structuring" things.
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-The restructuring from this PR wouldn't change this (if I read it correctly). It is merely an internal grouping to ease testing etc.
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14
