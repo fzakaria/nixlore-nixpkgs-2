@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Projector installer
-Date: Tue, 02 Sep 2025 15:38:14 +0000
-Message-ID: <138436.c3245860412@nixpkgs.nixlore.dev>
-In-Reply-To: <138436@nixpkgs.nixlore.dev>
-References: <138436@nixpkgs.nixlore.dev>
+Subject: Re: Package Switchboard Screen Time & Limits Plug
+Date: Tue, 02 Sep 2025 15:38:16 +0000
+Message-ID: <138422.c3245860493@nixpkgs.nixlore.dev>
+In-Reply-To: <138422@nixpkgs.nixlore.dev>
+References: <138422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138436#issuecomment-3245860412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138422#issuecomment-3245860493
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
