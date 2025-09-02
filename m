@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: cinc-workstation
-Date: Tue, 02 Sep 2025 15:29:51 +0000
-Message-ID: <226775.c3245830966@nixpkgs.nixlore.dev>
-In-Reply-To: <226775@nixpkgs.nixlore.dev>
-References: <226775@nixpkgs.nixlore.dev>
+Subject: Re: Package request: cinc-client
+Date: Tue, 02 Sep 2025 15:29:52 +0000
+Message-ID: <226773.c3245831003@nixpkgs.nixlore.dev>
+In-Reply-To: <226773@nixpkgs.nixlore.dev>
+References: <226773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226775#issuecomment-3245830966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226773#issuecomment-3245831003
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
