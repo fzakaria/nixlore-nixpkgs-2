@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: hangover
-Date: Tue, 02 Sep 2025 15:29:47 +0000
-Message-ID: <230536.c3245830746@nixpkgs.nixlore.dev>
-In-Reply-To: <230536@nixpkgs.nixlore.dev>
-References: <230536@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Chapel
+Date: Tue, 02 Sep 2025 15:29:48 +0000
+Message-ID: <230415.c3245830812@nixpkgs.nixlore.dev>
+In-Reply-To: <230415@nixpkgs.nixlore.dev>
+References: <230415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230536#issuecomment-3245830746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230415#issuecomment-3245830812
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
