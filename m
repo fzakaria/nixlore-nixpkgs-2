@@ -1,17 +1,24 @@
-From: "psychosis448" <psychosis448@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Configure Docker proxy without configuring proxy for entire system
-Date: Fri, 22 Aug 2025 20:26:39 +0000
-Message-ID: <103559.c3215534996@nixpkgs.nixlore.dev>
-In-Reply-To: <103559@nixpkgs.nixlore.dev>
-References: <103559@nixpkgs.nixlore.dev>
+Subject: Re: [packaging request] libnx
+Date: Tue, 02 Sep 2025 15:38:59 +0000
+Message-ID: <103968.c3245862795@nixpkgs.nixlore.dev>
+In-Reply-To: <103968@nixpkgs.nixlore.dev>
+References: <103968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103559#issuecomment-3215534996
-X-GitHub-Login: psychosis448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103968#issuecomment-3245862795
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can use `virtualisation.docker.daemon.settings` to configure the docker daemon settings.
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-All configuration options: https://docs.docker.com/reference/cli/dockerd/#on-linux
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14
