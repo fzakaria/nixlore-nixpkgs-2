@@ -1,24 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Handle sddm themes declaratively
-Date: Tue, 02 Sep 2025 15:39:03 +0000
-Message-ID: <99071.c3245862997@nixpkgs.nixlore.dev>
-In-Reply-To: <99071@nixpkgs.nixlore.dev>
-References: <99071@nixpkgs.nixlore.dev>
+Subject: Re: Skipper 3.2.25 and Pulpo 1.1.3
+Date: Tue, 02 Sep 2025 15:40:16 +0000
+Message-ID: <99232.closed.1756827616@nixpkgs.nixlore.dev>
+In-Reply-To: <99232@nixpkgs.nixlore.dev>
+References: <99232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99071#issuecomment-3245862997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99232
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
-
-As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
-
-[community]: https://nixos.org/community
-[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
-[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
-[Matrix]: https://matrix.to/#/#dev:nixos.org
-[Discourse]: https://discourse.nixos.org/c/dev/14
+Closed as not planned.
