@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Mugshot
-Date: Tue, 02 Sep 2025 15:29:31 +0000
-Message-ID: <238534.c3245829863@nixpkgs.nixlore.dev>
-In-Reply-To: <238534@nixpkgs.nixlore.dev>
-References: <238534@nixpkgs.nixlore.dev>
+Subject: Re: Package request: xdman
+Date: Tue, 02 Sep 2025 15:29:33 +0000
+Message-ID: <238346.c3245829929@nixpkgs.nixlore.dev>
+In-Reply-To: <238346@nixpkgs.nixlore.dev>
+References: <238346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238534#issuecomment-3245829863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238346#issuecomment-3245829929
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
