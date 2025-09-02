@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Scrypted
-Date: Tue, 02 Sep 2025 15:30:00 +0000
-Message-ID: <220494.c3245831503@nixpkgs.nixlore.dev>
-In-Reply-To: <220494@nixpkgs.nixlore.dev>
-References: <220494@nixpkgs.nixlore.dev>
+Subject: Re: testkube client
+Date: Tue, 02 Sep 2025 15:30:02 +0000
+Message-ID: <220191.c3245831594@nixpkgs.nixlore.dev>
+In-Reply-To: <220191@nixpkgs.nixlore.dev>
+References: <220191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220494#issuecomment-3245831503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220191#issuecomment-3245831594
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
