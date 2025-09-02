@@ -1,21 +1,24 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gnome: let nautilus show audio/video properties
-Date: Sat, 30 Aug 2025 23:07:59 +0000
-Message-ID: <198617.c3239596392@nixpkgs.nixlore.dev>
-In-Reply-To: <198617@nixpkgs.nixlore.dev>
-References: <198617@nixpkgs.nixlore.dev>
+Subject: Re: Sferum
+Date: Tue, 02 Sep 2025 15:30:31 +0000
+Message-ID: <199020.c3245833390@nixpkgs.nixlore.dev>
+In-Reply-To: <199020@nixpkgs.nixlore.dev>
+References: <199020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198617#issuecomment-3239596392
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199020#issuecomment-3245833390
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't understand why yet, but this patch seems to cause pulseaudio to fail creating a gstreamer capsfilter in nixos 22.11: https://github.com/NixOS/nixpkgs/issues/203919
-> [...]
-> After too much debugging, I eventually found that on nixos-22.11, pulseaudio.service starts the _unwrapped_ binary:
-> [...]
-> This is a regression compared to nixos-22.05 [which runs the _wrapped_ binary]:
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-For the archive, the regression I thought was due to this PR was due to pulseaudio, and it was fixed in c26ff1ed9badf9ec4e5c572a755985360f682010.
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14
