@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: cqrprop
-Date: Tue, 02 Sep 2025 15:38:05 +0000
-Message-ID: <142328.c3245859911@nixpkgs.nixlore.dev>
-In-Reply-To: <142328@nixpkgs.nixlore.dev>
-References: <142328@nixpkgs.nixlore.dev>
+Subject: Re: Package request: ESO Addon Manager
+Date: Tue, 02 Sep 2025 15:38:07 +0000
+Message-ID: <142228.c3245859999@nixpkgs.nixlore.dev>
+In-Reply-To: <142228@nixpkgs.nixlore.dev>
+References: <142228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142328#issuecomment-3245859911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142228#issuecomment-3245859999
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
