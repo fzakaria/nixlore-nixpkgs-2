@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PAC
-Date: Tue, 02 Sep 2025 15:30:41 +0000
-Message-ID: <192440.c3245833958@nixpkgs.nixlore.dev>
-In-Reply-To: <192440@nixpkgs.nixlore.dev>
-References: <192440@nixpkgs.nixlore.dev>
+Subject: Re: bytehound
+Date: Tue, 02 Sep 2025 15:30:42 +0000
+Message-ID: <192352.c3245834034@nixpkgs.nixlore.dev>
+In-Reply-To: <192352@nixpkgs.nixlore.dev>
+References: <192352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/192440#issuecomment-3245833958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/192352#issuecomment-3245834034
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
