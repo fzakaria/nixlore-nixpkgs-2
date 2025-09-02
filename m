@@ -1,21 +1,24 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chrootenv: ignore SIGINT while waiting for child
-Date: Mon, 28 Jul 2025 22:17:17 +0000
-Message-ID: <95360.c3130022763@nixpkgs.nixlore.dev>
-In-Reply-To: <95360@nixpkgs.nixlore.dev>
-References: <95360@nixpkgs.nixlore.dev>
+Subject: Re: Package Progress Quest
+Date: Tue, 02 Sep 2025 15:39:06 +0000
+Message-ID: <95501.c3245863155@nixpkgs.nixlore.dev>
+In-Reply-To: <95501@nixpkgs.nixlore.dev>
+References: <95501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95360#issuecomment-3130022763
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95501#issuecomment-3245863155
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm still carrying this patch in my local nixpkgs, so I decided to take a look at the state of things chrootenv and bwrap.
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-The bubblewrap issue is still open: https://github.com/containers/bubblewrap/issues/369, and there's been a lot of discussion in the referenced PRs.
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
 
-Someone on there suggested running `setpgid -f [command]` inside the wrapper, and that does fix ^C in both wrappers, but breaks ^Z.
-
-The most promising fix seems to be: https://github.com/containers/bubblewrap/pull/586.
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14
