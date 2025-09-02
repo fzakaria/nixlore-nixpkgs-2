@@ -1,15 +1,24 @@
-From: "bn-jbischko" <bn-jbischko@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mutableUsers=false and root.hashedPassword is set, yet nixos-install prompts for password:
-Date: Thu, 24 Jul 2025 11:40:28 +0000
-Message-ID: <95778.c3113129515@nixpkgs.nixlore.dev>
-In-Reply-To: <95778@nixpkgs.nixlore.dev>
-References: <95778@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Defold game engine
+Date: Tue, 02 Sep 2025 15:39:05 +0000
+Message-ID: <95761.c3245863122@nixpkgs.nixlore.dev>
+In-Reply-To: <95761@nixpkgs.nixlore.dev>
+References: <95761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95778#issuecomment-3113129515
-X-GitHub-Login: bn-jbischko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95761#issuecomment-3245863122
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we prioritize this, please. It's still not fixed.
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
+
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14
