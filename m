@@ -1,29 +1,24 @@
-From: "Blezz-tech" <Blezz-tech@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vivaldi: Add KDE's Plasma Browser Integration
-Date: Wed, 21 May 2025 18:49:36 +0000
-Message-ID: <239998.c2898914561@nixpkgs.nixlore.dev>
-In-Reply-To: <239998@nixpkgs.nixlore.dev>
-References: <239998@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Javy
+Date: Tue, 02 Sep 2025 15:29:30 +0000
+Message-ID: <239900.c3245829800@nixpkgs.nixlore.dev>
+In-Reply-To: <239900@nixpkgs.nixlore.dev>
+References: <239900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239998#issuecomment-2898914561
-X-GitHub-Login: Blezz-tech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239900#issuecomment-3245829800
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Try the NixOS module
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-```nix
-{
-  programs.chromium = {
-    enable = true;
-    enablePlasmaBrowserIntegration = true;
-  };
-}
-```
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
 
-links:
-
-- https://search.nixos.org/options?channel=unstable&show=programs.chromium.enable&from=0&size=50&sort=relevance&type=packages&query=programs.chromium.enable
-- https://search.nixos.org/options?channel=unstable&show=programs.chromium.enablePlasmaBrowserIntegration&from=0&size=50&sort=relevance&type=packages&query=programs.chromium.enablePlasmaBrowserIntegration
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14
