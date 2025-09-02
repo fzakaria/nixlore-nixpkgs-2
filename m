@@ -1,24 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: packaging request: browservice
-Date: Tue, 02 Sep 2025 15:30:32 +0000
-Message-ID: <198547.c3245833437@nixpkgs.nixlore.dev>
-In-Reply-To: <198547@nixpkgs.nixlore.dev>
-References: <198547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pigallery2: init at 1.9.3
+Date: Tue, 02 Sep 2025 15:35:43 +0000
+Message-ID: <198237.c3245851957@nixpkgs.nixlore.dev>
+In-Reply-To: <198237@nixpkgs.nixlore.dev>
+References: <198237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198547#issuecomment-3245833437
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198237#issuecomment-3245851957
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
+> Hi @GaetanLepage do you still plan to work on this? If so, you can try overriding a vips-8.12.2 and add that to buildInputs, then add pkg-config to nativeBuildInputs.
+> 
+> You can do something similar to:
+> 
+>     * https://git.sr.ht/~prince213/nix-packages/tree/main/item/pkgs/nodebb/default.nix#L28; and
+> 
+>     * https://git.sr.ht/~prince213/nix-packages/tree/main/item/pkgs/vips_8_14_5/default.nix.
 
-As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+Sorry, this completely escape my list.
+Feel free to take-over, either by re-opening and force-pushing to this branch or creating a new one.
+You can take whatever I started.
 
-[community]: https://nixos.org/community
-[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
-[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
-[Matrix]: https://matrix.to/#/#dev:nixos.org
-[Discourse]: https://discourse.nixos.org/c/dev/14
+I will close this PR as I don't plan to spend more time on it.
