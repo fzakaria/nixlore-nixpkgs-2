@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging Request: FireDragon Browser
-Date: Tue, 02 Sep 2025 15:30:52 +0000
-Message-ID: <183035.c3245834615@nixpkgs.nixlore.dev>
-In-Reply-To: <183035@nixpkgs.nixlore.dev>
-References: <183035@nixpkgs.nixlore.dev>
+Subject: Re: apifox
+Date: Tue, 02 Sep 2025 15:30:53 +0000
+Message-ID: <182978.c3245834652@nixpkgs.nixlore.dev>
+In-Reply-To: <182978@nixpkgs.nixlore.dev>
+References: <182978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/183035#issuecomment-3245834615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182978#issuecomment-3245834652
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
