@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Packaging Request] ryujinx-ldn
-Date: Tue, 02 Sep 2025 16:37:39 +0000
-Message-ID: <187020.c3246054071@nixpkgs.nixlore.dev>
-In-Reply-To: <187020@nixpkgs.nixlore.dev>
-References: <187020@nixpkgs.nixlore.dev>
+Subject: Re: Macaulay2
+Date: Tue, 02 Sep 2025 16:37:40 +0000
+Message-ID: <186823.c3246054139@nixpkgs.nixlore.dev>
+In-Reply-To: <186823@nixpkgs.nixlore.dev>
+References: <186823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187020#issuecomment-3246054071
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186823#issuecomment-3246054139
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
