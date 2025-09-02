@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: exifcleaner
-Date: Tue, 02 Sep 2025 15:29:16 +0000
-Message-ID: <252827.c3245828981@nixpkgs.nixlore.dev>
-In-Reply-To: <252827@nixpkgs.nixlore.dev>
-References: <252827@nixpkgs.nixlore.dev>
+Subject: Re: Package request: sunflow renderer
+Date: Tue, 02 Sep 2025 15:29:17 +0000
+Message-ID: <252784.c3245829013@nixpkgs.nixlore.dev>
+In-Reply-To: <252784@nixpkgs.nixlore.dev>
+References: <252784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252827#issuecomment-3245828981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252784#issuecomment-3245829013
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
