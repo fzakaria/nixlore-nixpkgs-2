@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: jetbrains.teamcity
-Date: Tue, 02 Sep 2025 15:38:24 +0000
-Message-ID: <136796.c3245860942@nixpkgs.nixlore.dev>
-In-Reply-To: <136796@nixpkgs.nixlore.dev>
-References: <136796@nixpkgs.nixlore.dev>
+Subject: Re: GNU Anastasis
+Date: Tue, 02 Sep 2025 15:38:25 +0000
+Message-ID: <136776.c3245861013@nixpkgs.nixlore.dev>
+In-Reply-To: <136776@nixpkgs.nixlore.dev>
+References: <136776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136796#issuecomment-3245860942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136776#issuecomment-3245861013
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
