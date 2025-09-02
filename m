@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: rom-properties
-Date: Tue, 02 Sep 2025 15:29:08 +0000
-Message-ID: <257725.c3245828519@nixpkgs.nixlore.dev>
-In-Reply-To: <257725@nixpkgs.nixlore.dev>
-References: <257725@nixpkgs.nixlore.dev>
+Subject: Re: Package request: frab
+Date: Tue, 02 Sep 2025 15:29:09 +0000
+Message-ID: <257569.c3245828579@nixpkgs.nixlore.dev>
+In-Reply-To: <257569@nixpkgs.nixlore.dev>
+References: <257569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257725#issuecomment-3245828519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257569#issuecomment-3245828579
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
