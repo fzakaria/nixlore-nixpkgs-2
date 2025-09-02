@@ -1,33 +1,24 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sane does not offer a way to add firmware-files
-Date: Mon, 10 Mar 2025 20:53:25 +0000
-Message-ID: <112337.c2711798972@nixpkgs.nixlore.dev>
-In-Reply-To: <112337@nixpkgs.nixlore.dev>
-References: <112337@nixpkgs.nixlore.dev>
+Subject: Re: Request for the addition of gazebosim to nixpkgs
+Date: Tue, 02 Sep 2025 15:38:51 +0000
+Message-ID: <112404.c3245862384@nixpkgs.nixlore.dev>
+In-Reply-To: <112404@nixpkgs.nixlore.dev>
+References: <112404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112337#issuecomment-2711798972
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112404#issuecomment-3245862384
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-> A cleaner way would be to have a `hardware.sane.package` option 
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
 
-This option has since been introduced: https://github.com/NixOS/nixpkgs/commit/d65c4445a9842de6759719b131227293df1b5549
-
-But this only helps when `saned` is used. Many programs (such as simple-scan, libreoffice, Lutris/Bottles,...) use the backend directly. Unless `sane-backend` is modified to discover additional firmware at runtime (instead of searching its own nix-store-path), rebuilds might be pretty much unavoidable.
-
-To limit the extend of rebuilds, one can use
-```nix
-pkgs.simple-scan.override { sane-backends = pkgs.sane-backends.override {
-    # expects `1300_0C26.nal` to be relative to this file
-    extraFirmware = [{
-      src = ./.;
-      name = "1300_0C26.nal";
-      backend = "epjitsu";
-    }];
-  };
-};
-```
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14
