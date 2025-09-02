@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: guayadeque
+Subject: Re: Package request: Grammatical Framework
 Date: Tue, 02 Sep 2025 15:29:34 +0000
-Message-ID: <236809.c3245830037@nixpkgs.nixlore.dev>
-In-Reply-To: <236809@nixpkgs.nixlore.dev>
-References: <236809@nixpkgs.nixlore.dev>
+Message-ID: <236861.c3245829998@nixpkgs.nixlore.dev>
+In-Reply-To: <236861@nixpkgs.nixlore.dev>
+References: <236861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236809#issuecomment-3245830037
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236861#issuecomment-3245829998
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
