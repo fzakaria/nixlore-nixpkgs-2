@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: flipperzero-firmware
+Subject: Re: Package request: Moosync
 Date: Tue, 02 Sep 2025 15:29:28 +0000
-Message-ID: <242301.c3245829695@nixpkgs.nixlore.dev>
-In-Reply-To: <242301@nixpkgs.nixlore.dev>
-References: <242301@nixpkgs.nixlore.dev>
+Message-ID: <242361.c3245829646@nixpkgs.nixlore.dev>
+In-Reply-To: <242361@nixpkgs.nixlore.dev>
+References: <242361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242301#issuecomment-3245829695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242361#issuecomment-3245829646
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
