@@ -1,17 +1,24 @@
-From: "JMartJonesy" <JMartJonesy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome-keyring: unable to create new keyring
-Date: Sat, 02 Nov 2024 20:05:32 +0000
-Message-ID: <174099.c2453113227@nixpkgs.nixlore.dev>
-In-Reply-To: <174099@nixpkgs.nixlore.dev>
-References: <174099@nixpkgs.nixlore.dev>
+Subject: Re: Package Safing's Portmaster
+Date: Tue, 02 Sep 2025 16:37:45 +0000
+Message-ID: <174194.c3246054419@nixpkgs.nixlore.dev>
+In-Reply-To: <174194@nixpkgs.nixlore.dev>
+References: <174194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/174099#issuecomment-2453113227
-X-GitHub-Login: JMartJonesy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/174194#issuecomment-3246054419
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm having trouble following the current status of this issue. I am using NixOS with Hyprland and have gnome-keyring setup through home-manager. This was all in the attempt to fix an issue where 1Password can't save my 2FA token. The reason I am using the home-manager setup for gnome-keyring is so I can easily disable the ssh-agent used by gnome-keyring, using the components param, as I use the ssh-agent offered by 1Password. 
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-Is there any work around for using home-manager or is it only possible to setup gnome-kerying through NixOS?
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14
