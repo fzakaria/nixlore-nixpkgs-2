@@ -1,17 +1,24 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: No way to customize manim's LaTeX package
-Date: Tue, 29 Apr 2025 17:45:51 +0000
-Message-ID: <249566.c2839715776@nixpkgs.nixlore.dev>
-In-Reply-To: <249566@nixpkgs.nixlore.dev>
-References: <249566@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Conan 1.60
+Date: Tue, 02 Sep 2025 16:37:21 +0000
+Message-ID: <249790.c3246053254@nixpkgs.nixlore.dev>
+In-Reply-To: <249790@nixpkgs.nixlore.dev>
+References: <249790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249566#issuecomment-2839715776
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249790#issuecomment-3246053254
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->             (manim.overrideAttrs { texliveInfraOnly = texliveInfraOnly.withPackages (ps: [ ps.mathtools ]); })
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-My apologies @rasmus-kirk, I believe my example should have said `manim.override` instead of `overrideAttrs`. That should fix your problem.
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14
