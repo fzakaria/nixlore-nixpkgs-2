@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Globus Connect Personal
-Date: Tue, 02 Sep 2025 15:31:02 +0000
-Message-ID: <172889.c3245835151@nixpkgs.nixlore.dev>
-In-Reply-To: <172889@nixpkgs.nixlore.dev>
-References: <172889@nixpkgs.nixlore.dev>
+Subject: Re: Android Messages Desktop
+Date: Tue, 02 Sep 2025 15:31:03 +0000
+Message-ID: <172882.c3245835224@nixpkgs.nixlore.dev>
+In-Reply-To: <172882@nixpkgs.nixlore.dev>
+References: <172882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172889#issuecomment-3245835151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172882#issuecomment-3245835224
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
