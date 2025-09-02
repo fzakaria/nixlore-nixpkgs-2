@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: TeamSpeak3 plugins
-Date: Tue, 02 Sep 2025 15:39:27 +0000
-Message-ID: <146932.closed.1756827567@nixpkgs.nixlore.dev>
-In-Reply-To: <146932@nixpkgs.nixlore.dev>
-References: <146932@nixpkgs.nixlore.dev>
+Subject: Re: Set specialisation as default
+Date: Tue, 02 Sep 2025 23:01:09 +0000
+Message-ID: <146641.c3247059654@nixpkgs.nixlore.dev>
+In-Reply-To: <146641@nixpkgs.nixlore.dev>
+References: <146641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146932
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146641#issuecomment-3247059654
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Bumping this, would be extremely nice to have.
+
+If no one wants to implement it, it would at least be nice to know _how_ to do it on our end, so we could get this functionality without needing to burden the implementation of it here.
