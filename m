@@ -1,15 +1,24 @@
-From: "JustAlternate" <JustAlternate@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Request: Waterfox
-Date: Mon, 07 Apr 2025 08:54:33 +0000
-Message-ID: <153357.c2782513285@nixpkgs.nixlore.dev>
-In-Reply-To: <153357@nixpkgs.nixlore.dev>
-References: <153357@nixpkgs.nixlore.dev>
+Subject: Re: [Packaging request] NocoDB
+Date: Tue, 02 Sep 2025 15:37:54 +0000
+Message-ID: <153512.c3245859287@nixpkgs.nixlore.dev>
+In-Reply-To: <153512@nixpkgs.nixlore.dev>
+References: <153512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153357#issuecomment-2782513285
-X-GitHub-Login: JustAlternate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153512#issuecomment-3245859287
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In progress : https://github.com/NixOS/nixpkgs/pull/388679
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
+
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14
