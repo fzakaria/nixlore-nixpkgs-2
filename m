@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: iVentoy
-Date: Tue, 02 Sep 2025 15:29:27 +0000
-Message-ID: <242443.c3245829597@nixpkgs.nixlore.dev>
-In-Reply-To: <242443@nixpkgs.nixlore.dev>
-References: <242443@nixpkgs.nixlore.dev>
+Subject: Re: Package request: flipperzero-firmware
+Date: Tue, 02 Sep 2025 15:29:28 +0000
+Message-ID: <242301.c3245829695@nixpkgs.nixlore.dev>
+In-Reply-To: <242301@nixpkgs.nixlore.dev>
+References: <242301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242443#issuecomment-3245829597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242301#issuecomment-3245829695
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
