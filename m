@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging request: UnReal World
-Date: Tue, 02 Sep 2025 15:38:21 +0000
-Message-ID: <137300.c3245860824@nixpkgs.nixlore.dev>
-In-Reply-To: <137300@nixpkgs.nixlore.dev>
-References: <137300@nixpkgs.nixlore.dev>
+Subject: Re: Package Request: Codex (note-taking app for programmers and CS students)
+Date: Tue, 02 Sep 2025 15:38:23 +0000
+Message-ID: <137246.c3245860884@nixpkgs.nixlore.dev>
+In-Reply-To: <137246@nixpkgs.nixlore.dev>
+References: <137246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137300#issuecomment-3245860824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137246#issuecomment-3245860884
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
