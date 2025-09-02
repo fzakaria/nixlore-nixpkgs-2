@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: xash3d-fwgs
-Date: Tue, 02 Sep 2025 15:29:43 +0000
-Message-ID: <231696.c3245830495@nixpkgs.nixlore.dev>
-In-Reply-To: <231696@nixpkgs.nixlore.dev>
-References: <231696@nixpkgs.nixlore.dev>
+Subject: Re: Package request: DiscImageCreator
+Date: Tue, 02 Sep 2025 15:29:44 +0000
+Message-ID: <231695.c3245830553@nixpkgs.nixlore.dev>
+In-Reply-To: <231695@nixpkgs.nixlore.dev>
+References: <231695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231696#issuecomment-3245830495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231695#issuecomment-3245830553
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
