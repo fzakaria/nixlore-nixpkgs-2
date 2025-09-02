@@ -1,21 +1,24 @@
-From: "psionic-k" <psionic-k@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Module request: config.zswap
-Date: Mon, 01 Sep 2025 06:38:11 +0000
-Message-ID: <119244.c3241039873@nixpkgs.nixlore.dev>
-In-Reply-To: <119244@nixpkgs.nixlore.dev>
-References: <119244@nixpkgs.nixlore.dev>
+Subject: Re: Package Request: fosspay
+Date: Tue, 02 Sep 2025 15:38:46 +0000
+Message-ID: <119290.c3245862121@nixpkgs.nixlore.dev>
+In-Reply-To: <119290@nixpkgs.nixlore.dev>
+References: <119290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119244#issuecomment-3241039873
-X-GitHub-Login: psionic-k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119290#issuecomment-3245862121
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All I can say is that having a parameter called `zramSwap` that is all about zram and not about zswap is kind of misleading.  I'm just going to state this with blind confidence to hopefully get it wrong again in order to illustrate that there seems to be two things we're talking about with a blurry set of named options that only apply to just one thing.
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-It would seem that zram is subtype of zswap, but no.  zram supports a lot of options that zswap does not, such as recompression.  While zram in NixOS has a backing device option, configuring this to write idle pages to the backing device is a bit mysterious and has lead me to several OOMs while attempting to verify that I have a working setup (I do not).
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
 
-Most of the strangeness can probably be traced back to the kernel.  At first glance, I just assumed that compressed pages would be swapped to disk in their compressed form.  Everything I can read (and I hope it's just wrong) indicates that the pages are first decompressed and then swapped.  This stuff is not incredibly new, but seems to have gotten stuck in development limbo at the kernel level.
-
-I really don't want to be dramatic, but to anyone considering changes, I would set my expectations to "this is catastrophically ambiguous for users" so that the extreme changes and depredations that are necessary can proceed.
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14
