@@ -1,15 +1,24 @@
-From: "serebit" <serebit@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package Request: Wraith Master
-Date: Sun, 31 Aug 2025 23:21:15 +0000
-Message-ID: <131519.c3240485615@nixpkgs.nixlore.dev>
-In-Reply-To: <131519@nixpkgs.nixlore.dev>
-References: <131519@nixpkgs.nixlore.dev>
+Subject: Re: pkg request: pyzfs
+Date: Tue, 02 Sep 2025 15:38:30 +0000
+Message-ID: <131551.c3245861254@nixpkgs.nixlore.dev>
+In-Reply-To: <131551@nixpkgs.nixlore.dev>
+References: <131551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131519#issuecomment-3240485615
-X-GitHub-Login: serebit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131551#issuecomment-3245861254
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@auroraanna I actually made this software myself years ago. It has support for extra Prism-specific features and parameters that OpenRGB isn't built for, but yes, most people will be fine using OpenRGB instead. I don't consider this a necessary inclusion into the repositories.
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
+
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14
