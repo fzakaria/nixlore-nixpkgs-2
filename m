@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging request: PINCE
-Date: Tue, 02 Sep 2025 15:30:21 +0000
-Message-ID: <208981.c3245832724@nixpkgs.nixlore.dev>
-In-Reply-To: <208981@nixpkgs.nixlore.dev>
-References: <208981@nixpkgs.nixlore.dev>
+Subject: Re: Package request: SASM
+Date: Tue, 02 Sep 2025 15:30:22 +0000
+Message-ID: <208858.c3245832808@nixpkgs.nixlore.dev>
+In-Reply-To: <208858@nixpkgs.nixlore.dev>
+References: <208858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208981#issuecomment-3245832724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208858#issuecomment-3245832808
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
