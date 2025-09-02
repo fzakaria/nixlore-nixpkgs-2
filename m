@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging Request: CoCalc
-Date: Tue, 02 Sep 2025 15:30:02 +0000
-Message-ID: <220040.c3245831632@nixpkgs.nixlore.dev>
-In-Reply-To: <220040@nixpkgs.nixlore.dev>
-References: <220040@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Civet
+Date: Tue, 02 Sep 2025 15:30:03 +0000
+Message-ID: <219594.c3245831670@nixpkgs.nixlore.dev>
+In-Reply-To: <219594@nixpkgs.nixlore.dev>
+References: <219594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220040#issuecomment-3245831632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219594#issuecomment-3245831670
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
