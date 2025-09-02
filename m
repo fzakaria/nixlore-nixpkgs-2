@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Ubersicht
-Date: Tue, 02 Sep 2025 15:38:35 +0000
-Message-ID: <127675.c3245861524@nixpkgs.nixlore.dev>
-In-Reply-To: <127675@nixpkgs.nixlore.dev>
-References: <127675@nixpkgs.nixlore.dev>
+Subject: Re: Diaspora
+Date: Tue, 02 Sep 2025 15:38:37 +0000
+Message-ID: <127665.c3245861580@nixpkgs.nixlore.dev>
+In-Reply-To: <127665@nixpkgs.nixlore.dev>
+References: <127665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127675#issuecomment-3245861524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127665#issuecomment-3245861580
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
