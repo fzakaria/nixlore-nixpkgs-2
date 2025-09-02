@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: plait
-Date: Tue, 02 Sep 2025 15:29:10 +0000
-Message-ID: <255534.c3245828667@nixpkgs.nixlore.dev>
-In-Reply-To: <255534@nixpkgs.nixlore.dev>
-References: <255534@nixpkgs.nixlore.dev>
+Subject: Re: Package request: gopreload
+Date: Tue, 02 Sep 2025 15:29:11 +0000
+Message-ID: <255162.c3245828709@nixpkgs.nixlore.dev>
+In-Reply-To: <255162@nixpkgs.nixlore.dev>
+References: <255162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255534#issuecomment-3245828667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255162#issuecomment-3245828709
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
