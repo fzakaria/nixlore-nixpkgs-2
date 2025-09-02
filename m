@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: dev-sidecar
-Date: Tue, 02 Sep 2025 15:29:41 +0000
-Message-ID: <232448.c3245830386@nixpkgs.nixlore.dev>
-In-Reply-To: <232448@nixpkgs.nixlore.dev>
-References: <232448@nixpkgs.nixlore.dev>
+Subject: Re: Package request: openvisualtraceroute
+Date: Tue, 02 Sep 2025 15:29:42 +0000
+Message-ID: <232442.c3245830436@nixpkgs.nixlore.dev>
+In-Reply-To: <232442@nixpkgs.nixlore.dev>
+References: <232442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232448#issuecomment-3245830386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232442#issuecomment-3245830436
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
