@@ -1,17 +1,24 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS + Steam discussion thread
-Date: Mon, 22 Apr 2024 21:32:23 +0000
-Message-ID: <108598.c2070988641@nixpkgs.nixlore.dev>
-In-Reply-To: <108598@nixpkgs.nixlore.dev>
-References: <108598@nixpkgs.nixlore.dev>
+Subject: Re: Packaging Request: Algo VPN
+Date: Tue, 02 Sep 2025 15:38:54 +0000
+Message-ID: <108836.c3245862549@nixpkgs.nixlore.dev>
+In-Reply-To: <108836@nixpkgs.nixlore.dev>
+References: <108836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108598#issuecomment-2070988641
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108836#issuecomment-3245862549
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Many of the steam fixes have been merged 2 years ago in https://github.com/NixOS/nixpkgs/pull/157907, and steam support of NixOS is in a "working, but could use more refinement for some games".
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-Going to close this issue as the main topic (using nix like paradigms to ship binaries) is not super actionable.
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14
