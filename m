@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Swig 4.1.1
-Date: Tue, 02 Sep 2025 15:30:06 +0000
-Message-ID: <218494.c3245831852@nixpkgs.nixlore.dev>
-In-Reply-To: <218494@nixpkgs.nixlore.dev>
-References: <218494@nixpkgs.nixlore.dev>
+Subject: Re: awsvpnclient
+Date: Tue, 02 Sep 2025 15:30:08 +0000
+Message-ID: <218244.c3245831949@nixpkgs.nixlore.dev>
+In-Reply-To: <218244@nixpkgs.nixlore.dev>
+References: <218244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218494#issuecomment-3245831852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218244#issuecomment-3245831949
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
