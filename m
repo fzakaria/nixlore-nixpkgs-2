@@ -1,16 +1,24 @@
-From: "hoh" <hoh@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Meshroom
-Date: Mon, 25 Aug 2025 08:35:18 +0000
-Message-ID: <216403.c3219336525@nixpkgs.nixlore.dev>
-In-Reply-To: <216403@nixpkgs.nixlore.dev>
-References: <216403@nixpkgs.nixlore.dev>
+Subject: Re: Package request: mate-menu
+Date: Tue, 02 Sep 2025 15:30:12 +0000
+Message-ID: <216520.c3245832127@nixpkgs.nixlore.dev>
+In-Reply-To: <216520@nixpkgs.nixlore.dev>
+References: <216520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216403#issuecomment-3219336525
-X-GitHub-Login: hoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216520#issuecomment-3245832127
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A new release (first since 2023) of Meshroom has been published last week:
-[Meshroom 2025.1.0 (2025/08/18)](https://github.com/alicevision/Meshroom/releases/tag/v2025.1.0)
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
+
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14
