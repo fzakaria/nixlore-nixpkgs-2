@@ -1,19 +1,24 @@
-From: "dzmitry-lahoda" <dzmitry-lahoda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [SOLVED] mirroredBoots with / on tmpfs build error: Failed to get blkid info (returned 512) for / on tmpfs at /nix/store/<hash>-install-grub.pl line 202
-Date: Thu, 20 Feb 2025 23:43:32 +0000
-Message-ID: <130125.c2672959559@nixpkgs.nixlore.dev>
-In-Reply-To: <130125@nixpkgs.nixlore.dev>
-References: <130125@nixpkgs.nixlore.dev>
+Subject: Re: Request: cmdmenu (npm package)
+Date: Tue, 02 Sep 2025 15:38:33 +0000
+Message-ID: <130139.c3245861411@nixpkgs.nixlore.dev>
+In-Reply-To: <130139@nixpkgs.nixlore.dev>
+References: <130139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130125#issuecomment-2672959559
-X-GitHub-Login: dzmitry-lahoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130139#issuecomment-3245861411
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see this code 
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-https://github.com/NixOS/nixpkgs/blob/f60a759ae7003b321e7ff0c835fc03fa685b91e1/nixos/modules/system/boot/loader/grub/grub.nix#L715
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
 
-so if I specify `device` it will specify `devices` it will specify `mirroredBoots`, and indeed I got `Failed to get blkid info (returned 512)`?
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14
