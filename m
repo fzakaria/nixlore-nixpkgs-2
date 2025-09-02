@@ -1,16 +1,24 @@
-From: "no-mood" <no-mood@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Help wanted: implicit declaration of function
-Date: Fri, 04 Jul 2025 15:11:28 +0000
-Message-ID: <91609.c3036642580@nixpkgs.nixlore.dev>
-In-Reply-To: <91609@nixpkgs.nixlore.dev>
-References: <91609@nixpkgs.nixlore.dev>
+Subject: Re: Kite - Python and JS autocompletion
+Date: Tue, 02 Sep 2025 15:39:08 +0000
+Message-ID: <91842.c3245863289@nixpkgs.nixlore.dev>
+In-Reply-To: <91842@nixpkgs.nixlore.dev>
+References: <91842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91609#issuecomment-3036642580
-X-GitHub-Login: no-mood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91842#issuecomment-3245863289
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For anyone still experiencing this issue, I resolved it by installing `elfutils` **instead of** libelf. 
-Having both causes this issue for me
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
+
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14
