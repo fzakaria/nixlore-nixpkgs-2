@@ -1,16 +1,16 @@
-From: "paulvictor" <paulvictor@users.noreply.github.com>
+From: "basn" <basn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package request: wazuh-agent
-Date: Wed, 03 Sep 2025 10:21:28 +0000
-Message-ID: <230623.c3248635791@nixpkgs.nixlore.dev>
+Date: Wed, 03 Sep 2025 12:30:46 +0000
+Message-ID: <230623.c3249052345@nixpkgs.nixlore.dev>
 In-Reply-To: <230623@nixpkgs.nixlore.dev>
 References: <230623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230623#issuecomment-3248635791
-X-GitHub-Login: paulvictor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230623#issuecomment-3249052345
+X-GitHub-Login: basn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@basn can you raise an issue at https://github.com/paulvictor/wazuh.nix/issues
-To solve the issue you can tune https://github.com/paulvictor/wazuh.nix/blob/main/modules/wazuh-agent/default.nix#L97 to your usecase.
+@paulvictor ill check on tuning... i have only forked to change version from your repo and doing stable.
+But issues are not open on your repo.
