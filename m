@@ -1,19 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: soar-language-server
-Date: Mon, 18 Aug 2025 11:31:48 +0000
-Message-ID: <252172.c3196272436@nixpkgs.nixlore.dev>
-In-Reply-To: <252172@nixpkgs.nixlore.dev>
-References: <252172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] replace archive http-parser with llhttp
+Date: Thu, 04 Sep 2025 12:47:21 +0000
+Message-ID: <252068.c3253539653@nixpkgs.nixlore.dev>
+In-Reply-To: <252068@nixpkgs.nixlore.dev>
+References: <252068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252172#issuecomment-3196272436
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252068#issuecomment-3253539653
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for opening this package request. Unfortunately, in order to mitigate the unsustainable growth of unmaintained packages, Nixpkgs is no longer using package requests to coordinate new package additions.
-
-This change has the benefit of decreasing future maintainer burden on the long term, and was implemented after several contributors reached a consensus. You can read more about this on Pull Request [391926](https://www.github.com/NixOS/nixpkgs/issues/391926) and Issue [425040](https://www.github.com/NixOS/nixpkgs/issues/425040).
-
-That said, **we encourage you to [contribute](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package) this package as a Pull Request yourself** - should you need any help during packaging, feel free to reach out on [Matrix](https://matrix.to/#/#dev:nixos.org) or [Discourse](https://discourse.nixos.org/c/dev/14). You are also welcome to open custom _Tracking_ issues if you would like the assistance of other volunteers in packaging a software ecosystem.
+follow https://github.com/NixOS/nixpkgs/issues/317263 and https://github.com/NixOS/nixpkgs/pull/439353
