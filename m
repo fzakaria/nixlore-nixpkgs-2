@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: git immediately dies on aarch64-darwin
-Date: Mon, 08 Sep 2025 10:24:40 +0000
-Message-ID: <208951.closed.1757327080@nixpkgs.nixlore.dev>
+Date: Mon, 08 Sep 2025 16:22:05 +0000
+Message-ID: <208951.c3267050775@nixpkgs.nixlore.dev>
 In-Reply-To: <208951@nixpkgs.nixlore.dev>
 References: <208951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208951
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208951#issuecomment-3267050775
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I am pretty sure this is still a very real issue — it’s just intermittent: some binaries work fine, others don’t.
