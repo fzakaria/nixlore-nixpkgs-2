@@ -1,19 +1,33 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: erlang with debugging emulator
-Date: Mon, 18 Aug 2025 11:31:36 +0000
-Message-ID: <256671.c3196271848@nixpkgs.nixlore.dev>
-In-Reply-To: <256671@nixpkgs.nixlore.dev>
-References: <256671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.generator-code: drop
+Date: Mon, 08 Sep 2025 03:30:12 +0000
+Message-ID: <257030.c3264455777@nixpkgs.nixlore.dev>
+In-Reply-To: <257030@nixpkgs.nixlore.dev>
+References: <257030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256671#issuecomment-3196271848
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257030#issuecomment-3264455777
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for opening this package request. Unfortunately, in order to mitigate the unsustainable growth of unmaintained packages, Nixpkgs is no longer using package requests to coordinate new package additions.
+It was never meant to have an executable; this would've been used by the `yo` CLI (as the original PR mentioned).
 
-This change has the benefit of decreasing future maintainer burden on the long term, and was implemented after several contributors reached a consensus. You can read more about this on Pull Request [391926](https://www.github.com/NixOS/nixpkgs/issues/391926) and Issue [425040](https://www.github.com/NixOS/nixpkgs/issues/425040).
+Because this package no longer exists, trying to follow https://code.visualstudio.com/api/get-started/your-first-extension for vscode extension dev results in
+```
+$ yo code                                                                                                           
+Error code 
 
-That said, **we encourage you to [contribute](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package) this package as a Pull Request yourself** - should you need any help during packaging, feel free to reach out on [Matrix](https://matrix.to/#/#dev:nixos.org) or [Discourse](https://discourse.nixos.org/c/dev/14). You are also welcome to open custom _Tracking_ issues if you would like the assistance of other volunteers in packaging a software ecosystem.
+You don't seem to have a generator with the name “generator-code” installed.
+But help is on the way:
+
+You can see available generators via npm search yeoman-generator or via http://yeoman.io/generators/. 
+Install them with npm install generator-code.
+
+To see all your installed generators run yo --generators. Adding the --help option will also show subgenerators. 
+
+If yo cannot find the generator, run yo doctor to troubleshoot your system.
+```
+
+Though with the `nodePackages` deprecation it'll have to be rewritten anyway :shrug:
