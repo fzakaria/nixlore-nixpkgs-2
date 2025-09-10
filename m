@@ -1,15 +1,15 @@
 From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Discussion: give elixir services an easy way to get an iex shell (for debugging)
-Date: Wed, 10 Sep 2025 19:28:31 +0000
-Message-ID: <143844.c3276251273@nixpkgs.nixlore.dev>
+Date: Wed, 10 Sep 2025 19:28:32 +0000
+Message-ID: <143844.closed.1757532512@nixpkgs.nixlore.dev>
 In-Reply-To: <143844@nixpkgs.nixlore.dev>
 References: <143844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143844#issuecomment-3276251273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143844
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Referenced PR was merged long ago.
+Closed.
