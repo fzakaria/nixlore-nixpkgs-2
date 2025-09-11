@@ -1,19 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: npm package: speccy
-Date: Mon, 18 Aug 2025 12:19:47 +0000
-Message-ID: <154626.c3196454915@nixpkgs.nixlore.dev>
-In-Reply-To: <154626@nixpkgs.nixlore.dev>
-References: <154626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] JupyterHub module improvements
+Date: Thu, 11 Sep 2025 06:05:41 +0000
+Message-ID: <154598.c3278209218@nixpkgs.nixlore.dev>
+In-Reply-To: <154598@nixpkgs.nixlore.dev>
+References: <154598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154626#issuecomment-3196454915
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154598#issuecomment-3278209218
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for opening this package request. Unfortunately, in order to mitigate the unsustainable growth of unmaintained packages, Nixpkgs is no longer using package requests to coordinate new package additions.
+should be marked as draft or closed, maintainer was removed in https://github.com/NixOS/nixpkgs/commit/978931902c68b3bc074c5d005bdd3d73c3422e37
 
-This change has the benefit of decreasing future maintainer burden on the long term, and was implemented after several contributors reached a consensus. You can read more about this on Pull Request [391926](https://www.github.com/NixOS/nixpkgs/issues/391926) and Issue [425040](https://www.github.com/NixOS/nixpkgs/issues/425040).
-
-That said, **we encourage you to [contribute](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package) this package as a Pull Request yourself** - should you need any help during packaging, feel free to reach out on [Matrix](https://matrix.to/#/#dev:nixos.org) or [Discourse](https://discourse.nixos.org/c/dev/14). You are also welcome to open custom _Tracking_ issues if you would like the assistance of other volunteers in packaging a software ecosystem.
+open a new pr if someone wants to work on it.
