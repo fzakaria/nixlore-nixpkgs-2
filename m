@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers/team-list: add bobby285271 to mate and xfce
-Date: Wed, 03 Sep 2025 14:10:59 +0000
-Message-ID: <232174.c3249431599@nixpkgs.nixlore.dev>
-In-Reply-To: <232174@nixpkgs.nixlore.dev>
-References: <232174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmake: remove fixCmakeFiles
+Date: Thu, 11 Sep 2025 19:53:53 +0000
+Message-ID: <232522.c3282427961@nixpkgs.nixlore.dev>
+In-Reply-To: <232522@nixpkgs.nixlore.dev>
+References: <232522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232174#issuecomment-3249431599
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232522#issuecomment-3282427961
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@romildo Sorry for bumping this PR, do you mind also adding me to GitHub team @NixOS/mate and @NixOS/xfce so I can receive relevant pings? (motivated by https://github.com/NixOS/nixpkgs/pull/439439#issuecomment-3247502242).
+Finally got around to tackling this: https://github.com/NixOS/nixpkgs/pull/442167. I no longer consider the purity problems very relevant – at least I don’t believe it makes sense to pay such a high cost to address them only for CMake. However, the patch there should achieve the vast majority of the benefit at a fraction of the cost.
