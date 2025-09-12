@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "quartoxuna" <quartoxuna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: sunflow renderer
-Date: Tue, 02 Sep 2025 15:34:50 +0000
-Message-ID: <252784.closed.1756827290@nixpkgs.nixlore.dev>
-In-Reply-To: <252784@nixpkgs.nixlore.dev>
-References: <252784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python3Packages.restinstance: init at 1.3.0
+Date: Fri, 12 Sep 2025 12:05:58 +0000
+Message-ID: <252734.closed.1757678758@nixpkgs.nixlore.dev>
+In-Reply-To: <252734@nixpkgs.nixlore.dev>
+References: <252734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252784
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252734
+X-GitHub-Login: quartoxuna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Closed without merging.
