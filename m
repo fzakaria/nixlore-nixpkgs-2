@@ -1,33 +1,72 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "mutech" <mutech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.generator-code: drop
-Date: Mon, 08 Sep 2025 03:30:12 +0000
-Message-ID: <257030.c3264455777@nixpkgs.nixlore.dev>
-In-Reply-To: <257030@nixpkgs.nixlore.dev>
-References: <257030@nixpkgs.nixlore.dev>
+Subject: Re: gnomeExtensions.pop-shell can't pick "Active Hint Color"
+Date: Sat, 13 Sep 2025 23:27:55 +0000
+Message-ID: <256889.c3288951259@nixpkgs.nixlore.dev>
+In-Reply-To: <256889@nixpkgs.nixlore.dev>
+References: <256889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257030#issuecomment-3264455777
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256889#issuecomment-3288951259
+X-GitHub-Login: mutech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was never meant to have an executable; this would've been used by the `yo` CLI (as the original PR mentioned).
-
-Because this package no longer exists, trying to follow https://code.visualstudio.com/api/get-started/your-first-extension for vscode extension dev results in
+This is mostly done by AI, so I don't know what I'm doing, but it worked for me:
 ```
-$ yo code                                                                                                           
-Error code 
+{ config, lib, pkgs, ... }:
 
-You don't seem to have a generator with the name “generator-code” installed.
-But help is on the way:
-
-You can see available generators via npm search yeoman-generator or via http://yeoman.io/generators/. 
-Install them with npm install generator-code.
-
-To see all your installed generators run yo --generators. Adding the --help option will also show subgenerators. 
-
-If yo cannot find the generator, run yo doctor to troubleshoot your system.
+{
+  # Fix for Pop Shell floating window exceptions and color dialog
+  # Issue: Missing GTK 3.0 typelib causes dialogs to fail
+  # See: https://github.com/NixOS/nixpkgs/issues/256889
+  
+  nixpkgs.overlays = [
+    (final: prev: {
+      gnomeExtensions = prev.gnomeExtensions // {
+        pop-shell = prev.gnomeExtensions.pop-shell.overrideAttrs (oldAttrs: {
+          buildInputs = (oldAttrs.buildInputs or []) ++ [ 
+            pkgs.gtk3 
+          ];
+          
+          postPatch = (oldAttrs.postPatch or "") + ''
+            # Ensure GTK3 typelib is available for dialog scripts
+            export GI_TYPELIB_PATH="${pkgs.gtk3}/lib/girepository-1.0:$GI_TYPELIB_PATH"
+          '';
+          
+          # Create wrapper scripts for dialog executables
+          postInstall = (oldAttrs.postInstall or "") + ''
+            # Create wrapper for color_dialog
+            if [ -f "$out/share/gnome-shell/extensions/pop-shell@system76.com/color_dialog/main.js" ]; then
+              mv "$out/share/gnome-shell/extensions/pop-shell@system76.com/color_dialog/main.js" \
+                 "$out/share/gnome-shell/extensions/pop-shell@system76.com/color_dialog/main.js.orig"
+              cat > "$out/share/gnome-shell/extensions/pop-shell@system76.com/color_dialog/main.js" << 'EOF'
+#!/usr/bin/env bash
+export GI_TYPELIB_PATH="${pkgs.gtk3}/lib/girepository-1.0:$GI_TYPELIB_PATH"
+exec ${pkgs.gjs}/bin/gjs -m "$(dirname "$0")/main.js.orig" "$@"
+EOF
+              chmod +x "$out/share/gnome-shell/extensions/pop-shell@system76.com/color_dialog/main.js"
+            fi
+            
+            # Create wrapper for floating_exceptions
+            if [ -f "$out/share/gnome-shell/extensions/pop-shell@system76.com/floating_exceptions/main.js" ]; then
+              mv "$out/share/gnome-shell/extensions/pop-shell@system76.com/floating_exceptions/main.js" \
+                 "$out/share/gnome-shell/extensions/pop-shell@system76.com/floating_exceptions/main.js.orig"
+              cat > "$out/share/gnome-shell/extensions/pop-shell@system76.com/floating_exceptions/main.js" << 'EOF'
+#!/usr/bin/env bash
+export GI_TYPELIB_PATH="${pkgs.gtk3}/lib/girepository-1.0:$GI_TYPELIB_PATH"
+exec ${pkgs.gjs}/bin/gjs -m "$(dirname "$0")/main.js.orig" "$@"
+EOF
+              chmod +x "$out/share/gnome-shell/extensions/pop-shell@system76.com/floating_exceptions/main.js"
+            fi
+          '';
+          
+          nativeBuildInputs = (oldAttrs.nativeBuildInputs or []) ++ [
+            pkgs.makeWrapper
+          ];
+        });
+      };
+    })
+  ];
+}
 ```
-
-Though with the `nodePackages` deprecation it'll have to be rewritten anyway :shrug:
