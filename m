@@ -1,15 +1,15 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vivarium
-Date: Wed, 27 Aug 2025 14:43:52 +0000
-Message-ID: <172052.closed.1756305832@nixpkgs.nixlore.dev>
-In-Reply-To: <172052@nixpkgs.nixlore.dev>
-References: <172052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Seafile WebDAV extension (dependencies, package, and integration to seafile service)
+Date: Sun, 14 Sep 2025 15:13:50 +0000
+Message-ID: <171878.c3289622572@nixpkgs.nixlore.dev>
+In-Reply-To: <171878@nixpkgs.nixlore.dev>
+References: <171878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172052
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171878#issuecomment-3289622572
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+The `seafile` module and the `seahub` and `seafile-server` packages were dropped in #435059. Not sure what that means for this PR.
