@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: galapix - A Zoomable Image Viewer
-Date: Tue, 02 Sep 2025 15:35:20 +0000
-Message-ID: <225246.closed.1756827320@nixpkgs.nixlore.dev>
-In-Reply-To: <225246@nixpkgs.nixlore.dev>
-References: <225246@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: smartgithg
+Date: Mon, 15 Sep 2025 00:28:19 +0000
+Message-ID: <225278.c3290097249@nixpkgs.nixlore.dev>
+In-Reply-To: <225278@nixpkgs.nixlore.dev>
+References: <225278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225246
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225278#issuecomment-3290097249
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Builds fine as of now
