@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: cucumber-language-server
-Date: Tue, 02 Sep 2025 15:34:58 +0000
-Message-ID: <242627.closed.1756827298@nixpkgs.nixlore.dev>
-In-Reply-To: <242627@nixpkgs.nixlore.dev>
-References: <242627@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: "vboxsf" during NixOS installation in VirtualBox
+Date: Tue, 16 Sep 2025 11:49:52 +0000
+Message-ID: <242689.c3298169053@nixpkgs.nixlore.dev>
+In-Reply-To: <242689@nixpkgs.nixlore.dev>
+References: <242689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242627
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242689#issuecomment-3298169053
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+This was likely a temporary build failure which got fixed in the meantime.
