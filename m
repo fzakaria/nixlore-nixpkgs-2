@@ -1,32 +1,24 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: php-fileinfo-8.1.14 fails to build
-Date: Sat, 06 Sep 2025 09:48:37 +0000
-Message-ID: <200864.c3261715809@nixpkgs.nixlore.dev>
-In-Reply-To: <200864@nixpkgs.nixlore.dev>
-References: <200864@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Azure Storage Explorer
+Date: Thu, 18 Sep 2025 16:00:01 +0000
+Message-ID: <200719.c3308293826@nixpkgs.nixlore.dev>
+In-Reply-To: <200719@nixpkgs.nixlore.dev>
+References: <200719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200864#issuecomment-3261715809
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200719#issuecomment-3308293826
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ramblurr  you can basically follow the instructions of https://wiki.nixos.org/wiki/Storage_optimization#Moving_the_store
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-When changing the config you can also use the `boot` option instead `switch` or `test`, which makes the option just active with the next boot.
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
 
-So for you setup i would do the following:
-* create a new dataset with the corresponding options you like to set
-* mount it somewhere 
-* sync current /nix/store like described in the wiki
-* change config 
-* apply it with nixos-rebuild boot option
-* reboot
-
-
-If its not working you can boot into previous generation (it should mount the old store path again).
-So depending on your config you want to make sure that at least one older bootable generation is available, otherwise your fallback will need a live system. 
-
-
-I hope that helps in solving the issue for you.
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14
