@@ -1,16 +1,24 @@
-From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NetworkManager + fortisslvpn can no longer connect after update
-Date: Wed, 17 Sep 2025 10:22:06 +0000
-Message-ID: <231038.c3302332094@nixpkgs.nixlore.dev>
-In-Reply-To: <231038@nixpkgs.nixlore.dev>
-References: <231038@nixpkgs.nixlore.dev>
+Subject: Re: Package request: PartKeepr
+Date: Thu, 18 Sep 2025 15:42:15 +0000
+Message-ID: <231025.c3308200295@nixpkgs.nixlore.dev>
+In-Reply-To: <231025@nixpkgs.nixlore.dev>
+References: <231025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231038#issuecomment-3302332094
-X-GitHub-Login: Scriptkiddi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231025#issuecomment-3308200295
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a pr that fixes the issue https://gitlab.gnome.org/GNOME/NetworkManager-fortisslvpn/-/merge_requests/40/diffs
-We should apply this diff in our version to be done with it
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
+
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14
