@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Invoke AI - Featureful Stable Diffusion distribution
-Date: Thu, 18 Sep 2025 15:42:39 +0000
-Message-ID: <195412.c3308201857@nixpkgs.nixlore.dev>
-In-Reply-To: <195412@nixpkgs.nixlore.dev>
-References: <195412@nixpkgs.nixlore.dev>
+Subject: Re: ruTorrent
+Date: Thu, 18 Sep 2025 15:42:40 +0000
+Message-ID: <195183.c3308201903@nixpkgs.nixlore.dev>
+In-Reply-To: <195183@nixpkgs.nixlore.dev>
+References: <195183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195412#issuecomment-3308201857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195183#issuecomment-3308201903
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
