@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging requests: kdenlive on darwin
-Date: Tue, 02 Sep 2025 15:39:49 +0000
-Message-ID: <132830.closed.1756827589@nixpkgs.nixlore.dev>
-In-Reply-To: <132830@nixpkgs.nixlore.dev>
-References: <132830@nixpkgs.nixlore.dev>
+Subject: Re: Feature request: Replace package without rebuilding world
+Date: Thu, 18 Sep 2025 14:22:11 +0000
+Message-ID: <132749.c3307744350@nixpkgs.nixlore.dev>
+In-Reply-To: <132749@nixpkgs.nixlore.dev>
+References: <132749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132830
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132749#issuecomment-3307744350
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/transparently-supporting-pgo-fdo-plo-optimized-builds/68420/8
