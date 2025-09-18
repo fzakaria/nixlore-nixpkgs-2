@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: comfyui
-Date: Thu, 18 Sep 2025 16:14:03 +0000
-Message-ID: <227006.c3308360203@nixpkgs.nixlore.dev>
-In-Reply-To: <227006@nixpkgs.nixlore.dev>
-References: <227006@nixpkgs.nixlore.dev>
+Subject: Re: Package request: `logiops`
+Date: Thu, 18 Sep 2025 16:14:04 +0000
+Message-ID: <226575.c3308360290@nixpkgs.nixlore.dev>
+In-Reply-To: <226575@nixpkgs.nixlore.dev>
+References: <226575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227006#issuecomment-3308360203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226575#issuecomment-3308360290
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
