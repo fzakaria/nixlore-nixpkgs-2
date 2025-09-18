@@ -1,17 +1,24 @@
-From: "pca006132" <pca006132@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wrong NVM checksum for I219-V ethernet controller
-Date: Tue, 16 Sep 2025 04:31:08 +0000
-Message-ID: <202067.c3295024175@nixpkgs.nixlore.dev>
-In-Reply-To: <202067@nixpkgs.nixlore.dev>
-References: <202067@nixpkgs.nixlore.dev>
+Subject: Re: Package request: vscode-extensions.probe-rs.probe-rs-debugger
+Date: Thu, 18 Sep 2025 15:42:34 +0000
+Message-ID: <202283.c3308201500@nixpkgs.nixlore.dev>
+In-Reply-To: <202283@nixpkgs.nixlore.dev>
+References: <202283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202067#issuecomment-3295024175
-X-GitHub-Login: pca006132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202283#issuecomment-3308201500
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [@pca006132](https://github.com/pca006132) - have you had a moment to try a new BIOS?
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-Sorry forgot this for a while, will do this weekend.
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14
