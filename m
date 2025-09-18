@@ -1,26 +1,24 @@
-From: "tobiasBora" <tobiasBora@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging grpc-tools from grpc-node
-Date: Mon, 30 Jun 2025 09:57:08 +0000
-Message-ID: <93173.c3018531649@nixpkgs.nixlore.dev>
-In-Reply-To: <93173@nixpkgs.nixlore.dev>
-References: <93173@nixpkgs.nixlore.dev>
+Subject: Re: Packaging pdfsizeopt
+Date: Thu, 18 Sep 2025 16:14:34 +0000
+Message-ID: <93334.c3308362581@nixpkgs.nixlore.dev>
+In-Reply-To: <93334@nixpkgs.nixlore.dev>
+References: <93334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93173#issuecomment-3018531649
-X-GitHub-Login: tobiasBora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93334#issuecomment-3308362581
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@CMCDragonkai I also need the `grpc_tools_node_protoc` binary produced by `grpc-node` according to https://github.com/grpc/grpc-node/blob/master/packages/grpc-tools/README.md but doing `nix-shell -p grpc-tools` does not bring this executable back
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-@nzhang-zh if you have an idea…
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
 
-**EDIT**: seems like `grpc_tools_node_protoc` is defined as
-```
-$ /nix/store/6vf38sbabgii6x9fihjm0x60f34pqzx6-grpc-tools-1.12.4/bin/protoc --plugin=protoc-gen-grpc=/nix/store/6vf38sbabgii6x9fihjm0x60f34pqzx6-grpc-tools-1.12.4/bin/grpc_node_plugin
-```
-(fixing the hash of course)
-according to https://github.com/grpc/grpc-node/blob/179dbfaeccc19bce786788a6b8e986990ab51329/packages/grpc-tools/bin/protoc.js (at least it is basically what the node script is doing). We should add one executable there that does this for these two binaries
-
-https://github.com/grpc/grpc-node/blob/179dbfaeccc19bce786788a6b8e986990ab51329/packages/grpc-tools/package.json#L19-L21
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14
