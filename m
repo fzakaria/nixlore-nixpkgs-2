@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fusion 360 through wine
-Date: Thu, 18 Sep 2025 16:14:24 +0000
-Message-ID: <171182.c3308361619@nixpkgs.nixlore.dev>
-In-Reply-To: <171182@nixpkgs.nixlore.dev>
-References: <171182@nixpkgs.nixlore.dev>
+Subject: Re: Package `deemix-gui`
+Date: Thu, 18 Sep 2025 16:14:25 +0000
+Message-ID: <171111.c3308361652@nixpkgs.nixlore.dev>
+In-Reply-To: <171111@nixpkgs.nixlore.dev>
+References: <171111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171182#issuecomment-3308361619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171111#issuecomment-3308361652
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
