@@ -1,19 +1,24 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Tube archivist
-Date: Wed, 27 Aug 2025 19:22:23 +0000
-Message-ID: <248397.c3229473017@nixpkgs.nixlore.dev>
-In-Reply-To: <248397@nixpkgs.nixlore.dev>
-References: <248397@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Chicago95
+Date: Thu, 18 Sep 2025 15:41:51 +0000
+Message-ID: <248361.c3308198174@nixpkgs.nixlore.dev>
+In-Reply-To: <248361@nixpkgs.nixlore.dev>
+References: <248361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248397#issuecomment-3229473017
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248361#issuecomment-3308198174
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think a patch is a decent option. We need to patch the source anyways to move the `staticfiles` path outside the source directory, which it sounds like I'd have a hard time upstreaming.
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-Unfortunately I also realized that Elasticsearch 8.x is required, which has been blocked from Nixpkgs for over a year (#324787). If someone else gets that merged then I'll create the PR for the Tube Archivist package + module.
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
 
-Also, the issue with secrets isn't how to get them into Tube Archivist. The difficulty is configuring Elasticsearch to have a user + password, which is done in the Dockerfile but is hard to convert into a systemd unit since a NixOS elasticsearch instance could be used for other (non-tubearchivist) applications.
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14
