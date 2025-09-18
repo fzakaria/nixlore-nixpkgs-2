@@ -1,15 +1,24 @@
-From: "scottstephens" <scottstephens@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/tpm2: fix unconfigured fapi-config.json
-Date: Mon, 08 Sep 2025 13:39:38 +0000
-Message-ID: <240800.c3266384717@nixpkgs.nixlore.dev>
-In-Reply-To: <240800@nixpkgs.nixlore.dev>
-References: <240800@nixpkgs.nixlore.dev>
+Subject: Re: Package request: joern
+Date: Thu, 18 Sep 2025 15:41:59 +0000
+Message-ID: <240700.c3308198715@nixpkgs.nixlore.dev>
+In-Reply-To: <240700@nixpkgs.nixlore.dev>
+References: <240700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240800#issuecomment-3266384717
-X-GitHub-Login: scottstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/240700#issuecomment-3308198715
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My PR #440251 does the same thing this one did, along with fixing some related issues discovered along the way, and could use testers and/or reviewers if anybody's interested.
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
+
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14
