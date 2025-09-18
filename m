@@ -1,19 +1,24 @@
-From: "RichardScharf" <RichardScharf@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cinnamon applets
-Date: Mon, 03 Feb 2025 02:44:35 +0000
-Message-ID: <129963.c2629773549@nixpkgs.nixlore.dev>
-In-Reply-To: <129963@nixpkgs.nixlore.dev>
-References: <129963@nixpkgs.nixlore.dev>
+Subject: Re: Package npm separately, or allow override in nodejs packages
+Date: Thu, 18 Sep 2025 15:49:13 +0000
+Message-ID: <129632.c3308239774@nixpkgs.nixlore.dev>
+In-Reply-To: <129632@nixpkgs.nixlore.dev>
+References: <129632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129963#issuecomment-2629773549
-X-GitHub-Login: RichardScharf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129632#issuecomment-3308239774
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd like to bump this as I'm experiencing the same problems with applets.
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-Some desklets like system monitor graph work but the GPU option doesn't.
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
 
-Same thing with extensions like Cinnamon Dynamic Wallpaper.
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14
