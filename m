@@ -1,15 +1,24 @@
-From: "IsaacShaha" <IsaacShaha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] awscurl: init at unstable-2023-07-10
-Date: Tue, 09 Sep 2025 18:06:16 +0000
-Message-ID: <243718.closed.1757441176@nixpkgs.nixlore.dev>
-In-Reply-To: <243718@nixpkgs.nixlore.dev>
-References: <243718@nixpkgs.nixlore.dev>
+Subject: Re: Package request: bash-it
+Date: Thu, 18 Sep 2025 16:13:54 +0000
+Message-ID: <243587.c3308359578@nixpkgs.nixlore.dev>
+In-Reply-To: <243587@nixpkgs.nixlore.dev>
+References: <243587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243718
-X-GitHub-Login: IsaacShaha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243587#issuecomment-3308359578
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
+
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14
