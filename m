@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Aaru
-Date: Thu, 18 Sep 2025 15:42:12 +0000
-Message-ID: <231117.c3308200090@nixpkgs.nixlore.dev>
-In-Reply-To: <231117@nixpkgs.nixlore.dev>
-References: <231117@nixpkgs.nixlore.dev>
+Subject: Re: Package request: SCAP Workbench
+Date: Thu, 18 Sep 2025 15:42:13 +0000
+Message-ID: <231080.c3308200159@nixpkgs.nixlore.dev>
+In-Reply-To: <231080@nixpkgs.nixlore.dev>
+References: <231080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231117#issuecomment-3308200090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231080#issuecomment-3308200159
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
