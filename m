@@ -1,17 +1,24 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lanzaboote-stub: init at 0.3.0
-Date: Mon, 20 Jan 2025 11:20:05 +0000
-Message-ID: <231951.c2602152940@nixpkgs.nixlore.dev>
-In-Reply-To: <231951@nixpkgs.nixlore.dev>
-References: <231951@nixpkgs.nixlore.dev>
+Subject: Re: Package request & discussion: xplr plugins
+Date: Thu, 18 Sep 2025 15:42:10 +0000
+Message-ID: <232036.c3308199849@nixpkgs.nixlore.dev>
+In-Reply-To: <232036@nixpkgs.nixlore.dev>
+References: <232036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231951#issuecomment-2602152940
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232036#issuecomment-3308199849
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Well, usually I ask them to re-open their pull request if they want to continue to work on the pull request. But I was 95% sure you would want not do that, so I kept it at that.
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-If you want to make up your own rules, please consider discussing it *with others* before applying them out of the blue, especially when it comes to the work *of others*. "Closing then asking to re-open" is not courtesy, it's just you doing whatever you think is acceptable to do at any time, and you are continuing to shove your view.
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14
