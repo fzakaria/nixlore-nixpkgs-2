@@ -1,15 +1,24 @@
-From: "nguyentran0212" <nguyentran0212@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kitty: EGL: failed to get EGL display: Success
-Date: Fri, 12 Sep 2025 01:27:33 +0000
-Message-ID: <226566.c3283300448@nixpkgs.nixlore.dev>
-In-Reply-To: <226566@nixpkgs.nixlore.dev>
-References: <226566@nixpkgs.nixlore.dev>
+Subject: Re: Package request: comfyui
+Date: Thu, 18 Sep 2025 16:14:03 +0000
+Message-ID: <227006.c3308360203@nixpkgs.nixlore.dev>
+In-Reply-To: <227006@nixpkgs.nixlore.dev>
+References: <227006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226566#issuecomment-3283300448
-X-GitHub-Login: nguyentran0212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227006#issuecomment-3308360203
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just updated my Aurora OS image yesterday, and now kitty does not work. Just redownload and reinstall kitty but still have this error.
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
+
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14
