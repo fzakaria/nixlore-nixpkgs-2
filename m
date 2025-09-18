@@ -1,16 +1,24 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: RFC 140 migration plan
-Date: Tue, 16 Sep 2025 05:39:38 +0000
-Message-ID: <258650.c3295518060@nixpkgs.nixlore.dev>
-In-Reply-To: <258650@nixpkgs.nixlore.dev>
-References: <258650@nixpkgs.nixlore.dev>
+Subject: Re: Package request: jaspersoft-studio
+Date: Thu, 18 Sep 2025 15:41:46 +0000
+Message-ID: <258807.c3308197767@nixpkgs.nixlore.dev>
+In-Reply-To: <258807@nixpkgs.nixlore.dev>
+References: <258807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258650#issuecomment-3295518060
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258807#issuecomment-3308197767
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, it's been more than an year since the last update. What's the current status?
-I see that some people have been doing partial migrations using this [tool](https://github.com/Aleksanaa/by-name-migrate), but there's still a large number of packages to do.
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
+
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14
