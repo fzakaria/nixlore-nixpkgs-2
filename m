@@ -1,15 +1,24 @@
-From: "judofyr" <judofyr@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: git immediately dies on aarch64-darwin
-Date: Tue, 09 Sep 2025 09:03:01 +0000
-Message-ID: <208951.c3269640376@nixpkgs.nixlore.dev>
-In-Reply-To: <208951@nixpkgs.nixlore.dev>
-References: <208951@nixpkgs.nixlore.dev>
+Subject: Re: Fernflower
+Date: Thu, 18 Sep 2025 15:42:32 +0000
+Message-ID: <208672.c3308201416@nixpkgs.nixlore.dev>
+In-Reply-To: <208672@nixpkgs.nixlore.dev>
+References: <208672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208951#issuecomment-3269640376
-X-GitHub-Login: judofyr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208672#issuecomment-3308201416
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Something I can do to help out? I can run some commands and share output on my `aarch64-darwin`.
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
+
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14
