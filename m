@@ -1,27 +1,24 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/prosody: rewrite module
-Date: Sat, 13 Sep 2025 14:23:16 +0000
-Message-ID: <260006.c3288453831@nixpkgs.nixlore.dev>
-In-Reply-To: <260006@nixpkgs.nixlore.dev>
-References: <260006@nixpkgs.nixlore.dev>
+Subject: Re: Package request: cooklang-chef
+Date: Thu, 18 Sep 2025 15:41:45 +0000
+Message-ID: <260025.c3308197698@nixpkgs.nixlore.dev>
+In-Reply-To: <260025@nixpkgs.nixlore.dev>
+References: <260025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260006#issuecomment-3288453831
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260025#issuecomment-3308197698
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> can we get an update on this?
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-unfortunately i don't _think_ anyone is interested in stepping up to take over this PR
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
 
-> it seems great compared to the old one
-
-thanks! i'm so glad you like it
-
-> PS:
-> `prosodyctl_service_warnings = mkDefault false;`
-> This should probably be included in the default settings, since the module uses prosodyctl start. A warning is printed on startup if this is not set.
-
-maybe we should manage this outside of nixpkgs under a separate option namespace so it is easy to include? as much as i would love to see this in upstream it just looks like no one can push this the final mile :|
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14
