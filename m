@@ -1,35 +1,24 @@
-From: "DanielSiepmann" <DanielSiepmann@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Handbrake: Cannot load libnvidia-encode.so.1
-Date: Fri, 12 Sep 2025 10:14:26 +0000
-Message-ID: <244934.c3284681201@nixpkgs.nixlore.dev>
-In-Reply-To: <244934@nixpkgs.nixlore.dev>
-References: <244934@nixpkgs.nixlore.dev>
+Subject: Re: Package request: LatencyFleX
+Date: Thu, 18 Sep 2025 15:41:55 +0000
+Message-ID: <244776.c3308198444@nixpkgs.nixlore.dev>
+In-Reply-To: <244776@nixpkgs.nixlore.dev>
+References: <244776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244934#issuecomment-3284681201
-X-GitHub-Login: DanielSiepmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244776#issuecomment-3308198444
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I combined the suggestions of this issue in one `shell.nix` file. I hope it helps others to get started fast.
-```nix
-{
-  pkgs ? import <nixpkgs> { }
-}:
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-let
-  handbrake = pkgs.handbrake.overrideAttrs(old: {
-    nativeBuildInputs = (old.nativeBuildInputs or []) ++ [
-      pkgs.autoAddDriverRunpath
-    ];
-  });
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
 
-in pkgs.mkShellNoCC {
-  name = "Handbrake shell";
-  buildInputs = [
-    handbrake
-    pkgs.libdvdcss
-  ];
-}
-```
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14
