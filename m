@@ -1,24 +1,24 @@
-From: "alDuncanson" <alDuncanson@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Support earlier versions of Angular
-Date: Fri, 21 Mar 2025 04:44:56 +0000
-Message-ID: <178164.c2742265729@nixpkgs.nixlore.dev>
+Date: Thu, 18 Sep 2025 15:42:51 +0000
+Message-ID: <178164.c3308202754@nixpkgs.nixlore.dev>
 In-Reply-To: <178164@nixpkgs.nixlore.dev>
 References: <178164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/178164#issuecomment-2742265729
-X-GitHub-Login: alDuncanson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/178164#issuecomment-3308202754
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm just curious, I can't seem to find the existing Angular 14 package in nixpkgs. Has it been removed?
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-@Lindenk the angular cli is available as a scoped package under the `nodePackages` package set.
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
 
-You can reference it with:
-```nix
-nixpkgs.nodePackages."@angular/cli"
-```
-
-Here's a thread on the NixOS Discourse if you run into issues and need some help: https://discourse.nixos.org/t/how-do-i-install-scoped-packages-via-nix/47343
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14
