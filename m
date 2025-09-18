@@ -1,27 +1,24 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] darwin.installApplication + unpkg + unxar: init
-Date: Sun, 07 Sep 2025 11:16:49 +0000
-Message-ID: <147567.rc2328637852@nixpkgs.nixlore.dev>
-In-Reply-To: <147567.patch.0a8c91ef3b4d@nixpkgs.nixlore.dev>
-References: <147567@nixpkgs.nixlore.dev> <147567.patch.0a8c91ef3b4d@nixpkgs.nixlore.dev>
+Subject: Re: Infer: Static Analysis suite by Facebook
+Date: Thu, 18 Sep 2025 15:43:03 +0000
+Message-ID: <148048.c3308203987@nixpkgs.nixlore.dev>
+In-Reply-To: <148048@nixpkgs.nixlore.dev>
+References: <148048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147567#discussion_r2328637852
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148048#issuecomment-3308203987
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/installApplication/default.nix b/pkgs/os-specific/darwin/installApplication/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  phases = [ "unpackPhase" "installPhase" ];
-> +
-> +  installPhase = ''
-> +      # .dmg files or compressed Applications
-> +      app=( ./*.app )
-> +      if [ ! -z "$app" ]; then
-> +        mkdir -p $out/Applications
-> +        mv -n "$app" $out/Applications/
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-If I read this bash correctly, then `app=( ./*.app )` creates an array of all application bundles, while `mv -n "$app" $out/Applications/` will move just the first one over to `$out/Applications`
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14
