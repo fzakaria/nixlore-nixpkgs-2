@@ -1,17 +1,24 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Excessively long environment variables in kde plasma
-Date: Sun, 17 Aug 2025 18:40:10 +0000
-Message-ID: <126590.c3194577559@nixpkgs.nixlore.dev>
-In-Reply-To: <126590@nixpkgs.nixlore.dev>
-References: <126590@nixpkgs.nixlore.dev>
+Subject: Re: Packaging request: Spoofax
+Date: Thu, 18 Sep 2025 15:49:16 +0000
+Message-ID: <126608.c3308240142@nixpkgs.nixlore.dev>
+In-Reply-To: <126608@nixpkgs.nixlore.dev>
+References: <126608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126590#issuecomment-3194577559
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126608#issuecomment-3308240142
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Time for another comparison. Great work, @mbleichner! I'll be using this until it gets resolved in nixpkgs.
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-https://github.com/user-attachments/assets/b69b4987-a0cb-4fc0-a574-41f26a708e6c
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14
