@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging request: pyglossary
-Date: Thu, 18 Sep 2025 15:49:35 +0000
-Message-ID: <96968.c3308242154@nixpkgs.nixlore.dev>
-In-Reply-To: <96968@nixpkgs.nixlore.dev>
-References: <96968@nixpkgs.nixlore.dev>
+Subject: Re: Brave Browser Extensions
+Date: Thu, 18 Sep 2025 15:49:36 +0000
+Message-ID: <96687.c3308242228@nixpkgs.nixlore.dev>
+In-Reply-To: <96687@nixpkgs.nixlore.dev>
+References: <96687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96968#issuecomment-3308242154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96687#issuecomment-3308242228
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
