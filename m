@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add Webapp Manager
-Date: Thu, 18 Sep 2025 15:42:26 +0000
-Message-ID: <212089.c3308201031@nixpkgs.nixlore.dev>
-In-Reply-To: <212089@nixpkgs.nixlore.dev>
-References: <212089@nixpkgs.nixlore.dev>
+Subject: Re: Add ubports-installer
+Date: Thu, 18 Sep 2025 15:42:27 +0000
+Message-ID: <212081.c3308201091@nixpkgs.nixlore.dev>
+In-Reply-To: <212081@nixpkgs.nixlore.dev>
+References: <212081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212089#issuecomment-3308201031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212081#issuecomment-3308201091
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
