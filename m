@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fernflower
+Subject: Re: spyglass - personal search engine in Rust
 Date: Thu, 18 Sep 2025 15:42:32 +0000
-Message-ID: <208672.c3308201416@nixpkgs.nixlore.dev>
-In-Reply-To: <208672@nixpkgs.nixlore.dev>
-References: <208672@nixpkgs.nixlore.dev>
+Message-ID: <208977.c3308201364@nixpkgs.nixlore.dev>
+In-Reply-To: <208977@nixpkgs.nixlore.dev>
+References: <208977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208672#issuecomment-3308201416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208977#issuecomment-3308201364
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
