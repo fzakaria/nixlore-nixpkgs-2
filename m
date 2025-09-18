@@ -1,15 +1,24 @@
-From: "keks" <keks@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rustPlatform.importCargoLock fails with git dependencies of the same package and version
-Date: Mon, 31 Mar 2025 15:44:07 +0000
-Message-ID: <183344.c2766639742@nixpkgs.nixlore.dev>
-In-Reply-To: <183344@nixpkgs.nixlore.dev>
-References: <183344@nixpkgs.nixlore.dev>
+Subject: Re: Add Snowflake automatic SQL formatter
+Date: Thu, 18 Sep 2025 15:42:48 +0000
+Message-ID: <183478.c3308202483@nixpkgs.nixlore.dev>
+In-Reply-To: <183478@nixpkgs.nixlore.dev>
+References: <183478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/183344#issuecomment-2766639742
-X-GitHub-Login: keks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/183478#issuecomment-3308202483
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I get the same error even though my Cargo.lock contains the offending package (a git dep) only once. Is that the same issue or should I file a new one?
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
+
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14
