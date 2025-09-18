@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package Rustpad
-Date: Thu, 18 Sep 2025 15:49:17 +0000
-Message-ID: <125869.c3308240290@nixpkgs.nixlore.dev>
-In-Reply-To: <125869@nixpkgs.nixlore.dev>
-References: <125869@nixpkgs.nixlore.dev>
+Subject: Re: Packaging Request: Ryzen Controller
+Date: Thu, 18 Sep 2025 15:49:18 +0000
+Message-ID: <125690.c3308240437@nixpkgs.nixlore.dev>
+In-Reply-To: <125690@nixpkgs.nixlore.dev>
+References: <125690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125869#issuecomment-3308240290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125690#issuecomment-3308240437
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
