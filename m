@@ -1,15 +1,24 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/public-inbox: remove spamassassin integration
-Date: Thu, 11 Sep 2025 01:50:35 +0000
-Message-ID: <236136.c3277086535@nixpkgs.nixlore.dev>
-In-Reply-To: <236136@nixpkgs.nixlore.dev>
-References: <236136@nixpkgs.nixlore.dev>
+Subject: Re: Package request: game-porting-toolkit
+Date: Thu, 18 Sep 2025 15:42:06 +0000
+Message-ID: <236414.c3308199364@nixpkgs.nixlore.dev>
+In-Reply-To: <236414@nixpkgs.nixlore.dev>
+References: <236414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236136#issuecomment-3277086535
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236414#issuecomment-3308199364
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, AFAIK it's still relevant.
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
+
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14
