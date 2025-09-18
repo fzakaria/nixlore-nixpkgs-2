@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: packaging request: AudioRelay
-Date: Thu, 18 Sep 2025 16:15:45 +0000
-Message-ID: <189814.closed.1758212145@nixpkgs.nixlore.dev>
-In-Reply-To: <189814@nixpkgs.nixlore.dev>
-References: <189814@nixpkgs.nixlore.dev>
+Subject: Re: Packaging request: OpenZiti Tunneler
+Date: Thu, 18 Sep 2025 16:15:46 +0000
+Message-ID: <189696.closed.1758212146@nixpkgs.nixlore.dev>
+In-Reply-To: <189696@nixpkgs.nixlore.dev>
+References: <189696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189696
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
