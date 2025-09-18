@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libvirt: add mdevctl to path
-Date: Thu, 31 Jul 2025 14:00:53 +0000
-Message-ID: <258379.closed.1753970453@nixpkgs.nixlore.dev>
-In-Reply-To: <258379@nixpkgs.nixlore.dev>
-References: <258379@nixpkgs.nixlore.dev>
+Subject: Re: Python: `overridePythonAttrs` should support `final: prev:` style overrides
+Date: Thu, 18 Sep 2025 11:14:22 +0000
+Message-ID: <258246.c3306884603@nixpkgs.nixlore.dev>
+In-Reply-To: <258246@nixpkgs.nixlore.dev>
+References: <258246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258379
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258246#issuecomment-3306884603
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Could you help reviewing PRs tracked by issue #379602, especially PRs #267296 and #376372?
