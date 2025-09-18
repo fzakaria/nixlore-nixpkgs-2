@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: vscode-extensions: add 40K VSCode extensions
-Date: Thu, 18 Sep 2025 21:12:30 +0000
-Message-ID: <208456.closed.1758229950@nixpkgs.nixlore.dev>
+Date: Thu, 18 Sep 2025 21:14:07 +0000
+Message-ID: <208456.reopened.1758230047@nixpkgs.nixlore.dev>
 In-Reply-To: <208456@nixpkgs.nixlore.dev>
 References: <208456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
 X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208456
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Reopened.
