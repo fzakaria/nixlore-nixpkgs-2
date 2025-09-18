@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: cody by sourcegraph
-Date: Thu, 18 Sep 2025 16:13:56 +0000
-Message-ID: <240568.c3308359782@nixpkgs.nixlore.dev>
-In-Reply-To: <240568@nixpkgs.nixlore.dev>
-References: <240568@nixpkgs.nixlore.dev>
+Subject: Re: Package request: hoptodesk (remote desktop software)
+Date: Thu, 18 Sep 2025 16:13:57 +0000
+Message-ID: <240565.c3308359832@nixpkgs.nixlore.dev>
+In-Reply-To: <240565@nixpkgs.nixlore.dev>
+References: <240565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/240568#issuecomment-3308359782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/240565#issuecomment-3308359832
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
