@@ -1,17 +1,17 @@
-From: "kinzokudev" <kinzokudev@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vortex: init at 1.6.14
-Date: Sat, 25 Jan 2025 23:15:18 +0000
-Message-ID: <203404.c2614131200@nixpkgs.nixlore.dev>
-In-Reply-To: <203404@nixpkgs.nixlore.dev>
-References: <203404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clang: Properly wrap clangd to make it usable
+Date: Tue, 23 Sep 2025 03:25:04 +0000
+Message-ID: <203434.c3322254170@nixpkgs.nixlore.dev>
+In-Reply-To: <203434@nixpkgs.nixlore.dev>
+References: <203434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203404#issuecomment-2614131200
-X-GitHub-Login: kinzokudev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203434#issuecomment-3322254170
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can we reopen this? Vortex is the only supported one for now. NexusMods.App only supports around 4 games... The NexusMods native app won't be ready for another good few years...
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I 100% second this
+https://discourse.nixos.org/t/how-do-i-set-up-nixos-for-c-programming/69667/9
