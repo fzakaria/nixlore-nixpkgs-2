@@ -1,13 +1,13 @@
-From: "mrdev023" <mrdev023@users.noreply.github.com>
+From: "DerDennisOP" <DerDennisOP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] ue5: init at 5.0.1
-Date: Wed, 24 Sep 2025 07:29:30 +0000
-Message-ID: <170443.rc2374750863@nixpkgs.nixlore.dev>
+Date: Wed, 24 Sep 2025 08:31:40 +0000
+Message-ID: <170443.rc2374967305@nixpkgs.nixlore.dev>
 In-Reply-To: <170443.rc2373544246@nixpkgs.nixlore.dev>
 References: <170443@nixpkgs.nixlore.dev> <170443.rc2373544246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170443#discussion_r2374750863
-X-GitHub-Login: mrdev023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170443#discussion_r2374967305
+X-GitHub-Login: DerDennisOP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    name = "${sourceRoot}.zip";
 > +    url = "https://github.com/EpicGames/UnrealEngine/releases/tag/${version}-release";
 
-Closed source ? I still have access to Unreal Engine repository
+Open it in a private window, or try curl on it. You have to be a member of the Epic Games Organization. It might be smarter to open up a Pull Request on their side or to create a seperate repository. Also is Unreal Engine working out of the box from Epic Games Store, might be worth a try to install it there?
