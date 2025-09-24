@@ -1,15 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request & discussion: xplr plugins
-Date: Thu, 18 Sep 2025 15:43:39 +0000
-Message-ID: <232036.closed.1758210219@nixpkgs.nixlore.dev>
-In-Reply-To: <232036@nixpkgs.nixlore.dev>
-References: <232036@nixpkgs.nixlore.dev>
+Subject: Re: Package request: text-generation-webui
+Date: Wed, 24 Sep 2025 15:25:12 +0000
+Message-ID: <231810.c3329374342@nixpkgs.nixlore.dev>
+In-Reply-To: <231810@nixpkgs.nixlore.dev>
+References: <231810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231810#issuecomment-3329374342
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
+
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14
