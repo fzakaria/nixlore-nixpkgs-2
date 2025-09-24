@@ -1,20 +1,24 @@
-From: "Andonvr" <Andonvr@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [package request]: NordVPN
-Date: Wed, 11 Jun 2025 13:27:02 +0000
-Message-ID: <101864.c2962711585@nixpkgs.nixlore.dev>
+Date: Wed, 24 Sep 2025 16:25:21 +0000
+Message-ID: <101864.c3329768519@nixpkgs.nixlore.dev>
 In-Reply-To: <101864@nixpkgs.nixlore.dev>
 References: <101864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101864#issuecomment-2962711585
-X-GitHub-Login: Andonvr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101864#issuecomment-3329768519
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The gist worked wonders for me!  At first.
-Due to Vodafone (boooohhh!), I had to use obfuscated servers (set technology to "openvpn" and obfuscate to "true).
-At some point, for some reason, that stopped working. Looking at the logs, I saw NordVPN required `chattr`.
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-So: Add `e2fsprogs` to the `targetPkgs` and `callPackage` lists.
-Then the gist worked again.
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14
