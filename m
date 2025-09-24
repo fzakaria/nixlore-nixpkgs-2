@@ -1,15 +1,24 @@
-From: "Tebro" <Tebro@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: AWS Client VPN for Linux
-Date: Wed, 16 Apr 2025 13:55:24 +0000
-Message-ID: <128022.c2809672893@nixpkgs.nixlore.dev>
+Date: Wed, 24 Sep 2025 15:58:59 +0000
+Message-ID: <128022.c3329644911@nixpkgs.nixlore.dev>
 In-Reply-To: <128022@nixpkgs.nixlore.dev>
 References: <128022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128022#issuecomment-2809672893
-X-GitHub-Login: Tebro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128022#issuecomment-3329644911
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried to make a flake based on the AUR package, I got the systemd service started at least but the GUI app is crashing (with no output) and I have sort of hit a wall on how to make it work. If someone has time and ideas I pushed my flake here https://github.com/tebro/awsvpn-flake
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
+
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14
