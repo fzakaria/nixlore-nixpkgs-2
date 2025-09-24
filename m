@@ -1,17 +1,17 @@
-From: "senpro-ingwersenk" <senpro-ingwersenk@users.noreply.github.com>
+From: "LukeCarrier" <LukeCarrier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberry Pi 5 support
-Date: Mon, 08 Sep 2025 06:57:23 +0000
-Message-ID: <260754.c3264873301@nixpkgs.nixlore.dev>
-In-Reply-To: <260754@nixpkgs.nixlore.dev>
-References: <260754@nixpkgs.nixlore.dev>
+Subject: Re: dagger: Package may violate trademark policy
+Date: Wed, 24 Sep 2025 14:11:22 +0000
+Message-ID: <260848.c3328710558@nixpkgs.nixlore.dev>
+In-Reply-To: <260848@nixpkgs.nixlore.dev>
+References: <260848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260754#issuecomment-3264873301
-X-GitHub-Login: senpro-ingwersenk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260848#issuecomment-3328710558
+X-GitHub-Login: LukeCarrier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello @danwdart !
+💀 Sorry to necro, but I wanted to offer a counterpoint for @shykes.
 
-If you do open a new ticket, please post it here; I'd be happy to see if I can help and/or contribute to this. Although my Nix-fu is pretty bad, I know my way around kernel builds and DTBs. Mainly from experiments on a VisionFive2, but perhaps it could prove useful.
+I know you have no reason to care about my opinion, but this hostility to repackaging creates another hurdle to adoption of your product, since I now have to package it myself to even present it in a PoC for my employer. I don't understand why you won't just carve out an exemption for a project clearly acting in good faith.
