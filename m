@@ -1,15 +1,15 @@
-From: "sagikazarmark" <sagikazarmark@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dagger: Package may violate trademark policy
-Date: Thu, 25 Sep 2025 04:22:03 +0000
-Message-ID: <260848.c3332078486@nixpkgs.nixlore.dev>
-In-Reply-To: <260848@nixpkgs.nixlore.dev>
-References: <260848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pigeon: 1.1.0 -> 1.3.0
+Date: Thu, 25 Sep 2025 10:03:29 +0000
+Message-ID: <260718.closed.1758794609@nixpkgs.nixlore.dev>
+In-Reply-To: <260718@nixpkgs.nixlore.dev>
+References: <260718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260848#issuecomment-3332078486
-X-GitHub-Login: sagikazarmark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260718
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LukeCarrier Check out https://github.com/dagger/nix
+Closed without merging.
