@@ -1,19 +1,17 @@
-From: "ahydronous" <ahydronous@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NetworkManager's nm-online kills nixos-rebuild
-Date: Tue, 24 Jun 2025 21:01:14 +0000
-Message-ID: <180175.c3001847402@nixpkgs.nixlore.dev>
-In-Reply-To: <180175@nixpkgs.nixlore.dev>
-References: <180175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] generic-extlinux-compatible: add `copyKernels` option
+Date: Sun, 28 Sep 2025 07:08:42 +0000
+Message-ID: <180182.r3275619579@nixpkgs.nixlore.dev>
+In-Reply-To: <180182@nixpkgs.nixlore.dev>
+References: <180182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180175#issuecomment-3001847402
-X-GitHub-Login: ahydronous
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180182#pullrequestreview-3275619579
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am also hitting this issue on `25.05` despite using
-```nix
-  systemd.services.NetworkManager-wait-online.enable = false;
-  systemd.services.tailscaled.after = [ "systemd-networkd-wait-online.service" ];
-```
+Approved.
+
+Reviewed-by: qweered <qweered@users.noreply.github.com>
