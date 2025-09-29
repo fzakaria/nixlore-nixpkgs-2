@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add node package highlight.js
-Date: Thu, 18 Sep 2025 15:44:35 +0000
-Message-ID: <152201.closed.1758210275@nixpkgs.nixlore.dev>
-In-Reply-To: <152201@nixpkgs.nixlore.dev>
-References: <152201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/seafile: add optional seafdav service
+Date: Mon, 29 Sep 2025 11:52:14 +0000
+Message-ID: <152069.c3346524660@nixpkgs.nixlore.dev>
+In-Reply-To: <152069@nixpkgs.nixlore.dev>
+References: <152069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152201
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152069#issuecomment-3346524660
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+As per the discussion and decision in #435059, I'm closing this PR because the module/package is no longer available in Nixpkgs.
