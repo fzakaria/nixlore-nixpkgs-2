@@ -1,15 +1,24 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "hedefalk" <hedefalk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/mysql: harden default configuration
-Date: Thu, 11 Sep 2025 06:05:01 +0000
-Message-ID: <160310.c3278203484@nixpkgs.nixlore.dev>
-In-Reply-To: <160310@nixpkgs.nixlore.dev>
-References: <160310@nixpkgs.nixlore.dev>
+Subject: Re: Fetching paths from cache.nixos.org can get 'stuck'
+Date: Tue, 30 Sep 2025 13:35:20 +0000
+Message-ID: <160289.c3352206728@nixpkgs.nixlore.dev>
+In-Reply-To: <160289@nixpkgs.nixlore.dev>
+References: <160289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160310#issuecomment-3278203484
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160289#issuecomment-3352206728
+X-GitHub-Login: hedefalk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-should be marked as draft, maintainer was removed in 978931902c68b3bc074c5d005bdd3d73c3422e37
+Happened to me today. mac with nix-darwin. Stuck at:
+
+```
+sudo nix run nix-darwin/nix-darwin-25.05#darwin-rebuild -- switch --flake path:$HOME/dotfiles/#$(scutil --get LocalHostName)
+warning: $HOME ('/Users/viktor') is not owned by you, falling back to the one defined in the 'passwd' file ('/var/root')
+building the system configuration...
+error: interrupted by the user
+```
+
+Thought it was the café wifi network so went home. Then same at home so `sudo pkill -9 nix-daemon` and then all was fine.
