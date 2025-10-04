@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchurl: add testpypi mirror
-Date: Tue, 20 May 2025 13:06:43 +0000
-Message-ID: <123146.c2894341736@nixpkgs.nixlore.dev>
-In-Reply-To: <123146@nixpkgs.nixlore.dev>
-References: <123146@nixpkgs.nixlore.dev>
+Subject: Re: Minimal/bootstrappable Linux stdenv
+Date: Sat, 04 Oct 2025 17:17:27 +0000
+Message-ID: <123095.c3368425280@nixpkgs.nixlore.dev>
+In-Reply-To: <123095@nixpkgs.nixlore.dev>
+References: <123095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123146#issuecomment-2894341736
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123095#issuecomment-3368425280
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The test.pypi.org instance is for testing publishing. What package versions would you expect there? And given that this has no use in nixpkgs this raises even more question marks.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/bootstrap-files-updates-amplifiy-exploit-of-any-package-into-exploit-of-every-package/50534/14
