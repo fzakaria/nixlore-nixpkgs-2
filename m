@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: wmic (substitute -bin)
-Date: Thu, 18 Sep 2025 15:43:18 +0000
-Message-ID: <257563.closed.1758210198@nixpkgs.nixlore.dev>
-In-Reply-To: <257563@nixpkgs.nixlore.dev>
-References: <257563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tt-rss-plugin-af-readability: init at unstable-2025-10-16
+Date: Mon, 06 Oct 2025 15:34:03 +0000
+Message-ID: <257927.c3372336184@nixpkgs.nixlore.dev>
+In-Reply-To: <257927@nixpkgs.nixlore.dev>
+References: <257927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257563
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257927#issuecomment-3372336184
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+closing because [tt-rss was removed](https://github.com/NixOS/nixpkgs/pull/448401)
