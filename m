@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Aneeqasif" <Aneeqasif@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gdm-settings
-Date: Thu, 18 Sep 2025 16:15:37 +0000
-Message-ID: <216323.closed.1758212137@nixpkgs.nixlore.dev>
-In-Reply-To: <216323@nixpkgs.nixlore.dev>
-References: <216323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/howdy: init
+Date: Wed, 08 Oct 2025 15:59:46 +0000
+Message-ID: <216245.c3382237867@nixpkgs.nixlore.dev>
+In-Reply-To: <216245@nixpkgs.nixlore.dev>
+References: <216245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216323
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216245#issuecomment-3382237867
+X-GitHub-Login: Aneeqasif
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+any updates on this?
