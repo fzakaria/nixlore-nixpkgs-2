@@ -1,16 +1,15 @@
-From: "andreacoradi" <andreacoradi@users.noreply.github.com>
+From: "jonboh" <jonboh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: scan-build from libclang unable to find ccc-analyzer
-Date: Wed, 23 Jul 2025 08:12:39 +0000
-Message-ID: <151367.c3106419737@nixpkgs.nixlore.dev>
-In-Reply-To: <151367@nixpkgs.nixlore.dev>
-References: <151367@nixpkgs.nixlore.dev>
+Subject: Re: Navidrome: fails to connect to last.fm with DNS lookup failures
+Date: Sun, 12 Oct 2025 07:48:33 +0000
+Message-ID: <151550.c3394039526@nixpkgs.nixlore.dev>
+In-Reply-To: <151550@nixpkgs.nixlore.dev>
+References: <151550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151367#issuecomment-3106419737
-X-GitHub-Login: andreacoradi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151550#issuecomment-3394039526
+X-GitHub-Login: jonboh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also encountered this problem on NixOS x86_64.
-Are there any updates on this?
+`"/run/systemd/resolve/stub-resolv.conf"` is now added to `BindReadOnlyPaths` on the service config, closing this issue.
