@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Carbonyl - Chromium running inside your terminal
-Date: Thu, 18 Sep 2025 16:01:00 +0000
-Message-ID: <213591.closed.1758211260@nixpkgs.nixlore.dev>
-In-Reply-To: <213591@nixpkgs.nixlore.dev>
-References: <213591@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_jscoverage:_0.5.1=E2=86=92_jscover_2.0.16?=
+Date: Wed, 15 Oct 2025 03:21:42 +0000
+Message-ID: <213644.c3404371346@nixpkgs.nixlore.dev>
+In-Reply-To: <213644@nixpkgs.nixlore.dev>
+References: <213644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213591
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213644#issuecomment-3404371346
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+No, its the same package just 15 years later
