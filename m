@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mmlb" <mmlb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Openproject
-Date: Wed, 24 Sep 2025 15:25:54 +0000
-Message-ID: <191159.closed.1758727554@nixpkgs.nixlore.dev>
-In-Reply-To: <191159@nixpkgs.nixlore.dev>
-References: <191159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skyspell: init at unstable-20220506
+Date: Wed, 15 Oct 2025 02:06:17 +0000
+Message-ID: <191078.closed.1760493977@nixpkgs.nixlore.dev>
+In-Reply-To: <191078@nixpkgs.nixlore.dev>
+References: <191078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191159
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191078
+X-GitHub-Login: mmlb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Closed without merging.
