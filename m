@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Handle sddm themes declaratively
-Date: Tue, 02 Sep 2025 18:32:48 +0000
-Message-ID: <99071.reopened.1756837968@nixpkgs.nixlore.dev>
-In-Reply-To: <99071@nixpkgs.nixlore.dev>
-References: <99071@nixpkgs.nixlore.dev>
+Subject: Re: Create NixOS release criterias
+Date: Wed, 15 Oct 2025 01:04:46 +0000
+Message-ID: <99334.c3404149570@nixpkgs.nixlore.dev>
+In-Reply-To: <99334@nixpkgs.nixlore.dev>
+References: <99334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99071
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99334#issuecomment-3404149570
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Checklist is beeing used constistently with every release, so i feel like this should be closed
