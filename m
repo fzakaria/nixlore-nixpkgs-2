@@ -1,30 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "emmamazeky-commits" <emmamazeky-commits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oregano: init at 0.84.43
-Date: Mon, 29 Sep 2025 08:24:35 +0000
-Message-ID: <237470.rc2387108160@nixpkgs.nixlore.dev>
-In-Reply-To: <237470.patch.6cb0d4e423f4@nixpkgs.nixlore.dev>
-References: <237470@nixpkgs.nixlore.dev> <237470.patch.6cb0d4e423f4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-generate-config: Fix generated hostPlatform.system
+Date: Thu, 16 Oct 2025 00:25:21 +0000
+Message-ID: <237218.c3408717940@nixpkgs.nixlore.dev>
+In-Reply-To: <237218@nixpkgs.nixlore.dev>
+References: <237218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237470#discussion_r2387108160
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237218#issuecomment-3408717940
+X-GitHub-Login: emmamazeky-commits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/or/oregano/package.nix b/pkgs/by-name/or/oregano/package.nix
-> @@ -0,0 +1,83 @@
-> [...]
-> +  makeWrapper,
-> +  ngspice,
-> +  perl,
-> +  pkg-config,
-> +  python3,
-> +  stdenv,
-> +  wafHook,
-> +  wrapGAppsHook,
-
-```suggestion
-  wrapGAppsHook3,
-```
-Need to use a specific version by now. Also replace the usage below.
+5407652f4ad88e6059bc9d38ecd9dfba4b13b8bd
