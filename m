@@ -1,17 +1,17 @@
-From: "Jappie3" <Jappie3@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fetchFromGitLab: support for private repositories
-Date: Sun, 12 Oct 2025 11:10:57 +0000
-Message-ID: <176950.r3328155273@nixpkgs.nixlore.dev>
+Date: Sun, 19 Oct 2025 19:55:28 +0000
+Message-ID: <176950.c3419913550@nixpkgs.nixlore.dev>
 In-Reply-To: <176950@nixpkgs.nixlore.dev>
 References: <176950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176950#pullrequestreview-3328155273
-X-GitHub-Login: Jappie3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176950#issuecomment-3419913550
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: Jappie3 <Jappie3@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2600
