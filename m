@@ -1,15 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sewer56" <Sewer56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CodeHawk static analysis tool suite
-Date: Tue, 02 Sep 2025 15:39:38 +0000
-Message-ID: <140047.closed.1756827578@nixpkgs.nixlore.dev>
-In-Reply-To: <140047@nixpkgs.nixlore.dev>
-References: <140047@nixpkgs.nixlore.dev>
+Subject: Re: Cross-compilation issue with linker search paths
+Date: Mon, 20 Oct 2025 05:48:55 +0000
+Message-ID: <139966.c3420659996@nixpkgs.nixlore.dev>
+In-Reply-To: <139966@nixpkgs.nixlore.dev>
+References: <139966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140047
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139966#issuecomment-3420659996
+X-GitHub-Login: Sewer56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+It would be ideal if such workaround could be avoided- that is true, unfortunately.
+
+I guess it's just another case of
+
+> I have to write a flake from scratch- before I can build or run random <x> project from the web, and since the repo probably wouldn't accept a flake.nix for obscure OS in its repository, I have to do it for every project I touch from scratch every time.
+
+Or however you want to phrase it.
