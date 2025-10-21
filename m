@@ -1,19 +1,16 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sinbad
-Date: Mon, 18 Aug 2025 11:35:29 +0000
-Message-ID: <206873.c3196283759@nixpkgs.nixlore.dev>
-In-Reply-To: <206873@nixpkgs.nixlore.dev>
-References: <206873@nixpkgs.nixlore.dev>
+Subject: Re: Nixos-generate-config does not generate keyboard driver
+Date: Tue, 21 Oct 2025 01:49:20 +0000
+Message-ID: <206791.c3424351740@nixpkgs.nixlore.dev>
+In-Reply-To: <206791@nixpkgs.nixlore.dev>
+References: <206791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206873#issuecomment-3196283759
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206791#issuecomment-3424351740
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for opening this package request. Unfortunately, in order to mitigate the unsustainable growth of unmaintained packages, Nixpkgs is no longer using package requests to coordinate new package additions.
-
-This change has the benefit of decreasing future maintainer burden on the long term, and was implemented after several contributors reached a consensus. You can read more about this on Pull Request [391926](https://www.github.com/NixOS/nixpkgs/issues/391926) and Issue [425040](https://www.github.com/NixOS/nixpkgs/issues/425040).
-
-That said, **we encourage you to [contribute](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package) this package as a Pull Request yourself** - should you need any help during packaging, feel free to reach out on [Matrix](https://matrix.to/#/#dev:nixos.org) or [Discourse](https://discourse.nixos.org/c/dev/14). You are also welcome to open custom _Tracking_ issues if you would like the assistance of other volunteers in packaging a software ecosystem.
+usbhid and hid_generic are always added
+https://github.com/NixOS/nixpkgs/blob/ea15dc69dec5ca7dec078e5ee3446388208e1c32/nixos/modules/system/boot/kernel.nix#L361-L362
