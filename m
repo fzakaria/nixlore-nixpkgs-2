@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: option boot.loader.grub.memtest86.enable not taking effect for iso image builds
-Date: Wed, 08 Oct 2025 09:09:45 +0000
-Message-ID: <136891.c3380569684@nixpkgs.nixlore.dev>
-In-Reply-To: <136891@nixpkgs.nixlore.dev>
-References: <136891@nixpkgs.nixlore.dev>
+Subject: Re: nixos-generate-config does not generate LUKS entry for btrfs on LVM on LUKS setting
+Date: Tue, 21 Oct 2025 01:37:39 +0000
+Message-ID: <136755.closed.1761010659@nixpkgs.nixlore.dev>
+In-Reply-To: <136755@nixpkgs.nixlore.dev>
+References: <136755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136891#issuecomment-3380569684
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136755
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/random-rust-build-failures/70569/3
+Closed as a duplicate.
