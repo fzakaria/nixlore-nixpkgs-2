@@ -1,15 +1,19 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "osbm" <osbm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Tracking issue: remove overuses of `with lib;`
-Date: Wed, 22 Oct 2025 17:45:59 +0000
-Message-ID: <208242.c3433501822@nixpkgs.nixlore.dev>
+Date: Wed, 22 Oct 2025 18:07:39 +0000
+Message-ID: <208242.c3433589068@nixpkgs.nixlore.dev>
 In-Reply-To: <208242@nixpkgs.nixlore.dev>
 References: <208242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208242#issuecomment-3433501822
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208242#issuecomment-3433589068
+X-GitHub-Login: osbm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@osbm sorry for not updating the tracker till now and making people waste their time. In my defense, it's a relatively new development. Thanks for the effort.
+@booxter no problem :)
+
+Thanks a lot for your exhaustive contribution. I couldnt manage it by myself 😅
+
+Hope your PR lands soon.
