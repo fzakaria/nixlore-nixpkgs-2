@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: perf data converter
-Date: Tue, 02 Sep 2025 15:35:50 +0000
-Message-ID: <193745.closed.1756827350@nixpkgs.nixlore.dev>
-In-Reply-To: <193745@nixpkgs.nixlore.dev>
-References: <193745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/s3fs-fuse: init
+Date: Sat, 25 Oct 2025 10:52:10 +0000
+Message-ID: <194034.c3446553956@nixpkgs.nixlore.dev>
+In-Reply-To: <194034@nixpkgs.nixlore.dev>
+References: <194034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193745
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194034#issuecomment-3446553956
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+@Alexnortung Are you still available?
