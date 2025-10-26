@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox: Mozilla Location Service Key is missing
-Date: Sat, 31 May 2025 02:55:45 +0000
-Message-ID: <92825.closed.1748660145@nixpkgs.nixlore.dev>
-In-Reply-To: <92825@nixpkgs.nixlore.dev>
-References: <92825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wrapQtAppsHook: wrap binaries in all outputs
+Date: Sun, 26 Oct 2025 10:01:38 +0000
+Message-ID: <92710.c3448316806@nixpkgs.nixlore.dev>
+In-Reply-To: <92710@nixpkgs.nixlore.dev>
+References: <92710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92825
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92710#issuecomment-3448316806
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+CC @K900
+
+What do you think?
