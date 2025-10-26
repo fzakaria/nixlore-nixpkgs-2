@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Virtualbox install from NixOS 20.03 ISO does not start X, in Virtualbox version 5.2.42
-Date: Tue, 16 Sep 2025 11:51:36 +0000
-Message-ID: <100879.closed.1758023496@nixpkgs.nixlore.dev>
-In-Reply-To: <100879@nixpkgs.nixlore.dev>
-References: <100879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh plugins: use omz-compatible paths
+Date: Sun, 26 Oct 2025 10:03:03 +0000
+Message-ID: <101007.r3380880564@nixpkgs.nixlore.dev>
+In-Reply-To: <101007@nixpkgs.nixlore.dev>
+References: <101007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100879
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101007#pullrequestreview-3380880564
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>
