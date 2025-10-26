@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: stockfish with extra cpu features
-Date: Thu, 18 Sep 2025 16:01:13 +0000
-Message-ID: <135222.closed.1758211273@nixpkgs.nixlore.dev>
-In-Reply-To: <135222@nixpkgs.nixlore.dev>
-References: <135222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/ceph: Add MDS/CephFS test scenario
+Date: Sun, 26 Oct 2025 15:36:47 +0000
+Message-ID: <135073.closed.1761493007@nixpkgs.nixlore.dev>
+In-Reply-To: <135073@nixpkgs.nixlore.dev>
+References: <135073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135222
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135073
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Closed without merging.
