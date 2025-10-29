@@ -1,15 +1,15 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `quarto` can't build mixed Python and R documents due to `rPackages.reticulate` not finding the Python interpreter
-Date: Wed, 08 Oct 2025 21:08:03 +0000
-Message-ID: <244575.closed.1759957683@nixpkgs.nixlore.dev>
-In-Reply-To: <244575@nixpkgs.nixlore.dev>
-References: <244575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intel-ocl: update to 2023.1.0, intel-oneapi-compiler: update to 2023.1.0
+Date: Wed, 29 Oct 2025 16:03:34 +0000
+Message-ID: <245000.c3462464950@nixpkgs.nixlore.dev>
+In-Reply-To: <245000@nixpkgs.nixlore.dev>
+References: <245000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244575
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245000#issuecomment-3462464950
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Going to close this as stale.
