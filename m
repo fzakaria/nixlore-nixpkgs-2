@@ -1,15 +1,18 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Support earlier versions of Angular
-Date: Thu, 18 Sep 2025 15:44:21 +0000
-Message-ID: <178164.closed.1758210261@nixpkgs.nixlore.dev>
-In-Reply-To: <178164@nixpkgs.nixlore.dev>
-References: <178164@nixpkgs.nixlore.dev>
+Subject: Re: physlock doesn't work with suspend-then-hibernate
+Date: Mon, 03 Nov 2025 22:21:54 +0000
+Message-ID: <178478.c3482839240@nixpkgs.nixlore.dev>
+In-Reply-To: <178478@nixpkgs.nixlore.dev>
+References: <178478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/178164
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/178478#issuecomment-3482839240
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Any news on this?
+
+I still have this issue.
+Physlock *does* kick in when I "suspend" or "hibernate", but not when I "suspend-then-hibernate".
