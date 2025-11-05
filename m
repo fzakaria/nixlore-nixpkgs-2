@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: perftest
-Date: Thu, 18 Sep 2025 16:15:32 +0000
-Message-ID: <229181.closed.1758212132@nixpkgs.nixlore.dev>
-In-Reply-To: <229181@nixpkgs.nixlore.dev>
-References: <229181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.markdown-preview-nvim: fix plugin dependencies
+Date: Wed, 05 Nov 2025 11:54:48 +0000
+Message-ID: <229258.c3490795826@nixpkgs.nixlore.dev>
+In-Reply-To: <229258@nixpkgs.nixlore.dev>
+References: <229258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229181
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229258#issuecomment-3490795826
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Closing due to inactivity from the author. If you are still interested in this PR, please open the same one and make the requested changes.
