@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Invalid syntax in the tt-rss module definition
-Date: Sat, 02 Nov 2024 16:40:21 +0000
-Message-ID: <148694.closed.1730565621@nixpkgs.nixlore.dev>
-In-Reply-To: <148694@nixpkgs.nixlore.dev>
-References: <148694@nixpkgs.nixlore.dev>
+Subject: Re: [unstable regression] semiphemeral 0.6 is broken
+Date: Thu, 06 Nov 2025 13:05:52 +0000
+Message-ID: <148966.c3497181979@nixpkgs.nixlore.dev>
+In-Reply-To: <148966@nixpkgs.nixlore.dev>
+References: <148966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148694
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148966#issuecomment-3497181979
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This packages should be dropped instead, i'll do it
