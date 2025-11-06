@@ -1,15 +1,27 @@
-From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Passbolt
-Date: Thu, 25 Sep 2025 07:31:22 +0000
-Message-ID: <227484.c3332559129@nixpkgs.nixlore.dev>
-In-Reply-To: <227484@nixpkgs.nixlore.dev>
-References: <227484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Haskell updates maintainer
+Date: Thu, 06 Nov 2025 09:56:06 +0000
+Message-ID: <227427.rc2498289952@nixpkgs.nixlore.dev>
+In-Reply-To: <227427.patch.45ec842b0bdd@nixpkgs.nixlore.dev>
+References: <227427@nixpkgs.nixlore.dev> <227427.patch.45ec842b0bdd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227484#issuecomment-3332559129
-X-GitHub-Login: AkechiShiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227427#discussion_r2498289952
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've tried to work on this but I cannot make any more progress at the moment,  if anyone wants to build on my PR or work on it feel free but I haven't been able to do it/nor make any significant progress over months and I'm no longer interested in working on this.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -15410,6 +15410,12 @@
+> [...]
+>      name = "Thibaut Marty";
+>    };
+> +  thielema = {
+> +    name = "Henning Thielemann";
+> +    email = "nix@henning-thielemann.de";
+> +    github = "thielema";
+> +    githubId = 898989;
+> +  };
+
+@thielema it looks like you are not part of the @NixOS/nixpkgs-maintainers team, you likely missed the invite when you became maintainer / the team was created. This means you can't be requested for review properly. Please consider requesting another invite, see https://github.com/NixOS/nixpkgs/tree/master/maintainers#tools-for-maintainers for how to do that.
