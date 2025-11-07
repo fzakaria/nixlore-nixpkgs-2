@@ -1,32 +1,32 @@
 From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Add U-Boot firmware environment tool package and tool configuration module
-Date: Fri, 07 Nov 2025 18:19:36 +0000
-Message-ID: <245511.rc2504897361@nixpkgs.nixlore.dev>
-In-Reply-To: <245511.patch.cad8b680f038@nixpkgs.nixlore.dev>
-References: <245511@nixpkgs.nixlore.dev> <245511.patch.cad8b680f038@nixpkgs.nixlore.dev>
+Date: Fri, 07 Nov 2025 18:49:36 +0000
+Message-ID: <245511.rc2504997592@nixpkgs.nixlore.dev>
+In-Reply-To: <245511.patch.aa1397f99374@nixpkgs.nixlore.dev>
+References: <245511@nixpkgs.nixlore.dev> <245511.patch.aa1397f99374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245511#discussion_r2504897361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245511#discussion_r2504997592
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
-> @@ -214,6 +206,20 @@ in
+> diff --git a/nixos/modules/programs/uboot-fwenv.nix b/nixos/modules/programs/uboot-fwenv.nix
+> @@ -0,0 +1,65 @@
 > [...]
-> +    installDir = "$out/bin";
-> +    hardeningDisable = [ ];
-> +    dontStrip = false;
-> +    extraMeta.platforms = lib.platforms.linux;
-> +    extraMakeFlags = [ "envtools" ];
-> +    filesToInstall = [ "tools/env/fw_printenv" ];
-> +    postInstall = ''
-> +      ln -sf fw_printenv $out/bin/fw_setenv
+> +      + optionalString (cfg.secsize != null) (
+> +        " ${cfg.secsize}" + (optionalString (cfg.numsec != null) " ${cfg.numsec}")
+> +      );
+> +
+> +    environment.systemPackages = [ cfg.package ];
+> +  };
+> +
+> +  meta.maintainers = [ maintainers.cynerd ];
 
 ```suggestion
-      # from u-boot's tools/env/README:
-      # "You should then create a symlink from fw_setenv to fw_printenv. They
-      # use the same program and its function depends on its basename."
-      ln -sf fw_printenv $out/bin/fw_setenv
+  meta.maintainers = with maintainers; [
+    cynerd
+    Luflosi
+  ];
 ```
