@@ -1,21 +1,32 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "OlivierMarty" <OlivierMarty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Packaging requests] CrossOver
-Date: Sat, 11 Oct 2025 08:42:34 +0000
-Message-ID: <209545.c3393071413@nixpkgs.nixlore.dev>
-In-Reply-To: <209545@nixpkgs.nixlore.dev>
-References: <209545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/fishnet: init
+Date: Fri, 07 Nov 2025 13:08:54 +0000
+Message-ID: <209181.rc2503454681@nixpkgs.nixlore.dev>
+In-Reply-To: <209181.rc2410243903@nixpkgs.nixlore.dev>
+References: <209181@nixpkgs.nixlore.dev> <209181.rc2410243903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209545#issuecomment-3393071413
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209181#discussion_r2503454681
+X-GitHub-Login: OlivierMarty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It's unfortunate this was closed, we were close to getting a PR in, but the only lead we had didn't materialize. [@liberodark](https://github.com/liberodark) Please consider posting a Gist with your Crossover package, so we can get this in Nixpkgs.
-> 
-> Leaving it there for now.
+> diff --git a/nixos/modules/services/misc/fishnet.nix b/nixos/modules/services/misc/fishnet.nix
+> @@ -0,0 +1,141 @@
+> [...]
+> +  config = mkIf cfg.enable {
+> +    systemd.services.fishnet = {
+> +      description = "Fishnet client";
+> +
+> +      serviceConfig =
+> +        let
+> +          stateDirectory = "fishnet";
+> +        in
 
-This was closed for a number of reasons, there is a big contribution issue and maintainability of packages in nixpkgs as said by @wolfgangwalther. This issue demonstrates that if a maintainability of a package could in the future be unmaintained. 
+It's necessary in /var/lib if we want to leverage systemd managing the directory: https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html#RuntimeDirectory=
 
-You are okay to open a draft pr if your still working on packaging it for nixpkgs nothing will go. People will still be able to tune into that pr by adding as an extra input or channel.. It let's people know the tracking of the package and helps contribution like an great example of my pull request zen browser: https://github.com/NixOS/nixpkgs/pull/363992
+I know some modules handle paths in or out of /var/lib/ differently, but this seems overkill here.
+I can make the base name customizable though.
+
+What do you think?
