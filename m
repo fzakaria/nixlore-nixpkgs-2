@@ -1,13 +1,13 @@
-From: "OlivierMarty" <OlivierMarty@users.noreply.github.com>
+From: "maevii" <maevii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/fishnet: init
-Date: Fri, 07 Nov 2025 13:08:54 +0000
-Message-ID: <209181.rc2503454681@nixpkgs.nixlore.dev>
+Date: Fri, 07 Nov 2025 14:00:44 +0000
+Message-ID: <209181.rc2503701921@nixpkgs.nixlore.dev>
 In-Reply-To: <209181.rc2410243903@nixpkgs.nixlore.dev>
 References: <209181@nixpkgs.nixlore.dev> <209181.rc2410243903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209181#discussion_r2503454681
-X-GitHub-Login: OlivierMarty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209181#discussion_r2503701921
+X-GitHub-Login: maevii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,9 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +          stateDirectory = "fishnet";
 > +        in
 
-It's necessary in /var/lib if we want to leverage systemd managing the directory: https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html#RuntimeDirectory=
+You're right, grepping through the repo most of the modules seem to also hardcode their state dirs. Some do have options for changing it, but it's probably not necessary here.
 
-I know some modules handle paths in or out of /var/lib/ differently, but this seems overkill here.
-I can make the base name customizable though.
-
-What do you think?
+I'd still probably hardcode it directly instead of using the `let` though, since it's pretty much guaranteed not to change and most other modules also just set it directly.
