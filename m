@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Add Vosk offline speech recognition service
-Date: Fri, 07 Nov 2025 16:26:35 +0000
-Message-ID: <186917.c3503514674@nixpkgs.nixlore.dev>
+Date: Fri, 07 Nov 2025 19:24:24 +0000
+Message-ID: <186917.c3504460810@nixpkgs.nixlore.dev>
 In-Reply-To: <186917@nixpkgs.nixlore.dev>
 References: <186917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186917#issuecomment-3503514674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186917#issuecomment-3504460810
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,4 +14,4 @@ Content-Transfer-Encoding: 8bit
 
 This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-https://discourse.nixos.org/t/vosk-a-python-package-not-in-nixpkgs/71858/2
+https://discourse.nixos.org/t/vosk-a-python-package-not-in-nixpkgs/71858/4
