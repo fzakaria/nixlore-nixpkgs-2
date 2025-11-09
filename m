@@ -1,15 +1,15 @@
-From: "suhr" <suhr@users.noreply.github.com>
+From: "juancnuno" <juancnuno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ssb-patchbay: init at 8.1.0
-Date: Sun, 26 Oct 2025 20:08:26 +0000
-Message-ID: <163692.closed.1761509306@nixpkgs.nixlore.dev>
-In-Reply-To: <163692@nixpkgs.nixlore.dev>
-References: <163692@nixpkgs.nixlore.dev>
+Subject: Re: gnome.nautilus: No thumbnails for heic/heif files
+Date: Sun, 09 Nov 2025 00:09:46 +0000
+Message-ID: <164021.c3507205070@nixpkgs.nixlore.dev>
+In-Reply-To: <164021@nixpkgs.nixlore.dev>
+References: <164021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163692
-X-GitHub-Login: suhr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/164021#issuecomment-3507205070
+X-GitHub-Login: juancnuno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I would like to see HEIC thumbnailing in Nautilus
