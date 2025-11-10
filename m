@@ -1,28 +1,27 @@
-From: "aprilthepink" <aprilthepink@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/howdy: init
-Date: Thu, 30 Oct 2025 16:15:47 +0000
-Message-ID: <216245.c3468833541@nixpkgs.nixlore.dev>
-In-Reply-To: <216245@nixpkgs.nixlore.dev>
-References: <216245@nixpkgs.nixlore.dev>
+Date: Mon, 10 Nov 2025 11:22:54 +0000
+Message-ID: <216245.rc2510072292@nixpkgs.nixlore.dev>
+In-Reply-To: <216245.patch.beea11b99e0e@nixpkgs.nixlore.dev>
+References: <216245@nixpkgs.nixlore.dev> <216245.patch.beea11b99e0e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216245#issuecomment-3468833541
-X-GitHub-Login: aprilthepink
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216245#discussion_r2510072292
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Updated linux-enable-ir-emitter to 6.1.2 which contains my PR, therefore I've dropped the patch.
-> 
-> I've opened two PRs on howdy:
-> 
->     * [howdy-gtk: fix python path finding boltgolt/howdy#1049](https://github.com/boltgolt/howdy/pull/1049)
-> 
->     * [Add option to install config or not boltgolt/howdy#1050](https://github.com/boltgolt/howdy/pull/1050)
-> 
-> 
-> When they get merged we can drop the howdy patches as well.
-> 
-> Ready for review in the meantime.
+> diff --git a/nixos/modules/services/misc/linux-enable-ir-emitter.nix b/nixos/modules/services/misc/linux-enable-ir-emitter.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +        ];
+> +      in
+> +      {
+> +        description = "Enable the infrared emitter";
+> +        preStart = ''
+> +          modprobe uvcvideo
+> +          sleep 1
+> +        '';
 
-@SuperSandro2000 mind taking a look?
+I've added this to match https://github.com/EmixamPP/linux-enable-ir-emitter/blob/master/boot_service/systemd/linux-enable-ir-emitter.service after having the program fail to detect the IR camera until a service restart. Possibly makes sense to remove the dependency on `dev-${cfg.device}.device` since linux-enable-ir-emitter looks in `/sys`, not `/dev`.
