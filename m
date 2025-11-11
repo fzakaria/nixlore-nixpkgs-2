@@ -1,23 +1,37 @@
-From: "clotodex" <clotodex@users.noreply.github.com>
+From: "rhedgeco" <rhedgeco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Torchrun does not have propagatedBuiltInputs in its PYTHONPATH
-Date: Tue, 21 Oct 2025 20:16:43 +0000
-Message-ID: <231349.c3429409224@nixpkgs.nixlore.dev>
-In-Reply-To: <231349@nixpkgs.nixlore.dev>
-References: <231349@nixpkgs.nixlore.dev>
+Subject: Re: `lib.pushDownProperties` visibility change breaks external users
+Date: Tue, 11 Nov 2025 01:07:04 +0000
+Message-ID: <231427.c3514539955@nixpkgs.nixlore.dev>
+In-Reply-To: <231427@nixpkgs.nixlore.dev>
+References: <231427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231349#issuecomment-3429409224
-X-GitHub-Login: clotodex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231427#issuecomment-3514539955
+X-GitHub-Login: rhedgeco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also facing a version of this
+I'd like to chime in here with a use case that I am working with. I specifically use `unifyModuleSyntax` function. I have a module creation library that allows for streamlined multi-system module definitions.
+
+One thing that I do is automatically generate certain options, and then based on those options enable/disable/modify the configuration.
+
+```nix
+# so this
+{
+  environment.systemPackages = [...];
+}
+
+# turns into this
+{
+  options.my-cool-module.enable = ...;
+
+  config = lib.mkIf config.my-cool-module.enable {
+    environment.systemPackages = [...];
+  }
+}
 ```
-Traceback (most recent call last):
-  File "/nix/store/0xkyni1ik0pnqi3wlb3v666k3ap34qca-python3.13-torch-2.8.0/bin/.torchrun-wrapped", line 6, in <module>
-    from torch.distributed.run import main
-  File "/nix/store/0xkyni1ik0pnqi3wlb3v666k3ap34qca-python3.13-torch-2.8.0/lib/python3.13/site-packages/torch/__init__.py", line 35, in <module>
-    from typing_extensions import ParamSpec as _ParamSpec
-ModuleNotFoundError: No module named 'typing_extensions'
-```
+
+To extract the configuration while keeping everything in the module intact I have to distinguish between long-form and short-form module syntax. Here I use the `unifyModuleSyntax` to ensure that everything is consistent and nested where it should be, then extract the `config` key and wrap it in `mkIf`.
+
+To the best of my knowledge, there is not another reasonable way for me to canonicalize the module format for this kind of transformation. If there is I would be especially happy to hear.
