@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] GH Action: merge staging(-next) periodically
-Date: Sat, 15 Nov 2025 18:27:56 +0000
-Message-ID: <105153.c3536756947@nixpkgs.nixlore.dev>
+Date: Sat, 15 Nov 2025 18:29:41 +0000
+Message-ID: <105153.c3536757998@nixpkgs.nixlore.dev>
 In-Reply-To: <105153@nixpkgs.nixlore.dev>
 References: <105153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105153#issuecomment-3536756947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105153#issuecomment-3536757998
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
