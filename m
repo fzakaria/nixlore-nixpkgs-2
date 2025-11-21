@@ -1,29 +1,31 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "jsternberg" <jsternberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: RFC: `ensure`-style options in NixOS modules
-Date: Thu, 04 Sep 2025 09:14:10 +0000
-Message-ID: <206467.c3252674132@nixpkgs.nixlore.dev>
-In-Reply-To: <206467@nixpkgs.nixlore.dev>
-References: <206467@nixpkgs.nixlore.dev>
+Subject: Re: Rust toolchain can't build hello world crate on `aarch64-darwin`
+Date: Fri, 21 Nov 2025 13:32:46 +0000
+Message-ID: <206242.c3563053583@nixpkgs.nixlore.dev>
+In-Reply-To: <206242@nixpkgs.nixlore.dev>
+References: <206242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206467#issuecomment-3252674132
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206242#issuecomment-3563053583
+X-GitHub-Login: jsternberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, under "ensure" I consider (mostly bash) code that converges the current _state_ of a program into its desired state. Usually, this involves executing some kind of command against a service, e.g. running `create database` on postgres.
+I'm also running into this on 1.89.
 
-If I read this right, in your case upstream is handling users "declaratively", i.e. you describe the desired state and upstream takes care of the rest. I.e. the convergence is backed into upstream. In that case, the ensure* terminology is IMHO wrong: what you're doing is essentially generating config for a service and let the service do the rest. ensure* usually implies that we're doing something non-declarative, such as the convergent code by ourselves.
+```
+$ rustc --version
+rustc 1.89.0 (29483883e 2025-08-04) (built from a source tarball)
+$ cargo --version
+cargo 1.89.0 (c24e10642 2025-06-23)
+```
 
-> I thought about this issue some more and wonder, would it be enough if we could somehow make "upstream" support 2 namespaces: one for declarative setup and one for imperative setup? With some validation to make sure the 2 namespaces are disjoint. This should lead to no surprising issue, as far as I can see.
+Happens while linking with `cc`.
 
-Prior art for this would be e.g. wpa_supplicant, I wrote a patch for this a few years back which essentially allows you to have both imperatively added SSIDs and stuff from your NixOS config at the same time. In the meantime, it was even accepted by the upstream project.
-
-If this is something, you can work out with upstream, that's a reasonable way forward.
-
-> Sorry I don't have all the context but, assuming we can take a fresh start and we live in a universe with spherical cows, what behavior would you want from this kind of options?
-
-The problem with ensure (assuming the rough definition I used in the upper paragraphs) is that it's non declarative (i.e. removal of the setting from your config doesn't cause removal on the target system in most cases; sometimes even updates of these settings are broken) and thus breaks promises of nixos (e.g. rolling back to a previous system generation doesn't roll back the effects of ensure* options). On top of that, the implementations are often fragile bash code.
-
-I wrote a [bachelor's thesis](https://git.mbosch.me/bachelorarbeit/thesis/src/branch/master/thesis.pdf) about ideas how to perform these actions differently, if you speak German - chap 4 and esp. chap 5 and the prior art sections from chap 2 may be interesting. If not, I'll try to get some polishing of the codebase done and bring it up for discussion in e.g. the discourse (just a little busy with other obligations including changing jobs, so this will take a little while).
+```
+  = note: some arguments are omitted. use `--verbose` to show all linker arguments
+  = note: ld: library not found for -liconv
+          collect2: error: ld returned 1 exit status
+error: could not compile `zstd-sys` (build script) due to 1 previous error
+```
