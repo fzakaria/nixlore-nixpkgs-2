@@ -1,15 +1,15 @@
-From: "juancnuno" <juancnuno@users.noreply.github.com>
+From: "hoh" <hoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome.nautilus: No thumbnails for heic/heif files
-Date: Sun, 09 Nov 2025 00:09:46 +0000
-Message-ID: <164021.c3507205070@nixpkgs.nixlore.dev>
-In-Reply-To: <164021@nixpkgs.nixlore.dev>
-References: <164021@nixpkgs.nixlore.dev>
+Subject: Re: Engineering apps
+Date: Fri, 28 Nov 2025 15:24:15 +0000
+Message-ID: <164019.c3589705727@nixpkgs.nixlore.dev>
+In-Reply-To: <164019@nixpkgs.nixlore.dev>
+References: <164019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/164021#issuecomment-3507205070
-X-GitHub-Login: juancnuno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/164019#issuecomment-3589705727
+X-GitHub-Login: hoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would like to see HEIC thumbnailing in Nautilus
+I managed to (vibe) package the backend for Penpot in this commit https://github.com/hoh/nixpkgs/commit/089efccfa22dfea3c55daf367866d5b6a078fc0c, if anyone is interested.
