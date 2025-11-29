@@ -1,42 +1,19 @@
-From: "Jayman2000" <Jayman2000@users.noreply.github.com>
+From: "DB8LE" <DB8LE@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xserver module: Make user-provided config render after default config
-Date: Sun, 07 Sep 2025 13:02:12 +0000
-Message-ID: <127848.r3194421457@nixpkgs.nixlore.dev>
-In-Reply-To: <127848@nixpkgs.nixlore.dev>
-References: <127848@nixpkgs.nixlore.dev>
+Subject: Re: boot.loader.efi.efiSysMountPoint doesn't work as expected
+Date: Sat, 29 Nov 2025 09:41:09 +0000
+Message-ID: <127727.c3591512129@nixpkgs.nixlore.dev>
+In-Reply-To: <127727@nixpkgs.nixlore.dev>
+References: <127727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127848#pullrequestreview-3194421457
-X-GitHub-Login: Jayman2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127727#issuecomment-3591512129
+X-GitHub-Login: DB8LE
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I seem to still be having this issue. I followed the configuration in the [wiki entry about keeping kernels on the main partition](https://nixos.wiki/wiki/Bootloader#Keeping_kernels.2Finitrd_on_the_main_partition) on a new install, and the system seems to completely ignore the efiSysMountPoint when installing GRUB. It is just installing everything to /boot no matter what path i set in efiSysMountPoint, which results in the system being unbootable if the ESP isn't actually mounted at /boot.
 
-This pull request is mostly good.
+Everything works if I just mount my ESP to /boot, but that doesn't result in the kernels being stored on the root partition. This is no longer a problem for me, since I have resized my boot partition to fit the kernels, but as Windows makes the boot partition 100MB per default, that means there is no space for kernels left if one tries to dual boot.
 
-I tested this pull request by doing the following:
-
-1. Create a virtual machine.
-
-1. Tweak the default `configuration.nix` file so that it contains this:
-
-    ```nix
-      # Enable the X11 windowing system.
-      # You can disable this if you're only using the Wayland session.
-      services.xserver.enable = true;
-
-      services.xserver.displayManager.gdm.enable = true;
-      services.xserver.desktopManager.gnome.enable = true;
-      services.xserver.config = ''
-        # This is a test.
-      '';
-      services.xserver.exportConfiguration = true;
-    ```
-
-1. Run `nixos-rebuild boot`.
-
-1. Check the contents of `/etc/X11/xorg.conf`.
-
-When I first tried that procedure, I used the version of Nixpkgs from 292fa7d4f6519c074f0a50394dbbe69859bb6043 (this pull request’s parent commit). The `# This is a test.` comment was placed near the top of `xorg.conf` as expected. I then tried following that procedure again, but this time I used the version of Nixpkgs from this pull request. This time, the `# This is a test.` comment was placed at the bottom of `xorg.conf` as expected. It looks like this pull request works properly.
+Steps to recreate this issue are as simple as setting up a new NixOS 25.05 installation, setting the ESP to be mounted anywhere but /boot, and specify that (or any, it doesn't matter) path in the efiSysMountPoint config option.
