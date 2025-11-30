@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Thatoo" <Thatoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `users.users.<name>.autoSubUidGidRange = true` creates overlapping Ids for normal and system users
-Date: Thu, 27 Nov 2025 17:11:07 +0000
-Message-ID: <259588.c3586825310@nixpkgs.nixlore.dev>
-In-Reply-To: <259588@nixpkgs.nixlore.dev>
-References: <259588@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: COSMIC Desktop Environment
+Date: Sun, 30 Nov 2025 21:26:56 +0000
+Message-ID: <259641.c3593465216@nixpkgs.nixlore.dev>
+In-Reply-To: <259641@nixpkgs.nixlore.dev>
+References: <259641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259588#issuecomment-3586825310
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259641#issuecomment-3593465216
+X-GitHub-Login: Thatoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/alloc-nix-a-tool-to-help-you-allocate-ranges-to-services/72603/1
+I've updated to NIxOS 25.11. I was hoping that cosmic beta would solve my issue but it didn't.
+I have nextcloud sync desktop app install. sync is working but I can't open the main window.
+I open an issue on cosmic repo (https://github.com/pop-os/cosmic-epoch/issues/2571) but I wanted to know if others are experimenting the same issue using NixOS 25.11?
