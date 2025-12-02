@@ -1,27 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "allout58" <allout58@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/top-level: maintenance
-Date: Wed, 12 Nov 2025 16:17:52 +0000
-Message-ID: <199595.rc2518951646@nixpkgs.nixlore.dev>
-In-Reply-To: <199595.rc2518225918@nixpkgs.nixlore.dev>
-References: <199595@nixpkgs.nixlore.dev> <199595.rc2518225918@nixpkgs.nixlore.dev>
+Subject: Re: Remove log4j 1.x
+Date: Tue, 02 Dec 2025 15:07:48 +0000
+Message-ID: <199936.c3602521387@nixpkgs.nixlore.dev>
+In-Reply-To: <199936@nixpkgs.nixlore.dev>
+References: <199936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199595#discussion_r2518951646
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199936#issuecomment-3602521387
+X-GitHub-Login: allout58
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/activation/top-level.nix b/nixos/modules/system/activation/top-level.nix
-> @@ -276,6 +205,24 @@ in
->        '';
->      };
->  
-> +    system.systemBuilderCommands = mkOption {
-
-This name is better.
-
-I've looked at the definitions and they're not order sensitive, so we can go ahead and migrate.
-- https://github.com/NixOS/nixpkgs/pull/460976
-
-Could've done that half a year after this change, but better late than never.
+It seems like muCommander shouldn't have that dependency anymore in the current version (1.5.2), as the upstream project removed the dependency on log4j v1 [in this PR](https://github.com/mucommander/mucommander/pull/1085). Not sure why it wouldn't have been removed when the dependencies were updated when the Nix package got updated...
