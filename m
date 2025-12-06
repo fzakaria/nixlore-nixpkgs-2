@@ -1,42 +1,19 @@
 From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/howdy: init
-Date: Tue, 02 Dec 2025 05:37:32 +0000
-Message-ID: <216245.c3600268246@nixpkgs.nixlore.dev>
+Date: Sat, 06 Dec 2025 12:51:51 +0000
+Message-ID: <216245.c3620217226@nixpkgs.nixlore.dev>
 In-Reply-To: <216245@nixpkgs.nixlore.dev>
 References: <216245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216245#issuecomment-3600268246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216245#issuecomment-3620217226
 X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Hi @fufexan
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Sorry again to ping you, could you please solve the merge conflict/rebase the PR please ?
 
-Command: `nixpkgs-review pr 216245`
-Commit: `983ffd55b5ec17da91e8f4cc2f0a68c37619874c`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.simple
-
-  :white_check_mark: 7 packages built:
-
-- howdy
-- linux-enable-ir-emitter
-- tests.devShellTools.nixos
-- tests.testers.lycheeLinkCheck.network
-- tests.testers.nixosTest-example
-- tests.testers.runNixOSTest-example (tests.testers.runNixOSTest-extendNixOS)
-- tests.trivial-builders.references
+I will try to find more people for reviews and ideally getting this PR merged.
