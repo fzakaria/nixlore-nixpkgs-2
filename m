@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/mastodon: sync nginx configuration with upstream's recommendation
-Date: Sat, 13 Dec 2025 22:37:19 +0000
-Message-ID: <198130.rc2616571126@nixpkgs.nixlore.dev>
-In-Reply-To: <198130.patch.a920a83c0bca@nixpkgs.nixlore.dev>
-References: <198130@nixpkgs.nixlore.dev> <198130.patch.a920a83c0bca@nixpkgs.nixlore.dev>
+Date: Sat, 13 Dec 2025 22:38:18 +0000
+Message-ID: <198130.r3574597772@nixpkgs.nixlore.dev>
+In-Reply-To: <198130@nixpkgs.nixlore.dev>
+References: <198130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198130#discussion_r2616571126
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198130#pullrequestreview-3574597772
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
-> @@ -1063,44 +1086,191 @@ in
-> [...]
-> +                    && config.services.nginx.virtualHosts.${cfg.localDomain}.http3
-> +                  )
-> +                  ''
-> +                    add_header Alt-Svc 'h3=":$server_port"; ma=604800';
-> +                  ''
-> +                }
-> +
-> +                tcp_nodelay on;
-
-same as above
+I would like to get the caching improvements of this merged and just drop all the bits that cause discussion like very specific optimizations, hsts, quic/http3. Otherwise I do not think we will ever merge this.
