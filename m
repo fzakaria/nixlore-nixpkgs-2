@@ -1,31 +1,23 @@
-From: "Nebucatnetzer" <Nebucatnetzer@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Tracking Issue: Intel MIPI/IPU6 webcam-support
-Date: Tue, 16 Dec 2025 19:06:48 +0000
-Message-ID: <225743.c3661983732@nixpkgs.nixlore.dev>
+Date: Tue, 16 Dec 2025 20:34:25 +0000
+Message-ID: <225743.c3662280154@nixpkgs.nixlore.dev>
 In-Reply-To: <225743@nixpkgs.nixlore.dev>
 References: <225743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225743#issuecomment-3661983732
-X-GitHub-Login: Nebucatnetzer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225743#issuecomment-3662280154
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you show me which cameras show up for you in firefox/chromium, and if there's multiple, which one you're selecting? Based on those log messages, it looks like you're using the V4L2 camera interface (shows up in Firefox as `ipu6` or `Intel MIPI Camera`), which might still be borked. But I'm using the libcamera device directly (shows up as `ov02e10` for me, requires `media.webrtc.camera.allow-pipewire=true` in your about:config) and that seems to be working now.
+Intel MIPI Camera means you're using the older V4L2 interface, and the libcamera bump doesn't affect that so it'll probably still be broken.
 
-`ov02e10` Doesn't show up on my system.
-I get `Intel MIPI Camera` when I enable everything but that just shows a black picture.
-
-How do you use libcamera directly?
-I feel like I'm missing something essential here.
-
+You can list libcamera devices with `cam -l`. I get this output:
 ```
-~ ❯ cam -l
-[0:29:16.891445746] [37729]  INFO IPAManager ipa_manager.cpp:147 libcamera is not installed. Adding '/nix/store/src/ipa' to the IPA search path
-[0:29:16.891633570] [37729]  INFO Camera camera_manager.cpp:340 libcamera v0.6.0
-[0:29:16.902384218] [37732]  INFO SimplePipeline simple.cpp:1779 No sensor found for /dev/media1
-[0:29:16.902651069] [37732]  INFO Camera camera_manager.cpp:223 Adding camera '\_SB_.PC00.XHCI.RHUB.HS01-1.1.3.2.3:1.0-145f:02e7' for pipeline handler uvcvideo
 Available cameras:
-1: External camera 'Trust QHD Webcam: Trust QHD Web' (\_SB_.PC00.XHCI.RHUB.HS01-1.1.3.2.3:1.0-145f:02e7)
+1: 'ov02e10' (\_SB_.PC00.LNK1)
 ```
+
+My camera model is ov02e10 but yours will likely be different. Whatever it's called, it should show up in Firefox with the same name when `media.webrtc.camera.allow-pipewire` is on.
