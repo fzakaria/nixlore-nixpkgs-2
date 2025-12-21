@@ -1,15 +1,15 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "fabianhauser" <fabianhauser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tracking issue: by default packages aren't built with -fpie/ASLR support
-Date: Sat, 25 Oct 2025 17:30:48 +0000
-Message-ID: <205031.closed.1761413448@nixpkgs.nixlore.dev>
-In-Reply-To: <205031@nixpkgs.nixlore.dev>
-References: <205031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emanote: patch out erroneous runtime deps due to cabal _Path module
+Date: Sun, 21 Dec 2025 14:44:12 +0000
+Message-ID: <204675.c3678857731@nixpkgs.nixlore.dev>
+In-Reply-To: <204675@nixpkgs.nixlore.dev>
+References: <204675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205031
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204675#issuecomment-3678857731
+X-GitHub-Login: fabianhauser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Emanote was recently removed from nixpkgs (#444083), and this PR seems to be stale anyway :)
