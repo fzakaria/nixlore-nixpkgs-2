@@ -1,15 +1,21 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "danth" <danth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to `nixos-rebuild switch` on 21.11; HTTP 403 downloading a blob from Intel
-Date: Thu, 20 Nov 2025 13:02:12 +0000
-Message-ID: <166886.closed.1763643732@nixpkgs.nixlore.dev>
-In-Reply-To: <166886@nixpkgs.nixlore.dev>
-References: <166886@nixpkgs.nixlore.dev>
+Subject: Re: Gnome language & locale settings are not applied
+Date: Mon, 22 Dec 2025 20:35:01 +0000
+Message-ID: <166913.c3684077570@nixpkgs.nixlore.dev>
+In-Reply-To: <166913@nixpkgs.nixlore.dev>
+References: <166913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166886
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166913#issuecomment-3684077570
+X-GitHub-Login: danth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+As a workaround you can set the following:
+
+```nix
+{
+  environment.sessionVariables.LANG = lib.mkForce null;
+}
+```
