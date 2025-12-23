@@ -1,15 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Excessively long environment variables in kde plasma
-Date: Tue, 23 Dec 2025 06:03:02 +0000
-Message-ID: <126590.c3685249227@nixpkgs.nixlore.dev>
-In-Reply-To: <126590@nixpkgs.nixlore.dev>
-References: <126590@nixpkgs.nixlore.dev>
+Subject: Re: `interception-tools` service no longer working
+Date: Tue, 23 Dec 2025 21:30:14 +0000
+Message-ID: <126681.c3688016471@nixpkgs.nixlore.dev>
+In-Reply-To: <126681@nixpkgs.nixlore.dev>
+References: <126681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126590#issuecomment-3685249227
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126681#issuecomment-3688016471
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it's `makeBinaryWrapper` @ruffsl
+Fixed by https://github.com/NixOS/nixpkgs/pull/314654.
