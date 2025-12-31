@@ -1,15 +1,15 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] teleirc, nixos/teleirc: init
-Date: Thu, 27 Nov 2025 08:19:01 +0000
-Message-ID: <150771.closed.1764231541@nixpkgs.nixlore.dev>
-In-Reply-To: <150771@nixpkgs.nixlore.dev>
-References: <150771@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 109: lapack-3: 1 advisory [9.1]
+Date: Wed, 31 Dec 2025 09:44:52 +0000
+Message-ID: <150685.closed.1767174292@nixpkgs.nixlore.dev>
+In-Reply-To: <150685@nixpkgs.nixlore.dev>
+References: <150685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150771
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150685
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
