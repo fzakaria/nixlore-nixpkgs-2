@@ -1,37 +1,25 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gnome-themes-extra: Make gtk2 dependency optional
-Date: Mon, 05 Jan 2026 21:19:48 +0000
-Message-ID: <151290.c3712124411@nixpkgs.nixlore.dev>
+Date: Mon, 05 Jan 2026 21:33:20 +0000
+Message-ID: <151290.c3712161536@nixpkgs.nixlore.dev>
 In-Reply-To: <151290@nixpkgs.nixlore.dev>
 References: <151290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151290#issuecomment-3712124411
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151290#issuecomment-3712161536
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I still think that is a bug in those programs and should be fixed there but
-if someone wants to take over this package, feel free.
+In fact all I need to make those programs work is this
 
-On Mon, 5 Jan 2026, 19:05 linsui, ***@***.***> wrote:
+```nix
+    (pkgs.writeTextFile {
+      name = "adwaita-dark";
+      destination = "/share/themes/Adwaita-dark/gtk-3.0/gtk.css";
+      text = ''@import url("resource:///org/gtk/libgtk/theme/Adwaita/gtk-contained-dark.css");'';
+    })
+```
 
-> *linsui* left a comment (NixOS/nixpkgs#151290)
-> <https://github.com/NixOS/nixpkgs/pull/151290#issuecomment-3711539514>
->
-> @jtojnar <https://github.com/jtojnar> This is still very useful. As I
-> said in #278941 <https://github.com/NixOS/nixpkgs/pull/278941>, many
-> programs have broken dark theme without this package, e.g., localsend
-> (flutter), pot (tauri), jabref (jfx). Installing this package can fix those
-> problem without pulling in gtk2.
->
-> —
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/151290#issuecomment-3711539514>,
-> or unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AAFMEY3SPJ5BUJQISQJYM5T4FKRVFAVCNFSM6AAAAACQX6WEWCVHI2DSMVQWIX3LMV43OSLTON2WKQ3PNVWWK3TUHMZTOMJRGUZTSNJRGQ>
-> .
-> You are receiving this because you were mentioned.Message ID:
-> ***@***.***>
->
+Maybe this should be added to somewhere by default?
