@@ -1,15 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mouse cursor at different position than displayed on second screen
-Date: Sun, 04 Jan 2026 05:00:05 +0000
-Message-ID: <115264.closed.1767502805@nixpkgs.nixlore.dev>
-In-Reply-To: <115264@nixpkgs.nixlore.dev>
-References: <115264@nixpkgs.nixlore.dev>
+Subject: Re: Could not find the Qt platform plugin "xcb" in "" while in wireshark nix-shell (installed version works fine)
+Date: Tue, 06 Jan 2026 23:19:43 +0000
+Message-ID: <115297.c3716703307@nixpkgs.nixlore.dev>
+In-Reply-To: <115297@nixpkgs.nixlore.dev>
+References: <115297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115264
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115297#issuecomment-3716703307
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+haven't entered that shell in a while.
