@@ -1,31 +1,29 @@
-From: "TheRealGramdalf" <TheRealGramdalf@users.noreply.github.com>
+From: "Sesota" <Sesota@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package request: wazuh-agent
-Date: Wed, 07 Jan 2026 20:02:21 +0000
-Message-ID: <230623.c3720563534@nixpkgs.nixlore.dev>
+Date: Wed, 07 Jan 2026 23:06:20 +0000
+Message-ID: <230623.c3721209797@nixpkgs.nixlore.dev>
 In-Reply-To: <230623@nixpkgs.nixlore.dev>
 References: <230623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230623#issuecomment-3720563534
-X-GitHub-Login: TheRealGramdalf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230623#issuecomment-3721209797
+X-GitHub-Login: Sesota
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As promised:
+DISCLAIMER: It's the first time that I'm contributing to Nix packages and sorry for newbie questions.
 
-- The package and it's documentation can be found [here](https://github.com/TheRealGramdalf/nixos/tree/main/pkgs/wazuh)
-- The module can be found [here](https://github.com/TheRealGramdalf/nixos/tree/main/mods/nixos/wazuh)
+Thanks a lot @TheRealGramdalf for your precious work and documentation. Wish we could somehow help each other have a better, immutable, repeatable, simplified setup like in https://github.com/V3ntus/nixpkgs/issues/1#issuecomment-2077611354 with instructions so we could all be sync on the same env. I can even offer you a Proxmox NixOS VM with sufficient resources (32GB?) so you could test on the simplified flake without ruining your main machine's setup.
 
-I don't believe the module quite works at the moment, the next step is to figure out how to best deal with `/var/ossec`. There should be some notes in the package documentation pointing to how the docker image does things - the docker image is very similar to how NixOS deployment works (in terms of technical challenges), so it may even be possible to use most  of the scripts used to e.g. set file permissions and set up bind mounts with some slight modifications. 
+I went through all the discussion in this issue and in https://github.com/V3ntus/nixpkgs/issues/1. I reviewed the nixpkg PRs @V3ntus submitted (https://github.com/NixOS/nixpkgs/pull/309573) and looked at @paulvictor 's repo (https://github.com/paulvictor/wazuh.nix). I read through @TheRealGramdalf 's NixOS environment and Wazuh related nix files.
 
-For things that would help speed up development, here's a couple starters:
-- If someone were to document each of the folders from a typical `/var/ossec` setup (a diagram based on `tree /var/ossec` would be great) that would help.
-  - Primarily I'm interested in what the folder is used by (server vs agent), what the permissions are (can be found in a script in the docker image I believe), and when the files change (at build time only, build time and run time, or only at runtime) 
-- The other factor that slows down development is compiling the package -  I have a relatively powerful machine, but I'm running into OOM states more than I'd like - possibly due to the lack of swap and my filesystem of choice being ZFS.
-  - ZRAM doesn't seem to help much, and I suspect it may even hurt in an OOM state if data gets compressed by ZFS and then further by ZRAM. If anyone happens to have any pointers on what settings I could try to prevent that from happening it could reduce the number of failed builds.
-  - I do have a server capable of remote builds, but due to an older CPU it ends up compiling much slower unless parallel builds are enabled
-  - I was hoping to upgrade my dev machine to 32GB from 16GB, but due to the rise in price of DDR5 SODIMM that isn't an option at the moment.
+The point is that I'm pretty confused. I see no similarity between them. Even issues mentioned in https://github.com/TheRealGramdalf/nixos/tree/main/pkgs/wazuh aren't quite like the ones @V3ntus was dealing with.
 
+E.g. @V3ntus and @sjdwhiting concluded that they are going to reverse engineer and implement Wazuh's `install.sh` in Nix and not use that script file directly; but in the documentation @TheRealGramdalf shared (https://github.com/TheRealGramdalf/nixos/blob/89b35f23bc173df56cbef49a45ce9c6d396a6d0b/pkgs/wazuh/README.md?plain=1#L180), I derive that he intends to use it.
 
-Apologies for the somewhat off-topic notes about RAM, but it affects how fast I can iterate on a build so I figured it was worth asking
+Another confusing thing is that @paulvictor seems to have managed to implement a working wazuh-agent flake but IDK how @TheRealGramdalf 's version is claimed to have numerous issues.
+
+I think we got so close to a working setup several times in the last 2 years and even managed to submit PRs but somehow the last push wasn't done and IDK what was that last push :D I want to do that last push but I'm somehow overwhelmed by the amount of issues mentioned in https://github.com/TheRealGramdalf/nixos/tree/main/pkgs/wazuh while I expected everything to be almost taken care of.
+
+Can someone help me with this confusion? Again, sorry to bother you all but I really (eagerly :D) want this case to be resolved and am willing to find a way to contribute.
