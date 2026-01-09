@@ -1,16 +1,15 @@
-From: "Steinhagen" <Steinhagen@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Lutris has no icons in minimal DE setups
-Date: Wed, 01 Oct 2025 21:12:27 +0000
-Message-ID: <120708.c3358150397@nixpkgs.nixlore.dev>
-In-Reply-To: <120708@nixpkgs.nixlore.dev>
-References: <120708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocaml_4_00_1, ocaml_4_03: mark as insecure
+Date: Fri, 09 Jan 2026 20:49:36 +0000
+Message-ID: <120772.c3730526534@nixpkgs.nixlore.dev>
+In-Reply-To: <120772@nixpkgs.nixlore.dev>
+References: <120772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120708#issuecomment-3358150397
-X-GitHub-Login: Steinhagen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120772#issuecomment-3730526534
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-adwaita-icon-theme was added to the Lutris package a while ago.
-Can you please retest this to see if the issue is still reproducible?
+These are already removed. https://github.com/NixOS/nixpkgs/blob/cb7c19452a8501b7310df11750b76db580980973/pkgs/top-level/ocaml-packages.nix#L2337-L2343
