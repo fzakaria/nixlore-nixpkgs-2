@@ -1,15 +1,16 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: librsvg seems to override other gdk-pixbuf loaders
-Date: Fri, 24 Oct 2025 05:56:06 +0000
-Message-ID: <221017.c3441186923@nixpkgs.nixlore.dev>
-In-Reply-To: <221017@nixpkgs.nixlore.dev>
-References: <221017@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: "error: opening directory '/nix/store/.../: Too many open files"
+Date: Sat, 10 Jan 2026 07:18:43 +0000
+Message-ID: <220990.c3732050021@nixpkgs.nixlore.dev>
+In-Reply-To: <220990@nixpkgs.nixlore.dev>
+References: <220990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221017#issuecomment-3441186923
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220990#issuecomment-3732050021
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Inside Nixpkgs, you can use the unstable `gnome._gdkPixbufCacheBuilder_DO_NOT_USE` to combine multiple loaders.
+ I did ulimit -n 65535, sudo nixos-rebuild  still failed with too many open files.
+but nixos-rebuild without sudo works
