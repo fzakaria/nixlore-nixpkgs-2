@@ -1,27 +1,15 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/howdy: init
-Date: Mon, 12 Jan 2026 08:51:59 +0000
-Message-ID: <216245.rc2681333002@nixpkgs.nixlore.dev>
-In-Reply-To: <216245.patch.c29b9ef82a8d@nixpkgs.nixlore.dev>
-References: <216245@nixpkgs.nixlore.dev> <216245.patch.c29b9ef82a8d@nixpkgs.nixlore.dev>
+Date: Mon, 12 Jan 2026 08:54:50 +0000
+Message-ID: <216245.r3649619690@nixpkgs.nixlore.dev>
+In-Reply-To: <216245@nixpkgs.nixlore.dev>
+References: <216245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216245#discussion_r2681333002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216245#pullrequestreview-3649619690
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/howdy/default.nix b/nixos/modules/services/security/howdy/default.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +        {
-> +          assertion = !(builtins.elem "v4l2loopback" config.boot.kernelModules);
-> +          message = "Adding 'v4l2loopback' to `boot.kernelModules` causes Howdy to no longer work. Consider adding it to `boot.extraModulePackages` instead.";
-> +        }
-> +      ];
-> +    })
-> +    {
-> +      services.howdy.settings = lib.mapAttrsRecursive (name: lib.mkDefault) (import ./config.nix);
-
-Personally I find it a bit easier to follow when the config is inserted here in the same file.
+Looks pretty good overall. Here's my two cents. GH says there are 40 comments that are not shown, and I admit I haven't read if I wrote something that was already said before.
