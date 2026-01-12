@@ -1,19 +1,20 @@
 From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Python: `overridePythonAttrs` should support `final: prev:` style overrides
-Date: Fri, 09 Jan 2026 03:39:28 +0000
-Message-ID: <258246.c3726955628@nixpkgs.nixlore.dev>
+Date: Mon, 12 Jan 2026 07:05:34 +0000
+Message-ID: <258246.c3737152205@nixpkgs.nixlore.dev>
 In-Reply-To: <258246@nixpkgs.nixlore.dev>
 References: <258246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258246#issuecomment-3726955628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258246#issuecomment-3737152205
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here is the recovered comment thanks to @doronbehar. The 
+> Personally, I don't see the two ideas as mutually exclusive; we could add fixpoint-arg support now and still deprecate the function later, if we wanted to.
+> -- https://github.com/NixOS/nixpkgs/pull/477149#discussion_r2668176529
 
-PR #477208 will solve the `overrideStdenvCompat`'s technical difficulty to have `finalAttrs`. The remaining question is whether we feel like enabling it for `overridePythonAttrs`.
+Now I agree with @MattSturgeon that adding `finalAttrs` support to `overridePythonAttrs` does not contradict the effort to deprecate it.
 
-I personally hope to push `overrideAttrs`, but recognize that `overridePythonAttrs` are still widely used and that Python packages' `overrideAttrs` interface still has some unsettled parts (e.g., the `check`/`installCheck`-attributes).
+I opened PR #479258 to ship this feature.
