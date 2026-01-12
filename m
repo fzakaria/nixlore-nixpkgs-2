@@ -1,15 +1,15 @@
-From: "Thatoo" <Thatoo@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Tracking: COSMIC Desktop Environment
-Date: Sun, 11 Jan 2026 23:37:20 +0000
-Message-ID: <259641.c3736353192@nixpkgs.nixlore.dev>
+Date: Mon, 12 Jan 2026 05:48:23 +0000
+Message-ID: <259641.c3736978379@nixpkgs.nixlore.dev>
 In-Reply-To: <259641@nixpkgs.nixlore.dev>
 References: <259641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259641#issuecomment-3736353192
-X-GitHub-Login: Thatoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259641#issuecomment-3736978379
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since last update, I face difficulty with printing. As soon as I request to print from any software, this software hangs and the print never happen.
+This shouldn't be related to COSMIC. Have you checked your CUPS logs or http://localhost:631/ (particularly http://localhost:631/jobs/)?
