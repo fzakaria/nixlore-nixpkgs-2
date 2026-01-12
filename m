@@ -1,17 +1,17 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "kolaente" <kolaente@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vikunja-desktop: init at 0.24.6
-Date: Mon, 12 Jan 2026 21:18:02 +0000
-Message-ID: <195231.rc2683941098@nixpkgs.nixlore.dev>
+Date: Mon, 12 Jan 2026 22:05:22 +0000
+Message-ID: <195231.rc2684065218@nixpkgs.nixlore.dev>
 In-Reply-To: <195231.rc2678010764@nixpkgs.nixlore.dev>
 References: <195231@nixpkgs.nixlore.dev> <195231.rc2678010764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195231#discussion_r2683941098
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195231#discussion_r2684065218
+X-GitHub-Login: kolaente
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/vi/vikunja-desktop/package.nix b/pkgs/by-name/vi/vikunja-desktop/package.nix
 
-Please rebase to master first.
+Still the same
