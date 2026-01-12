@@ -1,15 +1,15 @@
-From: "Pacman99" <Pacman99@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Universal module for matrix appservices/bridges
-Date: Thu, 13 Nov 2025 17:21:54 +0000
-Message-ID: <114419.closed.1763054514@nixpkgs.nixlore.dev>
-In-Reply-To: <114419@nixpkgs.nixlore.dev>
-References: <114419@nixpkgs.nixlore.dev>
+Subject: Re: Funkwhale package and module
+Date: Mon, 12 Jan 2026 11:17:53 +0000
+Message-ID: <114161.closed.1768216673@nixpkgs.nixlore.dev>
+In-Reply-To: <114161@nixpkgs.nixlore.dev>
+References: <114161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114419
-X-GitHub-Login: Pacman99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114161
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
