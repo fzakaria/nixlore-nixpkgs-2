@@ -1,31 +1,27 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/howdy: init
-Date: Tue, 13 Jan 2026 12:28:09 +0000
-Message-ID: <216245.rc2686202322@nixpkgs.nixlore.dev>
-In-Reply-To: <216245.rc2681321122@nixpkgs.nixlore.dev>
-References: <216245@nixpkgs.nixlore.dev> <216245.rc2681321122@nixpkgs.nixlore.dev>
+Date: Tue, 13 Jan 2026 12:32:43 +0000
+Message-ID: <216245.rc2686218741@nixpkgs.nixlore.dev>
+In-Reply-To: <216245.rc2681315677@nixpkgs.nixlore.dev>
+References: <216245@nixpkgs.nixlore.dev> <216245.rc2681315677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216245#discussion_r2686202322
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216245#discussion_r2686218741
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ho/howdy/dont-install-config.patch b/pkgs/by-name/ho/howdy/dont-install-config.patch
-> @@ -0,0 +1,16 @@
+> diff --git a/pkgs/by-name/ho/howdy/package.nix b/pkgs/by-name/ho/howdy/package.nix
+> @@ -0,0 +1,157 @@
 > [...]
-> +     rename: 'howdy',
-> + )
-> + 
-> +-fs = import('fs')
-> +-if not fs.exists(config_path)
-> +-    install_data('config.ini', install_dir: confdir, install_mode: 'rwxr--r--', install_tag: 'config')
-> +-endif
-> +-
+> +stdenv.mkDerivation {
+> +  pname = "howdy";
+> +  version = "3.0.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "boltgolt";
+> +    repo = "howdy";
+> +    rev = "d3ab99382f88f043d15f15c1450ab69433892a1c";
 
-We change the meson variable `config_dir` to point to `/etc/howdy` so that howdy can find the config we generate. But meson tries to install the file there if it does not already exist (and should not exist on a builder). Therefore the build fails, due to the builder either not containing the path or having /etc read-only.
-
-I haven't checked closely whether the last sentence is true, but at least the build fails. I'll check again soon.
-
-I've also created a [PR that adds an option whether to install config](https://github.com/boltgolt/howdy/pull/1050) but haven't heard from the maintainer yet.
+Maybe they forgot to push the tag? Try asking them?
