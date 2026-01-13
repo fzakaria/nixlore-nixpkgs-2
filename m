@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/howdy: init
-Date: Tue, 13 Jan 2026 12:32:43 +0000
-Message-ID: <216245.rc2686218741@nixpkgs.nixlore.dev>
+Date: Tue, 13 Jan 2026 12:37:19 +0000
+Message-ID: <216245.rc2686237674@nixpkgs.nixlore.dev>
 In-Reply-To: <216245.rc2681315677@nixpkgs.nixlore.dev>
 References: <216245@nixpkgs.nixlore.dev> <216245.rc2681315677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216245#discussion_r2686218741
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216245#discussion_r2686237674
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    repo = "howdy";
 > +    rev = "d3ab99382f88f043d15f15c1450ab69433892a1c";
 
-Maybe they forgot to push the tag? Try asking them?
+Someone already asked 5 days ago https://github.com/boltgolt/howdy/pull/1023#issuecomment-3722339500.
