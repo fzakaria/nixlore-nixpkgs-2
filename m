@@ -1,13 +1,13 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/howdy: init
-Date: Tue, 13 Jan 2026 16:53:29 +0000
-Message-ID: <216245.rc2687262914@nixpkgs.nixlore.dev>
+Date: Tue, 13 Jan 2026 16:55:17 +0000
+Message-ID: <216245.rc2687269562@nixpkgs.nixlore.dev>
 In-Reply-To: <216245.rc2680086428@nixpkgs.nixlore.dev>
 References: <216245@nixpkgs.nixlore.dev> <216245.rc2680086428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216245#discussion_r2687262914
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216245#discussion_r2687269562
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          Do **not** use it as the sole authentication method for your system.
 > +          :::
 
-BTW @fufexan this comment seems still unresolved. TBH I've never dealt with pam in NixOS so I'm not sure how to help.
+I said I'd come back to this and forgot. I'll take a look.
