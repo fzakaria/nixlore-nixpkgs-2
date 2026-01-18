@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/howdy: init
-Date: Sun, 18 Jan 2026 03:28:12 +0000
-Message-ID: <216245.closed.1768706892@nixpkgs.nixlore.dev>
+Date: Sun, 18 Jan 2026 03:28:13 +0000
+Message-ID: <216245.reopened.1768706893@nixpkgs.nixlore.dev>
 In-Reply-To: <216245@nixpkgs.nixlore.dev>
 References: <216245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
