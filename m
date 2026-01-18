@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] nixos/pam: add pwquality
-Date: Sun, 18 Jan 2026 03:38:28 +0000
-Message-ID: <158513.closed.1768707508@nixpkgs.nixlore.dev>
+Date: Sun, 18 Jan 2026 03:38:30 +0000
+Message-ID: <158513.reopened.1768707510@nixpkgs.nixlore.dev>
 In-Reply-To: <158513@nixpkgs.nixlore.dev>
 References: <158513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
