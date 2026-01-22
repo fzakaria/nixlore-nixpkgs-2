@@ -1,24 +1,22 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Reduce netboot image
-Date: Thu, 22 Jan 2026 12:07:56 +0000
-Message-ID: <171666.rc2716636608@nixpkgs.nixlore.dev>
-In-Reply-To: <171666.patch.d2f0b58ffce7@nixpkgs.nixlore.dev>
-References: <171666@nixpkgs.nixlore.dev> <171666.patch.d2f0b58ffce7@nixpkgs.nixlore.dev>
+Date: Thu, 22 Jan 2026 12:22:01 +0000
+Message-ID: <171666.rc2716682179@nixpkgs.nixlore.dev>
+In-Reply-To: <171666.patch.772becb11f41@nixpkgs.nixlore.dev>
+References: <171666@nixpkgs.nixlore.dev> <171666.patch.772becb11f41@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171666#discussion_r2716636608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171666#discussion_r2716682179
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kbd/default.nix b/pkgs/os-specific/linux/kbd/default.nix
-> @@ -73,6 +69,10 @@ stdenv.mkDerivation rec {
->      done
+> diff --git a/pkgs/os-specific/linux/lm-sensors/default.nix b/pkgs/os-specific/linux/lm-sensors/default.nix
+> @@ -31,6 +31,8 @@ stdenv.mkDerivation rec {
+>      substituteInPlace prog/sensors/Module.mk --replace 'lib/$(LIBSHBASENAME)' ""
 >    '';
 >  
-> +  # vlock is moved into its own output, since it depends on pam. This
-> +  # reduces closure size for most use cases.
-> +  outputs = [ "out" "vlock" "dev" "man" ];
+> +  outputs = [ "out" "dev" "man" ];
 
-Done too.
+Already done.
