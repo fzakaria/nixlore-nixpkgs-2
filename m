@@ -1,15 +1,17 @@
-From: "bew" <bew@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Make `lib` more unified and overridable
-Date: Sun, 05 Nov 2023 16:37:40 +0000
-Message-ID: <157056.c1793785603@nixpkgs.nixlore.dev>
-In-Reply-To: <157056@nixpkgs.nixlore.dev>
-References: <157056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/modules: Add mkPostMerge
+Date: Thu, 22 Jan 2026 02:41:42 +0000
+Message-ID: <157070.c3782198396@nixpkgs.nixlore.dev>
+In-Reply-To: <157070@nixpkgs.nixlore.dev>
+References: <157070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157056#issuecomment-1793785603
-X-GitHub-Login: bew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157070#issuecomment-3782198396
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why close? 🤔
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/from-a-nixos-module-is-it-possible-to-delete-an-entry-from-an-attrset-defined-by-a-different-module/73289/16
