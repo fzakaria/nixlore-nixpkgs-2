@@ -1,13 +1,13 @@
-From: "one-d-wide" <one-d-wide@users.noreply.github.com>
+From: "N4CH723HR3R" <N4CH723HR3R@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/i2pd: refactor with freeformed submodule (RFC42)
-Date: Fri, 23 Jan 2026 18:49:54 +0000
-Message-ID: <225601.rc2722435239@nixpkgs.nixlore.dev>
+Date: Fri, 23 Jan 2026 19:05:44 +0000
+Message-ID: <225601.rc2722479438@nixpkgs.nixlore.dev>
 In-Reply-To: <225601.rc2722417932@nixpkgs.nixlore.dev>
 References: <225601@nixpkgs.nixlore.dev> <225601.rc2722417932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225601#discussion_r2722435239
-X-GitHub-Login: one-d-wide
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225601#discussion_r2722479438
+X-GitHub-Login: N4CH723HR3R
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +          LockPersonality = true;
 > +          SystemCallFilter = "@system-service";
 
-Hm, I see where you're going, but I don't think this's a good solution. There might be an unlikely branch you didn't covered that would crash when executed. Also different systems, different architectures...
+> Hm, I see where you're going, but I don't think this's a good solution. There might be an unlikely branch you didn't covered that would crash when executed. Also different systems, different architectures...
+
+but that would go for all syscall filtering. also those syscals are as far as i can see not architecture specific (only linux specific obviously)
