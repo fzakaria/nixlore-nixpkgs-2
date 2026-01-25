@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "m-bdf" <m-bdf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package pcmemtest
-Date: Wed, 24 Sep 2025 15:25:55 +0000
-Message-ID: <156884.closed.1758727555@nixpkgs.nixlore.dev>
-In-Reply-To: <156884@nixpkgs.nixlore.dev>
-References: <156884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] systemd-boot-builder.py: fix crash, clean up code
+Date: Sun, 25 Jan 2026 07:27:30 +0000
+Message-ID: <156798.closed.1769326050@nixpkgs.nixlore.dev>
+In-Reply-To: <156798@nixpkgs.nixlore.dev>
+References: <156798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156884
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156798
+X-GitHub-Login: m-bdf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Closed without merging.
