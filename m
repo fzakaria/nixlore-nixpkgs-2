@@ -1,15 +1,15 @@
-From: "kolaente" <kolaente@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vikunja-desktop: init at 0.24.6
-Date: Tue, 27 Jan 2026 23:47:58 +0000
-Message-ID: <195231.c3808152913@nixpkgs.nixlore.dev>
-In-Reply-To: <195231@nixpkgs.nixlore.dev>
-References: <195231@nixpkgs.nixlore.dev>
+Subject: Re: Remove end-of-life mongodb versions
+Date: Thu, 29 Jan 2026 01:12:22 +0000
+Message-ID: <195448.c3814780424@nixpkgs.nixlore.dev>
+In-Reply-To: <195448@nixpkgs.nixlore.dev>
+References: <195448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195231#issuecomment-3808152913
-X-GitHub-Login: kolaente
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195448#issuecomment-3814780424
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Very nice, thanks!
+There is only `mongodb-7_0` and `mongodb-ce` which are supported, I think this can be closed.
