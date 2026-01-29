@@ -1,32 +1,32 @@
-From: "caplod" <caplod@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: INI format doesn't support nested sections
-Date: Thu, 04 Dec 2025 07:15:41 +0000
-Message-ID: <197598.c3610637993@nixpkgs.nixlore.dev>
+Date: Thu, 29 Jan 2026 17:02:50 +0000
+Message-ID: <197598.c3819006820@nixpkgs.nixlore.dev>
 In-Reply-To: <197598@nixpkgs.nixlore.dev>
 References: <197598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197598#issuecomment-3610637993
-X-GitHub-Login: caplod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197598#issuecomment-3819006820
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also stumbled over this.
+I need to generate this: https://git.sr.ht/~mediagoblin/mediagoblin/tree/master/item/mediagoblin.example.ini#L83-85
 
-You have to write without the quotes:
+which I do not think is possible:
+
 ```
-nix-repl> pkgs = import <nixpkgs> {}
-
-nix-repl> settings = { mediagoblin.plugins.basic_auth = [{ test = "bla"; }]; }
+nix-repl> settings = { plugins = [ { mediagoblin.plugins.geolocation = [{ test = "bla"; }]; } ]; }
 
 nix-repl> :b (pkgs.formats.toml { }).generate "settings.conf" settings
+settings.conf>
 
 This derivation produced the following outputs:
-  out -> /nix/store/6vn65y4pm9p50iywhgzrb1s0bjr6cwdk-settings.conf
+  out -> /nix/store/hfmqcmfcy9khq4bki5lyrfc3mx4jqq64-settings.conf
 
-cat /nix/store/6vn65y4pm9p50iywhgzrb1s0bjr6cwdk-settings.conf
-
-[[mediagoblin.plugins.basic_auth]]
+ ➜ cat /nix/store/hfmqcmfcy9khq4bki5lyrfc3mx4jqq64-settings.conf
+[[plugins]]
+[[plugins.mediagoblin.plugins.geolocation]]
 test = "bla"
 ```
