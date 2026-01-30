@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neorg-haskell-parser: init at unstable-2023-01-18
-Date: Sat, 11 Oct 2025 21:48:39 +0000
-Message-ID: <221486.closed.1760219319@nixpkgs.nixlore.dev>
-In-Reply-To: <221486@nixpkgs.nixlore.dev>
-References: <221486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shutter: 0.99.2 -> 0.99.6
+Date: Fri, 30 Jan 2026 21:35:07 +0000
+Message-ID: <221095.c3825871724@nixpkgs.nixlore.dev>
+In-Reply-To: <221095@nixpkgs.nixlore.dev>
+References: <221095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221486
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221095#issuecomment-3825871724
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Done in https://github.com/NixOS/nixpkgs/commit/3a939e0795fdb6d7f6620e808300f47c5a8b4473.
