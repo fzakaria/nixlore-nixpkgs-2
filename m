@@ -1,47 +1,129 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gcovr: 8.4 -> 8.9
-Date: Sun, 01 Feb 2026 01:49:05 +0000
-Message-ID: <485804@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.gcovr: 8.4 -> 8.9
+Date: Sun, 01 Feb 2026 01:49:06 +0000
+Message-ID: <485804.patch.7a1a71a3e6b0@nixpkgs.nixlore.dev>
+In-Reply-To: <485804@nixpkgs.nixlore.dev>
+References: <485804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485804/commits/7a1a71a3e6b0a7ac0589ab0968216d00fcc52f69
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260201014905.NqF-6VPXw01xlYF8cuzpEqLF5I5Wwt-JO2ghJFruhWc@z>
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/485804
-base-commit: 68b57327b2d8c01bd565f7002f1d45283e6a2fa7
+ .../python-modules/gcovr/default.nix          | 54 +++++++++++++------
+ 1 file changed, 39 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/development/python-modules/gcovr/default.nix b/pkgs/development/python-modules/gcovr/default.nix
+index c415cb93f965..4ab77502425e 100644
+--- a/pkgs/development/python-modules/gcovr/default.nix
++++ b/pkgs/development/python-modules/gcovr/default.nix
+@@ -10,25 +10,30 @@
+   jinja2,
+   lxml,
+   pygments,
++  addBinToPathHook,
+   writableTmpDirAsHomeHook,
+   pytestCheckHook,
++  pytest-check,
++  pytest-env,
+   pytest-timeout,
++  pytest-xdist,
+   yaxmldiff,
++  cmake,
++  ninja,
+   nox,
+-  requests,
+   gitMinimal,
+ }:
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "gcovr";
+-  version = "8.4";
++  version = "8.9";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "gcovr";
+     repo = "gcovr";
+     tag = finalAttrs.version;
+-    hash = "sha256-v3jNODYD9qa3mwttfuldhhIHrfR5LcsZ+WNWiOWb35E=";
++    hash = "sha256-+Td58+YAOYv35d+OKnHBF2lYEkWHqVoHOqmPAY6zezg=";
+   };
+ 
+   build-system = [
+@@ -40,11 +45,11 @@ buildPythonPackage (finalAttrs: {
+   # pythonRelaxDeps do not work on pyproject.toml
+   preBuild = ''
+     substituteInPlace pyproject.toml \
+-      --replace-fail "hatchling==1.26.3" "hatchling"
++      --replace-fail "hatchling==1.27.0" "hatchling"
+     substituteInPlace pyproject.toml \
+-      --replace-fail "hatch-fancy-pypi-readme==24.1.0" "hatch-fancy-pypi-readme>=24.1.0"
++      --replace-fail "hatch-fancy-pypi-readme==25.1.0" "hatch-fancy-pypi-readme"
+     substituteInPlace pyproject.toml \
+-      --replace-fail "hatch-vcs==0.4.0" "hatch-vcs>=0.4.0"
++      --replace-fail "hatch-vcs==0.5.0" "hatch-vcs"
+   '';
+ 
+   dependencies = [
+@@ -59,29 +64,48 @@ buildPythonPackage (finalAttrs: {
+     "gcovr.configuration"
+   ];
+ 
+-  preCheck = ''
++  preCheck =
++    let
++      cov =
++        if stdenv.cc.isClang then
++          lib.getExe' stdenv.cc.cc.libllvm "llvm-cov"
++        else
++          lib.getExe' stdenv.cc.cc "gcov";
++    in
++  ''
+     rm -rf src # this causes some pycache issues
+     rm -rf admin/bump_version.py
+-    export CC_REFERENCE="gcc-${lib.versions.major stdenv.cc.version}"
++
++    patchShebangs tests
++
++    substituteInPlace tests/conftest.py --replace-fail \
++      'GCOV = [CC.parent / CC.name.replace("clang", "llvm-cov").replace("gcc", "gcov")]' \
++      'GCOV = [Path("${cov}")]'
+   '';
+ 
+   nativeCheckInputs = [
++    addBinToPathHook
+     writableTmpDirAsHomeHook
+     pytestCheckHook
++    pytest-check
++    pytest-env
+     pytest-timeout
++    pytest-xdist
+     yaxmldiff
++    cmake
++    ninja
+     nox
+-    requests
+     gitMinimal
+   ];
+ 
++  dontUseCmakeConfigure = true; # cmake is invoked within the tests
++
++  # mess with the compiler output, and thus the tests
++  hardeningDisable = [ "fortify" ];
++
+   disabledTests = [
+-    # too fragile
+-    "test_build"
+-    "test_example"
+-    # assert 40 == 30 on log levels
+-    "test_multiple_output_formats_to_stdout"
+-    "test_multiple_output_formats_to_stdout_1"
++    # expect upstream WORKDIR setup `/gcovr`, test hashes use abspath
++    "test_different_branches"
+   ];
+ 
+   meta = {
