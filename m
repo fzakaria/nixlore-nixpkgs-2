@@ -1,16 +1,15 @@
-From: "n0099" <n0099@users.noreply.github.com>
+From: "Stebalien" <Stebalien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox segfaults immediately when started (if using hardened NixOS profile)
-Date: Sat, 27 Dec 2025 02:58:47 +0000
-Message-ID: <97898.c3693600647@nixpkgs.nixlore.dev>
-In-Reply-To: <97898@nixpkgs.nixlore.dev>
-References: <97898@nixpkgs.nixlore.dev>
+Subject: Re: Any reason not to support CONFIG_CRYPTO_DEV_CCP by default?
+Date: Fri, 06 Feb 2026 23:55:29 +0000
+Message-ID: <97962.c3863071166@nixpkgs.nixlore.dev>
+In-Reply-To: <97962@nixpkgs.nixlore.dev>
+References: <97962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97898#issuecomment-3693600647
-X-GitHub-Login: n0099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97962#issuecomment-3863071166
+X-GitHub-Login: Stebalien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/issues/243554#issuecomment-1643547984
-> Alternatively, build Firefox with `jemallocSupport = false` or try out `--enable-replace-malloc`.
+Closed by https://github.com/NixOS/nixpkgs/pull/203908
