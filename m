@@ -1,8 +1,8 @@
 From: "lostmsu" <lostmsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Wine fails to launch anything
-Date: Fri, 06 Feb 2026 14:57:31 +0000
-Message-ID: <189567.reopened.1770389851@nixpkgs.nixlore.dev>
+Date: Fri, 06 Feb 2026 14:58:43 +0000
+Message-ID: <189567.closed.1770389923@nixpkgs.nixlore.dev>
 In-Reply-To: <189567@nixpkgs.nixlore.dev>
 References: <189567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed.
