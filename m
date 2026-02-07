@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Stebalien" <Stebalien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: some gtk3 programs crash when using file picker component when on plasma desktop
-Date: Mon, 19 Jan 2026 22:23:56 +0000
-Message-ID: <149812.c3770302134@nixpkgs.nixlore.dev>
-In-Reply-To: <149812@nixpkgs.nixlore.dev>
-References: <149812@nixpkgs.nixlore.dev>
+Subject: Re: Modules opening firewall ports by default
+Date: Sat, 07 Feb 2026 00:04:33 +0000
+Message-ID: <149889.c3863088548@nixpkgs.nixlore.dev>
+In-Reply-To: <149889@nixpkgs.nixlore.dev>
+References: <149889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149812#issuecomment-3770302134
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149889#issuecomment-3863088548
+X-GitHub-Login: Stebalien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/virtualbox-under-gnome/74450/2
+- HDFS no longer opens ports by default.
+- Avahi still opens ports by default.
+- `tailscale-derper` should be added to the list.
