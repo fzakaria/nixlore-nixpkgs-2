@@ -1,15 +1,15 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "Continous" <Continous@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Vortex mod manager
-Date: Tue, 20 Jan 2026 06:49:49 +0000
-Message-ID: <147228.reopened.1768891789@nixpkgs.nixlore.dev>
+Date: Sun, 08 Feb 2026 18:12:32 +0000
+Message-ID: <147228.c3867789144@nixpkgs.nixlore.dev>
 In-Reply-To: <147228@nixpkgs.nixlore.dev>
 References: <147228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147228
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147228#issuecomment-3867789144
+X-GitHub-Login: Continous
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+A flake is already available at their git. Nothing there is production ready for a Linux build however.
