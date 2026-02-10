@@ -1,15 +1,16 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "axodentally" <axodentally@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/pam: add pwquality
-Date: Sun, 18 Jan 2026 03:38:30 +0000
-Message-ID: <158513.reopened.1768707510@nixpkgs.nixlore.dev>
-In-Reply-To: <158513@nixpkgs.nixlore.dev>
-References: <158513@nixpkgs.nixlore.dev>
+Subject: Re: electron,google-chrome: Ozone/Wayland is broken
+Date: Tue, 10 Feb 2026 19:40:20 +0000
+Message-ID: <158175.c3880303165@nixpkgs.nixlore.dev>
+In-Reply-To: <158175@nixpkgs.nixlore.dev>
+References: <158175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158513
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158175#issuecomment-3880303165
+X-GitHub-Login: axodentally
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+I think the original problem is now long gone, and electron now even defaults to wayland.
+If there are still issues, a new issue should probably be opened instead, like previously said.
