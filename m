@@ -1,17 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchFromGitLab: support for private repositories
-Date: Tue, 11 Nov 2025 20:12:55 +0000
-Message-ID: <176950.c3518585227@nixpkgs.nixlore.dev>
-In-Reply-To: <176950@nixpkgs.nixlore.dev>
-References: <176950@nixpkgs.nixlore.dev>
+Subject: Re: spacevim
+Date: Tue, 10 Feb 2026 13:48:25 +0000
+Message-ID: <176980.c3877730407@nixpkgs.nixlore.dev>
+In-Reply-To: <176980@nixpkgs.nixlore.dev>
+References: <176980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176950#issuecomment-3518585227
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176980#issuecomment-3877730407
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can this be backported to 25.05?
+https://github.com/wsdjeg/SpaceVim got archived (not sure why). I think we should remove it @PerchunPak (as maintainer).
+In general I wouldn't recommand using a neovim distribution, and on nixos it's even harder. 
 
-The 25.11 release is pretty soon, like at most 3 weeks away, and to avoid any breakages in the current stable we most likely do not backport it.
+Distributions are nice to showcase what's possible/doable but they dont work in the long run. If you insist on using one, a nix-specific one should be easier, nvf has nice defaults for instnace https://nvf.notashelf.dev, and https://github.com/nix-community/nixvim probably has some default configs as well.
