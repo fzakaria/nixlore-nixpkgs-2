@@ -1,17 +1,15 @@
-From: "arawup" <arawup@users.noreply.github.com>
+From: "nicegamer7" <nicegamer7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Declarative containers ignore networking.nameservers, even with privateNetwork=true
-Date: Fri, 17 Oct 2025 15:09:40 +0000
-Message-ID: <162686.c3415977303@nixpkgs.nixlore.dev>
-In-Reply-To: <162686@nixpkgs.nixlore.dev>
-References: <162686@nixpkgs.nixlore.dev>
+Subject: Re: Module Request - Kopia
+Date: Tue, 10 Feb 2026 17:06:43 +0000
+Message-ID: <163024.c3879450423@nixpkgs.nixlore.dev>
+In-Reply-To: <163024@nixpkgs.nixlore.dev>
+References: <163024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162686#issuecomment-3415977303
-X-GitHub-Login: arawup
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163024#issuecomment-3879450423
+X-GitHub-Login: nicegamer7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This sounds similar to issues that tailscale had when they had to deal with resolv.conf. I hope this helps, and sorry if it is just noise.
-In our case the container doesn't have network-manager(`nmcli`), but does have resolved(`systemd-resolve`) and `resolvconf` and the host usually has a combination of all. 
-https://tailscale.com/blog/sisyphean-dns-client-linux
+It's been a couple years since this issue was opened. @efficacy38 do you think the module you're maintaining is in a good spot? Or is there still some work you'd like to do on it?
