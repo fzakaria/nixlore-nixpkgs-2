@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "MagicRB" <MagicRB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcrossguid: 2016-02-21 -> 2019-05-29
-Date: Fri, 10 Oct 2025 12:42:09 +0000
-Message-ID: <118157.c3389885185@nixpkgs.nixlore.dev>
-In-Reply-To: <118157@nixpkgs.nixlore.dev>
-References: <118157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Apache HTTPD module - structrured configuration
+Date: Tue, 10 Feb 2026 18:44:14 +0000
+Message-ID: <118437.c3880037428@nixpkgs.nixlore.dev>
+In-Reply-To: <118437@nixpkgs.nixlore.dev>
+References: <118437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118157#issuecomment-3389885185
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118437#issuecomment-3880037428
+X-GitHub-Login: MagicRB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I dont need this anymore
+I'm no longer interesting in touching apache with a 20 foot pole, as such im closing :)
