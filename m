@@ -1,71 +1,62 @@
 From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Rename packages to lower case?
-Date: Tue, 10 Feb 2026 15:17:13 +0000
-Message-ID: <188001.c3878421540@nixpkgs.nixlore.dev>
+Date: Tue, 10 Feb 2026 15:21:43 +0000
+Message-ID: <188001.c3878465496@nixpkgs.nixlore.dev>
 In-Reply-To: <188001@nixpkgs.nixlore.dev>
 References: <188001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188001#issuecomment-3878421540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188001#issuecomment-3878465496
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-some prs i did matching this
-- #488486
-- #488485
-- #488484
-- #488483
-- #488482
-- #488481
-- #488480
-- #488479
-- #488478
-- #488477
-- #488476
-- #488475
-- #488474
-- #488473
-- #488472
-- #488471
-- #488470
-- #488356
-- #488353
-- #488352
-- #488351
-- #488349
-- #488348
-- #488313
-- #488305
-- #488304
-- #488303
-- #488302
-- #488300
-- #488299
-- #488298
-- #488297
-- #488296
-- #488295
-- #488294
-- #488293
-- #488292
-- #488291
-- #488290
-- #320363
-- #320361
-- #320360
-- #320317
-- #320306
-- #320300
-- #320299
-- #320297
-- #320296
-- #320295
-- #320290
-- #320278
-- #320275
-- #320264
-- #320263
-- #320260
-- #320223
+what about hooks:
+
+list of keys in `pkgs` ending in `Hook`
+- `__flattenIncludeHackHook`
+- `addBinToPathHook`
+- `autoPatchcilHook`
+- `autoPatchelfHook`
+- `autoReconfHook`
+- `autoreconfHook`
+- `breakpointHook`
+- `bsdSetupHook`
+- `ctestCheckHook`
+- `darwinMinVersionHook`
+- `dieHook`
+- `dubBuildHook`
+- `dubCheckHook`
+- `dubSetupHook`
+- `ensureNewerSourcesForZipFilesHook`
+- `ensureNewerSourcesHook`
+- `gitSetupHook`
+- `gogUnpackHook`
+- `hareHook`
+- `libcosmicAppHook`
+- `makeSetupHook`
+- `memcachedTestHook`
+- `mesonEmulatorHook`
+- `mpiCheckPhaseHook`
+- `patchPpdFilesHook`
+- `pnpmConfigHook`
+- `postgresqlTestHook`
+- `redisTestHook`
+- `sphinxHook`
+- `stripJavaArchivesHook`
+- `udevCheckHook`
+- `updateAutotoolsGnuConfigScriptsHook`
+- `versionCheckHook`
+- `wafHook`
+- `wrapGAppsHook`
+- `wrapGAppsNoGuiHook`
+- `wrapGNUstepAppsHook`
+- `wrapWithXFileSearchPathHook`
+- `writableTmpDirAsHomeHook`
+- `xcbuildHook`
+- `yarnBuildHook`
+- `yarnConfigHook`
+- `yarnInstallHook`
+
+they are not really packages but also kinda packages
