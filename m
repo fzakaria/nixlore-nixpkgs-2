@@ -1,67 +1,42 @@
 From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Rename packages to lower case?
-Date: Tue, 10 Feb 2026 15:32:23 +0000
-Message-ID: <188001.c3878574538@nixpkgs.nixlore.dev>
+Date: Thu, 12 Feb 2026 04:41:28 +0000
+Message-ID: <188001.c3888653149@nixpkgs.nixlore.dev>
 In-Reply-To: <188001@nixpkgs.nixlore.dev>
 References: <188001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188001#issuecomment-3878574538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188001#issuecomment-3888653149
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What about package variants like `*Full` or `*Minimal`?
-
-list of keys in `pkgs` ending in `Full` or `Minimal`
-- `OVMFFull`
-- `c-aresMinimal`
-- `cmakeMinimal`
-- `codeblocksFull`
-- `connmanFull`
-- `connmanMinimal`
-- `curlFull`
-- `curlMinimal`
-- `dblatexFull`
-- `diffoscopeMinimal`
-- `fastfetchMinimal`
-- `fishMinimal`
-- `gdalMinimal`
-- `gitFull`
-- `gitMinimal`
-- `gnuradioMinimal`
-- `harfbuzzFull`
-- `ibusMinimal`
-- `imlib2Full`
-- `inspircdMinimal`
-- `krb5Full`
-- `mercurialFull`
-- `mjpegtoolsFull`
-- `nixpkgs-reviewFull`
-- `nushellFull`
-- `octaveFull`
-- `polybarFull`
-- `pulseaudioFull`
-- `python27Full`
-- `python2Full`
-- `python310Full`
-- `python311Full`
-- `python312Full`
-- `python313Full`
-- `python314Full`
-- `python3Full`
-- `python3Minimal`
-- `pythonFull`
-- `qt5Full`
-- `quartoMinimal`
-- `retroarchFull`
-- `samba4Full`
-- `sambaFull`
-- `systemdMinimal`
-- `texliveFull`
-- `texliveMinimal`
-- `uftraceFull`
-- `uhdMinimal`
-- `util-linuxMinimal`
-- `xarMinimal`
+more prs:
+- #489642
+- #489649
+- #489676
+- #489651
+- #489652
+- #489653
+- #489654
+- #489655
+- #489656
+- #489657
+- #489658
+- #489659
+- #489660
+- #489661
+- #489662
+- #489663
+- #489664
+- #489665
+- #489666
+- #489667
+- #489668
+- #489686
+- #489736 
+- #489737 
+- #489738 
+- #489739 
+- #496300
