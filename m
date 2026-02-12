@@ -1,27 +1,27 @@
-From: "l-monnier" <l-monnier@users.noreply.github.com>
+From: "cavebatsofware" <cavebatsofware@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cnsetuputil2 in canon-cups-ufr2 can't find /usr/share/cnsetuputil2/cnsetuputil.ui
-Date: Thu, 30 Oct 2025 20:49:03 +0000
-Message-ID: <156089.c3470127829@nixpkgs.nixlore.dev>
-In-Reply-To: <156089@nixpkgs.nixlore.dev>
-References: <156089@nixpkgs.nixlore.dev>
+Subject: Re: NixOS modules: Secrets provided in arguments are exposed to unprivileged users
+Date: Thu, 12 Feb 2026 19:42:30 +0000
+Message-ID: <156400.c3893019584@nixpkgs.nixlore.dev>
+In-Reply-To: <156400@nixpkgs.nixlore.dev>
+References: <156400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156089#issuecomment-3470127829
-X-GitHub-Login: l-monnier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156400#issuecomment-3893019584
+X-GitHub-Login: cavebatsofware
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've installed the package today and got the exact same issue:
+Many years ago I wrote a kernel patch that address this issue. A very similar feature was introduced in Linux 3.2.
 
-`nix-shell -p nix-info --run "nix-info -m"` output:
+The reason a kernel patch was needed to resolve this issue (besides just never using secrets as command parameters) is because this traces back to a syscall returning process data. It is fairly trivial to modify the kernel such that it only returns processes belonging to either that user, or that users group depending on the executable permissions (this adds a little more overhead), or if that user is root, all processes. My use case for that was very specific and not something I ever shared upstream as I assume that if the linux kernel maintainers wanted it to work like this they would have made it that way.
 
-```shell
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.48, NixOS, 25.05 (Warbler), 25.05.811621.c8aa8cc00a5c`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.28.5`
- - channels(root): `"nixos-25.05"`
- - nixpkgs: `/nix/store/9iswvhwdhwri7ng3qrqjy5ppw710gpd4-nixos-25.05/nixos`
+### TLDR;
+Obvously the best way to handle this is to keep environment variables out of the command itself, but that may not always be possible, so if your system does this in a shared environment it should be sure to mount [proc](https://man7.org/linux/man-pages/man5/proc.5.html) with [hidepid](https://man7.org/linux/man-pages/man5/proc.5.html) set to a value other than 0. 
+```
+       The proc filesystem supports the following mount options:
+
+       hidepid=n (since Linux 3.3)
+              This option controls who can access the information in
+              /proc/pid directories. 
 ```
