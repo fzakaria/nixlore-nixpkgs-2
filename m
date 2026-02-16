@@ -1,15 +1,15 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-lfs: configure repository and install git-lfs purely
-Date: Wed, 31 Dec 2025 02:02:55 +0000
-Message-ID: <120270.closed.1767146575@nixpkgs.nixlore.dev>
-In-Reply-To: <120270@nixpkgs.nixlore.dev>
-References: <120270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wallgen: init at unstable-2021-02-21
+Date: Mon, 16 Feb 2026 01:21:24 +0000
+Message-ID: <120340.c3905953616@nixpkgs.nixlore.dev>
+In-Reply-To: <120340@nixpkgs.nixlore.dev>
+References: <120340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120270
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120340#issuecomment-3905953616
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closing due to being unmergeable as the fork repository is gone; see https://github.com/NixOS/nixpkgs/pull/209173#issuecomment-3905833883.
