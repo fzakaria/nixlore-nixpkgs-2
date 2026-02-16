@@ -1,18 +1,24 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "chillcicada" <chillcicada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] lxgw-fonts: init
-Date: Mon, 16 Feb 2026 02:07:50 +0000
-Message-ID: <471872.r3806274264@nixpkgs.nixlore.dev>
+Date: Mon, 16 Feb 2026 04:24:47 +0000
+Message-ID: <471872.c3906360967@nixpkgs.nixlore.dev>
 In-Reply-To: <471872@nixpkgs.nixlore.dev>
 References: <471872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471872#pullrequestreview-3806274264
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471872#issuecomment-3906360967
+X-GitHub-Login: chillcicada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260216020750.dHZOjENfqpHEeOoAVqtb1Glm2yjsjJp0XHwohXEuuZY@z>
+Message-ID: <20260216042447.GoUAegDxeDMzEhiC1oAlXhUp_DSfDAtvCFTbR54uLv8@z>
 
-Changes requested.
+> Is it even allowed to move out of pkgs/by-name?
 
-Is it even allowed to move out of pkgs/by-name?
+Initially, I placed it under pkgs/by-name, but following the approach of maple-mono and nerd-fonts, I placed it under pkgs/data/fonts. If needed, it can also be moved back to pkgs/by-name.
+
+> Not sure if `ttf` is a good name as both seems to install ttf files.
+
+The field "format" may not be entirely accurate. Initially, it was designed for the woff{,2} files of bright{,-code}, but these only exist in the source tree and are not distributed in releases, so no further refinement is made in this regard.
+
+The existing font sources are either single ttf files or compressed archives containing multiple ttf files. The extraction and construction are determined based on the suffix of font sources. Therefore, field "format" has been changed to "suffix" (and "tarball" has been changed to "tar.gz") to make the intention clearer.
