@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k0s: init at 1.30.4+k0s.0
-Date: Mon, 12 Jan 2026 15:08:19 +0000
-Message-ID: <258846.closed.1768230499@nixpkgs.nixlore.dev>
-In-Reply-To: <258846@nixpkgs.nixlore.dev>
-References: <258846@nixpkgs.nixlore.dev>
+Subject: Re: Remove `NIXOS_SWITCH_USE_DIRTY_ENV` escape hatch
+Date: Tue, 17 Feb 2026 23:03:37 +0000
+Message-ID: <258977.c3917524474@nixpkgs.nixlore.dev>
+In-Reply-To: <258977@nixpkgs.nixlore.dev>
+References: <258977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258846
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258977#issuecomment-3917524474
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Is this still an issue with nixos-rebuild-ng?
