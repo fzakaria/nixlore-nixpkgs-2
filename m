@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "glitchpebbles" <glitchpebbles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Remove `NIXOS_SWITCH_USE_DIRTY_ENV` escape hatch
-Date: Tue, 17 Feb 2026 23:05:45 +0000
-Message-ID: <258977.closed.1771369545@nixpkgs.nixlore.dev>
-In-Reply-To: <258977@nixpkgs.nixlore.dev>
-References: <258977@nixpkgs.nixlore.dev>
+Subject: Re: RFC 140 migration plan
+Date: Wed, 18 Feb 2026 19:46:00 +0000
+Message-ID: <258650.c3922829814@nixpkgs.nixlore.dev>
+In-Reply-To: <258650@nixpkgs.nixlore.dev>
+References: <258650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258977
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258650#issuecomment-3922829814
+X-GitHub-Login: glitchpebbles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Whats the status on this?
