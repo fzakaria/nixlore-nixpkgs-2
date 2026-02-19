@@ -1,15 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: use stdenvNoCC when not building
-Date: Mon, 02 Dec 2024 15:55:05 +0000
-Message-ID: <117451.closed.1733154905@nixpkgs.nixlore.dev>
-In-Reply-To: <117451@nixpkgs.nixlore.dev>
-References: <117451@nixpkgs.nixlore.dev>
+Subject: Re: Discrepency Between Node Application Package Level
+Date: Thu, 19 Feb 2026 18:11:28 +0000
+Message-ID: <117146.c3928987396@nixpkgs.nixlore.dev>
+In-Reply-To: <117146@nixpkgs.nixlore.dev>
+References: <117146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117451
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117146#issuecomment-3928987396
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+since `nodePackages` has been nearly removed, considering this no longer applicable.
