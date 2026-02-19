@@ -1,15 +1,15 @@
-From: "sephalon" <sephalon@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kicost: init at 1.1.15
-Date: Sat, 22 Nov 2025 16:26:15 +0000
-Message-ID: <165666.closed.1763828775@nixpkgs.nixlore.dev>
-In-Reply-To: <165666@nixpkgs.nixlore.dev>
-References: <165666@nixpkgs.nixlore.dev>
+Subject: Re: nodePackages.vercel: it's not using the system Go for Go cloud functions on vercel dev
+Date: Thu, 19 Feb 2026 18:08:06 +0000
+Message-ID: <165857.c3928968013@nixpkgs.nixlore.dev>
+In-Reply-To: <165857@nixpkgs.nixlore.dev>
+References: <165857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165666
-X-GitHub-Login: sephalon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/165857#issuecomment-3928968013
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+`nodePackages.vercel` was removed in #489930
