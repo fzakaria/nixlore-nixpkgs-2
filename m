@@ -1,15 +1,15 @@
-From: "vwxyzjn" <vwxyzjn@users.noreply.github.com>
+From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: VSCode: cannot open terminal (posix_spawn failed: Permission denied)
-Date: Fri, 19 Sep 2025 15:13:51 +0000
-Message-ID: <214617.c3312593338@nixpkgs.nixlore.dev>
-In-Reply-To: <214617@nixpkgs.nixlore.dev>
-References: <214617@nixpkgs.nixlore.dev>
+Subject: Re: Package CachyOS kernels
+Date: Sat, 21 Feb 2026 12:05:46 +0000
+Message-ID: <214819.c3938680714@nixpkgs.nixlore.dev>
+In-Reply-To: <214819@nixpkgs.nixlore.dev>
+References: <214819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214617#issuecomment-3312593338
-X-GitHub-Login: vwxyzjn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214819#issuecomment-3938680714
+X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I got it working with `sudo sysctl -w kern.tty.ptmx_max=768` for macos. See https://stackoverflow.com/a/76927411/6611317
+See https://discourse.nixos.org/t/packaging-cachyos-in-nixpkgs/75521
