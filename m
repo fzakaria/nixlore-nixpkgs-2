@@ -1,18 +1,16 @@
-From: "lebensterben" <lebensterben@users.noreply.github.com>
+From: "chillcicada" <chillcicada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] lxgw-fonts: init
-Date: Mon, 16 Feb 2026 06:13:25 +0000
-Message-ID: <471872.c3906643083@nixpkgs.nixlore.dev>
+Date: Sun, 22 Feb 2026 03:42:48 +0000
+Message-ID: <471872.c3940074009@nixpkgs.nixlore.dev>
 In-Reply-To: <471872@nixpkgs.nixlore.dev>
 References: <471872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471872#issuecomment-3906643083
-X-GitHub-Login: lebensterben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471872#issuecomment-3940074009
+X-GitHub-Login: chillcicada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260216061325.OZGab68XYP8wORfABW8FFjbynE2WrPqJgBXpLD1P2n0@z>
+Message-ID: <20260222034248.23oWNf0XjZr61UTVoGxEbpbLn1ceq_J6xZBzxmXylFY@z>
 
-yes it's a valid point.
-
-it seems that packages are now stored in by-name directories.
+while `lxgw-fonts` does not contain a straight-forward executable semantics itself, so it is not appropriate to put it in `by-name`, and it is also the case in fact.
