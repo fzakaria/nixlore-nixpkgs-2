@@ -1,18 +1,20 @@
-From: "lebensterben" <lebensterben@users.noreply.github.com>
+From: "chillcicada" <chillcicada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] lxgw-fonts: init
-Date: Sun, 22 Feb 2026 23:13:22 +0000
-Message-ID: <471872.c3941890330@nixpkgs.nixlore.dev>
+Date: Mon, 23 Feb 2026 00:01:00 +0000
+Message-ID: <471872.c3941952266@nixpkgs.nixlore.dev>
 In-Reply-To: <471872@nixpkgs.nixlore.dev>
 References: <471872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471872#issuecomment-3941890330
-X-GitHub-Login: lebensterben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471872#issuecomment-3941952266
+X-GitHub-Login: chillcicada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260222231322.u2v9Yx4qMDUmi5yCFzAmM4cMUfvQbVvEHOvhUSD-es8@z>
+Message-ID: <20260223000100.O7GBVKHG0rF-uVS2OSOI030BZq6M85ZczCAlgxzLJ48@z>
 
-please stop force pushing commits because it makes it harder for reviewing.
+> please stop force pushing commits because it makes it harder for reviewing.
+> 
+> and could you post the link to the commit where the failed CI job was on?
 
-and could you post the link to the commit where the failed CI job was on?
+https://github.com/NixOS/nixpkgs/commit/97c8bffd7bea6bdf24f0e09734fddfebd1f8d50b
