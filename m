@@ -1,15 +1,15 @@
-From: "lostmsu" <lostmsu@users.noreply.github.com>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wine fails to launch anything
-Date: Fri, 06 Feb 2026 14:58:43 +0000
-Message-ID: <189567.closed.1770389923@nixpkgs.nixlore.dev>
-In-Reply-To: <189567@nixpkgs.nixlore.dev>
-References: <189567@nixpkgs.nixlore.dev>
+Subject: Re: Feature Request: Diffing NixOS systems
+Date: Wed, 25 Feb 2026 18:14:03 +0000
+Message-ID: <190033.c3961099044@nixpkgs.nixlore.dev>
+In-Reply-To: <190033@nixpkgs.nixlore.dev>
+References: <190033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189567
-X-GitHub-Login: lostmsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190033#issuecomment-3961099044
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I had a try at making this possible, and I'd be happy for any feedback so this can maybe be upstreamed at some point: https://discourse.nixos.org/t/diffing-nixos-configurations-at-the-config-level/75554
