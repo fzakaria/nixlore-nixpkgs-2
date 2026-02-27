@@ -1,8 +1,8 @@
 From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: remove the optional symlinks in nvim wrapper
-Date: Tue, 06 Jan 2026 22:57:16 +0000
-Message-ID: <190812.closed.1767740236@nixpkgs.nixlore.dev>
+Date: Fri, 27 Feb 2026 14:33:34 +0000
+Message-ID: <190812.reopened.1772202814@nixpkgs.nixlore.dev>
 In-Reply-To: <190812@nixpkgs.nixlore.dev>
 References: <190812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.
