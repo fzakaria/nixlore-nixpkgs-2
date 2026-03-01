@@ -1,15 +1,15 @@
-From: "vercingetorx" <vercingetorx@users.noreply.github.com>
+From: "andres-nav" <andres-nav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Font rendered improperly after switching to unstable
-Date: Tue, 09 Dec 2025 08:01:15 +0000
-Message-ID: <252069.closed.1765267275@nixpkgs.nixlore.dev>
-In-Reply-To: <252069@nixpkgs.nixlore.dev>
-References: <252069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] globaleaks: init at 4.13.0
+Date: Sun, 01 Mar 2026 09:18:22 +0000
+Message-ID: <252335.closed.1772356702@nixpkgs.nixlore.dev>
+In-Reply-To: <252335@nixpkgs.nixlore.dev>
+References: <252335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252069
-X-GitHub-Login: vercingetorx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252335
+X-GitHub-Login: andres-nav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
