@@ -1,20 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "glados-creator" <glados-creator@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python: `overridePythonAttrs` should support `final: prev:` style overrides
-Date: Mon, 12 Jan 2026 07:05:34 +0000
-Message-ID: <258246.c3737152205@nixpkgs.nixlore.dev>
-In-Reply-To: <258246@nixpkgs.nixlore.dev>
-References: <258246@nixpkgs.nixlore.dev>
+Subject: Re: Monado: Using Monado and SteamVR
+Date: Mon, 02 Mar 2026 23:59:00 +0000
+Message-ID: <258196.c3987733349@nixpkgs.nixlore.dev>
+In-Reply-To: <258196@nixpkgs.nixlore.dev>
+References: <258196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258246#issuecomment-3737152205
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258196#issuecomment-3987733349
+X-GitHub-Login: glados-creator
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Personally, I don't see the two ideas as mutually exclusive; we could add fixpoint-arg support now and still deprecate the function later, if we wanted to.
-> -- https://github.com/NixOS/nixpkgs/pull/477149#discussion_r2668176529
-
-Now I agree with @MattSturgeon that adding `finalAttrs` support to `overridePythonAttrs` does not contradict the effort to deprecate it.
-
-I opened PR #479258 to ship this feature.
+hummm this still open ?
