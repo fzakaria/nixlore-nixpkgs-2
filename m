@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "edgar-vincent" <edgar-vincent@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add U-Boot firmware environment tool package and tool configuration module
-Date: Wed, 04 Mar 2026 16:37:03 +0000
-Message-ID: <245511.c3998711679@nixpkgs.nixlore.dev>
-In-Reply-To: <245511@nixpkgs.nixlore.dev>
-References: <245511@nixpkgs.nixlore.dev>
+Subject: Re: ricochet package doesn't launch
+Date: Thu, 05 Mar 2026 11:55:41 +0000
+Message-ID: <245239.c4004536209@nixpkgs.nixlore.dev>
+In-Reply-To: <245239@nixpkgs.nixlore.dev>
+References: <245239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245511#issuecomment-3998711679
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245239#issuecomment-4004536209
+X-GitHub-Login: edgar-vincent
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2837
+The exact same issue is affecting ricochet-refresh here.
