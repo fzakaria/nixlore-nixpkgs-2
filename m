@@ -1,15 +1,15 @@
-From: "TharinduLakshanKumara" <TharinduLakshanKumara@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: octave: editor default color scheme has terrible contrast if system is using dark mode
-Date: Sun, 28 Sep 2025 00:21:40 +0000
-Message-ID: <215747.c3342138273@nixpkgs.nixlore.dev>
-In-Reply-To: <215747@nixpkgs.nixlore.dev>
-References: <215747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add support for RFC108 imperative containers
+Date: Fri, 06 Mar 2026 19:58:25 +0000
+Message-ID: <216025.c4013833946@nixpkgs.nixlore.dev>
+In-Reply-To: <216025@nixpkgs.nixlore.dev>
+References: <216025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/215747#issuecomment-3342138273
-X-GitHub-Login: TharinduLakshanKumara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216025#issuecomment-4013833946
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GNU Octave, version 8.4.0 on Kubuntu 24.04, Issue still persists.
+I'd love for nixos containers to get more love. Let me know when this needs to be reviewed as I am a Rust dev as well.
