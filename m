@@ -1,17 +1,15 @@
-From: "gdamjan" <gdamjan@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tt-rss-plugin-af-readability: init at unstable-2025-10-16
-Date: Tue, 03 Feb 2026 19:15:49 +0000
-Message-ID: <257927.c3843170890@nixpkgs.nixlore.dev>
-In-Reply-To: <257927@nixpkgs.nixlore.dev>
-References: <257927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextpnr-xilinx: init at 0.5.0
+Date: Sat, 07 Mar 2026 19:25:20 +0000
+Message-ID: <257737.closed.1772911520@nixpkgs.nixlore.dev>
+In-Reply-To: <257737@nixpkgs.nixlore.dev>
+References: <257737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257927#issuecomment-3843170890
-X-GitHub-Login: gdamjan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257737
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tt-rss has been restored in #457887
-
-it seems I'll need to rework this one though.
+Closed without merging.
