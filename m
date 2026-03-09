@@ -1,19 +1,17 @@
-From: "TheK0tYaRa" <TheK0tYaRa@users.noreply.github.com>
+From: "anna328p" <anna328p@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Tracking: COSMIC Desktop Environment
-Date: Thu, 05 Mar 2026 19:48:48 +0000
-Message-ID: <259641.c4007353327@nixpkgs.nixlore.dev>
+Date: Mon, 09 Mar 2026 01:15:00 +0000
+Message-ID: <259641.c4020496660@nixpkgs.nixlore.dev>
 In-Reply-To: <259641@nixpkgs.nixlore.dev>
 References: <259641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259641#issuecomment-4007353327
-X-GitHub-Login: TheK0tYaRa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259641#issuecomment-4020496660
+X-GitHub-Login: anna328p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > `xdg-desktop-portal-cosmic` added standalone unwraps on None, that the normal behavior?
-> 
-> That isn't normal and an issue should be opened upstream with a detailed crash log/stack trace.
+#473068 (polkit: 126 -> 127) removed the polkit agent SUID helper. cosmic-osd's authentication agent depends on the helper and does not yet have support for the IPC service, which breaks all applications that depend on polkit (pop-os/cosmic-osd#169). The cosmic team apparently targets polkit 124, so the incompatibility is not a priority for them.
 
-~If only it had more details than that.~ nevermind output was cropped
+See also pop-os/cosmic-osd#170 for the same issue on Arch Linux. The Arch team's response was to add a patch to their polkit package that brings back the suid binary, though that feels like an unsatisfying solution.
