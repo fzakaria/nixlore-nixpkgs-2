@@ -1,15 +1,15 @@
-From: "betalars" <betalars@users.noreply.github.com>
+From: "minionflo" <minionflo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Inkscape missing icons
-Date: Mon, 29 Sep 2025 17:58:01 +0000
-Message-ID: <228730.c3348308079@nixpkgs.nixlore.dev>
-In-Reply-To: <228730@nixpkgs.nixlore.dev>
-References: <228730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mfcl8690cdw: bump to latest driver version
+Date: Mon, 09 Mar 2026 12:50:07 +0000
+Message-ID: <228853.c4023527543@nixpkgs.nixlore.dev>
+In-Reply-To: <228853@nixpkgs.nixlore.dev>
+References: <228853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228730#issuecomment-3348308079
-X-GitHub-Login: betalars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228853#issuecomment-4023527543
+X-GitHub-Login: minionflo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Made a PR](https://github.com/NixOS/nixpkgs/pull/447250)
+can this be merged? Bother took the old driver offline, so now the package is failing to build
