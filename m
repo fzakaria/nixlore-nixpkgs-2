@@ -1,15 +1,15 @@
-From: "m1cr0man" <m1cr0man@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add support for RFC108 imperative containers
-Date: Sat, 07 Mar 2026 18:47:38 +0000
-Message-ID: <216025.c4017106562@nixpkgs.nixlore.dev>
-In-Reply-To: <216025@nixpkgs.nixlore.dev>
-References: <216025@nixpkgs.nixlore.dev>
+Subject: Re: [23.05-unstable] tmux + vim paste bug
+Date: Wed, 11 Mar 2026 00:49:20 +0000
+Message-ID: <215881.c4035426733@nixpkgs.nixlore.dev>
+In-Reply-To: <215881@nixpkgs.nixlore.dev>
+References: <215881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216025#issuecomment-4017106562
-X-GitHub-Login: m1cr0man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/215881#issuecomment-4035426733
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey there! I'd also like to get RFC108 moving again. I've been asked on https://github.com/m1cr0man/python-nixos-nspawn to write some docs, so I will try and get this change rebase and the docs done ASAP.
+closing as too old. Feel free to reopen
