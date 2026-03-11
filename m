@@ -1,19 +1,15 @@
-From: "Stebalien" <Stebalien@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Make implications of `security.pam.yubico.enable` more obvious
-Date: Mon, 26 Jan 2026 17:03:59 +0000
-Message-ID: <166076.c3800669763@nixpkgs.nixlore.dev>
-In-Reply-To: <166076@nixpkgs.nixlore.dev>
-References: <166076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xash3d: init at 0.19.2
+Date: Wed, 11 Mar 2026 09:01:11 +0000
+Message-ID: <166081.c4037585689@nixpkgs.nixlore.dev>
+In-Reply-To: <166081@nixpkgs.nixlore.dev>
+References: <166081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166076#issuecomment-3800669763
-X-GitHub-Login: Stebalien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166081#issuecomment-4037585689
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Local-only PAM modules _should_ check if RHOST is set to something other than localhost and refuse to run in that case.
-
-- [pam-fprintd](https://gitlab.freedesktop.org/libfprint/fprintd/-/blob/master/pam/pam_fprintd.c?ref_type=heads#L816-836)
-- As far as I can tell, pam-u2f does not nor does yubico-pam (however, the latter is now deprecated).
-- pam-usb has a `deny_remote` option which is enabled by default.
+Superseded by https://github.com/NixOS/nixpkgs/pull/384728
