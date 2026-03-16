@@ -1,29 +1,21 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "warmdarksea" <warmdarksea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] erlang: cross compile support
-Date: Mon, 23 Feb 2026 21:04:43 +0000
-Message-ID: <222407.r3843536173@nixpkgs.nixlore.dev>
+Date: Mon, 16 Mar 2026 18:02:25 +0000
+Message-ID: <222407.c4069594760@nixpkgs.nixlore.dev>
 In-Reply-To: <222407@nixpkgs.nixlore.dev>
 References: <222407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222407#pullrequestreview-3843536173
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222407#issuecomment-4069594760
+X-GitHub-Login: warmdarksea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All references to the pkgsBuildBuild erlang need to be updated to access the same major version as the non-build erlang. This is done in a couple places (elixir/erlang generic) but not all. Otherwise the default erlang version will be used for build, which could be newer than the runtime erlang and thus cause problems.
+i tried adding a bit to this -
 
-I tried to find my branch from a few months ago that tried to tackle this, but I've apparently lost it. One option would be to compute the build erlang once in `pkgs/development/beam-modules/default.nix` and it'll be in scope for all the children.
+my approach was threading the build-platform beam packages through the top-level host-platform beamPackages by making an subattribute buildBeamPackages, which packages in the beamPackages sets can reference & references the correct erlang version package set... i don't know if this was the best approach but i eventually got akkoma (big elixir project w/ NIFs) to compile on amd64 and run on an aarch64 machine, with some concessions, like having to manually specify build/host separation in mixRelease instead of using the beamPackages.blahblah.extend function.
 
-> Compiled BEAM Code, NIF Libraries, and Drivers - Compiled code can be loaded on at least two subsequent releases. To achive the highest possible performance for Erlang code, ensure it is compiled using the same release as the one it will be deployed on.
->
-> Loading on previous releases is not supported.
+it's kind of ad-hoc and i don't know a lot about the beam ecosystem (or cross-compiling in general...) so it's not worth merging, but, does anyone have any input on what a better approach would be? i'm assuming we do some kind of splicing somewhere, like make-rust-platform.nix does?
 
-https://www.erlang.org/doc/system/misc.html?#compatibility
-
-e.g. right now:
-```nix
-nix-repl> beam27Packages.rebar3.buildPhase
-"HOME=. /nix/store/g0a7iivxzs1yifgiay4bmiy9v1qb3m9s-erlang-28.3.1/bin/escript bootstrap\n"
-```
+my branch/changes are here: https://github.com/warmdarksea/nixpkgs/commit/392f7126bff330e994ab37421c3b43000dfd2026
