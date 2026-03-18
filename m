@@ -1,17 +1,24 @@
-From: "m1cr0man" <m1cr0man@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Add support for RFC108 imperative containers
-Date: Tue, 17 Mar 2026 18:43:19 +0000
-Message-ID: <216025.c4077223126@nixpkgs.nixlore.dev>
+Date: Wed, 18 Mar 2026 06:41:44 +0000
+Message-ID: <216025.rc2951267755@nixpkgs.nixlore.dev>
 In-Reply-To: <216025@nixpkgs.nixlore.dev>
 References: <216025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216025#issuecomment-4077223126
-X-GitHub-Login: m1cr0man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216025#discussion_r2951267755
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking now at the GitHub checks, it seems that the build is failing due to #353225 . I implemented my suggested fix from there into one of the changes in this PR. I'll need to get some NixOS networking people to review.
+> diff --git a/nixos/modules/config/resolvconf.nix b/nixos/modules/config/resolvconf.nix
+> @@ -69,8 +69,8 @@ in
+>  
+>        enable = lib.mkOption {
+>          type = lib.types.bool;
+> -        default = !(config.environment.etc ? "resolv.conf");
+> -        defaultText = lib.literalExpression ''!(config.environment.etc ? "resolv.conf")'';
+> +        default = !config.services.resolved.enable;
 
-CC @rnhmjoj as it may relate to https://github.com/NixOS/nixpkgs/issues/445496#issuecomment-4053227885
+I would do this from the resolved module and simply set `default = true` here. Since resolved is optional and off by default, it should be that module responsibility to disable resolvconf and avoid conflicts.
