@@ -1,25 +1,16 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "AlexLJordan" <AlexLJordan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-themes-extra: Make gtk2 dependency optional
-Date: Mon, 05 Jan 2026 21:33:20 +0000
-Message-ID: <151290.c3712161536@nixpkgs.nixlore.dev>
-In-Reply-To: <151290@nixpkgs.nixlore.dev>
-References: <151290@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild offline
+Date: Thu, 19 Mar 2026 16:23:08 +0000
+Message-ID: <151548.c4091431624@nixpkgs.nixlore.dev>
+In-Reply-To: <151548@nixpkgs.nixlore.dev>
+References: <151548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151290#issuecomment-3712161536
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151548#issuecomment-4091431624
+X-GitHub-Login: AlexLJordan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In fact all I need to make those programs work is this
-
-```nix
-    (pkgs.writeTextFile {
-      name = "adwaita-dark";
-      destination = "/share/themes/Adwaita-dark/gtk-3.0/gtk.css";
-      text = ''@import url("resource:///org/gtk/libgtk/theme/Adwaita/gtk-contained-dark.css");'';
-    })
-```
-
-Maybe this should be added to somewhere by default?
+I'm running into this behavior right now.
+Even though the flake.lock didn't change nix is trying to download something and fails as seen in Krunotium's comment. Even when using the `--offline` flag.
