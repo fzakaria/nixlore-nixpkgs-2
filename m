@@ -1,15 +1,17 @@
-From: "daigo-suhara" <daigo-suhara@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Declarative user profile pictures
-Date: Sun, 15 Mar 2026 18:20:55 +0000
-Message-ID: <163080.c4063593026@nixpkgs.nixlore.dev>
+Date: Fri, 20 Mar 2026 15:24:30 +0000
+Message-ID: <163080.c4099019558@nixpkgs.nixlore.dev>
 In-Reply-To: <163080@nixpkgs.nixlore.dev>
 References: <163080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163080#issuecomment-4063593026
-X-GitHub-Login: daigo-suhara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163080#issuecomment-4099019558
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I appreciate the direction—I'll head over to the NixOS Discourse and Discord to look for a mentor there. Thanks again!
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/looking-for-a-gsoc-2026-mentor-declarative-user-profile-pictures-gnome/76433/1
