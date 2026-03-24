@@ -1,15 +1,16 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "Letgamer" <Letgamer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Consider removing old C & C++ compilers (gcc48, gcc49, clang_5)
-Date: Wed, 26 Nov 2025 12:57:18 +0000
-Message-ID: <256320.closed.1764161838@nixpkgs.nixlore.dev>
-In-Reply-To: <256320@nixpkgs.nixlore.dev>
-References: <256320@nixpkgs.nixlore.dev>
+Subject: Re: Metasploit: msfvenom - Error: unloadable payload
+Date: Tue, 24 Mar 2026 21:23:09 +0000
+Message-ID: <256419.c4121466392@nixpkgs.nixlore.dev>
+In-Reply-To: <256419@nixpkgs.nixlore.dev>
+References: <256419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256320
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256419#issuecomment-4121466392
+X-GitHub-Login: Letgamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Seems to be resolved, the commands also work on my system
+I wIll close this now!
