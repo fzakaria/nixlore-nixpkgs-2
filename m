@@ -1,15 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Remove `programs.unity3d.enable` option alias to `security.chromiumSuidSandbox.enable`
-Date: Sat, 21 Feb 2026 22:17:14 +0000
-Message-ID: <153350.closed.1771712234@nixpkgs.nixlore.dev>
-In-Reply-To: <153350@nixpkgs.nixlore.dev>
-References: <153350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/maddy: Add `listeners` option
+Date: Wed, 25 Mar 2026 21:41:54 +0000
+Message-ID: <153372.closed.1774474914@nixpkgs.nixlore.dev>
+In-Reply-To: <153372@nixpkgs.nixlore.dev>
+References: <153372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153350
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153372
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
