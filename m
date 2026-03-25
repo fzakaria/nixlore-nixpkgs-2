@@ -1,15 +1,17 @@
-From: "provokateurin" <provokateurin@users.noreply.github.com>
+From: "edef1c" <edef1c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [restic] Allow backup without prune/check
-Date: Fri, 20 Feb 2026 13:17:35 +0000
-Message-ID: <216457.c3934483688@nixpkgs.nixlore.dev>
-In-Reply-To: <216457@nixpkgs.nixlore.dev>
-References: <216457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pounce-extra: init at 3.1
+Date: Wed, 25 Mar 2026 17:09:34 +0000
+Message-ID: <216222.r4008375608@nixpkgs.nixlore.dev>
+In-Reply-To: <216222@nixpkgs.nixlore.dev>
+References: <216222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216457#issuecomment-3934483688
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216222#pullrequestreview-4008375608
+X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, I've been working on solving this and a bunch of related issues: https://github.com/NixOS/nixpkgs/pull/492460
+Approved.
+
+Reviewed-by: edef1c <edef1c@users.noreply.github.com>
