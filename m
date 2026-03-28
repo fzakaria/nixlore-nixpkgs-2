@@ -1,15 +1,16 @@
-From: "fabianhauser" <fabianhauser@users.noreply.github.com>
+From: "gabbieblue" <gabbieblue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emanote: patch out erroneous runtime deps due to cabal _Path module
-Date: Sun, 21 Dec 2025 14:44:12 +0000
-Message-ID: <204675.closed.1766328252@nixpkgs.nixlore.dev>
-In-Reply-To: <204675@nixpkgs.nixlore.dev>
-References: <204675@nixpkgs.nixlore.dev>
+Subject: Re: tailscale: services.tailscale.loginServer && services.tailscale.preAuthKey && systemd.services.tailscale-autoconnect
+Date: Sat, 28 Mar 2026 07:52:40 +0000
+Message-ID: <204622.c4147560323@nixpkgs.nixlore.dev>
+In-Reply-To: <204622@nixpkgs.nixlore.dev>
+References: <204622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204675
-X-GitHub-Login: fabianhauser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204622#issuecomment-4147560323
+X-GitHub-Login: gabbieblue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I would like to add here that having a file option for `loginServer`, `loginServerFile` would be nice for those of us who want to keep our VPS IP address/domain a secret but still publish everything to git.
+Sorry for necroposting! Just something I have run into recently :)
