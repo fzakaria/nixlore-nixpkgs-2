@@ -1,20 +1,19 @@
-From: "dzid26" <dzid26@users.noreply.github.com>
+From: "herbslice" <herbslice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: KDE Wallet in Plasma Graphical ISO obstructs wireless setup
-Date: Sun, 22 Mar 2026 11:49:50 +0000
-Message-ID: <219346.c4106103694@nixpkgs.nixlore.dev>
+Date: Sat, 28 Mar 2026 18:20:03 +0000
+Message-ID: <219346.c4148561354@nixpkgs.nixlore.dev>
 In-Reply-To: <219346@nixpkgs.nixlore.dev>
 References: <219346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219346#issuecomment-4106103694
-X-GitHub-Login: dzid26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219346#issuecomment-4148561354
+X-GitHub-Login: herbslice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Even though there's easy work arounds (i. E.: configure WiFi security to "all users", this bypassing encryption) this is incredibly unfriendly for first time installers
+I just had this same issue. Both the blowfish and PGP wallet options did not work. Is there a community-preferred style for the fix? Looking at:
+1 - Disable KWallet in Live Session
+2 - Store secrets in the NetworkManager connection file
 
-Even this was broken. I.e. the apply button was greyed out.  So first I needed to change something else to enable Apply button.  
-
-
-KDE wallet is also broken. When choosing pgp, but then canceling, the wallet will be hanging the settings window and not possible to create a default wallet using the UI.
+This is how the Kubuntu Live Installer fixes the same problem
