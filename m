@@ -1,15 +1,20 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Defold game engine
-Date: Tue, 02 Sep 2025 15:40:20 +0000
-Message-ID: <95761.closed.1756827620@nixpkgs.nixlore.dev>
-In-Reply-To: <95761@nixpkgs.nixlore.dev>
-References: <95761@nixpkgs.nixlore.dev>
+Subject: Re: mkYarnPackage/mkYarnModules has no documentation
+Date: Fri, 03 Apr 2026 11:48:07 +0000
+Message-ID: <95821.c4183149559@nixpkgs.nixlore.dev>
+In-Reply-To: <95821@nixpkgs.nixlore.dev>
+References: <95821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95761
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95821#issuecomment-4183149559
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+`yarn2nix` is being removed in:
+
+- https://github.com/NixOS/nixpkgs/pull/493108
+- https://github.com/NixOS/nixpkgs/issues/324246
+
+Please report any issues with `yarn{Config,Build}Hook` and `fetchYarnDeps` in a new issue.
