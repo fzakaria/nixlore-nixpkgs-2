@@ -1,17 +1,20 @@
-From: "edef1c" <edef1c@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pounce-extra: init at 3.1
-Date: Wed, 25 Mar 2026 17:09:34 +0000
-Message-ID: <216222.r4008375608@nixpkgs.nixlore.dev>
-In-Reply-To: <216222@nixpkgs.nixlore.dev>
-References: <216222@nixpkgs.nixlore.dev>
+Subject: Re: yarn2nix: mkYarnPackage: ln: failed to create symbolic link - File exists
+Date: Fri, 03 Apr 2026 11:48:25 +0000
+Message-ID: <216200.c4183150437@nixpkgs.nixlore.dev>
+In-Reply-To: <216200@nixpkgs.nixlore.dev>
+References: <216200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216222#pullrequestreview-4008375608
-X-GitHub-Login: edef1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216200#issuecomment-4183150437
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+`yarn2nix` is being removed in:
 
-Reviewed-by: edef1c <edef1c@users.noreply.github.com>
+- https://github.com/NixOS/nixpkgs/pull/493108
+- https://github.com/NixOS/nixpkgs/issues/324246
+
+Please report any issues with `yarn{Config,Build}Hook` and `fetchYarnDeps` in a new issue.
