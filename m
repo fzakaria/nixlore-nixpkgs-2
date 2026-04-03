@@ -1,15 +1,20 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: eric7: Python Development Environment with all batteries included
-Date: Thu, 18 Sep 2025 15:50:05 +0000
-Message-ID: <139493.closed.1758210605@nixpkgs.nixlore.dev>
-In-Reply-To: <139493@nixpkgs.nixlore.dev>
-References: <139493@nixpkgs.nixlore.dev>
+Subject: Re: yarn2nix doesn't use .npmrc settings
+Date: Fri, 03 Apr 2026 11:50:10 +0000
+Message-ID: <139227.c4183155079@nixpkgs.nixlore.dev>
+In-Reply-To: <139227@nixpkgs.nixlore.dev>
+References: <139227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139493
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139227#issuecomment-4183155079
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+`yarn2nix` is being removed in:
+
+- https://github.com/NixOS/nixpkgs/pull/493108
+- https://github.com/NixOS/nixpkgs/issues/324246
+
+Please report any issues with `yarn{Config,Build}Hook` and `fetchYarnDeps` in a new issue.
