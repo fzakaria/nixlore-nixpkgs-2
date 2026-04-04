@@ -1,15 +1,15 @@
-From: "Otus9051" <Otus9051@users.noreply.github.com>
+From: "rastarr" <rastarr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging Request for arm_now
-Date: Wed, 18 Jun 2025 12:50:38 +0000
-Message-ID: <161318.closed.1750251038@nixpkgs.nixlore.dev>
-In-Reply-To: <161318@nixpkgs.nixlore.dev>
-References: <161318@nixpkgs.nixlore.dev>
+Subject: Re: firewall: support SSDP
+Date: Sat, 04 Apr 2026 11:05:50 +0000
+Message-ID: <161328.c4186947736@nixpkgs.nixlore.dev>
+In-Reply-To: <161328@nixpkgs.nixlore.dev>
+References: <161328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/161318
-X-GitHub-Login: Otus9051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/161328#issuecomment-4186947736
+X-GitHub-Login: rastarr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+was there any updates on this Multicast allowSsdp current stale bug issue? would be a great nice to have option, for us dummies
