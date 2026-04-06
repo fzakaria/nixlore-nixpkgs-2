@@ -1,27 +1,27 @@
 From: "mausch" <mausch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] xu4: init at 1.4.3
-Date: Mon, 06 Apr 2026 13:44:29 +0000
-Message-ID: <181866.rc3039736326@nixpkgs.nixlore.dev>
-In-Reply-To: <181866.rc3039203398@nixpkgs.nixlore.dev>
-References: <181866@nixpkgs.nixlore.dev> <181866.rc3039203398@nixpkgs.nixlore.dev>
+Date: Mon, 06 Apr 2026 13:44:40 +0000
+Message-ID: <181866.rc3039737142@nixpkgs.nixlore.dev>
+In-Reply-To: <181866.rc1378131590@nixpkgs.nixlore.dev>
+References: <181866@nixpkgs.nixlore.dev> <181866.rc1378131590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181866#discussion_r3039736326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181866#discussion_r3039737142
 X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xu/xu4/package.nix b/pkgs/by-name/xu/xu4/package.nix
+> diff --git a/pkgs/games/xu4/default.nix b/pkgs/games/xu4/default.nix
 > @@ -0,0 +1,77 @@
 > [...]
+> +    libXcursor
+> +    faun
+> +  ];
+> +
+> +  nativeBuildInputs = [ makeWrapper ];
 > +
 > +  # The `install` target references some files with unknown license
-> +  installPhase = ''
-> +    install -D -m 755 src/xu4 $out/share/xu4
-> +    install -D -m 644 Ultima-IV.mod $out/share/Ultima-IV.mod
-> +    install -D -m 644 U4-Upgrade.mod $out/share/U4-Upgrade.mod
-> +    install -D -m 644 render.pak $out/share/render.pak
-> +    install -D icons/xu4.png $out/share/icons/hicolor/48x48/apps/xu4.png
+> +  installPhase =
 
-Fixed in bf6e33c4a2a1 — added -m 644 to the icon install command.
+This was already applied in the current version of the file.
