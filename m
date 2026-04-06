@@ -2,26 +2,29 @@ From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.norep
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] xu4: init at 1.4.3
 Date: Mon, 06 Apr 2026 11:28:00 +0000
-Message-ID: <181866.rc3039203320@nixpkgs.nixlore.dev>
-In-Reply-To: <181866.r4061707857@nixpkgs.nixlore.dev>
-References: <181866@nixpkgs.nixlore.dev> <181866.r4061707857@nixpkgs.nixlore.dev>
+Message-ID: <181866.rc3039203351@nixpkgs.nixlore.dev>
+In-Reply-To: <181866.patch.9acdf312fe08@nixpkgs.nixlore.dev>
+References: <181866@nixpkgs.nixlore.dev> <181866.patch.9acdf312fe08@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181866#discussion_r3039203320
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181866#discussion_r3039203351
 X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -6217,8 +6217,52 @@ with pkgs;
+> diff --git a/pkgs/by-name/xu/xu4/package.nix b/pkgs/by-name/xu/xu4/package.nix
+> @@ -0,0 +1,77 @@
 > [...]
 > +
-> +  bulletml = callPackage ../development/libraries/bulletml { };
+> +  preConfigure = ''
+> +    patchShebangs configure
+> +  '';
 > +
-> +  bwidget = callPackage ../development/libraries/bwidget { };
-> +
-> +  bzrtp = callPackage ../development/libraries/bzrtp { };
-> +
-> +  c-ares = callPackage ../development/libraries/c-ares { };
+> +  postConfigure = ''
+> +    # need to report this upstream
+> +    sed --in-place 's/-Wall/-Wno-error=format-security/g' src/Makefile
 
-This PR is described as adding `xu4`, but it also introduces a large set of unrelated top-level package entries (e.g., `botan2`, `bosh-cli`, `c-ares`, etc.). This increases review/merge risk and may unintentionally override existing definitions. Suggestion (mandatory): remove/revert these unrelated `all-packages.nix` changes and keep the PR focused on `xu4` (and its new dependency), or update the PR description to justify why these entries must change here.
+This `sed` replaces `-Wall` entirely, which unintentionally drops all `-Wall` warnings instead of only addressing the `format-security` issue. Suggestion (mandatory): adjust the patch to preserve `-Wall` (e.g., append `-Wno-error=format-security`), or handle it via `NIX_CFLAGS_COMPILE`/removing the specific `-Werror=format-security` flag if that’s what the build system sets.
+```suggestion
+    sed --in-place 's/-Wall/-Wall -Wno-error=format-security/g' src/Makefile
+```
