@@ -1,24 +1,25 @@
 From: "waltmck" <waltmck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] chromium: added patch for declarative extension installation
-Date: Thu, 26 Mar 2026 16:54:37 +0000
-Message-ID: <188086.c4136594194@nixpkgs.nixlore.dev>
+Date: Wed, 08 Apr 2026 05:52:57 +0000
+Message-ID: <188086.c4204128868@nixpkgs.nixlore.dev>
 In-Reply-To: <188086@nixpkgs.nixlore.dev>
 References: <188086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188086#issuecomment-4136594194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188086#issuecomment-4204128868
 X-GitHub-Login: waltmck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > If the primary concern is maintenance burden, I would be happy to submit a PR which implements the 1-line patch solution. Also, would it be feasible to do this with `postPatch`? Something like:
-> > ```
-> > substituteInPlace chrome/common/chrome_paths.cc --replace "/usr/share/" "/etc/chrome-usr-share/"
-> > ```
-> 
-> Has [libredirect](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/li/libredirect/package.nix) been considered? No build time patching needed.
+`libredirect` unfortunately doesn't seem to work with Chromium. I tried creating a `test.html` file in `/etc/chromium/extensions` and running
+```
+LD_PRELOAD=/nix/store/037s2v235cfxd59v0gjqwrrwc4ymdssz-libredirect-0/lib/libredirect.so NIX_REDIRECTS="/usr/share/chromium/extensions=/etc/chromium/extensions" cat /usr/share/chromium/extensions/test.html
+```
 
-No, I wasn't aware of it. That is a glorious hack!
+This worked, so `libredirect` is set up correctly. However, running
+```
+LD_PRELOAD=/nix/store/037s2v235cfxd59v0gjqwrrwc4ymdssz-libredirect-0/lib/libredirect.so NIX_REDIRECTS="/usr/share/chromium/extensions=/etc/chromium/extensions" chromium
+```
 
-I'll check if this works with Chromium when I have time---I'm not sure if they do something too cursed with glibc. For example, preloading an alternative `malloc` implementation breaks Chromium because they interchange `glibc` malloc calls with their own `malloc` implementation.
+and navigating to `file:///usr/share/chromium/extensions/test.html` gives `ERR_FILE_NOT_FOUND`. Additionally, I tried putting unpacked extensions in that folder and Chromium wasn't able to find them.
