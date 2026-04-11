@@ -1,67 +1,44 @@
-From: "luca" <luca.kredel@web.de>
+From: "Oliver Davies" <oliver@oliverdavies.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] yoctofetch: init at 2.1.1
-Date: Sun, 13 Dec 2026 00:58:08 +0000
-Message-ID: <601620.patch.6e26bd34adf0@nixpkgs.nixlore.dev>
-In-Reply-To: <601620@nixpkgs.nixlore.dev>
-References: <601620@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] openapi-generate-html: init at 0.5.4
+Date: Sat, 11 Apr 2026 20:52:46 +0000
+Message-ID: <509082.patch.2a2628af71c0@nixpkgs.nixlore.dev>
+In-Reply-To: <509082@nixpkgs.nixlore.dev>
+References: <509082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601620/commits/6e26bd34adf0b38577395a5925d00258849c56f6
-X-GitHub-Login: Phosphenius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509082/commits/2a2628af71c0f2ebb9e7c4175701403c29d50a45
+X-GitHub-Login: opdavies
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Addition of [yoctofetch]:
-
-> Fast and low footprint system fetch tool for the Linux UAPI
-
-[yoctofetch]: https://codeberg.org/Phosphenius/yoctofetch
 ---
- pkgs/by-name/yo/yoctofetch/package.nix | 37 ++++++++++++++++++++++++++
- 1 file changed, 37 insertions(+)
- create mode 100644 pkgs/by-name/yo/yoctofetch/package.nix
+ .../op/openapi-generate-html/package.nix      | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
+ create mode 100644 pkgs/by-name/op/openapi-generate-html/package.nix
 
-diff --git a/pkgs/by-name/yo/yoctofetch/package.nix b/pkgs/by-name/yo/yoctofetch/package.nix
+diff --git a/pkgs/by-name/op/openapi-generate-html/package.nix b/pkgs/by-name/op/openapi-generate-html/package.nix
 new file mode 100644
-index 000000000000..b53e97a19c66
+index 000000000000..6239c1744665
 --- /dev/null
-+++ b/pkgs/by-name/yo/yoctofetch/package.nix
-@@ -0,0 +1,37 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromCodeberg,
-+  asciidoctor,
-+}:
++++ b/pkgs/by-name/op/openapi-generate-html/package.nix
+@@ -0,0 +1,19 @@
++{ buildNpmPackage, fetchFromGitHub }:
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "yoctofetch";
-+  version = "2.1.1";
++buildNpmPackage rec {
++  pname = "openapi-generate-html";
++  version = "0.5.4";
 +
-+  strictDeps = true;
++  src = fetchFromGitHub {
++    owner = "qazsato";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-lkNgmF1gwtskoCU6wj9yeoz2kEwGSE+nvX+irGNTIAQ=";
++  };
++
++  dontNpmBuild = true;
++
++  npmDepsHash = "sha256-HhGTbaH6O2oBoiYWAK4xX8OzPPdoFWPjiXB3qDu6QsQ=";
++
 +  __structuredAttrs = true;
-+
-+  src = fetchFromCodeberg {
-+    owner = "Phosphenius";
-+    repo = "yoctofetch";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-T6seBT9F629xEMWJ5mxZGDN47xk6lKNfFfera5vPbFs=";
-+  };
-+
-+  nativeBuildInputs = [ asciidoctor ];
-+
-+  meta = {
-+    description = "Fast and low footprint system fetch tool for the Linux UAPI";
-+    longDescription = "This package provides a system fetch tool, similar to `neofetch`, `fastfetch`, etc. It is lightweight and has a focus on performance. It can be used as a greeter by starting it from `~/.bashrc` for example.";
-+    license = lib.licenses.agpl3Plus;
-+    homepage = "https://phosphenius.codeberg.page/yoctofetch/";
-+    changelog = "https://codeberg.org/Phosphenius/yoctofetch/releases/tag/v${finalAttrs.src.tag}";
-+    platforms = [
-+      "x86_64-linux"
-+      "aarch64-linux"
-+    ];
-+    maintainers = with lib.maintainers; [ Phosphenius ];
-+    mainProgram = "yoctofetch";
-+  };
-+})
++}
