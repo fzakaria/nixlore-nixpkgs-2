@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests: make timeout configurable
-Date: Wed, 20 Sep 2023 21:47:46 +0000
-Message-ID: <192593.merged.1695246466@nixpkgs.nixlore.dev>
-In-Reply-To: <192593@nixpkgs.nixlore.dev>
-References: <192593@nixpkgs.nixlore.dev>
+Subject: Re: RuntimeError: PyTorch is not linked with support for X devices
+Date: Sat, 11 Apr 2026 19:57:38 +0000
+Message-ID: <192596.c4230085868@nixpkgs.nixlore.dev>
+In-Reply-To: <192596@nixpkgs.nixlore.dev>
+References: <192596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192593
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/192596#issuecomment-4230085868
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f4576050458ca26a6b936b66fc572d8b8028c92.
+torch with ROCm is actively maintained so closing this as the main request should be satisfied.
+
+While torch does have a USE_OPENCL flag, it's not in a usable state so there's not any actionable work on our side unless upstream improve it. https://github.com/pytorch/pytorch/issues/87350
