@@ -1,15 +1,15 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Feature Request: Diffing NixOS systems
-Date: Wed, 25 Feb 2026 18:14:03 +0000
-Message-ID: <190033.c3961099044@nixpkgs.nixlore.dev>
-In-Reply-To: <190033@nixpkgs.nixlore.dev>
-References: <190033@nixpkgs.nixlore.dev>
+Subject: Re: neovim wrapper fails to build for some plugins
+Date: Tue, 14 Apr 2026 20:52:57 +0000
+Message-ID: <189804.c4247075127@nixpkgs.nixlore.dev>
+In-Reply-To: <189804@nixpkgs.nixlore.dev>
+References: <189804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190033#issuecomment-3961099044
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189804#issuecomment-4247075127
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had a try at making this possible, and I'd be happy for any feedback so this can maybe be upstreamed at some point: https://discourse.nixos.org/t/diffing-nixos-configurations-at-the-config-level/75554
+let's open a new one if we see it again. rplugin.vim is supposed to disappear in 0.13 anyway
