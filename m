@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocaml_4_00_1, ocaml_4_03: mark as insecure
-Date: Fri, 09 Jan 2026 20:49:37 +0000
-Message-ID: <120772.closed.1767991777@nixpkgs.nixlore.dev>
-In-Reply-To: <120772@nixpkgs.nixlore.dev>
-References: <120772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] texlive: Refactors toward working texdoc
+Date: Sat, 18 Apr 2026 11:50:13 +0000
+Message-ID: <120578.c4273575412@nixpkgs.nixlore.dev>
+In-Reply-To: <120578@nixpkgs.nixlore.dev>
+References: <120578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120772
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120578#issuecomment-4273575412
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+(Cleaning up open '6.topic: TeX' issues and PRs.) texdoc has been working for quite some time now, so this is safe to close.
