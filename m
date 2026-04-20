@@ -1,37 +1,33 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "BerriJ" <BerriJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gnumake:_move_$out/include/gnumake.h_to_dev_out?= =?utf-8?q?put,_remove_default_in=E2=80=A6?=
-Date: Thu, 22 Jan 2026 09:54:25 +0000
-Message-ID: <170712.c3783509874@nixpkgs.nixlore.dev>
-In-Reply-To: <170712@nixpkgs.nixlore.dev>
-References: <170712@nixpkgs.nixlore.dev>
+Subject: Re: command_not_found_handle needs to be rewritten for flakes
+Date: Mon, 20 Apr 2026 20:20:55 +0000
+Message-ID: <171054.c4284025620@nixpkgs.nixlore.dev>
+In-Reply-To: <171054@nixpkgs.nixlore.dev>
+References: <171054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170712#issuecomment-3783509874
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171054#issuecomment-4284025620
+X-GitHub-Login: BerriJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, LLM output does not provide me with sufficient certainty and I do
-not have time to review it right now either.
+One problem with the above proposed fixes is that the command-not-found utility itself is not adjusted. So for example you'll get:
 
-On Wed, 21 Jan 2026, 14:21 Doron Behar, ***@***.***> wrote:
+```sh
+❯ rg
+The program 'rg' is currently not installed. You can install it
+by typing:
+  nix-env -iA nixpkgs.ripgrep.out
 
-> *doronbehar* left a comment (NixOS/nixpkgs#170712)
-> <https://github.com/NixOS/nixpkgs/pull/170712#issuecomment-3778111642>
->
-> Fine by me if you want to continue it. I obviously did not find the time
-> in last almost 4 years.
->
-> Fair. Let's give @jtojnar <https://github.com/jtojnar> a few days to
-> express their opinion.
->
-> —
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/170712#issuecomment-3778111642>,
-> or unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AAFMEYY4APBYZNFZHWONBLD4H54PDAVCNFSM6AAAAACSMZKJP2VHI2DSMVQWIX3LMV43OSLTON2WKQ3PNVWWK3TUHMZTONZYGEYTCNRUGI>
-> .
-> You are receiving this because you were mentioned.Message ID:
-> ***@***.***>
->
+Or run it once with:
+  nix-shell -p ripgrep.out --run 'rg ...'
+```
+I probably don't need to explain why nix-env is problematic Idea (does that even work if you don't have channels on your system?). The second solution may work, depending on your configuration, but a better alternative would be to refomulate the message to something like:
+
+```sh
+❯ rg
+The program 'rg' is currently not installed. You can use it by typing:
+
+nix shell nixpkgs#ripgrep
+```
