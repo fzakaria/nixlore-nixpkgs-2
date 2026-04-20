@@ -1,13 +1,13 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mesa broke rendering in Chromium/Chrome/Electron
-Date: Sun, 01 Feb 2026 19:30:46 +0000
-Message-ID: <244742.closed.1769974246@nixpkgs.nixlore.dev>
-In-Reply-To: <244742@nixpkgs.nixlore.dev>
-References: <244742@nixpkgs.nixlore.dev>
+Subject: Re: Package request: dpc++/c++
+Date: Mon, 20 Apr 2026 14:31:35 +0000
+Message-ID: <245031.closed.1776695495@nixpkgs.nixlore.dev>
+In-Reply-To: <245031@nixpkgs.nixlore.dev>
+References: <245031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244742
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245031
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
