@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "shazow" <shazow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Proposal: explicit (temporary) name for darwin SDK check
-Date: Mon, 07 Oct 2024 12:23:29 +0000
-Message-ID: <175862.closed.1728303809@nixpkgs.nixlore.dev>
-In-Reply-To: <175862@nixpkgs.nixlore.dev>
-References: <175862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nethermind: init at 1.13.1
+Date: Tue, 21 Apr 2026 17:15:13 +0000
+Message-ID: <175632.closed.1776791713@nixpkgs.nixlore.dev>
+In-Reply-To: <175632@nixpkgs.nixlore.dev>
+References: <175632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175862
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175632
+X-GitHub-Login: shazow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Closed without merging.
