@@ -1,16 +1,15 @@
-From: "PhDyellow" <PhDyellow@users.noreply.github.com>
+From: "luc65r" <luc65r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging Request: Tuxedo Control Center
-Date: Wed, 15 Apr 2026 01:30:48 +0000
-Message-ID: <132206.c4248507502@nixpkgs.nixlore.dev>
-In-Reply-To: <132206@nixpkgs.nixlore.dev>
-References: <132206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chaos-lang: init at 0.2.0
+Date: Thu, 23 Apr 2026 13:15:05 +0000
+Message-ID: <132525.closed.1776950105@nixpkgs.nixlore.dev>
+In-Reply-To: <132525@nixpkgs.nixlore.dev>
+References: <132525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132206#issuecomment-4248507502
-X-GitHub-Login: PhDyellow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132525
+X-GitHub-Login: luc65r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think you are right that nodejs versions were the blocker for bringing it into nixpkgs.
-https://github.com/sund3RRR/tuxedo-nixos/blob/master/flake.nix shows that getting TCC working requires using NixOS 22.11 and explicitly allowing some known insecure versions of electron and nodejs.
+Closed without merging.
