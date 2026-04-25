@@ -1,34 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.med-module: reactive examples
-Date: Fri, 12 Sep 2025 13:26:52 +0000
-Message-ID: <236047.c3285303190@nixpkgs.nixlore.dev>
-In-Reply-To: <236047@nixpkgs.nixlore.dev>
-References: <236047@nixpkgs.nixlore.dev>
+Subject: Re: Documentation: thousands of packages don't have a description
+Date: Sat, 25 Apr 2026 22:50:21 +0000
+Message-ID: <235932.c4320746222@nixpkgs.nixlore.dev>
+In-Reply-To: <235932@nixpkgs.nixlore.dev>
+References: <235932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236047#issuecomment-3285303190
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235932#issuecomment-4320746222
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After the latest hackage bump, the package now builds:
+Here is a list of all packages without a description, which is a total of `10913`. Many are indeed generated, but some could benefit from having a description.
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 236047`
-Commit: `3435e2b84f0958fa664d0b6dcad38e79fcdcb347`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- haskellPackages.med-module
-- haskellPackages.med-module.doc
-
----
-
-Once `enableSeparateBinOutput` is added, we can merge this.
+- https://gist.github.com/Sigmanificient/25bbc41b9684a28ae5f75eb85e2544ce
