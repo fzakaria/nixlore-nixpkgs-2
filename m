@@ -1,26 +1,57 @@
-From: "js6pak" <js6pak@users.noreply.github.com>
+From: "guibou" <guibou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rust: fix rust cross-compile
-Date: Sat, 19 Apr 2025 17:03:46 +0000
-Message-ID: <89582.rc2051529707@nixpkgs.nixlore.dev>
-In-Reply-To: <89582.rc2051529534@nixpkgs.nixlore.dev>
-References: <89582@nixpkgs.nixlore.dev> <89582.rc2051529534@nixpkgs.nixlore.dev>
+Subject: Re: meld: Crash when closing inner tab
+Date: Tue, 28 Apr 2026 05:11:15 +0000
+Message-ID: <89707.c4332510063@nixpkgs.nixlore.dev>
+In-Reply-To: <89707@nixpkgs.nixlore.dev>
+References: <89707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89582#discussion_r2051529707
-X-GitHub-Login: js6pak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89707#issuecomment-4332510063
+X-GitHub-Login: guibou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gcc/common/configure-flags.nix b/pkgs/development/compilers/gcc/common/configure-flags.nix
-> @@ -80,14 +98,6 @@ let
->      ] ++ lib.optionals (targetPlatform.libc == "musl") [
->        # musl at least, disable: https://git.buildroot.net/buildroot/commit/?id=873d4019f7fb00f6a80592224236b3ba7d657865
->        "--disable-libmpx"
-> -    ] ++ lib.optionals crossMingw [
-> -      "--enable-sjlj-exceptions"
-> -      "--enable-hash-synchronization"
-> -      "--enable-libssp"
-> -      "--disable-nls"
+I've migrated to sway recently and observe the same crash:
 
-It was done in @angerman's commit here [`f2a33e4` (#89582)](https://github.com/NixOS/nixpkgs/pull/89582/commits/f2a33e4486b40434241b964be5c685600c84c3a7), with no comment
+```
+Gtk:ERROR:../gtk/gtkwidget.c:5590:gtk_widget_unrealize: assertion failed: (!widget->priv->mapped)
+Bail out! Gtk:ERROR:../gtk/gtkwidget.c:5590:gtk_widget_unrealize: assertion failed: (!widget->priv->mapped)
+```
+
+The first "gtk" error in the long list of error is:
+
+```
+Traceback (most recent call last):
+  File "/nix/store/iv8sxkjmyah7xppi2nnk03v7mkq77kz1-meld-3.23.1/lib/python3.13/site-packages/meld/diffgrid.py", line 35, in do_realize
+    self._handle1.realize(self)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/nix/store/iv8sxkjmyah7xppi2nnk03v7mkq77kz1-meld-3.23.1/lib/python3.13/site-packages/meld/diffgrid.py", line 281, in realize
+    attr.cursor = Gdk.Cursor.new_from_name(
+                  ~~~~~~~~~~~~~~~~~~~~~~~~^
+        widget.get_display(),
+        ^^^^^^^^^^^^^^^^^^^^^
+        "col-resize",
+        ^^^^^^^^^^^^^
+    )
+    ^
+TypeError: constructor returned NULL
+```
+
+Running meld with `GDK_BACKEND=x11` fix the problem.
+
+using nixos-unstable.
+
+*edit*:
+
+Problem solved by changing my cursors. I removed this from my home-manager logic:
+
+```diff
+   gtk = {
+     enable = true;
+-
+-    cursorTheme.package = pkgs.xcursor-themes;
+-    cursorTheme.name = "whiteglass";
+-    cursorTheme.size = 16;
+   };
+```
