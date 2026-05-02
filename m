@@ -1,15 +1,515 @@
-From: "quentinmit" <quentinmit@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] home-assistant: 2026.12.1 -> 2026.12.2
-Date: Sat, 12 Dec 2026 23:39:37 +0000
-Message-ID: <600547.c7662150086@nixpkgs.nixlore.dev>
-In-Reply-To: <600547@nixpkgs.nixlore.dev>
-References: <600547@nixpkgs.nixlore.dev>
+Subject: Re: Moving `format` to `pyproject`
+Date: Sat, 02 May 2026 21:55:51 +0000
+Message-ID: <515974.c4364803981@nixpkgs.nixlore.dev>
+In-Reply-To: <515974@nixpkgs.nixlore.dev>
+References: <515974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600547#issuecomment-7662150086
-X-GitHub-Login: quentinmit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515974#issuecomment-4364803981
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260502215551.cWI7nScQXu5vUAq-UO0xU6lOYM6xQuIwxxfs98X_BCg@z>
 
-Why does this PR add `meteorjson` and `meteorjson-orjson` alongside the original `orjson` package? Shouldn't they replace `orjson` (especially the latter)?
+- [x] acd-cli #515674
+- [x] acltoolkit #515676
+- [x] aioblescan, python313Packages.aioblescan, python314Packages.aioblescan #515677
+- [x] alerta #515970
+- [x] alerta-server #521373
+- [x] anime-downloader #516121
+- [ ] asn2quickder
+- [x] avell-unofficial-control-center #516125
+- [ ] awsume #516129
+- [ ] azure-cli
+- [ ] azure-cli-extensions.acat, azure-cli-extensions.account, azure-cli-extensions.acrcssc, azure-cli-extensions.acrquery, azure-cli-extensions.acrtransfer, azure-cli-extensions.ad, azure-cli-extensions.aem, azure-cli-extensions.ai-examples, azure-cli-extensions.aks-preview, azure-cli-extensions.aksarc, azure-cli-extensions.alb, azure-cli-extensions.alertsmanagement, azure-cli-extensions.alias, azure-cli-extensions.amg, azure-cli-extensions.amlfs, azure-cli-extensions.aosm, azure-cli-extensions.apic-extension, azure-cli-extensions.application-insights, azure-cli-extensions.appnet-preview, azure-cli-extensions.appservice-kube, azure-cli-extensions.arcappliance, azure-cli-extensions.arcdata, azure-cli-extensions.arcgateway, azure-cli-extensions.arize-ai, azure-cli-extensiondot2texs.artifact-signing, azure-cli-extensions.astronomer, azure-cli-extensions.attestation, azure-cli-extensions.authV2, azure-cli-extensions.automanage, azure-cli-extensions.automation, azure-cli-extensions.azure-devops, azure-cli-extensions.azure-firewall, azure-cli-extensions.azure-iot, azure-cli-extensions.azurelargeinstance, azure-cli-extensions.baremetal-infrastructure, azure-cli-extensions.bastion, azure-cli-extensions.billing-benefits, azure-cli-extensions.blueprint, azure-cli-extensions.carbon, azure-cli-extensions.change-analysis, azure-cli-extensions.cli-translator, azure-cli-extensions.cloud-service, azure-cli-extensions.cloudhsm, azure-cli-extensions.computelimit, azure-cli-extensions.computeschedule, azure-cli-extensions.confcom, azure-cli-extensions.confidentialledger, azure-cli-extensions.confluent, azure-cli-extensions.connectedk8s, azure-cli-extensions.connectedmachine, azure-cli-extensions.connectedvmware, azure-cli-extensions.containerapp, azure-cli-extensions.cosmosdb-preview, azure-cli-extensions.costmanagement, azure-cli-extensions.custom-providers, azure-cli-extensions.customlocation, azure-cli-extensions.data-transfer, azure-cli-extensions.databox, azure-cli-extensions.databricks, azure-cli-extensions.datadog, azure-cli-extensions.datafactory, azure-cli-extensions.datamigration, azure-cli-extensions.dataprotection, azure-cli-extensions.datashare, azure-cli-extensions.dell, azure-cli-extensions.dependency-map, azure-cli-extensions.deploy-to-azure, azure-cli-extensions.desktopvirtualization, azure-cli-extensions.dev-spaces, azure-cli-extensions.devcenter, azure-cli-extensions.diskpool, azure-cli-extensions.dms-preview, azure-cli-extensions.dnc, azure-cli-extensions.dns-resolver, azure-cli-extensions.durabletask, azure-cli-extensions.dynatrace, azure-cli-extensions.edge-action, azure-cli-extensions.edgeorder, azure-cli-extensions.edgezones, azure-cli-extensions.elastic, azure-cli-extensions.elastic-san, azure-cli-extensions.eventgrid, azure-cli-extensions.express-route-cross-connection, azure-cli-extensions.firmwareanalysis, azure-cli-extensions.fleet, azure-cli-extensions.fluid-relay, azure-cli-extensions.footprint, azure-cli-extensions.front-door, azure-cli-extensions.fzf, azure-cli-extensions.gallery-service-artifact, azure-cli-extensions.graphservices, azure-cli-extensions.guestconfig, azure-cli-extensions.hack, azure-cli-extensions.hardware-security-modules, azure-cli-extensions.healthbot, azure-cli-extensions.healthcareapis, azure-cli-extensions.hpc-cache, azure-cli-extensions.image-copy-extension, azure-cli-extensions.image-gallery, azure-cli-extensions.import-export, azure-cli-extensions.informatica, azure-cli-extensions.init, azure-cli-extensions.interactive, azure-cli-extensions.internet-analyzer, azure-cli-extensions.ip-group, azure-cli-extensions.k8s-configuration, azure-cli-extensions.k8s-extension, azure-cli-extensions.k8s-runtime, azure-cli-extensions.keyvault-preview, azure-cli-extensions.kusto, azure-cli-extensions.lambda-test, azure-cli-extensions.log-analytics, azure-cli-extensions.log-analytics-solution, azure-cli-extensions.logic, azure-cli-extensions.maintenance, azure-cli-extensions.managedccfs, azure-cli-extensions.managednetworkfabric, azure-cli-extensions.managementpartner, azure-cli-extensions.mcc, azure-cli-extensions.mdp, azure-cli-extensions.microsoft-fabric, azure-cli-extensions.migrate, azure-cli-extensions.mixed-reality, azure-cli-extensions.mongo-db, azure-cli-extensions.monitor-control-service, azure-cli-extensions.monitor-pipeline-group, azure-cli-extensions.multicloud-connector, azure-cli-extensions.network-analytics, azure-cli-extensions.networkcloud, azure-cli-extensions.new-relic, azure-cli-extensions.next, azure-cli-extensions.nginx, azure-cli-extensions.notification-hub, azure-cli-extensions.nsp, azure-cli-extensions.offazure, azure-cli-extensions.oracle-database, azure-cli-extensions.orbital, azure-cli-extensions.palo-alto-networks, azure-cli-extensions.peering, azure-cli-extensions.portal, azure-cli-extensions.powerbidedicated, azure-cli-extensions.providerhub, azure-cli-extensions.pscloud, azure-cli-extensions.purview, azure-cli-extensions.quantum, azure-cli-extensions.qumulo, azure-cli-extensions.quota, azure-cli-extensions.rdbms-connect, azure-cli-extensions.redisenterprise, azure-cli-extensions.reservation, azure-cli-extensions.resource-graph, azure-cli-extensions.resource-mover, azure-cli-extensions.scenario-guide, azure-cli-extensions.scheduled-query, azure-cli-extensions.scvmm, azure-cli-extensions.self-help, azure-cli-extensions.sentinel, azure-cli-extensions.serial-console, azure-cli-extensions.sftp, azure-cli-extensions.site, azure-cli-extensions.site-recovery, azure-cli-extensions.ssh, azure-cli-extensions.stack-hci, azure-cli-extensions.stack-hci-vm, azure-cli-extensions.standbypool, azure-cli-extensions.staticwebapp, azure-cli-extensions.storage-actions, azure-cli-extensions.storage-blob-preview, azure-cli-extensions.storage-discovery, azure-cli-extensions.storage-mover, azure-cli-extensions.storage-preview, azure-cli-extensions.storagesync, azure-cli-extensions.stream-analytics, azure-cli-extensions.subscription, azure-cli-extensions.support, azure-cli-extensions.terraform, azure-cli-extensions.timeseriesinsights, azure-cli-extensions.traffic-collector, azure-cli-extensions.trustedsigning, azure-cli-extensions.virtual-network-manager, azure-cli-extensions.virtual-network-tap, azure-cli-extensions.virtual-wan, azure-cli-extensions.vm-repair, azure-cli-extensions.vme, azure-cli-extensions.vmware, azure-cli-extensions.webapp, azure-cli-extensions.webpubsub, azure-cli-extensions.workload-orchestration, azure-cli-extensions.workloads, azure-cli-extensions.zones
+- [ ] beancount_2, python313Packages.beancount_2, python314Packages.beancount_2
+- [x] black-macchiato, python313Packages.black-macchiato, python314Packages.black-macchiato #519572
+- [x] buildbot-plugins.badges, buildbot-plugins.badges #522474
+- [x] buildbot-plugins.buildbot-pkg, buildbotPackages.buildbot-pkg, buildbot-plugins.buildbot-pkg #522474
+- [x] buildbot-plugins.console-view, buildbot-plugins.console-view #522474
+- [x] buildbot-plugins.grid-view, buildbot-plugins.grid-view #522474
+- [x] buildbot-plugins.waterfall-view, buildbot-plugins.waterfall-view #522474
+- [x] buildbot-plugins.wsgi-dashboards, buildbot-plugins.wsgi-dashboards #522474
+- [x] buildbot-plugins.www, buildbot-plugins.www #522474
+- [x] buildbot-worker, buildbotPackages.buildbot-worker #522474
+- [x] cdist #519575
+- [ ] changedetection-io
+- [x] chkcrontab #519580
+- [x] clickgen, python313Packages.clickgen, python314Packages.clickgen #520684
+- [x] cm-rgb #527533
+- [ ] cmake-format
+- [x] corsair, python313Packages.corsair-scan, python314Packages.corsair-scan #520690
+- [x] cot, python313Packages.cot, python314Packages.cot #557047
+- [x] credslayer #522352
+- [x] crossplane, python313Packages.crossplane, python314Packages.crossplane #522354
+- [x] cryptop #522357
+- [x] csv2md, python313Packages.csv2md, python314Packages.csv2md #522360
+- [ ] cxxtest
+- [x] dehinter, python313Packages.dehinter, python314Packages.dehinter #522376
+- [ ] deluge, deluge-2_x, deluge-gtk, deluged
+- [x] devede #515980
+- [x] dfmt #464418
+- [x] displaycal #522804
+- [x] dkimpy, python313Packages.dkimpy, python314Packages.dkimpy #522806
+- [x] dmensamenu #522807
+- [x] doit, python313Packages.doit, python314Packages.doit #524157, #522810
+- [x] dot2tex, python313Packages.dot2tex, python314Packages.dot2tex #522814
+- [x] dr14_tmeter #522820
+- [ ] duplicity
+- [ ] eddy
+- [ ] edl
+- [x] eggnog-mapper #528766
+- [ ] electrum-grs
+- [ ] electrum-ltc
+- [ ] enochecker-test
+- [ ] etebase-server
+- [x] executor, python313Packages.executor, python314Packages.executor #528079
+- [x] fail2ban #522379
+- [x] font-v, python313Packages.font-v, python314Packages.font-v #526542
+- [ ] gazelle-origin
+- [x] gdbgui #526789
+- [x] gdtoolkit_4 #527090
+- [ ] gfal2-util, python313Packages.gfal2-util, python314Packages.gfal2-util
+- [ ] ghp-import, python313Packages.ghp-import, python314Packages.ghp-import #548271
+- [x] ghrepo-stats, python313Packages.ghrepo-stats, python314Packages.ghrepo-stats #543202
+- [x] gibberish-detector, python313Packages.gibberish-detector, python314Packages.gibberish-detector #532306
+- [x] gif-for-cli #528148
+- [ ] gimme-aws-creds
+- [x] gistyc, python313Packages.gistyc, python314Packages.gistyc #548269
+- [x] git-aggregator #522848
+- [x] git-annex-remote-dbx #522850
+- [x] git-archive-all #522851
+- [x] git-bars #522854
+- [x] git-imerge #522897
+- [x] git-relevant-history #522899
+- [x] git-review #522900
+- [x] git-revise, python313Packages.git-revise, python314Packages.git-revise #522830
+- [x] gitfs #522910
+- [x] github-to-sqlite, python313Packages.github-to-sqlite, python314Packages.github-to-sqlite #522868
+- [ ] gnome-keysign
+- [ ] gnomecast
+- [ ] google-compute-engine, python313Packages.google-compute-engine, python314Packages.google-compute-engine
+- [x] gp-saml-gui #530652
+- [ ] gprof2dot, python313Packages.gprof2dot, python314Packages.gprof2dot
+- [ ] greg
+- [ ] gruut-ipa, python313Packages.gruut-ipa, python314Packages.gruut-ipa
+- [x] gscreenshot #530658
+- [ ] gspeech
+- [ ] hachoir, python313Packages.hachoir, python314Packages.hachoir
+- [ ] haxor-news
+- [x] hifiscan #555352
+- [ ] hocr-tools, python313Packages.hocr-tools, python314Packages.hocr-tools
+- [x] home-assistant-custom-components.adaptive_lighting #526539
+- [x] home-assistant-custom-components.alarmo #526539
+- [x] home-assistant-custom-components.amshan #526539
+- [x] home-assistant-custom-components.auth_oidc #526539
+- [x] home-assistant-custom-components.average #526539
+- [x] home-assistant-custom-components.awtrix #526539
+- [x] home-assistant-custom-components.battery_notes #526539
+- [x] home-assistant-custom-components.benqprojector #526539
+- [x] home-assistant-custom-components.better_thermostat #526539
+- [x] home-assistant-custom-components.bodymiscale #526539
+- [x] home-assistant-custom-components.browser-mod #526539
+- [x] home-assistant-custom-components.calendar_export #526539
+- [x] home-assistant-custom-components.circadian_lighting #526539
+- [x] home-assistant-custom-components.climate_group #526539
+- [x] home-assistant-custom-components.daikin_onecta #526539
+- [x] home-assistant-custom-components.dirigera_platform #526539
+- [x] home-assistant-custom-components.dreo #526539
+- [x] home-assistant-custom-components.dwd #526539
+- [x] home-assistant-custom-components.ecoflow_cloud #526539
+- [x] home-assistant-custom-components.elegoo_printer #526539
+- [x] home-assistant-custom-components.emporia_vue #526539
+- [x] home-assistant-custom-components.epex_spot #526539
+- [x] home-assistant-custom-components.fellow #526539
+- [x] home-assistant-custom-components.frigate #526539
+- [x] home-assistant-custom-components.frigidaire #526539
+- [x] home-assistant-custom-components.garmin_connect #526539
+- [x] home-assistant-custom-components.gpio #526539
+- [x] home-assistant-custom-components.gtfs-realtime #526539
+- [x] home-assistant-custom-components.ha_mcp_tools #526539
+- [x] home-assistant-custom-components.hass_web_proxy #526539
+- [x] home-assistant-custom-components.hildebrand_glow_ihd #526539
+- [x] home-assistant-custom-components.home_connect_alt #526539
+- [x] home-assistant-custom-components.homematicip_local #526539
+- [x] home-assistant-custom-components.indego #526539
+- [x] home-assistant-custom-components.ingress #526539
+- [x] home-assistant-custom-components.lednetwf_ble #526539
+- [x] home-assistant-custom-components.local_luftdaten #526539
+- [x] home-assistant-custom-components.localtuya #526539
+- [x] home-assistant-custom-components.luxer_one #526539
+- [x] home-assistant-custom-components.midea-air-appliances-lan #526539
+- [x] home-assistant-custom-components.midea_ac #526539
+- [x] home-assistant-custom-components.midea_ac_lan #526539
+- [x] home-assistant-custom-components.miraie #526539
+- [x] home-assistant-custom-components.mitsubishi #526539
+- [x] home-assistant-custom-components.moonraker #526539
+- [x] home-assistant-custom-components.mypyllant #526539
+- [x] home-assistant-custom-components.nest_protect #526539
+- [x] home-assistant-custom-components.ntfy #526539
+- [x] home-assistant-custom-components.octopus_energy #526539
+- [x] home-assistant-custom-components.omnik_inverter #526539
+- [x] home-assistant-custom-components.openplantbook #526539
+- [x] home-assistant-custom-components.opensprinkler #526539
+- [x] home-assistant-custom-components.oref_alert #526539
+- [x] home-assistant-custom-components.philips_airpurifier_coap #526539
+- [x] home-assistant-custom-components.pirate-weather #526539
+- [x] home-assistant-custom-components.plant #526539
+- [x] home-assistant-custom-components.polaris-mqtt #526539
+- [x] home-assistant-custom-components.powercalc #526539
+- [x] home-assistant-custom-components.prometheus_sensor #526539
+- [x] home-assistant-custom-components.rct_power #526539
+- [x] home-assistant-custom-components.roborock_custom_map #526539
+- [x] home-assistant-custom-components.samsungtv-smart #526539
+- [x] home-assistant-custom-components.scene_presets #526539
+- [x] home-assistant-custom-components.scheduler #526539
+- [x] home-assistant-custom-components.sensi #526539
+- [x] home-assistant-custom-components.sleep_as_android_mqtt #526539
+- [x] home-assistant-custom-components.smartir #526539
+- [x] home-assistant-custom-components.smartthinq-sensors #526539
+- [x] home-assistant-custom-components.solarman #526539
+- [x] home-assistant-custom-components.solax_modbus #526539
+- [x] home-assistant-custom-components.solis-sensor #526539
+- [x] home-assistant-custom-components.somweb #526539
+- [x] home-assistant-custom-components.spook #526539
+- [x] home-assistant-custom-components.sun2 #526539
+- [x] home-assistant-custom-components.systemair #526539
+- [x] home-assistant-custom-components.thewatchman #526539
+- [x] home-assistant-custom-components.tibber_local #526539
+- [x] home-assistant-custom-components.tuya_local #526539
+- [x] home-assistant-custom-components.valetudo #526539
+- [x] home-assistant-custom-components.versatile_thermostat #526539
+- [x] home-assistant-custom-components.volkswagencarnet #526539
+- [x] home-assistant-custom-components.volvo_cars #526539
+- [x] home-assistant-custom-components.waste_collection_schedule #526539
+- [x] home-assistant-custom-components.xiaomi_gateway3 #526539
+- [x] home-assistant-custom-components.xiaomi_home #526539
+- [x] home-assistant-custom-components.xiaomi_miot #526539
+- [x] home-assistant-custom-components.yandex-station #526539
+- [x] home-assistant-custom-components.yoto_ha #526539
+- [x] htgettoken #528722
+- [x] html5validator #527108
+- [x] hue-plus #530676
+- [ ] hwi, python313Packages.hwi, python314Packages.hwi
+- [x] i3-balance-workspace #491803
+- [x] i3-resurrect #491803
+- [x] i3altlayout: #531773
+- [ ] indicator-sound-switcher
+- [ ] inkscape-extensions.silhouette
+- [ ] inkscape-extensions.textext
+- [x] input-remapper #541337
+- [ ] iocextract, python313Packages.iocextract, python314Packages.iocextract
+- [ ] isso
+- [ ] j2cli, python313Packages.j2cli, python314Packages.j2cli
+- [ ] jc, python313Packages.jc, python314Packages.jc
+- [ ] jello, python313Packages.jello, python314Packages.jello
+- [x] jello-lang #515980
+- [x] jellyfishne #515980
+- [ ] jiten
+- [ ] jpylyzer, python313Packages.jpylyzer, python314Packages.jpylyzer
+- [x] jsbeautifier, python313Packages.jsbeautifier, python314Packages.jsbeautifier #523008
+- [x] keepkey-agent, python313Packages.keepkey-agent, python314Packages.keepkey-agent #499027
+- [ ] kerbrute
+- [ ] klaus, python313Packages.klaus, python314Packages.klaus
+- [ ] krop
+- [x] ledger-agent, python313Packages.ledger-agent, python314Packages.ledger-agent #499027
+- [ ] libfx2, python313Packages.fx2, python314Packages.fx2
+- [ ] logitech-udev-rules, solaar
+- [ ] luddite, python313Packages.luddite, python314Packages.luddite
+- [x] m2r, python313Packages.m2r, python314Packages.m2r #524639
+- [ ] mailman-hyperkitty, mailmanPackages.mailman-hyperkitty
+- [ ] mailmanPackages.postorius #530749
+- [ ] mate.mate-tweak, mate-tweak
+- [ ] matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
+- [ ] matrix-synapse-plugins.matrix-synapse-pam
+- [ ] matrix-synapse-plugins.matrix-synapse-s3-storage-provider
+- [ ] matrix-synapse-plugins.matrix-synapse-shared-secret-auth
+- [x] maubot, python313Packages.maubot, python314Packages.maubot #528120
+- [ ] mautrix-googlechat
+- [ ] mbed-cli
+- [ ] md2gemini, python313Packages.md2gemini, python314Packages.md2gemini
+- [ ] mediagoblin
+- [ ] meerk40t-camera
+- [x] menulibre #530378
+- [ ] meson, python313Packages.meson, python314Packages.meson #424913
+- [ ] mir-qualia
+- [ ] mkchromecast
+- [ ] mnemosyne
+- [ ] mpd-sima
+- [x] mpy-utils #522549
+- [ ] mu-repo
+- [ ] nagiosPlugins.check_openvpn
+- [ ] nengo-gui
+- [ ] nix-heuristic-gc
+- [ ] nix-update-source
+- [x] nixbang #537625
+- [x] nixpkgs-pytools, python313Packages.nixpkgs-pytools, python314Packages.nixpkgs-pytools #543222
+- [ ] nodepy-runtime, python313Packages.nodepy-runtime, python314Packages.nodepy-runtime
+- [ ] noteshrink
+- [ ] notifymuch
+- [ ] nsz, python313Packages.nsz, python314Packages.nsz
+- [ ] nvmet-cli
+- [ ] nwg-displays
+- [ ] nwg-panel
+- [ ] obitools3
+- [ ] octoprint
+- [ ] oletools, python313Packages.oletools, python314Packages.oletools
+- [ ] onboard
+- [ ] oncall
+- [ ] online-judge-template-generator
+- [ ] onlykey-agent
+- [ ] opcua-client-gui
+- [ ] open-fprintd
+- [x] opendrop #523747
+- [ ] openshot-qt
+- [x] openttd-nml #536900
+- [ ] openwebrx
+- [ ] pandoc-acro
+- [ ] pandoc-drawio-filter
+- [ ] pandoc-imagine
+- [ ] passExtensions.pass-import
+- [ ] patool, python313Packages.patool, python314Packages.patool
+- [ ] pgadmin4, pgadmin4-desktopmode
+- [x] picard #515936
+- [x] picosnitch #527851
+- [ ] pijuice, python313Packages.pijuice, python314Packages.pijuice
+- [ ] pinboard, python313Packages.pinboard, python314Packages.pinboard
+- [x] pius #530361
+- [ ] pixcat, python313Packages.pixcat, python314Packages.pixcat
+- [ ] play-with-mpv
+- [x] pleroma-bot #543975
+- [ ] plex-mpv-shim
+- [ ] pnglatex, python313Packages.pnglatex, python314Packages.pnglatex
+- [ ] powerline, python313Packages.powerline, python314Packages.powerline
+- [ ] prometheus-pve-exporter
+- [x] protonup-ng, python313Packages.protonup-ng, python314Packages.protonup-ng #542820
+- [x] psrecord #523791
+- [ ] puddletag
+- [ ] pulseaudio-dlna
+- [ ] pycflow2dot, python313Packages.pycflow2dot, python314Packages.pycflow2dot
+- [ ] pycoin, python313Packages.pycoin, python314Packages.pycoin
+- [ ] pycritty, python313Packages.pycritty, python314Packages.pycritty
+- [x] pylint-exit #524639
+- [ ] pysolfc
+- [x] python313Packages.abjad, python314Packages.abjad #523703
+- [x] python313Packages.adax, python314Packages.adax #523707
+- [ ] python313Packages.adb-homeassistant, python314Packages.adb-homeassistant
+- [x] python313Packages.adb-shell, python314Packages.adb-shell #524191
+- [x] python313Packages.addict, python314Packages.addict #525013
+- [x] python313Packages.advantage-air, python314Packages.advantage-air #525015
+- [ ] python313Packages.advocate, python314Packages.advocate
+- [ ] python313Packages.aerosandbox, python314Packages.aerosandbox
+- [x] python313Packages.afsapi, python314Packages.afsapi #517365
+- [ ] python313Packages.ai-edge-litert, python314Packages.ai-edge-litert
+- [x] python313Packages.aigpy, python314Packages.aigpy #543190
+- [x] python313Packages.aiobroadlink, python314Packages.aiobroadlink #525018
+- [x] python313Packages.aioemonitor, python314Packages.aioemonitor #525020
+- [ ] python313Packages.aioextensions, python314Packages.aioextensions
+- [ ] python313Packages.aiohttp-basicauth, python314Packages.aiohttp-basicauth
+- [ ] python313Packages.aiohttp-oauthlib, python314Packages.aiohttp-oauthlib
+- [ ] python313Packages.aiohttp-wsgi, python314Packages.aiohttp-wsgi
+- [x] python313Packages.aiokef, python314Packages.aiokef #525021
+- [ ] python313Packages.aiolifx-connection, python314Packages.aiolifx-connection
+- [ ] python313Packages.aiolifx-effects, python314Packages.aiolifx-effects
+- [x] python313Packages.aiolookin, python314Packages.aiolookin #525726
+- [ ] python313Packages.aionanoleaf, python314Packages.aionanoleaf
+- [ ] python313Packages.aiopg, python314Packages.aiopg
+- [ ] python313Packages.aioprometheus, python314Packages.aioprometheus
+- [x] python313Packages.aiopyarr, python314Packages.aiopyarr #526537
+- [x] python313Packages.aiopylgtv, python314Packages.aiopylgtv #525733
+- [x] python313Packages.aioredis, python314Packages.aioredis #542072
+- [ ] python313Packages.aioserial, python314Packages.aioserial
+- [x] python313Packages.airly, python314Packages.airly #542073
+- [x] python313Packages.airthings-cloud, python314Packages.airthings-cloud #511108
+- [ ] python313Packages.airtouch4pyapi, python314Packages.airtouch4pyapi
+- [ ] python313Packages.aistudio-sdk, python314Packages.aistudio-sdk
+- [x] python313Packages.ajpy, python314Packages.ajpy #525734
+- [x] python313Packages.aladdin-connect, python314Packages.aladdin-connect #525368
+- [x] python313Packages.alectryon, python314Packages.alectryon #526535
+- [ ] python313Packages.algebraic-data-types, python314Packages.algebraic-data-types
+- [x] python313Packages.aliyun-python-sdk-alimt, python314Packages.aliyun-python-sdk-alimt
+- [x] python313Packages.aliyun-python-sdk-cdn, python314Packages.aliyun-python-sdk-cdn #538274
+- [x] python313Packages.aliyun-python-sdk-config, python314Packages.aliyun-python-sdk-config #538274
+- [x] python313Packages.aliyun-python-sdk-dbfs, python314Packages.aliyun-python-sdk-dbfs #538274
+- [x] python313Packages.aliyun-python-sdk-iot, python314Packages.aliyun-python-sdk-iot #538274
+- [x] python313Packages.aliyun-python-sdk-sts, python314Packages.aliyun-python-sdk-sts #538274
+- [ ] python313Packages.altgraph, python314Packages.altgraph #543367
+- [x] python313Packages.amarna, python314Packages.amarna #526896
+- [x] python313Packages.amply, python314Packages.amply #526895
+- [ ] python313Packages.amqp, python314Packages.amqp
+- [x] python313Packages.android-backup, python314Packages.android-backup #543930
+- [ ] python313Packages.anel-pwrctrl-homeassistant, python314Packages.anel-pwrctrl-homeassistant
+- [ ] python313Packages.anitopy, python314Packages.anitopy
+- [x] python313Packages.anonip, python314Packages.anonip #526912
+- [x] python313Packages.ansi2image, python314Packages.ansi2image #526894
+- [x] python313Packages.ansicolors, python314Packages.ansicolors #527949
+- [ ] python313Packages.anyascii, python314Packages.anyascii
+- [x] python313Packages.anyconfig, python314Packages.anyconfig #527955
+- [x] python313Packages.anyqt, python314Packages.anyqt #527956
+- [x] python313Packages.apcaccess, python314Packages.apcaccess #527957
+- [x] python313Packages.applicationinsights, python314Packages.applicationinsights #528192
+- [x] python313Packages.appnope, python314Packages.appnope #528193
+- [x] python313Packages.aprslib, python314Packages.aprslib #528194
+- [x] python313Packages.aqipy-atmotech, python314Packages.aqipy-atmotech #528195
+- [x] python313Packages.aqualogic, python314Packages.aqualogic #528196
+- [x] python313Packages.arabic-reshaper, python314Packages.arabic-reshaper #525036
+- [x] python313Packages.area, python314Packages.area #528216
+- [x] python313Packages.argparse-addons, python314Packages.argparse-addons #528217
+- [ ] python313Packages.args, python314Packages.args
+- [x] python313Packages.arpeggio, python314Packages.arpeggio #528218
+- [x] python313Packages.arpy, python314Packages.arpy #528219
+- [ ] python313Packages.array-record, python314Packages.array-record
+- [x] python313Packages.arxiv2bib, python314Packages.arxiv2bib #528220
+- [x] python313Packages.asgiref, python314Packages.asgiref #527554
+- [ ] python313Packages.asks, python314Packages.asks
+- [x] python313Packages.asmog, python314Packages.asmog #527556
+- [x] python313Packages.asn1ate, python314Packages.asn1ate #527557
+- [x] python313Packages.aspy-refactor-imports, python314Packages.aspy-refactor-imports #523031
+- [x] python313Packages.aspy-yaml, python314Packages.aspy-yaml #527596
+- [x] python313Packages.assertpy, python314Packages.assertpy #527597
+- [x] python313Packages.astunparse, python314Packages.astunparse #519880
+- [ ] python313Packages.async-generator, python314Packages.async-generator #527599
+- [x] python313Packages.asyncio-rlock, python314Packages.asyncio-rlock #527600
+- [x] python313Packages.asyncio-throttle, python314Packages.asyncio-throttle #527601
+- [ ] python313Packages.asynctest, python314Packages.asynctest
+- [x] python313Packages.atlassian-python-api, python314Packages.atlassian-python-api #527602
+- [x] python313Packages.atomicwrites, python314Packages.atomicwrites #527603
+- [x] python313Packages.atomicwrites-homeassistant, python314Packages.atomicwrites-homeassistant #527604
+- [x] python313Packages.auditok, python314Packages.auditok #527605
+- [x] python313Packages.augeas, python314Packages.augeas #527606
+- [x] python313Packages.authres, python314Packages.authres #527608
+- [x] python313Packages.autograd-gamma, python314Packages.autograd-gamma #527610
+- [x] python313Packages.autologging, python314Packages.autologging #527611
+- [x] python313Packages.avion, python314Packages.avion #527628
+- [x] python313Packages.avro-python3, python314Packages.avro-python3 #527629
+- [x] python313Packages.awesome-slugify, python314Packages.awesome-slugify #527630
+- [x] python313Packages.azure-applicationinsights, python314Packages.azure-applicationinsights #527631
+- [x] python313Packages.azure-common, python314Packages.azure-common #527632
+- [x] python313Packages.azure-containerregistry, python314Packages.azure-containerregistry #527633
+- [x] python313Packages.azure-cosmosdb-nspkg, python314Packages.azure-cosmosdb-nspkg #527634
+- [x] python313Packages.azure-cosmosdb-table, python314Packages.azure-cosmosdb-table #527635
+- [x] python313Packages.azure-datalake-store, python314Packages.azure-datalake-store #527636
+- [x] python313Packages.azure-keyvault, python314Packages.azure-keyvault #528222
+- [x] python313Packages.azure-keyvault-nspkg, python314Packages.azure-keyvault-nspkg #528223
+- [x] python313Packages.azure-loganalytics, python314Packages.azure-loganalytics #528224
+- [x] python313Packages.azure-mgmt-authorization, python314Packages.azure-mgmt-authorization #528225
+- [x] python313Packages.azure-mgmt-batchai, python314Packages.azure-mgmt-batchai #528226
+- [x] python313Packages.azure-mgmt-cdn, python314Packages.azure-mgmt-cdn #528245
+- [x] python313Packages.azure-mgmt-common, python314Packages.azure-mgmt-common #528248
+- [ ] python313Packages.azure-mgmt-containerinstance, python314Packages.azure-mgmt-containerinstance #528250
+- [x] python313Packages.azure-mgmt-core, python314Packages.azure-mgmt-core #528252
+- [ ] python313Packages.azure-mgmt-dashboard, python314Packages.azure-mgmt-dashboard
+- [x] python313Packages.azure-mgmt-datalake-analytics, python314Packages.azure-mgmt-datalake-analytics #528253
+- [x] python313Packages.azure-mgmt-datalake-nspkg, python314Packages.azure-mgmt-datalake-nspkg #528255
+- [ ] python313Packages.azure-mgmt-datalake-store, python314Packages.azure-mgmt-datalake-store
+- [x] python313Packages.azure-mgmt-devspaces, python314Packages.azure-mgmt-devspaces #528384
+- [x] python313Packages.azure-mgmt-devtestlabs, python314Packages.azure-mgmt-devtestlabs #528412
+- [x] python313Packages.azure-mgmt-hanaonazure, python314Packages.azure-mgmt-hanaonazure #528503
+- [ ] python313Packages.azure-mgmt-hybridcompute, python314Packages.azure-mgmt-hybridcompute
+- [x] python313Packages.azure-mgmt-iotcentral, python314Packages.azure-mgmt-iotcentral #528504
+- [x] python313Packages.azure-mgmt-iothubprovisioningservices, python314Packages.azure-mgmt-iothubprovisioningservices #528385
+- [x] python313Packages.azure-mgmt-loganalytics, python314Packages.azure-mgmt-loganalytics  #528505
+- [x] python313Packages.azure-mgmt-machinelearningcompute, python314Packages.azure-mgmt-machinelearningcompute #528386
+- [x] python313Packages.azure-mgmt-managementpartner, python314Packages.azure-mgmt-managementpartner #528506
+- [x] python313Packages.azure-mgmt-maps, python314Packages.azure-mgmt-maps #528387
+- [x] python313Packages.azure-mgmt-marketplaceordering, python314Packages.azure-mgmt-marketplaceordering #528507
+- [ ] python313Packages.azure-mgmt-media, python314Packages.azure-mgmt-media
+- [ ] python313Packages.azure-mgmt-msi, python314Packages.azure-mgmt-msi
+- [x] python313Packages.azure-mgmt-notificationhubs, python314Packages.azure-mgmt-notificationhubs #528388
+- [x] python313Packages.azure-mgmt-nspkg, python314Packages.azure-mgmt-nspkg #528389
+- [x] python313Packages.azure-mgmt-policyinsights, python314Packages.azure-mgmt-policyinsights #524179
+- [x] python313Packages.azure-mgmt-rdbms, python314Packages.azure-mgmt-rdbms #528508
+- [x] python313Packages.azure-mgmt-redis, python314Packages.azure-mgmt-redis #528391
+- [x] python313Packages.azure-mgmt-servicelinker, python314Packages.azure-mgmt-servicelinker #528393
+- [x] python313Packages.azure-mgmt-signalr, python314Packages.azure-mgmt-signalr #528394
+- [x] python313Packages.azure-mgmt-sql, python314Packages.azure-mgmt-sql #528395
+- [x] python313Packages.azure-mgmt-subscription, python314Packages.azure-mgmt-subscription #528396
+- [x] python313Packages.azure-mgmt-trafficmanager, python314Packages.azure-mgmt-trafficmanager #528397
+- [x] python313Packages.azure-nspkg, python314Packages.azure-nspkg #528398 
+- [x] python313Packages.azure-servicefabric, python314Packages.azure-servicefabric #528404
+- [x] python313Packages.azure-storage-common, python314Packages.azure-storage-common #528405
+- [x] python313Packages.azure-storage-file, python314Packages.azure-storage-file #528406
+- [x] python313Packages.azure-storage-nspkg, python314Packages.azure-storage-nspkg #528408
+- [x] python313Packages.azure-synapse-artifacts, python314Packages.azure-synapse-artifacts #528410
+- [x] python313Packages.babelgladeextractor, python314Packages.babelgladeextractor #528518
+- [ ] python313Packages.backcall, python314Packages.backcall
+- [ ] python313Packages.bacpypes, python314Packages.bacpypes
+- [x] python313Packages.banal, python314Packages.banal #528645
+- [x] python313Packages.bandcamp-api, python314Packages.bandcamp-api #528646
+- [x] python313Packages.bangla, python314Packages.bangla #528647
+- [x] python313Packages.bap, python314Packages.bap #528648
+- [x] python313Packages.baron, python314Packages.baron #528649
+- [x] python313Packages.base36, python314Packages.base36 #528695
+- [x] python313Packages.base58check, python314Packages.base58check #528696
+- [x] python313Packages.baseline, python314Packages.baseline #528697
+- [x] python313Packages.baselines, python314Packages.baselines #528698
+- [ ] python313Packages.basemap, python314Packages.basemap
+- [x] python313Packages.basemap-data, python314Packages.basemap-data #528700
+- [x] python313Packages.bashlex, python314Packages.bashlex #528701
+- [x] python313Packages.basiciw, python314Packages.basiciw #528702
+- [x] python313Packages.baycomp, python314Packages.baycomp #528703
+- [x] python313Packages.bc-jsonpath-ng, python314Packages.bc-jsonpath-ng #528712
+- [x] python313Packages.bcdoc, python314Packages.bcdoc #528713
+- [x] python313Packages.bcf, python314Packages.bcf #528714
+- [x] python313Packages.bcg, python314Packages.bcg #528715
+- [x] python313Packages.bch, python314Packages.bch #528716
+- [x] python313Packages.beanstalkc, python314Packages.beanstalkc #528717
+- [x] python313Packages.beautiful-date, python314Packages.beautiful-date #528718
+- [x] python313Packages.beautifultable, python314Packages.beautifultable #528719
+- [x] python313Packages.bech32, python314Packages.bech32 #528720
+- [x] python313Packages.before-after, python314Packages.before-after #528721
+- [x] python313Packages.bencode-py, python314Packages.bencode-py #528730
+- [x] python313Packages.bencoder, python314Packages.bencoder #528731
+- [x] python313Packages.betacode, python314Packages.betacode #528732
+- [x] python313Packages.betamax-serializers, python314Packages.betamax-serializers #528733
+- [x] python313Packages.bibtexparser, python314Packages.bibtexparser #528734
+- [x] python313Packages.binaryornot, python314Packages.binaryornot #528735
+- [x] python313Packages.bincopy, python314Packages.bincopy #528736
+- [x] python313Packages.binho-host-adapter, python314Packages.binho-host-adapter #528738
+- [x] python313Packages.biplist, python314Packages.biplist #528739
+- [ ] python313Packages.bitcoin-utils-fork-minimal, python314Packages.bitcoin-utils-fork-minimal
+- [x] python313Packages.bitmath, python314Packages.bitmath #524189
+- [x] python313Packages.bitvavo-aio, python314Packages.bitvavo-aio #528740
+- [x] python313Packages.bleach-allowlist, python314Packages.bleach-allowlist #528780
+- [x] python313Packages.blinkstick, python314Packages.blinkstick #528791
+- [ ] python313Packages.blivet, python314Packages.blivet
+- [x] python313Packages.blobfile, python314Packages.blobfile #528822
+- [x] python313Packages.blockchain, python314Packages.blockchain #543968
+- [x] python313Packages.bluepy, python314Packages.bluepy #528823
+- [x] python313Packages.bluepy-devices, python314Packages.bluepy-devices #528824
+- [ ] python313Packages.bme280spi, python314Packages.bme280spi
+- [x] python313Packages.bnnumerizer, python314Packages.bnnumerizer #528825
+- [x] python313Packages.bnunicodenormalizer, python314Packages.bnunicodenormalizer #528828
+- [x] python313Packages.boa-api, python314Packages.boa-api #528829
+- [ ] python313Packages.boilerpy3, python314Packages.boilerpy3
+- [x] python313Packages.bond-api, python314Packages.bond-api #528830
+- [x] python313Packages.bond-async, python314Packages.bond-async #528831
+- [x] python313Packages.boolean-py, python314Packages.boolean-py #528832
+- [x] python313Packages.bottleneck, python314Packages.bottleneck #528833
+- [x] python313Packages.bravia-tv, python314Packages.bravia-tv #528835
+- [x] python313Packages.brelpy, python314Packages.brelpy #528837
+- [x] python313Packages.brotli-asgi, python314Packages.brotli-asgi #528838
+- [x] python313Packages.brottsplatskartan, python314Packages.brottsplatskartan #528839
+- [x] python313Packages.brunt, python314Packages.brunt #528841
+- [x] python313Packages.bsdiff4, python314packages.bsdiff4 #528842
+- [x] python313Packages.bt-proximity, python314Packages.bt-proximity #528843
+- [ ] python313Packages.btchip-python, python314Packages.btchip-python
+- [x] python313Packages.btrfs, python314Packages.btrfs #523001 
+- [x] python313Packages.btrfsutil, python314Packages.btrfsutil #527068
+- [x] python313Packages.btsmarthub-devicelist, python314Packages.btsmarthub-devicelist #527318
+- [ ] python313Packages.btsocket, python314Packages.btsocket #527311
+- [ ] python313Packages.bwapy, python314Packages.bwapy
+- [ ] python313Packages.cachelib, python314Packages.cachelib #527310
+- [x] python313Packages.cachey, python314Packages.cachey #527335
+- [x] python313Packages.cachy, python314Packages.cachy #528845
+- [x] python313Packages.callee, python314Packages.callee #527309
+- [x] python313Packages.calmjs-types, python314Packages.calmjs-types #541370
+- [x] python313Packages.calysto, python314Packages.calysto #528846
+- [ ] python313Packages.capstone, python314Packages.capstone #526704
+- [ ] python313Packages.capstone_4, python314Packages.capstone_4 #526704
+- [x] python313Packages.cart, python314Packages.cart #528847
+- [x] python313Packages.casa-formats-io, python314Packages.casa-formats-io #527334
+- [x] python313Packages.casttube, python314Packages.casttube #527333
+- [x] python313Packages.cbor, python314Packages.cbor #527332
