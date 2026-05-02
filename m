@@ -1,515 +1,322 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Moving `format` to `pyproject`
-Date: Sat, 02 May 2026 21:56:26 +0000
-Message-ID: <515974.c4364805093@nixpkgs.nixlore.dev>
+Date: Sat, 02 May 2026 21:56:42 +0000
+Message-ID: <515974.c4364805558@nixpkgs.nixlore.dev>
 In-Reply-To: <515974@nixpkgs.nixlore.dev>
 References: <515974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515974#issuecomment-4364805093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515974#issuecomment-4364805558
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260502215626.dbOEKFGYlcJpYXprFHp-YPDffahQOEvV0AickNiiwlM@z>
+Message-ID: <20260502215642.Fg2NQHAntB1MrXa1Q7HNt4imtn81cOVwEDE8j4iEUtA@z>
 
-- [x] python313Packages.pygments-style-github, python314Packages.pygments-style-github #548576
-- [x] python313Packages.pygnmi, python314Packages.pygnmi #548584
-- [x] python313Packages.pygpgme, python314Packages.pygpgme #548591
-- [x] python313Packages.pygrok, python314Packages.pygrok #548593
-- [x] python313Packages.pygtrie, python314Packages.pygtrie #548942
-- [x] python313Packages.pyhomepilot, python314Packages.pyhomepilot #548943
-- [x] python313Packages.pyi2cflash, python314Packages.pyi2cflash #548945
-- [x] python313Packages.pyialarm, python314Packages.pyialarm #548946
-- [x] python313Packages.pyimpfuzzy, python314Packages.pyimpfuzzy #548948
-- [x] python313Packages.pyinotify, python314Packages.pyinotify #548949
-- [x] python313Packages.pyinputevent, python314Packages.pyinputevent #548952
-- [x] python313Packages.pyinstaller-versionfile, python314Packages.pyinstaller-versionfile #548950
-- [x] python313Packages.pyintesishome, python314Packages.pyintesishome #515905
-- [x] python313Packages.pyjks, python314Packages.pyjks #550321
-- [x] python313Packages.pyjnius, python314Packages.pyjnius #550333
-- [x] python313Packages.pyjsparser, python314Packages.pyjsparser #551641
-- [x] python313Packages.pykerberos, python314Packages.pykerberos #551642
-- [ ] python313Packages.pykeyatome, python314Packages.pykeyatome
-- [ ] python313Packages.pykira, python314Packages.pykira
-- [ ] python313Packages.pykmtronic, python314Packages.pykmtronic
-- [ ] python313Packages.pykodi, python314Packages.pykodi
-- [ ] python313Packages.pykostalpiko, python314Packages.pykostalpiko
-- [ ] python313Packages.pykrakenapi, python314Packages.pykrakenapi
-- [ ] python313Packages.pykwalify, python314Packages.pykwalify
-- [x] python313Packages.pykwb, python314Packages.pykwb #536391
-- [x] python313Packages.pylacrosse, python314Packages.pylacrosse #539643
-- [x] python313Packages.pylama, python314Packages.pylama #541370
-- [x] python313Packages.pylatexenc, python314Packages.pylatexenc #557839
-- [x] python313Packages.pyld, python314Packages.pyld #426413
-- [ ] python313Packages.pyldavis, python314Packages.pyldavis
-- [ ] python313Packages.pylev, python314Packages.pylev
-- [ ] python313Packages.pylgnetcast, python314Packages.pylgnetcast
-- [ ] python313Packages.pylibacl, python314Packages.pylibacl
-- [ ] python313Packages.pylibconfig2, python314Packages.pylibconfig2
-- [ ] python313Packages.pylibdmtx, python314Packages.pylibdmtx
-- [ ] python313Packages.pylibmc, python314Packages.pylibmc
-- [x] python313Packages.pylint-celery, python314Packages.pylint-celery #554025
-- [ ] python313Packages.pylion, python314Packages.pylion
-- [ ] python313Packages.pylnk3, python314Packages.pylnk3
-- [ ] python313Packages.pylpsd, python314Packages.pylpsd
-- [x] python313Packages.pylru, python314Packages.pylru #534681
-- [ ] python313Packages.pyls-flake8, python314Packages.pyls-flake8
-- [ ] python313Packages.pyls-spyder, python314Packages.pyls-spyder
-- [ ] python313Packages.pylyrics, python314Packages.pylyrics
-- [ ] python313Packages.pymacaroons, python314Packages.pymacaroons
-- [ ] python313Packages.pymailgunner, python314Packages.pymailgunner
-- [ ] python313Packages.pymata-express, python314Packages.pymata-express
-- [ ] python313Packages.pymaven-patch, python314Packages.pymaven-patch
-- [ ] python313Packages.pymediaroom, python314Packages.pymediaroom
-- [ ] python313Packages.pymedio, python314Packages.pymedio
-- [ ] python313Packages.pymemoize, python314Packages.pymemoize
-- [ ] python313Packages.pyment, python314Packages.pyment
-- [ ] python313Packages.pymeta3, python314Packages.pymeta3
-- [ ] python313Packages.pymetno, python314Packages.pymetno
-- [ ] python313Packages.pymitv, python314Packages.pymitv
-- [ ] python313Packages.pymorphy2, python314Packages.pymorphy2
-- [ ] python313Packages.pymorphy3-dicts-ru, python314Packages.pymorphy3-dicts-ru
-- [ ] python313Packages.pymorphy3-dicts-uk, python314Packages.pymorphy3-dicts-uk
-- [x] python313Packages.pymvglive, python314Packages.pymvglive #530346
-- [ ] python313Packages.pymysqlsa, python314Packages.pymysqlsa
-- [ ] python313Packages.pynac, python314Packages.pynac
-- [ ] python313Packages.pync, python314Packages.pync
-- [ ] python313Packages.pynello, python314Packages.pynello
-- [ ] python313Packages.pynetgear, python314Packages.pynetgear
-- [ ] python313Packages.pynisher, python314Packages.pynisher
-- [ ] python313Packages.pynzb, python314Packages.pynzb
-- [ ] python313Packages.pyobihai, python314Packages.pyobihai
-- [ ] python313Packages.pyodbc, python314Packages.pyodbc
-- [ ] python313Packages.pyogg, python314Packages.pyogg
-- [ ] python313Packages.pyombi, python314Packages.pyombi
-- [x] python313Packages.pyotp, python314Packages.pyotp #531718
-- [ ] python313Packages.pyparser, python314Packages.pyparser
-- [ ] python313Packages.pyparted, python314Packages.pyparted
-- [ ] python313Packages.pypblib, python314Packages.pypblib
-- [ ] python313Packages.pypca, python314Packages.pypca
-- [ ] python313Packages.pypdf3, python314Packages.pypdf3
-- [ ] python313Packages.pypeg2, python314Packages.pypeg2
-- [ ] python313Packages.pypemicro, python314Packages.pypemicro
-- [ ] python313Packages.pyphotonfile, python314Packages.pyphotonfile
-- [ ] python313Packages.pypinyin, python314Packages.pypinyin
-- [ ] python313Packages.pyplaato, python314Packages.pyplaato
-- [ ] python313Packages.pyplatec, python314Packages.pyplatec
-- [ ] python313Packages.pyprind, python314Packages.pyprind
-- [ ] python313Packages.pyptlib, python314Packages.pyptlib
-- [ ] python313Packages.pypubsub, python314Packages.pypubsub
-- [ ] python313Packages.pyqrcode, python314Packages.pyqrcode
-- [ ] python313Packages.pyqt5-sip, python314Packages.pyqt5-sip
-- [ ] python313Packages.pyqt6-sip, python314Packages.pyqt6-sip
-- [ ] python313Packages.pyqvrpro, python314Packages.pyqvrpro
-- [ ] python313Packages.pyrabbit2, python314Packages.pyrabbit2
-- [ ] python313Packages.pyradios, python314Packages.pyradios
-- [ ] python313Packages.pyramid-beaker, python314Packages.pyramid-beaker
-- [ ] python313Packages.pyramid-chameleon, python314Packages.pyramid-chameleon
-- [ ] python313Packages.pyramid-exclog, python314Packages.pyramid-exclog
-- [x] python313Packages.pyramid-jinja2, python314Packages.pyramid-jinja2 #548396
-- [ ] python313Packages.pyramid-mako, python314Packages.pyramid-mako
-- [ ] python313Packages.pyre-extensions, python314Packages.pyre-extensions
-- [ ] python313Packages.pyrect, python314Packages.pyrect
-- [ ] python313Packages.pyric, python314Packages.pyric
-- [ ] python313Packages.pyro-api, python314Packages.pyro-api
-- [ ] python313Packages.pyro4, python314Packages.pyro4
-- [ ] python313Packages.pyrss2gen, python314Packages.pyrss2gen
-- [x] python313Packages.pyrtlsdr, python314Packages.pyrtlsdr #554025
-- [ ] python313Packages.pysabnzbd, python314Packages.pysabnzbd
-- [ ] python313Packages.pysaj, python314Packages.pysaj
-- [x] python313Packages.pysatochip, python314Packages.pysatochip #559720
-- [x] python313Packages.pysbd, python314Packages.pysbd #548640
-- [ ] python313Packages.pysc2, python314Packages.pysc2
-- [x] python313Packages.pyscf, python314Packages.pyscf #529581
-- [ ] python313Packages.pyschedule, python314Packages.pyschedule
-- [ ] python313Packages.pyscreenshot, python314Packages.pyscreenshot
-- [ ] python313Packages.pyscreeze, python314Packages.pyscreeze
-- [ ] python313Packages.pyscrypt, python314Packages.pyscrypt
-- [x] python313Packages.pyscss, python314Packages.pyscss #530446
-- [ ] python313Packages.pysdcp, python314Packages.pysdcp
-- [ ] python313Packages.pysensors, python314Packages.pysensors
-- [ ] python313Packages.pyserial, python314Packages.pyserial #523005
-- [ ] python313Packages.pyserial-asyncio, python314Packages.pyserial-asyncio
-- [ ] python313Packages.pysftp, python314Packages.pysftp
-- [ ] python313Packages.pysigset, python314Packages.pysigset
-- [x] python313Packages.pysimplesoap, python314Packages.pysimplesoap #543346
-- [ ] python313Packages.pysingleton, python314Packages.pysingleton #543344
-- [x] python313Packages.pyskyqhub, python314Packages.pyskyqhub #543341
-- [x] python313Packages.pyskyqremote, python314Packages.pyskyqremote #543339
-- [x] python313Packages.pysmappee, python314Packages.pysmappee #543337
-- [ ] python313Packages.pysmbc, python314Packages.pysmbc
-- [ ] python313Packages.pysmf, python314Packages.pysmf
-- [x] python313Packages.pysmt, python314Packages.pysmt #591888
-- [ ] python313Packages.pysocks, python314Packages.pysocks #523010
-- [ ] python313Packages.pysol-cards, python314Packages.pysol-cards #523004
-- [ ] python313Packages.pysolr, python314Packages.pysolr
-- [ ] python313Packages.pysoma, python314Packages.pysoma
-- [ ] python313Packages.pysonos, python314Packages.pysonos
-- [ ] python313Packages.pyspf, python314Packages.pyspf
-- [ ] python313Packages.pyspice, python314Packages.pyspice
-- [ ] python313Packages.pyspinel, python314Packages.pyspinel
-- [x] python313Packages.pysptk, python314Packages.pysptk #532986
-- [ ] python313Packages.pysqlitecipher, python314Packages.pysqlitecipher
-- [x] python313Packages.pystemmer, python314Packages.pystemmer #528957
-- [ ] python313Packages.pysvg-py3, python314Packages.pysvg-py3
-- [ ] python313Packages.pytabix, python314Packages.pytabix
-- [ ] python313Packages.pytankerkoenig, python314Packages.pytankerkoenig
-- [ ] python313Packages.pytap2, python314Packages.pytap2
-- [ ] python313Packages.pyte, python314Packages.pyte
-- [ ] python313Packages.pytest-annotate, python314Packages.pytest-annotate
-- [ ] python313Packages.pytest-arraydiff, python314Packages.pytest-arraydiff
-- [ ] python313Packages.pytest-black, python314Packages.pytest-black
-- [ ] python313Packages.pytest-cache, python313Packages.pytestcache, python314Packages.pytest-cache, python314Packages.pytestcache
-- [ ] python313Packages.pytest-catchlog, python314Packages.pytest-catchlog
-- [ ] python313Packages.pytest-click, python314Packages.pytest-click
-- [ ] python313Packages.pytest-console-scripts, python314Packages.pytest-console-scripts
-- [ ] python313Packages.pytest-dotenv, python314Packages.pytest-dotenv
-- [ ] python313Packages.pytest-emoji, python314Packages.pytest-emoji
-- [ ] python313Packages.pytest-error-for-skips, python314Packages.pytest-error-for-skips
-- [ ] python313Packages.pytest-expect, python314Packages.pytest-expect
-- [ ] python313Packages.pytest-filter-subpackage, python314Packages.pytest-filter-subpackage
-- [ ] python313Packages.pytest-flakes, python314Packages.pytest-flakes
-- [ ] python313Packages.pytest-freezegun, python314Packages.pytest-freezegun
-- [ ] python313Packages.pytest-grpc, python314Packages.pytest-grpc
-- [ ] python313Packages.pytest-helpers-namespace, python314Packages.pytest-helpers-namespace
-- [ ] python313Packages.pytest-image-diff, python314Packages.pytest-image-diff
-- [ ] python313Packages.pytest-instafail, python314Packages.pytest-instafail
-- [x] python313Packages.pytest-logdog, python314Packages.pytest-logdog #521373
-- [ ] python313Packages.pytest-parallel, python314Packages.pytest-parallel
-- [ ] python313Packages.pytest-plt, python314Packages.pytest-plt
-- [ ] python313Packages.pytest-pudb, python314Packages.pytest-pudb
-- [ ] python313Packages.pytest-pytestrail, python314Packages.pytest-pytestrail
-- [ ] python313Packages.pytest-quickcheck, python314Packages.pytest-quickcheck
-- [ ] python313Packages.pytest-raises, python314Packages.pytest-raises
-- [ ] python313Packages.pytest-relaxed, python314Packages.pytest-relaxed
-- [x] python313Packages.pytest-remotedata, python314Packages.pytest-remotedata #554025
-- [ ] python313Packages.pytest-snapshot, python314Packages.pytest-snapshot
-- [ ] python313Packages.pytest-subtesthack, python314Packages.pytest-subtesthack
-- [ ] python313Packages.pytest-tornado, python314Packages.pytest-tornado
-- [ ] python313Packages.pytest-tornasync, python314Packages.pytest-tornasync
-- [ ] python313Packages.pytest-vcr, python314Packages.pytest-vcr
-- [ ] python313Packages.pytest-warnings, python314Packages.pytest-warnings
-- [ ] python313Packages.pytest-watch, python314Packages.pytest-watch
-- [ ] python313Packages.pytest-xprocess, python314Packages.pytest-xprocess
-- [ ] python313Packages.python-axolotl, python314Packages.python-axolotl
-- [ ] python313Packages.python-baseconv, python314Packages.python-baseconv
-- [ ] python313Packages.python-bitcoinlib, python314Packages.python-bitcoinlib
-- [ ] python313Packages.python-crfsuite, python314Packages.python-crfsuite
-- [ ] python313Packages.python-csxcad, python314Packages.python-csxcad
-- [ ] python313Packages.python-ctags3, python314Packages.python-ctags3
-- [x] python313Packages.python-decouple, python314Packages.python-decouple #533001
-- [ ] python313Packages.python-doi, python314Packages.python-doi
-- [ ] python313Packages.python-editor, python314Packages.python-editor
-- [ ] python313Packages.python-ev3dev2, python314Packages.python-ev3dev2
-- [ ] python313Packages.python-family-hub-local, python314Packages.python-family-hub-local
-- [x] python313Packages.python-frontmatter, python314Packages.python-frontmatter #544649
-- [ ] python313Packages.python-gammu, python314Packages.python-gammu
-- [ ] python313Packages.python-google-nest, python314Packages.python-google-nest
-- [ ] python313Packages.python-http-client, python314Packages.python-http-client
-- [ ] python313Packages.python-i18n, python314Packages.python-i18n
-- [ ] python313Packages.python-jenkins, python314Packages.python-jenkins
-- [ ] python313Packages.python-juicenet, python314Packages.python-juicenet
-- [ ] python313Packages.python-ldap-test, python314Packages.python-ldap-test
-- [ ] python313Packages.python-libnmap, python314Packages.python-libnmap
-- [ ] python313Packages.python-logstash, python314Packages.python-logstash
-- [ ] python313Packages.python-louvain, python314Packages.python-louvain
-- [x] python313Packages.python-magic, python314Packages.python-magic #523014
-- [ ] python313Packages.python-mnist, python314Packages.python-mnist
-- [x] python313Packages.python-mpv-jsonipc, python314Packages.python-mpv-jsonipc #537200
-- [ ] python313Packages.python-nest, python314Packages.python-nest
-- [ ] python313Packages.python-nmap, python314Packages.python-nmap
-- [ ] python313Packages.python-oauth2, python314Packages.python-oauth2
-- [ ] python313Packages.python-openems, python314Packages.python-openems
-- [x] python313Packages.python-openzwave, python314Packages.python-openzwave #519942
-- [ ] python313Packages.python-packer, python314Packages.python-packer
-- [ ] python313Packages.python-periphery, python314Packages.python-periphery
-- [ ] python313Packages.python-pidfile, python314Packages.python-pidfile
-- [ ] python313Packages.python-pipedrive, python314Packages.python-pipedrive
-- [ ] python313Packages.python-prctl, python314Packages.python-prctl
-- [ ] python313Packages.python-status, python314Packages.python-status
-- [ ] python313Packages.python-string-utils, python314Packages.python-string-utils
-- [ ] python313Packages.python-u2flib-host, python314Packages.python-u2flib-host
-- [ ] python313Packages.python-uinput, python314Packages.python-uinput
-- [x] python313Packages.python-velbus, python314Packages.python-velbus #553966
-- [ ] python313Packages.python-vipaccess, python314Packages.python-vipaccess
-- [ ] python313Packages.python-wink, python314Packages.python-wink
-- [ ] python313Packages.python-xmp-toolkit, python314Packages.python-xmp-toolkit
-- [x] python313Packages.python-yate, python314Packages.python-yate #557052
-- [ ] python313Packages.python3-openid, python314Packages.python3-openid
-- [ ] python313Packages.pythondialog, python314Packages.pythondialog
-- [ ] python313Packages.pythonegardia, python314Packages.pythonegardia
-- [ ] python313Packages.pytimeparse2, python314Packages.pytimeparse2
-- [ ] python313Packages.pytm, python314Packages.pytm
-- [ ] python313Packages.pytomlpp, python314Packages.pytomlpp
-- [ ] python313Packages.pytomorrowio, python314Packages.pytomorrowio
-- [ ] python313Packages.pytransportnsw, python314Packages.pytransportnsw
-- [ ] python313Packages.pyttsx3, python314Packages.pyttsx3
-- [ ] python313Packages.pytube, python314Packages.pytube
-- [ ] python313Packages.pytun, python314Packages.pytun
-- [x] python313Packages.pytweening, python314Packages.pytweening #550548
-- [ ] python313Packages.pyu2f, python314Packages.pyu2f
-- [ ] python313Packages.pyuca, python314Packages.pyuca
-- [x] python313Packages.pyudev, python314Packages.pyudev #523007 
-- [ ] python313Packages.pyunifi, python314Packages.pyunifi
-- [x] python313Packages.pyupdate, python314Packages.pyupdate #530716
-- [ ] python313Packages.pyusb, python314Packages.pyusb
-- [ ] python313Packages.pyuseragents, python314Packages.pyuseragents
-- [x] python313Packages.pyvcd, python314Packages.pyvcd #554025
-- [ ] python313Packages.pyversasense, python314Packages.pyversasense
-- [ ] python313Packages.pyvolumio, python314Packages.pyvolumio
-- [ ] python313Packages.pywatchman, python314Packages.pywatchman
-- [x] python313Packages.pywayland, python314Packages.pywayland #566468
-- [ ] python313Packages.pywilight, python314Packages.pywilight
-- [x] python313Packages.pywizlight, python314Packages.pywizlight #538965
-- [x] python313Packages.pyworld, python314Packages.pyworld #562872
-- [ ] python313Packages.pyws66i, python314Packages.pyws66i
-- [ ] python313Packages.pyx, python314Packages.pyx
-- [x] python313Packages.pyxattr, python314Packages.pyxattr #523003
-- [x] python313Packages.pyxbe, python314Packages.pyxbe #531365
-- [ ] python313Packages.pyxdg, python314Packages.pyxdg #529901
-- [ ] python313Packages.pyxeoma, python314Packages.pyxeoma
-- [ ] python313Packages.pyxiaomigateway, python314Packages.pyxiaomigateway
-- [ ] python313Packages.pyxl3, python314Packages.pyxl3
-- [ ] python313Packages.pyxlsb, python314Packages.pyxlsb
-- [ ] python313Packages.qdarkstyle, python314Packages.qdarkstyle
-- [ ] python313Packages.qiling, python314Packages.qiling
-- [ ] python313Packages.qimage2ndarray, python314Packages.qimage2ndarray
-- [ ] python313Packages.qreactor, python314Packages.qreactor
-- [ ] python313Packages.qt5reactor, python314Packages.qt5reactor
-- [ ] python313Packages.qtawesome, python314Packages.qtawesome
-- [ ] python313Packages.qtpy, python314Packages.qtpy
-- [ ] python313Packages.quandl, python314Packages.quandl
-- [ ] python313Packages.quantile-python, python314Packages.quantile-python
-- [ ] python313Packages.quantum-gateway, python314Packages.quantum-gateway
-- [x] python313Packages.qudida, python314Packages.qudida #564353
-- [ ] python313Packages.r2pipe, python314Packages.r2pipe
-- [ ] python313Packages.radiotherm, python314Packages.radiotherm
-- [ ] python313Packages.radish-bdd, python314Packages.radish-bdd
-- [x] python313Packages.railroad-diagrams, python314Packages.railroad-diagrams #530311
-- [ ] python313Packages.rainbowstream, python314Packages.rainbowstream, rainbowstream
-- [ ] python313Packages.raincloudy, python314Packages.raincloudy
-- [ ] python313Packages.ramlfications, python314Packages.ramlfications
-- [ ] python313Packages.random2, python314Packages.random2 #523000 
-- [ ] python313Packages.randomfiletree, python314Packages.randomfiletree
-- [ ] python313Packages.rank-bm25, python314Packages.rank-bm25
-- [ ] python313Packages.rapidfuzz-capi, python314Packages.rapidfuzz-capi
-- [ ] python313Packages.ratelim, python314Packages.ratelim
-- [ ] python313Packages.ratelimit, python314Packages.ratelimit
-- [ ] python313Packages.raven, python314Packages.raven
-- [ ] python313Packages.rawkit, python314Packages.rawkit
-- [ ] python313Packages.ray, python314Packages.ray
-- [ ] python313Packages.razdel, python314Packages.razdel
-- [ ] python313Packages.rcssmin, python314Packages.rcssmin
-- [ ] python313Packages.readlike, python314Packages.readlike
-- [ ] python313Packages.readme, python314Packages.readme
-- [ ] python313Packages.recommonmark, python314Packages.recommonmark
-- [ ] python313Packages.reflink, python314Packages.reflink
-- [ ] python313Packages.regional, python314Packages.regional
-- [ ] python313Packages.reikna, python314Packages.reikna
-- [x] python313Packages.relatorio, python314Packages.relatorio #554025
-- [ ] python313Packages.releases, python314Packages.releases
-- [ ] python313Packages.remctl, python314Packages.remctl
-- [ ] python313Packages.remote-pdb, python314Packages.remote-pdb
-- [ ] python313Packages.reparser, python314Packages.reparser
-- [ ] python313Packages.repath, python314Packages.repath
-- [ ] python313Packages.reprshed, python314Packages.reprshed
-- [x] python313Packages.requests-credssp, python314Packages.requests-credssp #535212
-- [x] python313Packages.requests-download, python314Packages.requests-download #537710
-- [ ] python313Packages.requests-hawk, python314Packages.requests-hawk
-- [x] python313Packages.requests-http-signature, python314Packages.requests-http-signature #578443
-- [ ] python313Packages.requests-kerberos, python314Packages.requests-kerberos
-- [ ] python313Packages.requests-oauthlib, python314Packages.requests-oauthlib
-- [ ] python313Packages.requests-pkcs12, python314Packages.requests-pkcs12
-- [x] python313Packages.requests-toolbelt, python314Packages.requests-toolbelt #529061
-- [ ] python313Packages.requests-wsgi-adapter, python314Packages.requests-wsgi-adapter
-- [ ] python313Packages.requestsexceptions, python314Packages.requestsexceptions
-- [ ] python313Packages.reretry, python314Packages.reretry
-- [ ] python313Packages.resize-right, python314Packages.resize-right
-- [ ] python313Packages.retry, python314Packages.retry
-- [ ] python313Packages.retry-decorator, python314Packages.retry-decorator
-- [x] python313Packages.retryhttp, python314Packages.retryhttp #515980
-- [ ] python313Packages.rfc3339, python314Packages.rfc3339
-- [ ] python313Packages.rfc3339-validator, python314Packages.rfc3339-validator
-- [ ] python313Packages.rfc3986, python314Packages.rfc3986
-- [ ] python313Packages.rfc3986-validator, python314Packages.rfc3986-validator
-- [ ] python313Packages.rfc3987, python314Packages.rfc3987
-- [ ] python313Packages.rfc6555, python314Packages.rfc6555
-- [ ] python313Packages.rfc7464, python314Packages.rfc7464
-- [x] python313Packages.rfcat, python314Packages.rfcat #553256
-- [ ] python313Packages.ripe-atlas-sagan, python314Packages.ripe-atlas-sagan
-- [ ] python313Packages.riprova, python314Packages.riprova
-- [ ] python313Packages.riscof, python314Packages.riscof
-- [ ] python313Packages.riscv-isac, python314Packages.riscv-isac
-- [ ] python313Packages.ritassist, python314Packages.ritassist
-- [ ] python313Packages.rjpl, python314Packages.rjpl
-- [ ] python313Packages.rjsmin, python314Packages.rjsmin
-- [ ] python313Packages.rnc2rng, python314Packages.rnc2rng
-- [ ] python313Packages.robot-detection, python314Packages.robot-detection
-- [ ] python313Packages.robotframework-requests, python314Packages.robotframework-requests
-- [ ] python313Packages.robotframework-selenium2library, python314Packages.robotframework-selenium2library
-- [ ] python313Packages.robotframework-sshlibrary, python314Packages.robotframework-sshlibrary
-- [ ] python313Packages.robotsuite, python314Packages.robotsuite
-- [ ] python313Packages.rocket-errbot, python314Packages.rocket-errbot
-- [ ] python313Packages.roku, python314Packages.roku
-- [ ] python313Packages.routes, python314Packages.routes
-- [ ] python313Packages.rpi-gpio, python314Packages.rpi-gpio
-- [ ] python313Packages.rplcd, python314Packages.rplcd
-- [ ] python313Packages.rply, python314Packages.rply
-- [x] python313Packages.rpmfile, python314Packages.rpmfile #554025
-- [ ] python313Packages.rpmfluff, python314Packages.rpmfluff
-- [ ] python313Packages.rst2ansi, python314Packages.rst2ansi
-- [ ] python313Packages.rtmidi-python, python314Packages.rtmidi-python
-- [ ] python313Packages.rtp, python314Packages.rtp
-- [ ] python313Packages.ruamel-base, python314Packages.ruamel-base
-- [ ] python313Packages.s2clientprotocol, python314Packages.s2clientprotocol
-- [ ] python313Packages.sabyenc3, python314Packages.sabyenc3
-- [ ] python313Packages.sacn, python314Packages.sacn
-- [ ] python313Packages.safeio, python314Packages.safeio
-- [ ] python313Packages.samsungctl, python314Packages.samsungctl
-- [ ] python313Packages.sane, python314Packages.sane
-- [ ] python313Packages.sanic-routing, python314Packages.sanic-routing
-- [ ] python313Packages.sansio-multipart, python314Packages.sansio-multipart
-- [ ] python313Packages.sarge, python314Packages.sarge
-- [ ] python313Packages.sarif-om, python314Packages.sarif-om
-- [ ] python313Packages.saxonche, python314Packages.saxonche
-- [ ] python313Packages.scapy, python314Packages.scapy
-- [ ] python313Packages.schedule, python314Packages.schedule
-- [ ] python313Packages.schema, python314Packages.schema
-- [ ] python313Packages.schiene, python314Packages.schiene
-- [ ] python313Packages.scikit-learn-extra, python314Packages.scikit-learn-extra
-- [ ] python313Packages.scikit-tda, python314Packages.scikit-tda
-- [ ] python313Packages.scour, python314Packages.scour, scour
-- [ ] python313Packages.scp, python314Packages.scp #527468
-- [x] python313Packages.screed, python314Packages.screed #554025
-- [x] python313Packages.scripttest, python314Packages.scripttest #554025
-- [ ] python313Packages.sdbus-networkmanager, python314Packages.sdbus-networkmanager
-- [ ] python313Packages.sdnotify, python314Packages.sdnotify
-- [ ] python313Packages.seatconnect, python314Packages.seatconnect
-- [ ] python313Packages.seccomp, python314Packages.seccomp
-- [ ] python313Packages.secp256k1, python314Packages.secp256k1
-- [ ] python313Packages.semantic-version, python314Packages.semantic-version
-- [x] python313Packages.semgrep, python314Packages.semgrep, semgrep #548258
-- [ ] python313Packages.senf, python314Packages.senf
-- [ ] python313Packages.sentence-splitter, python314Packages.sentence-splitter
-- [ ] python313Packages.sentencepiece, python314Packages.sentencepiece
-- [ ] python313Packages.sentinel, python314Packages.sentinel
-- [ ] python313Packages.sepaxml, python314Packages.sepaxml
-- [ ] python313Packages.seqeval, python314Packages.seqeval
-- [ ] python313Packages.serialio, python314Packages.serialio
-- [x] python313Packages.serializable, python314Packages.serializable #588448
-- [ ] python313Packages.serpy, python314Packages.serpy
-- [ ] python313Packages.servefile, python314Packages.servefile
-- [ ] python313Packages.serverfiles, python314Packages.serverfiles
-- [ ] python313Packages.serverlessrepo, python314Packages.serverlessrepo
-- [ ] python313Packages.setuptools-declarative-requirements, python314Packages.setuptools-declarative-requirements
-- [x] python313Packages.setuptools-lint, python314Packages.setuptools-lint #537875
-- [ ] python313Packages.setuptools-odoo, python314Packages.setuptools-odoo
-- [x] python313Packages.sgmllib3k, python314Packages.sgmllib3k #537849
-- [ ] python313Packages.sgp4, python314Packages.sgp4
-- [x] python313Packages.sharedmem, python314Packages.sharedmem #537709
-- [x] python313Packages.shellescape, python314Packages.shellescape #537708
-- [x] python313Packages.shodan, python314Packages.shodan #537848
-- [x] python313Packages.should-dsl, python314Packages.should-dsl #537707
-- [x] python313Packages.showit, python314Packages.showit #537706
-- [x] python313Packages.shutilwhich, python314Packages.shutilwhich #537703
-- [x] python313Packages.signalslot, python314Packages.signalslot #540238
-- [x] python313Packages.signedjson, python314Packages.signedjson #540239
-- [x] python313Packages.simanneal, python314Packages.simanneal #540240
-- [x] python313Packages.simber, python314Packages.simber #540250
-- [x] python313Packages.simple-dftd3, python314Packages.simple-dftd3 #517332
-- [x] python313Packages.simple-di, python314Packages.simple-di #540251
-- [ ] python313Packages.simple-rest-client, python314Packages.simple-rest-client
-- [ ] python313Packages.simple-rlp, python314Packages.simple-rlp
-- [ ] python313Packages.simple-websocket-server, python314Packages.simple-websocket-server
-- [ ] python313Packages.simpleaudio, python314Packages.simpleaudio
-- [ ] python313Packages.simplebayes, python314Packages.simplebayes
-- [ ] python313Packages.simplefix, python314Packages.simplefix
-- [ ] python313Packages.simplegeneric, python314Packages.simplegeneric
-- [ ] python313Packages.simplehound, python314Packages.simplehound
-- [ ] python313Packages.simplejson, python314Packages.simplejson
-- [ ] python313Packages.simplekml, python314Packages.simplekml
-- [ ] python313Packages.simplenote, python314Packages.simplenote
-- [ ] python313Packages.siobrultech-protocols, python314Packages.siobrultech-protocols
-- [ ] python313Packages.siuba, python314Packages.siuba
-- [ ] python313Packages.skidl, python314Packages.skidl
-- [ ] python313Packages.sklearn-deap, python314Packages.sklearn-deap
-- [ ] python313Packages.skytemple-eventserver, python314Packages.skytemple-eventserver
-- [ ] python313Packages.skytemple-icons, python314Packages.skytemple-icons
-- [ ] python313Packages.sleepyq, python314Packages.sleepyq
-- [ ] python313Packages.slicedimage, python314Packages.slicedimage
-- [ ] python313Packages.slicerator, python314Packages.slicerator
-- [ ] python313Packages.slovnet, python314Packages.slovnet
-- [ ] python313Packages.slugid, python314Packages.slugid
-- [ ] python313Packages.smbus-cffi, python314Packages.smbus-cffi
-- [ ] python313Packages.smdebug-rulesconfig, python314Packages.smdebug-rulesconfig
-- [ ] python313Packages.smhi-pkg, python314Packages.smhi-pkg
-- [ ] python313Packages.smpplib, python314Packages.smpplib
-- [ ] python313Packages.snapshottest, python314Packages.snapshottest
-- [ ] python313Packages.snorkel, python314Packages.snorkel
-- [x] python313Packages.snowballstemmer, python314Packages.snowballstemmer #528957
-- [x] python313Packages.snuggs, python314Packages.snuggs #538797
-- [x] python313Packages.socialscan, python314Packages.socialscan, socialscan #538796
-- [ ] python313Packages.socketio-client, python314Packages.socketio-client
-- [ ] python313Packages.sockio, python314Packages.sockio
-- [ ] python313Packages.sockjs-tornado, python314Packages.sockjs-tornado
-- [ ] python313Packages.socksipy-branch, python314Packages.socksipy-branch
-- [ ] python313Packages.somfy-mylink-synergy, python314Packages.somfy-mylink-synergy
-- [ ] python313Packages.sortedcollections, python314Packages.sortedcollections
-- [ ] python313Packages.sortedcontainers, python314Packages.sortedcontainers
-- [ ] python313Packages.spacy-alignments, python314Packages.spacy-alignments
-- [ ] python313Packages.spacy-legacy, python314Packages.spacy-legacy
-- [ ] python313Packages.spacy-lookups-data, python314Packages.spacy-lookups-data
-- [ ] python313Packages.spark-parser, python314Packages.spark-parser
-- [ ] python313Packages.sparqlwrapper, python314Packages.sparqlwrapper
-- [ ] python313Packages.speak2mary, python314Packages.speak2mary
-- [ ] python313Packages.speaklater, python314Packages.speaklater
-- [ ] python313Packages.speaklater3, python314Packages.speaklater3
-- [ ] python313Packages.speedtest-cli, python314Packages.speedtest-cli, speedtest-cli
-- [ ] python313Packages.speg, python314Packages.speg
-- [ ] python313Packages.sphfile, python314Packages.sphfile
-- [ ] python313Packages.sphinx-basic-ng, python314Packages.sphinx-basic-ng
-- [ ] python313Packages.sphinx-better-theme, python314Packages.sphinx-better-theme
-- [ ] python313Packages.sphinx-book-theme, python314Packages.sphinx-book-theme
-- [ ] python313Packages.sphinx-copybutton, python314Packages.sphinx-copybutton
-- [ ] python313Packages.sphinx-fortran, python314Packages.sphinx-fortran
-- [ ] python313Packages.sphinx-jinja, python314Packages.sphinx-jinja
-- [ ] python313Packages.sphinx-markdown-tables, python314Packages.sphinx-markdown-tables
-- [ ] python313Packages.sphinx-serve, python314Packages.sphinx-serve, sphinx-serve
-- [ ] python313Packages.sphinx-testing, python314Packages.sphinx-testing
-- [x] python313Packages.sphinxcontrib-actdiag, python314Packages.sphinxcontrib-actdiag #557994
-- [x] python313Packages.sphinxcontrib-asyncio, python314Packages.sphinxcontrib-asyncio #557994
-- [x] python313Packages.sphinxcontrib-bayesnet, python314Packages.sphinxcontrib-bayesnet #557994
-- [x] python313Packages.sphinxcontrib-blockdiag, python314Packages.sphinxcontrib-blockdiag #557994
-- [x] python313Packages.sphinxcontrib-excel-table, python314Packages.sphinxcontrib-excel-table #557994
-- [x] python313Packages.sphinxcontrib-httpdomain, python314Packages.sphinxcontrib-httpdomain #557994
-- [x] python313Packages.sphinxcontrib-jsmath, python314Packages.sphinxcontrib-jsmath #557994
-- [x] python313Packages.sphinxcontrib-log-cabinet, python314Packages.sphinxcontrib-log-cabinet #557994
-- [x] python313Packages.sphinxcontrib-mscgen, python314Packages.sphinxcontrib-mscgen #557994
-- [x] python313Packages.sphinxcontrib-nwdiag, python314Packages.sphinxcontrib-nwdiag #557994
-- [x] python313Packages.sphinxcontrib-openapi, python314Packages.sphinxcontrib-openapi #557994
-- [x] python313Packages.sphinxcontrib-seqdiag, python314Packages.sphinxcontrib-seqdiag #557994
-- [x] python313Packages.sphinxcontrib-tikz, python314Packages.sphinxcontrib-tikz #557994
-- [x] python313Packages.spinners, python314Packages.spinners #549190
-- [x] python313Packages.spotipy, python314Packages.spotipy #549195
-- [ ] python313Packages.spur, python314Packages.spur
-- [x] python313Packages.sqlalchemy-citext, python314Packages.sqlalchemy-citext #558078
-- [x] python313Packages.sqlalchemy-jsonfield, python314Packages.sqlalchemy-jsonfield #557970
-- [x] python313Packages.sqlite-fts4, python314Packages.sqlite-fts4 #560852
-- [x] python313Packages.squarify, python314Packages.squarify #549192
-- [x] python313Packages.sre-yield, python314Packages.sre-yield #549193
-- [x] python313Packages.srp, python314Packages.srp #557987
-- [x] python313Packages.srptools, python314Packages.srptools #549898
-- [x] python313Packages.srt, python314Packages.srt #549910
-- [x] python313Packages.srvlookup, python314Packages.srvlookup #557989
-- [x] python313Packages.ssdeep, python314Packages.ssdeep #530432
-- [x] python313Packages.sseclient, python314Packages.sseclient #558016
-- [ ] python313Packages.ssh2-python, python314Packages.ssh2-python
-- [x] python313Packages.sslib, python314Packages.sslib #549912
-- [x] python313Packages.stashy, python314Packages.stashy #549913
-- [x] python313Packages.static3, python314Packages.static3 #560853
-- [x] python313Packages.staticmap, python314Packages.staticmap #552320
-- [x] python313Packages.statistics, python314Packages.statistics #557971
-- [x] python313Packages.stdiomask, python314Packages.stdiomask #557985
-- [x] python313Packages.steamodd, python314Packages.steamodd #557988
-- [x] python313Packages.stemming, python314Packages.stemming #556235
+- [x] python313Packages.stookalert, python314Packages.stookalert #549294
+- [x] python313Packages.stopit, python314Packages.stopit #541858
+- [x] python313Packages.strategies, python314Packages.strategies #549295
+- [x] python313Packages.stravaweblib, python314Packages.stravaweblib #530403
+- [x] python313Packages.streamcontroller-plugin-tools, python314Packages.streamcontroller-plugin-tools #558077
+- [x] python313Packages.streamdeck, python314Packages.streamdeck #549217
+- [x] python313Packages.streamlabswater, python314Packages.streamlabswater #557986
+- [ ] python313Packages.strict-rfc3339, python314Pstringcaseackages.strict-rfc3339 #549300
+- [x] python313Packages.strictyaml, python314Packages.strictyaml #557976
+- [x] python313Packages.stringbrewer, python314Packages.stringbrewer #557997
+- [x] python313Packages.stringcase, python314Packages.stringcase #558039
+- [x] python313Packages.stubserver, python314Packages.stubserver #558038
+- [ ] python313Packages.stups-fullstop, python314Packages.stups-fullstop
+- [x] python313Packages.subzerod, python314Packages.subzerod, subzerod #558028
+- [ ] python313Packages.sudachipy, python314Packages.sudachipy
+- [x] python313Packages.sumtypes, python314Packages.sumtypes #557974
+- [x] python313Packages.surt, python314Packages.surt #557975
+- [x] python313Packages.sv-ttk, python314Packages.sv-ttk #558005
+- [x] python313Packages.svcs, python314Packages.svcs #515980
+- [x] python313Packages.svglib, python314Packages.svglib #554025
+- [ ] python313Packages.svgwrite, python314Packages.svgwrite
+- [x] python313Packages.sympy, python314Packages.sympy #522319
+- [ ] python313Packages.syncer, python314Packages.syncer
+- [x] python313Packages.syslog-rfc5424-formatter, python314Packages.syslog-rfc5424-formatter #530747
+- [ ] python313Packages.sysv-ipc, python314Packages.sysv-ipc
+- [x] python313Packages.tabview, python314Packages.tabview, tabview #550004
+- [x] python313Packages.tadasets, python314Packages.tadasets #550005
+- [x] python313Packages.tago, python314Packages.tago #550007
+- [x] python313Packages.tahoma-api, python314Packages.tahoma-api #550009
+- [ ] python313Packages.tailer, python314Packages.tailer
+- [ ] python313Packages.takethetime, python314Packages.takethetime
+- [ ] python313Packages.tasklib, python314Packages.tasklib
+- [x] python313Packages.telegraph, python314Packages.telegraph #539630
+- [ ] python313Packages.telepath, python314Packages.telepath
+- [ ] python313Packages.telethon-session-sqlalchemy, python314Packages.telethon-session-sqlalchemy
+- [x] python313Packages.temescal, python314Packages.temescal #545165
+- [x] python313Packages.temperusb, python314Packages.temperusb  #547772
+- [ ] python313Packages.tensorboard, python314Packages.tensorboard
+- [ ] python313Packages.tensorboard-data-server, python314Packages.tensorboard-data-server
+- [ ] python313Packages.tensorboard-plugin-profile, python314Packages.tensorboard-plugin-profile
+- [ ] python313Packages.tensorboard-plugin-wit, python314Packages.tensorboard-plugin-wit
+- [ ] python313Packages.tensorflow, python313Packages.tensorflow-bin, python313Packages.tensorflowWithCuda, python313Packages.tensorflowWithoutCuda, python314Packages.tensorflow, python314Packages.tensorflow-bin, python314Packages.tensorflowWithCuda, python314Packages.tensorflowWithoutCuda
+- [ ] python313Packages.tensorflow-build, python314Packages.tensorflow-build
+- [ ] python313Packages.tensorflow-estimator-bin, python314Packages.tensorflow-estimator-bin
+- [ ] python313Packages.tensorflow-probability, python314Packages.tensorflow-probability
+- [ ] python313Packages.tensorrt, python314Packages.tensorrt
+- [ ] python313Packages.tensorstore, python314Packages.tensorstore
+- [ ] python313Packages.terminaltables, python314Packages.terminaltables
+- [x] python313Packages.termstyle, python314Packages.termstyle #545166
+- [x] python313Packages.tern, python314Packages.tern #545168
+- [ ] python313Packages.test-tube, python314Packages.test-tube
+- [x] python313Packages.testrepository, python314Packages.testrepository #549096
+- [ ] python313Packages.text-unidecode, python314Packages.text-unidecode #547773
+- [x] python313Packages.textdistance, python314Packages.textdistance #545169
+- [x] python313Packages.textparser, python314Packages.textparser #557951
+- [x] python313Packages.texttable, python314Packages.texttable #547775
+- [x] python313Packages.textwrap3, python314Packages.textwrap3 #545170
+- [ ] python313Packages.tflearn, python314Packages.tflearn
+- [x] python313Packages.thorlabspm100, python314Packages.thorlabspm100 https://github.com/NixOS/nixpkgs/pull/552803
+- [ ] python313Packages.threadloop, python314Packages.threadloop
+- [x] python313Packages.three-merge, python314Packages.three-merge #547776
+- [ ] python313Packages.tidylib, python314Packages.tidylib
+- [x] python313Packages.tika, python314Packages.tika #560555
+- [x] python313Packages.timeago, python314Packages.timeago #558018
+- [x] python313Packages.timelib, python314Packages.timelib #560553
+- [ ] python313Packages.timeout-decorator, python314Packages.timeout-decorator
+- [x] python313Packages.timy, python314Packages.timy #552318
+- [ ] python313Packages.tinycss, python314Packages.tinycss
+- [ ] python313Packages.tinyobjloader-py, python314Packages.tinyobjloader-py
+- [x] python313Packages.tinyrecord, python314Packages.tinyrecord #547778
+- [x] python313Packages.tlv8, python314Packages.tlv8 #558035
+- [x] python313Packages.tmb, python314Packages.tmb #549188
+- [ ] python313Packages.todoist, python314Packages.todoist
+- [ ] python313Packages.toml, python314Packages.toml #523009
+- [ ] python313Packages.torch-bin, python314Packages.torch-bin
+- [ ] python313Packages.torchaudio-bin, python314Packages.torchaudio-bin
+- [x] python313Packages.torchdiffeq, python314Packages.torchdiffeq #557992
+- [x] python313Packages.torchinfo, python314Packages.torchinfo #560552
+- [x] python313Packages.torchlibrosa, python314Packages.torchlibrosa #558033
+- [ ] python313Packages.torchvision-bin, python314Packages.torchvision-bin
+- [x] python313Packages.torpy, python314Packages.torpy #547779
+- [x] python313Packages.torrequest, python314Packages.torrequest #558011
+- [ ] python313Packages.tpm2-pytss, python314Packages.tpm2-pytss
+- [ ] python313Packages.traceback2, python314Packages.traceback2
+- [x] python313Packages.trackpy, python314Packages.trackpy #528778
+- [x] python313Packages.trampoline, python314Packages.trampoline #547798
+- [x] python313Packages.translatepy, python314Packages.translatepy, translatepy #549189
+- [x] python313Packages.translationstring, python314Packages.translationstring #558014
+- [x] python313Packages.translitcodec, python314Packages.translitcodec #549537
+- [x] python313Packages.trectools, python314Packages.trectools #558006
+- [x] python313Packages.treelog, python314Packages.treelog #528784
+- [ ] python313Packages.trezor-agent, python314Packages.trezor-agent, trezor-agent #538899
+- [ ] python313Packages.triton-bin, python314Packages.triton-bin
+- [ ] python313Packages.tritonclient, python314Packages.tritonclient
+- [x] python313Packages.troposphere, python314Packages.troposphere #558004
+- [x] python313Packages.trueskill, python314Packages.trueskill #547799
+- [x] python313Packages.ttach, python314Packages.ttach #547809
+- [x] python313Packages.ttstokenizer, python314Packages.ttstokenizer #558008
+- [ ] python313Packages.tubes, python314Packages.tubes
+- [ ] python313Packages.tunigo, python314Packages.tunigo
+- [ ] python313Packages.tuya-iot-py-sdk, python314Packages.tuya-iot-py-sdk
+- [ ] python313Packages.tuyaha, python314Packages.tuyaha
+- [ ] python313Packages.tvdb-api, python314Packages.tvdb-api
+- [ ] python313Packages.twiggy, python314Packages.twiggy
+- [ ] python313Packages.twinkly-client, python314Packages.twinkly-client
+- [x] python313Packages.twitter, python314Packages.twitter #560438
+- [ ] python313Packages.twitterapi, python314Packages.twitterapi
+- [ ] python313Packages.twofish, python314Packages.twofish
+- [ ] python313Packages.txamqp, python314Packages.txamqp
+- [x] python313Packages.txdbus, python314Packages.txdbus #549196
+- [ ] python313Packages.txgithub, python314Packages.txgithub
+- [x] python313Packages.txrequests, python314Packages.txrequests #557959
+- [x] python313Packages.txzmq, python314Packages.txzmq #549915
+- [x] python313Packages.typechecks, python314Packages.typechecks #552321
+- [ ] python313Packages.typecode-libmagic, python314Packages.typecode-libmagic
+- [x] python313Packages.types-appdirs, python314Packages.types-appdirs #560429
+- [ ] python313Packages.types-docopt, python314Packages.types-docopt
+- [x] python313Packages.types-freezegun, python314Packages.types-freezegun #540359
+- [x] python313Packages.types-futures, python314Packages.types-futures #540360
+- [x] python313Packages.types-ipaddress, python314Packages.types-ipaddress #540361
+- [x] python313Packages.types-pillow, python314Packages.types-pillow #540362
+- [x] python313Packages.types-protobuf, python314Packages.types-protobuf #540363
+- [ ] python313Packages.types-psutil, python314Packages.types-psutil #540365
+- [ ] python313Packages.types-pyopenssl, python314Packages.types-pyopenssl
+- [x] python313Packages.types-retry, python314Packages.types-retry #540366
+- [ ] python313Packages.types-toml, python314Packages.types-toml #540367
+- [x] python313Packages.types-urllib3, python314Packages.types-urllib3 #530727
+- [ ] python313Packages.typing-inspect, python314Packages.typing-inspect #549897
+- [x] python313Packages.typish, python314Packages.typish #545643
+- [x] python313Packages.u-msgpack-python, python314Packages.u-msgpack-python #557953
+- [x] python313Packages.ua-parser-rs, python314Packages.ua-parser-rs #557930
+- [x] python313Packages.uasiren, python314Packages.uasiren #552311
+- [x] python313Packages.udatetime, python314Packages.udatetime  #545642
+- [x] python313Packages.ueagle, python314Packages.ueagle #545173
+- [x] python313Packages.ufolint, python314Packages.ufolint, ufolint #541148
+- [x] python313Packages.ufonormalizer, python314Packages.ufonormalizer  #545641
+- [ ] python313Packages.ujson, python314Packages.ujson #528788
+- [ ] python313Packages.ukpostcodeparser, python314Packages.ukpostcodeparser
+- [x] python313Packages.ultraheat-api, python314Packages.ultraheat-api #527384
+- [ ] python313Packages.umalqurra, python314Packages.umalqurra
+- [ ] python313Packages.umodbus, python314Packages.umodbus
+- [x] python313Packages.unicodecsv, python314Packages.unicodecsv #522859
+- [x] python313Packages.unicodedata2, python314Packages.unicodedata2 #522865
+- [x] python313Packages.unicurses, python314Packages.unicurses #522866
+- [ ] python313Packages.unidic, python314Packages.unidic #522861
+- [x] python313Packages.unidic-lite, python314Packages.unidic-lite #522864
+- [x] python313Packages.unidiff, python314Packages.unidiff #522858
+- [x] python313Packages.unifiled, python314Packages.unifiled #538525
+- [x] python313Packages.unittest-data-provider, python314Packages.unittest-data-provider #522862
+- [ ] python313Packages.unix-ar, python314Packages.unix-ar
+- [ ] python313Packages.unrardll, python314Packages.unrardll
+- [ ] python313Packages.unrpa, python314Packages.unrpa, unrpa
+- [ ] python313Packages.unstructured-api-tools, python314Packages.unstructured-api-tools
+- [ ] python313Packages.untangle, python314Packages.untangle
+- [ ] python313Packages.untokenize, python314Packages.untokenize
+- [ ] python313Packages.uonet-request-signer-hebe, python314Packages.uonet-request-signer-hebe
+- [ ] python313Packages.update-checker, python314Packages.update-checker
+- [x] python313Packages.update-copyright, python314Packages.update-copyright #529259
+- [x] python313Packages.update-dotdee, python314Packages.update-dotdee, update-dotdee #528097
+- [ ] python313Packages.upnpy, python314Packages.upnpy
+- [ ] python313Packages.uptime-kuma-api, python314Packages.uptime-kuma-api
+- [ ] python313Packages.uptime-kuma-monitor, python314Packages.uptime-kuma-monitor
+- [ ] python313Packages.urlgrabber, python314Packages.urlgrabber
+- [ ] python313Packages.urlman, python314Packages.urlman
+- [ ] python313Packages.urlpy, python314Packages.urlpy
+- [x] python313Packages.usb-monitor, python314Packages.usb-monitor #530397
+- [x] python313Packages.usbrelay-py, python314Packages.usbrelay-py #542078
+- [ ] python313Packages.usbtmc, python314Packages.usbtmc
+- [x] python313Packages.user-agents, python314Packages.user-agents #542079
+- [x] python313Packages.utils, python314Packages.utils #542080
+- [ ] python313Packages.vapoursynth, python314Packages.vapoursynth
+- [x] python313Packages.variants, python314Packages.variants #542885
+- [x] python313Packages.varint, python314Packages.varint #542881
+- [x] python313Packages.vcversioner, python314Packages.vcversioner #542087
+- [x] python313Packages.vdf, python314Packages.vdf #542880
+- [x] python313Packages.venstarcolortouch, python314Packages.venstarcolortouch #542879
+- [x] python313Packages.verboselogs, python314Packages.verboselogs #542878
+- [x] python313Packages.versiontools, python314Packages.versiontools #542877
+- [x] python313Packages.verspec, python314Packages.verspec #524160
+- [x] python313Packages.veryprettytable, python314Packages.veryprettytable #524161
+- [ ] python313Packages.vidstab, python314Packages.vidstab #524162
+- [x] python313Packages.vilfo-api-client, python314Packages.vilfo-api-client #524168
+- [x] python313Packages.vincenty, python314Packages.vincenty #524180
+- [x] python313Packages.vine, python314Packages.vine #524181
+- [x] python313Packages.virtualenv-clone, python314Packages.virtualenv-clone, virtualenv-clone #524182
+- [x] python313Packages.visitor, python314Packages.visitor #524184
+- [x] python313Packages.volatile, python314Packages.volatile #524185
+- [x] python313Packages.voluptuous-stubs, python314Packages.voluptuous-stubs #524186
+- [x] python313Packages.volvooncall, python314Packages.volvooncall #532017
+- [ ] python313Packages.vowpalwabbit, python314Packages.vowpalwabbit
+- [x] python313Packages.vpk, python314Packages.vpk #532018
+- [x] python313Packages.vqgan-jax, python314Packages.vqgan-jax #532019
+- [x] python313Packages.vsts, python314Packages.vsts #531728
+- [x] python313Packages.vsts-cd-manager, python314Packages.vsts-cd-manager #532020
+- [x] python313Packages.vsure, python314Packages.vsure #520368
+- [x] python313Packages.waqiasync, python314Packages.waqiasync #532021
+- [ ] python313Packages.warble, python314Packages.warble
+- [ ] python313Packages.warcio, python314Packages.warcio
+- [x] python313Packages.warrant, python314Packages.warrant #532301
+- [ ] python313Packages.warrant-lite, python314Packages.warrant-lite
+- [x] python313Packages.wasabi, python314Packages.wasabi #532023
+- [ ] python313Packages.wasserstein, python314Packages.wasserstein
+- [ ] python313Packages.watchgod, python314Packages.watchgod
+- [x] python313Packages.wavedrom, python314Packages.wavedrom #534292
+- [x] python313Packages.waybackpy, python314Packages.waybackpy #534290
+- [x] python313Packages.wcag-contrast-ratio, python314Packages.wcag-contrast-ratio #534330
+- [ ] python313Packages.web, python314Packages.web
+- [x] python313Packages.web-cache, python314Packages.web-cache #534291
+- [ ] python313Packages.webencodings, python314Packages.webencodings #533286
+- [x] python313Packages.webrtcvad, python314Packages.webrtcvad #534263
+- [x] python313Packages.websockify, python314Packages.websockify #532305
+- [x] python313Packages.webthing, python314Packages.webthing #532302
+- [x] python313Packages.webthing-ws, python314Packages.webthing-ws #532312
+- [ ] python313Packages.wget, python314Packages.wget
+- [x] python313Packages.wheezy-captcha, python314Packages.wheezy-captcha #534260
+- [ ] python313Packages.wheezy-template, python314Packages.wheezy-template #534261
+- [x] python313Packages.whichcraft, python314Packages.whichcraft #528879
+- [x] python313Packages.wiffi, python314Packages.wiffi #532333
+- [ ] python313Packages.wifi, python314Packages.wifi
+- [x] python313Packages.wikipedia, python314Packages.wikipedia #533916
+- [x] python313Packages.winsspi, python314Packages.winsspi #534501
+- [x] python313Packages.woodblock, python314Packages.woodblock #534317
+- [ ] python313Packages.wrf-python, python314Packages.wrf-python
+- [x] python313Packages.wsgiprox, python314Packages.wsgiprox #533651
+- [ ] python313Packages.wsgiproxy2, python314Packages.wsgiproxy2 #534288
+- [x] python313Packages.wurlitzer, python314Packages.wurlitzer #532998
+- [x] python313Packages.x256, python314Packages.x256 #533515
+- [x] python313Packages.xkbcommon, python314Packages.xkbcommon #534141
+- [x] python313Packages.xlrd, python314Packages.xlrd #532303
+- [x] python313Packages.xmind, python314Packages.xmind #533003
+- [x] python313Packages.xml-marshaller, python314Packages.xml-marshaller #534298
+- [x] python313Packages.xmljson, python314Packages.xmljson #534302
+- [x] python313Packages.xmodem, python314Packages.xmodem #534322
+- [x] python313Packages.xpybutil, python314Packages.xpybutil #533653
+- [x] python313Packages.xstatic, python314Packages.xstatic #532304
+- [x] python313Packages.xstatic-asciinema-player, python314Packages.xstatic-asciinema-player #536019
+- [x] python313Packages.xstatic-bootbox, python314Packages.xstatic-bootbox #536018
+- [x] python313Packages.xstatic-bootstrap, python314Packages.xstatic-bootstrap #535468
+- [x] python313Packages.xstatic-font-awesome, python314Packages.xstatic-font-awesome #550969
+- [x] python313Packages.xstatic-jquery, python314Packages.xstatic-jquery #535922
+- [x] python313Packages.xstatic-jquery-file-upload, python314Packages.xstatic-jquery-file-upload #535639
+- [x] python313Packages.xstatic-jquery-ui, python314Packages.xstatic-jquery-ui #535239
+- [x] python313Packages.xstatic-pygments, python314Packages.xstatic-pygments #535217
+- [x] python313Packages.yacs, python314Packages.yacs #533517
+- [x] python313Packages.yamlordereddictloader, python314Packages.yamlordereddictloader #534142
+- [x] python313Packages.yargy, python314Packages.yargy #533516
+- [x] python313Packages.yaswfp, python314Packages.yaswfp #534301
+- [x] python313Packages.yattag, python314Packages.yattag #534976
+- [x] python313Packages.ydiff, python314Packages.ydiff, ydiff #531648
+- [ ] python313Packages.youtube-dl, python313Packages.youtube-dl-light, python314Packages.youtube-dl, python314Packages.youtube-dl-light, youtube-dl, youtube-dl-light
+- [ ] python313Packages.youtube-search, python314Packages.youtube-search
+- [ ] python313Packages.youtube-search-python, python314Packages.youtube-search-python
+- [x] python313Packages.yoyo-migrations, python314Packages.yoyo-migrations #531647
+- [x] python313Packages.yubico, python314Packages.yubico #531642
+- [x] python313Packages.yubico-client, python314Packages.yubico-client #531645
+- [ ] python313Packages.z3c-checkversions, python314Packages.z3c-checkversions
+- [ ] python313Packages.zadnegoale, python314Packages.zadnegoale
+- [ ] python313Packages.zerorpc, python314Packages.zerorpc
+- [x] python313Packages.zigpy-cc, python314Packages.zigpy-cc #531639
+- [ ] python313Packages.zimports, python314Packages.zimports
+- [ ] python313Packages.zstd, python314Packages.zstd #531451
+- [x] python313Packages.zxcvbn, python314Packages.zxcvbn #531371
+- [ ] pyznap
+- [ ] qnotero
+- [ ] quast
+- [ ] remote-exec
+- [ ] resolve-march-native
+- [ ] rotate-backups
+- [x] rshell #528934
+- [x] s-tui #530392
+- [x] s3cmd #543279
+- [ ] sacad
+- [ ] salt
+- [ ] sapling
+- [ ] sasutils
+- [ ] sc-controller
+- [ ] sl1-to-photon
+- [ ] snapper-gui
+- [ ] soundconverter
+- [ ] sourcery
+- [ ] spoof-mac
+- [ ] steamos-devkit
+- [ ] tartube, tartube-yt-dlp
+- [ ] telepresence
+- [x] termdown #519538
+- [ ] termpdfpy
+- [x] termtekst #530386
+- [ ] textlsp
+- [ ] tidal-dl
+- [x] timetagger
+- [x] topydo #459463
+- [x] twitch-chat-downloader #517544
+- [x] unrar-wrapper #535288
+- [ ] veusz
+- [ ] vimwiki-markdown
+- [x] visidata #560652
+- [ ] volctl
+- [x] vulnix #527104
+- [ ] whatstyle
+- [x] wifite2 #543335
+- [x] wikicurses #530390
+- [x] xpra, xpraWithNvenc #567893
+- [ ] yakut
+- [ ] yewtube
+- [x] yokadi #543330
+- [ ] zerobin
+- [x] zscroll #525724
