@@ -1,30 +1,71 @@
-From: "StarGate01" <StarGate01@users.noreply.github.com>
+From: "plan5" <plan5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Tracking Issue: Intel MIPI/IPU6 webcam-support
-Date: Wed, 29 Apr 2026 21:52:15 +0000
-Message-ID: <225743.c4347808404@nixpkgs.nixlore.dev>
+Date: Mon, 04 May 2026 08:14:52 +0000
+Message-ID: <225743.c4369300600@nixpkgs.nixlore.dev>
 In-Reply-To: <225743@nixpkgs.nixlore.dev>
 References: <225743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225743#issuecomment-4347808404
-X-GitHub-Login: StarGate01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225743#issuecomment-4369300600
+X-GitHub-Login: plan5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I took the time to track down the last two major issues in my system: The camera breaking after a hibernate/resume cycle, and the image cutting out sometimes. These patches work well for my machine, and fully fix the issues at (what I presume) the source. I am not (yet) familiar with the process of upstreaming kernel patches and dealing with Intel developers though.
+**Partial success** 
 
-Anyway on NixOS it is trivial to apply the patches yourself. What follows are my (and the AI's, disclosure) analyses and fixes for both issues.
+I will update this as I progress.
 
- - LJCA S4 Hibernate/Resume: https://gist.github.com/StarGate01/5ec1bf35f8453844a06385ada3aa60c0
- - OV2740 sensor config: https://gist.github.com/StarGate01/128f2f650fff2cdb5353cae4f94c7297
+Model:
+Dell Inc. Latitude 7450
 
-Happy to hear any test reports! I am running on a ThinkPad X1 Yoga Gen 8 (IPU6EP / Alder Lake), kernel 7.0.1
+uname -a:
+Linux dell-laptop 7.0.2 #1-NixOS SMP PREEMPT_DYNAMIC Mon Apr 27 13:30:19 UTC 2026 x86_64 Toybox
 
-I am open to discussion how these could be included in nixpkgs, or how we could get them into the respective upstream projects.
+nixos-version:
+25.11.10031.755f5aa91337 (Xantusia)
 
-Related:
- - https://github.com/intel/ivsc-driver/issues/32
- - https://github.com/intel/ivsc-driver/issues/49
- - https://github.com/intel/ipu6-drivers/issues/107
- - https://github.com/intel/ipu6-drivers/issues/407
+Partial success without using `hardware.ipu6` and with 
+```
+boot.kernelPackages = pkgs.linuxPackages_latest; # Not sure if this is necessary. I will try without and remove it (or this comment) when I'm done.
+
+services.pipewire = {
+    enable = true;
+    pulse.enable = true;
+    wireplumber.enable = true;
+};
+environment.systemPackages = with pkgs; [
+    libcamera
+    libcamera-qcam #optional, for testing
+];
+```
+
+Additionaly, I've created `$HOME/.config/wireplumber/wireplumber.conf.d/99-libcamera.conf` containing the following.
+This may not be necessary if you don't have `v4l2` installed, which is needed for the OBS Studio Virtual camera in my case.
+```
+wireplumber.profiles = {
+   main = {
+      monitor.v4l2 = disabled
+      monitor.libcamera = optional
+   }
+}
+```
+
+
+**Working context**
+
+I first verified that it works using `qcam` from the libcamera-qcam package.
+
+Then I verified it works on Firefox / LibreWolf with the following setting in `about:config`
+```
+media.webrtc.camera.allow-pipewire = true
+```
+You can use the [Mozilla gUM Test page](https://mozilla.github.io/webrtc-landing/gum_test.html) in any Browser for a quick test.
+
+**Still broken context** (suggestions welcome!)
+
+obs-studio: There is a Pipewire Camera Source and it lets me select something like "internal front camera" but the image remains black. Tried running with `libcamerafy` to no avail.
+
+chromium: Haven't tried changing any settings.
+
+zoom: Installed via `programs.zoom-us.enable = true;` . This is likely more involved to fix because zoom seems to be running inside bubblewrap.
