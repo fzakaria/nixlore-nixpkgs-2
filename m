@@ -1,17 +1,15 @@
-From: "azban" <azban@users.noreply.github.com>
+From: "StarGate01" <StarGate01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Upgrading timescaledb plugin causes issues with ensureDatabases/ensureUsers
-Date: Thu, 16 Apr 2026 20:34:15 +0000
-Message-ID: <214367.c4263229664@nixpkgs.nixlore.dev>
-In-Reply-To: <214367@nixpkgs.nixlore.dev>
-References: <214367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] segger-systemview: init at 352a
+Date: Thu, 07 May 2026 10:19:48 +0000
+Message-ID: <214195.closed.1778149188@nixpkgs.nixlore.dev>
+In-Reply-To: <214195@nixpkgs.nixlore.dev>
+References: <214195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214367#issuecomment-4263229664
-X-GitHub-Login: azban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214195
+X-GitHub-Login: StarGate01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> updating nixpkgs only changes files is store and is revertible, updating extensions can modify you database and is not revertible.
-
-Ah, makes sense. Thank you.
+Closed without merging.
