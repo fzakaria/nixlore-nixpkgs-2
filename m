@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: python3Packages.openxla
-Date: Sat, 30 Aug 2025 07:03:50 +0000
-Message-ID: <224354.closed.1756537430@nixpkgs.nixlore.dev>
-In-Reply-To: <224354@nixpkgs.nixlore.dev>
-References: <224354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] NixOS Module: Emptty Display Manager
+Date: Fri, 08 May 2026 16:44:18 +0000
+Message-ID: <224378.c4408131305@nixpkgs.nixlore.dev>
+In-Reply-To: <224378@nixpkgs.nixlore.dev>
+References: <224378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224354
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224378#issuecomment-4408131305
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/missing-desktops-attribute-in-sessiondata/77496/1
