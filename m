@@ -1,15 +1,15 @@
-From: "waltmck" <waltmck@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/prosody: rewrite module
-Date: Fri, 01 May 2026 04:50:03 +0000
-Message-ID: <260006.c4357873882@nixpkgs.nixlore.dev>
-In-Reply-To: <260006@nixpkgs.nixlore.dev>
-References: <260006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/acme: add AF_UNIX to allowed address families
+Date: Wed, 13 May 2026 13:53:42 +0000
+Message-ID: <259846.closed.1778680422@nixpkgs.nixlore.dev>
+In-Reply-To: <259846@nixpkgs.nixlore.dev>
+References: <259846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260006#issuecomment-4357873882
-X-GitHub-Login: waltmck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259846
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm setting up prosody now and this PR looks wonderful. I really hope that somebody will push this over the finish line!
+Closed without merging.
