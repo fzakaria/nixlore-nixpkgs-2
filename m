@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fcitx5: Incorrect tray icons
-Date: Wed, 10 Dec 2025 02:55:36 +0000
-Message-ID: <251316.closed.1765335336@nixpkgs.nixlore.dev>
-In-Reply-To: <251316@nixpkgs.nixlore.dev>
-References: <251316@nixpkgs.nixlore.dev>
+Subject: Re: `security.acme` security hardening breaks IPv6 resolvers
+Date: Wed, 13 May 2026 13:53:14 +0000
+Message-ID: <251502.c4441694269@nixpkgs.nixlore.dev>
+In-Reply-To: <251502@nixpkgs.nixlore.dev>
+References: <251502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251316
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251502#issuecomment-4441694269
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+If they are running on different machines they can't rely on AF_UNIX, because the address family cannot cross the host boundary.
