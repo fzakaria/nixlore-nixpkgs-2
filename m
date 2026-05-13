@@ -1,15 +1,15 @@
-From: "yshui" <yshui@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/i3lock: i3lock program with u2fSupport option
-Date: Wed, 13 May 2026 00:09:23 +0000
-Message-ID: <205578.c4435834391@nixpkgs.nixlore.dev>
-In-Reply-To: <205578@nixpkgs.nixlore.dev>
-References: <205578@nixpkgs.nixlore.dev>
+Subject: Re: [Tracking Issue] `__structuredAttrs` TODOs and FIXMEs
+Date: Wed, 13 May 2026 22:25:35 +0000
+Message-ID: <205690.c4445669559@nixpkgs.nixlore.dev>
+In-Reply-To: <205690@nixpkgs.nixlore.dev>
+References: <205690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205578#issuecomment-4435834391
-X-GitHub-Login: yshui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205690#issuecomment-4445669559
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the setuid workaround is for use with Yubico/yubico-pam, we are using pam-u2f now. setuid is no longer needed.
+https://github.com/NixOS/nixpkgs/blob/833a21654bd2fe6f8b1c0646807a8f91114650c0/pkgs/build-support/trivial-builders/default.nix#L712-L715
