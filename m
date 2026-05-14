@@ -1,15 +1,15 @@
-From: "jqueuniet" <jqueuniet@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: some gtk3 programs crash when using file picker component when on plasma desktop
-Date: Mon, 11 May 2026 04:34:49 +0000
-Message-ID: <149812.c4417620580@nixpkgs.nixlore.dev>
-In-Reply-To: <149812@nixpkgs.nixlore.dev>
-References: <149812@nixpkgs.nixlore.dev>
+Subject: Re: Modules opening firewall ports by default
+Date: Thu, 14 May 2026 21:58:33 +0000
+Message-ID: <149889.c4455069378@nixpkgs.nixlore.dev>
+In-Reply-To: <149889@nixpkgs.nixlore.dev>
+References: <149889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149812#issuecomment-4417620580
-X-GitHub-Login: jqueuniet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149889#issuecomment-4455069378
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm also having this issue with the `basiliskii` package. The workaround of settings XDG_DATA_DIRS for the whole session solves it for now.
+The stated justification for `openFirewall` not being enabled by default is not trampling on other modules (it's under the "Ensure that the module respect[sic] other modules functionality"). Is there a reason that this issue has been tagged with the `1.severity: security` label when there is no security justification provided for the rule in the first place?
