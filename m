@@ -1,20 +1,15 @@
-From: "Bishop-V" <Bishop-V@users.noreply.github.com>
+From: "mdonoughe" <mdonoughe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: SDDM doesn't work with fingerprint login (fprintd)
-Date: Thu, 19 Feb 2026 22:31:37 +0000
-Message-ID: <239770.c3930522023@nixpkgs.nixlore.dev>
+Date: Fri, 22 May 2026 08:03:13 +0000
+Message-ID: <239770.c4516708818@nixpkgs.nixlore.dev>
 In-Reply-To: <239770@nixpkgs.nixlore.dev>
 References: <239770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239770#issuecomment-3930522023
-X-GitHub-Login: Bishop-V
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239770#issuecomment-4516708818
+X-GitHub-Login: mdonoughe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm on 25.11, my login's were taking up to a minute to work by password until I set:
-security.pam.services.login.fprintAuth = false;
-They would still go through though regardless. Is this related to this issue? I've never enabled fprint for sddm specifically so I'm lost on why I had this behavior
-
-Edit:
-I've just removed it from my config again and the behavior is such that when I enter my password it will login after maybe a minute, but if I enter my password and then use the fingerprint scanner it goes through immediately.
+I'm also seeing similar problems with plasmalogin (it inherits login instead of kde so it isn't fixed by #466094) and cups (#442117).
