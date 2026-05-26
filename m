@@ -1,23 +1,17 @@
-From: "Sk7Str1p3" <Sk7Str1p3@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/grub: Fixes to allow flicker-free boot, themes and bug fixes
-Date: Sun, 25 Jan 2026 17:51:37 +0000
-Message-ID: <220263.rc2725774487@nixpkgs.nixlore.dev>
-In-Reply-To: <220263.rc1580177486@nixpkgs.nixlore.dev>
-References: <220263@nixpkgs.nixlore.dev> <220263.rc1580177486@nixpkgs.nixlore.dev>
+Subject: Re: `plasmashell -v` segfaults
+Date: Tue, 26 May 2026 18:56:35 +0000
+Message-ID: <220168.c4547615971@nixpkgs.nixlore.dev>
+In-Reply-To: <220168@nixpkgs.nixlore.dev>
+References: <220168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220263#discussion_r2725774487
-X-GitHub-Login: Sk7Str1p3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220168#issuecomment-4547615971
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/grub/grub.nix b/nixos/modules/system/boot/loader/grub/grub.nix
-> @@ -699,7 +747,7 @@ in
->  
->        boot.loader.grub.extraPrepareConfig =
->          concatStrings (mapAttrsToList (n: v: ''
-> -          ${pkgs.coreutils}/bin/cp -pf "${v}" "@bootPath@/${n}"
-> +          ${pkgs.coreutils}/bin/install -Dp "${v}" "${efi.efiSysMountPoint}/"${escapeShellArg n}
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-This just happened to me. `memtest.bin` is being installed to ESP while its expected on another partition
+https://discourse.nixos.org/t/making-debugging-with-stack-traces-work-with-drkonqui-kde-plasma/77851/1
