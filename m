@@ -1,15 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kexi: build fails
-Date: Fri, 16 Jan 2026 03:05:49 +0000
-Message-ID: <213216.closed.1768532749@nixpkgs.nixlore.dev>
-In-Reply-To: <213216@nixpkgs.nixlore.dev>
-References: <213216@nixpkgs.nixlore.dev>
+Subject: Re: pentablet: Unify packages?
+Date: Wed, 27 May 2026 13:34:36 +0000
+Message-ID: <213263.closed.1779888876@nixpkgs.nixlore.dev>
+In-Reply-To: <213263@nixpkgs.nixlore.dev>
+References: <213263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213216
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213263
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Closed.
