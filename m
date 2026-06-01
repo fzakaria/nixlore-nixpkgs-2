@@ -1,18 +1,18 @@
 From: "Eason20000" <Eason20000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: makeInitrdNG: malformed squashfs images when filesize exceeds 2GB
-Date: Mon, 01 Jun 2026 18:21:01 +0000
-Message-ID: <203593.c4595322430@nixpkgs.nixlore.dev>
+Date: Mon, 01 Jun 2026 19:09:29 +0000
+Message-ID: <203593.c4595660595@nixpkgs.nixlore.dev>
 In-Reply-To: <203593@nixpkgs.nixlore.dev>
 References: <203593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/203593#issuecomment-4595322430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/203593#issuecomment-4595660595
 X-GitHub-Login: Eason20000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to be happening again when specifying boot.kernelPackages = pkgs.linuxPackages_6_6.
+A fix is to download the rootfs inside the initrd:
 
 ``` nix
 # server.nix — PXE netboot server for Minecraft club
@@ -48,7 +48,52 @@ let
           config = {
             netboot.squashfsCompression = "zstd -Xcompression-level 6";
 
+            boot.initrd.availableKernelModules = [
+              "r8169"
+              "e1000e"
+            ];
+
             boot.initrd.systemd.emergencyAccess = true;
+
+            boot.initrd.systemd.network = {
+              enable = true;
+              networks."10-wired" = {
+                matchConfig.Name = "en*";
+                networkConfig = {
+                  DHCP = "yes";
+                };
+              };
+            };
+
+            boot.initrd.systemd.storePaths = with pkgs; [ pkgs.aria2 ];
+            boot.initrd.systemd.services.download-squashfs = {
+              description = "Download Nix Store SquashFS";
+              wantedBy = [ "initrd-fs.target" ];
+              after = [ "network-online.target" ];
+              requires = [ "network-online.target" ];
+              before = [ "sysroot-nix-.ro\\x2dstore.mount" ];
+              requiredBy = [ "sysroot-nix-.ro\\x2dstore.mount" ];
+              unitConfig.DefaultDependencies = "no";
+              serviceConfig = {
+                Type = "oneshot";
+                RemainAfterExit = true;
+              };
+              script = ''
+                SQUASHFS_URL=""
+                for o in $(cat /proc/cmdline); do
+                  case "$o" in
+                    squashfs_url=*)  SQUASHFS_URL="''${o#squashfs_url=}" ;;
+                  esac
+                done
+                [ -n "$SQUASHFS_URL" ]  || { echo "FATAL: no squashfs_url=";  exit 1; }
+                ${pkgs.aria2}/bin/aria2c \
+                  --allow-overwrite=true \
+                  --auto-file-renaming=false \
+                  "$SQUASHFS_URL" \
+                  --dir=/ \
+                  --out=nix-store.squashfs
+              '';
+            };
 
             time.timeZone = "Asia/Shanghai";
             i18n.defaultLocale = "zh_CN.UTF-8";
@@ -58,15 +103,13 @@ let
             nixpkgs.config.allowUnfree = true;
             my.nixos = {
               hardware = {
-                # This gets a 6.6 kernel and it's some how not booting
+                # This get you a 6.6 kernel and it's some how not booting
                 # from a big initrd like if we enable xfce stuff.
                 # https://github.com/NixOS/nixpkgs/issues/203593
                 # https://github.com/NixOS/nixpkgs/pull/203750
-                # TODO: fix this
+                # TODO: fix/report this
+                # Bypassed with initrd download
                 zhaoxin.enable = true;
-                # it sets:
-                #boot.kernelPackages = pkgs.linuxPackages_6_6;
-
                 zramSwap.enable = true;
               };
             };
@@ -136,12 +179,25 @@ in
       openFirewall = true;
       dhcpNoBind = true;
       kernel = "${sys.config.system.build.kernel}/${sys.pkgs.stdenv.hostPlatform.linux-kernel.target}";
-      initrd = "${sys.config.system.build.netbootRamdisk}/initrd";
-      cmdLine = "init=${sys.config.system.build.toplevel}/init loglevel=4";
+      initrd = "${sys.config.system.build.initialRamdisk}/initrd";
+      cmdLine = "init=${sys.config.system.build.toplevel}/init squashfs_url=http://$\${next-server}:8080/nix-store.squashfs loglevel=4";
     };
+
+    systemd.tmpfiles.rules = [
+      "L+ /var/lib/mcc-netboot/nix-store.squashfs - - - - ${sys.config.system.build.squashfsStore}"
+    ];
+
+    systemd.services.mcc-netboot-files = {
+      description = "MCC Netboot SquashFS HTTP Server";
+      wantedBy = [ "multi-user.target" ];
+      after = [ "network.target" ];
+      serviceConfig = {
+        ExecStart = "${pkgs.darkhttpd}/bin/darkhttpd /var/lib/mcc-netboot --port 8080 --no-server-id";
+        Restart = "always";
+      };
+    };
+    networking.firewall.allowedTCPPorts = [ 8080 ];
 
   };
 }
 ```
-
-Commenting out the Xfce desktop settings above and obtaining a file smaller than 2 GB allows the system to boot successfully.
