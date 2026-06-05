@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tt-rss: `Schema version is wrong, please upgrade the database.` after upgrade from 20.09 to 21.05
-Date: Mon, 06 Oct 2025 15:34:52 +0000
-Message-ID: <126374.closed.1759764892@nixpkgs.nixlore.dev>
-In-Reply-To: <126374@nixpkgs.nixlore.dev>
-References: <126374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.wled: 0.4.4 -> 0.5.0
+Date: Fri, 05 Jun 2026 17:03:21 +0000
+Message-ID: <126319.c4633738893@nixpkgs.nixlore.dev>
+In-Reply-To: <126319@nixpkgs.nixlore.dev>
+References: <126319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126374
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126319#issuecomment-4633738893
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/i-installed-home-assistant-with-the-nix-module-is-this-fine/78069/2
