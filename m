@@ -1,18 +1,109 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [Tracking Issue] `__structuredAttrs` TODOs and FIXMEs
-Date: Sun, 31 May 2026 04:01:28 +0000
-Message-ID: <205690.c4585652930@nixpkgs.nixlore.dev>
+Date: Sun, 14 Jun 2026 22:04:14 +0000
+Message-ID: <205690.c4703218444@nixpkgs.nixlore.dev>
 In-Reply-To: <205690@nixpkgs.nixlore.dev>
 References: <205690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205690#issuecomment-4585652930
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205690#issuecomment-4703218444
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> When enabled, only attrs in env become exported environment variables. 
+Decided to check what the current progress is for `strictDeps` and `__structuredAttrs`.
 
-Do note that not even this is true. Stdenv itself is the one who exports them by reading the `env` associated array that is read from `NIX_ATTRS_SH_FILE`
-https://github.com/NixOS/nixpkgs/blob/507c78db9f50b400f77556cc72b2c9095e5eb0fa/pkgs/stdenv/generic/setup.sh#L571-L577
+Using the following script:
+
+ stats.nix
+```nix
+rec {
+  config = {
+    allowAliases = false;
+  };
+
+  pkgs = import ./. {
+    inherit config;
+  };
+
+  inherit (pkgs) lib;
+
+  attrpaths = import ./ci/eval/attrpaths.nix {
+    inherit lib;
+    extraNixpkgsConfigJson = lib.toJSON config;
+  };
+
+  all =
+    lib.map
+      (path: {
+        inherit path;
+        package = lib.getAttrFromPath path pkgs;
+      })
+      (
+        lib.subtractLists [
+          [
+            "haskellPackages"
+            "ghcup"
+          ]
+          [
+            "vimPlugins"
+            "rust-tools-nvim"
+          ]
+          [ "release-checks" ]
+        ] attrpaths.paths
+      );
+
+  partition =
+    property:
+    lib.zipAttrs (
+      lib.map (
+        { path, package }:
+        let
+          result =
+            if !(lib.hasAttr property package) then
+              "unset"
+            else if lib.getAttr property package then
+              "true"
+            else
+              "false";
+        in
+        {
+          ${result} = path;
+        }
+      ) all
+    );
+
+  partitioned = lib.listToAttrs (
+    lib.map
+      (name: {
+        inherit name;
+        value = partition name;
+      })
+      [
+        "strictDeps"
+        "__structuredAttrs"
+      ]
+  );
+
+  stats = lib.mapAttrs (_: lib.mapAttrs (_: lib.length)) partitioned;
+}
+```
+I got the attribute list from `./ci/eval/attrpaths.nix` and checked whether corresponding derivations have `__structuredAttrs` / `strictDeps` set. Might be over/under counting some packages depending on what `./ci/eval/attrpaths.nix` actually gives.
+
+Anyways, got the following stats as of 543a37d1a1d8e8aa89de1e7ea40c51e9f1bb8274:
+```nix
+{
+  __structuredAttrs = {
+    false = 95550;
+    true = 11792;
+    unset = 154;
+  };
+  strictDeps = {
+    false = 65849;
+    true = 41493;
+    unset = 154;
+  };
+}
+```
+So we're ~10.9854% of the way there with `__structuredAttrs` and ~38.655% with `scrictDeps`.
