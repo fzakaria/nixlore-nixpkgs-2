@@ -1,109 +1,38 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [Tracking Issue] `__structuredAttrs` TODOs and FIXMEs
-Date: Sun, 14 Jun 2026 22:04:14 +0000
-Message-ID: <205690.c4703218444@nixpkgs.nixlore.dev>
+Date: Mon, 15 Jun 2026 15:49:38 +0000
+Message-ID: <205690.c4709718884@nixpkgs.nixlore.dev>
 In-Reply-To: <205690@nixpkgs.nixlore.dev>
 References: <205690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205690#issuecomment-4703218444
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205690#issuecomment-4709718884
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Decided to check what the current progress is for `strictDeps` and `__structuredAttrs`.
+Interesting stats!
 
-Using the following script:
+> ```nix
+> {
+>   __structuredAttrs = {
+>     false = 95550;
+>     true = 11792;
+>     unset = 154;
+>   };
+>   strictDeps = {
+>     false = 65849;
+>     true = 41493;
+>     unset = 154;
+>   };
+> }
+> ```
 
- stats.nix
-```nix
-rec {
-  config = {
-    allowAliases = false;
-  };
+What are the `unset` packages? Is there any commonality between them?
+ 
+> So we're ~10.9854% of the way there with `__structuredAttrs` and ~38.655% with `scrictDeps`.
 
-  pkgs = import ./. {
-    inherit config;
-  };
+I think that many more packages (50%+) must be ready for `__structuredAttrs` by now (many common issues such as env variables and whitespace in flag arrays have been mostly cleaned up, and also many simple packages are not really affected at all), so maybe the time has come to look at some higher-level toggles rather than enabling it manually for various packages (e.g. switching over language-based builders).
 
-  inherit (pkgs) lib;
-
-  attrpaths = import ./ci/eval/attrpaths.nix {
-    inherit lib;
-    extraNixpkgsConfigJson = lib.toJSON config;
-  };
-
-  all =
-    lib.map
-      (path: {
-        inherit path;
-        package = lib.getAttrFromPath path pkgs;
-      })
-      (
-        lib.subtractLists [
-          [
-            "haskellPackages"
-            "ghcup"
-          ]
-          [
-            "vimPlugins"
-            "rust-tools-nvim"
-          ]
-          [ "release-checks" ]
-        ] attrpaths.paths
-      );
-
-  partition =
-    property:
-    lib.zipAttrs (
-      lib.map (
-        { path, package }:
-        let
-          result =
-            if !(lib.hasAttr property package) then
-              "unset"
-            else if lib.getAttr property package then
-              "true"
-            else
-              "false";
-        in
-        {
-          ${result} = path;
-        }
-      ) all
-    );
-
-  partitioned = lib.listToAttrs (
-    lib.map
-      (name: {
-        inherit name;
-        value = partition name;
-      })
-      [
-        "strictDeps"
-        "__structuredAttrs"
-      ]
-  );
-
-  stats = lib.mapAttrs (_: lib.mapAttrs (_: lib.length)) partitioned;
-}
-```
-I got the attribute list from `./ci/eval/attrpaths.nix` and checked whether corresponding derivations have `__structuredAttrs` / `strictDeps` set. Might be over/under counting some packages depending on what `./ci/eval/attrpaths.nix` actually gives.
-
-Anyways, got the following stats as of 543a37d1a1d8e8aa89de1e7ea40c51e9f1bb8274:
-```nix
-{
-  __structuredAttrs = {
-    false = 95550;
-    true = 11792;
-    unset = 154;
-  };
-  strictDeps = {
-    false = 65849;
-    true = 41493;
-    unset = 154;
-  };
-}
-```
-So we're ~10.9854% of the way there with `__structuredAttrs` and ~38.655% with `scrictDeps`.
+Speaking of language-based builders: it would be great if someone could take a look at an alternative to https://github.com/NixOS/nixpkgs/pull/502579 (which worked for my testing but it's too hacky/opinionated). The Haskell package set is quite big and important and getting it ready for `__structuredAttrs` (not necessarily enabling it) would clear another big blocker. I don't think I'll have time for another attempt in the near future myself. And for reference, `strictDeps` is being worked on in https://github.com/NixOS/nixpkgs/pull/511229 .
