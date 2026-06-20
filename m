@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "KirilMihaylov" <KirilMihaylov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python: `overridePythonAttrs` should support `final: prev:` style overrides
-Date: Sun, 26 Apr 2026 13:52:39 +0000
-Message-ID: <258246.closed.1777211559@nixpkgs.nixlore.dev>
-In-Reply-To: <258246@nixpkgs.nixlore.dev>
-References: <258246@nixpkgs.nixlore.dev>
+Subject: Re: Benefits / Discussion of Source Based Derivation for Brave
+Date: Sat, 20 Jun 2026 19:02:47 +0000
+Message-ID: <258153.c4759699658@nixpkgs.nixlore.dev>
+In-Reply-To: <258153@nixpkgs.nixlore.dev>
+References: <258153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258246
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258153#issuecomment-4759699658
+X-GitHub-Login: KirilMihaylov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Chromium is in fact built from source, and Ungoogled Chromium is too. What's more, Chromium and Ungoogled Chromium share the same directory inside nixpkgs.
