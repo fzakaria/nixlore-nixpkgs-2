@@ -1,15 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd 254: systemd-vconsole-setup fails in stage 1
-Date: Wed, 06 May 2026 09:16:51 +0000
-Message-ID: <257904.closed.1778059011@nixpkgs.nixlore.dev>
-In-Reply-To: <257904@nixpkgs.nixlore.dev>
-References: <257904@nixpkgs.nixlore.dev>
+Subject: Re: glusterfs: broken symlink `/var/lib/glusterd/hooks/1/delete/post/S57glusterfind-delete-post`
+Date: Tue, 23 Jun 2026 19:31:08 +0000
+Message-ID: <257863.c4782745873@nixpkgs.nixlore.dev>
+In-Reply-To: <257863@nixpkgs.nixlore.dev>
+References: <257863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257904
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257863#issuecomment-4782745873
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Opened pr with a fix
