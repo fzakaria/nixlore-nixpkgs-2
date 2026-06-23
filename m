@@ -1,17 +1,15 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "geri1701" <geri1701@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: minbrowser
-Date: Sat, 30 May 2026 20:53:40 +0000
-Message-ID: <229341.c4584729349@nixpkgs.nixlore.dev>
-In-Reply-To: <229341@nixpkgs.nixlore.dev>
-References: <229341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuxedo-touchpad-switch: init at 1.0.7
+Date: Tue, 23 Jun 2026 06:28:04 +0000
+Message-ID: <229145.c4776370838@nixpkgs.nixlore.dev>
+In-Reply-To: <229145@nixpkgs.nixlore.dev>
+References: <229145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229341#issuecomment-4584729349
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229145#issuecomment-4776370838
+X-GitHub-Login: geri1701
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So has this been added somewhere ?
-
-There is a PR: https://github.com/NixOS/nixpkgs/pull/387603 which needs some attention. There is probably not enough interest to add this.
+Closing this stale draft. If this is still useful later, I’ll revisit it as a fresh PR based on current master.
