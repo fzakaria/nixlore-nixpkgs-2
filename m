@@ -1,40 +1,15 @@
-From: "paperluigis" <paperluigis@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nginxModules.lua is broken.
-Date: Fri, 05 Jun 2026 07:55:59 +0000
-Message-ID: <227759.c4629381011@nixpkgs.nixlore.dev>
-In-Reply-To: <227759@nixpkgs.nixlore.dev>
-References: <227759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lib/make-disk-image: introduce `noNixStore` option
+Date: Thu, 25 Jun 2026 21:24:48 +0000
+Message-ID: <227883.c4804290099@nixpkgs.nixlore.dev>
+In-Reply-To: <227883@nixpkgs.nixlore.dev>
+References: <227883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227759#issuecomment-4629381011
-X-GitHub-Login: paperluigis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227883#issuecomment-4804290099
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-my configuration looks something like this (didn't really feel like using openresty itself):
-```nix
-let
-  system = pkgs.stdenv.hostPlatform.system;
-  luajitNginxWithPackages =
-    (pkgs.luajit_openresty.override {
-      packageOverrides = inputs.self.packages.${system}.luaPackagesOverride; # self: super: { lua-resty-template = <…>; }
-    }).withPackages(packages: with packages; [
-      lua-resty-core
-      lua-resty-template
-      cjson
-      luafilesystem
-    ]);
-in
-{
-  services.nginx = {
-    enable = true;
-    additionalModules = with pkgs.nginxModules; [ (lua // { inputs = [ luajitNginxWithPackages ]; }) ];
-    appendHttpConfig = ''
-      lua_package_path "${luajitNginxWithPackages}/lib/lua/5.1/?.lua;;";
-      lua_package_cpath "${luajitNginxWithPackages}/lib/lua/5.1/?.so;;";
-    '';
-    # ...
-  };
-}
-```
+I do not maintain make-disk-image anymore and I believe only in repart nowadays.
