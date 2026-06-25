@@ -1,15 +1,15 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd randomly starting oneshot timer services when activating
-Date: Fri, 26 Sep 2025 21:06:12 +0000
-Message-ID: <228528.c3340522811@nixpkgs.nixlore.dev>
-In-Reply-To: <228528@nixpkgs.nixlore.dev>
-References: <228528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/tests/netboot: repair testing
+Date: Thu, 25 Jun 2026 21:25:21 +0000
+Message-ID: <228346.c4804293427@nixpkgs.nixlore.dev>
+In-Reply-To: <228346@nixpkgs.nixlore.dev>
+References: <228346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228528#issuecomment-3340522811
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228346#issuecomment-4804293427
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-but not in a released version. Shall we keep it open until this lands?
+Closing, it's still useful as a reference of ideas around the VM test framework.
