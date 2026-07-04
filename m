@@ -1,17 +1,17 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: FreeCAD crashes when selecting color of a solid
-Date: Thu, 14 May 2026 15:49:52 +0000
-Message-ID: <179228.c4452278890@nixpkgs.nixlore.dev>
-In-Reply-To: <179228@nixpkgs.nixlore.dev>
-References: <179228@nixpkgs.nixlore.dev>
+Subject: Re: Lua modules are broken
+Date: Sat, 04 Jul 2026 08:16:42 +0000
+Message-ID: <179180.c4881263309@nixpkgs.nixlore.dev>
+In-Reply-To: <179180@nixpkgs.nixlore.dev>
+References: <179180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179228#issuecomment-4452278890
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179180#issuecomment-4881263309
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-looks like it was removed in https://github.com/NixOS/nixpkgs/pull/451074
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I expect that a PR adding it back with a comment linking to this issue would be welcome
+https://discourse.nixos.org/t/stumbling-into-activating-x11grab-in-standard-ffmpeg/78709/7
