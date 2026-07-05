@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/promtail: add environmentFile option
-Date: Fri, 03 Apr 2026 06:37:54 +0000
-Message-ID: <210046.closed.1775198274@nixpkgs.nixlore.dev>
-In-Reply-To: <210046@nixpkgs.nixlore.dev>
-References: <210046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tickets-rs: init at 2023-01-09
+Date: Sun, 05 Jul 2026 18:01:13 +0000
+Message-ID: <209932.c4887062278@nixpkgs.nixlore.dev>
+In-Reply-To: <209932@nixpkgs.nixlore.dev>
+References: <209932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210046
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209932#issuecomment-4887062278
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I don't think the package qualifies for nixpkgs. Upstream development has stalled after just 19 commits.
