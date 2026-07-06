@@ -1,15 +1,15 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_efficient-compression-tool:_0.9.1_=E2=86=92_0.9?= =?utf-8?q?.4?=
-Date: Sat, 14 Feb 2026 22:14:30 +0000
-Message-ID: <212833.closed.1771107270@nixpkgs.nixlore.dev>
-In-Reply-To: <212833@nixpkgs.nixlore.dev>
-References: <212833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] scholarly: init at 1.7.11
+Date: Mon, 06 Jul 2026 06:11:54 +0000
+Message-ID: <213052.c4889630589@nixpkgs.nixlore.dev>
+In-Reply-To: <213052@nixpkgs.nixlore.dev>
+References: <213052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212833
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213052#issuecomment-4889630589
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+closed by https://github.com/NixOS/nixpkgs/pull/356882
