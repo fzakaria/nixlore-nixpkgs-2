@@ -2,14 +2,14 @@ From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] WIP: matrix-registration: init 1.0.0.dev4
 Date: Wed, 08 Jul 2026 10:30:00 +0000
-Message-ID: <107654.c4913857486@nixpkgs.nixlore.dev>
+Message-ID: <107654.closed.1783506600@nixpkgs.nixlore.dev>
 In-Reply-To: <107654@nixpkgs.nixlore.dev>
 References: <107654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107654#issuecomment-4913857486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107654
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Source repository was archived -> closing.
+Closed without merging.
