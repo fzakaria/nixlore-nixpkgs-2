@@ -1,15 +1,15 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "hexadecimal233" <hexadecimal233@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't install LaTeX with doc: too may open files
-Date: Sat, 06 Jun 2026 10:56:04 +0000
-Message-ID: <171218.closed.1780743364@nixpkgs.nixlore.dev>
-In-Reply-To: <171218@nixpkgs.nixlore.dev>
-References: <171218@nixpkgs.nixlore.dev>
+Subject: Re: Enabling `fprintd` prevents authentication with password in graphical applications
+Date: Fri, 10 Jul 2026 07:18:56 +0000
+Message-ID: <171136.c4932949926@nixpkgs.nixlore.dev>
+In-Reply-To: <171136@nixpkgs.nixlore.dev>
+References: <171136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171218
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171136#issuecomment-4932949926
+X-GitHub-Login: hexadecimal233
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+fprintd with pam isn't just ready yet and due to architectural limitations this won't be possible in the near future. your fingerprint is never your password unless it is tied to a credential stored either in hardware or your disk
