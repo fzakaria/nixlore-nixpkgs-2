@@ -1,15 +1,23 @@
-From: "999eagle" <999eagle@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/geoclue2: add extraConfig option
-Date: Tue, 07 Jul 2026 20:33:37 +0000
-Message-ID: <254060.c4908431532@nixpkgs.nixlore.dev>
-In-Reply-To: <254060@nixpkgs.nixlore.dev>
-References: <254060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fdroidserver: use ruamel.yaml 0.17.21
+Date: Sun, 12 Jul 2026 17:22:35 +0000
+Message-ID: <254518.rc3566761347@nixpkgs.nixlore.dev>
+In-Reply-To: <254518.patch.a4a5d65150c2@nixpkgs.nixlore.dev>
+References: <254518@nixpkgs.nixlore.dev> <254518.patch.a4a5d65150c2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254060#issuecomment-4908431532
-X-GitHub-Login: 999eagle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254518#discussion_r3566761347
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-would probably be doable, but geoclue does have some conditional settings and it seems like there are a bunch of `appConfig` uses throughout nixpkgs. given that i'm not really using geoclue anymore i don't feel like i could actually reasonably test those changes, sorry
+> diff --git a/pkgs/development/tools/fdroidserver/default.nix b/pkgs/development/tools/fdroidserver/default.nix
+> @@ -58,7 +78,13 @@ python.pkgs.buildPythonApplication rec {
+>      pyyaml
+>      qrcode
+>      requests
+> -    ruamel-yaml
+> +    (ruamel-yaml.overrideAttrs (old: {
+
+This is not allowed. Put it in `overrideScope` instead.
