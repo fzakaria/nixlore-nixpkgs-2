@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] lm4tools: init at 0.1.3
-Date: Tue, 29 Oct 2024 08:17:03 +0000
-Message-ID: <175052.closed.1730189823@nixpkgs.nixlore.dev>
-In-Reply-To: <175052@nixpkgs.nixlore.dev>
-References: <175052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: add withDefaultFonts argument
+Date: Wed, 15 Jul 2026 11:20:32 +0000
+Message-ID: <174950.closed.1784114432@nixpkgs.nixlore.dev>
+In-Reply-To: <174950@nixpkgs.nixlore.dev>
+References: <174950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175052
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174950
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
