@@ -1,19 +1,17 @@
-From: "BrianNormant" <BrianNormant@users.noreply.github.com>
+From: "h0nIg" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ath11k wireless subsystem times out
-Date: Fri, 13 Feb 2026 00:00:24 +0000
-Message-ID: <123025.c3894047086@nixpkgs.nixlore.dev>
-In-Reply-To: <123025@nixpkgs.nixlore.dev>
-References: <123025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] pkgs.dockertools.buildLayeredImage: customisable layering strategy
+Date: Tue, 21 Jul 2026 20:24:23 +0000
+Message-ID: <122608.c5038692649@nixpkgs.nixlore.dev>
+In-Reply-To: <122608@nixpkgs.nixlore.dev>
+References: <122608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123025#issuecomment-3894047086
-X-GitHub-Login: BrianNormant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122608#issuecomment-5038692649
+X-GitHub-Login: h0nIg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have the same issue.
+> But that also relies on the initial order being `'main', 'rest'` from the order the dict is constructed in subcomponent.py, and that `over` doesn't change the iteration order of a dict -- while there's not really any documentation on any of it now to explicitly guarantee anything, that seems a bit like relying on implementation details.
 
-Running `modprobe -r ath11k_pci` then `modprobe ath11k_pci` solve the problem.
-
-But the kernel randomly crashes when running modprobe -r. It can be seen with the caps locks key blinking and the entire system being completely frozen.
+i tried to address through https://github.com/NixOS/nixpkgs/pull/544325, because i ran into the same problem
