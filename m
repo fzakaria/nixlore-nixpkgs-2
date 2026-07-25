@@ -1,15 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Update request: speedtest_exporter
-Date: Wed, 15 Oct 2025 03:17:34 +0000
-Message-ID: <233062.closed.1760498254@nixpkgs.nixlore.dev>
+Date: Sat, 25 Jul 2026 12:05:25 +0000
+Message-ID: <233062.c5078418953@nixpkgs.nixlore.dev>
 In-Reply-To: <233062@nixpkgs.nixlore.dev>
 References: <233062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233062
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233062#issuecomment-5078418953
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+A new [speedtest_exporter](https://github.com/podocarp/speedtest_exporter/) (with NixOS module) was added here: https://github.com/NixOS/nixpkgs/pull/514624
