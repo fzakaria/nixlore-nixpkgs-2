@@ -1,13 +1,13 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/system/firmware/uefi-compatibility: init
-Date: Thu, 25 Jun 2026 21:32:20 +0000
-Message-ID: <244933.closed.1782423140@nixpkgs.nixlore.dev>
-In-Reply-To: <244933@nixpkgs.nixlore.dev>
-References: <244933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Add stremio service
+Date: Sat, 25 Jul 2026 19:35:40 +0000
+Message-ID: <244595.closed.1785008140@nixpkgs.nixlore.dev>
+In-Reply-To: <244595@nixpkgs.nixlore.dev>
+References: <244595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244933
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244595
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
