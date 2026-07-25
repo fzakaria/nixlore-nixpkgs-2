@@ -1,37 +1,25 @@
 From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fmodstudio: init at 2.03.16
-Date: Wed, 18 Feb 2026 17:48:25 +0000
-Message-ID: <491823@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pokeclicker-desktop: init at 1.2.0-unstable-2026-08-31
+Date: Sat, 25 Jul 2026 15:56:06 +0000
+Message-ID: <545651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545651
 X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260218174825.ixWFuJYCCGBJxbAhvxVjkJAExLCeUuRU6loZ83bB4ck@z>
+Message-ID: <20260725155606.ntqTBYP94hLWG2QQC9KhV5AVUvkWb9PhZLOPXaAYd4g@z>
 
-resolves: #437153
-supersedes: #413330
+Packages https://github.com/RedSparr0w/Pokeclicker-desktop, which is a custom Electron based shell around the game, https://github.com/pokeclicker/pokeclicker, by the main developer.
 
-https://www.fmod.com/studio
-
-This PR uses nixpkgs libraries wherever possible. It only installs the two proprietary libraries, `libstudio.so` and `libfsbvorbis.so`. The package installs 118 MB to `$out`. Copying all of `opt/fmodstudio` from the 2.03.16 .deb would install 388 MB.
-
-### Testing
-
-On Wayland:
-- the example project builds
-- the quick start tutorial works and builds
-- the built-in scripts work
-- the built-in user manual works
+The latest commit is used because it contains asset files not included in the latest release. These icon files were included in the ".deb" asset of the [said release](https://github.com/RedSparr0w/Pokeclicker-desktop/releases/tag/v1.2.0), hence the `-unstable-*` versioning.
 
 ## Things done
 
 - Built on platform:
   - [x] x86_64-linux
   - [ ] aarch64-linux
-  - [ ] x86_64-darwin
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] [NixOS tests] in [nixos/tests].
@@ -45,12 +33,14 @@ On Wayland:
   - [ ] Module addition: when adding a new NixOS module.
   - [ ] Module update: when the change is significant.
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
 [NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
 [nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
 [CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
 [lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
 [maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
 [nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
@@ -58,5 +48,5 @@ On Wayland:
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/491823
-base-commit: 7b78400c6db81c8e44cfb34c37d61bca9797406d
+GitHub: https://github.com/NixOS/nixpkgs/pull/545651
+base-commit: f08e5ea2128daa250c07f6edd3f2552ec7cfaa18
