@@ -1,15 +1,15 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ory-hydra: init at 1.10.7
-Date: Sun, 17 May 2026 03:33:23 +0000
-Message-ID: <145747.closed.1778988803@nixpkgs.nixlore.dev>
-In-Reply-To: <145747@nixpkgs.nixlore.dev>
-References: <145747@nixpkgs.nixlore.dev>
+Subject: Re: rustPlatform.buildRustPackage: packages that support cross compilation fail to build on platforms that are cross compilation targets
+Date: Fri, 31 Jul 2026 10:28:30 +0000
+Message-ID: <145726.c5141901960@nixpkgs.nixlore.dev>
+In-Reply-To: <145726@nixpkgs.nixlore.dev>
+References: <145726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145747
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145726#issuecomment-5141901960
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+- #540824
