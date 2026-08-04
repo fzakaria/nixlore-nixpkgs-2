@@ -1,29 +1,17 @@
 From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/i2pd: refactor with freeformed submodule (RFC42)
-Date: Tue, 04 Aug 2026 20:23:34 +0000
-Message-ID: <225601.rc3715908460@nixpkgs.nixlore.dev>
-In-Reply-To: <225601.patch.42ddd277fbe4@nixpkgs.nixlore.dev>
-References: <225601@nixpkgs.nixlore.dev> <225601.patch.42ddd277fbe4@nixpkgs.nixlore.dev>
+Date: Tue, 04 Aug 2026 20:24:19 +0000
+Message-ID: <225601.r4766952715@nixpkgs.nixlore.dev>
+In-Reply-To: <225601@nixpkgs.nixlore.dev>
+References: <225601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225601#discussion_r3715908460
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225601#pullrequestreview-4766952715
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/i2pd.nix b/nixos/modules/services/networking/i2pd.nix
-> @@ -6,784 +6,550 @@
-> [...]
-> +              default = "error";
-> +              description = "The log level";
-> +            };
-> +            bandwidth = lib.mkOption {
-> +              type =
-> +                with types;
-> +                nullOr (oneOf [
-> +                  int
+Thank you for working on this. This PR is long overdue. I'd be happy to help out trying to push it past the goal line. Ping me if a week goes by without any activity.
 
-```suggestion
-                  ints.positive
-```
+Currently working on a NixOS test to accompany the new module, will hopefully post a patch in a day or two.
