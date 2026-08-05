@@ -1,93 +1,37 @@
-From: "Kai" <nankeen@users.noreply.github.com>
+From: "robsliwi" <robsliwi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pyinfra: 3.9.2 -> 3.11.3
-Date: Tue, 04 Aug 2026 23:50:35 +0000
-Message-ID: <549338.patch.5c5c068e362f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pyinfra: 3.9.2 -> 3.11.3, add pyinfra-testing
+Date: Wed, 05 Aug 2026 16:39:29 +0000
+Message-ID: <549338.c5194584011@nixpkgs.nixlore.dev>
 In-Reply-To: <549338@nixpkgs.nixlore.dev>
 References: <549338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549338/commits/5c5c068e362f7c203ea7c4a52c5662a2d8b99fc2
-X-GitHub-Login: nankeen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549338#issuecomment-5194584011
+X-GitHub-Login: robsliwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260805163929.I8hLLSxpDpNQIT07x_XLeuW-kIqcahspUFgLMFBeqcA@z>
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 549338`
+Commit: `8ff1960f9853ecd2a18bce885a6c342667a174eb`
 
 ---
- .../python-modules/pyinfra/default.nix        | 19 ++++++++++++-------
- 1 file changed, 12 insertions(+), 7 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/pyinfra/default.nix b/pkgs/development/python-modules/pyinfra/default.nix
-index bf32a81b7fc0..465c428fb6fb 100644
---- a/pkgs/development/python-modules/pyinfra/default.nix
-+++ b/pkgs/development/python-modules/pyinfra/default.nix
-@@ -8,7 +8,7 @@
-   uv-dynamic-versioning,
- 
-   # dependencies
--  click,
-+  cyclopts,
-   distro,
-   gevent,
-   jinja2,
-@@ -16,12 +16,15 @@
-   paramiko,
-   pydantic,
-   python-dateutil,
-+  pythonOlder,
-+  rich,
-   typeguard,
-   types-paramiko,
-+  typing-extensions,
- 
-   # tests
-   freezegun,
--  pyinfra-testgen,
-+  pyinfra-testing,
-   pytest-testinfra,
-   pytestCheckHook,
-   versionCheckHook,
-@@ -29,14 +32,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pyinfra";
--  version = "3.9.2";
-+  version = "3.11.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pyinfra-dev";
-     repo = "pyinfra";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-5qgPfBtPqysEtNCLFAgGAxlVK/CRH9VYmiC/98VWomI=";
-+    hash = "sha256-TUv2rcXbuSdGgBtDldKsoGatnPPYNzGgLVxFd9fp5iw=";
-   };
- 
-   build-system = [
-@@ -45,7 +48,7 @@ buildPythonPackage (finalAttrs: {
-   ];
- 
-   dependencies = [
--    click
-+    cyclopts
-     distro
-     gevent
-     jinja2
-@@ -53,14 +56,16 @@ buildPythonPackage (finalAttrs: {
-     paramiko
-     pydantic
-     python-dateutil
-+    rich
-     typeguard
-     types-paramiko
--  ];
-+  ]
-+  ++ lib.optionals (pythonOlder "3.11") [ typing-extensions ];
- 
-   nativeCheckInputs = [
-     freezegun
--    pyinfra-testgen
-     pytest-testinfra
-+    pyinfra-testing
-     pytestCheckHook
-     versionCheckHook
-   ];
+  :white_check_mark: 10 packages built:
+
+- pyinfra
+- pyinfra.dist
+- python313Packages.pyinfra
+- python313Packages.pyinfra-testing
+- python313Packages.pyinfra-testing.dist
+- python313Packages.pyinfra.dist
+- python314Packages.pyinfra
+- python314Packages.pyinfra-testing
+- python314Packages.pyinfra-testing.dist
+- python314Packages.pyinfra.dist
