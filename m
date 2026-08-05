@@ -1,17 +1,17 @@
 From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Add Plover plugins
-Date: Mon, 11 May 2026 03:46:38 +0000
-Message-ID: <89341.c4417460042@nixpkgs.nixlore.dev>
+Date: Wed, 05 Aug 2026 22:27:31 +0000
+Message-ID: <89341.c5198111980@nixpkgs.nixlore.dev>
 In-Reply-To: <89341@nixpkgs.nixlore.dev>
 References: <89341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89341#issuecomment-4417460042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89341#issuecomment-5198111980
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`python3.withPackages (ps: with ps; [ plover plover-lapwing-aio ])` is already working.
-
-The proposed installation-friendly wrapper constructed with `plover.withPlugins` (PR #518828) works, but it is suffering from `python-overridden.pkgs.python` forgetting the overriding carried by `python-overridden` (issue #518916).
+I reworked `plover.withPlugins` by letting `python3Packages.plover(|_4|_5)` provide `passthru.wrapPloverExes` for people who need custom overriding and `plover.withPlugins` as its shorthand for people who don't need custom overriding.
+The PR is now ready for review.
+- #518828
