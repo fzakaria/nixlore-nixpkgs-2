@@ -1,32 +1,32 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] couchdb-dump: fix version date
-Date: Fri, 07 Aug 2026 01:27:07 +0000
-Message-ID: <550063.patch.49d0941735c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] joycond: fix version date
+Date: Fri, 07 Aug 2026 01:27:08 +0000
+Message-ID: <550063.patch.d126ecd4fcda@nixpkgs.nixlore.dev>
 In-Reply-To: <550063@nixpkgs.nixlore.dev>
 References: <550063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550063/commits/49d0941735c7b22ed2cc3d9ddf1c4afc31eae79a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550063/commits/d126ecd4fcdaf73f3d382d0f1f1386fbae6f6fa7
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/danielebailo/couchdb-dump/commit/f59fa242d34e505cb22ecb2ad1ffba0f6402978c was made at 2021-06-24
+https://github.com/DanielOgorchock/joycond/commit/0df025ac5dc284b1f31172b6b252321ba788c4de was made at 2026-02-01
 ---
- pkgs/by-name/co/couchdb-dump/package.nix | 2 +-
+ pkgs/by-name/jo/joycond/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/co/couchdb-dump/package.nix b/pkgs/by-name/co/couchdb-dump/package.nix
-index 48bed57200b2..c716bf1b9bbf 100644
---- a/pkgs/by-name/co/couchdb-dump/package.nix
-+++ b/pkgs/by-name/co/couchdb-dump/package.nix
+diff --git a/pkgs/by-name/jo/joycond/package.nix b/pkgs/by-name/jo/joycond/package.nix
+index b91a66b73a3b..b6e76e124fe8 100644
+--- a/pkgs/by-name/jo/joycond/package.nix
++++ b/pkgs/by-name/jo/joycond/package.nix
 @@ -13,7 +13,7 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "couchdb-dump";
--  version = "0-unstable-2021-07-24";
-+  version = "0-unstable-2021-06-24";
+ 
+ stdenv.mkDerivation {
+   pname = "joycond";
+-  version = "0-unstable-2026-03-02";
++  version = "0-unstable-2026-02-01";
  
    src = fetchFromGitHub {
-     owner = "danielebailo";
+     owner = "DanielOgorchock";
