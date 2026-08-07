@@ -1,32 +1,32 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] gklib: fix version date
-Date: Fri, 07 Aug 2026 01:27:21 +0000
-Message-ID: <550063.patch.fc7f76fac58a@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] foomatic-db-engine: fix version date
+Date: Fri, 07 Aug 2026 01:27:22 +0000
+Message-ID: <550063.patch.f19246397bc2@nixpkgs.nixlore.dev>
 In-Reply-To: <550063@nixpkgs.nixlore.dev>
 References: <550063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550063/commits/fc7f76fac58a8c2a5080bc50ea5a31aba5c8ec2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550063/commits/f19246397bc2a398b474c05304d50836ec924d3e
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/KarypisLab/GKlib/commit/6e7951358fd896e2abed7887196b6871aac9f2f8 was made at 2025-07-05
+https://github.com/OpenPrinting/foomatic-db-engine/commit/e4e7b9cd28ba160428f82bc5234559d1f50e5c42 was made at 2026-04-03
 ---
- pkgs/by-name/gk/gklib/package.nix | 2 +-
+ pkgs/by-name/fo/foomatic-db-engine/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/gk/gklib/package.nix b/pkgs/by-name/gk/gklib/package.nix
-index bb3fa4fe1fc3..66dcd9f7bd0a 100644
---- a/pkgs/by-name/gk/gklib/package.nix
-+++ b/pkgs/by-name/gk/gklib/package.nix
-@@ -8,7 +8,7 @@
+diff --git a/pkgs/by-name/fo/foomatic-db-engine/package.nix b/pkgs/by-name/fo/foomatic-db-engine/package.nix
+index b2179b863663..d41f34dafeb3 100644
+--- a/pkgs/by-name/fo/foomatic-db-engine/package.nix
++++ b/pkgs/by-name/fo/foomatic-db-engine/package.nix
+@@ -18,7 +18,7 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gklib";
--  version = "5.1.1-unstable-2025-07-15";
-+  version = "5.1.1-unstable-2025-07-05";
+ perlPackages.buildPerlPackage rec {
+   pname = "foomatic-db-engine";
+-  version = "0-unstable-2026-04-13";
++  version = "0-unstable-2026-04-03";
  
    src = fetchFromGitHub {
-     owner = "KarypisLab";
+     # there is also a daily snapshot at the `downloadPage`,
