@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `plasmashell -v` segfaults
-Date: Tue, 26 May 2026 18:56:35 +0000
-Message-ID: <220168.c4547615971@nixpkgs.nixlore.dev>
-In-Reply-To: <220168@nixpkgs.nixlore.dev>
-References: <220168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Helpers to share nix expressions with upstream
+Date: Mon, 10 Aug 2026 12:05:25 +0000
+Message-ID: <220530.c5239861989@nixpkgs.nixlore.dev>
+In-Reply-To: <220530@nixpkgs.nixlore.dev>
+References: <220530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220168#issuecomment-4547615971
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220530#issuecomment-5239861989
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/making-debugging-with-stack-traces-work-with-drkonqui-kde-plasma/77851/1
+Consider this is stale and likely not going to be accepted in current form, I am closing the pr. Feel free to reopen anytime
