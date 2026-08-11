@@ -1,17 +1,17 @@
-From: "robsliwi" <robsliwi@users.noreply.github.com>
+From: "nankeen" <nankeen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pyinfra: 3.9.2 -> 3.10.0, add pyinfra-testing
-Date: Thu, 06 Aug 2026 05:05:01 +0000
-Message-ID: <549338.rc3726029401@nixpkgs.nixlore.dev>
+Date: Tue, 11 Aug 2026 17:25:18 +0000
+Message-ID: <549338.rc3760219577@nixpkgs.nixlore.dev>
 In-Reply-To: <549338.rc3722419243@nixpkgs.nixlore.dev>
 References: <549338@nixpkgs.nixlore.dev> <549338.rc3722419243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549338#discussion_r3726029401
-X-GitHub-Login: robsliwi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549338#discussion_r3760219577
+X-GitHub-Login: nankeen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260806050501.NxOsD-IeBJ5z_Kmb7m0EpvZo0bi-OFZhYMk5G2dImkA@z>
+Message-ID: <20260811172518.fRbJfsOY8z9Kx98c0_tP66xykf58D-KHygi6OIZEPI8@z>
 
 > diff --git a/pkgs/development/python-modules/pyinfra-testing/default.nix b/pkgs/development/python-modules/pyinfra-testing/default.nix
 > @@ -0,0 +1,44 @@
@@ -25,5 +25,4 @@ Message-ID: <20260806050501.NxOsD-IeBJ5z_Kmb7m0EpvZo0bi-OFZhYMk5G2dImkA@z>
 > +    license = lib.licenses.mit;
 > +    maintainers = [ lib.maintainers.dotlambda ];
 
-Hi @nankeen and welcome! 🤗 
-Have stumbled across https://github.com/NixOS/nixpkgs/tree/master/maintainers#how-to-become-a-maintainer already? If you're fine with it, please add yourself. If not, I'll step in as a maintainer for this package.
+Ah I don't think I can commit to being a maintainer. Would appreciate the step in. Updated the maintainer.
