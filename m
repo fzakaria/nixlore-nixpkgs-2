@@ -1,23 +1,15 @@
-From: "asarra" <asarra@users.noreply.github.com>
+From: "isomorpheme" <isomorpheme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-language-server: disable when python>=3.9
-Date: Sun, 31 May 2026 11:57:03 +0000
-Message-ID: <121382.c4586614181@nixpkgs.nixlore.dev>
-In-Reply-To: <121382@nixpkgs.nixlore.dev>
-References: <121382@nixpkgs.nixlore.dev>
+Subject: Re: Bring the Haskell documentation back into nixpkgs
+Date: Fri, 14 Aug 2026 10:37:41 +0000
+Message-ID: <121403.c5292352280@nixpkgs.nixlore.dev>
+In-Reply-To: <121403@nixpkgs.nixlore.dev>
+References: <121403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121382#issuecomment-4586614181
-X-GitHub-Login: asarra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121403#issuecomment-5292352280
+X-GitHub-Login: isomorpheme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > > To be blunt: Fuck Palantir.
-> > 
-> > Probably want to avoid dialogue like this in public, we now have a github reference to one of their tickets with this PR and all of it's contents :)
-> 
-> I don't see a problem with voicing a political opinion here, especially since we did not let that get in the way of technical decisions.
-
-I agree. Especially since what we've seen recently in the news about them.
-
-Absolutely, fuck Palantir.
+The current nixpkgs manual still links to this issue from the Haskell section. Since it's closed, does that mean the link can removed, or is there still content to be migrated that's tracker by another issue?
