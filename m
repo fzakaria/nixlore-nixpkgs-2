@@ -1,26 +1,21 @@
 From: "Deric-W" <Deric-W@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/fail2ban: add option to enable sending mail
-Date: Sat, 15 Aug 2026 04:58:02 +0000
-Message-ID: <157364.rc3788540775@nixpkgs.nixlore.dev>
-In-Reply-To: <157364.patch.7fdb6f7c3746@nixpkgs.nixlore.dev>
-References: <157364@nixpkgs.nixlore.dev> <157364.patch.7fdb6f7c3746@nixpkgs.nixlore.dev>
+Date: Sat, 15 Aug 2026 05:22:51 +0000
+Message-ID: <157364.r4942949490@nixpkgs.nixlore.dev>
+In-Reply-To: <157364@nixpkgs.nixlore.dev>
+References: <157364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157364#discussion_r3788540775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157364#pullrequestreview-4942949490
 X-GitHub-Login: Deric-W
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/fail2ban.nix b/nixos/modules/services/security/fail2ban.nix
-> @@ -327,6 +354,12 @@ in
->        # Actions
->        banaction   = ${cfg.banaction}
->        banaction_allports = ${cfg.banaction-allports}
-> +      ${optionalString cfg.mail.enable ''
-> +        # Mail
-> +        mta = mail
+Changes requested.
 
-Is there a particular reason you selected mail instead of sendmail?
+Thanks, and sorry for having to wait for so long.
 
-I never used it, but a quick search suggests it uses sendmail under the hood, which would allow the mailutils dependency to be removed.
+I left some feedback, but I think the required sandboxing changes are specific to the MTA being used, since when using a recent postfix version (via sendmail, but I think mail uses it under the hood?) I had to add `CapabilityBoundingSet = [ "CAP_DAC_OVERRIDE" ]` to make it work.
+
+I think it would be nice if some tests are added to ensure that the most important MTAs work with the remaining sandboxing, but if that is too much for you I can look into that.
