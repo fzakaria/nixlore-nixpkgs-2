@@ -1,15 +1,15 @@
-From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Multiple `allowUnfreePredicate`s should compose with `or`
-Date: Tue, 27 Jan 2026 11:19:40 +0000
-Message-ID: <197325.closed.1769512780@nixpkgs.nixlore.dev>
-In-Reply-To: <197325@nixpkgs.nixlore.dev>
-References: <197325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] all-packages: cleanup using `statix` and `deadnix`
+Date: Mon, 17 Aug 2026 17:29:13 +0000
+Message-ID: <197108.closed.1786987753@nixpkgs.nixlore.dev>
+In-Reply-To: <197108@nixpkgs.nixlore.dev>
+References: <197108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197325
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197108
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
