@@ -1,13 +1,13 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "inkpot-monkey" <inkpot-monkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/79] Networkd containers
-Date: Wed, 13 Aug 2025 05:30:05 +0000
-Message-ID: <140669.closed.1755063005@nixpkgs.nixlore.dev>
-In-Reply-To: <140669@nixpkgs.nixlore.dev>
-References: <140669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Netfilter packages/updates
+Date: Fri, 21 Aug 2026 17:26:55 +0000
+Message-ID: <140994.closed.1787333215@nixpkgs.nixlore.dev>
+In-Reply-To: <140994@nixpkgs.nixlore.dev>
+References: <140994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140669
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140994
+X-GitHub-Login: inkpot-monkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
