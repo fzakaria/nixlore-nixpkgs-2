@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Packaging request] Speek
-Date: Tue, 02 Sep 2025 15:36:05 +0000
-Message-ID: <178848.closed.1756827365@nixpkgs.nixlore.dev>
-In-Reply-To: <178848@nixpkgs.nixlore.dev>
-References: <178848@nixpkgs.nixlore.dev>
+Subject: Re: NixOS/NixOps docs: use general location mapping support from #174460
+Date: Wed, 26 Aug 2026 12:39:09 +0000
+Message-ID: <178572.c5425415460@nixpkgs.nixlore.dev>
+In-Reply-To: <178572@nixpkgs.nixlore.dev>
+References: <178572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/178848
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/178572#issuecomment-5425415460
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+The XSL implementation mentioned in this issue no longer exists, but nixos-render-docs/options.py still contains the Nixpkgs/NixOps-specific fallback that this issue intended to remove. NixOS should emit { name, url } declaration mappings through transformOptions, after which the renderer special cases can be removed. The NixOps part appears obsolete.
