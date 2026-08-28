@@ -1,15 +1,15 @@
-From: "bcc32" <bcc32@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/samba: Define RequiresMountsFor as a list
-Date: Mon, 23 Feb 2026 06:09:28 +0000
-Message-ID: <227467.closed.1771826968@nixpkgs.nixlore.dev>
-In-Reply-To: <227467@nixpkgs.nixlore.dev>
-References: <227467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Ankit-gautam23/issue#227493
+Date: Fri, 28 Aug 2026 23:34:37 +0000
+Message-ID: <227511.c5458857245@nixpkgs.nixlore.dev>
+In-Reply-To: <227511@nixpkgs.nixlore.dev>
+References: <227511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227467
-X-GitHub-Login: bcc32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227511#issuecomment-5458857245
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+No longer needed on master, closing.
