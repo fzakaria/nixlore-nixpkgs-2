@@ -1,18 +1,16 @@
-From: "robsliwi" <robsliwi@users.noreply.github.com>
+From: "nankeen" <nankeen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pyinfra: 3.9.2 -> 3.11.3, add pyinfra-testing
-Date: Sat, 22 Aug 2026 11:35:05 +0000
-Message-ID: <549338.r5000027258@nixpkgs.nixlore.dev>
+Date: Fri, 28 Aug 2026 16:52:41 +0000
+Message-ID: <549338.c5455292121@nixpkgs.nixlore.dev>
 In-Reply-To: <549338@nixpkgs.nixlore.dev>
 References: <549338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549338#pullrequestreview-5000027258
-X-GitHub-Login: robsliwi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549338#issuecomment-5455292121
+X-GitHub-Login: nankeen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260822113505.uZW5ZjgpbY0iGW493PMv0L3RT66ogwX33Xmb2HTnUXo@z>
+Message-ID: <20260828165241.nBx8-Xsgw5JOjtRlP4on-IWJ1qvUuEjowW2sxN2GNUs@z>
 
-Approved.
-
-Reviewed-by: robsliwi <robsliwi@users.noreply.github.com>
+@robsliwi should we ping someone to approve the workflows so this can merge?
