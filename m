@@ -1,15 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Failing test: nixosTests.hocker-fetchdocker
-Date: Fri, 02 Jan 2026 13:25:43 +0000
-Message-ID: <122263.closed.1767360343@nixpkgs.nixlore.dev>
-In-Reply-To: <122263@nixpkgs.nixlore.dev>
-References: <122263@nixpkgs.nixlore.dev>
+Subject: Re: cypress: EACCESS when running project in browser
+Date: Tue, 01 Sep 2026 16:03:28 +0000
+Message-ID: <122425.c5496779191@nixpkgs.nixlore.dev>
+In-Reply-To: <122425@nixpkgs.nixlore.dev>
+References: <122425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122263
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122425#issuecomment-5496779191
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I'm not pursuing this.
