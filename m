@@ -1,15 +1,19 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Chromium in container `Fontconfig error: Cannot load default config file: No such file: (null)`
-Date: Wed, 15 Jul 2026 11:19:17 +0000
-Message-ID: <176081.closed.1784114357@nixpkgs.nixlore.dev>
-In-Reply-To: <176081@nixpkgs.nixlore.dev>
-References: <176081@nixpkgs.nixlore.dev>
+Subject: Re: Networkmanager lauch dnsmasq frequently after updated to 22.05
+Date: Sat, 05 Sep 2026 14:18:05 +0000
+Message-ID: <176554.c5552415341@nixpkgs.nixlore.dev>
+In-Reply-To: <176554@nixpkgs.nixlore.dev>
+References: <176554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176081
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176554#issuecomment-5552415341
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+I believe this is clarified in the documentation now
+
+https://wiki.nixos.org/wiki/NetworkManager#DNS_Management
+
+(Sorry for necroposting)
