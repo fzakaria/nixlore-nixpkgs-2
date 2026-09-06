@@ -1,17 +1,17 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnome-weather: migrate to typescript 7
-Date: Sun, 06 Sep 2026 14:04:13 +0000
-Message-ID: <560560@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] decibels: migrate to typescript 7
+Date: Sun, 06 Sep 2026 14:15:06 +0000
+Message-ID: <560563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560563
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260906140413.hB37bxpJBdnnlcX_o7WkJ7Y0ykedFcbEfmRnEsdEYrQ@z>
+Message-ID: <20260906141506.3G1I_uGo992k2uoDrvkYbaQzn9u7sq_j1dgoOkwFko8@z>
 
-... with patches from https://t2linux.com/packages/gnome-weather
+... with patches from https://t2linux.com/packages/decibels
 
 ## Things done
 
@@ -20,7 +20,7 @@ Message-ID: <20260906140413.hB37bxpJBdnnlcX_o7WkJ7Y0ykedFcbEfmRnEsdEYrQ@z>
 - Built on platform:
   - [x] x86_64-linux
   - [ ] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-darwin
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
@@ -48,5 +48,5 @@ Message-ID: <20260906140413.hB37bxpJBdnnlcX_o7WkJ7Y0ykedFcbEfmRnEsdEYrQ@z>
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/560560
+GitHub: https://github.com/NixOS/nixpkgs/pull/560563
 base-commit: 6e934ce883ada862c7eea968fd2a1f63cb4184de
