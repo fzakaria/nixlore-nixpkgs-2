@@ -1,27 +1,55 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kooha: actually run installCheckPhase
-Date: Sun, 13 Dec 2026 23:27:41 +0000
-Message-ID: <601863.c7682575937@nixpkgs.nixlore.dev>
-In-Reply-To: <601863@nixpkgs.nixlore.dev>
-References: <601863@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnome-weather: migrate to typescript 7
+Date: Sun, 06 Sep 2026 14:04:14 +0000
+Message-ID: <560560.patch.82f59abd521a@nixpkgs.nixlore.dev>
+In-Reply-To: <560560@nixpkgs.nixlore.dev>
+References: <560560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601863#issuecomment-7682575937
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560560/commits/82f59abd521a90d76c8d5ec5d8ef6a55f87441dd
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 601863`
-Commit: `ec80eeb845210e544f9ede76e601afe11a0091d2`
-
 ---
-### `x86_64-linux`
+ pkgs/by-name/gn/gnome-weather/package.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-  ✅ 1 package built:
-
-- kooha
+diff --git a/pkgs/by-name/gn/gnome-weather/package.nix b/pkgs/by-name/gn/gnome-weather/package.nix
+index 8c53958f3e36..840750f6c5ce 100644
+--- a/pkgs/by-name/gn/gnome-weather/package.nix
++++ b/pkgs/by-name/gn/gnome-weather/package.nix
+@@ -17,7 +17,7 @@
+   geoclue2,
+   python3,
+   gsettings-desktop-schemas,
+-  typescript_5,
++  typescript_7,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -29,6 +29,14 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-V951eGBfkfmrQAVRznc423UFvIj0KjPHDOenAWf9tRM=";
+   };
+ 
++  patches = [
++    (fetchurl {
++      name = "hotfix-typescript6.patch";
++      url = "https://github.com/rxrbln/t2sde/raw/a647cfe05c5affe5067539a50e905b47e886abc9/package/gnome/gnome-weather/hotfix-typescript6.patch";
++      hash = "sha256-WKiSTWpPrgq2HwjODYXVMiZmi/e/wHYdKszH59O6XXs=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     desktop-file-utils
+     pkg-config
+@@ -38,7 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
+     python3
+     gobject-introspection
+     gjs
+-    typescript_5
++    typescript_7
+   ];
+ 
+   buildInputs = [
