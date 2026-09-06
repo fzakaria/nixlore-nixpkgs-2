@@ -1,50 +1,66 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] decibels: migrate to typescript 7
-Date: Sun, 06 Sep 2026 14:15:06 +0000
-Message-ID: <560563@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] decibels: migrate to typescript 7
+Date: Sun, 06 Sep 2026 14:15:07 +0000
+Message-ID: <560563.patch.457f5b56322d@nixpkgs.nixlore.dev>
+In-Reply-To: <560563@nixpkgs.nixlore.dev>
+References: <560563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560563/commits/457f5b56322ddb4ddf97acb880adacf5f8ba110e
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260906141506.WvDB4hRHDT5LsXjdRoM5VTqJ6lMFRLjqt2Pk3tGrKMY@z>
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/560563
-base-commit: 98b0840b480d6bce3db1c57d162fb07fc6937ffa
+ pkgs/by-name/de/decibels/package.nix | 17 ++++++++++++++---
+ 1 file changed, 14 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/de/decibels/package.nix b/pkgs/by-name/de/decibels/package.nix
+index 918925d5a6b2..a621d11df929 100644
+--- a/pkgs/by-name/de/decibels/package.nix
++++ b/pkgs/by-name/de/decibels/package.nix
+@@ -11,7 +11,7 @@
+   meson,
+   ninja,
+   pkg-config,
+-  typescript_5,
++  typescript_7,
+   wrapGAppsHook4,
+   gnome,
+ }:
+@@ -24,6 +24,17 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-mme6FN8jUXyEn8/ep2THOiQeWQVSmbEl6YrqsqeAGtU=";
+   };
+ 
++  patches = [
++    (fetchurl {
++      url = "https://github.com/rxrbln/t2sde/raw/77c85e18a3f99567c225ddd3932379d284d43018/package/audio/decibels/hotfix-ts-expect-error.patch";
++      hash = "sha256-9FNQlzFRUoAzeuzBAZzo3goLLag0e+ZXwzoGCZ9F+Wg=";
++    })
++    (fetchurl {
++      url = "https://github.com/rxrbln/t2sde/raw/77c85e18a3f99567c225ddd3932379d284d43018/package/audio/decibels/typescript6.patch";
++      hash = "sha256-NvDEUN2uLm/IsuPo/cwZ1AB+8E4ZmI39+HE+8d9JxAM=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     appstream
+     blueprint-compiler
+@@ -31,7 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
+     meson
+     ninja
+     pkg-config
+-    typescript_5
++    typescript_7
+     wrapGAppsHook4
+   ];
+ 
+@@ -67,6 +78,6 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.gpl3Only;
+     teams = [ lib.teams.gnome ];
+     mainProgram = "org.gnome.Decibels";
+-    platforms = lib.platforms.linux;
++    # platforms = lib.platforms.linux;
+   };
+ })
