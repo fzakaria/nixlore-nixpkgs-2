@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnome-weather: migrate to typescript 7
-Date: Sun, 06 Sep 2026 14:04:13 +0000
-Message-ID: <560560@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] decibels: migrate to typescript 7
+Date: Sun, 06 Sep 2026 14:15:06 +0000
+Message-ID: <560563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560563
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260906140413.nTeaLnllSghK80PWRGRri3QDCFt4A2dRMUoR21rj1IQ@z>
+Message-ID: <20260906141506.EnHm__qXxLhZWEV-4B29z1wVzPBkpYHOZ-Gcdee8qPc@z>
 
 ## Things done
 
@@ -46,5 +46,5 @@ Message-ID: <20260906140413.nTeaLnllSghK80PWRGRri3QDCFt4A2dRMUoR21rj1IQ@z>
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/560560
+GitHub: https://github.com/NixOS/nixpkgs/pull/560563
 base-commit: 6e934ce883ada862c7eea968fd2a1f63cb4184de
