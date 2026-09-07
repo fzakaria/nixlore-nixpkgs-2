@@ -1,16 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "no-mood" <no-mood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Declarative containers ignore networking.nameservers, even with privateNetwork=true
-Date: Mon, 01 Jun 2026 02:03:44 +0000
-Message-ID: <162686.c4589016478@nixpkgs.nixlore.dev>
-In-Reply-To: <162686@nixpkgs.nixlore.dev>
-References: <162686@nixpkgs.nixlore.dev>
+Subject: Re: Module Request - Kopia
+Date: Mon, 07 Sep 2026 08:38:43 +0000
+Message-ID: <163024.c5567817377@nixpkgs.nixlore.dev>
+In-Reply-To: <163024@nixpkgs.nixlore.dev>
+References: <163024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162686#issuecomment-4589016478
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163024#issuecomment-5567817377
+X-GitHub-Login: no-mood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My solution is to use
-https://github.com/fpletz/nixos-nspawn
+Any updates on this? I'm happy to help :)
