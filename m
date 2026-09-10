@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "m13v" <m13v@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/37] WIP: Python: wrap and patch using `requiredPythonModules` instead of `propagatedBuildInputs`
-Date: Tue, 03 Mar 2026 19:40:29 +0000
-Message-ID: <102613.c3993127920@nixpkgs.nixlore.dev>
-In-Reply-To: <102613@nixpkgs.nixlore.dev>
-References: <102613@nixpkgs.nixlore.dev>
+Subject: Re: system.autoUpgrade: run when shutting down
+Date: Thu, 10 Sep 2026 21:56:51 +0000
+Message-ID: <102745.c5625976972@nixpkgs.nixlore.dev>
+In-Reply-To: <102745@nixpkgs.nixlore.dev>
+References: <102745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102613#issuecomment-3993127920
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102745#issuecomment-5625976972
+X-GitHub-Login: m13v
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/properly-dealing-with-ml-cuda-python/75847/9
+the sharp edge with running autoUpgrade at shutdown is that shutdown is exactly when nobody's watching. a channel that didn't resolve or a build that failed doesn't block the poweroff, it just leaves you on the old generation and the machine goes dark. next boot looks fine, so you think you're patched when you're actually behind, and there's no journal anyone reads at 2am. a systemd timer at least fails loud and retries. worth writing the shutdown job's exit status somewhere that survives the reboot, else a visible 'upgrade failed' becomes a silent 'nothing happened'.
