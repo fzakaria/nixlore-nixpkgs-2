@@ -1,15 +1,17 @@
-From: "asarra" <asarra@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pam: add option to control how pam_unix hashes passwords
-Date: Mon, 07 Sep 2026 07:48:11 +0000
-Message-ID: <208603.c5567190065@nixpkgs.nixlore.dev>
-In-Reply-To: <208603@nixpkgs.nixlore.dev>
-References: <208603@nixpkgs.nixlore.dev>
+Subject: Re: Ephemeral rootfs setup: root user doesn't get password set
+Date: Thu, 17 Sep 2026 03:27:25 +0000
+Message-ID: <208766.c5708012176@nixpkgs.nixlore.dev>
+In-Reply-To: <208766@nixpkgs.nixlore.dev>
+References: <208766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208603#issuecomment-5567190065
-X-GitHub-Login: asarra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208766#issuecomment-5708012176
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any update?
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/initrd-build-error-failed-to-copy-nix-store-systemd-to-root-nix-store-systemd/80119/1
