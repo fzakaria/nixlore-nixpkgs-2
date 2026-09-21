@@ -1,15 +1,15 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "TheFlameFish" <TheFlameFish@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Configuring for a hip dependency produces CMake Error in hip-config.cmake during build
-Date: Wed, 11 Mar 2026 15:50:26 +0000
-Message-ID: <216655.closed.1773244226@nixpkgs.nixlore.dev>
-In-Reply-To: <216655@nixpkgs.nixlore.dev>
-References: <216655@nixpkgs.nixlore.dev>
+Subject: Re: blueman fail to apply network settings
+Date: Mon, 21 Sep 2026 18:34:14 +0000
+Message-ID: <216610.c5765558522@nixpkgs.nixlore.dev>
+In-Reply-To: <216610@nixpkgs.nixlore.dev>
+References: <216610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216655
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216610#issuecomment-5765558522
+X-GitHub-Login: TheFlameFish
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Still happening to me in Sep 2026.
