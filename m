@@ -1,19 +1,17 @@
-From: "nealfennimore" <nealfennimore@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: wazuh-agent
-Date: Thu, 27 Aug 2026 18:17:01 +0000
-Message-ID: <230623.c5443369840@nixpkgs.nixlore.dev>
-In-Reply-To: <230623@nixpkgs.nixlore.dev>
-References: <230623@nixpkgs.nixlore.dev>
+Subject: Re: llvmPackages: how to include dynamic libraries only? (in a closure)
+Date: Wed, 23 Sep 2026 22:12:33 +0000
+Message-ID: <230616.c5803820124@nixpkgs.nixlore.dev>
+In-Reply-To: <230616@nixpkgs.nixlore.dev>
+References: <230616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230623#issuecomment-5443369840
-X-GitHub-Login: nealfennimore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230616#issuecomment-5803820124
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ended up getting this working on my local system with the latest agent version 4.14.7: https://github.com/nealfennimore/wazuh-agent-nixos. 
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-[Most of the modules are working](https://github.com/nealfennimore/wazuh-agent-nixos/blob/main/docs/implementation-status.md) except a few and I'm running against the wazuh integration tests. I have it running now against my server and most functionality appears to be there, though I'm sure there's some items missed. The systemd units are hardened and most of the `/var/ossec` directories are now linked to the nix store as needed.
-
-If someone wants to help get this packaged for nixpkgs - be my guest.
+https://discourse.nixos.org/t/visualizing-nix-closures/80102/4
