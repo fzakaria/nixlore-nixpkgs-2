@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] caesium-image-compressor: init at 2.4.0
-Date: Sun, 27 Sep 2026 20:50:00 +0000
-Message-ID: <232527.closed.1790542200@nixpkgs.nixlore.dev>
+Date: Thu, 01 Oct 2026 15:11:00 +0000
+Message-ID: <232527.c5934307149@nixpkgs.nixlore.dev>
 In-Reply-To: <232527@nixpkgs.nixlore.dev>
 References: <232527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232527
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232527#issuecomment-5934307149
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I'm not sure this upstream project is maintained enough to include it in Nixpkgs, but I created https://github.com/Lymphatus/caesium-image-compressor/pull/392 and if that's merged I'll open a new PR for this package here in Nixpkgs.
