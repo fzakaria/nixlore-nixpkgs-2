@@ -1,15 +1,15 @@
-From: "NeuralModder" <NeuralModder@users.noreply.github.com>
+From: "dpk" <dpk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: get_iplayer (and possibly other Perl programs) does not start on Mac OS, due to long shebang line
-Date: Wed, 17 Dec 2025 06:42:00 +0000
-Message-ID: <212080.c3663889060@nixpkgs.nixlore.dev>
+Date: Thu, 01 Oct 2026 11:19:36 +0000
+Message-ID: <212080.c5930250539@nixpkgs.nixlore.dev>
 In-Reply-To: <212080@nixpkgs.nixlore.dev>
 References: <212080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212080#issuecomment-3663889060
-X-GitHub-Login: NeuralModder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212080#issuecomment-5930250539
+X-GitHub-Login: dpk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed in #349743, though it hasn't landed in master just yet. See https://github.com/NixOS/nixpkgs/issues/281094#issuecomment-3663886090 for a bit of context.
+Closing as this issue seems to be resolved
