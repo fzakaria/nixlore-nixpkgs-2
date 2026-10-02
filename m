@@ -1,17 +1,16 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Svenum" <Svenum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CheckMeta does not work
-Date: Fri, 17 Apr 2026 22:56:21 +0000
-Message-ID: <191124.c4271788611@nixpkgs.nixlore.dev>
-In-Reply-To: <191124@nixpkgs.nixlore.dev>
-References: <191124@nixpkgs.nixlore.dev>
+Subject: Re: hardware.logitech.wireless.enableGraphical should also add the user to the uinput
+Date: Fri, 02 Oct 2026 22:01:06 +0000
+Message-ID: <191303.c5962160289@nixpkgs.nixlore.dev>
+In-Reply-To: <191303@nixpkgs.nixlore.dev>
+References: <191303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191124#issuecomment-4271788611
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191303#issuecomment-5962160289
+X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The derivation will fail with the usual warning, but actually it should fail with "invalid meta" instead.
-
-Why should it fail with an invalid metadata error instead of the insecure/broken error?
+@dedsm is this still the case, if yes I can add it to the new `programs.solaar` module (https://search.nixos.org/options?channel=unstable&query=solaar&type=options) like hits:
+`programs.solaar.users = ["user1" "user2"];`
