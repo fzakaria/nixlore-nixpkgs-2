@@ -1,17 +1,17 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.wled: 0.4.4 -> 0.5.0
-Date: Fri, 05 Jun 2026 17:03:21 +0000
-Message-ID: <126319.c4633738893@nixpkgs.nixlore.dev>
-In-Reply-To: <126319@nixpkgs.nixlore.dev>
-References: <126319@nixpkgs.nixlore.dev>
+Subject: Re: nixos-install fails with getting attributes of path /nix/store/...: No such file or directory
+Date: Tue, 06 Oct 2026 18:49:42 +0000
+Message-ID: <126141.c6023181391@nixpkgs.nixlore.dev>
+In-Reply-To: <126141@nixpkgs.nixlore.dev>
+References: <126141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126319#issuecomment-4633738893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126141#issuecomment-6023181391
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-https://discourse.nixos.org/t/i-installed-home-assistant-with-the-nix-module-is-this-fine/78069/2
+https://discourse.nixos.org/t/error-getting-attributes-of-path-when-using-my-substituter/80448/1
