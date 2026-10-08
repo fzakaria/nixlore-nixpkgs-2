@@ -1,34 +1,38 @@
 From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [Tracking Issue] `__structuredAttrs` TODOs and FIXMEs
-Date: Mon, 14 Sep 2026 10:05:52 +0000
-Message-ID: <205690.c5662302849@nixpkgs.nixlore.dev>
+Date: Thu, 08 Oct 2026 20:40:57 +0000
+Message-ID: <205690.c6068652423@nixpkgs.nixlore.dev>
 In-Reply-To: <205690@nixpkgs.nixlore.dev>
 References: <205690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205690#issuecomment-5662302849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205690#issuecomment-6068652423
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I want to see how close I can get to `nixpkgs.hello` having the same closure whether or not `strictDepsByDefault` / `structuredAttrsByDefault` are enabled on the instance of nixpkgs before I get bored or frustrated.
+Hurray, the `buildPython*` functions now also set `__structuredAttrs = true;` by default (on staging).
 
-Arbitrary milestone reached (on staging):
+This is not my work, but I thought it might be good to mention here, because a) it's a very nice improvement and b) it means it's no longer necessary to add it in modernization / cleanup PRs (in fact, please don't). Python has a very large package set and I plan on cleaning up the existing redundant values if someone else doesn't do it first and I'm looking into possibly enforcing it via an extension of https://github.com/NixOS/nixpkgs/pull/564651 . ~Until this has landed on master, new packages still need it because nixpkgs-vet doesn't allow new packages that don't enable it.~
+
+As a side note (since there is some overlap in modernization efforts), Python, Rust and Go all are `strictDeps = true;` by default as well, so no need to add those explicitly either.
+
+Using an updated version of https://github.com/NixOS/nixpkgs/issues/205690#issuecomment-4703218444 :
 
 ```
-nix-repl> pkgs = import ./. { }                                                                                                                                                         
-nix-repl> pkgs.hello
-«derivation /nix/store/g7fvi4lyfhc0x2jn09ppnyhy529jclxi-hello-2.12.3.drv»
-nix-repl> pkgsSASD = import ./. { config = { structuredAttrsByDefault = true; strictDepsByDefault = true; }; }
-nix-repl> pkgsSASD.hello
-«derivation /nix/store/g7fvi4lyfhc0x2jn09ppnyhy529jclxi-hello-2.12.3.drv»
+{
+  __structuredAttrs = {
+    false = 63005;
+    true = 49411;
+    unset = 170;
+  };
+  strictDeps = {
+    false = 57959;
+    true = 54457;
+    unset = 170;
+  };
+}
 ```
 
-The `outPath`s have been identical for a while, but with https://github.com/NixOS/nixpkgs/pull/552662 this is now the same derivation.
-
-Thanks to all who helped with with reviewing and fixing up issues that fell through the cracks!
-
-The Go compiler is also the same derivation now, and after https://github.com/NixOS/nixpkgs/pull/555294 individual packages with `vendorHash` set should be "SA/SD-ready" (of course arbitrary dependencies will still often change the derivation).
-
-I'm hoping to get Rust into the same state as well (it's a couple of PRs away still), but maybe I need a break from this kind of thing :)
+As expected, a massive jump, we are now at ~44% `__structuredAttrs` and ~48% `strictDeps`.
