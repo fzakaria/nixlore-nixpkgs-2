@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Separate static libraries to dev outputs automatically
-Date: Wed, 23 Sep 2026 22:12:32 +0000
-Message-ID: <164141.c5803819946@nixpkgs.nixlore.dev>
-In-Reply-To: <164141@nixpkgs.nixlore.dev>
-References: <164141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] minio: declarative creation of buckets/groups/policies/users (#89559)
+Date: Fri, 16 Oct 2026 13:45:48 +0000
+Message-ID: <164235.c6216868986@nixpkgs.nixlore.dev>
+In-Reply-To: <164235@nixpkgs.nixlore.dev>
+References: <164235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/164141#issuecomment-5803819946
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164235#issuecomment-6216868986
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Minio and it's module have been dropped from nixpkgs. Closing this therefore.
 
-https://discourse.nixos.org/t/visualizing-nix-closures/80102/4
+Reference: #490996
