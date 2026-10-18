@@ -1,21 +1,52 @@
-From: "81reap" <81reap@users.noreply.github.com>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cudaPackages: cannot use `override` on packages
-Date: Thu, 05 Nov 2026 04:54:15 +0000
-Message-ID: <250549.c6650034425@nixpkgs.nixlore.dev>
-In-Reply-To: <250549@nixpkgs.nixlore.dev>
-References: <250549@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rill: init at 0.7.0
+Date: Sun, 18 Oct 2026 15:29:43 +0000
+Message-ID: <575637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250549#issuecomment-6650034425
-X-GitHub-Login: 81reap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575637
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261018152943.ux4vZcg2t01-teYVf7viNPx89T4Li5ymcXlu81k4E5M@z>
 
-I think this is fixed now
+Adds rill, a neat little scrolling wm written in zig:
 
-```bash
-$ nix-instantiate -E '(import ./. { config = { allowUnfree = true; cudaSupport = true; }; }).cudaPackages.libcublas.override { }'
-warning: you did not specify '--add-root'; the result might be removed by the garbage collector
-/nix/store/y9rk7ckpkpyrn0j0rv88r29sapm1ibwx-cuda13.4-libcublas-13.8.2.12.drv
-```
+https://codeberg.org/lzj15/rill
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/575637
+base-commit: f08e5ea2128daa250c07f6edd3f2552ec7cfaa18
