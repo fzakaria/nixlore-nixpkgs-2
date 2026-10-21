@@ -1,26 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Bauke" <Bauke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add support for RFC108 imperative containers
-Date: Thu, 01 Oct 2026 17:38:39 +0000
-Message-ID: <216025.r5383137906@nixpkgs.nixlore.dev>
-In-Reply-To: <216025@nixpkgs.nixlore.dev>
-References: <216025@nixpkgs.nixlore.dev>
+Subject: Re: metabase: Problem reading font data (can't send emails from dashboard)
+Date: Wed, 21 Oct 2026 22:04:05 +0000
+Message-ID: <215562.c6327556157@nixpkgs.nixlore.dev>
+In-Reply-To: <215562@nixpkgs.nixlore.dev>
+References: <215562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216025#pullrequestreview-5383137906
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/215562#issuecomment-6327556157
+X-GitHub-Login: Bauke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+For anyone encountering this recently, the override has changed to `jre_headless`:
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+```nix
+services.metabase.package = pkgs.metabase.override { jre_headless = pkgs.jdk21; };
+```
