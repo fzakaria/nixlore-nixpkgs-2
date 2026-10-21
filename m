@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: Allow setting the transient hostname via DHCP
-Date: Wed, 10 Jun 2026 11:09:21 +0000
-Message-ID: <91232.c4669490156@nixpkgs.nixlore.dev>
-In-Reply-To: <91232@nixpkgs.nixlore.dev>
-References: <91232@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild: Git not found; cannot figure out revision
+Date: Wed, 21 Oct 2026 14:35:41 +0000
+Message-ID: <91199.closed.1792593341@nixpkgs.nixlore.dev>
+In-Reply-To: <91199@nixpkgs.nixlore.dev>
+References: <91199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91232#issuecomment-4669490156
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91199
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/panix-universal-nixos-deployment-tool/77911/22
+Closed.
