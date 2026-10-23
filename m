@@ -1,44 +1,64 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kleinbem" <kleinbem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llmfit: 1.1.21 -> 1.1.23
-Date: Sun, 13 Dec 2026 00:32:32 +0000
-Message-ID: <601614.patch.cde501677142@nixpkgs.nixlore.dev>
-In-Reply-To: <601614@nixpkgs.nixlore.dev>
-References: <601614@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buzz-app: init at 1.0.17
+Date: Fri, 23 Oct 2026 15:27:59 +0000
+Message-ID: <577918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601614/commits/cde501677142a1f5f12355684025584e3651f178
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577918
+X-GitHub-Login: kleinbem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261023152759.2uTFO9ehf3SDSVidlyv6VLPKCkDfvCdsxenkVCFq-xI@z>
+
+Bumped this to 1.0.17, the latest stable release (https://github.com/block/buzz-app/releases/tag/v1.0.17). Previews are skipped by the update script.
+
+The relay and its NixOS module are in a separate PR, #574877.
+
+It still uses nixpkgs' goose-cli (1.60.2) and buzz-cli (0.5.28) in place of the bundled copies (upstream: block/buzz-app#1781, block/buzz-app#2376). MeshLLM is still pinned to 0.79 upstream, so the small patch to 0.80.0 stays (upstream: block/buzz-app#4209). no-cli-link.patch only got regenerated for new context. The tauri crate is 2.13.0 now, but it builds fine with our cargo-tauri 2.12.6, so the %u workaround stays until NixOS/nixpkgs#596864 lands. The rest of the workarounds still track open upstream PRs and issues: block/buzz-app#1778, block/buzz-app#1779, block/buzz-app#1780, block/buzz-app#1961, block/buzz-app#2089, block/buzz-app#2416, block/buzz-app#2417, block/buzz-app#4210, block/buzz-app#4438, block/buzz-app#4439.
+
+On macOS there are 14 new test skips (48 now, was 34). 13 new DPoP tests want a keychain key the build user doesn't have, and one test runs /usr/bin/perl, which the sandbox blocks. Both only fail in the Nix sandbox. Linux still has the same 12.
+
+Build, tests and installCheck all pass on GitHub runners:
+- x86_64-linux + aarch64-linux: 2055 passed each, https://github.com/kleinbem/nixpkgs-review-gha/actions/runs/48926798930
+- aarch64-darwin: 2078 passed, https://github.com/kleinbem/nixpkgs-review-gha/actions/runs/48933435397
+
+Packaging assisted by Claude Code (claude-fable-5-2, claude-opus-5-5), reviewed and tested by me; PR text written by me.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/ll/llmfit/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ll/llmfit/package.nix b/pkgs/by-name/ll/llmfit/package.nix
-index c9e105fc0365..4c3a5c57a61b 100644
---- a/pkgs/by-name/ll/llmfit/package.nix
-+++ b/pkgs/by-name/ll/llmfit/package.nix
-@@ -8,7 +8,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "llmfit";
--  version = "1.1.21";
-+  version = "1.1.23";
- 
-   __structuredAttrs = true;
- 
-@@ -16,10 +16,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "AlexsJones";
-     repo = "llmfit";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-q48hPucmCNSAn+3GpfRTWcVNzpWmS8FTBqUp1MXi2r8=";
-+    hash = "sha256-5+QpIHVFIPMwdCxjNRA5obRyruQAczAGNN3gZCc9dvk=";
-   };
- 
--  cargoHash = "sha256-7tbX40FCv3aUvi3qHrU7nfOC7bRgK9DS1onaMu6eyGQ=";
-+  cargoHash = "sha256-d5DZyZLl24vBJwiu5rvEG7S39KKkUoo2Vuub1j7tPTo=";
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   doInstallCheck = true;
+GitHub: https://github.com/NixOS/nixpkgs/pull/577918
+base-commit: 3459edc85ad7c4ef6d99cd2bf2bb88ea56f490d4
