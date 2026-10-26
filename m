@@ -1,30 +1,18 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rill: init at 0.8.0
-Date: Mon, 26 Oct 2026 21:53:23 +0000
-Message-ID: <575637.rc4382943289@nixpkgs.nixlore.dev>
-In-Reply-To: <575637.patch.41565e33a04e@nixpkgs.nixlore.dev>
-References: <575637@nixpkgs.nixlore.dev> <575637.patch.41565e33a04e@nixpkgs.nixlore.dev>
+Date: Mon, 26 Oct 2026 21:54:06 +0000
+Message-ID: <575637.r5659582834@nixpkgs.nixlore.dev>
+In-Reply-To: <575637@nixpkgs.nixlore.dev>
+References: <575637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575637#discussion_r4382943289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575637#pullrequestreview-5659582834
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261026215323.ulpjysjMxnotSipip3mWl20ASDvyBIhQu6KFfcgWr9o@z>
+Message-ID: <20261026215406.g6a1ppzNiY8BZ78SnEe7novT7g41yxDri8C22Po_tOo@z>
 
-> diff --git a/pkgs/by-name/ri/rill/package.nix b/pkgs/by-name/ri/rill/package.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +
-> +  passthru = {
-> +    updateScript = nix-update-script { };
-> +  };
-> +
-> +  meta = {
-> +    homepage = "https://codeberg.org/lzj15/rill";
-> +    changelog = "https://codeberg.org/lzj15/rill/src/branch/${finalAttrs.version}/CHANGELOG.md";
+Changes requested.
 
-```suggestion
-    changelog = "https://codeberg.org/lzj15/rill/src/branch/${finalAttrs.src.tag}/CHANGELOG.md";
-```
+Would you like to also add a NixOS module?
