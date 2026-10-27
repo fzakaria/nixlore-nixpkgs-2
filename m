@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Cu3PO42" <Cu3PO42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: opensmtpd's offline enqueuing not working due to permission issue
-Date: Sun, 01 Mar 2026 03:47:58 +0000
-Message-ID: <255691.closed.1772336878@nixpkgs.nixlore.dev>
-In-Reply-To: <255691@nixpkgs.nixlore.dev>
-References: <255691@nixpkgs.nixlore.dev>
+Subject: Re: Package request: buildBunModule
+Date: Tue, 27 Oct 2026 23:51:41 +0000
+Message-ID: <255890.c6456514220@nixpkgs.nixlore.dev>
+In-Reply-To: <255890@nixpkgs.nixlore.dev>
+References: <255890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255691
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255890#issuecomment-6456514220
+X-GitHub-Login: Cu3PO42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Since Bun 1.4.4 recently added `bun pm fetch` which makes this much easier, I decided to take a stab at building a `buildBunPackage` that tries to be as close to `buildNpmPackage` as reasonably possible. It needs neither generated Nix files nor IFD. For now it's available in a separate [repo](https://github.com/Cu3PO42/build-bun-package).
+
+I've tested it on a few packages and it seems to be working as expected, however I wouldn't yet call this done.
