@@ -1,15 +1,27 @@
 From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gofer: init at 2.30b
-Date: Wed, 12 Aug 2026 18:04:14 +0000
-Message-ID: <100171.reopened.1786557854@nixpkgs.nixlore.dev>
+Date: Tue, 27 Oct 2026 10:36:55 +0000
+Message-ID: <100171.c6439740015@nixpkgs.nixlore.dev>
 In-Reply-To: <100171@nixpkgs.nixlore.dev>
 References: <100171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100171#issuecomment-6439740015
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 100171`
+Commit: `e9d2ad65235637a068e08154bb118a8d8534d86e`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- gofer
