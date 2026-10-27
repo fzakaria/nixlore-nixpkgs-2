@@ -1,33 +1,36 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rill: init at 0.8.0
-Date: Tue, 27 Oct 2026 12:40:36 +0000
-Message-ID: <575637.rc4388764413@nixpkgs.nixlore.dev>
+Date: Tue, 27 Oct 2026 12:41:07 +0000
+Message-ID: <575637.rc4388768826@nixpkgs.nixlore.dev>
 In-Reply-To: <575637.patch.41565e33a04e@nixpkgs.nixlore.dev>
 References: <575637@nixpkgs.nixlore.dev> <575637.patch.41565e33a04e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575637#discussion_r4388764413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575637#discussion_r4388768826
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261027124036.bvlRGW2GXkNO1ksvhwLUjF0P24VsHZHQlHjvXfrOXRo@z>
+Message-ID: <20261027124107.wNAzU0XArlTFLmqEat-Gdqq5_fkvobdrg2WF84igv04@z>
 
 > diff --git a/pkgs/by-name/ri/rill/package.nix b/pkgs/by-name/ri/rill/package.nix
 > @@ -0,0 +1,69 @@
 > [...]
+> +    wayland-scanner
 > +  ];
 > +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-> +    homepage = "https://codeberg.org/lzj15/rill";
-> +    changelog = "https://codeberg.org/lzj15/rill/src/branch/${finalAttrs.src.tag}/CHANGELOG.md";
-> +    description = "Minimalist scrolling window manager for river";
+> +  buildInputs = [
+> +    wayland
+> +    wayland-protocols
+> +    libxkbcommon
+> +  ];
 
 ```suggestion
-    description = "Minimalist scrolling window manager for river";
-    homepage = "https://codeberg.org/lzj15/rill";
-    changelog = "https://codeberg.org/lzj15/rill/src/branch/${finalAttrs.src.rev}/CHANGELOG.md";
+  ];
+  
+  nativeInstallCheckInputs = [
+    versionCheckHook
+  ];
+  doInstallCheck = true;
 ```
-`src.rev` is more robust to overrides.
+if applicable.
