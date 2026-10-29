@@ -1,30 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kleinbem" <kleinbem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xenia-canary: 0-unstable-2026-11-30 -> 0-unstable-2026-12-06
-Date: Mon, 14 Dec 2026 02:01:02 +0000
-Message-ID: <601593.c7685112203@nixpkgs.nixlore.dev>
-In-Reply-To: <601593@nixpkgs.nixlore.dev>
-References: <601593@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] berd: init at 0.6.5
+Date: Thu, 29 Oct 2026 18:04:11 +0000
+Message-ID: <580616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601593#issuecomment-7685112203
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580616
+X-GitHub-Login: kleinbem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261029180411.oi1Wt_2RsyaNgkVeLW5FvZ135GQX_QOLl9uHxmQqtMc@z>
 
-@tuxy wants to merge this PR.
+Adds Berd 0.6.5 from block/berd. Depends on #580909 (block-catch, same change here).
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: tuxy is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: tuxy is a maintainer of all touched packages on the master branch.
+Berd bundles goose, and each Berd release note says which goose commit it was built with. 0.6.5 was built with aaif-goose/goose@361003ea3. That's not a goose release, it sits between 1.56.0 and 1.57.0. The goose-acp test below passes with goose-cli 1.60.2 from master, and with 1.55.0 too.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+There are two tests now, `passthru.tests.sidecars` and a new `passthru.tests.goose-acp`. goose-acp starts goosed the same way Berd does and sends an ACP `initialize` over the websocket. It checks for protocol version 1 and agent name goose, and that a wrong token gets refused. It runs offline with no provider config, and it fails if goosed is swapped for a non-goose binary.
+
+On Darwin the swift-rs and Catch pins (`swiftRsVersion`, `block-catch.version`) are checked against the Berd source. When a bump moves them, the build fails with a clear message and not some cryptic error. The swift-rs patch is waiting on upstream: Brendonovich/swift-rs#87.
+
+nixpkgs-review: https://github.com/kleinbem/nixpkgs-review-gha/actions/runs/48929439229
+berd builds and both tests pass on x86_64-linux, aarch64-linux and aarch64-darwin (block-catch builds on darwin too).
+
+Written with assistance from Claude Code (claude-opus-5-5) and Antigravity (Gemini 4 Hydrogen); reviewed, understood, and tested, with `Assisted-by:` trailers on commits.
+
+## Things done
+
+- [x] Follows the [automation/AI policy].
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Package tests at `passthru.tests`
+- [x] Ran `nixpkgs-review` on this PR
+- [x] Tested basic functionality of all binary files
+- [ ] Fits CONTRIBUTING.md, pkgs/README.md, maintainers/README.md and other READMEs
+
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/580616
+base-commit: 2d375837c9f27c84c597315999a9a504cf395f79
