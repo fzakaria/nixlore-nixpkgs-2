@@ -1,15 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [unstable regression] semiphemeral 0.6 is broken
-Date: Thu, 06 Nov 2025 13:05:52 +0000
-Message-ID: <148966.closed.1762434352@nixpkgs.nixlore.dev>
-In-Reply-To: <148966@nixpkgs.nixlore.dev>
-References: <148966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild: Construct SSH options using arrays
+Date: Fri, 30 Oct 2026 20:10:35 +0000
+Message-ID: <148906.closed.1793391035@nixpkgs.nixlore.dev>
+In-Reply-To: <148906@nixpkgs.nixlore.dev>
+References: <148906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148966
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148906
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Closed without merging.
