@@ -1,15 +1,20 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "lukts30" <lukts30@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [pre-RFC] maintainer-list: add raitobezarius supportedArchitecture
-Date: Thu, 25 Jun 2026 21:38:24 +0000
-Message-ID: <251008.closed.1782423504@nixpkgs.nixlore.dev>
-In-Reply-To: <251008@nixpkgs.nixlore.dev>
-References: <251008@nixpkgs.nixlore.dev>
+Subject: Re: User-mode Linux (UML)
+Date: Fri, 30 Oct 2026 16:19:23 +0000
+Message-ID: <250692.c6527652531@nixpkgs.nixlore.dev>
+In-Reply-To: <250692@nixpkgs.nixlore.dev>
+References: <250692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251008
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250692#issuecomment-6527652531
+X-GitHub-Login: lukts30
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+For reference I let an **agent/LLM** add support for building UML as an extra arch port. See my branch https://github.com/NixOS/nixpkgs/compare/master...lukts30:nixpkgs:codex/user-mode-linux
+
+I also tried and used a bunch of extra stuff besides just the initial UML package. 
+Among stuff tested were Rust Modules, vhost-user for net, blk, virtio-fs and also added UML based NixOS Test runner backend besides the existing QEMU and systemd-nspawn ones. See also https://github.com/nixos/nixpkgs/issues/555640
+
+This makes it possible to perform fast NixOS tests with **full kernel module** support when virtualisation extensions are unavailable, e.g. cloud VMs that do not support nested virtualisation.
