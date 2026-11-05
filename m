@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "81reap" <81reap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services.xserver.desktopManager: Allow to disable wallpaper
-Date: Wed, 08 Jul 2026 16:45:49 +0000
-Message-ID: <244302.merged.1783529149@nixpkgs.nixlore.dev>
-In-Reply-To: <244302@nixpkgs.nixlore.dev>
-References: <244302@nixpkgs.nixlore.dev>
+Subject: Re: cudaPackages: redist packages lack .override
+Date: Thu, 05 Nov 2026 04:57:54 +0000
+Message-ID: <244082.c6650083316@nixpkgs.nixlore.dev>
+In-Reply-To: <244082@nixpkgs.nixlore.dev>
+References: <244082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244302
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244082#issuecomment-6650083316
+X-GitHub-Login: 81reap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 085835983eb1174bc4e71e7d49c71fa95899ebcd.
+I think this may be the same issue https://github.com/NixOS/nixpkgs/issues/250549
