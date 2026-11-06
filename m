@@ -1,66 +1,89 @@
-From: "con-f-use" <con-f-use@users.noreply.github.com>
+From: "confus" <con-f-use@gmx.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] python3Packages.devpi-*: updates & broken test
-Date: Fri, 06 Nov 2026 17:30:00 +0000
-Message-ID: <584100@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python3Packages.devpi-common: 4.1.1 -> 4.1.2
+Date: Fri, 06 Nov 2026 17:30:02 +0000
+Message-ID: <584100.patch.e2d503507a7a@nixpkgs.nixlore.dev>
+In-Reply-To: <584100@nixpkgs.nixlore.dev>
+References: <584100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584100/commits/e2d503507a7aaccde8ded25aa627f289a04d05d8
 X-GitHub-Login: con-f-use
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261106173000.5NZbrMHe9zNbx5bhae0gTdbyxP6LISpa7hKDZ_LMT-Y@z>
 
-Supersedes: #511639, #517910, #580591, #582981, #600325
+Removes no longer used `tomli` dependency.
 
-updates:
- - devpi-common: 4.1.1 -> 4.1.2
- - devpi-client: 7.2.1 -> 7.3.0
- - devpi-ldap: 2.1.1-unstable-2026-01-22 -> 2.1.1-unstable-2026-05-08
- - devpi-server: 6.20.3 -> 6.21.0
- - devpi-web: 5.1.1 -> 5.2.0
-
-the individual pull requests #511639, #517910, #580591 and #582981 partly fail in CI, because they interdepend on the updates of the others
-
-removes no longer used `tomli` dependency
-
-disables `test_markdown_description_with_content_type` test, because it's broken upstream and `test_doczip_uploaded_hook` because it is
-[unreliable](https://github.com/NixOS/nixpkgs/pull/582981#issuecomment-6703499877)
-
-AI-usage: This is my own manual work, I did not use any type of AI for it.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Move `packaging-legacy` from testing inputs to `dependencies`. It is
+a runtime dependency upstream (found by and with with [friendly consent
+from @srhb](
+https://github.com/NixOS/nixpkgs/pull/600325#issuecomment-7590600607)).
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584100
-base-commit: 76d903296c1b605f877e586226a1ebdaf9760357
+ .../python-modules/devpi-common/default.nix   | 19 ++++++++++---------
+ 1 file changed, 10 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/python-modules/devpi-common/default.nix b/pkgs/development/python-modules/devpi-common/default.nix
+index 25777bb64fe6..cea44e93eb6f 100644
+--- a/pkgs/development/python-modules/devpi-common/default.nix
++++ b/pkgs/development/python-modules/devpi-common/default.nix
+@@ -2,30 +2,30 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++  nix-update-script,
+ 
+   # build-system
+   setuptools,
+ 
+   # dependencies
+   lazy,
++  packaging-legacy,
+   requests,
+-  tomli,
+ 
+   # tests
+-  packaging-legacy,
+   pytestCheckHook,
+ }:
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "devpi-common";
+-  version = "4.1.1";
++  version = "4.1.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "devpi";
+     repo = "devpi";
+     tag = "common-${finalAttrs.version}";
+-    hash = "sha256-YFY2iLnORzFxnfGYU2kCpJL8CZi+lALIkL1bRpfd4NE=";
++    hash = "sha256-QDs3Ue4F5NzkqvB44R9PXctcMh1+2+CNING1l4yG2MU=";
+   };
+ 
+   postPatch = ''
+@@ -42,19 +42,20 @@ buildPythonPackage (finalAttrs: {
+   dependencies = [
+     lazy
+     requests
+-    tomli
++    packaging-legacy
+   ];
+ 
+   nativeCheckInputs = [
+     pytestCheckHook
+-    packaging-legacy
+   ];
+ 
+   pythonImportsCheck = [ "devpi_common" ];
+ 
+-  passthru = {
+-    # bulk updater uses wrong tag
+-    skipBulkUpdate = true;
++  passthru.updateScript = nix-update-script {
++    extraArgs = [
++      "--version-regex"
++      "common-[0-9.]+"
++    ];
+   };
+ 
+   meta = {
