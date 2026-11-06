@@ -1,100 +1,63 @@
 From: "confus" <con-f-use@gmx.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python3Packages.devpi-web: 5.1.1 -> 5.2.0
-Date: Fri, 06 Nov 2026 17:30:04 +0000
-Message-ID: <584100.patch.25a412f422e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] devpi-client: 7.2.1 -> 7.3.0
+Date: Fri, 06 Nov 2026 17:30:05 +0000
+Message-ID: <584100.patch.0da060895460@nixpkgs.nixlore.dev>
 In-Reply-To: <584100@nixpkgs.nixlore.dev>
 References: <584100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584100/commits/25a412f422e111b2ba2de8f085e276005d965046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584100/commits/0da0608954601d718e87afc3367cc2e0d150b76d
 X-GitHub-Login: con-f-use
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Remove no longer used `tomli` dependency.
-
-Disable `test_markdown_description_with_content_type`, because it is
-broken upstream: https://github.com/devpi/devpi/issues/1136
 ---
- .../python-modules/devpi-web/default.nix      | 27 +++++++++----------
- 1 file changed, 13 insertions(+), 14 deletions(-)
+ pkgs/by-name/de/devpi-client/package.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/devpi-web/default.nix b/pkgs/development/python-modules/devpi-web/default.nix
-index a1b5d1f08b8c..bebbb2ac255b 100644
---- a/pkgs/development/python-modules/devpi-web/default.nix
-+++ b/pkgs/development/python-modules/devpi-web/default.nix
-@@ -3,7 +3,7 @@
-   stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
--  gitUpdater,
-+  nix-update-script,
+diff --git a/pkgs/by-name/de/devpi-client/package.nix b/pkgs/by-name/de/devpi-client/package.nix
+index 53a5aa3efc43..bb7f118f787a 100644
+--- a/pkgs/by-name/de/devpi-client/package.nix
++++ b/pkgs/by-name/de/devpi-client/package.nix
+@@ -11,14 +11,14 @@
  
-   # dependencies
-   attrs,
-@@ -17,7 +17,6 @@
-   pyramid-chameleon,
-   readme-renderer,
-   setuptools,
--  tomli,
-   whoosh,
- 
-   # tests
-@@ -29,14 +28,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "devpi-web";
--  version = "5.1.1";
-+  version = "5.2.0";
+ python3.pkgs.buildPythonApplication (finalAttrs: {
+   pname = "devpi-client";
+-  version = "7.2.1";
++  version = "7.3.0";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "devpi";
      repo = "devpi";
-     tag = "web-${finalAttrs.version}";
--    hash = "sha256-PEQZlQIM8WVmF8d3LBKoVrFoIwdf0FY85p4jpoPQyyg=";
-+    hash = "sha256-QDs3Ue4F5NzkqvB44R9PXctcMh1+2+CNING1l4yG2MU=";
+     tag = "client-${finalAttrs.version}";
+-    hash = "sha256-rAku3oHcmzFNA/MP/64382gCTgqopwjjy4S4HTEFZiY=";
++    hash = "sha256-7uYHkrACVRaSqhCflbN3TrGtAnw7ifdkiiLnuGd8bnw=";
    };
  
-   sourceRoot = "${finalAttrs.src.name}/web";
-@@ -59,7 +58,6 @@ buildPythonPackage (finalAttrs: {
-     pyramid
-     pyramid-chameleon
-     readme-renderer
--    tomli
-     whoosh
-   ]
-   ++ readme-renderer.optional-dependencies.md;
-@@ -71,21 +69,22 @@ buildPythonPackage (finalAttrs: {
-     webtest
+   sourceRoot = "${finalAttrs.src.name}/client";
+@@ -36,8 +36,8 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+     devpi-common
+     iniconfig
+     pkginfo
+-    pluggy
+     platformdirs
++    pluggy
+     requests
    ];
  
--  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
-+  disabledTests = [
-+    # https://github.com/devpi/devpi/issues/1136
-+    "test_markdown_description_with_content_type"
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     # https://github.com/devpi/devpi/issues/1114
-     "test_dont_index_deleted_mirror"
-   ];
+@@ -69,7 +69,12 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
  
-   pythonImportsCheck = [ "devpi_web" ];
+   pythonImportsCheck = [ "devpi" ];
  
--  # devpi uses a monorepo for server, common, client and web
--  passthru = {
--    # bulk updater selects wrong tag
--    skipBulkUpdate = true;
--    updateScript = gitUpdater {
--      # devpi uses a monorepo for server, common, client and web
--      rev-prefix = "web-";
--    };
+-  passthru.updateScript = nix-update-script { };
 +  passthru.updateScript = nix-update-script {
 +    extraArgs = [
 +      "--version-regex"
-+      "web-[0-9.]+"
++      "client-[0-9.]+"
 +    ];
-   };
++  };
  
    meta = {
+     description = "Client for devpi, a pypi index server and packaging meta tool";
