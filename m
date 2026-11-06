@@ -1,89 +1,121 @@
 From: "confus" <con-f-use@gmx.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python3Packages.devpi-common: 4.1.1 -> 4.1.2
-Date: Fri, 06 Nov 2026 17:30:02 +0000
-Message-ID: <584100.patch.e2d503507a7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] devpi-server: 6.20.3 -> 6.21.0
+Date: Fri, 06 Nov 2026 17:30:03 +0000
+Message-ID: <584100.patch.cb9846218366@nixpkgs.nixlore.dev>
 In-Reply-To: <584100@nixpkgs.nixlore.dev>
 References: <584100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584100/commits/e2d503507a7aaccde8ded25aa627f289a04d05d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584100/commits/cb984621836695a368a8aab0445453f571ee7950
 X-GitHub-Login: con-f-use
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removes no longer used `tomli` dependency.
-
-Move `packaging-legacy` from testing inputs to `dependencies`. It is
-a runtime dependency upstream (found by and with with [friendly consent
-from @srhb](
-https://github.com/NixOS/nixpkgs/pull/600325#issuecomment-7590600607)).
+Add new dependencies from upstream: `lazy`, `legacy-cgi` and `ruamel-yaml`.
+Remove unnecessary test exclusions.
 ---
- .../python-modules/devpi-common/default.nix   | 19 ++++++++++---------
- 1 file changed, 10 insertions(+), 9 deletions(-)
+ pkgs/by-name/de/devpi-server/unwrapped.nix | 32 ++++++++++------------
+ 1 file changed, 14 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/development/python-modules/devpi-common/default.nix b/pkgs/development/python-modules/devpi-common/default.nix
-index 25777bb64fe6..cea44e93eb6f 100644
---- a/pkgs/development/python-modules/devpi-common/default.nix
-+++ b/pkgs/development/python-modules/devpi-common/default.nix
-@@ -2,30 +2,30 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
+diff --git a/pkgs/by-name/de/devpi-server/unwrapped.nix b/pkgs/by-name/de/devpi-server/unwrapped.nix
+index 8034bed06763..1aa6ed2213e1 100644
+--- a/pkgs/by-name/de/devpi-server/unwrapped.nix
++++ b/pkgs/by-name/de/devpi-server/unwrapped.nix
+@@ -15,6 +15,8 @@
+   execnet,
+   httpx,
+   itsdangerous,
++  lazy,
++  legacy-cgi,
+   packaging,
+   packaging-legacy,
+   passlib,
+@@ -23,6 +25,7 @@
+   py,
+   pyramid,
+   repoze-lru,
++  ruamel-yaml,
+   strictyaml,
+   waitress,
+ 
+@@ -35,21 +38,21 @@
+ 
+   # passthru
+   devpi-server,
+-  gitUpdater,
+   nixosTests,
 +  nix-update-script,
- 
-   # build-system
-   setuptools,
- 
-   # dependencies
-   lazy,
-+  packaging-legacy,
-   requests,
--  tomli,
- 
-   # tests
--  packaging-legacy,
-   pytestCheckHook,
+   testers,
  }:
  
  buildPythonPackage (finalAttrs: {
-   pname = "devpi-common";
--  version = "4.1.1";
-+  version = "4.1.2";
+   pname = "devpi-server";
+-  version = "6.20.3";
++  version = "6.21.0";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "devpi";
      repo = "devpi";
-     tag = "common-${finalAttrs.version}";
--    hash = "sha256-YFY2iLnORzFxnfGYU2kCpJL8CZi+lALIkL1bRpfd4NE=";
+     tag = "server-${finalAttrs.version}";
+-    hash = "sha256-6OoINJu8DoDCZzu/umdINH0UQXh19pQ2e6XQjJpdAYc=";
 +    hash = "sha256-QDs3Ue4F5NzkqvB44R9PXctcMh1+2+CNING1l4yG2MU=";
    };
  
    postPatch = ''
-@@ -42,19 +42,20 @@ buildPythonPackage (finalAttrs: {
-   dependencies = [
-     lazy
-     requests
--    tomli
-+    packaging-legacy
+@@ -69,6 +72,8 @@ buildPythonPackage (finalAttrs: {
+     execnet
+     httpx
+     itsdangerous
++    lazy
++    legacy-cgi
+     packaging
+     packaging-legacy
+     passlib
+@@ -77,6 +82,7 @@ buildPythonPackage (finalAttrs: {
+     py
+     pyramid
+     repoze-lru
++    ruamel-yaml
+     setuptools_80
+     strictyaml
+     waitress
+@@ -109,32 +115,22 @@ buildPythonPackage (finalAttrs: {
+     "./test_devpi_server"
    ];
  
-   nativeCheckInputs = [
-     pytestCheckHook
--    packaging-legacy
-   ];
+-  disabledTestPaths = [
+-    "test_devpi_server/test_nginx_replica.py"
+-    "test_devpi_server/test_streaming_nginx.py"
+-    "test_devpi_server/test_streaming_replica_nginx.py"
+-  ];
+-
+-  disabledTests = [
+-    "test_fetch_later_deleted" # incompatible with newer pytest
+-  ];
+-
+   __darwinAllowLocalNetworking = true;
  
-   pythonImportsCheck = [ "devpi_common" ];
+   pythonImportsCheck = [ "devpi_server" ];
  
--  passthru = {
+   passthru = {
 -    # bulk updater uses wrong tag
 -    skipBulkUpdate = true;
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [
-+      "--version-regex"
-+      "common-[0-9.]+"
-+    ];
+     tests = {
+       devpi-server = nixosTests.devpi-server;
+       version = testers.testVersion {
+         package = devpi-server;
+       };
+     };
+-    # devpi uses a monorepo for server, common, client and web
+-    updateScript = gitUpdater {
+-      rev-prefix = "server-";
++    updateScript = nix-update-script {
++      extraArgs = [
++        "--version-regex"
++        "server-[0-9.]+"
++      ];
+     };
    };
  
-   meta = {
