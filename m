@@ -1,21 +1,28 @@
 From: "timhae" <timhae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] aria2-next: init at 3.1.4
-Date: Sat, 07 Nov 2026 10:24:12 +0000
-Message-ID: <548401.rc4501297772@nixpkgs.nixlore.dev>
-In-Reply-To: <548401.patch.b1fb7c3c6151@nixpkgs.nixlore.dev>
-References: <548401@nixpkgs.nixlore.dev> <548401.patch.b1fb7c3c6151@nixpkgs.nixlore.dev>
+Date: Sat, 07 Nov 2026 10:27:56 +0000
+Message-ID: <548401.rc4501306728@nixpkgs.nixlore.dev>
+In-Reply-To: <548401.patch.42a0e900169f@nixpkgs.nixlore.dev>
+References: <548401@nixpkgs.nixlore.dev> <548401.patch.42a0e900169f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548401#discussion_r4501297772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548401#discussion_r4501306728
 X-GitHub-Login: timhae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261107102412.RwqopFcf-cqkwPOx91uO_yU_ncm8csgrHbTMOVdnsZU@z>
+Message-ID: <20261107102756.8DPV7KgUCPI_CDfjuuQKkzpNLn95y-z194xf8kzTp94@z>
 
-> diff --git a/nixos/modules/services/networking/aria2.nix b/nixos/modules/services/networking/aria2.nix
+> diff --git a/pkgs/by-name/ar/aria2-next/package.nix b/pkgs/by-name/ar/aria2-next/package.nix
+> @@ -0,0 +1,82 @@
+> [...]
+> +    longDescription = ''
+> +      Aria2 Next is an actively maintained download engine and the embedded engine used by Rayburst.
+> +      HTTP, HTTPS, SFTP, Metalink, ED2K, RPC, and libaria2 remain supported.
+> +      HTTP, HTTPS, SFTP, and Metalink payload transfers use libcurl 8.21 with nghttp2.
+> +      BitTorrent uses libtorrent-rasterbar 2.1.
+> +      FTP and the former custom stream protocol stacks have been removed.
+> +    '';
+> +    mainProgram = "aria2-next";
 
-```suggestion
-        ExecStart = "${lib.getExe cfg.package} --conf-path=${cfg.settings.conf-path}";
-```
-if you want your package option to take any effect, probably also needs something to set the exe in the package
+you have it already, perfect
