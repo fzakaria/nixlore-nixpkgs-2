@@ -1,15 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Please remove the game assets from Wargus
-Date: Tue, 03 Nov 2026 22:28:21 +0000
-Message-ID: <208078.closed.1793744901@nixpkgs.nixlore.dev>
-In-Reply-To: <208078@nixpkgs.nixlore.dev>
-References: <208078@nixpkgs.nixlore.dev>
+Subject: Re: FreeTube Not Playing Audio On Pop!_OS 22.04
+Date: Sun, 08 Nov 2026 03:25:20 +0000
+Message-ID: <208149.c6716688528@nixpkgs.nixlore.dev>
+In-Reply-To: <208149@nixpkgs.nixlore.dev>
+References: <208149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208078
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208149#issuecomment-6716688528
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@czhang03 Can you confirm if this issue still occurs?
