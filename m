@@ -1,15 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tpm2-tools: tss2_provision tries to write to /nix/store/
-Date: Mon, 03 Nov 2025 17:02:53 +0000
-Message-ID: <192771.closed.1762189373@nixpkgs.nixlore.dev>
-In-Reply-To: <192771@nixpkgs.nixlore.dev>
-References: <192771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microPlugins: init 41 packages
+Date: Tue, 10 Nov 2026 10:10:24 +0000
+Message-ID: <192680.c6764634567@nixpkgs.nixlore.dev>
+In-Reply-To: <192680@nixpkgs.nixlore.dev>
+References: <192680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/192771
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192680#issuecomment-6764634567
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/any-micro-editors-extension-in-nix/64994/7
