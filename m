@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "vobloeb" <vobloeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging request: Overseerr
-Date: Wed, 13 Aug 2025 10:51:10 +0000
-Message-ID: <135885.closed.1755082270@nixpkgs.nixlore.dev>
-In-Reply-To: <135885@nixpkgs.nixlore.dev>
-References: <135885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] haxe: update, add tests; hxcpp: build static executables
+Date: Wed, 11 Nov 2026 05:24:42 +0000
+Message-ID: <135894.closed.1794374682@nixpkgs.nixlore.dev>
+In-Reply-To: <135894@nixpkgs.nixlore.dev>
+References: <135894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135885
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135894
+X-GitHub-Login: vobloeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
