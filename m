@@ -1,140 +1,28 @@
-From: =?utf-8?q?=C4=B0lkecan_Bozdo=C4=9Fan?= <ilkecan@protonmail.com>
+From: "axelkar" <axelkar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gtsam: init at 4.3.0
-Date: Fri, 07 Aug 2026 14:03:08 +0000
-Message-ID: <550188.patch.64e591348c6d@nixpkgs.nixlore.dev>
-In-Reply-To: <550188@nixpkgs.nixlore.dev>
-References: <550188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtsam: init at 4.3.0
+Date: Thu, 12 Nov 2026 16:59:43 +0000
+Message-ID: <550188.rc4553607850@nixpkgs.nixlore.dev>
+In-Reply-To: <550188.patch.64e591348c6d@nixpkgs.nixlore.dev>
+References: <550188@nixpkgs.nixlore.dev> <550188.patch.64e591348c6d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550188/commits/64e591348c6d59ccf036f2331cd430cd3b6d498c
-X-GitHub-Login: ilkecan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550188#discussion_r4553607850
+X-GitHub-Login: axelkar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261112165943.jXfRmfeTLDjl6WO2M2WNp0C4BTJIkia5qjaE_9vYBOY@z>
 
----
- pkgs/by-name/gt/gtsam/package.nix | 115 ++++++++++++++++++++++++++++++
- 1 file changed, 115 insertions(+)
- create mode 100644 pkgs/by-name/gt/gtsam/package.nix
+> diff --git a/pkgs/by-name/gt/gtsam/package.nix b/pkgs/by-name/gt/gtsam/package.nix
+> @@ -0,0 +1,87 @@
+> [...]
+> +  propagatedBuildInputs = [
+> +    boost
+> +    eigen
+> +  ]
+> +  ++ lib.optionals withTbb [ onetbb ];
+> +
+> +  cmakeFlags = [
+> +    # TODO: enable GTSAM_USE_SYSTEM_SPECTRA after https://github.com/borglab/gtsam/pull/2632 lands
 
-diff --git a/pkgs/by-name/gt/gtsam/package.nix b/pkgs/by-name/gt/gtsam/package.nix
-new file mode 100644
-index 0000000000000..2f28781437b04
---- /dev/null
-+++ b/pkgs/by-name/gt/gtsam/package.nix
-@@ -0,0 +1,115 @@
-+{
-+  lib,
-+  stdenv,
-+  boost,
-+  cmake,
-+  eigen,
-+  fetchFromGitHub,
-+  metis,
-+  nix-update-script,
-+  onetbb,
-+  spectra,
-+  suitesparse,
-+  testers,
-+  withBoost ? true,
-+  withSuitesparse ? true,
-+  withTbb ? true,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "gtsam";
-+  version = "4.3.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "borglab";
-+    repo = "gtsam";
-+    tag = finalAttrs.version;
-+    hash = "sha256-dRX69eIZPmQ32d5k1K+JQbHv/iJ7cW6h9rUb4wUEKfk=";
-+  };
-+
-+  postPatch = ''
-+    # Golden permutation captured with the bundled METIS 5.1.0; METIS 5.2.1
-+    # returns a different but equally valid ordering
-+    substituteInPlace gtsam/inference/tests/testOrdering.cpp \
-+      --replace-fail "EXPECT(assert_equal(expected, ordering));" ""
-+  '';
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  nativeBuildInputs = [ cmake ];
-+
-+  buildInputs = [
-+    metis
-+    spectra
-+  ]
-+  ++ lib.optionals withSuitesparse [ suitesparse ];
-+
-+  propagatedBuildInputs = [
-+    eigen
-+  ]
-+  ++ lib.optionals withBoost [ boost ]
-+  ++ lib.optionals withTbb [ onetbb ];
-+
-+  cmakeFlags = [
-+    (lib.cmakeBool "GTSAM_USE_SYSTEM_EIGEN" true)
-+    (lib.cmakeBool "GTSAM_USE_SYSTEM_METIS" true)
-+    (lib.cmakeBool "GTSAM_USE_SYSTEM_SPECTRA" true)
-+    (lib.cmakeBool "GTSAM_USE_SYSTEM_CCOLAMD" withSuitesparse)
-+    (lib.cmakeBool "GTSAM_ENABLE_BOOST_SERIALIZATION" withBoost)
-+    (lib.cmakeBool "GTSAM_USE_BOOST_FEATURES" withBoost)
-+    (lib.cmakeBool "GTSAM_WITH_TBB" withTbb)
-+    (lib.cmakeBool "GTSAM_BUILD_TESTS" finalAttrs.finalPackage.doCheck)
-+    # Defaults to ON for 4.3.0 and trips on new compiler warnings; upstream
-+    # disabled it by default in https://github.com/borglab/gtsam/pull/2822
-+    (lib.cmakeBool "GTSAM_BUILD_WITH_WERROR" false)
-+    (lib.cmakeBool "GTSAM_BUILD_WITH_CCACHE" false)
-+    (lib.cmakeBool "GTSAM_BUILD_EXAMPLES_ALWAYS" false)
-+    (lib.cmakeBool "GTSAM_BUILD_TIMING_ALWAYS" false)
-+    (lib.cmakeBool "GTSAM_BUILD_PYTHON" false)
-+    (lib.cmakeBool "GTSAM_INSTALL_MATLAB_TOOLBOX" false)
-+  ];
-+
-+  doCheck = true;
-+  # stdenv detects the check target with `make -n check`, which fails since
-+  # 4.3.0 because testValuesCrossLibrary needs a helper library that `all`
-+  # doesn't build; the `test` fallback doesn't build the tests
-+  checkTarget = "check";
-+
-+  passthru = {
-+    tests = {
-+      # GTSAM_UNSTABLE is left out: its config references the `gtsam` imported
-+      # target without a matching find_dependency, so it only resolves after
-+      # GTSAM has been found and this tester checks each module on its own.
-+      cmake-config = testers.hasCmakeConfigModules {
-+        package = finalAttrs.finalPackage;
-+        moduleNames = [ "GTSAM" ];
-+        versionCheck = true;
-+      };
-+    };
-+
-+    updateScript = nix-update-script {
-+      extraArgs = [
-+        "--version-regex"
-+        "^([0-9.]+)$"
-+      ];
-+    };
-+  };
-+
-+  meta = {
-+    description = "Library for smoothing and mapping using factor graphs and Bayes networks";
-+    longDescription = ''
-+      GTSAM is a C++ library that implements smoothing and mapping (SAM) in robotics and vision, using Factor Graphs and Bayes Networks as the underlying computing paradigm rather than sparse matrices.
-+    '';
-+    homepage = "https://gtsam.org/";
-+    changelog = "https://github.com/borglab/gtsam/releases/tag/${finalAttrs.version}";
-+    license =
-+      with lib.licenses;
-+      AND [
-+        bsd3
-+        mit # bundled cephes
-+      ];
-+    maintainers = with lib.maintainers; [ ilkecan ];
-+    platforms = lib.platforms.unix;
-+  };
-+})
+The PR has landed in 4.3.0.
