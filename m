@@ -1,28 +1,23 @@
 From: "timhae" <timhae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] aria2-next: init at 3.1.0
-Date: Sat, 07 Nov 2026 10:27:56 +0000
-Message-ID: <548401.rc4501306728@nixpkgs.nixlore.dev>
-In-Reply-To: <548401.patch.42a0e900169f@nixpkgs.nixlore.dev>
-References: <548401@nixpkgs.nixlore.dev> <548401.patch.42a0e900169f@nixpkgs.nixlore.dev>
+Date: Fri, 13 Nov 2026 13:01:48 +0000
+Message-ID: <548401.rc4563572413@nixpkgs.nixlore.dev>
+In-Reply-To: <548401.patch.20daa499fe18@nixpkgs.nixlore.dev>
+References: <548401@nixpkgs.nixlore.dev> <548401.patch.20daa499fe18@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548401#discussion_r4501306728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548401#discussion_r4563572413
 X-GitHub-Login: timhae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261107102756.KUAtclCnaR_nSU3EzPRYHQdUPnbTebV-rGwUKn03mfU@z>
+Message-ID: <20261113130148.opcWTQixXJSWGx1z2AAuHExNDBmfOn11_hlWKLgyU7I@z>
 
-> diff --git a/pkgs/by-name/ar/aria2-next/package.nix b/pkgs/by-name/ar/aria2-next/package.nix
-> @@ -0,0 +1,82 @@
-> [...]
-> +    longDescription = ''
-> +      Aria2 Next is an actively maintained download engine and the embedded engine used by Rayburst.
-> +      HTTP, HTTPS, SFTP, Metalink, ED2K, RPC, and libaria2 remain supported.
-> +      HTTP, HTTPS, SFTP, and Metalink payload transfers use libcurl 8.21 with nghttp2.
-> +      BitTorrent uses libtorrent-rasterbar 2.1.
-> +      FTP and the former custom stream protocol stacks have been removed.
-> +    '';
-> +    mainProgram = "aria2-next";
+> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+> @@ -294,6 +294,7 @@ in
+>    appliance-repart-image = runTest ./appliance-repart-image.nix;
+>    appliance-repart-image-verity-store = runTest ./appliance-repart-image-verity-store.nix;
+>    aria2 = runTest ./aria2.nix;
+> +  aria2-next = runTest ./aria2-next.nix;
 
-you have it already, perfect
+I thought we can use the same test for both aria2 and aria2-next since they are supposed to be api compatible, so maybe extend the aria2 test with your additional cases and make the program a parameter
