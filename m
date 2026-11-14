@@ -1,15 +1,15 @@
-From: "ScoreUnder" <ScoreUnder@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: .xprofile is being sourced twice
-Date: Sun, 03 May 2026 05:45:21 +0000
-Message-ID: <119513.c4365492806@nixpkgs.nixlore.dev>
-In-Reply-To: <119513@nixpkgs.nixlore.dev>
-References: <119513@nixpkgs.nixlore.dev>
+Subject: Re: aliases for package sets
+Date: Sat, 14 Nov 2026 20:31:05 +0000
+Message-ID: <119289.c6883775231@nixpkgs.nixlore.dev>
+In-Reply-To: <119289@nixpkgs.nixlore.dev>
+References: <119289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119513#issuecomment-4365492806
-X-GitHub-Login: ScoreUnder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119289#issuecomment-6883775231
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-still an issue :) would love for someone, anyone, to look at my PR about it because the process was confusing and I don't know if it's gone ignored for 9 months because I've done something wrong that everyone just kinda assumed I'd know about
+I think we now have precedent for how this should be organised, and there's clearly no discussion going on in this issue, so I'm going to close it in the name of (very slightly) reducing the backlog.
