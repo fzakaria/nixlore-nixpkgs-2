@@ -1,129 +1,84 @@
-From: =?utf-8?q?=C4=B0lkecan_Bozdo=C4=9Fan?= <ilkecan@protonmail.com>
+From: "rawquartz" <rawquartz@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pokeclicker-desktop: init at 1.2.0-unstable-2022-12-31
-Date: Sat, 25 Jul 2026 15:56:07 +0000
-Message-ID: <545651.patch.0636ada21df6@nixpkgs.nixlore.dev>
-In-Reply-To: <545651@nixpkgs.nixlore.dev>
-References: <545651@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libvmaf: 3.0.0 -> 3.2.1
+Date: Thu, 19 Nov 2026 23:47:09 +0000
+Message-ID: <590669.patch.eeec3a89f542@nixpkgs.nixlore.dev>
+In-Reply-To: <590669@nixpkgs.nixlore.dev>
+References: <590669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545651/commits/0636ada21df65ff0783394409686c68ae15604be
-X-GitHub-Login: ilkecan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590669/commits/eeec3a89f5420d1c7c25c806144584d0d06df8ab
+X-GitHub-Login: rawquartz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260725155607.FkbYU94xSUfxMzbrXtVnXJ-Hc5Xdbt3INJhUghapM2c@z>
+Message-ID: <20261119234709.oAiKG9fsf31vcofUtzBdAG9_P-CX7G_wWnhCegRh8xM@z>
 
+Changelogs:
+- https://github.com/Netflix/vmaf/releases/tag/v3.1.0
+- https://github.com/Netflix/vmaf/releases/tag/v3.2.0
+- https://github.com/Netflix/vmaf/releases/tag/v3.2.1
+
+Fix `xxd.nix` to accept both `xxd --include` and `xxd -i`, since
+upstream changed their invocation from `xxd --include` to `xxd -i`.
+
+Patch `meson.build` project version (now `3.2.1`), since upstream didn't
+bump it when tagging `v3.2.1`. Replacing the old FreeBSD
+`_XOPEN_SOURCE=600` substitution (was removed upstream).
+
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- .../po/pokeclicker-desktop/package.nix        | 103 ++++++++++++++++++
- 1 file changed, 103 insertions(+)
- create mode 100644 pkgs/by-name/po/pokeclicker-desktop/package.nix
+ pkgs/by-name/li/libvmaf/package.nix | 11 ++++++-----
+ pkgs/by-name/li/libvmaf/xxd.nix     |  6 +++---
+ 2 files changed, 9 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/po/pokeclicker-desktop/package.nix b/pkgs/by-name/po/pokeclicker-desktop/package.nix
-new file mode 100644
-index 0000000000000..efbf95079ce27
---- /dev/null
-+++ b/pkgs/by-name/po/pokeclicker-desktop/package.nix
-@@ -0,0 +1,103 @@
-+{
-+  lib,
-+  buildNpmPackage,
-+  dpkg,
-+  electron,
-+  fetchFromGitHub,
-+  fpm,
-+  makeWrapper,
-+  nix-update-script,
-+}:
-+
-+buildNpmPackage (_finalAttrs: {
-+  pname = "pokeclicker-desktop";
-+  version = "1.2.0-unstable-2022-12-31";
-+
-+  src = fetchFromGitHub {
-+    owner = "RedSparr0w";
-+    repo = "Pokeclicker-desktop";
-+    # The release artifacts include two follow-up icon commits made after the
-+    # tag. Switch to using `tag` instead of `rev` after 1.2.1+.
-+    rev = "0d35925a70241bb4b507ea2f606b37eb87d06220";
-+    hash = "sha256-sGIH8E8yZNy9kcQSjWygF3PYykIPUrlfHQxdSTTP8SE=";
-+  };
-+
-+  npmDepsHash = "sha256-FA5S4u6XV8B5474fwcORwlZq+eo5FsdMGDQuM+fesaQ=";
-+
-+  __structuredAttrs = true;
-+
-+  # Required solely for discord-rpc's optional register-scheme Git dependency,
-+  # which has an install script but no lock file.
-+  forceGitDeps = true;
-+
-+  env = {
-+    ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
-+    USE_SYSTEM_FPM = "true";
-+  };
-+
-+  nativeBuildInputs = [
-+    dpkg
-+    fpm
-+    makeWrapper
-+  ];
-+
+diff --git a/pkgs/by-name/li/libvmaf/package.nix b/pkgs/by-name/li/libvmaf/package.nix
+index 622cb415a2bf7..8adff0b607acf 100644
+--- a/pkgs/by-name/li/libvmaf/package.nix
++++ b/pkgs/by-name/li/libvmaf/package.nix
+@@ -13,13 +13,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libvmaf";
+-  version = "3.0.0";
++  version = "3.2.1";
+ 
+   src = fetchFromGitHub {
+     owner = "netflix";
+     repo = "vmaf";
+-    rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-6mwU2so1YM2pyWkJbDHVl443GgWtQazbBv3gTMBq5NA=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-kypmbtIOHCu9Hd09TugPbbOA9O4LkBqzqRK9el1ncwo=";
+   };
+ 
+   sourceRoot = "${finalAttrs.src.name}/libvmaf";
+@@ -33,8 +33,9 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   strictDeps = true;
+ 
+-  postPatch = lib.optionalString stdenv.hostPlatform.isFreeBSD ''
+-    substituteInPlace meson.build --replace-fail '_XOPEN_SOURCE=600' '_XOPEN_SOURCE=700'
++  # Upstream didn't bump project version (v3.2.1 tag)
 +  postPatch = ''
-+    # The application itself is updated through Nix. The separately downloaded
-+    # game data continues to use the upstream runtime updater.
-+    substituteInPlace src/main.js \
-+      --replace-fail 'autoUpdater.checkForUpdatesAndNotify()' '// Desktop updates are managed by Nix.'
-+  '';
-+
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    # Build upstream's deb target so Electron Builder remains the source of
-+    # truth for the desktop entry and complete icon layout extracted below.
-+    npm exec electron-builder -- \
-+      --linux \
-+      --config.electronDist=${electron.dist} \
-+      --config.electronVersion=${electron.version}
-+
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/share/pokeclicker-desktop $out/bin
-+    cp -r dist/*-unpacked/resources/app.asar* $out/share/pokeclicker-desktop
-+
-+    deb_root=$(mktemp -d)
-+    dpkg-deb --extract dist/*.deb "$deb_root"
-+    cp -r "$deb_root/usr/share/applications" "$out/share"
-+    cp -r "$deb_root/usr/share/icons" "$out/share"
-+
-+    substituteInPlace "$out/share/applications/pokeclicker-desktop.desktop" \
-+      --replace-fail '/opt/PokéClicker/pokeclicker-desktop' "$out/bin/pokeclicker-desktop"
-+
-+    makeWrapper ${lib.getExe electron} $out/bin/pokeclicker-desktop \
-+      --add-flags $out/share/pokeclicker-desktop/app.asar \
-+      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
-+      --inherit-argv0
-+
-+    runHook postInstall
-+  '';
-+
-+  # TODO remove `extraArgs` after 1.2.1+
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [
-+      "--version"
-+      "branch"
-+    ];
-+  };
-+
-+  meta = {
-+    description = "Desktop client for PokeClicker";
-+    homepage = "https://github.com/RedSparr0w/Pokeclicker-desktop";
-+    changelog = "https://github.com/RedSparr0w/Pokeclicker-desktop/releases/tag/v1.2.0"; # TODO use `finalAttrs.src.tag` after 1.2.1+
-+    license = lib.licenses.isc;
-+    maintainers = with lib.maintainers; [ ilkecan ];
-+    platforms = lib.platforms.linux;
-+    mainProgram = "pokeclicker-desktop";
-+  };
-+})
++    substituteInPlace meson.build --replace-fail "version : '3.2.0'" "version : '3.2.1'"
+   '';
+ 
+   env = lib.optionalAttrs stdenv.hostPlatform.isFreeBSD {
+diff --git a/pkgs/by-name/li/libvmaf/xxd.nix b/pkgs/by-name/li/libvmaf/xxd.nix
+index d33517f3a0424..ff6310c5d87ce 100644
+--- a/pkgs/by-name/li/libvmaf/xxd.nix
++++ b/pkgs/by-name/li/libvmaf/xxd.nix
+@@ -1,10 +1,10 @@
+-# Minimal `xxd --include` replacement for embedding binary files as C arrays.
++# Minimal `xxd -i` (`xxd --include`) replacement for embedding binary files as C arrays.
+ # Used instead of tinyxxd to avoid ~22k rebuilds via libaom -> ffmpeg -> everything.
+ { writeShellScriptBin }:
+ 
+ writeShellScriptBin "xxd" ''
+-  if [ "$1" != "--include" ]; then
+-    echo "xxd: only --include mode is supported" >&2
++  if [ "$1" != "-i" ] && [ "$1" != "--include" ]; then
++    echo "xxd: only -i/--include mode is supported" >&2
+     exit 1
+   fi
+   input="$2"
