@@ -1,21 +1,28 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.torch: add nvplSupport and uccSupport; find CUDA for JIT compilation
-Date: Fri, 20 Nov 2026 03:58:55 +0000
-Message-ID: <590726.r5987286912@nixpkgs.nixlore.dev>
-In-Reply-To: <590726@nixpkgs.nixlore.dev>
-References: <590726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kopuz: 0.14.0 -> 1.2.1
+Date: Fri, 20 Nov 2026 05:31:32 +0000
+Message-ID: <590474.rc4638863769@nixpkgs.nixlore.dev>
+In-Reply-To: <590474.patch.7c231164204d@nixpkgs.nixlore.dev>
+References: <590474@nixpkgs.nixlore.dev> <590474.patch.7c231164204d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590726#pullrequestreview-5987286912
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590474#discussion_r4638863769
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261120035855.JcKjbhVOAqN6urgDyqP2RxLm7KXL1BR3eIdZGSDY2kA@z>
+Message-ID: <20261120053132.w7rRUNPd5SwEfskHy6mPSEKulrGUPc4f88FbMol6ZLk@z>
 
-Changes requested.
+> diff --git a/pkgs/by-name/ko/kopuz/package.nix b/pkgs/by-name/ko/kopuz/package.nix
+> @@ -2,61 +2,88 @@
+> [...]
+> +
+> +  # Kopuz embeds its source plugins as WASI Preview 2 components.
+> +  wasiPkgs = import pkgs.path {
+> +    localSystem = stdenv.buildPlatform;
+> +    crossSystem = lib.systems.examples.wasm32-wasip1 // {
+> +      rust.rustcTarget = "wasm32-wasip2";
+> +    };
+> +  };
 
-The PR's base branch is set to `master`, and this PR causes 716 rebuilds.
-Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
-If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
-If it does not cause a mass rebuild, this message can be ignored.
+Surely this could be `crossPkgs` or something. I don't think this is a Nixpkgs pattern. Did an AI agent come up with this one?
