@@ -1,28 +1,25 @@
 From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kopuz: 0.14.0 -> 1.2.1
-Date: Fri, 20 Nov 2026 05:31:32 +0000
-Message-ID: <590474.rc4638863769@nixpkgs.nixlore.dev>
+Date: Fri, 20 Nov 2026 05:31:52 +0000
+Message-ID: <590474.rc4638865638@nixpkgs.nixlore.dev>
 In-Reply-To: <590474.patch.7c231164204d@nixpkgs.nixlore.dev>
 References: <590474@nixpkgs.nixlore.dev> <590474.patch.7c231164204d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590474#discussion_r4638863769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590474#discussion_r4638865638
 X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261120053132.w7rRUNPd5SwEfskHy6mPSEKulrGUPc4f88FbMol6ZLk@z>
+Message-ID: <20261120053152.8OJp9HLHQwGezDJ3L_lxRhn5ZuneAB0IHkUHnv4ZqMs@z>
 
 > diff --git a/pkgs/by-name/ko/kopuz/package.nix b/pkgs/by-name/ko/kopuz/package.nix
 > @@ -2,61 +2,88 @@
-> [...]
-> +
-> +  # Kopuz embeds its source plugins as WASI Preview 2 components.
-> +  wasiPkgs = import pkgs.path {
-> +    localSystem = stdenv.buildPlatform;
-> +    crossSystem = lib.systems.examples.wasm32-wasip1 // {
-> +      rust.rustcTarget = "wasm32-wasip2";
-> +    };
-> +  };
+>    lib,
+>    stdenv,
+>    rustPlatform,
+> +  fetchFromGitHub,
+> +  fetchurl,
+> +  pkgs,
 
-Surely this could be `crossPkgs` or something. I don't think this is a Nixpkgs pattern. Did an AI agent come up with this one?
+FYI `pkgs.path` incurs a rather large performance penalty. I don't think this is the correct approach here.
