@@ -1,37 +1,41 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] procps-ng: 4.0.7 -> 4.0.8
-Date: Sun, 13 Dec 2026 00:24:00 +0000
-Message-ID: <601612.patch.c9f630ae2557@nixpkgs.nixlore.dev>
-In-Reply-To: <601612@nixpkgs.nixlore.dev>
-References: <601612@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] haskellPackages: stackage Nightly 2026-09-13 -> Nightly 2026-11-25
+Date: Sat, 21 Nov 2026 12:31:20 +0000
+Message-ID: <591265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601612/commits/c9f630ae255781ff86d007bb57167643dcb9e784
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261121123120.8hO56Pvxw-XK84OIaTivj0f6K70eZRRiaUiOdZCXrIo@z>
+
+### This Merge
+
+This PR is the regular merge of the `haskell-updates` branch into `staging`.
+
+This branch is being continually built and tested by hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. You may be able to find an up-to-date Hydra build report at [cdepillabout/nix-haskell-updates-status](https://github.com/cdepillabout/nix-haskell-updates-status).
+
+We roughly aim to merge these `haskell-updates` PRs at least once ~~every two weeks~~. See the @NixOS/haskell [team calendar](https://cloud.maralorn.de/apps/calendar/p/H6migHmKX7xHoTFa) for who is currently in charge of this branch.
+
+### haskellPackages Workflow Summary
+
+Our workflow is currently described in [`pkgs/development/haskell-modules/HACKING.md`](https://github.com/NixOS/nixpkgs/blob/haskell-updates/pkgs/development/haskell-modules/HACKING.md).
+
+The short version is this:
+* We regularly update the Stackage and Hackage pins on `haskell-updates` (normally at the beginning of a merge window).
+* The community fixes builds of Haskell packages on that branch.
+* We aim at at least one merge of `haskell-updates` into `staging` every two weeks.
+* We only do the merge if the [`mergeable`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/mergeable) job is succeeding on hydra.
+* If a [`maintained`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/maintained) package is still broken at the time of merge, we will only merge if the maintainer has been pinged 7 days in advance. (If you care about a Haskell package, become a maintainer!)
+
+More information about Haskell packages in nixpkgs can be found [in the nixpkgs manual](https://nixos.org/manual/nixpkgs/unstable/#haskell).
 
 ---
- pkgs/by-name/pr/procps-ng/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pr/procps-ng/package.nix b/pkgs/by-name/pr/procps-ng/package.nix
-index 78374bdbbfb1..fd6cfe5c6443 100644
---- a/pkgs/by-name/pr/procps-ng/package.nix
-+++ b/pkgs/by-name/pr/procps-ng/package.nix
-@@ -23,12 +23,12 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "procps";
--  version = "4.0.7";
-+  version = "4.0.8";
- 
-   # The project's releases are on SF, but git repo on gitlab.
-   src = fetchurl {
-     url = "mirror://sourceforge/procps-ng/procps-ng-${finalAttrs.version}.tar.xz";
--    hash = "sha256-nSAh9HpFAcZnhiyZQqktGVNpSyHRG80XAug+tZTj1n0=";
-+    hash = "sha256-qAmjcaVoo119gnq1hQYeDOo0Sylnw6+GTP09O6PC0LM=";
-   };
- 
-   outputs = [
+This is the follow-up to #521260. Come to [#haskell:nixos.org](https://matrix.to/#/#haskell:nixos.org) if you have any questions.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591265
+base-commit: 53464a2ffd11191082e35036aeb662ea847ced0d
