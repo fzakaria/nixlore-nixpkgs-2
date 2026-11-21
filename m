@@ -1,19 +1,26 @@
-From: "PowerCoder" <PowerCoder@users.noreply.github.com>
+From: "kintrix007" <kintrix007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [Feature request] VLC add plugin support
-Date: Tue, 17 Nov 2026 22:56:50 +0000
-Message-ID: <150560.c6963429786@nixpkgs.nixlore.dev>
+Date: Sat, 21 Nov 2026 10:33:56 +0000
+Message-ID: <150560.c7061323276@nixpkgs.nixlore.dev>
 In-Reply-To: <150560@nixpkgs.nixlore.dev>
 References: <150560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150560#issuecomment-6963429786
-X-GitHub-Login: PowerCoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150560#issuecomment-7061323276
+X-GitHub-Login: kintrix007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like you are getting your wish in 26.11: https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/programs/vlc.nix
+Indeed it is coming. The example from @onny would almost work. The only difference is where the `vlc-bittorent` package is.
 
-Even has the "plugins" option, but that may not work like you require from a brief look at it. Plugins require their own module in pkgs for one.
+```nix
+programs.vlc = {
+  enable = true;
+  plugins = with pkgs; [
+    vlc-bittorrent
+  ];
+};
+```
 
-@kintrix007 tagging you in case you want to add something or update the issue.
+`vlc-bittorrent` is already in nixpkgs. currently top-level, since this it is the only vlc plugin packaged to my understanding. Having plugins live under `vlcPackages.plugins` once we have many packaged would be lovely, but currently I wouldn't consider it necessary.
