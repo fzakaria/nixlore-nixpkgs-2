@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "lennartmueh" <lennartmueh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [RFC] PHP should be compiled with ZTS or not ?
-Date: Sun, 06 Sep 2026 03:29:45 +0000
-Message-ID: <154774.c5556633849@nixpkgs.nixlore.dev>
-In-Reply-To: <154774@nixpkgs.nixlore.dev>
-References: <154774@nixpkgs.nixlore.dev>
+Subject: Re: ncmpcpp fails to display non latin symbols
+Date: Mon, 23 Nov 2026 16:59:26 +0000
+Message-ID: <154690.c7107982950@nixpkgs.nixlore.dev>
+In-Reply-To: <154690@nixpkgs.nixlore.dev>
+References: <154690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154774#issuecomment-5556633849
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154690#issuecomment-7107982950
+X-GitHub-Login: lennartmueh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+In case, someone finds themselves here: Set `fonts.packages = [ pkgs.unifont ];` and [you're fine](https://github.com/ncmpcpp/ncmpcpp/issues/403#issuecomment-7107929748). :)
 
-https://discourse.nixos.org/t/php-zts-build-in-nixpkgs/79949/1
+Overriding `LOCALE_ARCHIVE` didn't change anything for me. Closing this since it's old and solved.
