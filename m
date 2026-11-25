@@ -1,15 +1,16 @@
-From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
+From: "randomizedcoder" <randomizedcoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Baloo on plasma5 indexes /nix and exclude list is not preserved
-Date: Fri, 20 Mar 2026 18:18:28 +0000
-Message-ID: <99120.c4100103823@nixpkgs.nixlore.dev>
-In-Reply-To: <99120@nixpkgs.nixlore.dev>
-References: <99120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes: fix missing port if advertiseAddress specified
+Date: Wed, 25 Nov 2026 16:37:44 +0000
+Message-ID: <99226.c7168283865@nixpkgs.nixlore.dev>
+In-Reply-To: <99226@nixpkgs.nixlore.dev>
+References: <99226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99120#issuecomment-4100103823
-X-GitHub-Login: Malix-Labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99226#issuecomment-7168283865
+X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-_I cloned nixpkgs locally, and it made my baloo extremely slow for close to an hour, only to realize reading this issue i could exclude it 😅_
+- Still reproducible on master: `advertiseAddress = "10.0.0.1"` with `securePort = 1234` gives `apiserverAddress = "https://10.0.0.1"`; the rebased fix gives `"https://10.0.0.1:1234"`.
+- The shared Kubernetes test fixture uses port 443, so it does not exercise the missing-port case.
