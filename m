@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos: add service to propagate status of activationScripts
-Date: Thu, 26 Nov 2026 20:13:08 +0000
-Message-ID: <208942.closed.1795723988@nixpkgs.nixlore.dev>
+Date: Thu, 26 Nov 2026 20:13:10 +0000
+Message-ID: <208942.reopened.1795723990@nixpkgs.nixlore.dev>
 In-Reply-To: <208942@nixpkgs.nixlore.dev>
 References: <208942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
