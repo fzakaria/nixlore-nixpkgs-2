@@ -1,15 +1,15 @@
-From: "ners" <ners@users.noreply.github.com>
+From: "randomizedcoder" <randomizedcoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix-monitored: init + nixos module
-Date: Mon, 17 Nov 2025 16:31:09 +0000
-Message-ID: <207108.c3542797026@nixpkgs.nixlore.dev>
-In-Reply-To: <207108@nixpkgs.nixlore.dev>
-References: <207108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ferdium: add support of wayland
+Date: Thu, 26 Nov 2026 09:21:29 +0000
+Message-ID: <207076.c7187845387@nixpkgs.nixlore.dev>
+In-Reply-To: <207076@nixpkgs.nixlore.dev>
+References: <207076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207108#issuecomment-3542797026
-X-GitHub-Login: ners
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207076#issuecomment-7187845387
+X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I‘ll try to clean up this PR with some of the feedback by the end of the week.
+- Master's wrapper already adds these Wayland flags (plus `WebRTCPipeWireCapturer`). Is `commandLineArgs` still needed, or can this be closed?
