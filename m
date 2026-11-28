@@ -1,41 +1,17 @@
-From: "Nothing4You" <Nothing4You@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KeePassXC: Touch ID and Apple Watch unlock support on macOS doesn't work
-Date: Mon, 23 Nov 2026 18:06:45 +0000
-Message-ID: <241103.c7109669782@nixpkgs.nixlore.dev>
-In-Reply-To: <241103@nixpkgs.nixlore.dev>
-References: <241103@nixpkgs.nixlore.dev>
+Subject: Re: Add `actions` and `filters` options to Fail2ban module
+Date: Sat, 28 Nov 2026 05:26:02 +0000
+Message-ID: <241321.c7234666295@nixpkgs.nixlore.dev>
+In-Reply-To: <241321@nixpkgs.nixlore.dev>
+References: <241321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241103#issuecomment-7109669782
-X-GitHub-Login: Nothing4You
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241321#issuecomment-7234666295
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've pulled some things I've found in other places together and put this in my nixpkgs overlay and it makes Touch ID unlock work:
-```nix
-keepassxc-bin = final.stdenv.mkDerivation rec {
-  pname = "keepassxc-bin";
-  version = "2.8.0";
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-  src = final.fetchurl {
-    url = "https://github.com/keepassxreboot/keepassxc/releases/download/${version}/KeePassXC-${version}-1-arm64.dmg";
-    sha256 = "hfDnXiWO9RPw/H9b9HDK0JQ7fX6BkbIXH5iYrTLmK5w=";
-  };
-
-  nativeBuildInputs = [final.undmg];
-
-  sourceRoot = ".";
-
-  installPhase = ''
-    set -e
-    runHook preInstall
-    mkdir -p "$out/Applications"
-    cp -r -- *.app "$out/Applications/"
-    runHook postInstall
-  '';
-
-  # KeePassXC is notarized.
-  dontFixup = true;
-};
-```
+https://discourse.nixos.org/t/fail2ban-service-configuration-overhaul/81481/1
