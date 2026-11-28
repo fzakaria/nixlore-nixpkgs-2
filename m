@@ -1,40 +1,125 @@
 From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pyinstrument: 5.1.3 -> 5.1.4
-Date: Sat, 28 Nov 2026 21:23:49 +0000
-Message-ID: <594728.patch.1ca8e5a5a452@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] glances: 4.5.9 -> 5.0.0.1
+Date: Sat, 28 Nov 2026 21:23:50 +0000
+Message-ID: <594728.patch.59e6ec578499@nixpkgs.nixlore.dev>
 In-Reply-To: <594728@nixpkgs.nixlore.dev>
 References: <594728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594728/commits/1ca8e5a5a452daead0b85a75f1aaa764cd2d24df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594728/commits/59e6ec578499d6592e94c1d064e04ea505ca5b5d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/joerick/pyinstrument/releases/tag/v5.1.4
----
- pkgs/development/python-modules/pyinstrument/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changelog: https://github.com/nicolargo/glances/blob/v5.0.0.1/NEWS.rst
 
-diff --git a/pkgs/development/python-modules/pyinstrument/default.nix b/pkgs/development/python-modules/pyinstrument/default.nix
-index c3c5f3ccf435..808f79d04e12 100644
---- a/pkgs/development/python-modules/pyinstrument/default.nix
-+++ b/pkgs/development/python-modules/pyinstrument/default.nix
-@@ -8,14 +8,14 @@
+Glances 5 is a complete refactoring with breaking changes (REST API under /api/5, XML-RPC removed, new TUI and WebUI); the 5.0.0.1 tag additionally fixes the shipped Docker config bind address.
+
+Drop dependencies removed upstream in 5.0: defusedxml, packaging, pysnmp (snmp extra removed) and pyinstrument (already removed from runtime dependencies upstream). Add msgpack from the web extra.
+
+Add httpx2 (required by starlette's testclient) and pytest-asyncio to check inputs, set XDG_CACHE_HOME in preCheck so the rotating log file handler is created in the sandbox, and disable two tests that spawn subprocesses incompatible with the Nix python environment.
+---
+ pkgs/by-name/gl/glances/package.nix | 52 +++++++++++++++--------------
+ 1 file changed, 27 insertions(+), 25 deletions(-)
+
+diff --git a/pkgs/by-name/gl/glances/package.nix b/pkgs/by-name/gl/glances/package.nix
+index 9fc9da9888eb..be383a61801a 100644
+--- a/pkgs/by-name/gl/glances/package.nix
++++ b/pkgs/by-name/gl/glances/package.nix
+@@ -11,16 +11,16 @@
  
- buildPythonPackage rec {
-   pname = "pyinstrument";
--  version = "5.1.3";
-+  version = "5.1.4";
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "glances";
+-  version = "4.5.9";
++  version = "5.0.0.1";
    pyproject = true;
  
+-  disabled = python3Packages.isPyPy;
++  disabled = python3Packages.isPyPy || python3Packages.pythonOlder "3.11";
+ 
    src = fetchFromGitHub {
-     owner = "joerick";
-     repo = "pyinstrument";
-     tag = "v${version}";
--    hash = "sha256-eq1nclGpaBOW52UCzUeZHsq6GwMdkT2IU8RhnnuKirM=";
-+    hash = "sha256-b4Xz+fF8fvyCWPHplq8N+5vaVu55hhgSunyEOv10rgk=";
+     owner = "nicolargo";
+     repo = "glances";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-CvT9GQ29xXTVxC7V2nGmfDhHLsAtF61+XMMLG8cmHww=";
++    hash = "sha256-QmfOwV5IQzHPTbb6RsbNfuYEBVxflxZ0XccTwJ8U9Rs=";
    };
  
-   nativeBuildInputs = [
+   build-system = with python3Packages; [ setuptools ];
+@@ -41,18 +41,15 @@ python3Packages.buildPythonApplication (finalAttrs: {
+   dependencies =
+     with python3Packages;
+     [
+-      defusedxml
+-      packaging
+-      psutil
+-      pyinstrument
+-      pysnmp
+       fastapi
+-      uvicorn
+-      requests
+       jinja2
+-      pyjwt
++      msgpack
+       prometheus-client
++      psutil
++      pyjwt
++      requests
+       shtab
++      uvicorn
+     ]
+     ++ [ which ]
+     ++ lib.optionals stdenv.hostPlatform.isLinux [ hddtemp ];
+@@ -65,32 +62,37 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     with python3Packages;
+     [
+       chevron
++      httpx2
+       pysmart
++      pytest-asyncio
+       pytestCheckHook
+-      selenium
+     ]
+     ++ [
+       podman
+       which
+     ];
+ 
++  # glances.logger looks for a writable $XDG_CACHE_HOME at import time;
++  # without it there is no log folder in the sandbox and the file handler
++  # becomes a no-op
++  preCheck = ''
++    export XDG_CACHE_HOME=$NIX_BUILD_TOP/xdg-cache
++    mkdir -p "$XDG_CACHE_HOME"
++  '';
++
+   disabledTestPaths = [
+-    # Message: Unable to obtain driver for chrome
+-    "tests/test_webui.py"
++    # Requires a real browser via Playwright (skipped upstream when not
++    # installed, but disable explicitly to avoid depending on that)
++    "tests/test_webui_browser.py"
+   ];
+ 
+   disabledTests = [
+-    # Upstream bug: diskio plugin doesn't check if args is None before accessing attributes
+-    # Bug report: https://github.com/nicolargo/glances/issues/3429
+-    "test_msg_curse_returns_list"
+-    "test_msg_curse_with_max_width"
+-    # Network test expects visible network interfaces
+-    # Default config hides loopback and interfaces without IP (glances.conf)
+-    # In Nix sandbox environment, this results in zero visible interfaces
+-    "test_glances_api_plugin_network"
+-    # Test always returns 3 plugin updates, but needs >=5 to not fail
+-    # May be an upstream bug, see: https://github.com/nicolargo/glances/issues/3430
+-    "test_perf_update"
++    # Spawns a `python -I` subprocess; isolated mode ignores PYTHONPATH, so
++    # the Nix site-packages (e.g. psutil) are not visible to it
++    "test_importing_glances_leaves_sys_path_alone"
++    # Spawns a subprocess with PYTHONPATH set to the repo root only, hiding
++    # the Nix site-packages ("psutil library not found")
++    "test_quitting_does_not_wait_for_the_llm_call"
+     # Upstream pipe handling currently fails under the new 4.5.2 sanitization coverage
+     "test_pipe"
+   ];
