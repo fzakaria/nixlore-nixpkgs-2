@@ -1,16 +1,18 @@
-From: "mikatammi" <mikatammi@users.noreply.github.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kvmtool: 0-unstable-2026-08-06 -> 0-unstable-2026-12-11
-Date: Fri, 30 Oct 2026 16:51:38 +0000
-Message-ID: <581013.c6528325245@nixpkgs.nixlore.dev>
+Date: Sun, 29 Nov 2026 15:29:15 +0000
+Message-ID: <581013.r6103531221@nixpkgs.nixlore.dev>
 In-Reply-To: <581013@nixpkgs.nixlore.dev>
 References: <581013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581013#issuecomment-6528325245
-X-GitHub-Login: mikatammi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581013#pullrequestreview-6103531221
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261030165138.NxuALco0i1mTP-33dTDOVIiCp4xQAVW3XgqJgICIyq0@z>
+Message-ID: <20261129152915.46wNgRY8o0yf391PXdzPy0tdXsULBaU77BSsxuo-emg@z>
 
-Again I'm also fine with waiting that upstream processes these first, but I sent patches as emails to LORE and the kvmtool maintainers
+Approved.
+
+Reviewed-by: astro <astro@users.noreply.github.com>
