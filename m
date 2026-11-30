@@ -1,15 +1,17 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "CouldBeMathijs" <CouldBeMathijs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add nixpkgsUpdater, new helper for nixpkgs maintainers
-Date: Mon, 10 Aug 2026 12:04:49 +0000
-Message-ID: <218834.closed.1786363489@nixpkgs.nixlore.dev>
-In-Reply-To: <218834@nixpkgs.nixlore.dev>
-References: <218834@nixpkgs.nixlore.dev>
+Subject: Re: latest kernel - 6.2.0 is crashing
+Date: Mon, 30 Nov 2026 08:26:25 +0000
+Message-ID: <218595.c7272910381@nixpkgs.nixlore.dev>
+In-Reply-To: <218595@nixpkgs.nixlore.dev>
+References: <218595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218834
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218595#issuecomment-7272910381
+X-GitHub-Login: CouldBeMathijs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Kernel 6.2.0 is not packaged anymore, hopefully a more modern kernel has fixed your issue in the main time.
+
+Closing issue
