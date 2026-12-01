@@ -1,67 +1,161 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] wine: use vulkan-loader even on Darwin
-Date: Tue, 01 Dec 2026 15:42:21 +0000
-Message-ID: <596152.patch.50ab65042687@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] wine: update Darwin support for Apple Silicon
+Date: Tue, 01 Dec 2026 15:42:22 +0000
+Message-ID: <596152.patch.7700670c26eb@nixpkgs.nixlore.dev>
 In-Reply-To: <596152@nixpkgs.nixlore.dev>
 References: <596152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596152/commits/50ab650426872541d225ac83fedf101226fba967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596152/commits/7700670c26eb6d08b645780f4b5ede0eea18eedc
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This commit builds Wine for aarch64-darwin. This support has
+limitations. You must have a paid developer account or disable AMFI.
 ---
- pkgs/applications/emulators/wine/base.nix     | 5 +----
- pkgs/applications/emulators/wine/default.nix  | 1 -
- pkgs/applications/emulators/wine/packages.nix | 1 -
- 3 files changed, 1 insertion(+), 6 deletions(-)
+ pkgs/applications/emulators/wine/base.nix     | 32 +++++++---------
+ pkgs/applications/emulators/wine/packages.nix |  2 +
+ .../emulators/wine/setup-hook-darwin.sh       | 37 -------------------
+ 3 files changed, 16 insertions(+), 55 deletions(-)
+ delete mode 100644 pkgs/applications/emulators/wine/setup-hook-darwin.sh
 
 diff --git a/pkgs/applications/emulators/wine/base.nix b/pkgs/applications/emulators/wine/base.nix
-index fa63f75b8847..f0f2517141e5 100644
+index f0f2517141e5..5f76f66d9e1a 100644
 --- a/pkgs/applications/emulators/wine/base.nix
 +++ b/pkgs/applications/emulators/wine/base.nix
-@@ -20,7 +20,6 @@
-   nixosTests,
-   pnameSuffix ? "",
-   patches,
--  moltenvk,
-   buildScript ? null,
-   configureFlags ? [ ],
-   mainProgram ? "wine",
-@@ -197,9 +196,7 @@ stdenv.mkDerivation (
-         ++ lib.optional pulseaudioSupport pkgs.libpulseaudio
-         ++ lib.optional (xineramaSupport && x11Support) pkgs.libxinerama
-         ++ lib.optional udevSupport pkgs.udev
--        ++ lib.optional vulkanSupport (
--          if stdenv.hostPlatform.isDarwin then moltenvk else pkgs.vulkan-loader
--        )
-+        ++ lib.optional vulkanSupport pkgs.vulkan-loader
-         ++ lib.optional sdlSupport pkgs.SDL2
-         ++ lib.optional usbSupport pkgs.libusb1
-         ++ lib.optionals gstreamerSupport (
-diff --git a/pkgs/applications/emulators/wine/default.nix b/pkgs/applications/emulators/wine/default.nix
-index 9dc379a7a06a..4c69464d4712 100644
---- a/pkgs/applications/emulators/wine/default.nix
-+++ b/pkgs/applications/emulators/wine/default.nix
-@@ -51,7 +51,6 @@ args@{
-   x11Support ? false,
-   ffmpegSupport ? false,
-   embedInstallers ? false, # The Mono and Gecko MSI installers
--  moltenvk, # Allow users to override MoltenVK easily
-   smartcardSupport ? false,
- }:
+@@ -74,20 +74,13 @@ let
  
+   toBuildInputs = pkgArches: archPkgs: lib.concatLists (map archPkgs pkgArches);
+ 
+-  setupHookDarwin = makeSetupHook {
+-    name = "darwin-mingw-hook";
+-    substitutions = {
+-      darwinSuffixSalt = stdenv.cc.suffixSalt;
+-      mingwGccsSuffixSalts = map (gcc: gcc.suffixSalt) mingwGccs;
+-    };
+-    meta.license = lib.licenses.mit;
+-  } ./setup-hook-darwin.sh;
+-
+   # Building Wine with these flags isn't supported on Darwin. Using any of them will result in an evaluation failures
+   # because they will put Darwin in `meta.badPlatforms`.
+   badPlatforms =
+     lib.optional (
+-      !mingwSupport
++      lib.versionOlder version "11.23"
++      || !mingwSupport
++      || !llvmSupport
+       || alsaSupport
+       || cairoSupport
+       || dbusSupport
+@@ -101,7 +94,7 @@ let
+       || waylandSupport
+       || x11Support
+       || xineramaSupport
+-    ) "x86_64-darwin"
++    ) "aarch64-darwin"
+     ++ lib.optional (!mingwSupport || !llvmSupport) "aarch64-linux";
+ 
+   # Staging patches (from src.staging when useStaging is true)
+@@ -151,12 +144,7 @@ stdenv.mkDerivation (
+         pkg-config
+       ]
+       ++ lib.optional gettextSupport gettext
+-      ++ lib.optionals mingwSupport (
+-        if llvmSupport then
+-          [ llvm-mingw ]
+-        else
+-          mingwGccs ++ lib.optional stdenv.hostPlatform.isDarwin setupHookDarwin
+-      );
++      ++ lib.optionals mingwSupport (if llvmSupport then [ llvm-mingw ] else mingwGccs);
+ 
+     buildInputs =
+       lib.optionals useStaging (
+@@ -178,7 +166,12 @@ stdenv.mkDerivation (
+           pkgs.libunwind
+         ]
+         ++ lib.optional stdenv.hostPlatform.isLinux pkgs.libcap
+-        ++ lib.optional stdenv.hostPlatform.isDarwin pkgs.libinotify-kqueue
++        ++ lib.optionals stdenv.hostPlatform.isDarwin [
++          pkgs.libinotify-kqueue
++          # Wine for aarch64-darwin requires at least macOS 27.
++          pkgs.apple-sdk_27
++          (pkgs.darwinMinVersionHook "27.0")
++        ]
+         ++ lib.optional cupsSupport pkgs.cups
+         ++ lib.optional dbusSupport pkgs.dbus
+         ++ lib.optional cairoSupport pkgs.cairo
+@@ -302,6 +295,9 @@ stdenv.mkDerivation (
+           )
+         )
+       )
++      ++ lib.optionals stdenv.hostPlatform.isDarwin [
++        "-lclang_rt.osx" # Make sure `__isPlatformVersionAtLeast` is available for runtime version checks.
++      ]
+     );
+     # Just here to avoid rebuilds for now.
+     env.NIX_CFLAGS_COMPILE = "";
 diff --git a/pkgs/applications/emulators/wine/packages.nix b/pkgs/applications/emulators/wine/packages.nix
-index 5c7fb96ef104..befb873bd250 100644
+index befb873bd250..eb2893dbf5b2 100644
 --- a/pkgs/applications/emulators/wine/packages.nix
 +++ b/pkgs/applications/emulators/wine/packages.nix
-@@ -6,7 +6,6 @@
-   pkgsCross,
-   callPackage,
-   replaceVars,
--  moltenvk,
-   src,
-   pnameSuffix ? "",
-   useStaging ? false,
+@@ -83,6 +83,7 @@ in
+         else
+           [ "--enable-win64" ];
+       platforms = [
++        "aarch64-darwin"
+         "x86_64-linux"
+         "aarch64-linux"
+       ];
+@@ -140,6 +141,7 @@ in
+         else
+           [ "--enable-archs=x86_64,i386" ];
+       platforms = [
++        "aarch64-darwin"
+         "x86_64-linux"
+         "aarch64-linux"
+       ];
+diff --git a/pkgs/applications/emulators/wine/setup-hook-darwin.sh b/pkgs/applications/emulators/wine/setup-hook-darwin.sh
+deleted file mode 100644
+index 39eee193ded6..000000000000
+--- a/pkgs/applications/emulators/wine/setup-hook-darwin.sh
++++ /dev/null
+@@ -1,37 +0,0 @@
+-
+-fixupCFlagsForDarwin() {
+-    # Because it’s getting called from a Darwin stdenv, MinGW will pick up on Darwin-specific
+-    # flags, and the ./configure tests will fail to consider it a working cross-compiler.
+-    # Strip them out, so Wine can use MinGW to build its DLLs instead of trying to use Clang.
+-    # Ideally, it would be possible to build the DLLs on Windows (i.e., as part of `pkgsCross``),
+-    # but that is not the case currently with Wine’s build system.
+-    cflagsFilter='s|-F[^ ]*||g;s|-iframework [^ ]*||g;s|-isystem [^ ]*||g;s|  *| |g'
+-
+-    # libiconv and libintl aren’t needed by Wine, and having them causes linking to fail.
+-    # The `CoreFoundation` reference is added by `linkSystemCoreFoundationFramework` in the
+-    # Apple SDK’s setup hook. Remove that because MingW will fail due to file not found.
+-    ldFlagsFilter='s|-lintl||g;s|-liconv||g;s|/nix/store/[^-]*-apple-framework-CoreFoundation[^ ]*||g'
+-
+-    # `cc-wrapper.sh`` supports getting flags from a system-specific salt. While it is currently a
+-    # tuple, that’s not considered a stable interface, so the Wine derivation will provide them:
+-    # - for Darwin: The source is `stdenv.cc.suffixSalt`; and
+-    # - for MinGW: The source is the `suffixSalt`` attribute of each of the `mingwGccs`.
+-    export NIX_CFLAGS_COMPILE_@darwinSuffixSalt@=${NIX_CFLAGS_COMPILE-}
+-    export NIX_LDFLAGS_@darwinSuffixSalt@=${NIX_LDFLAGS-}
+-    for mingwSalt in @mingwGccsSuffixSalts@; do
+-        echo removing @darwinSuffixSalt@-specific flags from NIX_CFLAGS_COMPILE for $mingwSalt
+-        export NIX_CFLAGS_COMPILE_$mingwSalt+="$(sed "$cflagsFilter" <<< "$NIX_CFLAGS_COMPILE")"
+-        echo removing @darwinSuffixSalt@-specific flags from NIX_LDFLAGS for $mingwSalt
+-        export NIX_LDFLAGS_$mingwSalt+="$(sed "$ldFlagsFilter;$cflagsFilter" <<< "$NIX_LDFLAGS")"
+-    done
+-
+-    # Make sure the global flags aren’t accidentally influencing the platform-specific flags.
+-    export NIX_CFLAGS_COMPILE=""
+-    export NIX_LDFLAGS=""
+-}
+-
+-# This is pretty hacky, but this hook _must_ run after `linkSystemCoreFoundationFramework`.
+-function runFixupCFlagsForDarwinLast() {
+-    preConfigureHooks+=(fixupCFlagsForDarwin)
+-}
+-postUnpackHooks+=(runFixupCFlagsForDarwinLast)
