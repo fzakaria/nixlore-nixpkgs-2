@@ -1,30 +1,52 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workcraft: 3.5.5 -> 3.5.6
-Date: Sun, 13 Dec 2026 13:42:38 +0000
-Message-ID: <600770.c7673367226@nixpkgs.nixlore.dev>
-In-Reply-To: <600770@nixpkgs.nixlore.dev>
-References: <600770@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] swiftPackages.llvmPackages.clang: add libedit to build inputs
+Date: Tue, 01 Dec 2026 11:52:19 +0000
+Message-ID: <596074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600770#issuecomment-7673367226
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596074
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261201115219.Y6Ecr9o6m1TxBG27KIjuViPvz-n8bu3gjL8f7HLauzo@z>
 
-## :x: `nixpkgs-review` result
+This is required after libedit was added in https://github.com/NixOS/nixpkgs/pull/300157.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a61d6cb`](https://github.com/Defelo/nixpkgs-review-gha/commit/a61d6cbe01eeb54effe6af7ac3a38d3cc577d205))
+## Things done
 
-Command: `nixpkgs-review pr 600770`
-Commit: [`070fc8d7af4f52860c4d477182abdc632ee15c35`](https://github.com/NixOS/nixpkgs/commit/070fc8d7af4f52860c4d477182abdc632ee15c35) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/070fc8d7af4f52860c4d477182abdc632ee15c35..pull/600770/head))
-Merge: [`20d698135266a40dfa3eebe4dc211dc27ff073d7`](https://github.com/NixOS/nixpkgs/commit/20d698135266a40dfa3eebe4dc211dc27ff073d7)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/49116737516/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- workcraft
+GitHub: https://github.com/NixOS/nixpkgs/pull/596074
+base-commit: 97cf1c992aab1f7cc8f5ef18c970c54a0676c957
