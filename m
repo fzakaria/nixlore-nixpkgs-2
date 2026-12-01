@@ -1,34 +1,28 @@
-From: "Logan Devine" <logan@zirco.dev>
+From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/matrix-nexus: init module
-Date: Wed, 18 Nov 2026 05:53:51 +0000
-Message-ID: <589765.patch.d217495d6aa0@nixpkgs.nixlore.dev>
-In-Reply-To: <589765@nixpkgs.nixlore.dev>
-References: <589765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matrix-nexus: init at 1.1.4, nixos/matrix-nexus: init module
+Date: Tue, 01 Dec 2026 05:05:24 +0000
+Message-ID: <589765.rc4749539275@nixpkgs.nixlore.dev>
+In-Reply-To: <589765.patch.979bcc7bb871@nixpkgs.nixlore.dev>
+References: <589765@nixpkgs.nixlore.dev> <589765.patch.979bcc7bb871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589765/commits/d217495d6aa0ee974f230d183b2443c2655fe507
-X-GitHub-Login: thetayloredman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589765#discussion_r4749539275
+X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261201050524.hN7Z4HxntE2ht6rnOmrjlNY2KFJ5AIwrJAv9DdOgERM@z>
 
----
- github_repos.txt                              | 27377 ++++++++++++++++
- grouped_repos.txt                             | 26446 +++++++++++++++
- .../manual/release-notes/rl-2705.section.md   |     2 +
- nixos/modules/module-list.nix                 |     1 +
- nixos/modules/programs/matrix-nexus.nix       |    43 +
- 5 files changed, 53869 insertions(+)
- create mode 100644 github_repos.txt
- create mode 100644 grouped_repos.txt
- create mode 100644 nixos/modules/programs/matrix-nexus.nix
+> diff --git a/pkgs/by-name/ma/matrix-nexus/package.nix b/pkgs/by-name/ma/matrix-nexus/package.nix
+> @@ -0,0 +1,93 @@
+> [...]
+> +
+> +  nativeBuildInputs = [
+> +    # flutter build hooks lose PKG_CONFIG_PATH, so we wrap pkg-config to allow access to native
+> +    # libraries like libxi and libx11. this was fixed upstream, and is temporary until it makes
+> +    # its way to buildFlutterApplication:
+> +    # https://github.com/dart-lang/native/commit/18386375888e370851e2f8851a2d7ca84273d6f5
+> +    (callPackage ./wrap-pkg-config.nix { })
+> +  ];
 
-[nixlore: this patch is 3700437 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/github_repos.txt b/github_repos.txt
-diff --git a/grouped_repos.txt b/grouped_repos.txt
-diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-diff --git a/nixos/modules/programs/matrix-nexus.nix b/nixos/modules/programs/matrix-nexus.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/d217495d6aa0ee974f230d183b2443c2655fe507.patch
+Try dropping in favor of `export PATH=${callPackage ./wrap-pkg-config.nix { }}/bin:$PATH` at the top of `preBuild`, should fix failure.
