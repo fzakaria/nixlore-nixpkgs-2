@@ -1,17 +1,17 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation: epub export for nixos-render-docs
-Date: Wed, 01 Jul 2026 16:26:11 +0000
-Message-ID: <237234.c4857650261@nixpkgs.nixlore.dev>
-In-Reply-To: <237234@nixpkgs.nixlore.dev>
-References: <237234@nixpkgs.nixlore.dev>
+Subject: Re: `substituteAll` is a terrible function and we need to stop using it / fix it
+Date: Tue, 01 Dec 2026 11:15:05 +0000
+Message-ID: <237216.c7309380148@nixpkgs.nixlore.dev>
+In-Reply-To: <237216@nixpkgs.nixlore.dev>
+References: <237216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237234#issuecomment-4857650261
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237216#issuecomment-7309380148
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've seen the reddit post and just occasionally landed here again ;) Nice work. Note that we are moving all docs to docs.nixos.org this may take a couple of months on the optimistic route. If you want to contribute an epub rendering path for nixos/nixpkgs I'd be happy to merge it.
+> Elephant in the room: This isn't [Nix substitution](https://nixos.org/manual/nix/stable/glossary#gloss-substituter), and that's really bad for what's supposed to be a coherent ecosystem. I think we should change Nixpkgs `substitute` to `replace` whenever we have the opportunity.
 
-The @NixOS/documentation-team is otherwise pretty busy with the portal itself and may add an epub export afterwards.
+Not the reason I was doing this (although I do agree it is confusing), but: https://github.com/NixOS/nixpkgs/pull/595702 / https://github.com/NixOS/nixpkgs/pull/595864 / https://github.com/NixOS/nixpkgs/pull/595872 (and https://github.com/NixOS/nixpkgs/pull/593818 for the remainder).
