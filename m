@@ -1,20 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "randomizedcoder" <randomizedcoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Should `security.pki.caCertificateBlacklist` warn instead of error when encountering certificates not in the trust store?
-Date: Sun, 01 Nov 2026 22:50:18 +0000
-Message-ID: <249080.c6565072147@nixpkgs.nixlore.dev>
-In-Reply-To: <249080@nixpkgs.nixlore.dev>
-References: <249080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.safetensors: Use torchWithoutCuda for tests
+Date: Thu, 03 Dec 2026 04:25:10 +0000
+Message-ID: <249241.c7367621295@nixpkgs.nixlore.dev>
+In-Reply-To: <249241@nixpkgs.nixlore.dev>
+References: <249241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249080#issuecomment-6565072147
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249241#issuecomment-7367621295
+X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lukegb I made:
-
-* `buildcatrust` PR:
-  * https://github.com/nix-community/buildcatrust/pull/19
-* Nixpkgs draft PR:
-  * https://github.com/NixOS/nixpkgs/pull/581985
+Rebased onto master (d23cfde05cab, x86_64-linux), `safetensors` still gets a different drvPath with `config.cudaSupport = true`: nix-diff shows the only remaining difference is `torchWithoutCuda`'s `triton` input, which is still built with CUDA because `torch.override { cudaSupport = false; }` doesn't reach it.
