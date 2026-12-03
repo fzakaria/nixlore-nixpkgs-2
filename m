@@ -1,29 +1,16 @@
-From: "81reap" <81reap@users.noreply.github.com>
+From: "randomizedcoder" <randomizedcoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cudaPackages.nccl: provide split outputs in the same vein as the rest of cudaPackages
-Date: Thu, 05 Nov 2026 04:20:17 +0000
-Message-ID: <253900.c6649580490@nixpkgs.nixlore.dev>
-In-Reply-To: <253900@nixpkgs.nixlore.dev>
-References: <253900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xandikos: use systemd socket activation
+Date: Thu, 03 Dec 2026 04:25:06 +0000
+Message-ID: <253634.c7367620179@nixpkgs.nixlore.dev>
+In-Reply-To: <253634@nixpkgs.nixlore.dev>
+References: <253634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253900#issuecomment-6649580490
-X-GitHub-Login: 81reap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253634#issuecomment-7367620179
+X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-is this still an issue?
-
-```bash
-$ nix-instantiate --eval --strict -A cudaPackages.nccl.outputs --arg config '{ allowUnfree = true; cudaSupport = true; }'
-[ "out" "dev" "static" ]
-
-$ nix-instantiate --eval --strict -A cudaPackages.libcublas.outputs --arg config '{ allowUnfree = true; cudaSupport = true; }'
-[ "out" "dev" "include" "lib" "static" "stubs" ]
-
-$ nix-store --query --references $(nix-build --no-out-link -A cudaPackages.nccl.dev --arg config '{ allowUnfree = true; cudaSupport = true; }')
-/nix/store/06wfw31rkm0fkkswbc3k1xgmm1m0fg8h-cuda13.4-nccl-2.32.3-1
-/nix/store/n5rkf5mi8d31701dy9p301rl8941iaap-cuda13.4-nccl-2.32.3-1-dev
-
-$ nix-store --query --references $(nix-build --no-out-link -A cudaPackages.libcublas.include --arg config '{ allowUnfree = true; cudaSupport = true; }')
-```
+- Doesn't evaluate at the current head: `python3Packages.systemd` was removed ("use systemd-python instead"); with `systemd-python`, `nixosTests.xandikos` passes on the head and rebased onto master.
+- An existing `services.xandikos.address = "0.0.0.0";` (the old IP-only form) still evaluates, but systemd rejects it (`Failed to parse address value in '0.0.0.0'`, socket `bad-setting`), so xandikos never starts and nothing flags it at eval; an assertion that each entry has a port or is a path would make it an eval error.
