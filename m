@@ -1,15 +1,15 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/boot: Fix some ShellCheck lints
-Date: Fri, 23 Oct 2026 10:38:44 +0000
-Message-ID: <236758.closed.1792751924@nixpkgs.nixlore.dev>
-In-Reply-To: <236758@nixpkgs.nixlore.dev>
-References: <236758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fs2-knossos: init at 0.14.3
+Date: Thu, 03 Dec 2026 00:55:33 +0000
+Message-ID: <236650.c7363750040@nixpkgs.nixlore.dev>
+In-Reply-To: <236650@nixpkgs.nixlore.dev>
+References: <236650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236758
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236650#issuecomment-7363750040
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Knossos.NET is in nixpkgs and fulfills this need for now. If we want a source build of FS2Open directly, please open a new PR.
