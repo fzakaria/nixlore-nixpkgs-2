@@ -1,15 +1,15 @@
-From: "randomizedcoder" <randomizedcoder@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spamassassin: add smoke-test
-Date: Thu, 26 Nov 2026 09:21:37 +0000
-Message-ID: <215464.c7187849313@nixpkgs.nixlore.dev>
-In-Reply-To: <215464@nixpkgs.nixlore.dev>
-References: <215464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mediatomb: fix transcoding option
+Date: Thu, 03 Dec 2026 01:34:24 +0000
+Message-ID: <215394.c7364494866@nixpkgs.nixlore.dev>
+In-Reply-To: <215394@nixpkgs.nixlore.dev>
+References: <215394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215464#issuecomment-7187849313
-X-GitHub-Login: randomizedcoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215394#issuecomment-7364494866
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- #215463 no longer blocks this: on master `sa-compile` succeeds, and the test only fails because it never creates `$out` (`touch "$out"` fixes it).
+fixed on master
