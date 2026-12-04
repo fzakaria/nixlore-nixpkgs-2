@@ -1,39 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perplexity-mcp: 0-unstable-2026-11-25 -> 0-unstable-2026-12-12
-Date: Sun, 13 Dec 2026 16:13:15 +0000
-Message-ID: <601914.patch.d655c0e06430@nixpkgs.nixlore.dev>
-In-Reply-To: <601914@nixpkgs.nixlore.dev>
-References: <601914@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] graphene: enable strictDeps and structuredAttrs
+Date: Fri, 04 Dec 2026 07:54:40 +0000
+Message-ID: <597392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601914/commits/d655c0e06430591f04e010acb58cefe3bcee0cf6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597392
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261204075440.qQqupc_qCoHMadjGuCdzGyGK9o2iItuQIecC2o8Vt3A@z>
+
+#178468
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/pe/perplexity-mcp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/pe/perplexity-mcp/package.nix b/pkgs/by-name/pe/perplexity-mcp/package.nix
-index 9928a7e236dc..60821bb13934 100644
---- a/pkgs/by-name/pe/perplexity-mcp/package.nix
-+++ b/pkgs/by-name/pe/perplexity-mcp/package.nix
-@@ -7,13 +7,13 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "perplexity-mcp";
--  version = "0-unstable-2026-11-25";
-+  version = "0-unstable-2026-12-12";
- 
-   src = fetchFromGitHub {
-     owner = "perplexityai";
-     repo = "modelcontextprotocol";
--    rev = "51c650ae75515583d976dd473fe98d2d296c0f48";
--    hash = "sha256-qb8GSJUbmiWRcwsH1u6E/mQn4cpjvA9lGcO4pMFSqMs=";
-+    rev = "6986216d51d2028f34625cf65055e04f0d5e7096";
-+    hash = "sha256-nGuKYbqXPKwvhY2VNxIco3+IVdwIvF1zGa8H8Jqf5Q0=";
-   };
- 
-   npmDepsHash = "sha256-o/IQAIPrvprH+DIsoPZklXdWs6oPh0lQbidJJUddunc=";
+GitHub: https://github.com/NixOS/nixpkgs/pull/597392
+base-commit: acdca89be3ff29df18042c459c7c8235064120d8
