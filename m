@@ -1,17 +1,59 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "ThomasLachaux" <ThomasLachaux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.safelz4: 0.2.1 -> 0.3.0
-Date: Sun, 13 Dec 2026 11:09:56 +0000
-Message-ID: <601799.r6319413742@nixpkgs.nixlore.dev>
-In-Reply-To: <601799@nixpkgs.nixlore.dev>
-References: <601799@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gnomeExtensions: auto-update
+Date: Fri, 04 Dec 2026 00:55:58 +0000
+Message-ID: <597284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601799#pullrequestreview-6319413742
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597284
+X-GitHub-Login: ThomasLachaux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261204005558.yZMeN0nPqF1pGHA3KA7o4b0Ke6uDq_qOSpLG1B_b_C8@z>
 
-Changes requested.
+- Ran `./pkgs/desktops/gnome/extensions/update-extensions.py`
+- Fixed bluetooth-battery name conflict. `bluetooth-battery@gra4ev` is the new extension, so suffixed with `-2`
 
-backend did change, so I guess we have to updated the description.
+Closes #597260
+Not related to this PR, but also closes #555306 (it is at version 27)
+Ping @honnip as you are the maintainer
+
+This is my first PR on this repo, got inspired for the formatting by #364201 which seems similar.
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597284
+base-commit: 849f33f58f4c2992aca2ac556b14aa0072ae8f58
