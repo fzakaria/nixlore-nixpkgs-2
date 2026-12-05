@@ -1,18 +1,55 @@
-From: "0x57e11a" <0x57e11a@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/stalwart: update module for 0.16/1.0+
-Date: Sun, 13 Dec 2026 18:18:43 +0000
-Message-ID: <552103.c7677667068@nixpkgs.nixlore.dev>
-In-Reply-To: <552103@nixpkgs.nixlore.dev>
-References: <552103@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [staging-next] taskflow: fix build with clang 22+
+Date: Sat, 05 Dec 2026 04:59:12 +0000
+Message-ID: <597802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552103#issuecomment-7677667068
-X-GitHub-Login: 0x57e11a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597802
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261205045912.BFR4CDZxKShNEmdBoW8pYa-7971PvMCBYHrhNtl5yRw@z>
 
-> Yes, that's an override, taking `stalwart_1` from `master`, setting `stalwartEnterprise = true;` and adapting some `CARGO_*` env vars to speed up the build.
-> But the resulting binary is a regular Stalwart 1.2.3 (to be updated to 1.2.4 now) supporting the enterprise entities:
+doctest 2.5.0+ tries to work around some changes in clang 22, which seems like the right move for most users. however, taskflow uses several doctest declarations on the same line via macros, which breaks the test compilation. in https://redirect.github.com/doctest/doctest/pull/1079, doctest upstream describes how to effectively opt-out, so let's use the relevant define to do that.
 
-ahh i see.. i'll have to pull the schema from 1.2.4 and do some manual testing
+llvm 23 tracking: #562683
+failing build logs: https://hydra.nixos.org/build/355941718/log
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597802
+base-commit: ee3439fc534bec1bfcff39dc4e2cf56c43799557
