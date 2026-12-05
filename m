@@ -1,55 +1,49 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-next] taskflow: fix build with clang 22+
-Date: Sat, 05 Dec 2026 04:59:12 +0000
-Message-ID: <597802@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] taskflow: fix build with clang 22+
+Date: Sat, 05 Dec 2026 04:59:13 +0000
+Message-ID: <597802.patch.e0cd762e9e27@nixpkgs.nixlore.dev>
+In-Reply-To: <597802@nixpkgs.nixlore.dev>
+References: <597802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597802/commits/e0cd762e9e270f3f860337c90d87068d7659661d
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261205045912.1hyyL-ffjewxzFmN3dqt0Wkk_fSmSK9Y_BX4--MUH-g@z>
 
-doctest 2.5.0+ tries to work around some changes in clang 22, which seems like the right move for most users. however, taskflow uses several doctest declarations on the same line via macros, which breaks the test compilation. in https://redirect.github.com/doctest/doctest/pull/1079, doctest upstream describes how to effectively opt-out, so let's use the relevant define to do that.
-
-llvm 23 tracking: #562683
-failing build logs: https://hydra.nixos.org/build/355941718/log
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+doctest 2.5.0+ tries to work around some changes in clang 22, which
+seems like the right move for most users. however, taskflow uses several
+doctest declarations on the same line via macros, which breaks the test
+compilation. in https://redirect.github.com/doctest/doctest/pull/1079,
+doctest upstream describes how to effectively opt-out, so let's use the
+relevant define to do that.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597802
-base-commit: 0ea21dfc6c824e1e14f0f316ffcb887d370b6a2d
+ pkgs/by-name/ta/taskflow/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/by-name/ta/taskflow/package.nix b/pkgs/by-name/ta/taskflow/package.nix
+index 5db3cbcd2e71..5e810551d8cf 100644
+--- a/pkgs/by-name/ta/taskflow/package.nix
++++ b/pkgs/by-name/ta/taskflow/package.nix
+@@ -20,6 +20,8 @@ stdenv.mkDerivation (finalAttrs: {
+   };
+ 
+   patches = [
++    # replace this with the native TF_USE_SYSTEM_DOCTEST once
++    # https://github.com/taskflow/taskflow/pull/820 is released.
+     (replaceVars ./unvendor-doctest.patch {
+       inherit doctest;
+     })
+@@ -54,6 +56,11 @@ stdenv.mkDerivation (finalAttrs: {
+   cmakeFlags = [
+     # building the tests implies running them in the buildPhase
+     (lib.cmakeBool "TF_BUILD_TESTS" finalAttrs.finalPackage.doCheck)
++
++    # taskflow registers many tests in one macro, which breaks with newer
++    # doctest versions which try to accomodate for clang 22+. use the opt-out
++    # described in https://github.com/doctest/doctest/pull/1079.
++    (lib.cmakeFeature "CMAKE_CXX_FLAGS" "-DDOCTEST_COUNTER=__COUNTER__")
+   ];
+ 
+   doCheck = true;
