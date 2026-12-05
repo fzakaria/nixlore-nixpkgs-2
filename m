@@ -1,23 +1,30 @@
-From: "efficacy38" <efficacy38@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Module Request - Kopia
-Date: Mon, 07 Sep 2026 09:07:32 +0000
-Message-ID: <163024.c5568205016@nixpkgs.nixlore.dev>
-In-Reply-To: <163024@nixpkgs.nixlore.dev>
-References: <163024@nixpkgs.nixlore.dev>
+Subject: Re: Declarative containers ignore networking.nameservers, even with privateNetwork=true
+Date: Sat, 05 Dec 2026 18:08:54 +0000
+Message-ID: <162686.c7442870224@nixpkgs.nixlore.dev>
+In-Reply-To: <162686@nixpkgs.nixlore.dev>
+References: <162686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163024#issuecomment-5568205016
-X-GitHub-Login: efficacy38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162686#issuecomment-7442870224
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@no-mood I think we are almost done. There are some features that I might add in the future.
+> So piecing together various comments and solutions I found here and on discourse, here is what I came up with
+> 
+> ```
+>         networking = {
+>           # nameservers = [ "10.2.0.1" ]; # this is useless in containers with privateNetwok=true
+>           useHostResolvConf = lib.mkForce false;
+>           # For some reason, the extraConfig does not have the same syntax as the `resolv.conf` file does 
+>           resolvconf = {
+>                 extraConfig = ''
+>                   name_servers=10.2.0.1
+>                 '';
+>           };
+>         };
+> ```
 
-Currently, we have the following two methods to trigger Kopia snapshot, but we currently only implement the first feature below:
-1. nixos module (as client) -> other kopia repository (s3, sftp...)
-2. other kopia client -> nixos module(as a kopia repository) -> other kopia repository
-
-I think the current MR is quite big and the first feature is met most of usecases, so I don't want to add more code to this module at this moment to add the second feature (it needs to considering reverse proxy, certificate, kopia config setting...).
-
-So if you want to help with this module, would you help us test this module and review the current Nix code? :>
+Oddly enough I have found that setting `networking.nameservers` _does_ work for me in containers with `privateNetwork = true`, and the resulting /etc/resolv.conf in the container looks the same as yours.  This machine is still on nixos 26.05, I haven't tested this in 26.11 yet to see if it has changed.  Any idea what we might be doing differently?
