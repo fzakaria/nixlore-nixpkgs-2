@@ -1,53 +1,65 @@
-From: "karstx" <karstx@users.noreply.github.com>
+From: "Karolis Stasaitis" <contact@carlossless.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] blackmagic: 2.0.0 -> 2.1.0
-Date: Sat, 05 Dec 2026 21:13:08 +0000
-Message-ID: <598105@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] blackmagic: 2.0.0 -> 2.1.0
+Date: Sat, 05 Dec 2026 21:13:09 +0000
+Message-ID: <598105.patch.19ab0067720f@nixpkgs.nixlore.dev>
+In-Reply-To: <598105@nixpkgs.nixlore.dev>
+References: <598105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598105/commits/19ab0067720f134972b2d6755eecd53635a6720c
 X-GitHub-Login: karstx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261205211308.PBUDohGaVs6dqkBlGX5uQJv7ODLZ6N74st0qfPj4DEk@z>
-
-https://codeberg.org/blackmagic-debug/blackmagic/compare/v2.0.0...v2.1.0
-https://codeberg.org/blackmagic-debug/blackmagic/releases/tag/v2.1.0
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598105
-base-commit: d96bf671f4340040559750078c32d31def8f46eb
+ pkgs/by-name/bl/blackmagic/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/bl/blackmagic/package.nix b/pkgs/by-name/bl/blackmagic/package.nix
+index d62db007d108..16548d8511d9 100644
+--- a/pkgs/by-name/bl/blackmagic/package.nix
++++ b/pkgs/by-name/bl/blackmagic/package.nix
+@@ -3,7 +3,7 @@
+   lib,
+   fetchFromCodeberg,
+   fetchFromGitHub,
+-  gcc-arm-embedded-13,
++  gcc-arm-embedded,
+   pkg-config,
+   meson,
+   ninja,
+@@ -18,8 +18,8 @@ let
+   libopencm3Src = fetchFromCodeberg {
+     owner = "blackmagic-debug";
+     repo = "libopencm3";
+-    rev = "8a96a9d95a8e5c187a53652540b25a8f4d73a432";
+-    hash = "sha256-PylP95hpPeg3rqfelHW9qz+pi/qOP60RfvkurxbkWDs=";
++    rev = "ca9de1f3e13976f94e7fa7fb69cf31d6d73b0589";
++    hash = "sha256-36LOecpBNWBJmBFvCE7yDzrFNFinYBCynK6fN+GOHjY=";
+   };
+ 
+   ctxlinkWinc1500Src = fetchFromGitHub {
+@@ -31,7 +31,7 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "blackmagic";
+-  version = "2.0.0";
++  version = "2.1.0";
+   # `git describe --always`
+   firmwareVersion = "v${version}";
+ 
+@@ -39,11 +39,11 @@ stdenv.mkDerivation rec {
+     owner = "blackmagic-debug";
+     repo = "blackmagic";
+     rev = firmwareVersion;
+-    hash = "sha256-JbPeN0seSkxV2uZ8BvsvjDUBMOyJu2BxqMgNkhLOiFI=";
++    hash = "sha256-8wzwQma4A86AMHfrY+gOpN1itiwgvfpLaDYc3hY203s=";
+   };
+ 
+   nativeBuildInputs = [
+-    gcc-arm-embedded-13 # fails to build with 14
++    gcc-arm-embedded
+     pkg-config
+     meson
+     ninja
