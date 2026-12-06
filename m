@@ -1,156 +1,51 @@
-From: "h0nIg" <h0nIg@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] pkgs.dockertools.buildLayeredImage: customisable layering strategy
-Date: Sun, 04 Oct 2026 11:01:07 +0000
-Message-ID: <122608.c5979262264@nixpkgs.nixlore.dev>
-In-Reply-To: <122608@nixpkgs.nixlore.dev>
-References: <122608@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] mate-applets, mate-common, mate-notification-daemon and 4 more: enable strictDeps
+Date: Sun, 06 Dec 2026 15:03:38 +0000
+Message-ID: <598335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122608#issuecomment-5979262264
-X-GitHub-Login: h0nIg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598335
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261206150338.yNNJpuykRryTFSXyhqRSkjrw9bdEc8lAhKP_6mVKFgQ@z>
 
-> @adrian-gierakowski i'm definitely enjoying the flexibility your solution provides. I've only had a quick glance on those other docker image layering PRs so i wasn't sure if anything there attempts to provide a general solution.
-> 
-> One slight annoyance I've had with this PR is that the layering strategy that I've created has ended up being deeply nested, here's a sample from my project:
-> 
-> ```nix
-> let
->   # Helper functions for layering strategy creation
->   popularityHelper = overWhat: layerLimit: [
->     "over"
->     overWhat
->     [
->       "pipe"
->       [
->         ["popularity_contest"]
->         ["reverse"]
->         ["limit_layers" layerLimit]
->       ]
->     ]
->   ];
->   # Note, there seems to be a bug, where the layer creation code fails with
->   #   TypeError: reduce() of empty sequence with no initial value
->   # that seems to be caused by the popularity_contest strategy having a layerLimit
->   # that is higher than the actual number of dependencies in the dependency
->   # subgraph. To work around this, try decreasing the layerLimitForRest argument.
->   splitFromMain = splitWhat: layerLimitForRest:
->     let mainProcessingStrategy =
->       if layerLimitForRest > 0
->         then
->           [
->             ["subcomponent_in" splitWhat]
->             (popularityHelper "rest" layerLimitForRest)
->           ]
->         else
->           [
->             ["subcomponent_in" splitWhat]
->           ]
->       ;
->     in [
->       "over"
->       "main"
->       [
->         "pipe"
->         mainProcessingStrategy
->     ]
->   ];
-> 
->   layeringPipeline = [
->     ["subcomponent_out" [models]]
->     [
->       "over"
->       "rest"
->       [
->         "pipe"
->         [
->           ["split_paths" [cudatoolkit]]
->           (splitFromMain [cudatoolkit] 10)
->           (popularityHelper "common" 30)
->           [
->             "over"
->             "rest"
->             [
->               "pipe"
->               [
->                 ["split_paths" [gateway]]
->                 (splitFromMain [gateway] 1)
->                 # (popularityHelper "common" 30)  # cannot use this because of TypeError: reduce() of empty sequence with no initial value
->                 [
->                   "over"
->                   "rest"
->                   [
->                     "pipe"
->                     [
->                       ["split_paths" [segmenter]]
->                       (splitFromMain [segmenter] 1)
->                       # (popularityHelper "common" 30)  # cannot use this because of KeyError: 'common'
->                       [
->                         "over"
->                         "rest"
->                         [
->                           "pipe"
->                           [
->                             ["split_paths" [translator]]
->                             (splitFromMain [translator] 4)
->                             # (popularityHelper "common" 30)
->                             [
->                               "over"
->                               "rest"
->                               [
->                                 "pipe"
->                                 [
->                                   ["split_paths" [marian-server]]
->                                   (splitFromMain [marian-server] 2)
->                                   # (popularityHelper "common" 30)
->                                   [
->                                     "over"
->                                     "rest"
->                                     [
->                                       "pipe"
->                                       [
->                                         ["split_paths" [pkgs.python38Packages.supervisor]]
->                                         # (splitFromMain [pkgs.python38Packages.supervisor] 10)
->                                         # (popularityHelper "common" 30)
->                                         [
->                                           "over"
->                                           "rest"
->                                           [
->                                             "pipe"
->                                             [
->                                               ["subcomponent_out" [gateway_conf translator_conf supervisord_conf]]
->                                               # (popularityHelper "rest" 5)
->                                             ]
->                                           ]
->                                         ]
->                                       ]
->                                     ]
->                                   ]
->                                 ]
->                               ]
->                             ]
->                           ]
->                         ]
->                       ]
->                     ]
->                   ]
->                 ]
->               ]
->             ]
->           ]
->         ]
->       ]
->     ]
->   ];
-> in {} # ...
-> ```
-> 
-> Maybe I'm using it wrong, but it would be cool if I could avoid all the nesting here and instead have something that looks more linear and somehow _automatically pipes_ the "rest" part to the next step (avoiding "over").
 
-I addressed
+## Things done
 
-> (popularityHelper "common" 30)  # cannot use this because of KeyError: 'common'
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-within https://github.com/NixOS/nixpkgs/pull/570081
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598335
+base-commit: 9cf837d940c75cf59e5f0d1100db77ca89ae9bfd
