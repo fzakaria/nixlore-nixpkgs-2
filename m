@@ -1,51 +1,44 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] mate-applets, mate-common, mate-notification-daemon and 4 more: enable strictDeps
-Date: Sun, 06 Dec 2026 15:03:38 +0000
-Message-ID: <598335@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] mate-common: enable strictDeps and structuredAttrs
+Date: Sun, 06 Dec 2026 15:03:39 +0000
+Message-ID: <598335.patch.e40de36b7e8b@nixpkgs.nixlore.dev>
+In-Reply-To: <598335@nixpkgs.nixlore.dev>
+References: <598335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598335/commits/e40de36b7e8b57518b04cfe9f2a5c96124cf9219
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261206150338.yNNJpuykRryTFSXyhqRSkjrw9bdEc8lAhKP_6mVKFgQ@z>
-
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Message-ID: <20261206150339.0h43X2V-Car8AMzKFT6qrwsDj-zD-ajKhKJHHuuH-QI@z>
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598335
-base-commit: 9cf837d940c75cf59e5f0d1100db77ca89ae9bfd
+ pkgs/by-name/ma/mate-common/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/by-name/ma/mate-common/package.nix b/pkgs/by-name/ma/mate-common/package.nix
+index 9d0a13a84cc9..4cb7b1562e3b 100644
+--- a/pkgs/by-name/ma/mate-common/package.nix
++++ b/pkgs/by-name/ma/mate-common/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenvNoCC,
+   fetchurl,
++  bashNonInteractive,
+   gitUpdater,
+ }:
+ 
+@@ -14,6 +15,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     sha256 = "QrfCzuJo9x1+HBrU9pvNoOzWVXipZyIYfGt2N40mugo=";
+   };
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  # Shebangs of mate-autogen and mate-doc-common
++  buildInputs = [ bashNonInteractive ];
++
+   enableParallelBuilding = true;
+ 
+   passthru.updateScript = gitUpdater {
