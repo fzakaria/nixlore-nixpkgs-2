@@ -1,15 +1,15 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "sorki" <sorki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: llvmPackages_rocm.llvm explore splitting the output
-Date: Wed, 11 Mar 2026 15:53:34 +0000
-Message-ID: <242401.closed.1773244414@nixpkgs.nixlore.dev>
-In-Reply-To: <242401@nixpkgs.nixlore.dev>
-References: <242401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipmicfg: fix broken pkg: 1.34.0 -> 1.34.2
+Date: Sun, 06 Dec 2026 13:50:43 +0000
+Message-ID: <242521.c7458493770@nixpkgs.nixlore.dev>
+In-Reply-To: <242521@nixpkgs.nixlore.dev>
+References: <242521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242401
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242521#issuecomment-7458493770
+X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closing in favor of #510096
