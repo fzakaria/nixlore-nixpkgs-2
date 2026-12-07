@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ZeikoFr" <ZeikoFr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/fail2ban: RFC42-ize
-Date: Sat, 28 Nov 2026 05:26:05 +0000
-Message-ID: <201907.c7234666792@nixpkgs.nixlore.dev>
-In-Reply-To: <201907@nixpkgs.nixlore.dev>
-References: <201907@nixpkgs.nixlore.dev>
+Subject: Re: gitea doesn't work for user other than `gitea`
+Date: Mon, 07 Dec 2026 23:19:38 +0000
+Message-ID: <201672.c7499280503@nixpkgs.nixlore.dev>
+In-Reply-To: <201672@nixpkgs.nixlore.dev>
+References: <201672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201907#issuecomment-7234666792
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201672#issuecomment-7499280503
+X-GitHub-Login: ZeikoFr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Working as designed: the module only creates the default gitea user, and a custom services.gitea.user has to be declared by the user, as confirmed in this thread.
 
-https://discourse.nixos.org/t/fail2ban-service-configuration-overhaul/81481/1
+Closing; feel free to reopen if this still happens on a current release.
+
+Triage drafted with Claude Code (Claude Opus 5.5), reviewed by me.
