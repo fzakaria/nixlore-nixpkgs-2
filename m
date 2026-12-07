@@ -1,15 +1,19 @@
-From: "tobiasBora" <tobiasBora@users.noreply.github.com>
+From: "ZeikoFr" <ZeikoFr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot change file type associations in KDE
-Date: Mon, 23 Feb 2026 14:45:21 +0000
-Message-ID: <108240.c3945182373@nixpkgs.nixlore.dev>
-In-Reply-To: <108240@nixpkgs.nixlore.dev>
-References: <108240@nixpkgs.nixlore.dev>
+Subject: Re: Miniflux: PostgreSQL server is forced to be local
+Date: Mon, 07 Dec 2026 23:18:33 +0000
+Message-ID: <108386.c7499257498@nixpkgs.nixlore.dev>
+In-Reply-To: <108386@nixpkgs.nixlore.dev>
+References: <108386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108240#issuecomment-3945182373
-X-GitHub-Login: tobiasBora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108386#issuecomment-7499257498
+X-GitHub-Login: ZeikoFr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, in fact the bug came back… Can't find a reliable fix, drawpile keeps opening pictures instead of gwenview.
+Fixed by 1f8385d6d14c (services.miniflux.createDatabaseLocally) and fd3a8eddcb44 (DATABASE_URL no longer required when the database is remote).
+
+Closing; feel free to reopen if this still happens on a current release.
+
+Triage drafted with Claude Code (Claude Opus 5.5), reviewed by me.
