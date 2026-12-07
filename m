@@ -1,15 +1,19 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "ZeikoFr" <ZeikoFr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gforth: fix cross-compilation
-Date: Sun, 19 Apr 2026 15:22:58 +0000
-Message-ID: <104778.merged.1776612178@nixpkgs.nixlore.dev>
-In-Reply-To: <104778@nixpkgs.nixlore.dev>
-References: <104778@nixpkgs.nixlore.dev>
+Subject: Re: Can't start Jetbrains GoLand, but PHPStorm and PyCharm starts normally!
+Date: Mon, 07 Dec 2026 15:47:37 +0000
+Message-ID: <104935.c7487521309@nixpkgs.nixlore.dev>
+In-Reply-To: <104935@nixpkgs.nixlore.dev>
+References: <104935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104778
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104935#issuecomment-7487521309
+X-GitHub-Login: ZeikoFr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 52e9baa56bfe3a923130b10cc4e810e44184f68f.
+The crash was specific to nixos-20.03 and was fixed by the update in 20.09; goland is now at 2026.2.4.
+
+Closing; feel free to reopen if this still happens on a current release.
+
+Triage drafted with Claude Code (Claude Opus 5.5), reviewed by me.
