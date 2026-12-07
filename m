@@ -1,60 +1,31 @@
-From: "yebei199" <yebei199@users.noreply.github.com>
+From: "Sibyl" <129029530+yebei199@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] vimPlugins.{coop-nvim,coerce-nvim,treesitter-select-nvim}: init
-Date: Mon, 07 Dec 2026 03:34:06 +0000
-Message-ID: <598578@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] vimPlugins.coop-nvim: init at 1.2.0-0
+Date: Mon, 07 Dec 2026 03:34:07 +0000
+Message-ID: <598578.patch.ec7c1ae6c02f@nixpkgs.nixlore.dev>
+In-Reply-To: <598578@nixpkgs.nixlore.dev>
+References: <598578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598578/commits/ec7c1ae6c02f166261410c0c505b477c4e5c05d6
 X-GitHub-Login: yebei199
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261207033406.M_L4muFgjyZ3ASCBRQ7QYq--fmVi5ksUPH3aBO7YGpQ@z>
 
-Add three vim plugins, added with the official nixpkgs script `vim-plugins-updater add`.
-
-(Description machine-translated from Chinese by an LLM; original below.)
-
-> 新增三个vim插件,用的 nixpkgs 官方脚本 vim-plugins-updater add 加的
-
-- https://github.com/gregorias/coerce.nvim
-- https://github.com/gregorias/coop.nvim
-- https://github.com/Lingshinx/treesitter-select.nvim
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598578
-base-commit: fe05b7b60cb8ea6678f2e47687176282c8601abd
+ pkgs/applications/editors/vim/plugins/luaPackagePlugins.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/editors/vim/plugins/luaPackagePlugins.nix b/pkgs/applications/editors/vim/plugins/luaPackagePlugins.nix
+index 14364e3b27f5..4ec5208f9ef4 100644
+--- a/pkgs/applications/editors/vim/plugins/luaPackagePlugins.nix
++++ b/pkgs/applications/editors/vim/plugins/luaPackagePlugins.nix
+@@ -10,6 +10,7 @@ let
+   luarocksPackageNames = [
+     # # keep-sorted start case=no
+     "canola-nvim"
++    "coop-nvim"
+     "fidget-nvim"
+     "fzf-lua"
+     "gitsigns-nvim"
