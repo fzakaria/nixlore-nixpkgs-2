@@ -1,15 +1,19 @@
-From: "notklea" <notklea@users.noreply.github.com>
+From: "ZeikoFr" <ZeikoFr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chrootenv: ignore SIGINT while waiting for child
-Date: Tue, 21 Jul 2026 09:02:17 +0000
-Message-ID: <95360.closed.1784624537@nixpkgs.nixlore.dev>
-In-Reply-To: <95360@nixpkgs.nixlore.dev>
-References: <95360@nixpkgs.nixlore.dev>
+Subject: Re: Add power management config for nvidia
+Date: Mon, 07 Dec 2026 15:46:54 +0000
+Message-ID: <95307.c7487500259@nixpkgs.nixlore.dev>
+In-Reply-To: <95307@nixpkgs.nixlore.dev>
+References: <95307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95360
-X-GitHub-Login: notklea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95307#issuecomment-7487500259
+X-GitHub-Login: ZeikoFr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+The option `hardware.nvidia.powerManagement.finegrained` was added in c9f888459267 (2021) and covers NVIDIA dynamic (RTD3) power management.
+
+Closing; feel free to reopen if this still happens on a current release.
+
+Triage drafted with Claude Code (Claude Opus 5.5), reviewed by me.
