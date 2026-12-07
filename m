@@ -1,19 +1,54 @@
-From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Module request: Nushell configuration
-Date: Mon, 15 Jun 2026 16:26:36 +0000
-Message-ID: <193880.c4710043823@nixpkgs.nixlore.dev>
-In-Reply-To: <193880@nixpkgs.nixlore.dev>
-References: <193880@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] gitMinimal: build without gettext
+Date: Mon, 07 Dec 2026 09:01:51 +0000
+Message-ID: <598661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193880#issuecomment-4710043823
-X-GitHub-Login: Malix-Labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598661
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261207090151.CwnT9BSvj4ciiOql3JfE8bGQqros38hNXOofNuFVoHQ@z>
 
-It is tangential, but many programs are lacking a `enableNushellIntegration` because of this
+3c6687c88905 (git: streamline gettext usage via withGettext, 2026-10-05) / #569476 added a `withGettext` argument to the `git` package definition.  We want to keep the closure size for `gitMinimal` down, and given it primarily exists for use in unattended settings like `fetchgit`, it doesn't need to have translations of the various user-visible texts.  Save a bit of extra build time and space by disabling gettext for `gitMinimal`.
 
-Also and famously, `command-not-found` does not work with nushell (also see #532042)
+On aarch64-linux, as reported by `nix path-info -Sh`, this takes gitMinimal from 166.6 MiB to 126.5 MiB.
 
-However, [`installShellCompletion` does support nushell](https://github.com/NixOS/nixpkgs/blob/e711415100c53bb79af9decac2a8df18946f234d/pkgs/by-name/in/installShellFiles/setup-hook.sh#L106), weirdly enough
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598661
+base-commit: 8d8cc58d34eb8679042443241c1d68c019d83c3a
