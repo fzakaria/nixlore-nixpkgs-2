@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ZeikoFr" <ZeikoFr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to use platformio for zephyr framework builds
-Date: Sun, 12 Apr 2026 20:13:17 +0000
-Message-ID: <133185.closed.1776024797@nixpkgs.nixlore.dev>
-In-Reply-To: <133185@nixpkgs.nixlore.dev>
-References: <133185@nixpkgs.nixlore.dev>
+Subject: Re: 'NoneType' object error when trying to start webmacs
+Date: Mon, 07 Dec 2026 22:19:46 +0000
+Message-ID: <133259.c7497938241@nixpkgs.nixlore.dev>
+In-Reply-To: <133259@nixpkgs.nixlore.dev>
+References: <133259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133185
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133259#issuecomment-7497938241
+X-GitHub-Login: ZeikoFr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+webmacs was removed in PR #486693 because it was unmaintained upstream; it now throws in aliases.nix.
+
+Closing; feel free to reopen if this still happens on a current release.
+
+Triage drafted with Claude Code (Claude Opus 5.5), reviewed by me.
