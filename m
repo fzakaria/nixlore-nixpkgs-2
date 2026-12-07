@@ -1,16 +1,19 @@
-From: "lucasfcnunes" <lucasfcnunes@users.noreply.github.com>
+From: "ZeikoFr" <ZeikoFr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How do i use iptables legacy
-Date: Tue, 19 May 2026 23:50:38 +0000
-Message-ID: <179741.c4493165951@nixpkgs.nixlore.dev>
-In-Reply-To: <179741@nixpkgs.nixlore.dev>
-References: <179741@nixpkgs.nixlore.dev>
+Subject: Re: Patching docker dependency of aws-sam-cli 1.52.0 forces docker to be present
+Date: Mon, 07 Dec 2026 23:21:39 +0000
+Message-ID: <179708.c7499323029@nixpkgs.nixlore.dev>
+In-Reply-To: <179708@nixpkgs.nixlore.dev>
+References: <179708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179741#issuecomment-4493165951
-X-GitHub-Login: lucasfcnunes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179708#issuecomment-7499323029
+X-GitHub-Login: ZeikoFr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nikhiljha, how did you make cilium stop spamming this log line?
-I'm having the exact same issue right now with seemingly nothing broken in my cluster.
+Tested aws-sam-cli 1.172.1 from current master without any Docker socket: `sam validate` and `sam package` on a template run without a Docker connection error.
+
+Closing; feel free to reopen if this still happens on a current release.
+
+Triage drafted with Claude Code (Claude Opus 5.5), reviewed by me.
