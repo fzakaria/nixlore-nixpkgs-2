@@ -1,27 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ZeikoFr" <ZeikoFr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sosreport: init at 4.3
-Date: Sun, 28 Jun 2026 16:00:28 +0000
-Message-ID: <170620.rc3488148245@nixpkgs.nixlore.dev>
-In-Reply-To: <170620.patch.73468fbcf74e@nixpkgs.nixlore.dev>
-References: <170620@nixpkgs.nixlore.dev> <170620.patch.73468fbcf74e@nixpkgs.nixlore.dev>
+Subject: Re: nextcloud: extraApps url file caching error
+Date: Mon, 07 Dec 2026 23:16:44 +0000
+Message-ID: <170719.c7499218180@nixpkgs.nixlore.dev>
+In-Reply-To: <170719@nixpkgs.nixlore.dev>
+References: <170719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170620#discussion_r3488148245
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170719#issuecomment-7499218180
+X-GitHub-Login: ZeikoFr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/logging/sosreport/default.nix b/pkgs/applications/logging/sosreport/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +, buildPythonPackage
-> +, fetchFromGitHub
-> +, fetchpatch
-> +, gettext
-> +, pexpect
-> +}:
-> +
-> +buildPythonPackage rec {
+This is how Nix fixed-output derivations work: the store path is keyed by the hash, so an unchanged hash reuses the cached download whatever the URL (as explained in this thread).
 
-Isn't this an application?
+Closing; feel free to reopen if this still happens on a current release.
+
+Triage drafted with Claude Code (Claude Opus 5.5), reviewed by me.
