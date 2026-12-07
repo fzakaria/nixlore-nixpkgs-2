@@ -1,20 +1,19 @@
-From: "81reap" <81reap@users.noreply.github.com>
+From: "ZeikoFr" <ZeikoFr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nvidia support in both docker and podman seems to be broken
-Date: Tue, 10 Nov 2026 03:42:35 +0000
-Message-ID: <136920.c6758340585@nixpkgs.nixlore.dev>
-In-Reply-To: <136920@nixpkgs.nixlore.dev>
-References: <136920@nixpkgs.nixlore.dev>
+Subject: Re: Using `overrideAttrs` in an overlay duplicates build flags
+Date: Mon, 07 Dec 2026 22:18:53 +0000
+Message-ID: <136903.c7497917843@nixpkgs.nixlore.dev>
+In-Reply-To: <136903@nixpkgs.nixlore.dev>
+References: <136903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136920#issuecomment-6758340585
-X-GitHub-Login: 81reap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136903#issuecomment-7497917843
+X-GitHub-Login: ZeikoFr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't use docker, but I think this is resolved on Podman
+On master, gcc built with a no-op `libmpc.overrideAttrs (_: {})` overlay has the same drvPath as plain gcc, so the build flags are no longer duplicated.
 
-```bash
-$ podman run --rm --device nvidia.com/gpu=all docker.io/library/postgres:17-alpine nvidia-smi -L
-GPU 0: NVIDIA RTX 4000 SFF Ada Generation (UUID: GPU-37037c3f-65c8-ec4d-24a9-420204ad8026)
-```
+Closing; feel free to reopen if this still happens on a current release.
+
+Triage drafted with Claude Code (Claude Opus 5.5), reviewed by me.
