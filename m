@@ -1,43 +1,57 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "maxbrunet" <maxbrunet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cuda-core: 1.3.0 -> 1.3.1
-Date: Sun, 13 Dec 2026 14:09:23 +0000
-Message-ID: <601871.patch.5d492933873b@nixpkgs.nixlore.dev>
-In-Reply-To: <601871@nixpkgs.nixlore.dev>
-References: <601871@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] blueman: enable polkit by default
+Date: Mon, 07 Dec 2026 00:31:04 +0000
+Message-ID: <598522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601871/commits/5d492933873b5e0457ea8b6cc1943f5fe8606fe2
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598522
+X-GitHub-Login: maxbrunet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261207003104.9DcfSJp7VaiHh0gpL3ed4X0yVEQlIYwkm3B4Y13TbTs@z>
 
-Diff: https://github.com/NVIDIA/cuda-python/compare/cuda-core-v1.3.0...cuda-core-v1.3.1
+Blueman's mechanism service relies on polkit for privileged actions, but
+`configure.ac` only sets `POLKIT=True` when `polkit-agent-1` is found:
+https://github.com/blueman-project/blueman/blob/2.4.6/configure.ac#L148-L150
 
-Changelog: https://nvidia.github.io/cuda-python/cuda-core/latest/release/1.3.1-notes.html
+The shipped rule allows `wheel` members without a prompt:
+https://github.com/blueman-project/blueman/blob/2.4.6/data/configs/blueman.rules#L7
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [x] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [x] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/development/python-modules/cuda-core/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/cuda-core/default.nix b/pkgs/development/python-modules/cuda-core/default.nix
-index 4f8b2220ff78..e4f8885511ab 100644
---- a/pkgs/development/python-modules/cuda-core/default.nix
-+++ b/pkgs/development/python-modules/cuda-core/default.nix
-@@ -35,7 +35,7 @@
- }:
- buildPythonPackage.override { stdenv = cudaPackages.backendStdenv; } (finalAttrs: {
-   pname = "cuda-core";
--  version = "1.3.0";
-+  version = "1.3.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-@@ -44,7 +44,7 @@ buildPythonPackage.override { stdenv = cudaPackages.backendStdenv; } (finalAttrs
-     tag = "cuda-core-v${finalAttrs.version}";
-     # The build requires the pinned CCCL submodule (cuda_core/third_party/cccl)
-     fetchSubmodules = true;
--    hash = "sha256-6flY8rPwBH+t9KuCkQsulfXDX1ZPY/kxe1uxN0IjbQ0=";
-+    hash = "sha256-OrTUzRta747/aJsXBGkncHs7gfiVAyOzhaFO0ZtKIas=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/cuda_core";
+GitHub: https://github.com/NixOS/nixpkgs/pull/598522
+base-commit: 293752d184a9fd3fdf90801b64de96d924d60657
