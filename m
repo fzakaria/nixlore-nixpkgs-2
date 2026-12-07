@@ -1,38 +1,38 @@
 From: "Adam Dinwoodie" <adam@dinwoodie.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gitMinimal: build without gettext
-Date: Mon, 07 Dec 2026 09:01:52 +0000
-Message-ID: <598661.patch.a2901970049c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] git: gettext as input only needed if withGettext
+Date: Mon, 07 Dec 2026 09:01:53 +0000
+Message-ID: <598661.patch.a72bd05fd22e@nixpkgs.nixlore.dev>
 In-Reply-To: <598661@nixpkgs.nixlore.dev>
 References: <598661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598661/commits/a2901970049c5a7269d9fa1619f874ee41b4c749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598661/commits/a72bd05fd22ed1df3543b98ef2c3344500619ec5
 X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261207090152.IlLSUUIYOEYUloDWgrXFSvf7RYjcL9UtYufr9EMeEXM@z>
 
-3c6687c88905 (git: streamline gettext usage via withGettext, 2026-10-05)
-/ #569476 added a `withGettext` argument to the `git` package
-definition.  We want to keep the closure size for `gitMinimal` down, and
-given it primarily exists for use in unattended settings like
-`fetchgit`, it doesn't need to have translations of the various
-user-visible texts.  Save a bit of extra build time and space by
-disabling gettext for `gitMinimal`.
+If we're building a git package with `withGettext = false`, exclude
+gettext from `nativeBuildInputs` as well as the other places that mark
+it as conditional.
 ---
- pkgs/by-name/gi/gitMinimal/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/gi/git/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/gi/gitMinimal/package.nix b/pkgs/by-name/gi/gitMinimal/package.nix
-index 50ee182426e0..78038cbdb3c7 100644
---- a/pkgs/by-name/gi/gitMinimal/package.nix
-+++ b/pkgs/by-name/gi/gitMinimal/package.nix
-@@ -13,6 +13,7 @@ git.override (
-     pythonSupport = false;
-     perlSupport = false;
-     withpcre2 = false;
-+    withGettext = false;
-     cargo = buildPackages.cargo.override { auditable = false; }; # Break `cargo-auditable` -> `fetch-cargo-vendor` -> `nix-prefetch-git` -> `gitMinimal` cycle`
-     curl = if stdenv.hostPlatform.isFreeBSD then curlMinimal else curl; # Needed for FreeBSD bootstrap
-   }
+diff --git a/pkgs/by-name/gi/git/package.nix b/pkgs/by-name/gi/git/package.nix
+index 81c273c86107..9db4bb5311d1 100644
+--- a/pkgs/by-name/gi/git/package.nix
++++ b/pkgs/by-name/gi/git/package.nix
+@@ -165,11 +165,11 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   nativeBuildInputs = [
+     deterministic-host-uname
+-    gettext
+     perlPackages.perl
+     makeWrapper
+     pkg-config
+   ]
++  ++ lib.optional withGettext gettext
+   ++ lib.optionals withManual [
+     asciidoc
+     texinfo
