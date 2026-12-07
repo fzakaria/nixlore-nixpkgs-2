@@ -1,19 +1,19 @@
-From: "giggio" <giggio@users.noreply.github.com>
+From: "ZeikoFr" <ZeikoFr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SUID sandbox helper breaks packages in Single User Installation
-Date: Fri, 19 Sep 2025 23:27:04 +0000
-Message-ID: <121694.c3314170074@nixpkgs.nixlore.dev>
-In-Reply-To: <121694@nixpkgs.nixlore.dev>
-References: <121694@nixpkgs.nixlore.dev>
+Subject: Re: `generators.toPlist` doesn't do XML encoding
+Date: Mon, 07 Dec 2026 23:18:40 +0000
+Message-ID: <121571.c7499260179@nixpkgs.nixlore.dev>
+In-Reply-To: <121571@nixpkgs.nixlore.dev>
+References: <121571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121694#issuecomment-3314170074
-X-GitHub-Login: giggio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121571#issuecomment-7499260179
+X-GitHub-Login: ZeikoFr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+lib.generators.toPlist now has an escape option that XML-escapes keys and strings (escapeXML added in #140356).
 
-> Correct, but all examples in this issue use wildcards in the path... And not doing so would be very unpractical as you would need to update the path every time the application changes. 
+Closing; feel free to reopen if this still happens on a current release.
 
-True.
-This should be baked into Nix. The apparmor files should be created automatically and symlinked to the appropriate apparmor directory, just like it happens with other configuration files.
+Triage drafted with Claude Code (Claude Opus 5.5), reviewed by me.
