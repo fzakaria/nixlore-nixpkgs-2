@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ZeikoFr" <ZeikoFr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: jellyfin: NVENC transcoding does not work
-Date: Sat, 29 Aug 2026 21:36:18 +0000
-Message-ID: <152008.c5465021074@nixpkgs.nixlore.dev>
-In-Reply-To: <152008@nixpkgs.nixlore.dev>
-References: <152008@nixpkgs.nixlore.dev>
+Subject: Re: Singularity install (non-nixOS) fails to run example container
+Date: Mon, 07 Dec 2026 22:22:20 +0000
+Message-ID: <151916.c7497998492@nixpkgs.nixlore.dev>
+In-Reply-To: <151916@nixpkgs.nixlore.dev>
+References: <151916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152008#issuecomment-5465021074
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151916#issuecomment-7497998492
+X-GitHub-Login: ZeikoFr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+As explained in this [comment](https://github.com/NixOS/nixpkgs/issues/151916#issuecomment-1006292530), the suid error is expected outside NixOS: setuid binaries cannot live in the Nix store, and the NixOS singularity module handles it with wrappers.
 
-https://discourse.nixos.org/t/jellyfin-cuda-nixos-unable-to-transcode/79830/1
+Closing; feel free to reopen if this still happens on a current release.
+
+Triage drafted with Claude Code (Claude Opus 5.5), reviewed by me.
