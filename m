@@ -1,18 +1,19 @@
-From: "AddG0" <AddG0@users.noreply.github.com>
+From: "ZeikoFr" <ZeikoFr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: AWS Client VPN for Linux
-Date: Fri, 31 Oct 2025 15:05:55 +0000
-Message-ID: <128022.c3473495590@nixpkgs.nixlore.dev>
-In-Reply-To: <128022@nixpkgs.nixlore.dev>
-References: <128022@nixpkgs.nixlore.dev>
+Subject: Re: NixOS has inconsistent types for environment variables
+Date: Mon, 07 Dec 2026 22:17:55 +0000
+Message-ID: <128018.c7497894485@nixpkgs.nixlore.dev>
+In-Reply-To: <128018@nixpkgs.nixlore.dev>
+References: <128018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128022#issuecomment-3473495590
-X-GitHub-Login: AddG0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128018#issuecomment-7497894485
+X-GitHub-Login: ZeikoFr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I tried to make a flake based on the AUR package, I got the systemd service started at least but the GUI app is crashing (with no output) and I have sort of hit a wall on how to make it work. If someone has time and ideas I pushed my flake here https://github.com/tebro/awsvpn-flake
+Fixed by PR #208045 ("nixos/environment: fix variables type"): `environment.variables` accepts paths and packages.
 
-I have gotten 5.3.1 working for me here
-https://github.com/AddG0/awsvpnclient-nix
+Closing; feel free to reopen if this still happens on a current release.
+
+Triage drafted with Claude Code (Claude Opus 5.5), reviewed by me.
