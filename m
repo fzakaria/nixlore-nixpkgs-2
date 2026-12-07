@@ -1,983 +1,310 @@
 From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/systemd/state-migrations: init
-Date: Mon, 07 Dec 2026 22:23:02 +0000
-Message-ID: <598978.patch.d46fe7b5b314@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/nextcloud: back up and gate upgrades through `systemd.stateMigrations`
+Date: Mon, 07 Dec 2026 22:23:03 +0000
+Message-ID: <598978.patch.b3ae5ae8a322@nixpkgs.nixlore.dev>
 In-Reply-To: <598978@nixpkgs.nixlore.dev>
 References: <598978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598978/commits/d46fe7b5b3141b7cc4f853a83771e50d8147acbd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598978/commits/b3ae5ae8a322e90342db0da4ce9771ad059b140e
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`systemd.stateMigrations.<name>` handles service state migrations, when enabled.
-Can handle more frequent upgrades than `stateVersion`, and could streamline
-upgrade migrations for services that so far rolled their own.
-
-Compares the deployed version with the deployed version as stored in a file:
-
-- On a fresh installation, it runs `onFreshInstall`.
-- On an upgrade, it runs `backup`, then `onUpgrade`. `maxSkip` refuses an
-  upgrade that skips a release series.
-- On a downgrade, `onDowngrade` selects `refuse`, `warn` or `ignore`.
+`systemd.stateMigrations.nextcloud.enable` backs up the database and
+`config.php` for Nextcloud's (existing) upgrade migrations.
+Refuses downgrades and major version skips.
 
 Assisted-by: Claude:claude-fable-5-2
 ---
- nixos/modules/module-list.nix                 |   1 +
- .../system/boot/systemd/state-migrations.nix  | 467 ++++++++++++++++++
+ nixos/doc/manual/redirects.json               |   3 +
+ nixos/modules/services/web-apps/nextcloud.md  |  24 ++++
+ nixos/modules/services/web-apps/nextcloud.nix | 100 +++++++++++++++++
  nixos/tests/all-tests.nix                     |   1 +
- nixos/tests/state-migrations.nix              | 445 +++++++++++++++++
- 4 files changed, 914 insertions(+)
- create mode 100644 nixos/modules/system/boot/systemd/state-migrations.nix
- create mode 100644 nixos/tests/state-migrations.nix
+ nixos/tests/nextcloud/state-migrations.nix    | 104 ++++++++++++++++++
+ 5 files changed, 232 insertions(+)
+ create mode 100644 nixos/tests/nextcloud/state-migrations.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index f94da27e010a..47f3c391f77e 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -2056,6 +2056,7 @@
-   ./system/boot/systemd/oomd.nix
-   ./system/boot/systemd/repart.nix
-   ./system/boot/systemd/shutdown.nix
-+  ./system/boot/systemd/state-migrations.nix
-   ./system/boot/systemd/sysupdate.nix
-   ./system/boot/systemd/sysusers.nix
-   ./system/boot/systemd/tmpfiles.nix
-diff --git a/nixos/modules/system/boot/systemd/state-migrations.nix b/nixos/modules/system/boot/systemd/state-migrations.nix
-new file mode 100644
-index 000000000000..67041238ee5c
---- /dev/null
-+++ b/nixos/modules/system/boot/systemd/state-migrations.nix
-@@ -0,0 +1,467 @@
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
+diff --git a/nixos/doc/manual/redirects.json b/nixos/doc/manual/redirects.json
+index 0d3767a0d5c3..460a2a23a36d 100644
+--- a/nixos/doc/manual/redirects.json
++++ b/nixos/doc/manual/redirects.json
+@@ -1088,6 +1088,9 @@
+   "module-services-nextcloud-occ": [
+     "index.html#module-services-nextcloud-occ"
+   ],
++  "module-services-nextcloud-state-migrations": [
++    "index.html#module-services-nextcloud-state-migrations"
++  ],
+   "installing-apps-php-extensions-nextcloud": [
+     "index.html#installing-apps-php-extensions-nextcloud"
+   ],
+diff --git a/nixos/modules/services/web-apps/nextcloud.md b/nixos/modules/services/web-apps/nextcloud.md
+index e21be7a03b77..ccd72ae962c2 100644
+--- a/nixos/modules/services/web-apps/nextcloud.md
++++ b/nixos/modules/services/web-apps/nextcloud.md
+@@ -97,6 +97,30 @@ or the systemd configuration from `nextcloud-setup.service` (recommended):
+ Please note that the options required are subject to change. Please make sure to read the
+ release notes when upgrading.
+ 
++## Upgrades and backups {#module-services-nextcloud-state-migrations}
 +
-+let
-+  inherit (lib)
-+    escapeShellArg
-+    literalExpression
-+    mapAttrs'
-+    mkIf
-+    mkOption
-+    nameValuePair
-+    optionalString
-+    types
-+    ;
++The module declares the state migration
++{option}`systemd.stateMigrations.nextcloud`. To enable it, set:
 +
-+  cfg = config.systemd.stateMigrations;
++```nix
++{ systemd.stateMigrations.nextcloud.enable = true; }
++```
 +
-+  # `EX_CONFIG`: can't use the state, change the configuration or state file
-+  refusalStatus = 78;
++When [](#opt-services.nextcloud.package) updates,
++`nextcloud-migrate-pre.service` then:
 +
-+  enabled = lib.filterAttrs (_: m: m.enable) cfg;
++  - refuses an upgrade that skips a major version,
++  - writes a backup of the database and of `config.php` to
++    `/var/lib/nextcloud/backups/upgrade-<version>`,
++  - runs `nextcloud-occ upgrade`.
 +
-+  migrationType = types.submodule (
-+    { name, ... }:
-+    {
-+      options = {
-+        units = mkOption {
-+          type = types.listOf types.str;
-+          readOnly = true;
-+          default = [ "${name}-migrate-pre" ];
-+          defaultText = lib.literalMD "names of the services this entry makes";
-+          description = ''
-+            Names of the services this entry makes when enabled.
-+            Target `<name>-migrate` is not in this list.
-+          '';
-+        };
++When the unit refuses or fails, the Nextcloud units do not start. When
++`/var/lib/nextcloud/.nixos-state-migration` does not have the state version yet,
++it reads the version from `config.php`.
 +
-+        enable = mkOption {
-+          type = types.bool;
-+          default = false;
-+          description = ''
-+            Enable the migrations. You can enable this and update a package in
-+            the same deployment.
-+          '';
-+        };
++When the migration is disabled, `nextcloud-setup.service` runs
++`nextcloud-occ upgrade` without a backup or these checks.
 +
-+        version = mkOption {
-+          type = types.str;
-+          description = ''
-+            Version of the deployed application, normally `cfg.package.version`.
-+            Migrations advance the recorded state to this version.
-+          '';
-+          example = literalExpression "config.services.pixelfed.package.version";
-+        };
-+
-+        stateFile = mkOption {
-+          type = types.path;
-+          description = ''
-+            File with the state version. Must live on the same storage as the
-+            state, so restoring backups also restores their version record.
-+          '';
-+          example = "/var/lib/pixelfed/.nixos-state-migration";
-+        };
-+
-+        freshInstallTest = mkOption {
-+          type = types.nullOr types.lines;
-+          default = null;
-+          description = ''
-+            Commands to check if we have state yet, if there is no `stateFile`.
-+            If fresh, runs `onFreshInstall`.
-+
-+            Exit status 0 means "fresh", 1 means "already has data". Any other
-+            status means we can't tell, and aborts the migration.
-+          '';
-+        };
-+
-+        installedVersion = mkOption {
-+          type = types.nullOr types.lines;
-+          default = null;
-+          description = ''
-+            Script to print the state version of an existing installation.
-+            Aborts when this fails, or returns empty.
-+          '';
-+        };
-+
-+        onFreshInstall = mkOption {
-+          type = types.lines;
-+          default = "";
-+          description = ''
-+            Script run if we had no state yet.
-+          '';
-+        };
-+
-+        onUpgrade = mkOption {
-+          type = types.lines;
-+          default = "";
-+          description = ''
-+            Script for commands to run each upgrade.
-+          '';
-+        };
-+
-+        backup = mkOption {
-+          type = types.lines;
-+          default = "";
-+          description = ''
-+            Backup script; writes to the directory in the `BACKUP` env var.
-+          '';
-+        };
-+
-+        onDowngrade = mkOption {
-+          type = types.enum [
-+            "refuse"
-+            "warn"
-+            "ignore"
-+          ];
-+          default = "refuse";
-+          description = ''
-+            How to handle downgrades: `refuse` fails the migration (exit
-+            status 78), `ignore` records the old version, `warn` also warns.
-+          '';
-+        };
-+
-+        maxSkip = mkOption {
-+          type = types.nullOr (
-+            types.enum [
-+              "major"
-+              "minor"
-+            ]
-+          );
-+          default = null;
-+          description = ''
-+            Refuse upgrades when a release series is skipped.
-+          '';
-+        };
-+
-+        before = mkOption {
-+          type = types.listOf types.str;
-+          default = [ ];
-+          description = ''
-+            Units to run after the migration, if they succeed.
-+          '';
-+          example = [ "phpfpm-pixelfed.service" ];
-+        };
-+
-+        after = mkOption {
-+          type = types.listOf types.str;
-+          default = [ ];
-+          description = ''
-+            Units the migration is ordered after.
-+          '';
-+        };
-+
-+        requires = mkOption {
-+          type = types.listOf types.str;
-+          default = [ ];
-+          description = "Units the generated unit depends on.";
-+        };
-+
-+        backupDir = mkOption {
-+          type = types.path;
-+          default = "/var/lib/nixos/state-migrations/${name}";
-+          defaultText = literalExpression ''"/var/lib/nixos/state-migrations/''${name}"'';
-+          description = ''
-+            Directory where {option}`backup` writes.
-+          '';
-+        };
-+
-+        serviceConfig = mkOption {
-+          type = types.attrs;
-+          default = { };
-+          description = ''
-+            Extra service configuration for the generated unit. `Type`,
-+            `RemainAfterExit`, `RestartPreventExitStatus` and `ExecStart` are
-+            set by this module.
-+          '';
-+        };
-+
-+        path = mkOption {
-+          type = types.listOf (types.either types.package types.str);
-+          default = [ ];
-+          description = "Packages added to `PATH` for the generated unit.";
-+        };
-+
-+        environment = mkOption {
-+          type = types.attrsOf (
-+            types.nullOr (
-+              types.oneOf [
-+                types.str
-+                types.path
-+                types.package
-+              ]
-+            )
-+          );
-+          default = { };
-+          description = "Environment variables set for the generated unit.";
-+        };
-+      };
-+    }
-+  );
-+
-+  # append so `path` comes first
-+  runnerPath = lib.makeBinPath [ pkgs.coreutils ];
-+
-+  mkScript = name: text: pkgs.writeShellScript name ("set -e\n" + text);
-+
-+  renderBackup = name: m: ''
-+    ${optionalString (m.backup != "") ''
-+      BACKUP=${escapeShellArg "${m.backupDir}/upgrade-${m.version}"}
-+      export BACKUP
-+      rm -rf "$BACKUP"
-+      mkdir -p "$BACKUP"
-+      log "backing up into $BACKUP"
-+      ${mkScript "${name}-backup" m.backup}
-+    ''}
-+  '';
-+
-+  # the argument (`$1`) switches phase
-+  runner =
-+    name: m:
-+    pkgs.writeShellScript "${name}-state-migration" ''
-+      set -e
-+
-+      export PATH="''${PATH:+$PATH:}${runnerPath}"
-+
-+      PHASE="$1"
-+      MIGRATION_NAME=${escapeShellArg name}
-+      MIGRATION_TO=${escapeShellArg m.version}
-+      STATE_FILE=${escapeShellArg (toString m.stateFile)}
-+      export MIGRATION_NAME MIGRATION_TO
-+
-+      log() {
-+        echo "state-migration[$MIGRATION_NAME/$PHASE]: $*"
-+      }
-+
-+      # check $1 sorts before $2
-+      version_lt() {
-+        [ "$1" != "$2" ] &&
-+          [ "$(printf '%s\n%s\n' "$1" "$2" | sort -V | head -n1)" = "$1" ]
-+      }
-+
-+      # first number of a dot-separated field, default 0
-+      version_field() {
-+        local f
-+        f="$(printf '%s' "$1" | cut -d. -f"$2" | tr -cd '0-9')"
-+        printf '%s' "''${f:-0}"
-+      }
-+
-+      read_stamp() {
-+        stamped_version=""
-+        stamped_phase=""
-+        stamped_previous=""
-+        [ -e "$STATE_FILE" ] || return 0
-+        while IFS='=' read -r key value; do
-+          case "$key" in
-+            version) stamped_version="$value" ;;
-+            phase) stamped_phase="$value" ;;
-+            previous) stamped_previous="$value" ;;
-+          esac
-+        done < "$STATE_FILE"
-+      }
-+
-+      write_stamp() {
-+        mkdir -p "$(dirname "$STATE_FILE")"
-+        {
-+          printf 'version=%s\n' "$1"
-+          printf 'phase=%s\n' "$2"
-+          if [ -n "''${3:-}" ]; then
-+            printf 'previous=%s\n' "$3"
-+          fi
-+        } > "$STATE_FILE.tmp"
-+        mv -f "$STATE_FILE.tmp" "$STATE_FILE"
-+      }
-+
-+      # `onUpgrade`, from `FROM` to `MIGRATION_TO`
-+      run_upgrade() {
-+        ${optionalString (m.onUpgrade != "") (mkScript "${name}-on-upgrade" m.onUpgrade)}
-+        write_stamp "$MIGRATION_TO" complete "$FROM"
-+      }
-+
-+      read_stamp
-+
-+      if [ -z "$stamped_version" ]; then
-+        ${
-+          if m.freshInstallTest == null then
-+            "fresh=1"
-+          else
-+            ''
-+              if ${pkgs.writeShellScript "${name}-fresh-install-test" m.freshInstallTest}; then
-+                fresh=1
-+              else
-+                status=$?
-+                if [ "$status" -gt 1 ]; then
-+                  log "cannot tell whether this installation is fresh: the test exited with status $status"
-+                  exit "$status"
-+                fi
-+                fresh=0
-+              fi
-+            ''
-+        }
-+        if [ "$fresh" -eq 1 ]; then
-+          log "fresh installation, initialising at version $MIGRATION_TO"
-+          ${optionalString (m.onFreshInstall != "") (mkScript "${name}-fresh-install" m.onFreshInstall)}
-+          write_stamp "$MIGRATION_TO" complete
-+          exit 0
-+        fi
-+        ${
-+          if m.installedVersion == null then
-+            ''
-+              log "existing installation without a recorded version, recording $MIGRATION_TO without migrating"
-+              write_stamp "$MIGRATION_TO" complete
-+              exit 0
-+            ''
-+          else
-+            ''
-+              status=0
-+              detected="$(${mkScript "${name}-installed-version" m.installedVersion})" || status=$?
-+              if [ "$status" -ne 0 ]; then
-+                log "cannot tell which version this installation is at: the probe exited with status $status"
-+                exit "$status"
-+              fi
-+              if [ -z "$detected" ]; then
-+                log "cannot tell which version this installation is at: the probe printed nothing"
-+                log "write version=<version> and phase=complete to $STATE_FILE by hand"
-+                exit ${toString refusalStatus}
-+              fi
-+              log "existing installation without a recorded version, found version $detected"
-+              if [ "$detected" = "$MIGRATION_TO" ]; then
-+                write_stamp "$MIGRATION_TO" complete
-+                exit 0
-+              fi
-+              stamped_version="$detected"
-+              stamped_phase=complete
-+            ''
-+        }
-+      fi
-+
-+      if [ "$stamped_version" = "$MIGRATION_TO" ]; then
-+        if [ "$stamped_phase" = complete ]; then
-+          log "state is already at version $MIGRATION_TO"
-+          exit 0
-+        fi
-+      fi
-+
-+      if version_lt "$MIGRATION_TO" "$stamped_version"; then
-+        ${
+ ## Common problems {#module-services-nextcloud-pitfalls-during-upgrade}
+ 
+   - **General notes.**
+diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+index 7b062969b05d..12720a9c38a6 100644
+--- a/nixos/modules/services/web-apps/nextcloud.nix
++++ b/nixos/modules/services/web-apps/nextcloud.nix
+@@ -1386,6 +1386,106 @@ in
+ 
+         services.nextcloud.finalPackage = webroot;
+ 
++        # Upgrades `config.php` and the db, backing them up beforehand. Max one
++        # major version at a time. Opt in using
++        # `systemd.stateMigrations.nextcloud.enable = true;`.
++        # Otherwise, Nextcloud just triggers the upgrades without backups.
++        systemd.stateMigrations.nextcloud =
++          let
++            c = cfg.config;
++            dbFile = "${datadir}/data/${c.dbname}.db";
++            # The database connection from `config.dbhost`: either a host,
++            # `host:port`, a socket path or a `host:socket` path.
++            connect = {
++              pgsql = ''
++                dbhost=${lib.escapeShellArg c.dbhost}
++                case "$dbhost" in
++                  /*) PGHOST="$dbhost" ;;
++                  *:*) PGHOST="''${dbhost%%:*}"; PGPORT="''${dbhost##*:}"; export PGPORT ;;
++                  *) PGHOST="$dbhost" ;;
++                esac
++                export PGHOST
++                export PGUSER=${lib.escapeShellArg c.dbuser}
++                export PGDATABASE=${lib.escapeShellArg c.dbname}
++                ${lib.optionalString (c.dbpassFile != null) ''
++                  PGPASSWORD="$(<"$CREDENTIALS_DIRECTORY/dbpass")"
++                  export PGPASSWORD
++                ''}
++              '';
++              mysql = ''
++                dbhost=${lib.escapeShellArg c.dbhost}
++                mysqlArgs=(--user=${lib.escapeShellArg c.dbuser})
++                case "$dbhost" in
++                  *:/*) mysqlArgs+=(--socket="''${dbhost#*:}") ;;
++                  *:*) mysqlArgs+=(--host="''${dbhost%%:*}" --port="''${dbhost##*:}") ;;
++                  *) mysqlArgs+=(--host="$dbhost") ;;
++                esac
++                ${lib.optionalString (c.dbpassFile != null) ''
++                  MYSQL_PWD="$(<"$CREDENTIALS_DIRECTORY/dbpass")"
++                  export MYSQL_PWD
++                ''}
++              '';
++              sqlite = "";
++            };
++            backupDb = {
++              pgsql = ''pg_dump --format=custom --file="$BACKUP/database.dump"'';
++              mysql = ''
++                mysqldump "''${mysqlArgs[@]}" --single-transaction --add-drop-database \
++                  --databases ${lib.escapeShellArg c.dbname} >"$BACKUP/database.sql"
++              '';
++              sqlite = ''cp -p ${lib.escapeShellArg dbFile} "$BACKUP/database.db"'';
++            };
++          in
 +          {
-+            refuse = ''
-+              log "refusing to move from version $stamped_version back to $MIGRATION_TO: these migrations are one-way"
-+              exit ${toString refusalStatus}
++            version = cfg.package.version;
++            stateFile = "${cfg.home}/.nixos-state-migration";
++            maxSkip = "major";
++            before = [
++              "nextcloud-setup.service"
++              "nextcloud-cron.service"
++              "nextcloud-update-db.service"
++              "phpfpm-nextcloud.service"
++            ]
++            ++ lib.optional cfg.autoUpdateApps.enable "nextcloud-update-plugins.service";
++            after = lib.optional mysqlLocal "mysql.service" ++ lib.optional pgsqlLocal "postgresql.target";
++            requires = lib.optional mysqlLocal "mysql.service" ++ lib.optional pgsqlLocal "postgresql.target";
++
++            # `nextcloud-setup` installs when `config.php` is missing
++            freshInstallTest = "[ ! -s ${lib.escapeShellArg "${datadir}/config/config.php"} ]";
++            # nextcloud versions have four fields, like `32.0.1.2`; the package version has three
++            installedVersion = ''
++              ${lib.getExe phpPackage} -r '
++                include $argv[1];
++                echo implode(".", array_slice(explode(".", $CONFIG["version"] ?? ""), 0, 3));
++              ' ${lib.escapeShellArg "${datadir}/config/config.php"}
 +            '';
-+            warn = ''
-+              log "WARNING: moving from version $stamped_version back to $MIGRATION_TO without migrating; state may be incompatible"
-+              write_stamp "$MIGRATION_TO" complete
-+              exit 0
++            onUpgrade = "nextcloud-occ upgrade";
++
++            # `config.php` holds the instance's secrets
++            backupDir = "${cfg.home}/backups";
++            backup = ''
++              umask 077
++              ${connect.${c.dbtype}}
++              ${backupDb.${c.dbtype}}
++              cp ${lib.escapeShellArg "${datadir}/config/config.php"} "$BACKUP/config.php"
 +            '';
-+            ignore = ''
-+              write_stamp "$MIGRATION_TO" complete
-+              exit 0
-+            '';
-+          }
-+          .${m.onDowngrade}
-+        }
-+      fi
 +
-+      if [ "$stamped_phase" != complete ]; then
-+        log "$STATE_FILE records the unknown phase $stamped_phase; refusing to migrate to $MIGRATION_TO"
-+        log "fix $STATE_FILE by hand"
-+        exit ${toString refusalStatus}
-+      fi
++            path = [
++              occ
++            ]
++            ++ lib.optional (c.dbtype == "pgsql") (
++              if pgsqlLocal then config.services.postgresql.package else pkgs.postgresql
++            )
++            ++ lib.optional (c.dbtype == "mysql") (
++              if mysqlLocal then config.services.mysql.package else pkgs.mariadb
++            );
++            serviceConfig = {
++              User = "nextcloud";
++              Group = "nextcloud";
++              LoadCredential = runtimeSystemdCredentials;
++            };
++          };
 +
-+      FROM="$stamped_version"
-+      MIGRATION_FROM="$FROM"
-+      export MIGRATION_FROM
-+
-+      ${optionalString (m.maxSkip != null) ''
-+        from_major="$(version_field "$FROM" 1)"
-+        to_major="$(version_field "$MIGRATION_TO" 1)"
-+        from_minor="$(version_field "$FROM" 2)"
-+        to_minor="$(version_field "$MIGRATION_TO" 2)"
-+        if [ "$((to_major - from_major))" -gt 1 ]; then
-+          log "refusing to upgrade from $FROM to $MIGRATION_TO: at least one major release series is skipped"
-+          exit ${toString refusalStatus}
-+        fi
-+        ${optionalString (m.maxSkip == "minor") ''
-+          if [ "$to_major" -eq "$from_major" ] && [ "$((to_minor - from_minor))" -gt 1 ]; then
-+            log "refusing to upgrade from $FROM to $MIGRATION_TO: at least one minor release series is skipped"
-+            exit ${toString refusalStatus}
-+          fi
-+          if [ "$((to_major - from_major))" -eq 1 ] && [ "$to_minor" -gt 0 ]; then
-+            log "refusing to upgrade from $FROM to $MIGRATION_TO: at least one minor release series is skipped"
-+            exit ${toString refusalStatus}
-+          fi
-+        ''}
-+      ''}
-+
-+      log "migrating from $FROM to $MIGRATION_TO"
-+      ${renderBackup name m}
-+      run_upgrade
-+    '';
-+
-+  commonUnit = name: m: phase: {
-+    inherit (m) path environment;
-+    serviceConfig = {
-+      SyslogIdentifier = "${name}-migrate-${phase}";
-+    }
-+    // m.serviceConfig
-+    // {
-+      Type = "oneshot";
-+      RemainAfterExit = true;
-+      RestartPreventExitStatus = refusalStatus;
-+    };
-+  };
-+
-+  preUnits = mapAttrs' (
-+    name: m:
-+    nameValuePair "${name}-migrate-pre" (
-+      lib.recursiveUpdate (commonUnit name m "pre") {
-+        description = "State migrations for ${name} (pre-deploy)";
-+        wantedBy = [ "multi-user.target" ];
-+        inherit (m) after requires;
-+        before = m.before;
-+        requiredBy = m.before;
-+        serviceConfig.ExecStart = "${runner name m} pre";
-+      }
-+    )
-+  ) enabled;
-+
-+  targets = mapAttrs' (
-+    name: m:
-+    nameValuePair "${name}-migrate" {
-+      description = "${name} and its state migrations";
-+      wantedBy = [ "multi-user.target" ];
-+      wants = [
-+        "${name}-migrate-pre.service"
-+      ]
-+      ++ m.before;
-+    }
-+  ) enabled;
-+
-+in
-+{
-+  options.systemd.stateMigrations = mkOption {
-+    type = types.attrsOf migrationType;
-+    default = { };
-+    description = ''
-+      Migrations for state when deploying a new version, if `enable`d.
-+    '';
-+  };
-+
-+  config = mkIf (enabled != { }) {
-+    assertions = lib.concatLists (
-+      lib.mapAttrsToList (name: m: [
-+        {
-+          assertion = m.version != "";
-+          message = "systemd.stateMigrations.${name}.version must not be empty.";
-+        }
-+      ]) enabled
-+    );
-+
-+    systemd.services = preUnits;
-+    systemd.targets = targets;
-+  };
-+}
+         systemd.services = {
+           nextcloud-setup =
+             let
 diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index af6ef0de25b8..a47668016fc5 100644
+index a47668016fc5..fc3ad8153b09 100644
 --- a/nixos/tests/all-tests.nix
 +++ b/nixos/tests/all-tests.nix
-@@ -1758,6 +1758,7 @@ in
-   starship = runTest ./starship.nix;
-   startx = import ./startx.nix { inherit pkgs runTest; };
-   stash = handleTestOn [ "x86_64-linux" "aarch64-linux" ] ./stash.nix { };
-+  state-migrations = runTest ./state-migrations.nix;
-   static-web-server = runTest ./web-servers/static-web-server.nix;
-   step-ca = handleTestOn [ "x86_64-linux" ] ./step-ca.nix { };
-   steve = runTest ./steve;
-diff --git a/nixos/tests/state-migrations.nix b/nixos/tests/state-migrations.nix
+@@ -1263,6 +1263,7 @@ in
+   # TODO: put in networking.nix after the test becomes more complete
+   networkingProxy = runTest ./networking-proxy.nix;
+   nextcloud = import ./nextcloud { inherit runTest lib; };
++  nextcloud-state-migrations = runTest ./nextcloud/state-migrations.nix;
+   nextflow = runTestOn [ "x86_64-linux" ] ./nextflow.nix;
+   nextjs-ollama-llm-ui = runTest ./web-apps/nextjs-ollama-llm-ui.nix;
+   nexus = runTest ./nexus.nix;
+diff --git a/nixos/tests/nextcloud/state-migrations.nix b/nixos/tests/nextcloud/state-migrations.nix
 new file mode 100644
-index 000000000000..b2bc2ebf89aa
+index 000000000000..47c7f275a2c1
 --- /dev/null
-+++ b/nixos/tests/state-migrations.nix
-@@ -0,0 +1,445 @@
-+{ ... }:
-+
-+# Try `systemd.stateMigrations` on fake applications with just a data file
-+
++++ b/nixos/tests/nextcloud/state-migrations.nix
+@@ -0,0 +1,104 @@
++# Nextcloud state migrations: when enabled, backs up data before upgrades.
++{ lib, pkgs, ... }:
 +let
-+  stateDir = "/var/lib/fakeapp";
-+  events = "${stateDir}/events";
-+  dataFile = "${stateDir}/data";
-+  stamp = "${stateDir}/.nixos-state-migration";
-+
-+  record = tag: "echo ${tag} >> ${events}";
-+
-+  # for nodes guarded by a `backup`
-+  guardedDir = "/var/lib/guarded";
-+  guardedEvents = "${guardedDir}/events";
-+  guardedData = "${guardedDir}/data";
-+  guardedStamp = "${guardedDir}/.nixos-state-migration";
-+  guardedBackups = "/var/lib/guarded-backups";
-+  guardedRecord = tag: "echo ${tag} >> ${guardedEvents}";
-+  retry = {
-+    Restart = "on-failure";
-+    RestartMode = "direct";
-+    RestartSec = "1s";
-+  };
++  adminpass = "+CVpTwaOEktxsFc6";
++  old = pkgs.nextcloud33;
++  new = pkgs.nextcloud34;
++  skip = pkgs.nextcloud35;
 +in
 +{
-+  name = "state-migrations";
++  name = "nextcloud-state-migrations";
++  meta.maintainers = lib.teams.nextcloud.members;
 +
-+  nodes.machine =
-+    {
-+      config,
-+      lib,
-+      pkgs,
-+      ...
-+    }:
-+    let
-+      version = config.systemd.stateMigrations.fakeapp.version;
-+    in
-+    {
-+      systemd.tmpfiles.rules = [ "d ${stateDir} 0755 root root - -" ];
-+
-+      systemd.services.fakeapp = {
-+        description = "Fake application ${version}";
-+        wantedBy = [ "multi-user.target" ];
-+        serviceConfig = {
-+          Type = "notify";
-+          NotifyAccess = "all";
-+          ExecStart = pkgs.writeShellScript "fakeapp-${version}" ''
-+            ${record "app-start-${version}"}
-+            ${config.systemd.package}/bin/systemd-notify --ready
-+            exec sleep infinity
-+          '';
-+        };
-+      };
-+
-+      systemd.stateMigrations.disabled = {
-+        version = "1.0.0";
-+        stateFile = "/var/lib/disabled/.nixos-state-migration";
-+      };
-+
-+      systemd.stateMigrations.fakeapp = {
-+        enable = true;
-+        version = lib.mkDefault "1.0.0";
-+        stateFile = stamp;
-+        before = [ "fakeapp.service" ];
-+        backupDir = "${stateDir}/backup";
-+
-+        freshInstallTest = "test ! -e ${dataFile}";
-+        onFreshInstall = ''
-+          ${record "fresh"}
-+          echo seeded > ${dataFile}
-+        '';
-+        backup = "cp ${dataFile} $BACKUP/data";
-+        onUpgrade = lib.mkDefault (record "on-upgrade");
-+      };
-+
-+      specialisation = {
-+        v2.configuration.systemd.stateMigrations.fakeapp.version = "2.0.0";
-+        v3.configuration.systemd.stateMigrations.fakeapp.version = "3.0.0";
-+
-+        # failing upgrade
-+        failing.configuration.systemd.stateMigrations.fakeapp = {
-+          version = "4.0.0";
-+          onUpgrade = ''
-+            ${record "on-upgrade-fail"}
-+            exit 7
-+          '';
-+        };
-+
-+        # 3.0.0 -> 9.0.0 skips major releases
-+        skipping.configuration.systemd.stateMigrations.fakeapp = {
-+          version = "9.0.0";
-+          maxSkip = "major";
-+        };
-+
-+        # control for `skipping`: the same jump without skip limit
-+        bigJump.configuration.systemd.stateMigrations.fakeapp.version = "9.0.0";
-+
-+        # an upgrade that fails on first try, like before a credential is there
-+        flaky.configuration = {
-+          systemd.stateMigrations.fakeapp = {
-+            version = "10.0.0";
-+            onUpgrade = ''
-+              if [ ! -e ${stateDir}/flaked ]; then
-+                touch ${stateDir}/flaked
-+                ${record "flake"}
-+                exit 1
-+              fi
-+              ${record "on-upgrade"}
-+            '';
-+            serviceConfig = retry;
-+          };
-+          systemd.services.fakeapp-migrate-pre.unitConfig.StartLimitIntervalSec = 0;
-+        };
-+
-+        # downgrade with retry
-+        flakyDowngrade.configuration = {
-+          systemd.stateMigrations.fakeapp = {
-+            version = "9.0.0";
-+            serviceConfig = retry;
-+          };
-+          systemd.services.fakeapp-migrate-pre.unitConfig.StartLimitIntervalSec = 0;
-+        };
-+      };
++  nodes.machine = {
++    virtualisation.memorySize = 2048;
++    environment.systemPackages = [
++      pkgs.curl
++      pkgs.jq
++    ];
++    services.nextcloud = {
++      enable = true;
++      hostName = "localhost";
++      package = old;
++      database.createLocally = true;
++      config.dbtype = "pgsql";
 +    };
 +
-+  nodes.guarded =
-+    {
-+      config,
-+      lib,
-+      pkgs,
-+      ...
-+    }:
-+    let
-+      version = config.systemd.stateMigrations.guarded.version;
-+    in
-+    {
-+      users.users.guarded = {
-+        isSystemUser = true;
-+        group = "guarded";
++    specialisation = {
++      new.configuration = {
++        services.nextcloud.package = lib.mkForce new;
++        systemd.stateMigrations.nextcloud.enable = true;
 +      };
-+      users.groups.guarded = { };
-+
-+      systemd.tmpfiles.rules = [
-+        "d ${guardedDir} 0755 guarded guarded - -"
-+        "f ${guardedEvents} 0666 guarded guarded - -"
-+        "d ${guardedBackups} 0700 guarded guarded - -"
-+      ];
-+
-+      systemd.services.guarded = {
-+        description = "Guarded application ${version}";
-+        wantedBy = [ "multi-user.target" ];
-+        serviceConfig = {
-+          Type = "notify";
-+          NotifyAccess = "all";
-+          ExecStart = pkgs.writeShellScript "guarded-${version}" ''
-+            ${guardedRecord "app-start-${version}"}
-+            ${config.systemd.package}/bin/systemd-notify --ready
-+            exec sleep infinity
-+          '';
-+        };
-+      };
-+
-+      systemd.stateMigrations.guarded = {
-+        enable = true;
-+        version = lib.mkDefault "1.0.0";
-+        stateFile = guardedStamp;
-+        before = [ "guarded.service" ];
-+        backupDir = guardedBackups;
-+        serviceConfig.User = "guarded";
-+
-+        freshInstallTest = "test ! -e ${guardedData}";
-+        installedVersion = "cat ${guardedData}";
-+        onFreshInstall = ''
-+          ${guardedRecord "fresh"}
-+          echo 1.0.0 > ${guardedData}
-+        '';
-+        backup = ''
-+          ${guardedRecord "backup"}
-+          cp ${guardedData} "$BACKUP/data"
-+        '';
-+        onUpgrade = lib.mkDefault ''
-+          ${guardedRecord "on-upgrade-$MIGRATION_FROM"}
-+          echo ${version} > ${guardedData}
-+        '';
-+      };
-+
-+      specialisation = {
-+        v1.configuration.systemd.stateMigrations.guarded.version = "1.0.0";
-+        v2.configuration.systemd.stateMigrations.guarded.version = "2.0.0";
-+        v4.configuration.systemd.stateMigrations.guarded.version = "4.0.0";
-+
-+        # an upgrade with retry, fails the first time
-+        flaky.configuration = {
-+          systemd.stateMigrations.guarded = {
-+            version = "3.0.0";
-+            onUpgrade = ''
-+              if [ ! -e ${guardedDir}/flaked ]; then
-+                touch ${guardedDir}/flaked
-+                ${guardedRecord "flake"}
-+                exit 1
-+              fi
-+              ${guardedRecord "on-upgrade-$MIGRATION_FROM"}
-+              echo 3.0.0 > ${guardedData}
-+            '';
-+            serviceConfig = retry;
-+          };
-+          systemd.services.guarded-migrate-pre.unitConfig.StartLimitIntervalSec = 0;
-+        };
++      skip.configuration = {
++        services.nextcloud.package = lib.mkForce skip;
++        systemd.stateMigrations.nextcloud.enable = true;
 +      };
 +    };
++  };
 +
-+  testScript =
-+    # python
-+    ''
-+      PRE = "fakeapp-migrate-pre.service"
-+
-+
-+      def switch(name: str, node=machine) -> int:
-+          status, out = node.execute(
-+              f"/run/booted-system/specialisation/{name}/bin/switch-to-configuration switch"
-+          )
-+          print(out)
-+          return status
++  testScript = ''
++    PRE = "nextcloud-migrate-pre.service"
++    BASE = "/run/booted-system"
++    STAMP = "/var/lib/nextcloud/.nixos-state-migration"
 +
 +
-+      def restart_all() -> None:
-+          machine.succeed(f"systemctl restart {PRE} fakeapp.service")
++    def switch(name: str | None) -> int:
++        top = BASE if name is None else f"{BASE}/specialisation/{name}"
++        status, out = machine.execute(f"{top}/bin/switch-to-configuration test")
++        print(out)
++        return status
 +
 +
-+      def events() -> list[str]:
-+          return machine.succeed("cat ${events}").split()
++    def installed() -> str:
++        return machine.succeed(
++            "nextcloud-occ status --output=json | jq -r .versionstring"
++        ).strip()
 +
 +
-+      def stamp() -> dict[str, str]:
-+          out = machine.succeed("cat ${stamp}").strip()
-+          return dict(line.split("=", 1) for line in out.splitlines())
++    def check_sample() -> None:
++        machine.succeed(
++            "curl -fsS -u root:${adminpass} "
++            "http://localhost/remote.php/dav/files/root/sample.txt | grep -qx hi"
++        )
 +
 +
-+      def exit_status(unit: str, node=machine) -> int:
-+          return int(node.succeed(f"systemctl show -p ExecMainStatus --value {unit}").strip())
++    machine.wait_for_unit("multi-user.target")
++    machine.wait_for_unit("phpfpm-nextcloud.service")
++    machine.succeed(
++        "NC_PASS=${adminpass} nextcloud-occ user:add root --password-from-env"
++    )
++    machine.succeed(
++        "echo hi > /tmp/sample.txt",
++        "curl -fsS -u root:${adminpass} -T /tmp/sample.txt "
++        "http://localhost/remote.php/dav/files/root/sample.txt",
++    )
++    check_sample()
++    t.assertEqual(installed(), "${old.version}")
 +
++    with subtest("the migration is disabled by default"):
++        machine.fail(f"systemctl cat {PRE}")
++        machine.fail(f"test -e {STAMP}")
 +
-+      def n_restarts(unit: str, node=machine) -> int:
-+          return int(node.succeed(f"systemctl show -p NRestarts --value {unit}").strip())
++    with subtest("a skipped major version is refused"):
++        t.assertNotEqual(switch("skip"), 0)
++        machine.succeed(f"journalctl -u {PRE} | grep -q 'found version ${old.version}$'")
++        machine.succeed(f"journalctl -u {PRE} | grep -q 'major release series is skipped'")
++        machine.fail(f"test -e {STAMP}")
++        machine.fail("systemctl is-active phpfpm-nextcloud.service")
++        t.assertEqual(switch(None), 0)
++        t.assertEqual(installed(), "${old.version}")
++        check_sample()
 +
-+
-+      def unit_log(unit: str, node=machine) -> str:
-+          # one journal holds every test phase, so grep would find earlier runs
-+          invocation = node.succeed(f"systemctl show -p InvocationID --value {unit}").strip()
-+          assert invocation, f"{unit} has no InvocationID"
-+          return node.succeed(f"journalctl --no-pager _SYSTEMD_INVOCATION_ID={invocation}")
-+
-+
-+      machine.wait_for_unit("multi-user.target")
-+      machine.wait_for_unit("fakeapp.service")
-+
-+      with subtest("an entry that is not enabled makes no units"):
-+          machine.fail("systemctl cat disabled-migrate-pre.service")
-+          machine.fail("systemctl cat disabled-migrate.target")
-+
-+      with subtest("fresh installation"):
-+          t.assertEqual(events(), ["fresh", "app-start-1.0.0"])
-+          t.assertEqual(stamp(), {"version": "1.0.0", "phase": "complete"})
-+          t.assertEqual(machine.succeed("cat ${dataFile}").strip(), "seeded")
-+
-+      with subtest("unchanged version is a no-op"):
-+          before = events()
-+          restart_all()
-+          t.assertIn("state is already at version 1.0.0", unit_log(PRE))
-+          # Only the application restart the transaction asked for.
-+          t.assertEqual(events()[len(before) :], ["app-start-1.0.0"])
-+
-+      with subtest("an upgrade runs its hook before the restart"):
-+          before = events()
-+          t.assertEqual(switch("v2"), 0)
-+          t.assertEqual(
-+              events()[len(before) :],
-+              ["on-upgrade", "app-start-2.0.0"],
-+          )
-+          t.assertEqual(stamp(), {"version": "2.0.0", "phase": "complete", "previous": "1.0.0"})
-+
-+      with subtest("backup was taken"):
-+          t.assertEqual(machine.succeed("cat ${stateDir}/backup/upgrade-2.0.0/data").strip(), "seeded")
-+
-+      with subtest("re-running the migration changes nothing"):
-+          before = events()
-+          restart_all()
-+          t.assertEqual(events()[len(before) :], ["app-start-2.0.0"])
-+          t.assertEqual(stamp(), {"version": "2.0.0", "phase": "complete", "previous": "1.0.0"})
-+
-+      with subtest("the next upgrade runs its hook again"):
-+          before = events()
-+          t.assertEqual(switch("v3"), 0)
-+          t.assertEqual(
-+              events()[len(before) :],
-+              ["on-upgrade", "app-start-3.0.0"],
-+          )
-+          t.assertEqual(stamp(), {"version": "3.0.0", "phase": "complete", "previous": "2.0.0"})
-+
-+      with subtest("a failing upgrade stops the app"):
-+          before = events()
-+          t.assertNotEqual(switch("failing"), 0)
-+          t.assertEqual(events()[len(before) :], ["on-upgrade-fail"])
-+          machine.succeed(f"systemctl is-failed {PRE}")
-+          machine.fail("systemctl is-active fakeapp.service")
-+          t.assertEqual(stamp(), {"version": "3.0.0", "phase": "complete", "previous": "2.0.0"})
-+          # Not the refusal status, so `Restart=on-failure` still retries it.
-+          t.assertEqual(exit_status(PRE), 7)
-+
-+      with subtest("recovering by redeploying the version that is on disk"):
-+          before = events()
-+          t.assertEqual(switch("v3"), 0)
-+          t.assertEqual(events()[len(before) :], ["app-start-3.0.0"])
-+
-+      with subtest("downgrade is refused"):
-+          before = events()
-+          t.assertNotEqual(switch("v2"), 0)
-+          machine.succeed(f"systemctl is-failed {PRE}")
-+          machine.fail("systemctl is-active fakeapp.service")
-+          t.assertIn("refusing to move from version 3.0.0 back to 2.0.0", unit_log(PRE))
-+          # The refusal status, which `RestartPreventExitStatus` keeps from a retry.
-+          t.assertEqual(exit_status(PRE), 78)
-+          t.assertEqual(events()[len(before) :], [])
-+          t.assertEqual(stamp(), {"version": "3.0.0", "phase": "complete", "previous": "2.0.0"})
-+
-+      with subtest("skipping a release series is refused"):
-+          before = events()
-+          t.assertNotEqual(switch("skipping"), 0)
-+          machine.succeed(f"systemctl is-failed {PRE}")
-+          t.assertIn("at least one major release series is skipped", unit_log(PRE))
-+          t.assertEqual(exit_status(PRE), 78)
-+          t.assertEqual(events()[len(before) :], [])
-+          t.assertEqual(stamp(), {"version": "3.0.0", "phase": "complete", "previous": "2.0.0"})
-+
-+      with subtest("control: the same jump is allowed without a skip limit"):
-+          before = events()
-+          t.assertEqual(switch("bigJump"), 0)
-+          t.assertEqual(
-+              events()[len(before) :],
-+              ["on-upgrade", "app-start-9.0.0"],
-+          )
-+          t.assertEqual(stamp(), {"version": "9.0.0", "phase": "complete", "previous": "3.0.0"})
-+
-+      with subtest("an existing installation without a stamp is backfilled, not reinitialised"):
-+          before = events()
-+          machine.succeed("rm ${stamp}")
-+          restart_all()
-+          t.assertEqual(events()[len(before) :], ["app-start-9.0.0"])
-+          t.assertEqual(stamp(), {"version": "9.0.0", "phase": "complete"})
-+          t.assertIn("without a recorded version", unit_log(PRE))
-+
-+      with subtest("control: without data it is treated as a fresh installation"):
-+          before = events()
-+          machine.succeed("rm ${stamp} ${dataFile}")
-+          restart_all()
-+          t.assertEqual(events()[len(before) :], ["fresh", "app-start-9.0.0"])
-+          t.assertEqual(stamp(), {"version": "9.0.0", "phase": "complete"})
-+
-+      with subtest("a retried failure keeps the start job of the app"):
-+          before = events()
-+          t.assertEqual(switch("flaky"), 0)
-+          t.assertEqual(
-+              events()[len(before) :],
-+              ["flake", "on-upgrade", "app-start-10.0.0"],
-+          )
-+          t.assertEqual(n_restarts(PRE), 1)
-+          t.assertEqual(stamp(), {"version": "10.0.0", "phase": "complete", "previous": "9.0.0"})
-+
-+      with subtest("a refusal is not retried"):
-+          before = events()
-+          t.assertNotEqual(switch("flakyDowngrade"), 0)
-+          t.assertEqual(exit_status(PRE), 78)
-+          # Past `RestartSec`, so a retry would have shown.
-+          machine.sleep(3)
-+          machine.succeed(f"systemctl is-failed {PRE}")
-+          t.assertEqual(n_restarts(PRE), 0)
-+          t.assertEqual(events()[len(before) :], [])
-+          t.assertEqual(switch("flaky"), 0)
-+
-+
-+      GUARDED_PRE = "guarded-migrate-pre.service"
-+
-+
-+      def guarded_events() -> list[str]:
-+          return guarded.succeed("cat ${guardedEvents}").split()
-+
-+
-+      def guarded_stamp() -> dict[str, str]:
-+          out = guarded.succeed("cat ${guardedStamp}").strip()
-+          return dict(line.split("=", 1) for line in out.splitlines())
-+
-+
-+      guarded.wait_for_unit("guarded.service")
-+
-+      with subtest("guarded: an upgrade makes a backup"):
-+          t.assertEqual(guarded_events(), ["fresh", "app-start-1.0.0"])
-+          before = guarded_events()
-+          t.assertEqual(switch("v2", guarded), 0)
-+          t.assertEqual(
-+              guarded_events()[len(before) :],
-+              ["backup", "on-upgrade-1.0.0", "app-start-2.0.0"],
-+          )
-+          t.assertEqual(guarded_stamp(), {"version": "2.0.0", "phase": "complete", "previous": "1.0.0"})
-+          t.assertEqual(guarded.succeed("cat ${guardedBackups}/upgrade-2.0.0/data").strip(), "1.0.0")
-+
-+      with subtest("guarded: a retried failure makes the backup again"):
-+          before = guarded_events()
-+          t.assertEqual(switch("flaky", guarded), 0)
-+          t.assertEqual(
-+              guarded_events()[len(before) :],
-+              ["backup", "flake", "backup", "on-upgrade-2.0.0", "app-start-3.0.0"],
-+          )
-+          t.assertEqual(n_restarts(GUARDED_PRE, guarded), 1)
-+          t.assertEqual(guarded_stamp(), {"version": "3.0.0", "phase": "complete", "previous": "2.0.0"})
-+
-+      with subtest("guarded: an existing installation without a stamp gets a guarded first upgrade"):
-+          guarded.succeed("rm ${guardedStamp}")
-+          before = guarded_events()
-+          t.assertEqual(switch("v4", guarded), 0)
-+          t.assertIn("found version 3.0.0", unit_log(GUARDED_PRE, guarded))
-+          t.assertEqual(
-+              guarded_events()[len(before) :],
-+              ["backup", "on-upgrade-3.0.0", "app-start-4.0.0"],
-+          )
-+          t.assertEqual(guarded_stamp(), {"version": "4.0.0", "phase": "complete", "previous": "3.0.0"})
-+          t.assertEqual(guarded.succeed("cat ${guardedBackups}/upgrade-4.0.0/data").strip(), "3.0.0")
-+
-+      with subtest("guarded: a probe that prints nothing refuses"):
-+          guarded.succeed("rm ${guardedStamp}", ": > ${guardedData}")
-+          before = guarded_events()
-+          guarded.fail(f"systemctl restart {GUARDED_PRE} guarded.service")
-+          t.assertEqual(exit_status(GUARDED_PRE, guarded), 78)
-+          guarded.fail("systemctl is-active guarded.service")
-+          guarded.fail("test -e ${guardedStamp}")
-+          t.assertEqual(guarded_events()[len(before) :], [])
-+
-+      with subtest("guarded: a probe that finds the deployed version records it"):
-+          guarded.succeed("echo 4.0.0 > ${guardedData}")
-+          before = guarded_events()
-+          guarded.succeed(f"systemctl restart {GUARDED_PRE} guarded.service")
-+          t.assertEqual(guarded_events()[len(before) :], ["app-start-4.0.0"])
-+          t.assertEqual(guarded_stamp(), {"version": "4.0.0", "phase": "complete"})
-+    '';
++    with subtest("one major version upgrades after a backup"):
++        t.assertEqual(switch("new"), 0)
++        machine.wait_for_unit("phpfpm-nextcloud.service")
++        t.assertEqual(installed(), "${new.version}")
++        machine.succeed(
++            "test -s /var/lib/nextcloud/backups/upgrade-${new.version}/database.dump",
++            "test -s /var/lib/nextcloud/backups/upgrade-${new.version}/config.php",
++            "test \"$(stat -c %a /var/lib/nextcloud/backups/upgrade-${new.version}/config.php)\" = 600",
++            f"grep -qx 'previous=${old.version}' {STAMP}",
++        )
++        check_sample()
++  '';
 +}
