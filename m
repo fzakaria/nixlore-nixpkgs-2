@@ -1,31 +1,54 @@
 From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teamspeak6-client: 6.0.0-beta5.2 -> 6.0.0-beta5.3, fetch from Internet Archive
-Date: Sat, 12 Dec 2026 21:43:10 +0000
-Message-ID: <601375.rc4900782782@nixpkgs.nixlore.dev>
-In-Reply-To: <601375.patch.34fbab648de2@nixpkgs.nixlore.dev>
-References: <601375@nixpkgs.nixlore.dev> <601375.patch.34fbab648de2@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-26.05] teamspeak6-client: 6.0.0-beta4 -> 6.0.0-beta5.2
+Date: Tue, 08 Dec 2026 15:48:19 +0000
+Message-ID: <599389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601375#discussion_r4900782782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599389
 X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261208154819.DYYI_F5ZAXz0FHc9z_Q_JEcmeNwByNM3kX1C3zmHwuk@z>
 
-> diff --git a/pkgs/by-name/te/teamspeak6-client/package.nix b/pkgs/by-name/te/teamspeak6-client/package.nix
-> @@ -36,11 +36,12 @@
-> [...]
-> -  version = "6.0.0-beta5.2";
-> +  version = "6.0.0-beta5.3";
->  
->    src = fetchurl {
-> -    url = "https://files.teamspeak-services.com/pre_releases/client/${finalAttrs.version}/teamspeak-client.tar.xz";
-> -    hash = "sha256-QsxGxjH8K6poZ2L9yeixWX93RvpKSwR14bgzLIxX3S8=";
-> +    # Upstream deletes old versions from their download server very quickly.
-> +    url = "https://web.archive.org/web/20261212135413/https://files.teamspeak-services.com/pre_releases/client/6.0.0-beta5.3/teamspeak-client.tar.xz";
+Draft until https://github.com/NixOS/nixpkgs/pull/601375 is merged, so we can backport it as well.
 
-```suggestion
-    url = "https://web.archive.org/web/20261212135413/https://files.teamspeak-services.com/pre_releases/client/${finalAttrs.version}/teamspeak-client.tar.xz";
-```
+Manual backports of https://github.com/NixOS/nixpkgs/pull/526608, https://github.com/NixOS/nixpkgs/pull/573839, https://github.com/NixOS/nixpkgs/pull/585708 and https://github.com/NixOS/nixpkgs/pull/597631.
 
-Nitpick, LGTM otherwise.
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/599389
+base-commit: d61a98b17c970e8ae1a536a96e0f5b6e540a6d4c
