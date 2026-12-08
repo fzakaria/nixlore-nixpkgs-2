@@ -1,15 +1,15 @@
 From: "rosscarter154" <rosscarter154@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-26.11] ffmpeg: 8.1.3 -> 8.1.4
-Date: Tue, 08 Dec 2026 13:23:55 +0000
-Message-ID: <599243@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [staging-26.05] ffmpeg: 8.1.3 -> 8.1.4
+Date: Tue, 08 Dec 2026 13:24:41 +0000
+Message-ID: <599245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599245
 X-GitHub-Login: rosscarter154
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261208132355.RW5wOfvacggkPHYGYZo2q-_JedcoeOn6kJ8tg0J26Hg@z>
+Message-ID: <20261208132441.y6uLPZjIW-8PCsL-w-AK_Eg-yNY9b1atbf74lSMIxik@z>
 
 (cherry picked from commit 781d5a4ef980a6f0b51fab2bd8c6af6940e499a6) #598767
 
@@ -48,5 +48,5 @@ Message-ID: <20261208132355.RW5wOfvacggkPHYGYZo2q-_JedcoeOn6kJ8tg0J26Hg@z>
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599243
-base-commit: ee5a81342b8ed8a8e023765549ecc99ed7c1f7a7
+GitHub: https://github.com/NixOS/nixpkgs/pull/599245
+base-commit: c4bb630aa2ea81f913585c5e16660973821f8c06
