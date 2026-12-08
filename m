@@ -1,15 +1,15 @@
-From: "evil-colon-three" <evil-colon-three@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: handbrake: add vaapi and quicksync support
-Date: Tue, 01 Dec 2026 14:07:54 +0000
-Message-ID: <196235.c7313743252@nixpkgs.nixlore.dev>
-In-Reply-To: <196235@nixpkgs.nixlore.dev>
-References: <196235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] allAliases: init
+Date: Tue, 08 Dec 2026 17:18:44 +0000
+Message-ID: <196419.c7524922266@nixpkgs.nixlore.dev>
+In-Reply-To: <196419@nixpkgs.nixlore.dev>
+References: <196419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196235#issuecomment-7313743252
-X-GitHub-Login: evil-colon-three
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196419#issuecomment-7524922266
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any updates on this? I am quite in need of this feature and I haven't been able to figure out how to add this through overrides
+Triaged: still not implemented
