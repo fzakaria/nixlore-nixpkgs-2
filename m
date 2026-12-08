@@ -1,41 +1,35 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "maxim-palshin" <maxim-palshin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] tuxclocker-plugins: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 20:12:03 +0000
-Message-ID: <601519.patch.54a81194af14@nixpkgs.nixlore.dev>
-In-Reply-To: <601519@nixpkgs.nixlore.dev>
-References: <601519@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] nyaterm: init at 2.1.1
+Date: Tue, 08 Dec 2026 03:55:04 +0000
+Message-ID: <599059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601519/commits/54a81194af14c7f1e8603cd87bf5eebc4a0a6324
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599059
+X-GitHub-Login: maxim-palshin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261208035504.2hMGdfIF3QFzqjyrH6XWFuSMlxdvwvo4T9Ljadwis14@z>
+
+This PR adds NyaTerm 2.1.1. NyaTerm is a desktop client for SSH, SFTP, RDP, VNC, and more.
+
+*Machine-translated from Russian.*
+
+[Upstream release](https://github.com/nyakang/nyaterm/releases/tag/v2.1.0)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), and [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md).
+- [x] Follows the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy).
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+- Tested:
+  - [x] `nix-build lib/tests/maintainers.nix`
+  - [x] NyaTerm window on Xvfb
+  - [x] `nyaterm-mcp --help`
+  - [x] `desktop-file-validate` and installed icons
 
 ---
- pkgs/by-name/tu/tuxclocker-plugins/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/by-name/tu/tuxclocker-plugins/package.nix b/pkgs/by-name/tu/tuxclocker-plugins/package.nix
-index 7f01388cdd20..16ad5e0c5edb 100644
---- a/pkgs/by-name/tu/tuxclocker-plugins/package.nix
-+++ b/pkgs/by-name/tu/tuxclocker-plugins/package.nix
-@@ -16,6 +16,9 @@ stdenv.mkDerivation {
- 
-   pname = "tuxclocker-plugins";
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   nativeBuildInputs = [
-     gettext
-     meson
-@@ -28,6 +31,8 @@ stdenv.mkDerivation {
-     boost
-     libdrm
-     openssl
-+    # Embedded libpython of the AMD plugin
-+    (python3.withPackages (p: [ p.hwdata ]))
-   ];
- 
-   mesonFlags = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/599059
+base-commit: d16bac8cb52058cd5a263695977399a1f0554488
