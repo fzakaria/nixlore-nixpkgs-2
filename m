@@ -1,40 +1,25 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pigeons: skip home directory test on darwin
-Date: Sun, 13 Dec 2026 20:57:18 +0000
-Message-ID: <602024.patch.3d7a7ba684cf@nixpkgs.nixlore.dev>
-In-Reply-To: <602024@nixpkgs.nixlore.dev>
-References: <602024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.bleach: mark insecure
+Date: Tue, 08 Dec 2026 19:54:18 +0000
+Message-ID: <599526.c7529316075@nixpkgs.nixlore.dev>
+In-Reply-To: <599526@nixpkgs.nixlore.dev>
+References: <599526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602024/commits/3d7a7ba684cf106b2081af911d0756a7b0006e2e
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599526#issuecomment-7529316075
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261208195418.L4MTjE1l1-_53p0ch1PydMRe5ChuuhceFEiDoFWnE6U@z>
 
----
- pkgs/by-name/pi/pigeons/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+@RossSmyth Out of curiosity, which scripts did you use?
 
-diff --git a/pkgs/by-name/pi/pigeons/package.nix b/pkgs/by-name/pi/pigeons/package.nix
-index de2f1cab51ec..e3756fbde9ca 100644
---- a/pkgs/by-name/pi/pigeons/package.nix
-+++ b/pkgs/by-name/pi/pigeons/package.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   fetchFromGitHub,
-   rustPlatform,
-   nix-update-script,
-@@ -23,6 +24,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   preCheck = ''
-     export HOME="$NIX_BUILD_TOP"
-+  ''
-+  + lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    # Looks up the home directory in the user database but compares it with $HOME
-+    appendToVar checkFlags --skip=config::tests::config_path_for_user_lands_in_that_users_home
-   '';
- 
-   doInstallCheck = true;
+Here are some issues about replacing bleach:
+* [x] calibre-web https://github.com/NixOS/nixpkgs/pull/600486
+* [ ] matrix-synapse https://github.com/element-hq/synapse/issues/19894
+* [ ] pretalx https://github.com/pretalx/pretalx/issues/1502
+* [ ] python3Packages.fints https://github.com/raphaelm/python-fints/issues/235
+* [ ] python3Packages.flask-security https://github.com/NixOS/nixpkgs/pull/599951
+* [x] python3Packages.nbconvert https://github.com/NixOS/nixpkgs/pull/600422
+* [ ] tandoor-recipes https://github.com/TandoorRecipes/recipes/issues/4996
