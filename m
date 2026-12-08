@@ -1,53 +1,42 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pytensor: 3.3.8 -> 3.4.1; python3Packages.pymc: 6.4.0 -> 6.5.0
-Date: Tue, 08 Dec 2026 09:42:23 +0000
-Message-ID: <599144@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.pymc: 6.4.0 -> 6.5.0
+Date: Tue, 08 Dec 2026 09:42:25 +0000
+Message-ID: <599144.patch.08b6b248c65b@nixpkgs.nixlore.dev>
+In-Reply-To: <599144@nixpkgs.nixlore.dev>
+References: <599144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599144/commits/08b6b248c65b387fb2e6c7ba8a4099379d16ec24
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261208094223.xokOj1AsKkKRZT8u3yLvGilEqGxI4W1M6rAByX102lE@z>
 
-- **python3Packages.pytensor: 3.3.8 -> 3.4.1** ([Diff](https://github.com/pymc-devs/pytensor/compare/rel-3.3.8...rel-3.4.1), [Changelog](https://github.com/pymc-devs/pytensor/releases/tag/rel-3.4.1))
-- **python3Packages.pymc: 6.4.0 -> 6.5.0** ([Diff](https://github.com/pymc-devs/pymc/compare/v6.4.0...v6.5.0), [Changelog](https://github.com/pymc-devs/pymc/releases/tag/v6.5.0))
+Diff: https://github.com/pymc-devs/pymc/compare/v6.4.0...v6.5.0
 
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Changelog: https://github.com/pymc-devs/pymc/releases/tag/v6.5.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599144
-base-commit: 3546fc3bf5b0e991cee301783e342d98ee81a561
+ pkgs/development/python-modules/pymc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pymc/default.nix b/pkgs/development/python-modules/pymc/default.nix
+index e94665d27b6c..ebf15158083d 100644
+--- a/pkgs/development/python-modules/pymc/default.nix
++++ b/pkgs/development/python-modules/pymc/default.nix
+@@ -24,14 +24,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "pymc";
+-  version = "6.4.0";
++  version = "6.5.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "pymc-devs";
+     repo = "pymc";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-81/9vKHsuK9MF2MquMxZZsHO7GKCIQpJwrPYyGz6ar0=";
++    hash = "sha256-V6zTwg497J/F78wRb9y/1EJ4+HwJrm2rDr8/fqNQJTo=";
+   };
+ 
+   build-system = [
