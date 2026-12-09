@@ -1,40 +1,15 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "jon-garmilla-dev" <jon-garmilla-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] xterm: 413 -> 414
-Date: Wed, 09 Dec 2026 09:05:22 +0000
-Message-ID: <599754.patch.97bde840c47d@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] yara: 4.5.7 -> 4.6.0 (#582475)
+Date: Wed, 09 Dec 2026 09:05:23 +0000
+Message-ID: <599754.patch.6c90faa7107c@nixpkgs.nixlore.dev>
 In-Reply-To: <599754@nixpkgs.nixlore.dev>
 References: <599754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599754/commits/97bde840c47d3bcb249caff68113f158d3ebf5d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599754/commits/6c90faa7107c081d6231d63e6542401f4e6f09b3
 X-GitHub-Login: jon-garmilla-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://invisible-island.net/xterm/xterm.log.html#xterm_414
----
- pkgs/by-name/xt/xterm/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/xt/xterm/package.nix b/pkgs/by-name/xt/xterm/package.nix
-index a2e80184a79c..41d3ca054c50 100644
---- a/pkgs/by-name/xt/xterm/package.nix
-+++ b/pkgs/by-name/xt/xterm/package.nix
-@@ -24,14 +24,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "xterm";
--  version = "413";
-+  version = "414";
- 
-   src = fetchurl {
-     urls = [
-       "https://invisible-island.net/archives/xterm/xterm-${finalAttrs.version}.tgz"
-       "https://invisible-mirror.net/archives/xterm/xterm-${finalAttrs.version}.tgz"
-     ];
--    hash = "sha256-x/a23Zrqto6M8j8VKxCjnTZinI6BtQFwOYAkJkTeCG4=";
-+    hash = "sha256-HFGzH6BeB8xNnxjXKxzrXLe+u2V1EY+Z5v4lOUZ60rQ=";
-   };
- 
-   patches = [ ./sixel-256.support.patch ];
+[nixlore: commit 6c90faa7107c081d6231d63e6542401f4e6f09b3 is a merge and has no patch of its own.]
