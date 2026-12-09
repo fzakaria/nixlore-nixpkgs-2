@@ -1,18 +1,25 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "smaeul" <smaeul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [26.11] Build failure: python3Packages.openexr
-Date: Wed, 09 Dec 2026 11:03:03 +0000
-Message-ID: <599382.c7548881962@nixpkgs.nixlore.dev>
+Date: Wed, 09 Dec 2026 23:07:52 +0000
+Message-ID: <599382.c7568874410@nixpkgs.nixlore.dev>
 In-Reply-To: <599382@nixpkgs.nixlore.dev>
 References: <599382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599382#issuecomment-7548881962
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599382#issuecomment-7568874410
+X-GitHub-Login: smaeul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261209110303.v6tUVRyZ0aGrDyROKOXAzxSUUF-LtiCBm5P3TKUtBoU@z>
+Message-ID: <20261209230752.4XyEOF1qXalHiycC6AMtRS54Cyk6DEVEOJYaUJ1pdMw@z>
 
-AFAIK this was resolved in `staging` with https://github.com/NixOS/nixpkgs/pull/591501
+`python3Packages.openexr` is only a test dependency of `pillow-jxl-plugin`, so until the fix lands, a minimal local workaround to allow building `immich` is something like:
 
-I was actually looking into this recently and updating python3Packages.openexr would fix it, but also needs updating of some widely used packages such as scikit-build-core. We can definitely backport these to 26.11 though. It will take a while until these changes will reach 26.11 sadly.
+```nix
+  pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
+    (finalPython: prevPython: {
+      pillow-jxl-plugin = prevPython.pillow-jxl-plugin.overridePythonAttrs { 
+        doCheck = false;
+      };
+    })
+  ];
