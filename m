@@ -1,55 +1,18 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] yt-dlp: 2026.11.23 -> 2026.12.12; python3Packages.yt-dlp-ejs: 0.8.0 -> 0.9.0
-Date: Sun, 06 Dec 2026 06:41:50 +0000
-Message-ID: <598223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geos: 3.14.1 -> 3.15.1
+Date: Wed, 09 Dec 2026 12:37:48 +0000
+Message-ID: <572832.c7551228099@nixpkgs.nixlore.dev>
+In-Reply-To: <572832@nixpkgs.nixlore.dev>
+References: <572832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598223
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572832#issuecomment-7551228099
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261206064150.BNJSvp_Hxl9CdrLiac03GXmc05-2gzpvWkaHlHsm2r0@z>
+Message-ID: <20261209123748.nW_XFy9n1X8SMj3-rx0OOf-9y8SDQ0FijgTMTqNhsBU@z>
 
-Changelog: https://github.com/yt-dlp/yt-dlp/releases/tag/2026.12.06
-Diff: https://github.com/yt-dlp/yt-dlp/compare/2026.11.23...2026.12.06
+just want to mention here, so that y'all are made aware in advance: we just merged the change to make nixpkgs default to llvm 23 to `staging`, which does break building `geos` on darwin: https://hydra.nixos.org/build/355889706/log. i haven't checked yet, but this update does fix that according to the changelog. if this pr is merged before that staging-next cycle starts (in about 1.5 weeks, probably), great! otherwise, we can likely just disable that test until you all are ready to land this pr, as upstream just disabled some of those specific checks as well: https://github.com/libgeos/geos/commit/75c538dc1841a905f0cc771230ce67e405343fb9.
 
-Changelog: https://github.com/yt-dlp/ejs/releases/tag/0.9.0
-Diff: https://github.com/yt-dlp/ejs/compare/0.8.0...0.9.0
-
-## Things done
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/598223
-base-commit: c8d77f414827a282540e3a9139999521e955ea13
+edit: okay, i just tested, and fwict this actually doesn't fix it. confusing. annoying. will investigate more later, i guess.
