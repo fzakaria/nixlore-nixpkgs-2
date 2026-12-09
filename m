@@ -1,54 +1,35 @@
-From: "jon-garmilla-dev" <jon-garmilla-dev@users.noreply.github.com>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] certbot: 5.10.0 -> 5.11.0
-Date: Wed, 09 Dec 2026 09:04:28 +0000
-Message-ID: <599754@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] aws-lc: ensure pregenerated sources don't leak
+Date: Wed, 09 Dec 2026 09:04:29 +0000
+Message-ID: <599754.patch.d1b5fc1ed76e@nixpkgs.nixlore.dev>
+In-Reply-To: <599754@nixpkgs.nixlore.dev>
+References: <599754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599754/commits/d1b5fc1ed76e88de37297723e74cafad4d18106a
 X-GitHub-Login: jon-garmilla-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261209090428.WHNXAFbeiCyCXYkG2LCHn0sbs1vgZPKIC3-zWvXd2Vc@z>
 
-Diff: https://github.com/certbot/certbot/compare/v5.10.0...v5.11.0
-
-Changelog: https://github.com/certbot/certbot/blob/v5.11.0/certbot/CHANGELOG.md
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+this should be covered by including go and perl in build inputs, but it
+makes us feel better and more confident we won't accidentally regress if
+we just get rid of the files completely before cmake ever gets to see
+them.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599754
-base-commit: 2f2e43e688b9f28e9e704602709f9af33bedf788
+ pkgs/by-name/aw/aws-lc/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/aw/aws-lc/package.nix b/pkgs/by-name/aw/aws-lc/package.nix
+index 3f5e0bde1a17..dc75ed3cdb94 100644
+--- a/pkgs/by-name/aw/aws-lc/package.nix
++++ b/pkgs/by-name/aw/aws-lc/package.nix
+@@ -94,6 +94,8 @@ stdenv.mkDerivation (finalAttrs: {
+   # it seems that ENABLE_DIST_PKG rejects apple because of symbol versioning,
+   # but we disable symbol versioning ourselves.
+   postPatch = ''
++    rm -r generated-src
++
+     substituteInPlace CMakeLists.txt \
+       --replace-fail "if(NOT UNIX OR APPLE)" "if(NOT UNIX)"
+   '';
