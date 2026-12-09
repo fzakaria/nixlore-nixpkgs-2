@@ -1,30 +1,28 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python3Packages.devpi-*: updates & broken test
-Date: Wed, 09 Dec 2026 19:22:51 +0000
-Message-ID: <584100.rc4862294931@nixpkgs.nixlore.dev>
-In-Reply-To: <584100.patch.25a412f422e1@nixpkgs.nixlore.dev>
-References: <584100@nixpkgs.nixlore.dev> <584100.patch.25a412f422e1@nixpkgs.nixlore.dev>
+Date: Wed, 09 Dec 2026 20:26:44 +0000
+Message-ID: <584100.rc4863114706@nixpkgs.nixlore.dev>
+In-Reply-To: <584100.patch.b127e4a90863@nixpkgs.nixlore.dev>
+References: <584100@nixpkgs.nixlore.dev> <584100.patch.b127e4a90863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584100#discussion_r4862294931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584100#discussion_r4863114706
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261209192251.7-D1DR17gXFkI8pOgL-rx7BWJRCdWdZvTEk4tLcm_Ls@z>
+Message-ID: <20261209202644.7ky8d18xPf-Hf9nLzb9Ihptc4JaqceLxvEzY9PP-Yyk@z>
 
-> diff --git a/pkgs/development/python-modules/devpi-web/default.nix b/pkgs/development/python-modules/devpi-web/default.nix
-> @@ -71,10 +69,14 @@ buildPythonPackage (finalAttrs: {
+> diff --git a/pkgs/development/python-modules/devpi-ldap/default.nix b/pkgs/development/python-modules/devpi-ldap/default.nix
+> @@ -21,14 +21,13 @@
 > [...]
-> +    # https://github.com/devpi/devpi/issues/1136
-> +    "test_markdown_description_with_content_type"
-> +  ]
-> +  ++ (lib.optionals stdenv.hostPlatform.isDarwin [
->      # https://github.com/devpi/devpi/issues/1114
->      "test_dont_index_deleted_mirror"
-> -  ];
-> +  ]);
+>  
+>    src = fetchFromGitHub {
+>      owner = "devpi";
+>      repo = "devpi-ldap";
+> -    rev = "5846e66a9206079c16321bd0f65c565ebe32be5f";
+> -    hash = "sha256-2LpreWmG6WMRrc5L7ylSej5Ce6VhfNDAW2eoJ76D49o=";
+> +    tag = finalAttrs.version;
+>    };
 
-```suggestion
-  ];
-```
+The new hash is missing
