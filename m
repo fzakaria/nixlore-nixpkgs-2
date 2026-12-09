@@ -1,23 +1,54 @@
-From: "randomizedcoder" <randomizedcoder@users.noreply.github.com>
+From: "jon-garmilla-dev" <jon-garmilla-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Create services.mlflow
-Date: Mon, 07 Dec 2026 19:14:20 +0000
-Message-ID: <181484.c7493306491@nixpkgs.nixlore.dev>
-In-Reply-To: <181484@nixpkgs.nixlore.dev>
-References: <181484@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] certbot: 5.10.0 -> 5.11.0
+Date: Wed, 09 Dec 2026 09:04:28 +0000
+Message-ID: <599754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181484#issuecomment-7493306491
-X-GitHub-Login: randomizedcoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599754
+X-GitHub-Login: jon-garmilla-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261209090428.WHNXAFbeiCyCXYkG2LCHn0sbs1vgZPKIC3-zWvXd2Vc@z>
 
-Maybe this needs?
+Diff: https://github.com/certbot/certbot/compare/v5.10.0...v5.11.0
 
-```
-environment.HOME = "/var/lib/mlflow"
-```
+Changelog: https://github.com/certbot/certbot/blob/v5.11.0/certbot/CHANGELOG.md
 
-```
-serve-artifacts = true
-```
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/599754
+base-commit: 2f2e43e688b9f28e9e704602709f9af33bedf788
