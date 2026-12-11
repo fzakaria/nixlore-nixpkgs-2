@@ -1,40 +1,52 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grist-core: pass every yarnInstallFlags element to yarn install
-Date: Sun, 13 Dec 2026 05:03:04 +0000
-Message-ID: <601686.patch.1c60a296f6bd@nixpkgs.nixlore.dev>
-In-Reply-To: <601686@nixpkgs.nixlore.dev>
-References: <601686@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] cernlib, dawn, nlojet, pythia and 3 more: enable strictDeps and structuredAttrs
+Date: Fri, 11 Dec 2026 20:23:49 +0000
+Message-ID: <601010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601686/commits/1c60a296f6bd20a44a22219da20b75689af70591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601010
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261211202349.XL5hdQTAHjI3Ofip4VNcVaEDdeX2s1FigE3yfBzrzeM@z>
+
+Adds bashNonInteractive to buildInputs for the shebangs of installed scripts (cernlib, dawn, nlojet, pythia, sherpa), because patchShebangs uses only host inputs for installed scripts.  Moves gfortran to nativeBuildInputs (cernlib) and passes the lhapdf location to sacrifice and sherpa and the gsl-config, root-config and other *-config store paths to xfitter as flags, because strictDeps puts only nativeBuildInputs on PATH during the build.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/gr/grist-core/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/gr/grist-core/package.nix b/pkgs/by-name/gr/grist-core/package.nix
-index a11fc71ac9b6..7a3521524179 100644
---- a/pkgs/by-name/gr/grist-core/package.nix
-+++ b/pkgs/by-name/gr/grist-core/package.nix
-@@ -165,7 +165,7 @@ stdenv.mkDerivation (
-       yarn config --offline set yarn-offline-mirror ${enterprise.offlineCache}
-       fixup-yarn-lock yarn.lock
- 
--      yarn install $yarnInstallFlags \
-+      yarn install "''${yarnInstallFlags[@]}" \
-         --production=false
- 
-       patchShebangs node_modules
-@@ -185,7 +185,7 @@ stdenv.mkDerivation (
- 
-     postBuild = ''
-       rm -r ./node_modules
--      yarn install $yarnInstallFlags \
-+      yarn install "''${yarnInstallFlags[@]}" \
-         --production=true
-     '';
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/601010
+base-commit: b12de79c64c80c01b0c2c812a8b14b13d3518559
