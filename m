@@ -1,17 +1,17 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/14] airstrike, cpuminer, epm, farbfeld and 10 more: enable strictDeps and structuredAttrs
-Date: Fri, 11 Dec 2026 09:08:28 +0000
-Message-ID: <600690@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] bash-supergenpass, cht-sh, domination, hivelytracker and 6 more: enable strictDeps and structuredAttrs
+Date: Fri, 11 Dec 2026 09:11:30 +0000
+Message-ID: <600691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600691
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211090828.0oNY3XQi6I6BNuTqnY7CJ1bDLsUfXx_2Iqszv72AT0U@z>
+Message-ID: <20261211091130.K9tMiKHvzoFK0A7MbTjm0gg7sn4RUgPfH8rfUFioSH8@z>
 
-Adds bashNonInteractive to buildInputs for the shebangs of installed scripts (farbfeld, findbugs, global, groovy, linuxConsoleTools, spin; linuxConsoleTools also gets gawk), because patchShebangs uses only host inputs for installed scripts.  Moves texinfo (fswatch, ocrad), libtool (gnet) and bison (spin) from buildInputs to nativeBuildInputs, adds dbus-glib (libaudclient) and curl (cpuminer) to nativeBuildInputs, and passes store paths of sdl-config, libpng-config, rpm and the libcurl directory to airstrike, pngnq, epm and cpuminer through postPatch or configureFlags, because strictDeps puts only nativeBuildInputs on PATH during the build.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
+Adds bashNonInteractive to buildInputs for the shebangs of installed scripts (bash-supergenpass, cht-sh, domination, merecat, tkman), because patchShebangs uses only host inputs for installed scripts.  Adds SDL to nativeBuildInputs for powermanga and rrootage and passes store paths of sdl-config (powermanga) and curl-config (warzone2100) as flags, because strictDeps puts only nativeBuildInputs on PATH during the build.  Splits the make flags of hivelytracker and rrootage into separate list elements, because structuredAttrs passes list attributes as Bash arrays; ladybird only gains the two attributes.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
 
 ## Things done
 
@@ -48,5 +48,5 @@ Adds bashNonInteractive to buildInputs for the shebangs of installed scripts (fa
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600690
-base-commit: aac2ab32b7c59bbbf3eaf189dd6a1f2ba9dd6de1
+GitHub: https://github.com/NixOS/nixpkgs/pull/600691
+base-commit: 2a625ac9f619986278bde539e6ce27ac32ef3613
