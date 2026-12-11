@@ -1,31 +1,28 @@
-From: "Austin Eschweiler" <austin.eschweiler@gmail.com>
+From: "Eschguy" <Eschguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] update pnpm hash
-Date: Fri, 11 Dec 2026 18:59:35 +0000
-Message-ID: <600960.patch.337a8ea87502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pocket-id: 2.19.3 -> 3.0.0
+Date: Fri, 11 Dec 2026 19:12:41 +0000
+Message-ID: <600960.c7631763225@nixpkgs.nixlore.dev>
 In-Reply-To: <600960@nixpkgs.nixlore.dev>
 References: <600960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600960/commits/337a8ea87502cbd892d11f3c38b3c59bd848b36b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600960#issuecomment-7631763225
 X-GitHub-Login: Eschguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261211191241.sIbAhu3T83LPw49-tgWVB0uO0oBmpCyekMGLEVCnznM@z>
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 600960`
+Commit: `44b99f24db64c6d47431dfd35f280863f1b06464`
 
 ---
- pkgs/by-name/po/pocket-id/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/po/pocket-id/package.nix b/pkgs/by-name/po/pocket-id/package.nix
-index dd9dd89961c6..a0a7ceeaff71 100644
---- a/pkgs/by-name/po/pocket-id/package.nix
-+++ b/pkgs/by-name/po/pocket-id/package.nix
-@@ -69,7 +69,7 @@ buildGoModule (finalAttrs: {
-     pnpmDeps = fetchPnpmDeps {
-       inherit (finalAttrs) pname version src;
-       fetcherVersion = 5;
--      hash = "sha256-3W/S/NPmxIaosDNLCcEjTTOGziUcIDyLFztlq/iRL44=";
-+      hash = "sha256-lOwNu13Y4SJLdzG5JRlqyioP1DMyGY7ecxsT46dgLDA=";
-     };
- 
-     env.BUILD_OUTPUT_PATH = "dist";
+  ✅ 1 package built:
+
+- pocket-id
