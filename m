@@ -1,17 +1,17 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] bb, diod, masscan, pdns-recursor and 3 more: enable strictDeps and structuredAttrs
-Date: Fri, 11 Dec 2026 20:26:51 +0000
-Message-ID: <601013@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] empty-epsilon, kea, linuxPackages.jool, lldpd and 3 more: enable strictDeps and structuredAttrs
+Date: Fri, 11 Dec 2026 20:29:54 +0000
+Message-ID: <601014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601014
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211202651.H7uvy2YGTne3a97lcq7Na1_IPaih-CM_NcGBQwIwSZ8@z>
+Message-ID: <20261211202954.14m_VsYmjmiIP5jYer55ewhCHWoxj9q5PXQ2BmBuv6k@z>
 
-Adds bashNonInteractive to buildInputs for the shebangs of installed scripts (tnat64, x11spice), because patchShebangs uses only host inputs for installed scripts.  Adds aalib and libmikmod (bb) and lua (diod) to nativeBuildInputs, moves nasm (vapoursynth-mvtools) and util-macros (x11spice) from buildInputs to nativeBuildInputs, and passes store paths of aalib-config and libmikmod-config (bb) and of systemctl and curl-config (pdns-recursor) as configure flags, because strictDeps puts only nativeBuildInputs on PATH during the build; masscan only gains the two attributes.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
+Adds bashNonInteractive to buildInputs for the shebangs of installed scripts (kea, pass update extension, virt-what), because patchShebangs uses only host inputs for installed scripts.  Moves python3 and ninja to nativeBuildInputs (empty-epsilon), adds gettext (powertop) and libmysqlclient (kea, with MySQL support), and passes the net-snmp-config store path to lldpd as NETSNMP_CONFIG in place of its cross-only `PATH` export, because strictDeps puts only nativeBuildInputs on PATH during the build.  Splits the `-C src/mod` make flag of jool into two list elements, because structuredAttrs passes list attributes as Bash arrays.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
 
 ## Things done
 
@@ -48,5 +48,5 @@ Adds bashNonInteractive to buildInputs for the shebangs of installed scripts (tn
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601013
+GitHub: https://github.com/NixOS/nixpkgs/pull/601014
 base-commit: b12de79c64c80c01b0c2c812a8b14b13d3518559
