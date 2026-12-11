@@ -1,74 +1,28 @@
-From: "Austin Eschweiler" <austin.eschweiler@gmail.com>
+From: "Eschguy" <Eschguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pocket-id: 2.19.3 -> 3.1.0
-Date: Fri, 11 Dec 2026 18:59:34 +0000
-Message-ID: <600960.patch.ac72fc0e2b05@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pocket-id: 2.19.3 -> 3.1.0
+Date: Fri, 11 Dec 2026 19:12:41 +0000
+Message-ID: <600960.c7631763225@nixpkgs.nixlore.dev>
 In-Reply-To: <600960@nixpkgs.nixlore.dev>
 References: <600960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600960/commits/ac72fc0e2b05adca1e0264de7dc61182e270bca6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600960#issuecomment-7631763225
 X-GitHub-Login: Eschguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261211191241.teLeTDa2wiAV6VDpXiuB5mtoPkgyob_E1HbCl2cb0z4@z>
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 600960`
+Commit: `44b99f24db64c6d47431dfd35f280863f1b06464`
 
 ---
- pkgs/by-name/po/pocket-id/package.nix | 15 +++++++--------
- 1 file changed, 7 insertions(+), 8 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/po/pocket-id/package.nix b/pkgs/by-name/po/pocket-id/package.nix
-index 8e0ca13feeb1..4bb46e2a1dad 100644
---- a/pkgs/by-name/po/pocket-id/package.nix
-+++ b/pkgs/by-name/po/pocket-id/package.nix
-@@ -4,7 +4,7 @@
-   buildGoModule,
-   stdenvNoCC,
-   nodejs,
--  pnpm_11,
-+  pnpm,
-   fetchPnpmDeps,
-   pnpmConfigHook,
-   pnpmBuildHook,
-@@ -14,22 +14,22 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "pocket-id";
--  version = "2.19.3";
-+  version = "3.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "pocket-id";
-     repo = "pocket-id";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-OUMV3F9exAEQEJYndv1aToncDaMQ0ILck7RF3gBM63g=";
-+    hash = "sha256-SzqYcCeMUfey3CnscA8svGSyEDbb9yR43VpkBXAmb7E=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/backend";
- 
--  vendorHash = "sha256-Cm/YWyByIaLgF/AVVo94kCQFncZlHafNP5aRA58rcDM=";
-+  vendorHash = "sha256-fZbXOQQnFS8jaeggWlNm1uZd1BohWltnbsNy9G34NWs=";
- 
-   env.CGO_ENABLED = 0;
-   ldflags = [
--    "-X github.com/pocket-id/pocket-id/backend/internal/common.Version=${finalAttrs.version}"
-+    "-X github.com/pocket-id/pocket-id/backend/internal/version.Current=${finalAttrs.version}"
-     "-buildid=${finalAttrs.version}"
-   ];
- 
-@@ -64,13 +64,12 @@ buildGoModule (finalAttrs: {
-       nodejs
-       pnpmConfigHook
-       pnpmBuildHook
--      pnpm_11
-+      pnpm
-     ];
-     pnpmDeps = fetchPnpmDeps {
-       inherit (finalAttrs) pname version src;
--      pnpm = pnpm_11;
-       fetcherVersion = 5;
--      hash = "sha256-ioO8DfAs5UgqsRdwIHYhqQv67PLOslk03k+LXd1yKXA=";
-+      hash = "sha256-T5qyPwyJAksGtwfD2s+WflDPcTHbKmERT02MG3MUuOU=";
-     };
- 
-     env.BUILD_OUTPUT_PATH = "dist";
+  ✅ 1 package built:
+
+- pocket-id
