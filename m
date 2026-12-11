@@ -1,93 +1,65 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.courlan: 1.4.0 -> 1.5.0
-Date: Fri, 11 Dec 2026 23:29:53 +0000
-Message-ID: <601086.patch.c26c3711f690@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.trafilatura: 2.3.1 -> 2.4.0
+Date: Fri, 11 Dec 2026 23:29:54 +0000
+Message-ID: <601086.patch.ead8d4ff41cc@nixpkgs.nixlore.dev>
 In-Reply-To: <601086@nixpkgs.nixlore.dev>
 References: <601086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601086/commits/c26c3711f690dc2e68a83bc346c109a203628a2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601086/commits/ead8d4ff41cca0f4ee2f6e3252970557460cce85
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/adbar/courlan/compare/v1.4.0...v1.5.0
+Diff: https://github.com/adbar/trafilatura/compare/v2.3.1...v2.4.0
 
-Changelog: https://github.com/adbar/courlan/blob/v1.5.0/HISTORY.md
+Changelog: https://github.com/adbar/trafilatura/blob/v2.4.0/HISTORY.md
 ---
- .../python-modules/courlan/default.nix        | 33 ++++---------------
- 1 file changed, 6 insertions(+), 27 deletions(-)
+ pkgs/development/python-modules/trafilatura/default.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/courlan/default.nix b/pkgs/development/python-modules/courlan/default.nix
-index 9e483cfe413c..d936516d82bf 100644
---- a/pkgs/development/python-modules/courlan/default.nix
-+++ b/pkgs/development/python-modules/courlan/default.nix
-@@ -3,13 +3,10 @@
-   buildPythonPackage,
-   fetchFromGitHub,
- 
--  # build-system,
-+  # build-system
-   setuptools,
- 
-   # dependencies
--  babel,
--  langcodes,
--  tld,
+diff --git a/pkgs/development/python-modules/trafilatura/default.nix b/pkgs/development/python-modules/trafilatura/default.nix
+index 0ebf68d535da..ef574d5c3790 100644
+--- a/pkgs/development/python-modules/trafilatura/default.nix
++++ b/pkgs/development/python-modules/trafilatura/default.nix
+@@ -11,7 +11,6 @@
+   charset-normalizer,
+   courlan,
+   htmldate,
+-  justext,
+   lxml,
    urllib3,
  
-   # tests
-@@ -19,37 +16,22 @@
+@@ -23,21 +22,19 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "courlan";
--  version = "1.4.0";
-+  version = "1.5.0";
+   pname = "trafilatura";
+-  version = "2.3.1";
++  version = "2.4.0";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "adbar";
-     repo = "courlan";
+     repo = "trafilatura";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-hDbeAd/gil6S8zggBjmrDmnW3DMMdRvG1vULuhYA1zc=";
-+    hash = "sha256-9noxPEbIV+ZlPwqriAzV0DxpxsYfTQ8prRvxBxsoHgg=";
+-    hash = "sha256-VcS0x7lU7bHIyJJm+tQVa8Eypyu5cvXjZ+i3tG/N7z0=";
++    hash = "sha256-jsBq/8P1fZ3s/fTgUa8VokaQRHPuEucaRqEK5mOYv8g=";
    };
  
--  # Tests try to write to /tmp directly. use $TMPDIR instead.
--  postPatch =
--    let
--      courlanBinPath = "${placeholder "out"}/bin/courlan";
--    in
--    ''
--      substituteInPlace tests/unit_tests.py \
--        --replace-fail \
--          'assert os.system("courlan --help") == 0' \
--          'assert subprocess.run(["${courlanBinPath}", "--help"]).returncode == 0' \
--        --replace-fail \
--          'courlan_bin = "courlan"' \
--          'courlan_bin = "${courlanBinPath}"'
--    '';
--
    build-system = [ setuptools ];
  
-+  pythonRelaxDeps = [
-+    "urllib3"
-+  ];
+   pythonRelaxDeps = [
+-    "charset_normalizer"
+-    "lxml"
+     "urllib3"
+   ];
    dependencies = [
--    babel
--    langcodes
--    tld
+@@ -45,7 +42,6 @@ buildPythonPackage (finalAttrs: {
+     charset-normalizer
+     courlan
+     htmldate
+-    justext
+     lxml
      urllib3
    ];
- 
-@@ -58,9 +40,6 @@ buildPythonPackage (finalAttrs: {
-     pytestCheckHook
-   ];
- 
--  # disable tests that require an internet connection
--  disabledTests = [ "test_urlcheck" ];
--
-   pythonImportsCheck = [ "courlan" ];
- 
-   __darwinAllowLocalNetworking = true;
