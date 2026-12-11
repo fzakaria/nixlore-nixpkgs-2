@@ -1,17 +1,17 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] cernlib, dawn, nlojet, pythia and 3 more: enable strictDeps and structuredAttrs
-Date: Fri, 11 Dec 2026 20:23:49 +0000
-Message-ID: <601010@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] bb, diod, masscan, pdns-recursor and 3 more: enable strictDeps and structuredAttrs
+Date: Fri, 11 Dec 2026 20:26:51 +0000
+Message-ID: <601013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601013
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211202349.XL5hdQTAHjI3Ofip4VNcVaEDdeX2s1FigE3yfBzrzeM@z>
+Message-ID: <20261211202651.H7uvy2YGTne3a97lcq7Na1_IPaih-CM_NcGBQwIwSZ8@z>
 
-Adds bashNonInteractive to buildInputs for the shebangs of installed scripts (cernlib, dawn, nlojet, pythia, sherpa), because patchShebangs uses only host inputs for installed scripts.  Moves gfortran to nativeBuildInputs (cernlib) and passes the lhapdf location to sacrifice and sherpa and the gsl-config, root-config and other *-config store paths to xfitter as flags, because strictDeps puts only nativeBuildInputs on PATH during the build.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
+Adds bashNonInteractive to buildInputs for the shebangs of installed scripts (tnat64, x11spice), because patchShebangs uses only host inputs for installed scripts.  Adds aalib and libmikmod (bb) and lua (diod) to nativeBuildInputs, moves nasm (vapoursynth-mvtools) and util-macros (x11spice) from buildInputs to nativeBuildInputs, and passes store paths of aalib-config and libmikmod-config (bb) and of systemctl and curl-config (pdns-recursor) as configure flags, because strictDeps puts only nativeBuildInputs on PATH during the build; masscan only gains the two attributes.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
 
 ## Things done
 
@@ -48,5 +48,5 @@ Adds bashNonInteractive to buildInputs for the shebangs of installed scripts (ce
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601010
+GitHub: https://github.com/NixOS/nixpkgs/pull/601013
 base-commit: b12de79c64c80c01b0c2c812a8b14b13d3518559
