@@ -1,67 +1,54 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inngest: 1.45.1 -> 1.56.0
-Date: Sat, 31 Oct 2026 06:00:32 +0000
-Message-ID: <575488.c6539839601@nixpkgs.nixlore.dev>
-In-Reply-To: <575488@nixpkgs.nixlore.dev>
-References: <575488@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.trafilatura: 2.3.1 -> 2.4.0
+Date: Fri, 11 Dec 2026 23:29:52 +0000
+Message-ID: <601086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575488#issuecomment-6539839601
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601086
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261031060032.7cEtbs4fcf3VVxbmt9vci9d0zzgZfuOTsbAhcGLliOY@z>
+Message-ID: <20261211232952.29vNYyvqXkkpujSIbeF81HRK-HWFf4xJ3vR75ROr9OA@z>
 
-## :x: `nixpkgs-review` result
+- **python3Packages.courlan: 1.4.0 -> 1.5.0**
+- **python3Packages.charset-normalizer: 3.5.1 -> 3.5.3**
+- **python3Packages.trafilatura: 2.3.1 -> 2.4.0**
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c964f36`](https://github.com/Defelo/nixpkgs-review-gha/commit/c964f36d2d5ccbcfdd64a50066f8f8db2ee54f2c))
+## Things done
 
-Command: `nixpkgs-review pr 575488`
-Commit: [`082e2bb8aae96a398922681655e5f0873f6afa90`](https://github.com/NixOS/nixpkgs/commit/082e2bb8aae96a398922681655e5f0873f6afa90) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/082e2bb8aae96a398922681655e5f0873f6afa90..pull/575488/head))
-Merge: [`6bdca84c87c19955a4cc97db566c0f8fece82e92`](https://github.com/NixOS/nixpkgs/commit/6bdca84c87c19955a4cc97db566c0f8fece82e92)
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41173700210/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/y7aj3sv4y4hjcnim2xcckm3phvmlvqqm-inngest-1.49.0
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/kd3vpjn8ib0krzhv47pi9rmh8n05jx9z-inngest-1.49.0
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- inngest
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- inngest
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- inngest
+GitHub: https://github.com/NixOS/nixpkgs/pull/601086
+base-commit: 6e934ce883ada862c7eea968fd2a1f63cb4184de
