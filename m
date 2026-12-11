@@ -1,28 +1,29 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python3Packages.devpi-*: updates & broken test
-Date: Wed, 09 Dec 2026 20:26:44 +0000
-Message-ID: <584100.rc4863114706@nixpkgs.nixlore.dev>
-In-Reply-To: <584100.patch.b127e4a90863@nixpkgs.nixlore.dev>
-References: <584100@nixpkgs.nixlore.dev> <584100.patch.b127e4a90863@nixpkgs.nixlore.dev>
+Date: Fri, 11 Dec 2026 18:52:20 +0000
+Message-ID: <584100.rc4892369374@nixpkgs.nixlore.dev>
+In-Reply-To: <584100.patch.0da060895460@nixpkgs.nixlore.dev>
+References: <584100@nixpkgs.nixlore.dev> <584100.patch.0da060895460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584100#discussion_r4863114706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584100#discussion_r4892369374
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261209202644.7ky8d18xPf-Hf9nLzb9Ihptc4JaqceLxvEzY9PP-Yyk@z>
+Message-ID: <20261211185220.82R3r0AGwukPk_lRTftiB6IRjNKJtaALRkCUAlB7gxs@z>
 
-> diff --git a/pkgs/development/python-modules/devpi-ldap/default.nix b/pkgs/development/python-modules/devpi-ldap/default.nix
-> @@ -21,14 +21,13 @@
-> [...]
->  
->    src = fetchFromGitHub {
->      owner = "devpi";
->      repo = "devpi-ldap";
-> -    rev = "5846e66a9206079c16321bd0f65c565ebe32be5f";
-> -    hash = "sha256-2LpreWmG6WMRrc5L7ylSej5Ce6VhfNDAW2eoJ76D49o=";
-> +    tag = finalAttrs.version;
->    };
+> diff --git a/pkgs/by-name/de/devpi-client/package.nix b/pkgs/by-name/de/devpi-client/package.nix
 
-The new hash is missing
+```suggestion
+  passthru.updateScript = nix-update-script {
+      extraArgs = [
+      "--version-regex"
+      "client-[0-9.]+"
+    ];
+  };
+```
+
+Look at `src.tag` and see if it has a prefix such as `client-`, `server-`, `web-`, or `common-`. These are all coming from the same repo (a "monorepo") and you should configure `nix-update-script` with `--version-regex`.
+
+(In other words, apply this change to the client, server, web, and common packages.)
