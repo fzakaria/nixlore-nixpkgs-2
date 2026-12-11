@@ -1,17 +1,17 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] ber_metaocaml, bigloo, duo-unix, gitolite and 3 more: enable strictDeps and structuredAttrs
-Date: Fri, 11 Dec 2026 09:41:38 +0000
-Message-ID: <600708@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] cups-zj-58, dex2jar, f3, gen-oath-safe and 2 more: enable strictDeps and structuredAttrs
+Date: Fri, 11 Dec 2026 09:44:41 +0000
+Message-ID: <600711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600711
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211094138.8znAlKvccWqNGnNA9ZypDgsmtSX2nHDP8rBQ4KIZZc0@z>
+Message-ID: <20261211094441.WwyfBVmVqa3wRsSv6cMTnh1nfo5lazFhs-95LsRsXiI@z>
 
-Adds bashNonInteractive to buildInputs for the shebangs of installed scripts (ber_metaocaml, bigloo, duo-unix, gitolite, jhiccup, torsocks), because patchShebangs uses only host inputs for installed scripts.  Adds perl to nativeBuildInputs for gitolite, which runs ./install, and passes store paths of ghdl and yosys-config to yosys-ghdl as makeFlags, because strictDeps puts only nativeBuildInputs on PATH during the build.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
+Adds bashNonInteractive to buildInputs for the shebangs of installed scripts (dex2jar, f3, gen-oath-safe, mergerfs-tools, wol; wol also gets libintl for NLS), because patchShebangs uses only host inputs for installed scripts.  Adds cups to nativeBuildInputs for cups-zj-58, which runs ppdc, because strictDeps puts only nativeBuildInputs on PATH during the build.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
 
 ## Things done
 
@@ -48,5 +48,5 @@ Adds bashNonInteractive to buildInputs for the shebangs of installed scripts (be
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600708
-base-commit: 5f1a6e6b9556f3eea9f92c8cd44a6a745f9d8a58
+GitHub: https://github.com/NixOS/nixpkgs/pull/600711
+base-commit: 7d2ea51fdb33ed7c2a8499cba01ff1b9af6abc09
