@@ -1,17 +1,17 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] empty-epsilon, kea, linuxPackages.jool, lldpd and 3 more: enable strictDeps and structuredAttrs
-Date: Fri, 11 Dec 2026 20:29:54 +0000
-Message-ID: <601014@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] cd-hit, charliecloud, hp2p, ior and 4 more: enable strictDeps and structuredAttrs
+Date: Fri, 11 Dec 2026 20:32:56 +0000
+Message-ID: <601015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601015
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211202954.14m_VsYmjmiIP5jYer55ewhCHWoxj9q5PXQ2BmBuv6k@z>
+Message-ID: <20261211203256.cfP5bMMwiqZOaE5c3rTXWqj-FgiLM6IgOTQkYFRiWOs@z>
 
-Adds bashNonInteractive to buildInputs for the shebangs of installed scripts (kea, pass update extension, virt-what), because patchShebangs uses only host inputs for installed scripts.  Moves python3 and ninja to nativeBuildInputs (empty-epsilon), adds gettext (powertop) and libmysqlclient (kea, with MySQL support), and passes the net-snmp-config store path to lldpd as NETSNMP_CONFIG in place of its cross-only `PATH` export, because strictDeps puts only nativeBuildInputs on PATH during the build.  Splits the `-C src/mod` make flag of jool into two list elements, because structuredAttrs passes list attributes as Bash arrays.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
+Adds bashNonInteractive to buildInputs for the shebangs of installed scripts (charliecloud, irods, stacks; irods also gets python3), because patchShebangs uses only host inputs for installed scripts, and patches the build-platform `nf-config` script of netcdffortran with `patchShebangs --build`.  Adds mpi (hp2p) and guile (libmatheval) to nativeBuildInputs and moves perl (ior) there from buildInputs, because strictDeps puts only nativeBuildInputs on PATH during the build.  Moves zlib of cd-hit from nativeBuildInputs to buildInputs and adds flex to buildInputs of irods (FlexLexer.h) and libmatheval (libfl), because the setup hooks add only host inputs (buildInputs) to the compiler and linker flags.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
 
 ## Things done
 
@@ -48,5 +48,5 @@ Adds bashNonInteractive to buildInputs for the shebangs of installed scripts (ke
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601014
+GitHub: https://github.com/NixOS/nixpkgs/pull/601015
 base-commit: b12de79c64c80c01b0c2c812a8b14b13d3518559
