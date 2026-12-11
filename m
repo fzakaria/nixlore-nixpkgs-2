@@ -1,17 +1,17 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] frog, libfolia, mbt, timbl and 2 more: enable strictDeps and structuredAttrs
-Date: Fri, 11 Dec 2026 09:47:43 +0000
-Message-ID: <600713@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] git-toolbelt, jedit, mathmod, projectlibre, trimage: enable strictDeps and structuredAttrs
+Date: Fri, 11 Dec 2026 09:50:46 +0000
+Message-ID: <600716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600716
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211094743.G2MS-cm7jaeYF1TNyEXIC9rpcrMJ5Smm35oxfCaXcfY@z>
+Message-ID: <20261211095046.SePVsV6VTnGBoQl1YO1jrv9EWopIiF_6SDiq-dDJlI8@z>
 
-Moves autoconf-archive (all six packages) and libtool (libfolia, timbl, timblserver, ucto) from buildInputs to nativeBuildInputs, because strictDeps puts only nativeBuildInputs on PATH during the build.  The diff changes nothing else.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
+Adds bashNonInteractive to buildInputs for the shebangs of installed scripts (git-toolbelt, jedit, projectlibre), because patchShebangs uses only host inputs for installed scripts; git-toolbelt removes it from the wrapper PATH that it builds from buildInputs, so the wrapper stays as before.  Adds qtbase to buildInputs for mathmod and trimage, because wrapQtAppsHook takes Qt plugins only from host inputs.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
 
 ## Things done
 
@@ -48,5 +48,5 @@ Moves autoconf-archive (all six packages) and libtool (libfolia, timbl, timblser
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600713
-base-commit: ef378ac9552d9a68d4e82e1d8c1ec2a8ccf3daeb
+GitHub: https://github.com/NixOS/nixpkgs/pull/600716
+base-commit: 0bf0a7bb5fb58451bfb987565ceaff8d41872d66
