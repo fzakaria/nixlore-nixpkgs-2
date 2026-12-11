@@ -1,17 +1,17 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] bash-supergenpass, cht-sh, domination, hivelytracker and 6 more: enable strictDeps and structuredAttrs
-Date: Fri, 11 Dec 2026 09:11:30 +0000
-Message-ID: <600691@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] ardour_8, connman_dmenu, das_watchdog, lsp-plugins and 5 more: enable strictDeps and structuredAttrs
+Date: Fri, 11 Dec 2026 09:17:36 +0000
+Message-ID: <600695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600695
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211091130.K9tMiKHvzoFK0A7MbTjm0gg7sn4RUgPfH8rfUFioSH8@z>
+Message-ID: <20261211091736.sFVXf-Zw_ySm5DkdfazNLazgzMk1-OVuZMLcKcnAM6M@z>
 
-Adds bashNonInteractive to buildInputs for the shebangs of installed scripts (bash-supergenpass, cht-sh, domination, merecat, tkman), because patchShebangs uses only host inputs for installed scripts.  Adds SDL to nativeBuildInputs for powermanga and rrootage and passes store paths of sdl-config (powermanga) and curl-config (warzone2100) as flags, because strictDeps puts only nativeBuildInputs on PATH during the build.  Splits the make flags of hivelytracker and rrootage into separate list elements, because structuredAttrs passes list attributes as Bash arrays; ladybird only gains the two attributes.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
+Adds bashNonInteractive to buildInputs for the shebangs of installed scripts (ardour_8, connman_dmenu), because patchShebangs uses only host inputs for installed scripts.  Adds gettext to ardour_8, moves rsync (surge) and the faust2jaqt and faust2lv2 tools (moospace, tambura) to nativeBuildInputs, and replaces the `which xmessage` lookup in das_watchdog with the store path of xmessage, because strictDeps puts only nativeBuildInputs on PATH during the build.  Replaces the scalar `$makeFlags` read in lsp-plugins with `concatTo`, because structuredAttrs passes list attributes as Bash arrays; surge-xt and zlcompressor only gain the two attributes.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
 
 ## Things done
 
@@ -48,5 +48,5 @@ Adds bashNonInteractive to buildInputs for the shebangs of installed scripts (ba
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600691
-base-commit: 2a625ac9f619986278bde539e6ce27ac32ef3613
+GitHub: https://github.com/NixOS/nixpkgs/pull/600695
+base-commit: 8e52131cc1b5a996ac1d99a0cdaaa19aab8b82c6
