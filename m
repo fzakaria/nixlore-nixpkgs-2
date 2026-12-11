@@ -1,17 +1,17 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] networkmanager{applet,-strongswan}, pulseaudio-module-xrdp: enable strictDeps and structuredAttrs
-Date: Fri, 11 Dec 2026 20:08:37 +0000
-Message-ID: <600995@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/11] cheese, clapper, folio, gapless and 7 more: enable strictDeps and structuredAttrs
+Date: Fri, 11 Dec 2026 20:11:39 +0000
+Message-ID: <600996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600996
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211200837.DeDLhzzbeegutIbn14FEVei12eElpdzVlUKyJPC-fTw@z>
+Message-ID: <20261211201139.DSYCPUQTG81O_cRAXC9e-tlZllYt4tRNyRSb3TtX4YA@z>
 
-Adds glib and gtk4 to nativeBuildInputs for networkmanager-strongswan, because strictDeps puts only nativeBuildInputs on PATH during the build.  Adds bashNonInteractive to buildInputs of pulseaudio-module-xrdp for the shebang of pulseaudio_xrdp_init, because patchShebangs uses only host inputs for installed scripts.  Also adds libtool (ltdl.h) and moves its pulseaudio.dev from nativeBuildInputs to buildInputs, because the setup hooks add only host inputs (buildInputs) to the compiler flags and PKG_CONFIG_PATH; networkmanagerapplet only gains the two attributes.  Built on x86_64-linux and aarch64-linux.  Related: #205690.
+Adds gobject-introspection to nativeBuildInputs for cheese, because strictDeps puts only nativeBuildInputs on PATH during the build, and bashNonInteractive to buildInputs of unixbench for the shebangs of its scripts, because patchShebangs uses only host inputs for installed scripts.  plan9port-wayland reformats its nativeBuildInputs and buildInputs lists; the other eight packages only gain the two attributes.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
 
 ## Things done
 
@@ -20,7 +20,7 @@ Adds glib and gtk4 to nativeBuildInputs for networkmanager-strongswan, because s
 - Built on platform:
   - [x] x86_64-linux
   - [x] aarch64-linux
-  - [ ] aarch64-darwin
+  - [x] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
@@ -48,5 +48,5 @@ Adds glib and gtk4 to nativeBuildInputs for networkmanager-strongswan, because s
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600995
+GitHub: https://github.com/NixOS/nixpkgs/pull/600996
 base-commit: b12de79c64c80c01b0c2c812a8b14b13d3518559
