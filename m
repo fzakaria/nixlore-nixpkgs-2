@@ -1,17 +1,17 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] ardour_8, connman_dmenu, das_watchdog, lsp-plugins and 5 more: enable strictDeps and structuredAttrs
-Date: Fri, 11 Dec 2026 09:17:36 +0000
-Message-ID: <600695@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/11] davmail, dupd, dynamic-colors, jpm and 7 more: enable strictDeps and structuredAttrs
+Date: Fri, 11 Dec 2026 09:20:39 +0000
+Message-ID: <600698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600698
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211091736.sFVXf-Zw_ySm5DkdfazNLazgzMk1-OVuZMLcKcnAM6M@z>
+Message-ID: <20261211092039.JZBnM3AQO2niVlsiR7GEBJpkXJ362RmbEPXUF0VMY4g@z>
 
-Adds bashNonInteractive to buildInputs for the shebangs of installed scripts (ardour_8, connman_dmenu), because patchShebangs uses only host inputs for installed scripts.  Adds gettext to ardour_8, moves rsync (surge) and the faust2jaqt and faust2lv2 tools (moospace, tambura) to nativeBuildInputs, and replaces the `which xmessage` lookup in das_watchdog with the store path of xmessage, because strictDeps puts only nativeBuildInputs on PATH during the build.  Replaces the scalar `$makeFlags` read in lsp-plugins with `concatTo`, because structuredAttrs passes list attributes as Bash arrays; surge-xt and zlcompressor only gain the two attributes.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
+Adds bashNonInteractive to buildInputs for the shebangs of installed scripts (davmail, dynamic-colors, minicom, optar, pmccabe, pulseaudio-ctl, redoflacs, usb-modeswitch; minicom also gets libintl for NLS), because patchShebangs uses only host inputs for installed scripts.  Adds janet to nativeBuildInputs (jpm) and a store path for sdl2-config in postPatch (snipes), because strictDeps puts only nativeBuildInputs on PATH during the build.  Adds sqlite to nativeCheckInputs of dupd, because nativeCheckInputs hold the tools the check phase runs and its tests call sqlite3.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
 
 ## Things done
 
@@ -48,5 +48,5 @@ Adds bashNonInteractive to buildInputs for the shebangs of installed scripts (ar
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600695
-base-commit: 8e52131cc1b5a996ac1d99a0cdaaa19aab8b82c6
+GitHub: https://github.com/NixOS/nixpkgs/pull/600698
+base-commit: 47af990f8e0538fb1fd2bd0185d31c1048109ff3
