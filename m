@@ -1,17 +1,17 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] gcal, iconpack-jade, kora-icon-theme, lxtask and 5 more: enable strictDeps and structuredAttrs
-Date: Fri, 11 Dec 2026 09:35:33 +0000
-Message-ID: <600704@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] ber_metaocaml, bigloo, duo-unix, gitolite and 3 more: enable strictDeps and structuredAttrs
+Date: Fri, 11 Dec 2026 09:41:38 +0000
+Message-ID: <600708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600708
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211093533.HtS6NKzok0E1Sg_zhGo9H2F1KWqvTc3ImIVXMoWWFyU@z>
+Message-ID: <20261211094138.8znAlKvccWqNGnNA9ZypDgsmtSX2nHDP8rBQ4KIZZc0@z>
 
-Adds hicolor-icon-theme to nativeBuildInputs of the seven icon themes for its setup hook, which symlinks inherited parent icon themes, and glib to lxtask for AM_GLIB_GNU_GETTEXT.  Moves check from nativeBuildInputs to buildInputs in gcal, because configure needs it as a library and the setup hooks add only host inputs (buildInputs) to the compiler and linker flags.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
+Adds bashNonInteractive to buildInputs for the shebangs of installed scripts (ber_metaocaml, bigloo, duo-unix, gitolite, jhiccup, torsocks), because patchShebangs uses only host inputs for installed scripts.  Adds perl to nativeBuildInputs for gitolite, which runs ./install, and passes store paths of ghdl and yosys-config to yosys-ghdl as makeFlags, because strictDeps puts only nativeBuildInputs on PATH during the build.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
 
 ## Things done
 
@@ -48,5 +48,5 @@ Adds hicolor-icon-theme to nativeBuildInputs of the seven icon themes for its se
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600704
-base-commit: a40e2d5e793645d029fbc4757dd23f1337fc2ada
+GitHub: https://github.com/NixOS/nixpkgs/pull/600708
+base-commit: 5f1a6e6b9556f3eea9f92c8cd44a6a745f9d8a58
