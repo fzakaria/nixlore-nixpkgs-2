@@ -1,19 +1,19 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] byzanz, epic5, libbde: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 20:21:14 +0000
-Message-ID: <601524@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] aspectj, bonnmotion, funambol, galen and 5 more: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 20:24:16 +0000
+Message-ID: <601527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601527
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212202114.gVA4KF8ds-vSGrlU_X0rkwFyS7r15ka7_MqhwLveM30@z>
+Message-ID: <20261212202416.h2Y4dNqH6BSsoTYVTq6MMW3Mb2wiN4PXJ9pxHiaZ6rE@z>
 
-Moves glib, which provides glib-gettextize, and wrapGAppsHook3 of byzanz from buildInputs to nativeBuildInputs, adds python3 to nativeBuildInputs of libbde and passes the ruby store path to epic5 as a configure flag, because strictDeps puts only nativeBuildInputs on PATH during the build.  The diff changes nothing else.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
+Adds bashNonInteractive to buildInputs for the shebangs of installed scripts (aspectj, galen, gwt240, javacc, jflex, leiningen), because patchShebangs uses only host inputs for installed scripts.  Moves jdk of geoipjava from buildInputs to nativeBuildInputs and substitutes the curl-config store path in configure.ac for funambol, because strictDeps puts only nativeBuildInputs on PATH during the build; bonnmotion only gains the two attributes, and aspectj only gains strictDeps because it already sets structuredAttrs.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
 
-Packages: byzanz, epic5, libbde.
+Packages: aspectj, bonnmotion, funambol, galen, geoipjava, gwt240, javacc, jflex, leiningen.
 
 ## Things done
 
@@ -50,5 +50,5 @@ Packages: byzanz, epic5, libbde.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601524
-base-commit: 4e1d5fc2bd7cb0ef1ea715068b2aa8263cdf3423
+GitHub: https://github.com/NixOS/nixpkgs/pull/601527
+base-commit: db7fbe5da83ab225e14511c3e77ffc9721b4f8b6
