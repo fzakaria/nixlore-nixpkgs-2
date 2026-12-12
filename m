@@ -1,19 +1,19 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] hfst, omorfi, tuxclocker-plugins: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 20:12:00 +0000
-Message-ID: <601519@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] fig2dev, osquery, xfig: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 20:15:05 +0000
+Message-ID: <601520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601520
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212201200.yRHnvU65KZPDBEd7ZCjxPaTvr0xFDsOKuzH0oOPUvLc@z>
+Message-ID: <20261212201505.tdTAnw4c7oIp5rzzPdySeT_Ozb6GexK-qeDgMXio5eI@z>
 
-Adds bashNonInteractive to buildInputs of omorfi for the shebangs of installed bash scripts, because patchShebangs uses only host inputs for installed scripts.  Adds hfst and python3.pkgs.hfst to nativeBuildInputs of omorfi, passes the hfst-ospell store path to it and the icu-config store path to hfst as configure flags, because strictDeps puts only nativeBuildInputs on PATH during the build.  Adds a Python environment with hwdata to buildInputs of tuxclocker-plugins for the embedded libpython of its AMD plugin, because under strictDeps the setup hooks add only host inputs (buildInputs) to the compiler and linker flags.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
+Adds bashNonInteractive to buildInputs of fig2dev and osquery for the shebangs of installed scripts, because patchShebangs uses only host inputs for installed scripts.  Adds libjpeg to buildInputs of xfig, because under strictDeps the setup hooks add only host inputs (buildInputs) to the compiler and linker flags.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
 
-Packages: hfst, omorfi, tuxclocker-plugins.
+Packages: fig2dev, osquery, xfig.
 
 ## Things done
 
@@ -50,5 +50,5 @@ Packages: hfst, omorfi, tuxclocker-plugins.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601519
-base-commit: 7b78400c6db81c8e44cfb34c37d61bca9797406d
+GitHub: https://github.com/NixOS/nixpkgs/pull/601520
+base-commit: e21a41a81528afcbe3feaf4abd67470e06711a5d
