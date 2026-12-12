@@ -1,24 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Prasurjya Pran Borah" <96339995+iamppborah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] whatsapp-for-mac: add iamppborah as maintainer
-Date: Sat, 12 Dec 2026 19:18:18 +0000
-Message-ID: <601490@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] whatsapp-for-mac: add iamppborah as maintainer
+Date: Sat, 12 Dec 2026 19:18:19 +0000
+Message-ID: <601490.patch.7debbcbf007a@nixpkgs.nixlore.dev>
+In-Reply-To: <601490@nixpkgs.nixlore.dev>
+References: <601490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601490/commits/7debbcbf007adbdabc931745359e0aff2134ad4f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #588591.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit a2ed522ad1e29fdf7480d0663d12066a77f8f58c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601490
-base-commit: 5a44268d209742178fdd9c83fd496f85bc9f2912
+ pkgs/by-name/wh/whatsapp-for-mac/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/wh/whatsapp-for-mac/package.nix b/pkgs/by-name/wh/whatsapp-for-mac/package.nix
+index ed6d33a886ee..ab5d0b77af7c 100644
+--- a/pkgs/by-name/wh/whatsapp-for-mac/package.nix
++++ b/pkgs/by-name/wh/whatsapp-for-mac/package.nix
+@@ -54,6 +54,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     maintainers = with lib.maintainers; [
+       iivusly
+       airopi
++      iamppborah
+     ];
+     platforms = lib.platforms.darwin;
+     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
