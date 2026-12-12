@@ -1,57 +1,32 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] libisds: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 22:33:27 +0000
-Message-ID: <601560.patch.87831c950cfc@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] qdigidoc: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 22:33:28 +0000
+Message-ID: <601560.patch.fe2705c46a8b@nixpkgs.nixlore.dev>
 In-Reply-To: <601560@nixpkgs.nixlore.dev>
 References: <601560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601560/commits/87831c950cfcbb7667b2c8f6f80dcad5da36e062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601560/commits/fe2705c46a8bbab8a03b54e14f0f4c3be69b718b
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libisds/package.nix | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+ pkgs/by-name/qd/qdigidoc/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/by-name/li/libisds/package.nix b/pkgs/by-name/li/libisds/package.nix
-index 1a99cb241907..e7b0dacdd408 100644
---- a/pkgs/by-name/li/libisds/package.nix
-+++ b/pkgs/by-name/li/libisds/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   fetchurl,
-   expat,
-+  gettext,
-   gpgme,
-   libgcrypt,
-   libxml2,
-@@ -22,6 +23,18 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/qd/qdigidoc/package.nix b/pkgs/by-name/qd/qdigidoc/package.nix
+index 974028a48e1d..fc39b4bfa62f 100644
+--- a/pkgs/by-name/qd/qdigidoc/package.nix
++++ b/pkgs/by-name/qd/qdigidoc/package.nix
+@@ -26,6 +26,9 @@ stdenv.mkDerivation (finalAttrs: {
+     fetchSubmodules = true;
+   };
  
-   configureFlags = [
-     "--with-docbook-xsl-stylesheets=${docbook_xsl}/xml/xsl/docbook"
-+    "--with-gpgme-prefix=${lib.getDev gpgme}"
-+    "--with-libcurl=${lib.getDev curl}"
-+    "--with-libgcrypt-prefix=${lib.getDev libgcrypt}"
-+    "XML2_CONFIG=${lib.getExe' (lib.getDev libxml2) "xml2-config"}"
-+  ];
-+
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
-+  nativeBuildInputs = [
-+    gettext
-+    libxslt # xsltproc
-   ];
- 
-   buildInputs = [
-@@ -29,7 +42,6 @@ stdenv.mkDerivation (finalAttrs: {
-     gpgme
-     libgcrypt
-     libxml2
--    libxslt
-     curl
-     docbook_xsl
-   ];
+   nativeBuildInputs = [
+     cmake
+     gettext
