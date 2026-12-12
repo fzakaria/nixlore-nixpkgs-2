@@ -1,87 +1,46 @@
-From: "IanHollow" <IanHollow@users.noreply.github.com>
+From: "IanHollow" <72767437+IanHollow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] rea: 7.1.0, source-built helpers, and a skills output
-Date: Sat, 12 Dec 2026 20:05:19 +0000
-Message-ID: <601512@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] rea: 7.0.0 -> 7.1.0
+Date: Sat, 12 Dec 2026 20:05:20 +0000
+Message-ID: <601512.patch.7186ef7d849d@nixpkgs.nixlore.dev>
+In-Reply-To: <601512@nixpkgs.nixlore.dev>
+References: <601512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601512/commits/7186ef7d849d94643a90b7c064d144c2e001771c
 X-GitHub-Login: IanHollow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212200519.R_dOaf8VdYyfdZv12G6UxpDlvdVbUe8qxxn9jDAWmqw@z>
+Message-ID: <20261212200520.Qq35kNhTX-APSaaa-LqjE8D_1miZvdl8A666MeRSX3w@z>
 
-## Summary
-
-- [REA 7.1.0](https://github.com/morluto/rea/releases/tag/rea-agents-7.1.0)
-- [Darwin helper support](https://github.com/morluto/rea/pull/19319)
-- [Related Nixpkgs proposal](https://github.com/NixOS/nixpkgs/pull/574658)
-
-| | Before | After |
-| --- | --- | --- |
-| Node | `nodejs` + engine substitutions | `nodejs_24` |
-| PTY | `@lydell/node-pty-*` prebuilds | Lydell `v1.1.0` + `node-gyp` |
-| macOS Swift helpers | Runtime `xcrun swiftc` | `bridge/process/rea-process-token-reader` + `bridge/native/rea-native-ui` |
-| Outputs | `out` | `out`, `skills` |
-| Linux process inventory | System `ps` / caller PATH | System `ps` / Nix store `procps` in the shared resolver |
-| Frida | npm package without a native binding | omitted |
-```text
- pkgs/by-name/re/rea/darwin-helpers.nix            |  41 ++++++++
- pkgs/by-name/re/rea/node-pty.nix                  |  68 +++++++++++++
- pkgs/by-name/re/rea/package.nix                   | 114 ++++++++++++++++++----
- pkgs/by-name/re/rea/prebuilt-darwin-helpers.patch |  77 +++++++++++++++
- pkgs/by-name/re/rea/smoke-test.mjs                |  92 +++++++++++++++++
- pkgs/by-name/re/rea/smoke-test.nix                |  13 +++
- 6 files changed, 388 insertions(+), 17 deletions(-)
-```
-## Evidence
-
-| Environment | Result |
-| --- | --- |
-| x86_64-linux | REA 7.1.0 sandbox build and `rea.tests.smoke` passed, including direct Node PTY capture with empty PATH |
-| aarch64-linux | Evaluation passed |
-| aarch64-darwin | Evaluation passed |
-| x86_64-freebsd | Evaluation passed |
-| `rea.skills` | 0 store references |
-```sh
-nix-build --no-out-link -A rea -A rea.tests.smoke
-```
-**Assisted-by** · Codex (`gpt-6.2-sol`) · code, tests, draft preparation
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Codex (gpt-6.2-sol)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601512
-base-commit: 7b78400c6db81c8e44cfb34c37d61bca9797406d
+ pkgs/by-name/re/rea/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/re/rea/package.nix b/pkgs/by-name/re/rea/package.nix
+index 2e3497ba0dc73..e960ce2c01b0d 100644
+--- a/pkgs/by-name/re/rea/package.nix
++++ b/pkgs/by-name/re/rea/package.nix
+@@ -8,7 +8,7 @@
+ 
+ buildNpmPackage (finalAttrs: {
+   pname = "rea";
+-  version = "7.0.0";
++  version = "7.1.0";
+ 
+   __structuredAttrs = true;
+ 
+@@ -16,10 +16,10 @@ buildNpmPackage (finalAttrs: {
+     owner = "morluto";
+     repo = "rea";
+     tag = "rea-agents-${finalAttrs.version}";
+-    hash = "sha256-+DA+CxBJEP01art536xBq9KLHjry7EulyO2Y1nPtB1k=";
++    hash = "sha256-z2vRwBQ5mYwGiCGNWqPXWOKd2KtoQuRBqfk5CVEopaU=";
+   };
+ 
+-  npmDepsHash = "sha256-byW3BYgr6QA34y3ohF+fACw9cmPDImS1JrebCbfT2oA=";
++  npmDepsHash = "sha256-j/9FPLiyrpq2ztrVIsyx3rjGds2c/hygSYfLvmSiyoY=";
+ 
+   npmFlags = [ "--ignore-scripts" ];
+ 
