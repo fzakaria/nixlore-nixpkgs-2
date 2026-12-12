@@ -1,18 +1,44 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cockpit: do not clean certificates in ws-certs.d
-Date: Sat, 12 Dec 2026 23:25:24 +0000
-Message-ID: <601551.c7661953472@nixpkgs.nixlore.dev>
-In-Reply-To: <601551@nixpkgs.nixlore.dev>
-References: <601551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] chatgpt: 26.1204.51411 -> 26.1209.32027
+Date: Sat, 12 Dec 2026 23:27:24 +0000
+Message-ID: <601469.c7661981402@nixpkgs.nixlore.dev>
+In-Reply-To: <601469@nixpkgs.nixlore.dev>
+References: <601469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601551#issuecomment-7661953472
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601469#issuecomment-7661981402
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212232524.bFCc16VFgWsO6jFU77DqpCAtor3aLiMEOzGurMOts80@z>
 
-> Yep lgtm, I was gonna do this yesterday from my phone but forgot to lol
+## :white_check_mark: `nixpkgs-review` result
 
-I did it through my phone using the OpenCode app. Told it to replicate the bug as NixOS test then build the fix and use the test to guide. I had to do a follow up to remove comments and then reached a state good enough to undraft and show to people.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`1ddd5dd`](https://github.com/Defelo/nixpkgs-review-gha/commit/1ddd5dd011c4e70d5a16e53d7237e39b1ca3491a))
+
+Command: `nixpkgs-review pr 601469`
+Commit: [`e746631e710611409f572030d5d672080d7216f1`](https://github.com/NixOS/nixpkgs/commit/e746631e710611409f572030d5d672080d7216f1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e746631e710611409f572030d5d672080d7216f1..pull/601469/head))
+Merge: [`a8cd884d79bf4f013c9e1a48a64e00a63aaa50e5`](https://github.com/NixOS/nixpkgs/commit/a8cd884d79bf4f013c9e1a48a64e00a63aaa50e5)
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/49039929610/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- chatgpt
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- chatgpt
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- chatgpt
