@@ -1,65 +1,172 @@
-From: "mimame" <mimame@users.noreply.github.com>
+From: =?utf-8?q?Miguel_Madrid-Menc=C3=ADa?= <miguel.madrid.mencia@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] veryfasttree: adopt and modernize
-Date: Sat, 12 Dec 2026 18:54:29 +0000
-Message-ID: <601471@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] veryfasttree: adopt and modernize
+Date: Sat, 12 Dec 2026 18:54:30 +0000
+Message-ID: <601471.patch.edccb5eb709d@nixpkgs.nixlore.dev>
+In-Reply-To: <601471@nixpkgs.nixlore.dev>
+References: <601471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601471/commits/edccb5eb709d44b74ed7211e43663933e4953f16
 X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212185429.U9AkTRNXyxvWLwM0z7OH_5hje_Zr0ss_s4lbwIeo2uo@z>
 
-I want to adopt veryfastree which doesn't have any maintainer since https://github.com/NixOS/nixpkgs/commit/cd5b7a7ee7e297fdd3a14dc5a824348c8b698535
+Adopt veryfasttree, no maintainer since cd5b7a7ee7e2. Add myself in
+maintainers. 4.0.5 is still the latest upstream release.
 
-- Avoided all vendored libraries in favor nixpkgs ones with "-DUSE_SHARED=ON" cmake flag fixing darwin build
-- Avoided --march=native with  "-DUSE_NATIVE=OFF" cmake flag as Debian
-- Debian's C++17 bump patch for robin-map 1.4.x from @emollier
-- Removed three obsolete `register` uses in `src/Knuth.cpp` that clang treats as an error under C++17.
-- Added install rule for man page
-- Added passthru.tests entry that infers a newick tree from a small test alignment
-- Enabled parallel building
+- Avoid all vendored libraries in favor nixpkgs ones with the
+  "-DUSE_SHARED=ON" cmake flag, fixing the darwin build (hydra builds
+  310770738, 310770740: the vendored zlib fdopen macro breaks the SDK
+  stdio.h under clang 21). The vendored copies are gone from the build,
+  so the darwin broken mark is dropped.
+- Avoid -march=native with the "-DUSE_NATIVE=OFF" cmake flag, as Debian
+  does.
+- Apply Debian's C++17 bump patch for robin-map 1.4.x, by @emollier.
+- Remove three obsolete register uses in src/Knuth.cpp that clang treats
+  as an error under C++17.
+- Add install rule for the man page, drop the custom installPhase.
+- Add a passthru.tests entry that infers a newick tree from a small test
+  alignment.
+- Enable parallel building.
 
-## AI disclosure
+Built and tested on aarch64-darwin and x86_64-linux. x86_64-darwin was
+not built here; its hydra failure sat in the vendored zlib that this
+change removes from the build.
 
-Assisted by OpenCode (model qwen3.8-flash): draft expression changes, hydra logs, source inspection, local builds.
-I reviewed every line before submitting. Committed with  `Assisted-by:`.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Co-authored-by: Étienne Mollier <emollier@debian.org>
+Assisted-by: OpenCode:qwen3.8-flash
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601471
-base-commit: 7d742a82d99dcd3c66c72760c97f9d3964d8043e
+ pkgs/by-name/ve/veryfasttree/package.nix | 98 +++++++++++++++++++++---
+ 1 file changed, 87 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/by-name/ve/veryfasttree/package.nix b/pkgs/by-name/ve/veryfasttree/package.nix
+index a20bcbd1f06b..eeaefd369104 100644
+--- a/pkgs/by-name/ve/veryfasttree/package.nix
++++ b/pkgs/by-name/ve/veryfasttree/package.nix
+@@ -2,8 +2,17 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch,
+   cmake,
++  boost,
++  bzip2,
++  installShellFiles,
+   llvmPackages,
++  nix-update-script,
++  robin-map,
++  runCommand,
++  xxhash,
++  zlib,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -13,29 +22,96 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "citiususc";
+     repo = "veryfasttree";
+-    rev = "v${finalAttrs.version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-xoz2mK72gvNRpA4kGInAb3WHa/D8HvXprUQiJClLwh8=";
+   };
+ 
+-  nativeBuildInputs = [ cmake ];
+-  buildInputs = lib.optional stdenv.cc.isClang llvmPackages.openmp;
++  # upstream pins C++11, which robin-map 1.4 does not compile under.
++  # Patch from Debian, pending upstream issue 26:
++  # https://github.com/citiususc/veryfasttree/issues/26
++  patches = [
++    (fetchpatch {
++      url = "https://salsa.debian.org/med-team/veryfasttree/-/raw/5387bf4dd252e7ff6f5ef7cc041b55e0dba3e6bb/debian/patches/robin_map.patch";
++      hash = "sha256-Y5rLGhzfHITm4JltSIUsmJvdHD1tafC6m3iEjOffUQo=";
++    })
++  ];
+ 
+-  installPhase = ''
+-    runHook preInstall
++  # 'register' was removed in C++17 and clang rejects it. Compilers ignore
++  # the hint anyway. Three local declarations in Knuth's RNG.
++  postPatch = ''
++    substituteInPlace src/Knuth.cpp \
++      --replace-fail "register int i,j;" "int i,j;" \
++      --replace-fail "register int t,j;" "int t,j;" \
++      --replace-fail "register long ss=" "long ss="
++  '';
++
++  nativeBuildInputs = [
++    cmake
++    installShellFiles
++  ];
++
++  # USE_SHARED links nixpkgs zlib, bzip2, robin-map, xxhash and boost headers
++  # instead of the frozen copies under libs/, so security updates reach the
++  # binary. CLI11 and bxzstr stay bundled: upstream has no switch for them.
++  # USE_NATIVE would add -march=native, which tunes the binary to the build
++  # machine and leaves it unusable elsewhere. Debian picks the same flags.
++  cmakeFlags = [
++    "-DUSE_SHARED=ON"
++    "-DUSE_NATIVE=OFF"
++  ];
++
++  buildInputs = [
++    boost
++    bzip2
++    robin-map
++    xxhash
++    zlib
++  ]
++  ++ lib.optional stdenv.cc.isClang llvmPackages.openmp;
+ 
+-    install -m755 -D VeryFastTree $out/bin/VeryFastTree
++  strictDeps = true;
++  enableParallelBuilding = true;
+ 
+-    runHook postInstall
++  # the upstream install rule covers the binary only
++  postInstall = ''
++    installManPage "$cmakeDir/man/VeryFastTree.1"
+   '';
+ 
++  passthru = {
++    updateScript = nix-update-script { };
++
++    tests =
++      let
++        alignment = builtins.toFile "veryfasttree-test.fa" ''
++          >seq1
++          ATGAAACGTTTCGGGCACTTAAGTCCGGTTACGAATCGGATCAGCTTAGGCCTTTACGGATCAAGTC
++          >seq2
++          ATGAAACGTTTCGGGCACTTAAGTCCGGTTACGAATCGGATCAGCTTAGGCCTTTACGGATCAAGTT
++          >seq3
++          ATGAAACGCTTCGGGCACTTAAGTCCGGTTACGAATCGGATCAGCTTAGGCCTTTACGGATCAAGTA
++          >seq4
++          ATGAAACGTTTCGGGCACTTAAGTCCGGTTACGAATCGGATCAGCTTAGGCCTTTACGGATGAAGTG
++          >seq5
++          ATGAAACGTTTCGGGCACTTAAGTCCGGTTACGAATCGGATCAGCTTAGGCCTTTACGGATCAAGAC
++          >seq6
++          ATGAAACGTTTCGGGCACTTAAGTCCGGTTACGAATCGGATCAGCTTAGGCCTTTTCGGATCAAGAT
++        '';
++      in
++      {
++        newick = runCommand "veryfasttree-test-newick" { } ''
++          ${finalAttrs.finalPackage}/bin/VeryFastTree ${alignment} > $out
++          grep -q ";" $out
++        '';
++      };
++  };
++
+   meta = {
+     description = "Speeding up the estimation of phylogenetic trees for large alignments through parallelization and vectorization strategies";
+     mainProgram = "VeryFastTree";
+     homepage = "https://github.com/citiususc/veryfasttree";
++    changelog = "https://github.com/citiususc/veryfasttree/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.gpl3Plus;
+-    maintainers = [ ];
+-    platforms = lib.platforms.all;
+-    # last successful hydra build on darwin was in 2024
+-    broken = stdenv.hostPlatform.isDarwin;
++    maintainers = [ lib.maintainers.mimame ];
++    platforms = lib.platforms.unix;
+   };
+ })
