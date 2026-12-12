@@ -1,84 +1,87 @@
-From: "rawquartz" <rawquartz@icloud.com>
+From: "IanHollow" <IanHollow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libvmaf: 3.0.0 -> 3.2.1
-Date: Thu, 19 Nov 2026 23:47:09 +0000
-Message-ID: <590669.patch.eeec3a89f542@nixpkgs.nixlore.dev>
-In-Reply-To: <590669@nixpkgs.nixlore.dev>
-References: <590669@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] rea: 7.1.0, source-built helpers, and a skills output
+Date: Sat, 12 Dec 2026 20:05:19 +0000
+Message-ID: <601512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590669/commits/eeec3a89f5420d1c7c25c806144584d0d06df8ab
-X-GitHub-Login: rawquartz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601512
+X-GitHub-Login: IanHollow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261119234709.oAiKG9fsf31vcofUtzBdAG9_P-CX7G_wWnhCegRh8xM@z>
+Message-ID: <20261212200519.R_dOaf8VdYyfdZv12G6UxpDlvdVbUe8qxxn9jDAWmqw@z>
 
-Changelogs:
-- https://github.com/Netflix/vmaf/releases/tag/v3.1.0
-- https://github.com/Netflix/vmaf/releases/tag/v3.2.0
-- https://github.com/Netflix/vmaf/releases/tag/v3.2.1
+## Summary
 
-Fix `xxd.nix` to accept both `xxd --include` and `xxd -i`, since
-upstream changed their invocation from `xxd --include` to `xxd -i`.
+- [REA 7.1.0](https://github.com/morluto/rea/releases/tag/rea-agents-7.1.0)
+- [Darwin helper support](https://github.com/morluto/rea/pull/19319)
+- [Related Nixpkgs proposal](https://github.com/NixOS/nixpkgs/pull/574658)
 
-Patch `meson.build` project version (now `3.2.1`), since upstream didn't
-bump it when tagging `v3.2.1`. Replacing the old FreeBSD
-`_XOPEN_SOURCE=600` substitution (was removed upstream).
+| | Before | After |
+| --- | --- | --- |
+| Node | `nodejs` + engine substitutions | `nodejs_24` |
+| PTY | `@lydell/node-pty-*` prebuilds | Lydell `v1.1.0` + `node-gyp` |
+| macOS Swift helpers | Runtime `xcrun swiftc` | `bridge/process/rea-process-token-reader` + `bridge/native/rea-native-ui` |
+| Outputs | `out` | `out`, `skills` |
+| Linux process inventory | System `ps` / caller PATH | System `ps` / Nix store `procps` in the shared resolver |
+| Frida | npm package without a native binding | omitted |
+```text
+ pkgs/by-name/re/rea/darwin-helpers.nix            |  41 ++++++++
+ pkgs/by-name/re/rea/node-pty.nix                  |  68 +++++++++++++
+ pkgs/by-name/re/rea/package.nix                   | 114 ++++++++++++++++++----
+ pkgs/by-name/re/rea/prebuilt-darwin-helpers.patch |  77 +++++++++++++++
+ pkgs/by-name/re/rea/smoke-test.mjs                |  92 +++++++++++++++++
+ pkgs/by-name/re/rea/smoke-test.nix                |  13 +++
+ 6 files changed, 388 insertions(+), 17 deletions(-)
+```
+## Evidence
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
+| Environment | Result |
+| --- | --- |
+| x86_64-linux | REA 7.1.0 sandbox build and `rea.tests.smoke` passed, including direct Node PTY capture with empty PATH |
+| aarch64-linux | Evaluation passed |
+| aarch64-darwin | Evaluation passed |
+| x86_64-freebsd | Evaluation passed |
+| `rea.skills` | 0 store references |
+```sh
+nix-build --no-out-link -A rea -A rea.tests.smoke
+```
+**Assisted-by** · Codex (`gpt-6.2-sol`) · code, tests, draft preparation
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/li/libvmaf/package.nix | 11 ++++++-----
- pkgs/by-name/li/libvmaf/xxd.nix     |  6 +++---
- 2 files changed, 9 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/by-name/li/libvmaf/package.nix b/pkgs/by-name/li/libvmaf/package.nix
-index 622cb415a2bf7..8adff0b607acf 100644
---- a/pkgs/by-name/li/libvmaf/package.nix
-+++ b/pkgs/by-name/li/libvmaf/package.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libvmaf";
--  version = "3.0.0";
-+  version = "3.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "netflix";
-     repo = "vmaf";
--    rev = "v${finalAttrs.version}";
--    sha256 = "sha256-6mwU2so1YM2pyWkJbDHVl443GgWtQazbBv3gTMBq5NA=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-kypmbtIOHCu9Hd09TugPbbOA9O4LkBqzqRK9el1ncwo=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/libvmaf";
-@@ -33,8 +33,9 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   strictDeps = true;
- 
--  postPatch = lib.optionalString stdenv.hostPlatform.isFreeBSD ''
--    substituteInPlace meson.build --replace-fail '_XOPEN_SOURCE=600' '_XOPEN_SOURCE=700'
-+  # Upstream didn't bump project version (v3.2.1 tag)
-+  postPatch = ''
-+    substituteInPlace meson.build --replace-fail "version : '3.2.0'" "version : '3.2.1'"
-   '';
- 
-   env = lib.optionalAttrs stdenv.hostPlatform.isFreeBSD {
-diff --git a/pkgs/by-name/li/libvmaf/xxd.nix b/pkgs/by-name/li/libvmaf/xxd.nix
-index d33517f3a0424..ff6310c5d87ce 100644
---- a/pkgs/by-name/li/libvmaf/xxd.nix
-+++ b/pkgs/by-name/li/libvmaf/xxd.nix
-@@ -1,10 +1,10 @@
--# Minimal `xxd --include` replacement for embedding binary files as C arrays.
-+# Minimal `xxd -i` (`xxd --include`) replacement for embedding binary files as C arrays.
- # Used instead of tinyxxd to avoid ~22k rebuilds via libaom -> ffmpeg -> everything.
- { writeShellScriptBin }:
- 
- writeShellScriptBin "xxd" ''
--  if [ "$1" != "--include" ]; then
--    echo "xxd: only --include mode is supported" >&2
-+  if [ "$1" != "-i" ] && [ "$1" != "--include" ]; then
-+    echo "xxd: only -i/--include mode is supported" >&2
-     exit 1
-   fi
-   input="$2"
+GitHub: https://github.com/NixOS/nixpkgs/pull/601512
+base-commit: 7b78400c6db81c8e44cfb34c37d61bca9797406d
