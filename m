@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: remove unused patches and other files
+Subject: Re: [PATCH 0/5] ammonite, avfs, httrack, nikto, xbase: enable strictDeps and structuredAttrs
 Date: Sat, 12 Dec 2026 19:40:07 +0000
-Message-ID: <600599.merged.1797104407@nixpkgs.nixlore.dev>
-In-Reply-To: <600599@nixpkgs.nixlore.dev>
-References: <600599@nixpkgs.nixlore.dev>
+Message-ID: <601270.c7658519685@nixpkgs.nixlore.dev>
+In-Reply-To: <601270@nixpkgs.nixlore.dev>
+References: <601270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600599
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601270#issuecomment-7658519685
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 560a17fc53506853ba4e2992245576e77e4cb0d8.
+Thanks for testing.  Applied the first three: nikto's attributes now sit at the top, xbase patches `xbase64-config` in `postInstall` like avfs (output unchanged), and the avfs comment names `davpass` and `ftppass`.  Added a summary to the description.
