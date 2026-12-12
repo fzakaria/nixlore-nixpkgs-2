@@ -1,23 +1,15 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] watchyourlan: remove
-Date: Sat, 12 Dec 2026 22:32:21 +0000
-Message-ID: <592995.r6315945253@nixpkgs.nixlore.dev>
-In-Reply-To: <592995@nixpkgs.nixlore.dev>
-References: <592995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] python3Packages.spsdk-pyocd: fix runtime dependency check
+Date: Sat, 12 Dec 2026 22:32:47 +0000
+Message-ID: <601364.merged.1797114767@nixpkgs.nixlore.dev>
+In-Reply-To: <601364@nixpkgs.nixlore.dev>
+References: <601364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592995#pullrequestreview-6315945253
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601364
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Drop authored by the relevant maintainer. Seems fine to me.
-
-Could you also please open a PR to add a `meta.knownVulnerabilities` and target the release-26.11 branch with that one?
-
-Thanks :)
-
-Reviewed-by: herbetom <herbetom@users.noreply.github.com>
+Merged into release-26.11 as 56f16c91782f69f91a246712c125d6347ce10081.
