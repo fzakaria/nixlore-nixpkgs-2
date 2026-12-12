@@ -1,42 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] temporal-ui-server: 2.58.1 -> 2.60.1
-Date: Sat, 12 Dec 2026 20:51:51 +0000
-Message-ID: <601535.patch.7b7c0ab9160d@nixpkgs.nixlore.dev>
-In-Reply-To: <601535@nixpkgs.nixlore.dev>
-References: <601535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gopher64-netplay-server: drop
+Date: Sat, 12 Dec 2026 20:55:47 +0000
+Message-ID: <600597.rc4900586339@nixpkgs.nixlore.dev>
+In-Reply-To: <600597.rc4890239865@nixpkgs.nixlore.dev>
+References: <600597@nixpkgs.nixlore.dev> <600597.rc4890239865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601535/commits/7b7c0ab9160d6ff4e0d2f1d8f2d8ed7f5cbf53e5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600597#discussion_r4900586339
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/temporal-ui-server/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -2591,7 +2592,7 @@ mapAliases {
+>    silver-searcher = throw "'silver-searcher' has been removed as it has seen no development since 2020 and is stuck on the obsolete pcre library. Consider using 'silver-searcher-ng', which is a fork with support for PCRE2.";
+>    silverbullet-cli = lib.warnOnInstantiate "'silverbullet-cli' has been merged with 'silverbullet'. This package is now redundant." silverbullet; # Added 2026-10-28
+>    simple64 = throw "'simple64' has been removed as it is archived and unmaintained upstream. Consider using 'gopher64' or 'rmg' instead."; # Added 2026-10-31
+> -  simple64-netplay-server = gopher64-netplay-server; # Added 2026-08-01
+> +  simple64-netplay-server = throw "'simple64-netplay-server' has been renamed to/replaced by 'gopher64-netplay-server'"; # Converted to throw 2026-12-10
 
-diff --git a/pkgs/by-name/te/temporal-ui-server/package.nix b/pkgs/by-name/te/temporal-ui-server/package.nix
-index 14a4bb9d4e229..e87d733609357 100644
---- a/pkgs/by-name/te/temporal-ui-server/package.nix
-+++ b/pkgs/by-name/te/temporal-ui-server/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "temporal-ui-server";
--  version = "2.58.1";
-+  version = "2.60.1";
- 
-   src = fetchFromGitHub {
-     owner = "temporalio";
-     repo = "ui-server";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-yK81GQA5ay6FKtMTmKxksEvF6y0Hpe8xzW+Cura1hlI=";
-+    hash = "sha256-yRDjNrem1TlJ+/A4HJXLQMU2jUal+czVoK9zGp/7jhA=";
-   };
- 
--  vendorHash = "sha256-h9hxEaINz5sEVpdYEKpTrgOfPFn+h87FpvBh76Y8R+I=";
-+  vendorHash = "sha256-hyhJCWyy9bUBGnyFR3cnxTkgtNSNn+Gde9S+ckmyvSk=";
- 
-   postInstall = ''
-     mv $out/bin/server $out/bin/temporal-ui-server
+That works and is clearer, thanks. Done!
