@@ -1,18 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cockpit: certificates inside /etc/cockpit/ws-certs.d are deleted by systemd-tmpfiles
-Date: Sat, 12 Dec 2026 22:06:10 +0000
-Message-ID: <601385.c7660821844@nixpkgs.nixlore.dev>
-In-Reply-To: <601385@nixpkgs.nixlore.dev>
-References: <601385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nanopb: add tests for running nanopb_generator.py directly
+Date: Sat, 12 Dec 2026 22:06:23 +0000
+Message-ID: <601544.merged.1797113183@nixpkgs.nixlore.dev>
+In-Reply-To: <601544@nixpkgs.nixlore.dev>
+References: <601544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/601385#issuecomment-7660821844
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601544
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212220610.V6ysREp3o-iKdFAuA0fJhdDE87rR69jCdWQdgEmPP44@z>
 
-I actually don't know. I probably didn't note that because the cockpit cert is self-signed anyway.
-
-Can you add a test case in the NixOS test and push the fix?
+Merged into master as cdd51452ce42efac5a4f2e03d940ed9a9ffd0483.
