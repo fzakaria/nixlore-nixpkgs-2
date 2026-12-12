@@ -1,49 +1,103 @@
-From: "dmfrpro" <dmfrpro@users.noreply.github.com>
+From: "Dmitry Alekhine" <dmfr2021y@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qaic: init at 01.00.51
-Date: Sat, 12 Dec 2026 21:23:19 +0000
-Message-ID: <601539@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qaic: init at 01.00.51
+Date: Sat, 12 Dec 2026 21:23:20 +0000
+Message-ID: <601539.patch.45335534f6a9@nixpkgs.nixlore.dev>
+In-Reply-To: <601539@nixpkgs.nixlore.dev>
+References: <601539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601539/commits/45335534f6a9aa858f5def5b3e80d0be3a0d7167
 X-GitHub-Login: dmfrpro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601539
-base-commit: 1070813e9c51d0d156d6eb28845db224bfd1b1bc
+ pkgs/by-name/qa/qaic/package.nix | 78 ++++++++++++++++++++++++++++++++
+ 1 file changed, 78 insertions(+)
+ create mode 100644 pkgs/by-name/qa/qaic/package.nix
+
+diff --git a/pkgs/by-name/qa/qaic/package.nix b/pkgs/by-name/qa/qaic/package.nix
+new file mode 100644
+index 000000000000..b4ab72a4c538
+--- /dev/null
++++ b/pkgs/by-name/qa/qaic/package.nix
+@@ -0,0 +1,78 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  haskell,
++  writeText,
++}:
++
++let
++  haskellPackages = haskell.packages.ghc9103;
++  src = fetchFromGitHub {
++    owner = "qualcomm";
++    repo = "QAIC";
++    rev = "a66a0019fb488abae955bbc9b3a9de3dc15962d0";
++    hash = "sha256-L8XWR4mZaokiIFrpEXILvlFLjSYlZNszHjJBjYNbyw8=";
++  };
++in
++haskellPackages.mkDerivation {
++  pname = "qaic";
++  version = "01.00.51";
++
++  inherit src;
++
++  sourceRoot = "${src.name}/src";
++
++  isLibrary = false;
++  isExecutable = true;
++  doHaddock = false;
++
++  executableHaskellDepends = with haskellPackages; [
++    array
++    base
++    binary
++    bytestring
++    containers
++    directory
++    filepath
++    mtl
++    parsec
++    pretty
++    process
++    syb
++    text
++    transformers
++  ];
++
++  preBuild = ''
++    cat ${writeText "qaic-version-info.hs" ''
++      gitcommit :: String
++      gitcommit = "${src.rev}"
++      ghcVersion :: String
++      ghcVersion = "${haskellPackages.ghc.version}"
++      cabalVersion :: String
++      cabalVersion = "cabal-install not used"
++      platform :: String
++      platform = "${stdenv.buildPlatform.system}"
++    ''} >> Compiler/Version.hs
++
++    ghc -dynamic -O2 -outputdir build/file2hs -o file2hs-tool file2hs/file2hs.hs
++    for name in Stub Skel CStub Env Allocator Wstring Slim; do
++      ./file2hs-tool "Language.SO.$name" source \
++        < "Language/SO/$name.c" > "Language/SO/$name.hs"
++    done
++  '';
++
++  postInstall = ''
++    install -Dm644 ../LICENSE.txt $out/share/licenses/qaic/LICENSE.txt
++    mkdir -p $out/share/qaic
++    cp -r ../inc $out/share/qaic/idl
++  '';
++
++  description = "Qualcomm IDL compiler for FastRPC stubs and DSP skeletons";
++  homepage = "https://github.com/qualcomm/QAIC";
++  license = lib.licenses.bsd3Clear;
++  mainProgram = "qaic";
++  maintainers = with lib.maintainers; [ dmfrpro ];
++  platforms = lib.platforms.linux;
++}
