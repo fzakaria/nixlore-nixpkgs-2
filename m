@@ -1,227 +1,65 @@
 From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ps3-disc-dumper: modernize
-Date: Sat, 12 Dec 2026 19:58:24 +0000
-Message-ID: <601509.patch.43559700c428@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] ps3-disc-dumper: add desktop item
+Date: Sat, 12 Dec 2026 19:58:25 +0000
+Message-ID: <601509.patch.51e0b377d5ae@nixpkgs.nixlore.dev>
 In-Reply-To: <601509@nixpkgs.nixlore.dev>
 References: <601509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601509/commits/43559700c428a3909e0789b3528e59d98f16defe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601509/commits/51e0b377d5ae0a21d2fbe2b61d8475f8c4d3f449
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ps/ps3-disc-dumper/deps.json   | 85 +++++++++++++++++++++
- pkgs/by-name/ps/ps3-disc-dumper/package.nix | 41 ++++++----
- 2 files changed, 112 insertions(+), 14 deletions(-)
+ pkgs/by-name/ps/ps3-disc-dumper/package.nix | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
-diff --git a/pkgs/by-name/ps/ps3-disc-dumper/deps.json b/pkgs/by-name/ps/ps3-disc-dumper/deps.json
-index 20e6ad06bb59..270b82651fb0 100644
---- a/pkgs/by-name/ps/ps3-disc-dumper/deps.json
-+++ b/pkgs/by-name/ps/ps3-disc-dumper/deps.json
-@@ -94,6 +94,11 @@
-     "version": "8.4.2",
-     "hash": "sha256-jLS1vo6V+fHsJs80HYT77oJE6IEC68fIgkLpYODjWAU="
-   },
-+  {
-+    "pname": "coverlet.collector",
-+    "version": "10.1.1",
-+    "hash": "sha256-F0O0zDHnAzm6egECpM/PG2MPuVIaVdpgOTUZVyRh1cI="
-+  },
-   {
-     "pname": "FluentAvaloniaUI",
-     "version": "3.1.0",
-@@ -164,11 +169,76 @@
-     "version": "0.11.7",
-     "hash": "sha256-W5x47+GfRnDDJOnfEgG2743ONPMHhvfXdleFZba0auQ="
-   },
-+  {
-+    "pname": "Microsoft.ApplicationInsights",
-+    "version": "2.23.0",
-+    "hash": "sha256-5sf3bg7CZZjHseK+F3foOchEhmVeioePxMZVvS6Rjb0="
-+  },
-   {
-     "pname": "Microsoft.AspNet.WebApi.Client",
-     "version": "6.0.0",
-     "hash": "sha256-lNL5C4W7/p8homWooO/3ZKDZQ2M0FUTDixJwqWBPVbo="
-   },
-+  {
-+    "pname": "Microsoft.CodeCoverage",
-+    "version": "18.12.0",
-+    "hash": "sha256-hxJgGyot2CRVmTcJfuLGyRWRK3Yx5GhzeTs01nxJC0E="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.DependencyModel",
-+    "version": "8.0.2",
-+    "hash": "sha256-PyuO/MyCR9JtYqpA1l/nXGh+WLKCq34QuAXN9qNza9Q="
-+  },
-+  {
-+    "pname": "Microsoft.NET.Test.Sdk",
-+    "version": "18.12.0",
-+    "hash": "sha256-+/p7jwNpB8kPe+YqYR0RCh7sI9gcG+n+sVXpQBj2Rc0="
-+  },
-+  {
-+    "pname": "Microsoft.Testing.Extensions.Telemetry",
-+    "version": "2.5.3",
-+    "hash": "sha256-PMQT8dhmfWkVem/2SwEKVb0gjoJ9ygkKxC0ad8BcwAQ="
-+  },
-+  {
-+    "pname": "Microsoft.Testing.Extensions.TrxReport.Abstractions",
-+    "version": "2.5.3",
-+    "hash": "sha256-3CFwlo6L+s7S7SPmrX+9Xr2Igq+vaYo5xVSPztNLkoo="
-+  },
-+  {
-+    "pname": "Microsoft.Testing.Extensions.VSTestBridge",
-+    "version": "2.5.3",
-+    "hash": "sha256-6DwABBUdUu+BRdy9aScG8w+JPTmP1d1gjQgWgM7jfYw="
-+  },
-+  {
-+    "pname": "Microsoft.Testing.Platform",
-+    "version": "2.5.3",
-+    "hash": "sha256-vvPP/WbbB0szNkju8xrbigVr9/IvlaG5JOdkJBMf2kI="
-+  },
-+  {
-+    "pname": "Microsoft.Testing.Platform.MSBuild",
-+    "version": "2.5.3",
-+    "hash": "sha256-clELU2sqBqavkYXMp6+gMHfAuOFmXprdcJwL8bYwOck="
-+  },
-+  {
-+    "pname": "Microsoft.TestPlatform.AdapterUtilities",
-+    "version": "18.12.0",
-+    "hash": "sha256-tw0IPVaYSZfP6o76Tx4BIo+AksGpil4+ftgTnkvl5wA="
-+  },
-+  {
-+    "pname": "Microsoft.TestPlatform.ObjectModel",
-+    "version": "18.10.2",
-+    "hash": "sha256-8Q/X5Qs8O64Tiy10JWtmiVMUjKI/pj3NW3Tl3DQF4ZY="
-+  },
-+  {
-+    "pname": "Microsoft.TestPlatform.ObjectModel",
-+    "version": "18.12.0",
-+    "hash": "sha256-g59ntYgZlrIjzepT2cFoaUomPOPZw1SnxP8Lb6ovK0A="
-+  },
-+  {
-+    "pname": "Microsoft.TestPlatform.TestHost",
-+    "version": "18.12.0",
-+    "hash": "sha256-aeHpahHkSJx5ccno2u6jGdo07qNLfqaB3+OEFTP9bpg="
-+  },
-   {
-     "pname": "Newtonsoft.Json",
-     "version": "12.0.1",
-@@ -184,6 +254,21 @@
-     "version": "1.0.2",
-     "hash": "sha256-ZUj6YFSMZp5CZtXiamw49eZmbp1iYBuNsIKNnjxcRzA="
-   },
-+  {
-+    "pname": "NUnit",
-+    "version": "5.0.0",
-+    "hash": "sha256-POJYqkUBYtVVWfYDNVJSOPA65AtndfYFwoW6g0/CjsM="
-+  },
-+  {
-+    "pname": "NUnit.Analyzers",
-+    "version": "4.15.0",
-+    "hash": "sha256-OAadYZQErUw9VKw9gPnR2kSBzhtTPr+jx7Y+T0NmrKo="
-+  },
-+  {
-+    "pname": "NUnit3TestAdapter",
-+    "version": "6.4.0",
-+    "hash": "sha256-c9qzlOQpgLKHzDs6tz652pGUnJB46YS3Nf1VRaqhJTY="
-+  },
-   {
-     "pname": "NWayland",
-     "version": "0.11.0",
 diff --git a/pkgs/by-name/ps/ps3-disc-dumper/package.nix b/pkgs/by-name/ps/ps3-disc-dumper/package.nix
-index 45a3b7048b44..63c0474ccbc5 100644
+index 63c0474ccbc5..984a4ee2232d 100644
 --- a/pkgs/by-name/ps/ps3-disc-dumper/package.nix
 +++ b/pkgs/by-name/ps/ps3-disc-dumper/package.nix
-@@ -1,36 +1,48 @@
- {
+@@ -2,12 +2,14 @@
    lib,
--  buildDotnetModule,
    fetchFromGitHub,
-+  buildDotnetModule,
+   buildDotnetModule,
++  copyDesktopItems,
    dbus,
    dotnetCorePackages,
-+  libGL,
+   libGL,
    libdrm,
    libgbm,
--  libGL,
    libxkbcommon,
++  makeDesktopItem,
    nix-update-script,
--  openssl,
    wayland,
--  zlib,
  }:
- 
--buildDotnetModule rec {
-+buildDotnetModule (finalAttrs: {
-   pname = "ps3-disc-dumper";
-   version = "4.6.0";
- 
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-   src = fetchFromGitHub {
-     owner = "13xforever";
-     repo = "ps3-disc-dumper";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
+@@ -26,10 +28,27 @@ buildDotnetModule (finalAttrs: {
      hash = "sha256-GAqZNecXgvW7N5sdS/PNH7R0qa4ufJUOplu79HLXIpg=";
    };
  
--  dotnet-sdk = dotnetCorePackages.sdk_11_0;
--  dotnet-runtime = dotnetCorePackages.sdk_11_0;
--  dotnetRestoreFlags = [ "-p:Configuration=${buildType}" ];
-+  doCheck = true;
++  nativeBuildInputs = [ copyDesktopItems ];
++
+   doCheck = true;
+ 
++  postInstall = ''
++    install -Dm644 UI.Avalonia/Assets/icon.svg $out/share/icons/hicolor/scalable/apps/ps3-disc-dumper.svg
++  '';
 +
    buildType = "Linux";
--  projectFile = "UI.Avalonia/UI.Avalonia.csproj";
-+
-+  # needs network
-+  disabledTests = [
-+    "Tests.IrdTests.DiscDecryptionKeyTest"
-+    "Tests.IrdTests.FileStructureParseTest"
+ 
++  desktopItems = [
++    (makeDesktopItem {
++      name = "ps3-disc-dumper";
++      categories = [ "Utility" ];
++      comment = finalAttrs.meta.description;
++      desktopName = "PS3 Disc Dumper";
++      exec = "ps3-disc-dumper";
++      icon = "ps3-disc-dumper";
++    })
 +  ];
 +
-+  dotnet-runtime = dotnetCorePackages.runtime_11_0;
-+  dotnet-sdk = dotnetCorePackages.sdk_11_0;
-+
-+  dotnetRestoreFlags = [ "-p:Configuration=Linux" ];
-+
-   nugetDeps = ./deps.json;
-+  projectFile = "UI.Avalonia/UI.Avalonia.csproj";
- 
-   # dlopen'd by Avalonia
-   runtimeDeps = [
-@@ -39,11 +51,11 @@ buildDotnetModule rec {
-     libgbm
-     libGL
-     libxkbcommon
--    openssl
-     wayland
--    zlib
-   ];
- 
-+  testProjectFile = "Tests/Tests.csproj";
-+
-   passthru.updateScript = nix-update-script {
-     extraArgs = [
-       "--version-regex"
-@@ -54,12 +66,13 @@ buildDotnetModule rec {
-   meta = {
-     description = "Handy utility to make decrypted PS3 disc dumps";
-     homepage = "https://github.com/13xforever/ps3-disc-dumper";
-+    changelog = "https://github.com/13xforever/ps3-disc-dumper/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
--    mainProgram = "ps3-disc-dumper";
-     maintainers = with lib.maintainers; [
-       evanjs
-       gepbird
-     ];
-     platforms = [ "x86_64-linux" ];
-+    mainProgram = "ps3-disc-dumper";
-   };
--}
-+})
+   # needs network
+   disabledTests = [
+     "Tests.IrdTests.DiscDecryptionKeyTest"
