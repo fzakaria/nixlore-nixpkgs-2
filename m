@@ -1,19 +1,19 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] audio-mirroring, cfs-zen-tweaks, wg-friendly-peer-names: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 22:45:32 +0000
-Message-ID: <601569@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] hwinfo, lsyncd, volumeicon: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 22:48:34 +0000
+Message-ID: <601570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601570
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212224532.YeuYOGzxn2UcOR19cpg6wS-oMufXYChlK4eJe46tiE8@z>
+Message-ID: <20261212224834.73OUIWhQ3zWJ-kVf62u7uDu6Tn1Jk3o439nV70fjFLs@z>
 
-Adds bashNonInteractive to buildInputs of cfs-zen-tweaks and wg-friendly-peer-names for the shebangs of installed scripts, because patchShebangs uses only host inputs for installed scripts.  Moves desktop-file-utils of audio-mirroring from buildInputs to nativeBuildInputs, because strictDeps puts only nativeBuildInputs on PATH during the build.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
+Adds bashNonInteractive to buildInputs of hwinfo for the shebang of getsysinfo, because patchShebangs uses only host inputs for installed scripts.  Adds lua5_2_compat (lsyncd, for luac) and glib (volumeicon) to nativeBuildInputs, because strictDeps puts only nativeBuildInputs on PATH during the build.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
 
-Packages: audio-mirroring, cfs-zen-tweaks, wg-friendly-peer-names.
+Packages: hwinfo, lsyncd, volumeicon.
 
 ## Things done
 
@@ -50,5 +50,5 @@ Packages: audio-mirroring, cfs-zen-tweaks, wg-friendly-peer-names.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601569
-base-commit: beff6a6e342a1fede644de95ba2c2bd4aed5d3ab
+GitHub: https://github.com/NixOS/nixpkgs/pull/601570
+base-commit: a17f07738077750ad5f755481bf804072b56260b
