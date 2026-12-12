@@ -1,40 +1,48 @@
-From: "Skye Soss" <skye@soss.website>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnomeExtensions: stop pinning metadata.json
-Date: Sat, 12 Dec 2026 21:02:39 +0000
-Message-ID: <601536.patch.0c95eb607479@nixpkgs.nixlore.dev>
-In-Reply-To: <601536@nixpkgs.nixlore.dev>
-References: <601536@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] betteralign: 0.16.1 -> 0.16.2
+Date: Sat, 12 Dec 2026 21:08:23 +0000
+Message-ID: <601537.patch.6bf8c78b4c95@nixpkgs.nixlore.dev>
+In-Reply-To: <601537@nixpkgs.nixlore.dev>
+References: <601537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601536/commits/0c95eb60747968ff1b9da1429d081ea2e6485e3c
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601537/commits/6bf8c78b4c95e5ac9b47d7c67e3c85b5a3849868
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212210239._p0t-wUuTv-MxM2iFdOzLitO2F7Y4byNYx7uT9NXwRI@z>
+Message-ID: <20261212210823.kMH3wxTzf_eQRaYxxFD8G99DVjOPpXmBKtjISNQY7cs@z>
 
-extensions.json used to pin each extension version's metadata.json
-because extensions.gnome.org would rewrite the contents of the
-metadata.json file over time. That has since been fixed [1], so now we
-don't need to worry about an extension's hash changing between updates.
-
-Remove the pinning of metadata.json contents in extensions.json.
-
-[1]: https://gitlab.gnome.org/Infrastructure/extensions-web/-/issues/137
-
-Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- .../gnome/extensions/buildGnomeExtension.nix  |   10 -
- pkgs/desktops/gnome/extensions/default.nix    |    2 +-
- .../desktops/gnome/extensions/extensions.json | 6740 ++++++++---------
- .../gnome/extensions/update-extensions.py     |   35 +-
- 4 files changed, 3379 insertions(+), 3408 deletions(-)
+ pkgs/by-name/be/betteralign/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-[nixlore: this patch is 4178072 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/desktops/gnome/extensions/buildGnomeExtension.nix b/pkgs/desktops/gnome/extensions/buildGnomeExtension.nix
-diff --git a/pkgs/desktops/gnome/extensions/default.nix b/pkgs/desktops/gnome/extensions/default.nix
-diff --git a/pkgs/desktops/gnome/extensions/extensions.json b/pkgs/desktops/gnome/extensions/extensions.json
-diff --git a/pkgs/desktops/gnome/extensions/update-extensions.py b/pkgs/desktops/gnome/extensions/update-extensions.py
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/0c95eb60747968ff1b9da1429d081ea2e6485e3c.patch
+diff --git a/pkgs/by-name/be/betteralign/package.nix b/pkgs/by-name/be/betteralign/package.nix
+index 6ef6d3df1f85..a6308de7a94c 100644
+--- a/pkgs/by-name/be/betteralign/package.nix
++++ b/pkgs/by-name/be/betteralign/package.nix
+@@ -8,13 +8,13 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "betteralign";
+-  version = "0.16.1";
++  version = "0.16.2";
+ 
+   src = fetchFromGitHub {
+     owner = "dkorunic";
+     repo = "betteralign";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-DHF9tr7DalJDmwv3ews7diHjqWUrbb2yl6A+PUgE8+U=";
++    hash = "sha256-hVQUzq9A/Th6BiW5PGHWNyTvO4RC5TKf6TeojsuTNDY=";
+ 
+     # Trick for getting accurate commit, source date and timestamp for ldflags
+     # Required by upstream https://github.com/dkorunic/betteralign/blob/346baa9c9dd024bfe55302c9d7d0ca46b2734c1c/.goreleaser.yml
+@@ -28,7 +28,7 @@ buildGoModule (finalAttrs: {
+     '';
+   };
+ 
+-  vendorHash = "sha256-QRBPtgTIVVm3DuU8GfBmvur9o4srO3sLGATim4uHY1o=";
++  vendorHash = "sha256-oD/vjHnloVGV4I9G/6fADGAkxLehp8JRXsGUfwdRCVY=";
+ 
+   env.CGO_ENABLED = 0;
+ 
