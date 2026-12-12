@@ -1,61 +1,24 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] lc3tools: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 20:05:59 +0000
-Message-ID: <601513.patch.ca7032aa920d@nixpkgs.nixlore.dev>
-In-Reply-To: <601513@nixpkgs.nixlore.dev>
-References: <601513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.orjson: turn into wrapper around meteorjson
+Date: Sat, 12 Dec 2026 20:06:05 +0000
+Message-ID: <600461.c7658926158@nixpkgs.nixlore.dev>
+In-Reply-To: <600461@nixpkgs.nixlore.dev>
+References: <600461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601513/commits/ca7032aa920d978b514f46bfa8bbc88980e34e16
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600461#issuecomment-7658926158
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lc/lc3tools/package.nix | 21 ++++++++++++++++++---
- 1 file changed, 18 insertions(+), 3 deletions(-)
+Backport failed for `staging-26.05`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/by-name/lc/lc3tools/package.nix b/pkgs/by-name/lc/lc3tools/package.nix
-index 461a85ea2aea..1d1f40a9c885 100644
---- a/pkgs/by-name/lc/lc3tools/package.nix
-+++ b/pkgs/by-name/lc/lc3tools/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchurl,
-+  bashNonInteractive,
-   unzip,
-   flex,
-   tk,
-@@ -33,13 +34,27 @@ stdenv.mkDerivation {
-     ./0004-configure-use-cc.patch
-   ];
- 
--  nativeBuildInputs = [ unzip ];
--  buildInputs = [
-+  postPatch = ''
-+    # Host wish for lc3sim-tk, which configure would look up in PATH
-+    substituteInPlace configure \
-+      --replace-fail ":wish:" ":" \
-+      --replace-fail '$wish' '${lib.getExe' tk "wish"}'
-+  '';
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  nativeBuildInputs = [
-     flex
-+    unzip
-+  ];
-+  buildInputs = [
-     tk
-     ncurses
-     readline
--  ];
-+  ]
-+  # Shebang of lc3sim-tk
-+  ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive;
- 
-   env = {
-     # lumetta published this a while ago but handrolled his configure
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin staging-26.05
+git worktree add -d .worktree/backport-600461-to-staging-26.05 origin/staging-26.05
+cd .worktree/backport-600461-to-staging-26.05
+git switch --create backport-600461-to-staging-26.05
+git cherry-pick -x e62237027905b00a410d1360c91aac5bb3a97ba3
+```
