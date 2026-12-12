@@ -1,19 +1,19 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] edgetx, jstest-gtk, s-tar: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 23:00:43 +0000
-Message-ID: <601578@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] bfscripts, frr, uudeview, zfsnap: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 23:03:46 +0000
+Message-ID: <601580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601580
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212230043.uTU6LMvYQ4LphykzRsAUvA0-xzQzOh_TLEU-dD-AZbI@z>
+Message-ID: <20261212230346.0N-siuFglfdYmoU7_sUW61zQFFXTGoibyYn7-dBoSC0@z>
 
-Adds bashNonInteractive to buildInputs of jstest-gtk and s-tar for the shebangs of installed scripts, because patchShebangs uses only host inputs for installed scripts.  edgetx only gains strictDeps because it already sets structuredAttrs.  Built on x86_64-linux and aarch64-linux.  Related: #205690.
+Adds bashNonInteractive to buildInputs of all four packages for the shebangs of installed scripts, because patchShebangs uses only host inputs for installed scripts.  Also adds libxcrypt to buildInputs of frr, so that configure does not fall back to DES_crypt from OpenSSL, and passes `--with-libs=${tk}/lib` to uudeview, because strictDeps puts only nativeBuildInputs on PATH during the build and tkConfig.sh is otherwise only found next to wish in PATH.  Built on x86_64-linux and aarch64-linux.  Related: #205690.
 
-Packages: edgetx, jstest-gtk, s-tar.
+Packages: bfscripts, frr, uudeview, zfsnap.
 
 ## Things done
 
@@ -50,5 +50,5 @@ Packages: edgetx, jstest-gtk, s-tar.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601578
+GitHub: https://github.com/NixOS/nixpkgs/pull/601580
 base-commit: e49ccdfbe1c63fab15f068519b8f04d3c81abe1d
