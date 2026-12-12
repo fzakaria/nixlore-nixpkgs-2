@@ -1,19 +1,19 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] eaglemode, ejabberd, iio-oscilloscope, pipeline: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 22:36:24 +0000
-Message-ID: <601561@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] design, ibus-engines.libpinyin, jami, moserial: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 22:39:27 +0000
+Message-ID: <601564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601561
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601564
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212223624.ZFZECdVbrvX_K36xsSWJuqS7V2Tda9DCk2RkttXTYhU@z>
+Message-ID: <20261212223927.agimQZxXkESnK04-7tny9X6eVFCTsQ5HFfgkQw4dChs@z>
 
-Adds bashNonInteractive to buildInputs of eaglemode and iio-oscilloscope for the shebangs of installed scripts, because patchShebangs uses only host inputs for installed scripts.  Adds perl (eaglemode, which runs make.pl) and erlang (ejabberd) to nativeBuildInputs, because strictDeps puts only nativeBuildInputs on PATH during the build; pipeline only gains the two attributes.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
+Adds bashNonInteractive to buildInputs of ibus-engines.libpinyin for the shebang of ibus-setup-libpinyin, because patchShebangs uses only host inputs for installed scripts.  Adds sqlite and the Python environment to nativeBuildInputs of ibus-engines.libpinyin and moves yelp-tools of moserial there from buildInputs, because strictDeps puts only nativeBuildInputs on PATH during the build; design and jami only gain the two attributes.  Built on x86_64-linux and aarch64-linux.  Related: #205690.
 
-Packages: eaglemode, ejabberd, iio-oscilloscope, pipeline.
+Packages: design, ibus-engines.libpinyin, jami, moserial.
 
 ## Things done
 
@@ -22,7 +22,7 @@ Packages: eaglemode, ejabberd, iio-oscilloscope, pipeline.
 - Built on platform:
   - [x] x86_64-linux
   - [x] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
@@ -50,5 +50,5 @@ Packages: eaglemode, ejabberd, iio-oscilloscope, pipeline.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601561
+GitHub: https://github.com/NixOS/nixpkgs/pull/601564
 base-commit: beff6a6e342a1fede644de95ba2c2bd4aed5d3ab
