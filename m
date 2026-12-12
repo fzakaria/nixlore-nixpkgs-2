@@ -1,51 +1,48 @@
-From: "ilkecan" <ilkecan@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] samira: fix build with system sqlite
-Date: Sat, 12 Dec 2026 22:36:26 +0000
-Message-ID: <601562@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] iio-oscilloscope: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 22:36:27 +0000
+Message-ID: <601561.patch.a0018c06fb29@nixpkgs.nixlore.dev>
+In-Reply-To: <601561@nixpkgs.nixlore.dev>
+References: <601561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601562
-X-GitHub-Login: ilkecan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601561/commits/a0018c06fb297c77712d4ede01a8e21f2275c4ac
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`samira` fails to link with `ld.bfd: cannot find -lsqlite3` since 44cddf92c432. The hook now exports `LIBSQLITE3_SYS_USE_PKG_CONFIG=1`, which makes `libsqlite3-sys` link against the system `sqlite`.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601562
-base-commit: beff6a6e342a1fede644de95ba2c2bd4aed5d3ab
+ pkgs/by-name/ii/iio-oscilloscope/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/by-name/ii/iio-oscilloscope/package.nix b/pkgs/by-name/ii/iio-oscilloscope/package.nix
+index 4626dd58bdb2..a600638368b7 100644
+--- a/pkgs/by-name/ii/iio-oscilloscope/package.nix
++++ b/pkgs/by-name/ii/iio-oscilloscope/package.nix
+@@ -16,6 +16,7 @@
+   libxml2,
+   curl,
+   jansson,
++  bashNonInteractive,
+   enable9361 ? true,
+   libad9361,
+   # enable9166 ? true,
+@@ -52,6 +53,9 @@ stdenv.mkDerivation (finalAttrs: {
+       --replace-fail '${"\${CMAKE_SYSTEM_NAME} MATCHES \"Linux\""}' 'TRUE'
+   '';
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   nativeBuildInputs = [
+     cmake
+     pkg-config
+@@ -62,6 +66,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   buildInputs = [
++    bashNonInteractive # Shebang of the osc-wrapper script
+     libiio
+     glib
+     gtk3
