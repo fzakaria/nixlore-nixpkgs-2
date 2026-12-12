@@ -1,45 +1,54 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] cups-brother-mfcl2800dw: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 22:42:30 +0000
-Message-ID: <601565.patch.c93ad2b8518c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] dwarfs: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 22:42:31 +0000
+Message-ID: <601565.patch.6c7d74f808d1@nixpkgs.nixlore.dev>
 In-Reply-To: <601565@nixpkgs.nixlore.dev>
 References: <601565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601565/commits/c93ad2b8518c1dd0c5e0397b34497e9e419d876d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601565/commits/6c7d74f808d14de47a1784c9feaea975b6e2bc74
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cu/cups-brother-mfcl2800dw/package.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ pkgs/by-name/dw/dwarfs/package.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/cu/cups-brother-mfcl2800dw/package.nix b/pkgs/by-name/cu/cups-brother-mfcl2800dw/package.nix
-index 3096053861d7..838bd9f244fb 100644
---- a/pkgs/by-name/cu/cups-brother-mfcl2800dw/package.nix
-+++ b/pkgs/by-name/cu/cups-brother-mfcl2800dw/package.nix
-@@ -12,6 +12,7 @@
-   coreutils,
-   gnugrep,
-   which,
-+  bashNonInteractive,
- }:
- let
-   arches = [
-@@ -38,7 +39,13 @@ stdenv.mkDerivation {
-     makeWrapper
-     autoPatchelfHook
+diff --git a/pkgs/by-name/dw/dwarfs/package.nix b/pkgs/by-name/dw/dwarfs/package.nix
+index 60013265ed37..b34e29002151 100644
+--- a/pkgs/by-name/dw/dwarfs/package.nix
++++ b/pkgs/by-name/dw/dwarfs/package.nix
+@@ -57,11 +57,13 @@ stdenv.mkDerivation (finalAttrs: {
+     "-DWITH_TESTS=ON"
    ];
--  buildInputs = [ perl ];
-+  buildInputs = [
-+    perl
-+    bashNonInteractive # Shebang of setupPrintcap
-+  ];
-+
+ 
 +  strictDeps = true;
 +  __structuredAttrs = true;
++
+   nativeBuildInputs = [
+     bison
+     cmake
+     pkg-config
+-    range-v3 # header-only library
+     ronn
+     (python3.withPackages (ps: [ ps.mistletoe ])) # for man pages
+   ];
+@@ -70,6 +72,7 @@ stdenv.mkDerivation (finalAttrs: {
+     # dwarfs
+     parallel-hashmap
+     nlohmann_json
++    range-v3 # header-only library
+     boost
+     brotli
+     flac # optional; allows automatic audio compression
+@@ -92,7 +95,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
  
-   dontUnpack = true;
- 
+   doCheck = true;
+-  nativeCheckInputs = [
++  checkInputs = [
+     # https://github.com/mhx/dwarfs/issues/188#issuecomment-1907574427
+     # `dwarfs` sets C++20 as the minimum, see
+     #     https://github.com/mhx/dwarfs/blob/2cb5542a5d4274225c5933370adcf00035f6c974/CMakeLists.txt#L129
