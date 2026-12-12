@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "typedrat" <typedrat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kdePackages.oxygen-icons: Including package causes `gtk-update-icon-cache: The generated cache was invalid.` error
-Date: Sat, 12 Dec 2026 20:20:26 +0000
-Message-ID: <594966.c7659143173@nixpkgs.nixlore.dev>
-In-Reply-To: <594966@nixpkgs.nixlore.dev>
-References: <594966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gvisor: 20261116.0 -> 20261123.2 and install the sidecar binaries
+Date: Sat, 12 Dec 2026 20:20:29 +0000
+Message-ID: <601515.r6315198069@nixpkgs.nixlore.dev>
+In-Reply-To: <601515@nixpkgs.nixlore.dev>
+References: <601515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/594966#issuecomment-7659143173
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601515#pullrequestreview-6315198069
+X-GitHub-Login: typedrat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The next nixos-unstable should have the fix.
+Approved.
+
+Reviewed-by: typedrat <typedrat@users.noreply.github.com>
