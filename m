@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] python3Packages.awscrt: link system aws libraries (#596784)
-Date: Sat, 12 Dec 2026 15:19:40 +0000
-Message-ID: <601400.patch.271f056aa4aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] llvmPackages: llvmPackages_21 -> llvmPackages_23 (#562683)
+Date: Sat, 12 Dec 2026 15:19:41 +0000
+Message-ID: <601400.patch.4bf5f94fd807@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/271f056aa4aab0c546d244f7744c12bbf631c69a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/4bf5f94fd8076e61ad8437ae858a0c403836ed5e
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151940.ByAllih7LEVBveu_p48JLcsZli72W57cEPnAk4xkn5U@z>
+Message-ID: <20261212151941.XE31S5BSe8qksV0qYpv-GPw16JUmh_MbVJHe6q8EB9U@z>
 
-[nixlore: commit 271f056aa4aab0c546d244f7744c12bbf631c69a is a merge and has no patch of its own.]
+[nixlore: commit 4bf5f94fd8076e61ad8437ae858a0c403836ed5e is a merge and has no patch of its own.]
