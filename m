@@ -1,96 +1,59 @@
-From: "qubitnano" <146656568+qubitnano@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mongodb-7_0: 7.0.48 -> 7.0.50
-Date: Sat, 12 Dec 2026 20:44:38 +0000
-Message-ID: <601533.patch.bc2d75c76ebf@nixpkgs.nixlore.dev>
-In-Reply-To: <601533@nixpkgs.nixlore.dev>
-References: <601533@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nmrs-gui: init at 2.3.0
+Date: Sat, 12 Dec 2026 13:18:32 +0000
+Message-ID: <601343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601533/commits/bc2d75c76ebf47be759690de94a8cfaa43b6860c
-X-GitHub-Login: qubitnano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601343
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212131832.24co_tuAqbciYBFMINMq_iSy6nb1ykREDY4bVFRHsDU@z>
 
-https://www.mongodb.com/docs/manual/release-notes/7.0-changelog/#7050-changelog
+Description: Wayland friendly Rust frontend for NetworkManager
+Link: https://github.com/freedesktop-rs/nmrs-gui
 
-Fixes: CVE-2026-141604
-Fixes: CVE-2026-141609
-Fixes: CVE-2026-141613
-Fixes: CVE-2026-141615
-Fixes: CVE-2026-141616
-Fixes: CVE-2026-141617
-Fixes: CVE-2026-141618
-Fixes: CVE-2026-141620
-Fixes: CVE-2026-141621
-Fixes: CVE-2026-141622
-Fixes: CVE-2026-141625
-Fixes: CVE-2026-141626
-Fixes: CVE-2026-141628
-Fixes: CVE-2026-141629
-Fixes: CVE-2026-141630
-Fixes: CVE-2026-141631
-Fixes: CVE-2026-141633
-Fixes: CVE-2026-141636
-Fixes: CVE-2026-141637
-Fixes: CVE-2026-141638
-Fixes: CVE-2026-147581
-Fixes: CVE-2026-147582
+CC https://github.com/NixOS/nixpkgs/pull/467311 the previous attempt by @joncorv. It's based on GPUI now, previously it used to be made in GTK
+
+CC @cachebag @dotlambda @tatpow
+
+Assisted-By: OpenCode (SubQ Savant 1.4)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/servers/nosql/mongodb/7.0.nix            |  7 ++----
- .../nosql/mongodb/mongodb-python312.patch     | 22 -------------------
- 2 files changed, 2 insertions(+), 27 deletions(-)
- delete mode 100644 pkgs/servers/nosql/mongodb/mongodb-python312.patch
-
-diff --git a/pkgs/servers/nosql/mongodb/7.0.nix b/pkgs/servers/nosql/mongodb/7.0.nix
-index 62c534b52e4f..3dd9b80c58c3 100644
---- a/pkgs/servers/nosql/mongodb/7.0.nix
-+++ b/pkgs/servers/nosql/mongodb/7.0.nix
-@@ -21,17 +21,14 @@ let
- in
- buildMongoDB {
-   inherit avxSupport;
--  version = "7.0.48";
--  hash = "sha256-2+MDQxXBR+yj89TCH9vX8WXpIWzHye9QhLGsdVXdUbo=";
-+  version = "7.0.50";
-+  hash = "sha256-yM4RU6Ylbh5US0T6YLrx8KOZI7KL74sBN8m9Wtr7low=";
-   patches = [
-     # ModuleNotFoundError: No module named 'mongo_tooling_metrics':
-     # NameError: name 'SConsToolingMetrics' is not defined:
-     # The recommended linker 'lld' is not supported with the current compiler configuration, you can try the 'gold' linker with '--linker=gold'.
-     ./mongodb7-SConstruct.patch
- 
--    # Fix building with python 3.12 since the imp module was removed
--    ./mongodb-python312.patch
--
-     # mongodb-7_0's mozjs uses avx2 instructions
-     # https://github.com/GermanAizek/mongodb-without-avx/issues/16
-   ]
-diff --git a/pkgs/servers/nosql/mongodb/mongodb-python312.patch b/pkgs/servers/nosql/mongodb/mongodb-python312.patch
-deleted file mode 100644
-index c0fa630dddca..000000000000
---- a/pkgs/servers/nosql/mongodb/mongodb-python312.patch
-+++ /dev/null
-@@ -1,22 +0,0 @@
--diff --git a/buildscripts/moduleconfig.py b/buildscripts/moduleconfig.py
--index b4d0bba0490..f59ddd7bc5c 100644
----- a/buildscripts/moduleconfig.py
--+++ b/buildscripts/moduleconfig.py
--@@ -27,7 +27,7 @@ MongoDB SConscript files do.
-- __all__ = ('discover_modules', 'discover_module_directories', 'configure_modules',
--            'register_module_test')  # pylint: disable=undefined-all-variable
-- 
---import imp
--+import importlib
-- import inspect
-- import os
-- 
--@@ -71,7 +71,7 @@ def discover_modules(module_root, allowed_modules):
--             print("adding module: %s" % (name))
--             fp = open(build_py, "r")
--             try:
---                module = imp.load_module("module_" + name, fp, build_py,
--+                module = importlib.load_module("module_" + name, fp, build_py,
--                                          (".py", "r", imp.PY_SOURCE))
--                 if getattr(module, "name", None) is None:
--                     module.name = name
+GitHub: https://github.com/NixOS/nixpkgs/pull/601343
+base-commit: 1c2c505cc5ebb7078514741ec2b7ebea3885123c
