@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "libewa" <libewa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: kdePackages.itinerary
-Date: Sat, 12 Dec 2026 20:06:18 +0000
-Message-ID: <590210.closed.1797105978@nixpkgs.nixlore.dev>
+Date: Sat, 12 Dec 2026 20:06:50 +0000
+Message-ID: <590210.c7658937748@nixpkgs.nixlore.dev>
 In-Reply-To: <590210@nixpkgs.nixlore.dev>
 References: <590210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/590210
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/590210#issuecomment-7658937748
+X-GitHub-Login: libewa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+oof
