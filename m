@@ -1,19 +1,19 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] audacious-bare, audacious-plugins and 4 more: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 19:44:39 +0000
-Message-ID: <601499@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] lukesmithxyz-bible-kjv, pokemon-colorscripts-mac and 1 more: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 19:47:41 +0000
+Message-ID: <601501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601501
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212194439.bm39F3iMSFyp7QXu1apFdXeILrVCgvPcLR-NfRTKubA@z>
+Message-ID: <20261212194741.5x7wuY_Pid6tpZXexdLJSb8RKGpq6lcBX4mIhPyQPj0@z>
 
-Adds gettext to nativeBuildInputs (audacious-bare, audacious-plugins), moves doxygen of pngpp there and sets `LIBPNG_CONFIG` to the libpng-config store path, and passes the wx-config store path to lenmus and `QT_HOME` to mame, because strictDeps puts only nativeBuildInputs on PATH during the build.  Adds bashNonInteractive to buildInputs of deadpixi-sam-unstable for the shebang of ssam, because patchShebangs uses only host inputs for installed scripts.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
+Adds bashNonInteractive to buildInputs of all three packages for the shebangs of installed scripts, because patchShebangs uses only host inputs for installed scripts.  The diff changes nothing else.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
 
-Packages: audacious, audacious-bare, audacious-plugins, deadpixi-sam-unstable, lenmus, mame, pngpp.
+Packages: lukesmithxyz-bible-kjv, pokemon-colorscripts-mac, polybar-pulseaudio-control.
 
 ## Things done
 
@@ -50,5 +50,5 @@ Packages: audacious, audacious-bare, audacious-plugins, deadpixi-sam-unstable, l
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601499
-base-commit: 560a17fc53506853ba4e2992245576e77e4cb0d8
+GitHub: https://github.com/NixOS/nixpkgs/pull/601501
+base-commit: 7b78400c6db81c8e44cfb34c37d61bca9797406d
