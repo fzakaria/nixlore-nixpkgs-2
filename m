@@ -1,19 +1,19 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] barrage, cuyo, kobodeluxe, lbreakout2 and 6 more: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 11:13:36 +0000
-Message-ID: <601254@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] git-reparent, git-secrets, git-test, git-vendor and 3 more: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 11:16:38 +0000
+Message-ID: <601255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601255
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212111336.5AApIZUofRMRkWm5wubWtsy8WcHRGgG6r5vmZXnOelc@z>
+Message-ID: <20261212111638.-W7Mv6XDGTUxP_Hm3nAaj45fiaJULF1chGiahTnpQ5w@z>
 
-Points the SDL build at the store path of sdl-config or sdl2-config through configureFlags (barrage, cuyo, kobodeluxe, lbreakout2) or postPatch substitutions (lbreakouthd, lpairs2, njam, teetertorture, vectoroids), because strictDeps puts only nativeBuildInputs on PATH during the build; njam also sets `ac_cv_prog_SDL_CONFIG=yes` to skip the PATH check for sdl-config.  Adds bashNonInteractive to buildInputs of pong3d for the shebangs of its scripts, because patchShebangs uses only host inputs for installed scripts.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
+Adds bashNonInteractive to buildInputs of all seven packages for the shebangs of installed scripts (top-git also gets gawk), because patchShebangs uses only host inputs for installed scripts.  git-vendor also moves its stub git, which make install runs, from buildInputs to nativeBuildInputs, because strictDeps puts only nativeBuildInputs on PATH during the build.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
 
-Packages: barrage, cuyo, kobodeluxe, lbreakout2, lbreakouthd, lpairs2, njam, pong3d, teetertorture, vectoroids.
+Packages: gitflow, git-reparent, git-secrets, git-test, git-vendor, top-git, transcrypt.
 
 ## Things done
 
@@ -50,5 +50,5 @@ Packages: barrage, cuyo, kobodeluxe, lbreakout2, lbreakouthd, lpairs2, njam, pon
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601254
+GitHub: https://github.com/NixOS/nixpkgs/pull/601255
 base-commit: 136cdd50224e5d0b1ee939034a369ac37546396a
