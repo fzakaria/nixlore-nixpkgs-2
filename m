@@ -1,17 +1,17 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] automysqlbackup, incron, musikcube: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 10:58:24 +0000
-Message-ID: <601243@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromium: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 11:01:27 +0000
+Message-ID: <601248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601248
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212105824.3xuBuDmFb24a_dHn99bxK99VnLZ48KhPwm_t9atglPw@z>
+Message-ID: <20261212110127.OhMK5729nansGz85Ysh-cZbDEquGQ1MF3Y5o1eYR4Fs@z>
 
-Adds bashNonInteractive to buildInputs of automysqlbackup and, where it is available on the host platform, of musikcube for the shebangs of installed scripts, because patchShebangs uses only host inputs for installed scripts; incron only gains the two attributes.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
+Adds glib and hicolor-icon-theme to nativeBuildInputs of chromium for the setup hooks that fill GSETTINGS_SCHEMAS_PATH and XDG_ICON_DIRS.  The diff changes nothing else.  Built on x86_64-linux and aarch64-linux.  Related: #205690.
 
 ## Things done
 
@@ -20,7 +20,7 @@ Adds bashNonInteractive to buildInputs of automysqlbackup and, where it is avail
 - Built on platform:
   - [x] x86_64-linux
   - [x] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
@@ -48,5 +48,5 @@ Adds bashNonInteractive to buildInputs of automysqlbackup and, where it is avail
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601243
+GitHub: https://github.com/NixOS/nixpkgs/pull/601248
 base-commit: 515874847b4a29eb63ffa417820de7c5ae5cc8f9
