@@ -1,24 +1,24 @@
 From: "IanHollow" <IanHollow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spotify: preserve the Darwin code signature
+Subject: [PATCH 0/1] spotify: verify Darwin archive before updating
 Date: Sat, 12 Dec 2026 22:44:57 +0000
-Message-ID: <601567@nixpkgs.nixlore.dev>
+Message-ID: <601568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601567
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601568
 X-GitHub-Login: IanHollow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212224457.0MC6EgRVutcrNxIHUqRIc6302-ihvGX-zi3Pa-rG_ws@z>
+Message-ID: <20261212224457.Cav0y7_sqsTZUq50Ct7T38KS-IfcsFx8vx7THz-_Ea4@z>
 
-Disable stripping for the macOS Spotify package. The bundle passes strict signature verification before fixup, and skipping stripping preserves that signature in the final package.
+Verify that Wayback serves the exact requested capture and that its DMG contains the expected Spotify version before updating the Nix pin. This prevents a redirect from pairing the new version with the wrong archive.
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [ ] x86_64-linux
+  - [x] x86_64-linux
   - [ ] aarch64-linux
   - [x] aarch64-darwin
 - Tested, as applicable:
@@ -35,15 +35,14 @@ Disable stripping for the macOS Spotify package. The bundle passes strict signat
 
 ## Evidence
 ```text
-https://github.com/NixOS/nixpkgs/pull/575992
-Spotify 1.2.98.301 · aarch64-darwin · macOS 27.2.1 · nixpkgs c555305170f8b
-Read-only mount / undmg / pre-fixup copy  codesign --verify --deep --strict  exit 0
-Stock Nix build and stock fixup replay    codesign --verify --deep --strict  exit 1
-Stock fixup with dontStrip                codesign --verify --deep --strict  exit 0
-Stock fixup error: code has no resources but signature indicates they must be present
-nixpkgs-review rev --package spotify  aarch64-darwin  PASS
-Native PR package  codesign --verify --deep --strict  PASS
-Native PR package  Authority=Developer ID Application: Spotify
+bash -n pkgs/by-name/sp/spotify/update.sh
+17 synthetic scenarios passed
+PASS success / unchanged / linux-update / wrong-host / wrong-timestamp / wrong-version
+PASS rolling-network / capture-network / replay-network / same-pin
+Live Wayback capture: untested
+nixpkgs-review rev --package spotify  x86_64-linux / aarch64-darwin  PASS
+update.sh  bash -n / ShellCheck --enable=all / shfmt --diff  PASS
+Live replay of existing pin  HTTP 200 / 0 redirects / SHA-256 matched / CFBundleVersion 1.2.98.301
 ```
 | Field | Value |
 | --- | --- |
@@ -65,5 +64,5 @@ Native PR package  Authority=Developer ID Application: Spotify
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601567
-base-commit: a17f07738077750ad5f755481bf804072b56260b
+GitHub: https://github.com/NixOS/nixpkgs/pull/601568
+base-commit: e49ccdfbe1c63fab15f068519b8f04d3c81abe1d
