@@ -1,46 +1,40 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "kafu-densha" <git@kafu.observer>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mago: 1.59.0 -> 1.66.2
-Date: Sun, 15 Nov 2026 19:59:38 +0000
-Message-ID: <588720.patch.76fc9242ec7a@nixpkgs.nixlore.dev>
-In-Reply-To: <588720@nixpkgs.nixlore.dev>
-References: <588720@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] cups: add update script
+Date: Sat, 12 Dec 2026 15:19:13 +0000
+Message-ID: <601400.patch.1b7c8fa0cb77@nixpkgs.nixlore.dev>
+In-Reply-To: <601400@nixpkgs.nixlore.dev>
+References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588720/commits/76fc9242ec7a9364d4b0fb871ff9baa9e19c2bfa
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/1b7c8fa0cb775233ad0316f3e50320fd34df898e
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212151913.8lMThy76Zih7ddcjgurbLA55adrWGwgTKjdJmMDKOEQ@z>
 
-Diff: https://github.com/carthage-software/mago/compare/1.59.0...1.66.2
-
-Changelog: https://github.com/carthage-software/mago/releases/tag/1.66.2
 ---
- pkgs/by-name/ma/mago/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/cu/cups/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/by-name/ma/mago/package.nix b/pkgs/by-name/ma/mago/package.nix
-index 5efb04a4e285..30bd43f7c576 100644
---- a/pkgs/by-name/ma/mago/package.nix
-+++ b/pkgs/by-name/ma/mago/package.nix
-@@ -12,17 +12,17 @@
+diff --git a/pkgs/by-name/cu/cups/package.nix b/pkgs/by-name/cu/cups/package.nix
+index 79712d97ccab..a570a279ab0b 100644
+--- a/pkgs/by-name/cu/cups/package.nix
++++ b/pkgs/by-name/cu/cups/package.nix
+@@ -22,6 +22,7 @@
+   libpaper ? null,
+   coreutils,
+   nixosTests,
++  nix-update-script,
+ }:
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "mago";
--  version = "1.59.0";
-+  version = "1.66.2";
- 
-   src = fetchFromGitHub {
-     owner = "carthage-software";
-     repo = "mago";
-     tag = finalAttrs.version;
--    hash = "sha256-AuXjk3JYfKSAH0Uk+xXbfXdkavbWxngAMA6xNqXMBxY=";
-+    hash = "sha256-PejtgVG3xRRibHf0qBYT1srIwidOgiXmXHKIIrwL7Y0=";
-     forceFetchGit = true; # Does not download all files otherwise
+ stdenv.mkDerivation (finalAttrs: {
+@@ -185,6 +186,8 @@ stdenv.mkDerivation (finalAttrs: {
+     };
    };
  
--  cargoHash = "sha256-+5reFCiasGbfzXjgisVs20asK8VWNTVNJGBgp02FT/w=";
-+  cargoHash = "sha256-VkYUU+iHas7b1qPVWswh/TAOrxOyXxvkMuSh6jd9bKo=";
- 
-   env = {
-     # Get openssl-sys to use pkg-config
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     homepage = "https://openprinting.github.io/cups/";
+     description = "Standards-based printing system for UNIX";
