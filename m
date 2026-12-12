@@ -1,24 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] python3.pkgs.openexr: fix build
-Date: Sat, 12 Dec 2026 21:17:45 +0000
-Message-ID: <601538@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3.pkgs.openexr: fix build
+Date: Sat, 12 Dec 2026 21:17:46 +0000
+Message-ID: <601538.patch.29fa53578b3e@nixpkgs.nixlore.dev>
+In-Reply-To: <601538@nixpkgs.nixlore.dev>
+References: <601538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601538/commits/29fa53578b3e21715385b1face7a3bc7a9dc7bec
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #601430.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 90914ae809317935898f902cf0b235eb297e4978)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601538
-base-commit: 6f8e119093c45682fb3610f6ff29362df67c5f75
+ pkgs/development/python-modules/openexr/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/openexr/default.nix b/pkgs/development/python-modules/openexr/default.nix
+index 623d77a33671..19b3ba60835c 100644
+--- a/pkgs/development/python-modules/openexr/default.nix
++++ b/pkgs/development/python-modules/openexr/default.nix
+@@ -16,9 +16,9 @@ buildPythonPackage {
+   inherit (pkgs.openexr) version src;
+   pyproject = true;
+ 
++  # pythonRelaxDeps does not work here, because the problematic dependencies are in build-system
+   postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace-fail "==" ">="
++    sed -i 's/==[^"]*"/"/g' pyproject.toml
+   '';
+ 
+   cmakeFlags = [
