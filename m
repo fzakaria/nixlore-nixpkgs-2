@@ -1,17 +1,17 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] dwdiff, footage, licensedigger, memorado, shopify-cli: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 11:28:47 +0000
-Message-ID: <601265@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] gnu-cim, pokemonsay, pulsar, rmate-sh, silice: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 11:31:49 +0000
+Message-ID: <601267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601267
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212112847.opfq9ELU6Bar-bW295CCQedK25EFMFY-KNOziOJlYPs@z>
+Message-ID: <20261212113149.oQgj-KRhXkShysiMZ8w59C3OK_YM11XH3aIzk7gLUgs@z>
 
-Adds bashNonInteractive to buildInputs of shopify-cli for the shebangs of its node_modules/.bin shims and scripts, because patchShebangs uses only host inputs for installed scripts.  Adds gettext to nativeBuildInputs of dwdiff, because strictDeps puts only nativeBuildInputs on PATH during the build.  Moves extra-cmake-modules of licensedigger from nativeBuildInputs to buildInputs, because under strictDeps the setup hooks add only host inputs (buildInputs) to CMake's search path; footage and memorado only gain the two attributes.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
+Adds bashNonInteractive to buildInputs of all five packages for the shebangs of installed scripts, because patchShebangs uses only host inputs for installed scripts.  The diff changes nothing else.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
 
 ## Things done
 
@@ -48,5 +48,5 @@ Adds bashNonInteractive to buildInputs of shopify-cli for the shebangs of its no
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601265
-base-commit: 063dab6c0ff177883ce59c34d0c82db7e50ee34f
+GitHub: https://github.com/NixOS/nixpkgs/pull/601267
+base-commit: f02612aea48745750f39d71ca9c58ab89ac48e7d
