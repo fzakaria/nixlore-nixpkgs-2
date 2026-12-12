@@ -1,19 +1,19 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] alice-lg, bed, cunicu, go-import-lint and 2 more: enable structuredAttrs
-Date: Sat, 12 Dec 2026 11:34:52 +0000
-Message-ID: <601269@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] icon-lang, latex2html, noweb and 1 more: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 11:40:56 +0000
+Message-ID: <601271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601271
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212113452.Cz35VOmwxb0lwBinRSQwPSiPeODORDQmEuRZ42CK6yc@z>
+Message-ID: <20261212114056.GVmpWrWZ65FZROeyn3Lo5khf9yZ-hXbf9Xv2rv8U150@z>
 
-Sets `__structuredAttrs = true;` on these six Go packages, which already build with strictDeps.  With structured attributes, list attributes such as `ldflags` reach the builder as Bash arrays instead of space-separated strings.  The outputs have the same files, references and shebangs as before on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
+Adds bashNonInteractive to buildInputs for the shebangs of installed scripts (helm-secrets, icon-lang, noweb), because patchShebangs uses only host inputs for installed scripts.  Passes store paths of perl, ghostscript and netpbm to latex2html as configure flags, because strictDeps puts only nativeBuildInputs on PATH during the build.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
 
-Packages: alice-lg, bed, cunicu, go-import-lint, gose, guesswidth.
+Packages: icon-lang, kubernetes-helmPlugins.helm-secrets, latex2html, noweb.
 
 ## Things done
 
@@ -50,5 +50,5 @@ Packages: alice-lg, bed, cunicu, go-import-lint, gose, guesswidth.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601269
+GitHub: https://github.com/NixOS/nixpkgs/pull/601271
 base-commit: 8323ff4ee0521fbb1728d2043ae44d108c60db48
