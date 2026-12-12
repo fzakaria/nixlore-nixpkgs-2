@@ -1,34 +1,42 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ovh-ttyrec: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 19:53:47 +0000
-Message-ID: <601505.patch.e83bf12f4b7e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] shab: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 19:53:48 +0000
+Message-ID: <601505.patch.d055a1729330@nixpkgs.nixlore.dev>
 In-Reply-To: <601505@nixpkgs.nixlore.dev>
 References: <601505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601505/commits/e83bf12f4b7ed846df9aaa5af22103407861ef7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601505/commits/d055a172933050e82bb60e6a78c942ec94028717
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ov/ovh-ttyrec/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/by-name/sh/shab/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/by-name/ov/ovh-ttyrec/package.nix b/pkgs/by-name/ov/ovh-ttyrec/package.nix
-index 97163d70448d..4091bcb8c7aa 100644
---- a/pkgs/by-name/ov/ovh-ttyrec/package.nix
-+++ b/pkgs/by-name/ov/ovh-ttyrec/package.nix
-@@ -16,7 +16,10 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-FBBkUbyHuzvkw0aD/Fy50n/RoIarru7mS3eU8TWk/Q0=";
-   };
+diff --git a/pkgs/by-name/sh/shab/package.nix b/pkgs/by-name/sh/shab/package.nix
+index c793df638327..38a2ba19f626 100644
+--- a/pkgs/by-name/sh/shab/package.nix
++++ b/pkgs/by-name/sh/shab/package.nix
+@@ -1,5 +1,6 @@
+ {
+   bash,
++  bashNonInteractive,
+   stdenv,
+   lib,
+   runCommand,
+@@ -20,6 +21,12 @@ let
+       hash = "sha256-UW4tRZSir7KG7KXg0sOCd8kkIydEwZ6kdwxCeo0Ojgo=";
+     };
  
--  nativeBuildInputs = [ zstd ];
-+  strictDeps = true;
-+  __structuredAttrs = true;
++    strictDeps = true;
++    __structuredAttrs = true;
 +
-+  buildInputs = [ zstd ];
- 
-   installPhase = ''
-     mkdir -p $out/{bin,man}
++    # Shebang of bin/shab
++    buildInputs = [ bashNonInteractive ];
++
+     postPatch = ''
+       for f in test.sh test/*.sh; do
+         patchShebangs "$f"
