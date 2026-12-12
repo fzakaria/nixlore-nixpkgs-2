@@ -1,38 +1,25 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] paperjam: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 19:41:39 +0000
-Message-ID: <601494.patch.806c03dfda12@nixpkgs.nixlore.dev>
-In-Reply-To: <601494@nixpkgs.nixlore.dev>
-References: <601494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/28] COSMIC stable 1.8.0
+Date: Sat, 12 Dec 2026 19:41:43 +0000
+Message-ID: <562003.c7658544075@nixpkgs.nixlore.dev>
+In-Reply-To: <562003@nixpkgs.nixlore.dev>
+References: <562003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601494/commits/806c03dfda12d679bda6ca93208b0246faae268a
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562003#issuecomment-7658544075
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/paperjam/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+> > Semi-related to the above, should system76-scheduler be also enabled by default? It is what upstream uses and it does have integration with the rest of the cosmic ecosystem
+> 
+> [@Yethal](https://github.com/Yethal) Where did you get this information? system76-scheduler is nowhere to be found in [cosmic-epoch](https://github.com/pop-os/cosmic-epoch#components-of-cosmic-desktop). It was used in the GNOME version of PopOS, but it doesn't work properly with the new Rust version of COSMIC because cosmic-comp doesn't report the foreground process to system76-scheduler.
+> 
+> I ask this because system76-scheduler de-prioritizes some of my interactive applications (like Rnote) and makes them lag.
 
-diff --git a/pkgs/by-name/pa/paperjam/package.nix b/pkgs/by-name/pa/paperjam/package.nix
-index e6c9ea205897..7925b39478dd 100644
---- a/pkgs/by-name/pa/paperjam/package.nix
-+++ b/pkgs/by-name/pa/paperjam/package.nix
-@@ -17,10 +17,14 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-ooGRLQCpNfSQziCHPoe4LVIDu2GAMmvhvsYBhKyrMPw=";
-   };
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  nativeBuildInputs = [ asciidoc ];
-+
-   buildInputs = [
-     qpdf
-     libpaper
--    asciidoc
-   ]
-   ++ lib.optional stdenv.hostPlatform.isDarwin libiconv;
- 
+
+
+> system76-power's forced PCI rescan broke Wi-Fi on my system after switching. I think we probably want to differentiate between packages Pop!_OS uses because they target System76 hardware primarily, and packages that COSMIC actually recommends. system76-power appears to be the former — cosmic-session's debian/control doesn't recommend it, for example. Even if it does have exclusive features, I'm not sure a power daemon focused on one manufacturer's hardware makes sense as a default on NixOS.
+
+system76-power is recommended over ppd because some functionality is not available with ppd like the battery threshold functionality.
