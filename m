@@ -1,19 +1,19 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] couchdb-dump, rofi-pulse-select, rofi-vpn: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 22:57:41 +0000
-Message-ID: <601577@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] edgetx, jstest-gtk, s-tar: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 23:00:43 +0000
+Message-ID: <601578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601578
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212225741.1UEtJIYga8Vta63pdHYqD9o0hsR3DOe3ljyHNGoGTfs@z>
+Message-ID: <20261212230043.uTU6LMvYQ4LphykzRsAUvA0-xzQzOh_TLEU-dD-AZbI@z>
 
-Adds bashNonInteractive to buildInputs of all three packages for the shebangs of installed scripts, because patchShebangs uses only host inputs for installed scripts.  The diff changes nothing else.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
+Adds bashNonInteractive to buildInputs of jstest-gtk and s-tar for the shebangs of installed scripts, because patchShebangs uses only host inputs for installed scripts.  edgetx only gains strictDeps because it already sets structuredAttrs.  Built on x86_64-linux and aarch64-linux.  Related: #205690.
 
-Packages: couchdb-dump, rofi-pulse-select, rofi-vpn.
+Packages: edgetx, jstest-gtk, s-tar.
 
 ## Things done
 
@@ -22,7 +22,7 @@ Packages: couchdb-dump, rofi-pulse-select, rofi-vpn.
 - Built on platform:
   - [x] x86_64-linux
   - [x] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
@@ -50,5 +50,5 @@ Packages: couchdb-dump, rofi-pulse-select, rofi-vpn.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601577
+GitHub: https://github.com/NixOS/nixpkgs/pull/601578
 base-commit: e49ccdfbe1c63fab15f068519b8f04d3c81abe1d
