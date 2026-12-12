@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] rtmpdump: enable strictDeps, enable structuredAttrs (#597936)
-Date: Sat, 12 Dec 2026 15:19:27 +0000
-Message-ID: <601400.patch.315f6044aac0@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_016/100]_mjpegtools:_enable_strictDeps,_enable_structure?= =?utf-8?q?dAttrs,_modernize_(#59=E2=80=A6?=
+Date: Sat, 12 Dec 2026 15:19:28 +0000
+Message-ID: <601400.patch.24416493fe91@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/315f6044aac012fece7b79256058c15505baff86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/24416493fe91a65e14605564dff72be37f84e9a3
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151927.Xf3DHzVbqFrykMPbxa_3NHXEB99tG-rawdzNTMVwrcU@z>
+Message-ID: <20261212151928.Jy-fLU9dNW_yO4ktf3pDBGqb05pJiX-MdyxkYJSJbvk@z>
 
-[nixlore: commit 315f6044aac012fece7b79256058c15505baff86 is a merge and has no patch of its own.]
+[nixlore: commit 24416493fe91a65e14605564dff72be37f84e9a3 is a merge and has no patch of its own.]
