@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] expr: 1.18.1 -> 1.18.2
-Date: Sat, 12 Dec 2026 22:22:36 +0000
-Message-ID: <601467.c7661061604@nixpkgs.nixlore.dev>
-In-Reply-To: <601467@nixpkgs.nixlore.dev>
-References: <601467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.codediff-nvim: 4.0.8 -> 4.2.2
+Date: Sat, 12 Dec 2026 22:23:09 +0000
+Message-ID: <601361.merged.1797114189@nixpkgs.nixlore.dev>
+In-Reply-To: <601361@nixpkgs.nixlore.dev>
+References: <601361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601467#issuecomment-7661061604
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601361
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #601553
+Merged into master as 3546fc3bf5b0e991cee301783e342d98ee81a561.
