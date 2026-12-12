@@ -1,17 +1,15 @@
-From: "jcollie" <jcollie@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] home-assistant: 2026.12.1 -> 2026.12.2
-Date: Sat, 12 Dec 2026 21:24:18 +0000
-Message-ID: <600547.c7660205067@nixpkgs.nixlore.dev>
-In-Reply-To: <600547@nixpkgs.nixlore.dev>
-References: <600547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [26.05] fceux: backport CVE-2026-136918
+Date: Sat, 12 Dec 2026 21:26:34 +0000
+Message-ID: <599075.c7660239393@nixpkgs.nixlore.dev>
+In-Reply-To: <599075@nixpkgs.nixlore.dev>
+References: <599075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600547#issuecomment-7660205067
-X-GitHub-Login: jcollie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599075#issuecomment-7660239393
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failing to backport this to 26.11 is going to cause a lot of people to lose remote access:
-
-https://www.nabucasa.com/news/2026-12-10-remote-access-security-update/
+I included this fix in https://github.com/NixOS/nixpkgs/pull/601541 using fetch patch, I'm sorry to step over this PR but since I was doing it for 2 other CVEs I decided to include it as well.
