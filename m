@@ -1,62 +1,46 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] remmina: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 19:59:55 +0000
-Message-ID: <601510.patch.2c988a18817f@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] ssl-cert-check: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 19:59:56 +0000
+Message-ID: <601510.patch.e62b548f23e5@nixpkgs.nixlore.dev>
 In-Reply-To: <601510@nixpkgs.nixlore.dev>
 References: <601510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601510/commits/2c988a18817f89111ffd26471b462c6bc1266e6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601510/commits/e62b548f23e5e59dccd2dfcdc6053f917cf1a721
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/re/remmina/package.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ pkgs/by-name/ss/ssl-cert-check/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/by-name/re/remmina/package.nix b/pkgs/by-name/re/remmina/package.nix
-index 1ea806ff6d53..3b83ab0f45aa 100644
---- a/pkgs/by-name/re/remmina/package.nix
-+++ b/pkgs/by-name/re/remmina/package.nix
-@@ -2,6 +2,7 @@
+diff --git a/pkgs/by-name/ss/ssl-cert-check/package.nix b/pkgs/by-name/ss/ssl-cert-check/package.nix
+index 6d5d7116f602..afb328e53218 100644
+--- a/pkgs/by-name/ss/ssl-cert-check/package.nix
++++ b/pkgs/by-name/ss/ssl-cert-check/package.nix
+@@ -1,6 +1,7 @@
+ {
    lib,
    stdenv,
-   fetchFromGitLab,
 +  bashNonInteractive,
-   cmake,
-   ninja,
-   pkg-config,
-@@ -37,6 +38,7 @@
-   json-glib,
-   libsodium,
-   harfbuzz,
-+  hicolor-icon-theme,
-   wayland,
-   # The themes here are soft dependencies; only icons are missing without them.
-   adwaita-icon-theme,
-@@ -62,15 +64,22 @@ stdenv.mkDerivation (finalAttrs: {
-     ./darwin-no-gdk-wayland-display.patch
-   ];
+   coreutils,
+   fetchFromGitHub,
+   findutils,
+@@ -24,11 +25,15 @@ stdenv.mkDerivation (finalAttrs: {
+     sha256 = "07k2n4l68hykraxvy030djc208z8rqff3kc7wy4ib9g6qj7s4mif";
+   };
  
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
    nativeBuildInputs = [
-     cmake
-     ninja
-     pkg-config
-     wrapGAppsHook3
-   ]
--  ++ lib.optionals stdenv.hostPlatform.isDarwin [ desktopToDarwinBundle ];
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    desktopToDarwinBundle
-+    hicolor-icon-theme # XDG_ICON_DIRS for the wrapper
-+  ];
+     makeWrapper
+   ];
  
    buildInputs = [
-+    bashNonInteractive # Shebangs of remmina-file-wrapper and the external tools
-     curl
-     gsettings-desktop-schemas
-     glib
++    bashNonInteractive # Shebang of ssl-cert-check
+     coreutils
+     findutils
+     gawk
