@@ -1,36 +1,51 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] ejabberd: enable strictDeps and structuredAttrs
+Subject: [PATCH 0/1] samira: fix build with system sqlite
 Date: Sat, 12 Dec 2026 22:36:26 +0000
-Message-ID: <601561.patch.f9011947270f@nixpkgs.nixlore.dev>
-In-Reply-To: <601561@nixpkgs.nixlore.dev>
-References: <601561@nixpkgs.nixlore.dev>
+Message-ID: <601562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601561/commits/f9011947270ff989cef5aa9b04a333e8724b788b
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601562
+X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ej/ejabberd/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+`samira` fails to link with `ld.bfd: cannot find -lsqlite3` since 44cddf92c432. The hook now exports `LIBSQLITE3_SYS_USE_PKG_CONFIG=1`, which makes `libsqlite3-sys` link against the system `sqlite`.
 
-diff --git a/pkgs/by-name/ej/ejabberd/package.nix b/pkgs/by-name/ej/ejabberd/package.nix
-index b64bacf1a615..6b30461bd7f6 100644
---- a/pkgs/by-name/ej/ejabberd/package.nix
-+++ b/pkgs/by-name/ej/ejabberd/package.nix
-@@ -146,9 +146,13 @@ stdenv.mkDerivation (finalAttrs: {
-   pname = "ejabberd";
-   version = "26.09";
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   nativeBuildInputs = [
-     makeWrapper
-     autoreconfHook
-+    beamPackages.erlang # erl, erlc and epmd
-     (rebar3WithPlugins {
-       plugins = [
-         provider_asn1
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601562
+base-commit: beff6a6e342a1fede644de95ba2c2bd4aed5d3ab
