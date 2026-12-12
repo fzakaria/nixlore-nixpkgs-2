@@ -9,13 +9,14 @@ X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212185429.sCrsLauS61o5fG-u5NAFHIc2Nj9HlDvHSoFxA3Suk8s@z>
+Message-ID: <20261212185429.TRAV-Ex3AFZ5v7LQOUNZIUSCv240LN1worAYW_T_JtE@z>
 
 I want to adopt veryfastree which doesn't have any maintainer since https://github.com/NixOS/nixpkgs/commit/cd5b7a7ee7e297fdd3a14dc5a824348c8b698535
 
-- Avoid all vendored libraries in favor nixos ones with "-DUSE_SHARED=ON" cmake flag fixing darwin build
+- Avoid all vendored libraries in favor nixpkgs ones with "-DUSE_SHARED=ON" cmake flag fixing darwin build
 - Avoided --march=native with  "-DUSE_NATIVE=OFF" cmake flag as Debian
-- Debian's C++17 bump patch for robin-map 1.4.x from @emollier to remove three obsolete `register` uses in `src/Knuth.cpp` that clang treats as an error under C++17.
+- Debian's C++17 bump patch for robin-map 1.4.x from @emollier
+- Removed three obsolete `register` uses in `src/Knuth.cpp` that clang treats as an error under C++17.
 - Added install rule for man page
 - Added passthru.tests entry that infers a newick tree from a small test alignment
 - Enabled parallel building
