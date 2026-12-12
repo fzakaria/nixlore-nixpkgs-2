@@ -1,17 +1,17 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] dict, gnuastro, gpscorrelate, mepo and 2 more: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 00:15:57 +0000
-Message-ID: <601095@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] bpm-tools, castget, comedilib, ddccontrol and 3 more: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 00:19:00 +0000
+Message-ID: <601097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601097
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212001557.uhfdDbEdoK_Cfb6AOI4WmVLK2HmQy7ZtjUsJqfBVnDo@z>
+Message-ID: <20261212001900.aYJbWfz9UhX8NIm1fpMHdphtwVuqj6KNrROPhJLRk84@z>
 
-Adds bashNonInteractive to buildInputs for the shebangs of installed scripts (dict, gnuastro, mepo), because patchShebangs uses only host inputs for installed scripts.  Adds flex (dict), hareThirdParty.hare-ev (hare-http, whose hareHook finds libraries only in nativeBuildInputs) and apacheHttpd (mod_mbtiles, which runs apxs) to nativeBuildInputs, because strictDeps puts only nativeBuildInputs on PATH during the build.  Adds exiv2 to nativeCheckInputs of gpscorrelate, because nativeCheckInputs hold the tools the check phase runs and its tests call the exiv2 program.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
+Adds bashNonInteractive to buildInputs for the shebangs of installed scripts (bpm-tools, comedilib), because patchShebangs uses only host inputs for installed scripts.  Adds glib and gtk3 (ddccontrol) and the Python environment (ocrfeeder) to nativeBuildInputs and passes store paths of curl-config (castget) and wx-config (wxmaxima) as flags, because strictDeps puts only nativeBuildInputs on PATH during the build.  Moves cppunit of syncthingtray to checkInputs, because checkInputs are host inputs for the check phase and the tests link cppunit.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
 
 ## Things done
 
@@ -48,5 +48,5 @@ Adds bashNonInteractive to buildInputs for the shebangs of installed scripts (di
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601095
+GitHub: https://github.com/NixOS/nixpkgs/pull/601097
 base-commit: 5f9d1f822b7bc6a69943f2de75118a7ca4aa5e17
