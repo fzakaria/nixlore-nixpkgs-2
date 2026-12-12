@@ -1,22 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlive.bin.pygmentex: use new bin container instead of buildPythonApplication
-Date: Thu, 27 Aug 2026 20:12:01 +0000
-Message-ID: <248745.rc3875482479@nixpkgs.nixlore.dev>
-In-Reply-To: <248745.rc3867294057@nixpkgs.nixlore.dev>
-References: <248745@nixpkgs.nixlore.dev> <248745.rc3867294057@nixpkgs.nixlore.dev>
+Subject: Re: kdePackages.oxygen-icons: Including package causes `gtk-update-icon-cache: The generated cache was invalid.` error
+Date: Sat, 12 Dec 2026 21:21:40 +0000
+Message-ID: <594966.c7660163230@nixpkgs.nixlore.dev>
+In-Reply-To: <594966@nixpkgs.nixlore.dev>
+References: <594966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248745#discussion_r3875482479
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/594966#issuecomment-7660163230
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
-> @@ -671,6 +671,7 @@ allPkgLists
->      // {
->        # for backward compatibility
->        latexindent = texlive.pkgs.latexindent;
-> +      pygmentex = texlive.pkgs.pigmentex;
-
-We are evaluating all packages for https://search.nuschtos.de in https://github.com/nuschtOS/search
+`boot.kernelModules = ["ntsync"];` should work just fine. The timespan is probably in the next 12-24 hours.
