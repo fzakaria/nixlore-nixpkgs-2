@@ -1,55 +1,34 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/tailscale: Harden
-Date: Sat, 12 Dec 2026 22:16:38 +0000
-Message-ID: <601550@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/tailscale: wrapper -> su package
+Date: Sat, 12 Dec 2026 22:16:39 +0000
+Message-ID: <601550.patch.307518b1986b@nixpkgs.nixlore.dev>
+In-Reply-To: <601550@nixpkgs.nixlore.dev>
+References: <601550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601550/commits/307518b1986b2b564f195bfc4efb852a13fa5eac
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-While we cannot use the recommend hardening configuration as it breaks too many features, I would like to get at least some hardening in. I need to test. The finnicky things are:
-
-1. Taildrive due to `su` usage
-2. tailscale ssh due to needing to spawn a new user session
-3. `procps` [usage](https://github.com/tailscale/tailscale/blob/9579b9d4b6ea7fa9a9c9f8570ffd6657f4f08b02/wgengine/router/osrouter/router_linux.go#L1578)
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Tailscale runs as root, so it does not need the wrappers.
+This also lets people without wrappers installed to use
+taildrive.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601550
-base-commit: 0578e463f86a08bee8a88d05b9fa1bdb24fbb4cf
+ nixos/modules/services/networking/tailscale.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/networking/tailscale.nix b/nixos/modules/services/networking/tailscale.nix
+index 4e1e6659b8cf..60e53c5f3ae2 100644
+--- a/nixos/modules/services/networking/tailscale.nix
++++ b/nixos/modules/services/networking/tailscale.nix
+@@ -166,7 +166,7 @@ in
+       wants = [ "network-online.target" ];
+       wantedBy = [ "multi-user.target" ];
+       path = [
+-        (dirOf config.security.wrapperDir) # for `su` to use taildrive with correct access rights
++        pkgs.su # Taildrive requires `su`. Since tailscale runs as root, it does not need the wrapper dir.
+         pkgs.procps # for collecting running services (opt-in feature)
+         pkgs.getent # for `getent` to look up user shells
+         pkgs.kmod # required to pass tailscale's v6nat check
