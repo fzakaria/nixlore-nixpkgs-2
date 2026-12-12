@@ -1,74 +1,54 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cuda-core: fix gpuCheck
-Date: Sat, 12 Dec 2026 18:09:17 +0000
-Message-ID: <601450.patch.540a67e5bcb0@nixpkgs.nixlore.dev>
-In-Reply-To: <601450@nixpkgs.nixlore.dev>
-References: <601450@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.cuda-core: fix tests
+Date: Sat, 12 Dec 2026 18:09:16 +0000
+Message-ID: <601450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601450/commits/540a67e5bcb0e8bc798c5151ee78f7925a05bc38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601450
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212180916.eGBeKlwnzumlghmjIOpc0o24Kw_Z1dWyuzRwQMUwjLM@z>
+
+Fixes https://hydra.nixos-cuda.org/build/1567383
+
+cc @nixos/cuda-maintainers
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- .../python-modules/cuda-core/default.nix      | 24 +++++++++++++++++++
- 1 file changed, 24 insertions(+)
-
-diff --git a/pkgs/development/python-modules/cuda-core/default.nix b/pkgs/development/python-modules/cuda-core/default.nix
-index a567f4d2b557..4f8b2220ff78 100644
---- a/pkgs/development/python-modules/cuda-core/default.nix
-+++ b/pkgs/development/python-modules/cuda-core/default.nix
-@@ -138,6 +138,10 @@ buildPythonPackage.override { stdenv = cudaPackages.backendStdenv; } (finalAttrs
-         --replace-fail \
-           '[sys.executable, "-I", ' \
-           '[sys.executable, '
-+    ''
-+    # Samples run from their own directory, outside of sourceRoot (hence read-only), and write their outputs there
-+    + ''
-+      chmod -R u+w ../samples
-     '';
- 
-   nativeCheckInputs = [
-@@ -151,6 +155,9 @@ buildPythonPackage.override { stdenv = cudaPackages.backendStdenv; } (finalAttrs
-     setuptools
-   ];
- 
-+  # Don't collect the tests of the vendored CCCL submodule (third_party/cccl)
-+  enabledTestPaths = [ "tests" ];
-+
-   disabledTests = [
-     # Fail inside the sandbox:
-     #   cuda.bindings.nvml.UnknownError: Unknown Error
-@@ -172,6 +179,14 @@ buildPythonPackage.override { stdenv = cudaPackages.backendStdenv; } (finalAttrs
-     "test_wrapper_covers_all_binding_members"
-     "test_clock_event_reasons"
- 
-+    # Inspect the sources, which are removed in preCheck:
-+    #   FileNotFoundError: [Errno 2] No such file or directory: '/build/source/cuda_core/cuda/core/...'
-+    "test_missing_table_entry_names_the_mismatch"
-+    "test_null_baseline_entry_fails_the_fill_once_and_latches"
-+
-+    # Spawns an interpreter without PYTHONPATH: ModuleNotFoundError: No module named 'cuda'
-+    "test_keyboard_interrupt_during_a_fill_reaches_the_user"
-+
-     # Assumes green context SM partitions of at least 8 on compute capability >= 9.0; GB10 (12.1) reports 2
-     "test_arch_constraints_hopper_plus"
-   ];
-@@ -180,6 +195,15 @@ buildPythonPackage.override { stdenv = cudaPackages.backendStdenv; } (finalAttrs
-     # AssertionError (tries to run an external python process that imports `cuda`)
-     # ModuleNotFoundError: No module named 'cuda'
-     "tests/test_rlcompleter_patch.py"
-+
-+    # Check the consistency of the source tree, which is removed in preCheck, and spawn interpreters without
-+    # PYTHONPATH (ModuleNotFoundError: No module named 'cuda')
-+    "tests/test_bindings_floor.py"
-+    "tests/test_rt_layout.py"
-+
-+    # Tests the build backend, which we don't need here
-+    # ModuleNotFoundError: No module named 'distutils'
-+    "tests/test_build_hooks.py"
-   ];
- 
-   # Tests require a GPU
+GitHub: https://github.com/NixOS/nixpkgs/pull/601450
+base-commit: e774ea24357d6be4036fb0ea1ccc24889c105245
