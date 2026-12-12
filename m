@@ -1,27 +1,30 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-cloud-cpp: 2.44.0 -> 3.6.0
-Date: Sat, 12 Dec 2026 19:50:08 +0000
-Message-ID: <492506.rc4900290343@nixpkgs.nixlore.dev>
-In-Reply-To: <492506.patch.635462bc6929@nixpkgs.nixlore.dev>
-References: <492506@nixpkgs.nixlore.dev> <492506.patch.635462bc6929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] whatsapp-for-mac: 2.26.40.20 -> 2.26.48.19
+Date: Sat, 12 Dec 2026 19:50:12 +0000
+Message-ID: <601492.c7658683766@nixpkgs.nixlore.dev>
+In-Reply-To: <601492@nixpkgs.nixlore.dev>
+References: <601492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492506#discussion_r4900290343
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601492#issuecomment-7658683766
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/google-cloud-cpp/package.nix b/pkgs/by-name/go/google-cloud-cpp/package.nix
-> @@ -74,14 +61,19 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +  ];
-> +
-> +  propagatedBuildInputs = [
-> +    abseil-cpp
->      crc32c
->      (curl.override { inherit openssl; })
->      grpc
-> +    gtest
+@AiroPi wants to merge this PR.
 
-I find it strange that gbenchmark and gtest are in (propagated-)buildInputs. I would expect them only in e.g. checkInputs.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: AiroPi is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: AiroPi is a maintainer of all touched packages on the release-26.11 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
