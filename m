@@ -1,42 +1,50 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] tabby-agent: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 22:51:39 +0000
-Message-ID: <601573.patch.9311d7b2ea4a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] vivify: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 22:51:40 +0000
+Message-ID: <601573.patch.1d37a9772d31@nixpkgs.nixlore.dev>
 In-Reply-To: <601573@nixpkgs.nixlore.dev>
 References: <601573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601573/commits/9311d7b2ea4a8962acb6f57bed6ea230b0e3d768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601573/commits/1d37a9772d31d6cc905719605fb269cda3fdf5c0
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ta/tabby-agent/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/by-name/vi/vivify/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/by-name/ta/tabby-agent/package.nix b/pkgs/by-name/ta/tabby-agent/package.nix
-index f53f6d877d11..017964142b45 100644
---- a/pkgs/by-name/ta/tabby-agent/package.nix
-+++ b/pkgs/by-name/ta/tabby-agent/package.nix
-@@ -20,14 +20,18 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-OeHRJOg7UEOVBG7jTUGCpiuKZI0Jj7Gl7QDKpsjX5Bc=";
-   };
+diff --git a/pkgs/by-name/vi/vivify/package.nix b/pkgs/by-name/vi/vivify/package.nix
+index cfa5c6d23b4b..d988feedb89b 100644
+--- a/pkgs/by-name/vi/vivify/package.nix
++++ b/pkgs/by-name/vi/vivify/package.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   stdenv,
++  bashNonInteractive,
+   nix-update-script,
+   fetchYarnDeps,
+   fetchFromGitHub,
+@@ -56,6 +57,9 @@ stdenv.mkDerivation (finalAttrs: {
+       }
+   '';
  
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
    nativeBuildInputs = [
-+    nodejs
-     pnpmConfigHook
-     pnpm_11
-     wrapGAppsHook3
+     yarnConfigHook
+     npmHooks.npmInstallHook
+@@ -65,6 +69,9 @@ stdenv.mkDerivation (finalAttrs: {
+     file
    ];
  
-   buildInputs = [
--    nodejs
-+    nodejs # Shebangs of dist/node/index.js and dist/browser/index.mjs
-   ];
- 
-   buildPhase = ''
++  # Shebang of the wrapped viv
++  buildInputs = [ bashNonInteractive ];
++
+   # Stripping 'unneeded symbols' causes vivify-server executable to break
+   # (segmentation fault)
+   dontStrip = true;
