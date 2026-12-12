@@ -1,44 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] codediff-watcher: 0.38.0 -> 0.52.0
-Date: Sat, 12 Dec 2026 23:48:25 +0000
-Message-ID: <601599.patch.7aef680b3e52@nixpkgs.nixlore.dev>
-In-Reply-To: <601599@nixpkgs.nixlore.dev>
-References: <601599@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pdisk: Switch to fetching fixes from custom fork, enable structured attrs
+Date: Sat, 12 Dec 2026 23:48:31 +0000
+Message-ID: <601600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601599/commits/7aef680b3e52bb4f3ddfb1c3caf30b0a239866b7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601600
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/codediff-watcher/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+No good way to submit stuff to Apple, and hiding a collection of fixes in a distro-specific repo sucks, so this is the next-best thing I guess...
 
-diff --git a/pkgs/by-name/co/codediff-watcher/package.nix b/pkgs/by-name/co/codediff-watcher/package.nix
-index 25c2e2c4864f..dda8c46796e5 100644
---- a/pkgs/by-name/co/codediff-watcher/package.nix
-+++ b/pkgs/by-name/co/codediff-watcher/package.nix
-@@ -9,7 +9,7 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "codediff-watcher";
--  version = "0.38.0";
-+  version = "0.52.0";
- 
-   __structuredAttrs = true;
- 
-@@ -17,10 +17,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "esmuellert";
-     repo = "codediff";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-iq8rbxQVukKWTOhCay6DYTOVaM15jfjCgnQPWsSSLZg=";
-+    hash = "sha256-65ngohbR1TSemi6g2/qHt0Ehw8H82SQmvJpsnu0CI+Y=";
-   };
- 
--  cargoHash = "sha256-x2ltW6p670LpMn9hMv8V8xLrD+l7WlQmrZsp2rkOsXk=";
-+  cargoHash = "sha256-nKbKYgXhrNQL0U1N8ke0oSPd3dreHtfXzHRo34ZgI0g=";
- 
-   buildAndTestSubdir = "crates/watcher";
- 
+Fixes musl compatibility, and various warnings.
+
+---
+
+See README on https://codeberg.org/OPNA2608/pdisk-patched for details.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+      (to the best of my understanding)
+- [x] Follows the [automation/AI policy].
+  Everything I do is 100% Human :green_heart:, I'm of the opinion that we should be forbidding LLM-assisted contributions of any kind.
+  `#NoAI`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] powerpc64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601600
+base-commit: b2b65c6b96acb5588fabbad157ba2b89c0bf2135
