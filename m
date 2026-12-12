@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] hdf5.out: remove reference to gcc wrapper (#598639)
-Date: Sat, 12 Dec 2026 15:19:28 +0000
-Message-ID: <601400.patch.9027e7e8377a@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] re2: 2025-11-05 -> 2026-12-08 (#599070)
+Date: Sat, 12 Dec 2026 15:19:29 +0000
+Message-ID: <601400.patch.0f11fd7ebfa5@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/9027e7e8377a26f361d59ffa8ac775a713f07409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/0f11fd7ebfa50bbd3a9eb7eeb7c0ed39cf379080
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151928.CvrX_q857cQFU1JQVi4TqNi_iNWPf9CYM_2ivXLZLtM@z>
+Message-ID: <20261212151929.F1oI9kzyMbfvu9HUhOpAWTTHQdyCv8-GqzjHCRu4LyQ@z>
 
-[nixlore: commit 9027e7e8377a26f361d59ffa8ac775a713f07409 is a merge and has no patch of its own.]
+[nixlore: commit 0f11fd7ebfa50bbd3a9eb7eeb7c0ed39cf379080 is a merge and has no patch of its own.]
