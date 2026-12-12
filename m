@@ -1,41 +1,39 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] mame: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 19:44:44 +0000
-Message-ID: <601499.patch.fd35ce56818e@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] pngpp: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 19:44:45 +0000
+Message-ID: <601499.patch.73061d1d45e5@nixpkgs.nixlore.dev>
 In-Reply-To: <601499@nixpkgs.nixlore.dev>
 References: <601499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601499/commits/fd35ce56818efab47801fe82ea6b4c662307388f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601499/commits/73061d1d45e5de25244c9158e3360df0932c3b5e
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ma/mame/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/pn/pngpp/package.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ma/mame/package.nix b/pkgs/by-name/ma/mame/package.nix
-index bffc46c95d8d..8e2ff26f564d 100644
---- a/pkgs/by-name/ma/mame/package.nix
-+++ b/pkgs/by-name/ma/mame/package.nix
-@@ -71,6 +71,8 @@ stdenv.mkDerivation (finalAttrs: {
-     "USE_SYSTEM_LIB_UTF8PROC=1"
-     "USE_SYSTEM_LIB_SQLITE3=1"
-     "USE_SYSTEM_LIB_ZLIB=1"
-+    # Qt debugger runs qmake6 from PATH otherwise
-+    "QT_HOME=${qt6.qtbase}"
-   ];
+diff --git a/pkgs/by-name/pn/pngpp/package.nix b/pkgs/by-name/pn/pngpp/package.nix
+index 4202acbff77f..e2aa8ba37a34 100644
+--- a/pkgs/by-name/pn/pngpp/package.nix
++++ b/pkgs/by-name/pn/pngpp/package.nix
+@@ -26,10 +26,15 @@ stdenv.mkDerivation (finalAttrs: {
  
-   # https://docs.mamedev.org/initialsetup/compilingmame.html
-@@ -101,6 +103,9 @@ stdenv.mkDerivation (finalAttrs: {
-     libpcap
-   ];
+   postCheck = "cat test/test.log";
  
+-  buildInputs = lib.optional docSupport doxygen;
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
-   nativeBuildInputs = [
-     copyDesktopItems
-     installShellFiles
++  nativeBuildInputs = lib.optional docSupport doxygen;
+ 
+   propagatedBuildInputs = [ libpng ];
+ 
++  env.LIBPNG_CONFIG = "${lib.getDev libpng}/bin/libpng-config";
++
+   preConfigure =
+     lib.optionalString stdenv.hostPlatform.isDarwin ''
+       substituteInPlace error.hpp --replace "#if (_POSIX_C_SOURCE >= 200112L || _XOPEN_SOURCE >= 600) && !_GNU_SOURCE" "#if (__clang__ || _POSIX_C_SOURCE >= 200112L || _XOPEN_SOURCE >= 600) && !_GNU_SOURCE"
