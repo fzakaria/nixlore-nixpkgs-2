@@ -1,17 +1,17 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] lemon-graph, surelog, uhdm: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 12:08:17 +0000
-Message-ID: <601300@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] git-quick-stats, libcoap, vimv: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 12:11:20 +0000
+Message-ID: <601301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601301
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212120817.oXK5ZsbwdxTDiKe4YZr5kjYyqIr2i6yONfQJYRUJNdI@z>
+Message-ID: <20261212121120.XHXsdPgQCzxI-KDM6AcN9fYLwZ8PAk_oIiSKEqFHqSs@z>
 
-Adds bashNonInteractive to buildInputs of lemon-graph for the shebang of lemon-0.x-to-1.x.sh, where it is available on the host platform, because patchShebangs uses only host inputs for installed scripts.  Moves python3 of lemon-graph to nativeBuildInputs, because strictDeps puts only nativeBuildInputs on PATH during the build.  Moves gtest of surelog and uhdm from nativeBuildInputs to buildInputs, because under strictDeps the setup hooks add only host inputs (buildInputs) to CMake's search path and the linker flags.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
+Adds bashNonInteractive to buildInputs of git-quick-stats and vimv for the shebangs of installed scripts, because patchShebangs uses only host inputs for installed scripts.  Moves gnutls of libcoap from nativeBuildInputs to buildInputs, because under strictDeps the setup hooks add only host inputs (buildInputs) to the compiler and linker flags and PKG_CONFIG_PATH.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
 
 ## Things done
 
@@ -48,5 +48,5 @@ Adds bashNonInteractive to buildInputs of lemon-graph for the shebang of lemon-0
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601300
+GitHub: https://github.com/NixOS/nixpkgs/pull/601301
 base-commit: 35a696d567ee3f45ebd85f8cba495dbcf20c90d8
