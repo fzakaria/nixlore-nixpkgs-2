@@ -1,15 +1,17 @@
 From: "faukah" <faukah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ipopt: fix typo in strictDeps
-Date: Sat, 12 Dec 2026 23:39:12 +0000
-Message-ID: <601595@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jrl-cmakemodules: fix typo in strictDeps, fix resulting failing build
+Date: Sat, 12 Dec 2026 23:46:32 +0000
+Message-ID: <601596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601595
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601596
 X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212233912.rkf9ffWkb7mwHDQJD3OjeuVP3rr0ZYHQHhPuSnFr2IE@z>
+Message-ID: <20261212234632.D0znHuokqEP4z3rCuEoW7J0IMebY3Tyk0VSJ0YEKVj4@z>
+
+fairly self-explainatory.
 
 - instance of https://github.com/NixOS/nixpkgs/issues/532401
 
@@ -48,5 +50,5 @@ Message-ID: <20261212233912.rkf9ffWkb7mwHDQJD3OjeuVP3rr0ZYHQHhPuSnFr2IE@z>
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601595
+GitHub: https://github.com/NixOS/nixpkgs/pull/601596
 base-commit: b2b65c6b96acb5588fabbad157ba2b89c0bf2135
