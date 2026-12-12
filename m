@@ -1,30 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tixati: 3.44 -> 3.45
-Date: Sat, 12 Dec 2026 20:16:36 +0000
-Message-ID: <601327.c7659085379@nixpkgs.nixlore.dev>
-In-Reply-To: <601327@nixpkgs.nixlore.dev>
-References: <601327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions: store pinned metadata.json as plain text
+Date: Sat, 12 Dec 2026 20:17:13 +0000
+Message-ID: <599905.c7659094707@nixpkgs.nixlore.dev>
+In-Reply-To: <599905@nixpkgs.nixlore.dev>
+References: <599905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601327#issuecomment-7659085379
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599905#issuecomment-7659094707
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Fl-ris wants to merge this PR.
+> I do not remember why we base64-encoded it in the first place but we might be able to just store the redirect URLs now:
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: Fl-ris is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: Fl-ris is a maintainer of all touched packages on the master branch.
+You're right. Here's a fun script to run (from nixpkgs root) to see this fix in action: it prints out each time a `(uuid, version)` hash changed by date.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+```python
+import json, subprocess
+f = "pkgs/desktops/gnome/extensions/extensions.json"
+git = lambda *a: subprocess.check_output(["git", *a], text=True)
+prev = None
+for line in git("log", "--first-parent", "--reverse", "--date=short", "--format=%ad %h", "--since=2021-05-01", "master", "--", f).splitlines():
+    cur = {(e["uuid"], v["version"]): v["sha256"] for e in json.loads(git("show", line.split()[1] + ":" + f)) for v in e["shell_version_map"].values()}
+    if prev:
+        common = cur.keys() & prev.keys()
+        print(line, sum(cur[k] != prev[k] for k in common), "of", len(common), "hashes changed")
+    prev = cur
+```
+
+Moving to just URLs is definitely the better option as this is all just about reducing the size of the extensions.json file (and removing the metadata entirely is even better than storing it in text). I'll test something out and make a new PR.
