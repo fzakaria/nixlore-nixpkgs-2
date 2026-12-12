@@ -1,19 +1,19 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] malt, tabby-agent, vivify: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 22:51:37 +0000
-Message-ID: <601573@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] contour, lemonbar, lemonbar-xft: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 22:54:39 +0000
+Message-ID: <601574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601574
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212225137.KOG2mFPEssv8sNFzqxJJu0_tU-2K9GgifYyxRxrhvAY@z>
+Message-ID: <20261212225439.ZDIol7cDTc0YpyWqtTiDmYU6JJ4D6VMmnQBwF3_IaDI@z>
 
-Adds bashNonInteractive to buildInputs of malt and vivify for the shebangs of installed scripts, and keeps nodejs in buildInputs of tabby-agent for its shebangs, because patchShebangs uses only host inputs for installed scripts.  Adds nodejs to nativeBuildInputs of tabby-agent, because strictDeps puts only nativeBuildInputs on PATH during the build.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
+Adds perl to nativeBuildInputs of lemonbar and lemonbar-xft for pod2man, because strictDeps puts only nativeBuildInputs on PATH during the build; contour only gains the two attributes.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
 
-Packages: malt, tabby-agent, vivify.
+Packages: contour, lemonbar, lemonbar-xft.
 
 ## Things done
 
@@ -50,5 +50,5 @@ Packages: malt, tabby-agent, vivify.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601573
+GitHub: https://github.com/NixOS/nixpkgs/pull/601574
 base-commit: a17f07738077750ad5f755481bf804072b56260b
