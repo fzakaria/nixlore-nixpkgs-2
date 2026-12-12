@@ -1,12 +1,12 @@
 From: "IanHollow" <72767437+IanHollow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] teams: 25255.703.3981.5698 -> 26304.1206.5384.1209
+Subject: [PATCH 1/1] navidromePlugins.audiomuseai: allow restricting HTTP hosts
 Date: Sat, 12 Dec 2026 19:44:30 +0000
-Message-ID: <601497.patch.dddc24313836@nixpkgs.nixlore.dev>
-In-Reply-To: <601497@nixpkgs.nixlore.dev>
-References: <601497@nixpkgs.nixlore.dev>
+Message-ID: <601498.patch.e4cf84693c58@nixpkgs.nixlore.dev>
+In-Reply-To: <601498@nixpkgs.nixlore.dev>
+References: <601498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601497/commits/dddc24313836450bf3cb761893e7305d5b76c612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601498/commits/e4cf84693c58e5ad577da2e7b93fab4baa318874
 X-GitHub-Login: IanHollow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,130 +14,72 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: OpenAI Codex (GPT-6.2-sol)
 ---
- pkgs/by-name/te/teams/package.nix | 66 +++++++++++++++----------------
- pkgs/by-name/te/teams/update.sh   | 16 ++++++++
- 2 files changed, 49 insertions(+), 33 deletions(-)
- create mode 100755 pkgs/by-name/te/teams/update.sh
+ pkgs/by-name/na/navidrome/plugins/README.md   | 15 +++++++++++++
+ .../navidrome/plugins/audiomuseai/package.nix | 22 +++++++++++++++++++
+ 2 files changed, 37 insertions(+)
 
-diff --git a/pkgs/by-name/te/teams/package.nix b/pkgs/by-name/te/teams/package.nix
-index 22bb6711d7e8..57eace3ced07 100644
---- a/pkgs/by-name/te/teams/package.nix
-+++ b/pkgs/by-name/te/teams/package.nix
-@@ -1,40 +1,19 @@
+diff --git a/pkgs/by-name/na/navidrome/plugins/README.md b/pkgs/by-name/na/navidrome/plugins/README.md
+index c418582112e2..e518196ebdf7 100644
+--- a/pkgs/by-name/na/navidrome/plugins/README.md
++++ b/pkgs/by-name/na/navidrome/plugins/README.md
+@@ -29,3 +29,18 @@ wasi arch's `callPackage`).
+ 
+ This builder uses the standard `buildRustPackage` under the hood (from within the
+ wasi arch's `callPackage`).
++
++### AudioMuse-AI HTTP hosts
++
++The AudioMuse-AI plugin can connect to a user-configured API host. For
++deployments with a fixed endpoint, set the package's `httpHosts` argument to
++limit the hosts authorized by its manifest. For a loopback API, configure the
++plugin's API URL with the IP address and select the package as follows.
++
++```nix
++services.navidrome.withPlugins = plugins: [
++  (plugins.audiomuseai.override {
++    httpHosts = [ "127.0.0.1" ];
++  })
++];
++```
+diff --git a/pkgs/by-name/na/navidrome/plugins/audiomuseai/package.nix b/pkgs/by-name/na/navidrome/plugins/audiomuseai/package.nix
+index c77ab498f08a..fc01edce3190 100644
+--- a/pkgs/by-name/na/navidrome/plugins/audiomuseai/package.nix
++++ b/pkgs/by-name/na/navidrome/plugins/audiomuseai/package.nix
+@@ -1,8 +1,17 @@
  {
++  buildPackages,
    lib,
--  stdenv,
-+  stdenvNoCC,
-   fetchurl,
-   xar,
-   pbzx,
-   cpio,
+   fetchFromGitHub,
+   buildNavidromeGoPlugin,
++  # Set this when the deployment controls the AudioMuse API endpoint.
++  httpHosts ? null,
  }:
++assert lib.assertMsg (
++  httpHosts == null
++  || (
++    httpHosts != [ ] && lib.all (host: builtins.isString host && host != "" && host != "*") httpHosts
++  )
++) "audiomuseai: httpHosts must contain one or more explicit host patterns";
+ buildNavidromeGoPlugin (finalAttrs: {
+   pname = "audiomuseai";
+   version = "12";
+@@ -16,6 +25,19 @@ buildNavidromeGoPlugin (finalAttrs: {
  
--let
-+stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "teams";
--  versions = {
--    darwin = "25255.703.3981.5698";
--  };
--  hashes = {
--    darwin = "sha256-p9tAvOJxoIO0d8z0qdfc4sokUNfaYKq2NtBHKOWYBM4=";
--  };
--  meta = {
--    description = "Microsoft Teams";
--    homepage = "https://teams.microsoft.com";
--    downloadPage = "https://teams.microsoft.com/downloads";
--    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
--    license = lib.licenses.unfree;
--    maintainers = with lib.maintainers; [ tricktron ];
--    platforms = [
--      "aarch64-darwin"
--    ];
--    mainProgram = "teams";
--  };
--in
--stdenv.mkDerivation {
--  inherit pname meta;
--  version = versions.darwin;
-+  version = "26304.1206.5384.1209";
+   vendorHash = "sha256-mXes+doBSa5kcfHp1cuzTz30wnyyPN7NLC0iOSL8FDo=";
  
-   src = fetchurl {
--    url = "https://statics.teams.cdn.office.net/production-osx/${versions.darwin}/MicrosoftTeams.pkg";
--    hash = hashes.darwin;
-+    url = "https://statics.teams.cdn.office.net/production-osx/${finalAttrs.version}/MicrosoftTeams.pkg";
-+    hash = "sha256-UjwXOULxN134wo/pchcRMTy1ZFYlehgCU6gL8ndIvoM=";
-   };
- 
-   nativeBuildInputs = [
-@@ -43,21 +22,42 @@ stdenv.mkDerivation {
-     cpio
-   ];
- 
-+  strictDeps = true;
-+  sourceRoot = ".";
-   unpackPhase = ''
--    xar -xf $src
-+    runHook preUnpack
-+    xar -xf "$src"
-+    runHook postUnpack
-   '';
- 
-   dontPatch = true;
-   dontConfigure = true;
-   dontBuild = true;
-+  # Preserve the vendor's Developer ID signature and notarized bundle.
-+  dontFixup = true;
- 
-   installPhase = ''
-     runHook preInstall
--    workdir=$(pwd)
--    APP_DIR=$out/Applications
--    mkdir -p $APP_DIR
--    cd $APP_DIR
--    pbzx -n "$workdir/MicrosoftTeams_app.pkg/Payload" | cpio -idm
++  # Navidrome packages the manifest from the build tree. Keep the upstream
++  # wildcard for user-configured API endpoints by default.
++  postPatch = lib.optionalString (httpHosts != null) ''
++    ${lib.getExe buildPackages.jq} -e --argjson hosts ${lib.escapeShellArg (builtins.toJSON httpHosts)} '
++      if .permissions.http.requiredHosts == ["*"] then
++        .permissions.http.requiredHosts = $hosts
++      else
++        error("unexpected upstream HTTP permissions")
++      end
++    ' manifest.json > manifest.json.tmp
++    mv manifest.json.tmp manifest.json
++  '';
 +
-+    install -d "$out/Applications" "$out/bin"
-+    pbzx -n MicrosoftTeams_app.pkg/Payload | cpio -idm -D "$out/Applications"
-+    test -x "$out/Applications/Microsoft Teams.app/Contents/MacOS/MSTeams"
-+    ln -s "$out/Applications/Microsoft Teams.app/Contents/MacOS/MSTeams" "$out/bin/teams"
-+
-     runHook postInstall
-   '';
--}
-+
-+  passthru.updateScript = ./update.sh;
-+
-+  meta = {
-+    description = "Microsoft Teams";
-+    homepage = "https://teams.microsoft.com";
-+    downloadPage = "https://teams.microsoft.com/downloads";
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+    license = lib.licenses.unfree;
-+    maintainers = with lib.maintainers; [ tricktron ];
-+    platforms = [ "aarch64-darwin" ];
-+    mainProgram = "teams";
-+    mainDarwinApp = "Microsoft Teams.app";
-+  };
-+})
-diff --git a/pkgs/by-name/te/teams/update.sh b/pkgs/by-name/te/teams/update.sh
-new file mode 100755
-index 000000000000..b17350317ca9
---- /dev/null
-+++ b/pkgs/by-name/te/teams/update.sh
-@@ -0,0 +1,16 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -i bash -p curl jq nix-update
-+# shellcheck shell=bash
-+
-+set -euo pipefail
-+
-+currentVersion=$(nix eval --raw --impure --expr '(import ./. { system = "aarch64-darwin"; config.allowUnfree = true; }).teams.version')
-+configUrl="https://config.teams.microsoft.com/config/v1/MicrosoftTeams/$currentVersion?environment=prod&audienceGroup=general&teamsRing=general&agent=TeamsBuilds"
-+version=$(
-+    curl --fail --silent --show-error --location "$configUrl" |
-+        jq -er '.BuildSettings.WebView2Canary.macOS.latestVersion | select(type == "string" and test("^[0-9]+(\\.[0-9]+){3}$"))'
-+)
-+
-+# The source is a fixed macOS payload. Fetch and hash it on the updater's
-+# system so the updater also works on Linux.
-+NIXPKGS_ALLOW_UNFREE=1 NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1 nix-update --version "$version" teams
+   meta = {
+     changelog = "https://github.com/NeptuneHub/AudioMuse-AI-NV-plugin/releases/tag/v${finalAttrs.version}";
+     description = "Navidrome plugin that integrates core AudioMuse-AI features into the Navidrome frontend.";
