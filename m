@@ -1,36 +1,31 @@
-From: "travbp" <travbp@users.noreply.github.com>
+From: "Travis" <112346662+travbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/bookorbit: drop nonexistent @chmod syscall group
-Date: Sat, 12 Dec 2026 21:52:56 +0000
-Message-ID: <601546@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/bookorbit: drop nonexistent @chmod syscall group
+Date: Sat, 12 Dec 2026 21:52:57 +0000
+Message-ID: <601546.patch.b0d920a26f61@nixpkgs.nixlore.dev>
+In-Reply-To: <601546@nixpkgs.nixlore.dev>
+References: <601546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601546/commits/b0d920a26f6159cf07a2ec06648f0d7969784f7c
 X-GitHub-Login: travbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-`SystemCallFilter` lists `@chmod`, which is not a systemd syscall group
-(`systemd-analyze syscall-filter` has `@chown` but no `@chmod`). systemd ignores
-the entry and logs on every daemon-reload:
-
-```
-bookorbit.service:58: Unknown system call group, ignoring: @chmod
-```
-
-The `chmod` family is already allowed through `@system-service` (via
-`@file-system`), and `~@privileged` does not remove it, so dropping the entry
-leaves the effective filter unchanged and only removes the warning.
-
-cc @iv-nn (maintainer)
-
-- Built on platform: x86_64-linux
-- Tested: a VM test of the service with this filter (applied as an override)
-  passes, and the warning is gone from the journal.
-- [x] Fits CONTRIBUTING.md
-
+@chmod is not a systemd syscall group, so systemd ignored it and logged  "Unknown system call group, ignoring: @chmod" on every reload. chmod is already allowed through @system-service, so the filter is unchanged.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601546
-base-commit: 99a61e6c29b39c59b3cfd1586b36a707c3c5c214
+ nixos/modules/services/web-apps/bookorbit.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/nixos/modules/services/web-apps/bookorbit.nix b/nixos/modules/services/web-apps/bookorbit.nix
+index 97a6a9eb73d5..7b6a671fe18d 100644
+--- a/nixos/modules/services/web-apps/bookorbit.nix
++++ b/nixos/modules/services/web-apps/bookorbit.nix
+@@ -161,7 +161,6 @@ in
+             "~@privileged"
+             "~@resources"
+             "@chown"
+-            "@chmod"
+           ];
+ 
+           RestrictAddressFamilies = [
