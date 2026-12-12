@@ -1,15 +1,16 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] minio: declarative creation of buckets/groups/policies/users (#89559)
-Date: Fri, 16 Oct 2026 13:45:48 +0000
-Message-ID: <164235.closed.1792158348@nixpkgs.nixlore.dev>
-In-Reply-To: <164235@nixpkgs.nixlore.dev>
-References: <164235@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_001/100]_lrdf:_enable_strictDeps,_structuredAttrs,_fix_v?= =?utf-8?q?ersion,_modernize_(#59=E2=80=A6?=
+Date: Sat, 12 Dec 2026 15:19:13 +0000
+Message-ID: <601400.patch.c48ec4888de4@nixpkgs.nixlore.dev>
+In-Reply-To: <601400@nixpkgs.nixlore.dev>
+References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164235
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/c48ec4888de44b2d52a3665a55e739dba2868703
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212151913.ycsIMFmfzfXejSZxuZbACXLbP63QbbO81S1xrPm5Dmg@z>
 
-Closed without merging.
+[nixlore: commit c48ec4888de44b2d52a3665a55e739dba2868703 is a merge and has no patch of its own.]
