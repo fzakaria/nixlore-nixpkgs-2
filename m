@@ -1,17 +1,17 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] colordiff, debian-goodies, git-open, gitstatus and 3 more: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 00:22:02 +0000
-Message-ID: <601098@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] andi, apbs, blast-bin, libcifpp and 3 more: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 08:39:37 +0000
+Message-ID: <601194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601194
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212002202.nkq02nVCFhot-pop5SYczj-8eH1sAmbpEoUKpYr50NI@z>
+Message-ID: <20261212083937.ReH3bGm1vrReOThVQl_bAZy24V8SMjl_3Z8f18h3Xrk@z>
 
-Adds bashNonInteractive to buildInputs of all seven packages for the shebangs of installed scripts, because patchShebangs uses only host inputs for installed scripts.  The diff changes nothing else.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
+Adds bashNonInteractive to buildInputs for the shebangs of installed scripts (apbs, blast-bin, libcifpp, mafft, textlint, zenn-cli), because patchShebangs uses only host inputs for installed scripts.  Moves python3 of apbs from buildInputs to nativeBuildInputs, because strictDeps puts only nativeBuildInputs on PATH during the build.  Changes glib in andi from nativeCheckInputs to checkInputs, because checkInputs are host inputs for the check phase (libraries the tests link) and nativeCheckInputs are tools it runs.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
 
 ## Things done
 
@@ -48,5 +48,5 @@ Adds bashNonInteractive to buildInputs of all seven packages for the shebangs of
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601098
-base-commit: 5f9d1f822b7bc6a69943f2de75118a7ca4aa5e17
+GitHub: https://github.com/NixOS/nixpkgs/pull/601194
+base-commit: e353c1182a03116ab466431d643f0b197fb34e94
