@@ -1,71 +1,42 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ukmm: fix build with zstd 1.6
-Date: Sat, 12 Dec 2026 20:30:09 +0000
-Message-ID: <601529.patch.d7e3dd020c2f@nixpkgs.nixlore.dev>
-In-Reply-To: <601529@nixpkgs.nixlore.dev>
-References: <601529@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] azure-sdk-for-cpp.core: 1.16.3 -> 1.16.5
+Date: Sat, 12 Dec 2026 20:40:51 +0000
+Message-ID: <601532.patch.3a2858decb3d@nixpkgs.nixlore.dev>
+In-Reply-To: <601532@nixpkgs.nixlore.dev>
+References: <601532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601529/commits/d7e3dd020c2f7728fe5581d5a698e2e404d0c4f8
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601532/commits/3a2858decb3dc71322b31f3d95982514792a3f3c
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212203009.es-2iYALKqDYIMt0JwUpNdDLLOtU4su9PHSIveAlOhU@z>
+Message-ID: <20261212204051.30PXEKLke110QQX98D4tIxS5AdrS63feYsnU-g7zJ54@z>
 
-Assisted-by: Claude Code (claude-opus-5-5)
+(cherry picked from commit 7389157af83b370dfd159cf3dcb9b097fedf53ac)
 ---
- pkgs/by-name/uk/ukmm/package.nix    |  7 ++++++-
- pkgs/by-name/uk/ukmm/zstd-1.6.patch | 25 +++++++++++++++++++++++++
- 2 files changed, 31 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/by-name/uk/ukmm/zstd-1.6.patch
+ pkgs/development/libraries/azure-sdk-for-cpp/core.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/uk/ukmm/package.nix b/pkgs/by-name/uk/ukmm/package.nix
-index 8abee2cbb2429..b9df832c22206 100644
---- a/pkgs/by-name/uk/ukmm/package.nix
-+++ b/pkgs/by-name/uk/ukmm/package.nix
-@@ -27,7 +27,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     hash = "sha256-6oScJDuxEfYNfrWL2kakTs3wKNju8mcGb7SozR9berc=";
+diff --git a/pkgs/development/libraries/azure-sdk-for-cpp/core.nix b/pkgs/development/libraries/azure-sdk-for-cpp/core.nix
+index d986815ceef33..5af680361043b 100644
+--- a/pkgs/development/libraries/azure-sdk-for-cpp/core.nix
++++ b/pkgs/development/libraries/azure-sdk-for-cpp/core.nix
+@@ -10,7 +10,7 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "azure-sdk-for-cpp-core";
+-  version = "1.16.3";
++  version = "1.16.5";
+   outputs = [
+     "out"
+     "dev"
+@@ -20,7 +20,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "Azure";
+     repo = "azure-sdk-for-cpp";
+     tag = "azure-core_${finalAttrs.version}";
+-    hash = "sha256-1OLyTwjfSunwvDMbMTNw0w8txhJxXthtAVeFf7abrIs=";
++    hash = "sha256-BlbK2pMQKT+kF/7Ecwu9VeC+uEhvrGfRuzR+OSttWrk=";
    };
+   sourceRoot = "${finalAttrs.src.name}/sdk/core/azure-core";
  
--  cargoHash = "sha256-L55bxQLoeaPELhDhxyYSQBtNs4IYlNPebryhy6SgH6E=";
-+  cargoPatches = [
-+    # Update zstd-safe to fix the build with zstd 1.6, remove with the next release
-+    ./zstd-1.6.patch
-+  ];
-+
-+  cargoHash = "sha256-6gecf7fbA2L5VN3TfRY7YmEA6mdZX4RSAVb3VU6bvyc=";
- 
-   nativeBuildInputs = [
-     cmake
-diff --git a/pkgs/by-name/uk/ukmm/zstd-1.6.patch b/pkgs/by-name/uk/ukmm/zstd-1.6.patch
-new file mode 100644
-index 0000000000000..600e69c5c42ca
---- /dev/null
-+++ b/pkgs/by-name/uk/ukmm/zstd-1.6.patch
-@@ -0,0 +1,25 @@
-+--- a/Cargo.lock
-++++ b/Cargo.lock
-+@@ -7287,18 +7287,18 @@
-+ 
-+ [[package]]
-+ name = "zstd-safe"
-+-version = "7.2.4"
-++version = "7.4.2"
-+ source = "registry+https://github.com/rust-lang/crates.io-index"
-+-checksum = "8f49c4d5f0abb602a93fb8736af2a4f4dd9512e36f7f570d66e65ff867ed3b9d"
-++checksum = "df2575690b2a3eccad509fe7898cdde32a5afca06a06449ff4dcfb318c7b7281"
-+ dependencies = [
-+  "zstd-sys",
-+ ]
-+ 
-+ [[package]]
-+ name = "zstd-sys"
-+-version = "2.0.16+zstd.1.5.7"
-++version = "2.2.0+zstd.1.6.0"
-+ source = "registry+https://github.com/rust-lang/crates.io-index"
-+-checksum = "91e19ebc2adc8f83e43039e79776e3fda8ca919132d68a1fed6a5faca2683748"
-++checksum = "c3f4089cda6dda4dc43c43dd9f8964140064fd2f752f3da46c3a483c3c175160"
-+ dependencies = [
-+  "bindgen",
-+  "cc",
