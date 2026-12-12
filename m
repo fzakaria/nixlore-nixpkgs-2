@@ -1,19 +1,15 @@
-From: "ser" <ser@users.noreply.github.com>
+From: "sophiebsw" <sophiebsw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] casdoor: init at 1.343.0
-Date: Wed, 04 Nov 2026 04:53:34 +0000
-Message-ID: <238638.c6622902784@nixpkgs.nixlore.dev>
-In-Reply-To: <238638@nixpkgs.nixlore.dev>
-References: <238638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] archon-lite: 9.6.260 -> 9.7.55
+Date: Sat, 12 Dec 2026 23:04:21 +0000
+Message-ID: <601576.c7661655637@nixpkgs.nixlore.dev>
+In-Reply-To: <601576@nixpkgs.nixlore.dev>
+References: <601576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238638#issuecomment-6622902784
-X-GitHub-Login: ser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601576#issuecomment-7661655637
+X-GitHub-Login: sophiebsw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hello guys, as this PR is obviously stalled, I have created another fresh PR.
-
-https://github.com/NixOS/nixpkgs/pull/582989
-
-I would be very grateful if you have a look and review.
+@NixOS/nixpkgs-merge-bot merge
