@@ -1,19 +1,19 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] dkimproxy, fetchmail, fetchmail_7, leafnode1 and 6 more: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 12:23:29 +0000
-Message-ID: <601311@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/12] ani-skip, emojify, imgurbash2, psql2csv and 8 more: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 12:26:31 +0000
+Message-ID: <601313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601311
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601313
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212122329.p6B1Ooz7q_gXDTitb2s2FCQo-RhuRFAqwA4-IFp9xBQ@z>
+Message-ID: <20261212122631.GvYV0cj2S0KPE_ZBAte3s02kE_3X8gm2NaRuRRyW-rc@z>
 
-Adds bashNonInteractive to buildInputs for the shebangs of installed scripts (fetchmail, fetchmail_7, mutt-wizard, nmh, procmail, tmpmail), because patchShebangs uses only host inputs for installed scripts; fetchmail_7 also gets libintl.  Adds perl to nativeBuildInputs (dkimproxy, sieve-connect), moves bison and flex there (mairix), and passes store paths of the Python interpreter (fetchmail, fetchmail_7) and pcre2-config (leafnode1) as configure flags, because strictDeps puts only nativeBuildInputs on PATH during the build.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
+Adds bashNonInteractive to buildInputs of eleven packages for the shebangs of installed scripts, because patchShebangs uses only host inputs for installed scripts; script-directory also gets gnused.  imgurbash2 writes its shebang with bashNonInteractive instead of `bash`, which is the interactive build with readline.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
 
-Packages: dkimproxy, fetchmail, fetchmail_7, leafnode1, mairix, mutt-wizard, nmh, procmail, sieve-connect, tmpmail.
+Packages: ani-skip, emojify, imgurbash2, psql2csv, screenfetch, script-directory, surfraw, theme-sh, todo-txt-cli, translate-shell, with-shell, wtwitch.
 
 ## Things done
 
@@ -50,5 +50,5 @@ Packages: dkimproxy, fetchmail, fetchmail_7, leafnode1, mairix, mutt-wizard, nmh
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601311
+GitHub: https://github.com/NixOS/nixpkgs/pull/601313
 base-commit: b87562a3f61fbf8183b05d79be42f15d8df5308d
