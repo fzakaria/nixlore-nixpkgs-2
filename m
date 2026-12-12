@@ -1,12 +1,12 @@
 From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] noriskclient-launcher-unwrapped: 0.6.31 -> 0.6.32
-Date: Sat, 12 Dec 2026 22:38:17 +0000
-Message-ID: <601563.patch.6902ed0e52b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] noriskclient-launcher-unwrapped: disable self-update
+Date: Sat, 12 Dec 2026 22:38:18 +0000
+Message-ID: <601563.patch.9e7f2c4faf80@nixpkgs.nixlore.dev>
 In-Reply-To: <601563@nixpkgs.nixlore.dev>
 References: <601563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601563/commits/6902ed0e52b55cf25f932d7053c06107766d1e2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601563/commits/9e7f2c4faf802d39f4ffa05bc4e096d75d75efe1
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,55 +14,45 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- .../no/noriskclient-launcher-unwrapped/package.nix     | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ .../disable-self-update.patch                   | 17 +++++++++++++++++
+ .../noriskclient-launcher-unwrapped/package.nix |  3 +++
+ 2 files changed, 20 insertions(+)
+ create mode 100644 pkgs/by-name/no/noriskclient-launcher-unwrapped/disable-self-update.patch
 
+diff --git a/pkgs/by-name/no/noriskclient-launcher-unwrapped/disable-self-update.patch b/pkgs/by-name/no/noriskclient-launcher-unwrapped/disable-self-update.patch
+new file mode 100644
+index 000000000000..60e1bf309a77
+--- /dev/null
++++ b/pkgs/by-name/no/noriskclient-launcher-unwrapped/disable-self-update.patch
+@@ -0,0 +1,17 @@
++--- a/src-tauri/src/utils/updater_utils.rs
+++++ b/src-tauri/src/utils/updater_utils.rs
++@@ -121,10 +121,14 @@
++ /// # Returns
++ ///
++ /// * `Result<Option<UpdateCheckResult>>` - Detailed update information with the pending update, or None if up to date.
+++#[allow(unreachable_code)]
++ pub async fn check_update_available_detailed(
++     app_handle: &AppHandle,
++     is_beta_channel: bool,
++ ) -> AppResult<Option<UpdateCheckResult>> {
+++    // Updates are managed by Nix
+++    return Ok(None);
+++
++     let current_version = app_handle.package_info().version.to_string();
++     let channel = if is_beta_channel { "Beta" } else { "Stable" };
++ 
 diff --git a/pkgs/by-name/no/noriskclient-launcher-unwrapped/package.nix b/pkgs/by-name/no/noriskclient-launcher-unwrapped/package.nix
-index b41bba52d750..c92e40ddb110 100644
+index c92e40ddb110..feae80e91eae 100644
 --- a/pkgs/by-name/no/noriskclient-launcher-unwrapped/package.nix
 +++ b/pkgs/by-name/no/noriskclient-launcher-unwrapped/package.nix
-@@ -1,4 +1,5 @@
- {
-+  alsa-lib,
-   cargo-tauri,
-   desktop-file-utils,
-   fetchFromGitHub,
-@@ -19,18 +20,18 @@
+@@ -40,6 +40,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "noriskclient-launcher-unwrapped";
--  version = "0.6.31";
-+  version = "0.6.32";
- 
-   src = fetchFromGitHub {
-     owner = "NoRiskClient";
-     repo = "noriskclient-launcher";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-nT7pShX4EO6n/RMbE8LRDAWLzLQzGf/9N3EoSNwHSTc=";
-+    hash = "sha256-pz8hFafP1DwgivA+wD8uyCV/W+RoKGfalTzii6m140o=";
-   };
- 
-   yarnOfflineCache = fetchYarnDeps {
-     yarnLock = "${finalAttrs.src}/yarn.lock";
--    hash = "sha256-qXAorelPZzL4nqY3of54Mna69J8aULOVLc0vMkd7vfU=";
-+    hash = "sha256-I5DKzbeVFWgqpVbWcSN1rLdc8Z9L4KpTMFHhhQA52Tk=";
-   };
- 
-   patches = [
-@@ -46,7 +47,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       --replace-fail "libayatana-appindicator3.so.1" "${libayatana-appindicator}/lib/libayatana-appindicator3.so.1"
-   '';
- 
--  cargoHash = "sha256-/5WBWzz8PQb5HMJsaybpbeoMUjAomlgivoIsLHxxJ2A=";
-+  cargoHash = "sha256-fKs1SoFTxQlRzmBAukVucsNWgehkseFF0m+mYtsI75U=";
- 
-   cargoRoot = "src-tauri";
-   buildAndTestSubdir = finalAttrs.cargoRoot;
-@@ -60,6 +61,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     # Make the launcher find java from PATH, instead of downloading its own, which is not going to work on NixOS.
+     ./java-from-path.patch
++
++    # Make the launcher not update itself, as it would try to install a .deb package with dpkg.
++    ./disable-self-update.patch
    ];
  
-   buildInputs = [
-+    alsa-lib
-     glib
-     gtk3
-     libayatana-appindicator
+   postPatch = ''
