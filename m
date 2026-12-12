@@ -1,44 +1,51 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] python3Packages.pikepdf: 10.18.3 -> 10.18.4
-Date: Sat, 12 Dec 2026 15:19:20 +0000
-Message-ID: <601400.patch.d82a905c3ed1@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] gst_all_1.gst-plugins-bad: remove unused gnutls dependency
+Date: Sat, 12 Dec 2026 15:19:21 +0000
+Message-ID: <601400.patch.edc7743494ef@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/d82a905c3ed1c0718e99c9ed54776ccf62c23c3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/edc7743494ef016c2318ee6f89331160d1020536
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151920.utWZtV69fE3o8u6mmvCcgsu6wkRxt-0sHdEHFyipNuc@z>
+Message-ID: <20261212151921.jjeP2jbVSlhcaRi_yddSjxe5dpQ9bNJc0UqvmaFjfNQ@z>
 
-Diff: https://github.com/pikepdf/pikepdf/compare/v10.18.3...v10.18.4
-
-Changelog: https://github.com/pikepdf/pikepdf/blob/v10.18.4/docs/releasenotes/version10.md
+In the gstreamer source code, the only mention of `gnutls` in -bad is
+`libcurl3-gnutls-dev` in a README, nothing in source. `gnutls` does have
+corresponding source in -good, but that does not have an effect while
+openssl is in use. Thus, gnutls seems unused here.
 ---
- pkgs/development/python-modules/pikepdf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/gstreamer/bad/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pikepdf/default.nix b/pkgs/development/python-modules/pikepdf/default.nix
-index 437f3723ce1b..3bddc6eb011b 100644
---- a/pkgs/development/python-modules/pikepdf/default.nix
-+++ b/pkgs/development/python-modules/pikepdf/default.nix
-@@ -26,7 +26,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pikepdf";
--  version = "10.18.3";
-+  version = "10.18.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-@@ -39,7 +39,7 @@ buildPythonPackage (finalAttrs: {
-     postFetch = ''
-       rm "$out/.git_archival.txt"
-     '';
--    hash = "sha256-2JssGs0Q65rYmFhE46BHPmyrnvGFQF+fJEc6fbbKmxc=";
-+    hash = "sha256-X2M9ph3UbdrAvIxW2nec2PIbFQzPESvNLZgtIMsl/K4=";
-   };
- 
-   patches = [
+diff --git a/pkgs/development/libraries/gstreamer/bad/default.nix b/pkgs/development/libraries/gstreamer/bad/default.nix
+index 4fe7af0725e5..84d935edb697 100644
+--- a/pkgs/development/libraries/gstreamer/bad/default.nix
++++ b/pkgs/development/libraries/gstreamer/bad/default.nix
+@@ -2,7 +2,6 @@
+   lib,
+   stdenv,
+   fetchurl,
+-  fetchpatch,
+   replaceVars,
+   meson,
+   ninja,
+@@ -85,7 +84,6 @@
+   libva,
+   wayland,
+   libwebp,
+-  gnutls,
+   mjpegtools,
+   libGL,
+   addDriverRunpath,
+@@ -192,7 +190,6 @@ stdenv.mkDerivation (finalAttrs: {
+     srtp
+     fluidsynth
+     libwebp
+-    gnutls
+     game-music-emu
+     openssl
+     libxml2
