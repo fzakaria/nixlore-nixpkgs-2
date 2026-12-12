@@ -1,41 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fk29g" <fk29g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuicr: 0.30.0 -> 0.31.0
-Date: Sat, 12 Dec 2026 22:05:33 +0000
-Message-ID: <601449.c7660812730@nixpkgs.nixlore.dev>
-In-Reply-To: <601449@nixpkgs.nixlore.dev>
-References: <601449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teamspeak6-client: 6.0.0-beta5.2 -> 6.0.0-beta5.3, fetch from Internet Archive
+Date: Sat, 12 Dec 2026 22:05:46 +0000
+Message-ID: <601375.c7660815793@nixpkgs.nixlore.dev>
+In-Reply-To: <601375@nixpkgs.nixlore.dev>
+References: <601375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601449#issuecomment-7660812730
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601375#issuecomment-7660815793
+X-GitHub-Login: fk29g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> ```suggestion
+>     url = "https://web.archive.org/web/20261212135413/https://files.teamspeak-services.com/pre_releases/client/${finalAttrs.version}/teamspeak-client.tar.xz";
+> ```
+>
+> Nitpick, LGTM otherwise.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I also thought about doing this but decided against it since (to me)
+this implies the archive url is dynamic, whereas it actually needs to be
+fully replaced each update.
 
-Command: `nixpkgs-review pr 601449`
-Commit: `3b7952e401f91bad8adb61f48dfb178ac66fc2e4`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- tuicr
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- tuicr
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- tuicr
+Yes, the version string is always going to be contained, but *this exact
+url* will never contain another version string. So hard coding feels
+more natural to me here.
