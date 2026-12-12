@@ -1,17 +1,17 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] andi, apbs, blast-bin, libcifpp and 3 more: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 08:39:37 +0000
-Message-ID: <601194@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] fcitx5-{gtk,lua,rime,table-extra,table-other}: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 08:42:39 +0000
+Message-ID: <601195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601195
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212083937.ReH3bGm1vrReOThVQl_bAZy24V8SMjl_3Z8f18h3Xrk@z>
+Message-ID: <20261212084239.krfnRUQc0edKYdrf46rBCgg8OxT-hUtHTRG0N8tr0Lk@z>
 
-Adds bashNonInteractive to buildInputs for the shebangs of installed scripts (apbs, blast-bin, libcifpp, mafft, textlint, zenn-cli), because patchShebangs uses only host inputs for installed scripts.  Moves python3 of apbs from buildInputs to nativeBuildInputs, because strictDeps puts only nativeBuildInputs on PATH during the build.  Changes glib in andi from nativeCheckInputs to checkInputs, because checkInputs are host inputs for the check phase (libraries the tests link) and nativeCheckInputs are tools it runs.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
+Moves extra-cmake-modules from nativeBuildInputs to buildInputs in all five packages, because under strictDeps the setup hooks add only host inputs (buildInputs) to CMake's search path and find_package(ECM) needs it there.  In fcitx5-table-extra and fcitx5-table-other it also moves libime and fcitx5 to buildInputs for the same reason and keeps libime in nativeBuildInputs for libime_tabledict.  fcitx5-lua only gains strictDeps because it already sets structuredAttrs.  Built on x86_64-linux and aarch64-linux.  Related: #205690.
 
 ## Things done
 
@@ -20,7 +20,7 @@ Adds bashNonInteractive to buildInputs for the shebangs of installed scripts (ap
 - Built on platform:
   - [x] x86_64-linux
   - [x] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
@@ -48,5 +48,5 @@ Adds bashNonInteractive to buildInputs for the shebangs of installed scripts (ap
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601194
+GitHub: https://github.com/NixOS/nixpkgs/pull/601195
 base-commit: e353c1182a03116ab466431d643f0b197fb34e94
