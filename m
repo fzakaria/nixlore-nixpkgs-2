@@ -1,46 +1,27 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] noriskclient-launcher-unwrapped: 0.6.31 -> 0.6.32, disable self-update
-Date: Sat, 12 Dec 2026 23:00:48 +0000
-Message-ID: <601563.c7661602273@nixpkgs.nixlore.dev>
-In-Reply-To: <601563@nixpkgs.nixlore.dev>
-References: <601563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] lean4: 4.35.0 -> 4.36.0, unify with `leanPackages.lean4`
+Date: Sat, 12 Dec 2026 23:01:02 +0000
+Message-ID: <587419.rc4901110936@nixpkgs.nixlore.dev>
+In-Reply-To: <587419.patch.af107393a992@nixpkgs.nixlore.dev>
+References: <587419@nixpkgs.nixlore.dev> <587419.patch.af107393a992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601563#issuecomment-7661602273
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587419#discussion_r4901110936
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/pkgs/by-name/le/lean4/package.nix b/pkgs/by-name/le/lean4/package.nix
+> @@ -30,29 +47,32 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +  patches = [
+> +    # Darwin's stdenv uses GNU sed and the GNU coreutils
+> +    ./macos-test-flags-gnu.patch
+>  
+> -  preConfigure = ''
+> -    patchShebangs stage0/src/bin/ src/bin/
+> +    # Don't export `libcadical.a`'s symbols in Lean's shared libraries
+> +    ./cadical-no-reexport.patch
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
-
-Command: `nixpkgs-review pr 601563`
-Commit: [`9e7f2c4faf802d39f4ffa05bc4e096d75d75efe1`](https://github.com/NixOS/nixpkgs/commit/9e7f2c4faf802d39f4ffa05bc4e096d75d75efe1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9e7f2c4faf802d39f4ffa05bc4e096d75d75efe1..pull/601563/head))
-Merge: [`a153d73fd7c50b78eea9e61c331f8f5077ae38ae`](https://github.com/NixOS/nixpkgs/commit/a153d73fd7c50b78eea9e61c331f8f5077ae38ae)
-
-Triggered by @iedame (60272)
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/49035486399/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- noriskclient-launcher-unwrapped
-- noriskclient-launcher
-
----
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- noriskclient-launcher-unwrapped
-- noriskclient-launcher
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+Can we upstream this or link an issue/PR where they refused this patch?
