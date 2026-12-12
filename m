@@ -1,24 +1,125 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.11] python3Packages.orjson: turn into wrapper around meteorjson
-Date: Sat, 12 Dec 2026 20:06:12 +0000
-Message-ID: <601514@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.orjson: turn into wrapper around meteorjson
+Date: Sat, 12 Dec 2026 20:06:13 +0000
+Message-ID: <601514.patch.4e1733bb0ebe@nixpkgs.nixlore.dev>
+In-Reply-To: <601514@nixpkgs.nixlore.dev>
+References: <601514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601514/commits/4e1733bb0ebe678e86584739e12a9f9b1fc2476d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.11`, triggered by a label in #600461.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit e62237027905b00a410d1360c91aac5bb3a97ba3)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601514
-base-commit: 4665597c0fb3824838c8acb4e5dd05115fd431b8
+ .../python-modules/orjson/default.nix         | 64 ++++++++-----------
+ 1 file changed, 25 insertions(+), 39 deletions(-)
+
+diff --git a/pkgs/development/python-modules/orjson/default.nix b/pkgs/development/python-modules/orjson/default.nix
+index 52c6d9d67991..6d8845adb7bf 100644
+--- a/pkgs/development/python-modules/orjson/default.nix
++++ b/pkgs/development/python-modules/orjson/default.nix
+@@ -1,21 +1,16 @@
+ {
+   lib,
+-  stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
+ 
+   # build-system
+-  rustPlatform,
++  flit-core,
+ 
+-  # native dependencies
+-  libiconv,
++  # dependencies
++  meteorjson,
+ 
+   # tests
+-  numpy,
+-  psutil,
+   pytestCheckHook,
+-  python-dateutil,
+-  pytz,
+ 
+   # for passthru.tests
+   falcon,
+@@ -27,39 +22,36 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "orjson";
+-  version = "3.13.0";
++  inherit (meteorjson) version;
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+-    owner = "ijl";
+-    repo = "orjson";
+-    tag = finalAttrs.version;
+-    hash = "sha256-AFHhZWHDAmSH1TFm4YOnUCpXaAmTgbjPus3GnMTSqA4=";
++    owner = "conda-forge";
++    repo = "orjson-feedstock";
++    # https://github.com/conda-forge/orjson-feedstock/pull/1
++    rev = "51622bfa44eb4ee01cab2403ca89cf4a498330c7";
++    hash = "sha256-5v/EDgETeUu7077eUUPn6K3MEx+UWNPdxeJuL5vE7FA=";
+   };
+ 
+-  patches = [
+-    # fix missing target_arch checks for avx512 feature
+-    ./cross-arch-compat.patch
+-  ];
++  sourceRoot = "${finalAttrs.src.name}/recipe/orjson-shim";
+ 
+-  cargoDeps = rustPlatform.fetchCargoVendor {
+-    inherit (finalAttrs) pname version src;
+-    hash = "sha256-2D+P3TyJkJuLexikbwJZ9Og9dIoQVEKTtIp3xPT2VYM=";
+-  };
++  postPatch = ''
++    ls -al
++    substituteInPlace pyproject.toml \
++      --replace-fail 'flit_core>=3.4,<4' flit_core
++  '';
+ 
+-  nativeBuildInputs = with rustPlatform; [
+-    cargoSetupHook
+-    maturinBuildHook
+-  ];
++  build-system = [ flit-core ];
+ 
+-  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
++  dependencies = [ meteorjson ];
+ 
+   nativeCheckInputs = [
+-    numpy
+-    psutil
+     pytestCheckHook
+-    python-dateutil
+-    pytz
++  ];
++
++  enabledTestPaths = [
++    "../test_orjson_alias.py"
++    "../test_security_fixes.py"
+   ];
+ 
+   pythonImportsCheck = [ "orjson" ];
+@@ -75,14 +67,8 @@ buildPythonPackage (finalAttrs: {
+   };
+ 
+   meta = {
+-    description = "Fast, correct Python JSON library supporting dataclasses, datetimes, and numpy";
+-    homepage = "https://github.com/ijl/orjson";
+-    changelog = "https://github.com/ijl/orjson/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+-    license = with lib.licenses; [
+-      asl20
+-      mit
+-    ];
+-    platforms = lib.platforms.unix;
+-    maintainers = with lib.maintainers; [ misuzu ];
++    description = "Alias that makes `import orjson` load meteorjson";
++    license = lib.licenses.mpl20;
++    inherit (meteorjson.meta) changelog homepage maintainers;
+   };
+ })
