@@ -1,37 +1,43 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] extract_url: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 20:09:00 +0000
-Message-ID: <601516.patch.8f5a2afb9a77@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] semver-tool: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 20:09:01 +0000
+Message-ID: <601516.patch.ba29cecf2390@nixpkgs.nixlore.dev>
 In-Reply-To: <601516@nixpkgs.nixlore.dev>
 References: <601516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601516/commits/8f5a2afb9a77052ae17a9265c3562b21a0824917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601516/commits/ba29cecf2390d3d66e65ef5f173f2f6d87e50455
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ex/extract_url/package.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ pkgs/by-name/se/semver-tool/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/by-name/ex/extract_url/package.nix b/pkgs/by-name/ex/extract_url/package.nix
-index 96a13ab7a562..528e7fcbea2c 100644
---- a/pkgs/by-name/ex/extract_url/package.nix
-+++ b/pkgs/by-name/ex/extract_url/package.nix
-@@ -28,7 +28,13 @@ stdenv.mkDerivation (finalAttrs: {
-     sha256 = "05589lp15jmcpbj4y9a3hmf6n2gsqrm4ybcyh3hd4j6pc7hmnhny";
+diff --git a/pkgs/by-name/se/semver-tool/package.nix b/pkgs/by-name/se/semver-tool/package.nix
+index 6b8fef22e845..9dafc1a6af45 100644
+--- a/pkgs/by-name/se/semver-tool/package.nix
++++ b/pkgs/by-name/se/semver-tool/package.nix
+@@ -2,6 +2,7 @@
+   stdenv,
+   lib,
+   fetchFromGitHub,
++  bashNonInteractive,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -15,6 +16,12 @@ stdenv.mkDerivation (finalAttrs: {
+     sha256 = "sha256-BnHuiCxE0VjzMWFTEMunQ9mkebQKIKbbMxZVfBUO57Y=";
    };
  
--  nativeBuildInputs = [ makeWrapper ];
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
-+  nativeBuildInputs = [
-+    makeWrapper
-+    perlPackages.perl # podchecker, pod2man and the syntax check
-+  ];
-   buildInputs = [ perlPackages.perl ] ++ perlDeps;
++  # Shebang of bin/semver
++  buildInputs = [ bashNonInteractive ];
++
+   dontBuild = true; # otherwise we try to 'make' which fails.
  
-   makeFlags = [ "prefix=$(out)" ];
+   installPhase = ''
