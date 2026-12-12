@@ -1,16 +1,16 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3.pkgs.openexr: fix build
-Date: Sat, 12 Dec 2026 17:57:05 +0000
-Message-ID: <601430.c7656945688@nixpkgs.nixlore.dev>
+Date: Sat, 12 Dec 2026 18:01:05 +0000
+Message-ID: <601430.c7657006609@nixpkgs.nixlore.dev>
 In-Reply-To: <601430@nixpkgs.nixlore.dev>
 References: <601430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601430#issuecomment-7656945688
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601430#issuecomment-7657006609
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212175705.KncIp7d9Pu08hN2MBvotFkASQwWhm_Qm_igr4S7AhDM@z>
+Message-ID: <20261212180105.5I51CB7EyMci3oP8FHoB9vTw0pCtOGiZ3EG-0tCKhU4@z>
 
-it seems it's already the case
+ah woops, sorry, i misremembered the last update 😅
