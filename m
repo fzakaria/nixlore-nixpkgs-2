@@ -1,64 +1,28 @@
-From: "IanHollow" <IanHollow@users.noreply.github.com>
+From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] navidromePlugins.audiomuseai: allow restricting HTTP hosts
-Date: Sat, 12 Dec 2026 19:44:29 +0000
-Message-ID: <601498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fmodstudio: init at 2.03.16
+Date: Sat, 12 Dec 2026 20:02:33 +0000
+Message-ID: <491823.c7658872069@nixpkgs.nixlore.dev>
+In-Reply-To: <491823@nixpkgs.nixlore.dev>
+References: <491823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601498
-X-GitHub-Login: IanHollow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491823#issuecomment-7658872069
+X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212194429.wsfYgAaw_zBGAo8BsLKpg_3111eE7wnr1iWzPFI7eqw@z>
 
-Add an optional `httpHosts` argument for deployments with a fixed AudioMuse API endpoint. A loopback deployment can narrow the plugin’s HTTP permission to `127.0.0.1`, while the default follows the upstream wildcard. Both builds produced byte-identical WASM, and the host list was the only difference between their manifests.
-```nix
-services.navidrome.withPlugins = plugins: [
-  (plugins.audiomuseai.override {
-    httpHosts = [ "127.0.0.1" ];
-  })
-];
-```
-[AudioMuse-AI v12 manifest](https://github.com/NeptuneHub/AudioMuse-AI-NV-plugin/blob/v12/manifest.json)
+## `nixpkgs-review` result
 
-## Things done
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Default and restricted WASI archives cross-built on x86_64-linux
-  - [x] WASM and manifest comparison
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-Assisted-by: OpenAI Codex (GPT-6.2-sol). The contributor selected the summary and supplied it for the description.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Command: `nixpkgs-review pr 491823 --additional-package fmodstudio.tests.build-example-banks`
+Commit: `ecece29dd9710bdf8c9155ffaff1806cf6fd17b2`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601498
-base-commit: 560a17fc53506853ba4e2992245576e77e4cb0d8
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- fmodstudio.tests.build-example-banks
+- icu56
