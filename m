@@ -1,68 +1,30 @@
-From: "sinavir" <sinavir@sinavir.fr>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gvisor: build and install the sidecar binaries
-Date: Sat, 12 Dec 2026 22:49:49 +0000
-Message-ID: <601572.patch.3d0aa6161bd9@nixpkgs.nixlore.dev>
-In-Reply-To: <601572@nixpkgs.nixlore.dev>
-References: <601572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] archon-lite: 9.6.260 -> 9.7.55
+Date: Sat, 12 Dec 2026 22:50:19 +0000
+Message-ID: <601554.c7661453819@nixpkgs.nixlore.dev>
+In-Reply-To: <601554@nixpkgs.nixlore.dev>
+References: <601554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601572/commits/3d0aa6161bd90492ae2314f87ed39f1f6b82e233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601554#issuecomment-7661453819
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This also adds grist to the tests
+@sophiebsw wants to merge this PR.
 
-Co-authored-by: Raito Bezarius <masterancpp@gmail.com>
-(cherry picked from commit 5a6f0e487ab26862f7633c695e2e69abbd71c8d8)
----
- pkgs/by-name/gv/gvisor/package.nix | 21 ++++++++++++++++++++-
- 1 file changed, 20 insertions(+), 1 deletion(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: sophiebsw is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: sophiebsw is a maintainer of all touched packages on the master branch.
 
-diff --git a/pkgs/by-name/gv/gvisor/package.nix b/pkgs/by-name/gv/gvisor/package.nix
-index 088c36f91c6a..8a92b984e5d7 100644
---- a/pkgs/by-name/gv/gvisor/package.nix
-+++ b/pkgs/by-name/gv/gvisor/package.nix
-@@ -44,6 +44,10 @@ buildGoModule {
- 
-   subPackages = [
-     "runsc"
-+    "runsc/cmd/sentry"
-+    "runsc/checkpointgofer"
-+    "runsc/cmd/netgofer"
-+    "runsc/cmd/metricserver"
-     "shim"
-   ];
- 
-@@ -58,6 +62,21 @@ buildGoModule {
-         ]
-       }
-     mv $out/bin/shim $out/bin/containerd-shim-runsc-v1
-+
-+    mkdir -p $out/bin/gvisor-bin
-+
-+    mv $out/bin/sentry $out/bin/gvisor-bin/gvisor_sentry
-+    mv $out/bin/checkpointgofer $out/bin/gvisor-bin/checkpointgofer
-+    mv $out/bin/netgofer $out/bin/gvisor-bin/runsc-netgofer
-+    mv $out/bin/metricserver $out/bin/gvisor-bin/runsc-metric-server
-+
-+    freestanding="-Os -ffreestanding -fno-sanitize=all -fno-stack-protector \
-+      -fno-asynchronous-unwind-tables -fno-unwind-tables -static -nostdlib \
-+      -nostartfiles -Wl,--build-id=none -Wl,--gc-sections -Wl,-n -Wl,-s \
-+      -fno-pie -no-pie"
-+    $CC $freestanding -o $out/bin/gvisor-bin/gvisor-sentry-prewarmer runsc/prewarmer/prewarmer.c
-+    $CC $freestanding -o $out/bin/gvisor-bin/runsc-fd-parking runsc/fdparking/fdparking.c
-+    $CC $freestanding -o $out/bin/gvisor-bin/gvisor-proc-umounter runsc/procumounter/procumounter.c
-   '';
- 
-   # The go.mod that gVisor publishes is not `go mod tidy`-clean: it still
-@@ -87,7 +106,7 @@ buildGoModule {
-   '';
- 
-   passthru = {
--    tests = { inherit (nixosTests) gvisor; };
-+    tests = { inherit (nixosTests) gvisor grist; };
-     updateScript = ./update.sh;
-   };
- 
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
