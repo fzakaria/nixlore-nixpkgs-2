@@ -1,93 +1,196 @@
-From: "alfarel" <alfarelcynthesis@proton.me>
+From: "0xsimulacra" <0xsimulacra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tauon: 1.14.0 -> 1.15.1
-Date: Thu, 10 Dec 2026 17:48:13 +0000
-Message-ID: <600440.patch.1cdd5b2e47a3@nixpkgs.nixlore.dev>
-In-Reply-To: <600440@nixpkgs.nixlore.dev>
-References: <600440@nixpkgs.nixlore.dev>
+Subject: Re: brave: no hardware acceleration for nvidia
+Date: Sat, 12 Dec 2026 19:06:28 +0000
+Message-ID: <401907.c7658005820@nixpkgs.nixlore.dev>
+In-Reply-To: <401907@nixpkgs.nixlore.dev>
+References: <401907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600440/commits/1cdd5b2e47a3f5d3644a570e53645d66fdb8e5ac
-X-GitHub-Login: alfarelcynthesis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401907#issuecomment-7658005820
+X-GitHub-Login: 0xsimulacra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/tauon/package.nix             |  8 +++--
- .../python-modules/janome/package.nix         | 32 +++++++++++++++++++
- 2 files changed, 38 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/development/python-modules/janome/package.nix
+For anyone still looking into this, just in case it helps.
 
-diff --git a/pkgs/by-name/ta/tauon/package.nix b/pkgs/by-name/ta/tauon/package.nix
-index c21f238c3416..8c7ba1fa92e0 100644
---- a/pkgs/by-name/ta/tauon/package.nix
-+++ b/pkgs/by-name/ta/tauon/package.nix
-@@ -31,14 +31,15 @@
-   pulseaudio,
-   rustPlatform,
-   withDiscordRPC ? true,
-+  withTransliteration ? true,
- }:
- let
--  version = "14.0.0";
-+  version = "15.1.1";
-   src = fetchFromGitHub {
-     owner = "Taiko2k";
-     repo = "Tauon";
-     tag = "v${version}";
--    hash = "sha256-IKPNXKVI1hDrl3uJEBqYu2HU4YewaP1L0tJ6bup3YG8=";
-+    hash = "sha256-zBysTeFC/6m0PYu58P1OPt3cQkaLr+0BaWdUjqSUTKo=";
-   };
- 
-   lrclib-solver = rustPlatform.buildRustPackage {
-@@ -135,9 +136,12 @@ python3Packages.buildPythonApplication {
-       setproctitle
-       tidalapi
-       unidecode
-+      watchdog
-       zeroconf
-     ]
-     ++ lib.optional withDiscordRPC pypresence
-+    # ~400MB with DB
-+    ++ lib.optional withTransliteration janome
-     ++ lib.optional stdenv.hostPlatform.isLinux dbus-python;
- 
-   makeWrapperArgs = [
-diff --git a/pkgs/development/python-modules/janome/package.nix b/pkgs/development/python-modules/janome/package.nix
-new file mode 100644
-index 000000000000..10ed27cf5f15
---- /dev/null
-+++ b/pkgs/development/python-modules/janome/package.nix
-@@ -0,0 +1,32 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  pytestCheckHook,
-+}:
-+buildPythonPackage (finalAttrs: {
-+  pname = "";
-+  version = "";
-+  pyproject = true;
-+
-+  src = fetchPypi {
-+    inherit (finalAttrs) pname version;
-+    hash = "";
-+  };
-+
-+  # build-system = [  ];
-+
-+  # dependencies = [
-+  # ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  meta = {
-+    description = "TODO";
-+    homepage = "TODO";
-+    license = lib.TODO;
-+    maintainers = with lib.maintainers; [ alfarel ];
-+  };
-+})
+As of `nvidia-vaapi-driver 0.0.18`, hardware video encoding isn't supported by the driver, only decoding. See [upstream](https://github.com/elFarto/nvidia-vaapi-driver#codec-support).
+
+Something worth mentioning is that Brave can report `Video Decode: Hardware accelerated` in `brave://gpu` even when hardware decoding isn't actually being used and playback falls back to the CPU, or certain codecs are simply unavailable.
+
+In my case, rendering, compositing, WebGL, etc. were already hardware accelerated, but the **Video Acceleration Information** section was completely empty.
+
+### How to check
+
+- Check whether `brave://gpu` actually lists supported decoding profiles under **Video Acceleration Information**.
+- Check whether you can select and watch a 1440p60 stream on Twitch when the streamer offers it as the source quality. Twitch uses HEVC for 1440p.
+- Run the following in the browser's developer console to check HEVC decoding capabilities.
+
+```javascript
+await navigator.mediaCapabilities.decodingInfo({
+    type: "media-source",
+    video: {
+        contentType: 'video/mp4; codecs="hvc1.1.6.L153.B0"',
+        width: 2560,
+        height: 1440,
+        bitrate: 12000000,
+        framerate: 60
+    }
+})
+```
+
+Ideally, you'd get something like this.
+
+```javascript
+{
+    supported: true,
+    smooth: true,
+    powerEfficient: true,
+    keySystemAccess: null
+}
+```
+
+To verify that the GPU is actually doing the decoding, run the following while playing a video.
+
+```bash
+nvidia-smi dmon -s pucm
+```
+
+Check for activity in the `dec` column. In my case, I could confirm that NVDEC was being used.
+
+### What worked for me
+
+My setup:
+
+- NixOS
+- Hyprland / Wayland
+- NVIDIA RTX 3060
+- NVIDIA proprietary driver `620.73.04`
+- `nvidia-vaapi-driver 0.0.18`
+- Brave Browser `158.1.100.62`
+
+The bare minimum workaround I found on my setup was to launch Brave with the following flag (make sure to completely exit Brave beforehand).
+
+```bash
+brave --enable-features=VaapiOnNvidiaGPUs
+```
+
+I also tested the following, which worked fine as well.
+
+```bash
+brave --enable-features=VaapiOnNvidiaGPUs,AcceleratedVideoDecodeLinuxZeroCopyGL
+```
+
+The second feature wasn't necessary to get hardware decoding working, but it can potentially improve performance on Wayland by reducing unnecessary frame copies. I didn't notice any significant difference in CPU usage between the two configurations.
+
+I didn't need `VaapiIgnoreDriverChecks`, `--ignore-gpu-blocklist` or any additional GL/ANGLE flags.
+
+### NixOS configuration
+
+Keep in mind that I already had `nvidia-vaapi-driver` installed.
+
+These are the relevant bits of my system configuration.
+
+```nix
+hardware.graphics = {
+  enable = true;
+
+  extraPackages = with pkgs; [
+    nvidia-vaapi-driver
+  ];
+};
+```
+
+I also have the following environment variables set through my Hyprland Home Manager configuration (leaving out unrelated ones).
+
+```nix
+{ profile, lib, ... }:
+let
+  env = name: value: {
+    _args = [
+      name
+      value
+    ];
+  };
+in
+{
+  wayland.windowManager.hyprland.settings.env =
+    [
+      (env "NIXOS_OZONE_WL" "1")
+    ]
+    ++ lib.optionals (profile == "nvidia") [
+      (env "NVD_BACKEND" "direct")
+      (env "LIBVA_DRIVER_NAME" "nvidia")
+      # (env "__GLX_VENDOR_LIBRARY_NAME" "nvidia")
+    ];
+}
+```
+
+`NVD_BACKEND=direct` is already the default in recent versions of the driver, so explicitly setting it might be redundant.
+
+I also have an Intel iGPU alongside the NVIDIA GPU, in case that's relevant to driver selection. It's a somewhat unusual desktop setup with a 9th-gen mobile Intel Core i9-HK and a desktop RTX 3060. I'm not using NVIDIA PRIME, as I don't need GPU switching or render offloading.
+
+### Home Manager configuration
+
+I wanted to keep the default features provided by the Nixpkgs Brave wrapper and append my own without introducing another `--enable-features` argument that could override the existing one.
+
+This is how I'm doing it for now.
+
+```nix
+{ pkgs, lib, ... }:
+let
+  extraFeatures = [
+    "VaapiOnNvidiaGPUs"
+    "AcceleratedVideoDecodeLinuxZeroCopyGL" # Optional
+    # "VaapiIgnoreDriverChecks"
+  ];
+
+  extraFlags = [
+    # "--ozone-platform=wayland"
+    # "--use-gl=angle"
+    # "--use-angle=gl"
+  ];
+
+  mkBrave =
+    package:
+    let
+      configured =
+        if extraFlags == [ ] then
+          package
+        else
+          package.override (old: {
+            commandLineArgs = lib.concatStringsSep " " (
+              lib.optional ((old.commandLineArgs or "") != "")
+                old.commandLineArgs
+              ++ extraFlags
+            );
+          });
+    in
+    if extraFeatures == [ ] then
+      configured
+    else
+      configured.overrideAttrs (old: {
+        preFixup =
+          assert lib.hasInfix "--enable-features=" old.preFixup;
+          lib.replaceStrings
+            [ "--enable-features=" ]
+            [ "--enable-features=${lib.concatStringsSep "," extraFeatures}," ]
+            old.preFixup;
+      });
+
+  brave = mkBrave pkgs.brave;
+  brave-origin = mkBrave pkgs.brave-origin;
+in
+{
+  home.packages = [
+    brave
+    # brave-origin
+  ];
+}
+```
+
+The `preFixup` override is a bit hacky and depends on the current implementation of the Brave package wrapper, so there's probably a cleaner way to do this.
+
+After enabling `VaapiOnNvidiaGPUs`, the previously empty **Video Acceleration Information** section in `brave://gpu` started listing hardware decoding profiles for H.264, VP8, VP9, HEVC and AV1. I could also watch 1440p60 Twitch streams and confirm NVDEC activity through `nvidia-smi`.
+
+Hopefully this helps someone running into the same issue.
