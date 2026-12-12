@@ -1,40 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.blastem: 0-unstable-2026-11-25 -> 0-unstable-2026-12-09
-Date: Sat, 12 Dec 2026 15:38:19 +0000
-Message-ID: <601404.patch.68e5d7cca331@nixpkgs.nixlore.dev>
-In-Reply-To: <601404@nixpkgs.nixlore.dev>
-References: <601404@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3.pkgs.openexr: fix build
+Date: Sat, 12 Dec 2026 17:18:45 +0000
+Message-ID: <601430.patch.74c8ee7f509e@nixpkgs.nixlore.dev>
+In-Reply-To: <601430@nixpkgs.nixlore.dev>
+References: <601430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601404/commits/68e5d7cca3318be201093a4a2e02a8b6850a2764
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601430/commits/74c8ee7f509ea5ce4e6e4a1ef08d67a689bae0f1
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212153819.sVfyNp4VGKr5fSvjcP_AAH5DbQ5XgONUKvmdd97UnDY@z>
+Message-ID: <20261212171845.vVegse8mGZ9E3CrpepxovjRiXJUeYtmXddMhHOOAg4Y@z>
 
 ---
- pkgs/by-name/li/libretroPackages/cores/blastem.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/openexr/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/libretroPackages/cores/blastem.nix b/pkgs/by-name/li/libretroPackages/cores/blastem.nix
-index da2fe502d9868..9d2b950c4545e 100644
---- a/pkgs/by-name/li/libretroPackages/cores/blastem.nix
-+++ b/pkgs/by-name/li/libretroPackages/cores/blastem.nix
-@@ -6,13 +6,13 @@
- }:
- mkLibretroCore {
-   core = "blastem";
--  version = "0-unstable-2026-11-25";
-+  version = "0-unstable-2026-12-09";
+diff --git a/pkgs/development/python-modules/openexr/default.nix b/pkgs/development/python-modules/openexr/default.nix
+index 623d77a336716..b38254915b711 100644
+--- a/pkgs/development/python-modules/openexr/default.nix
++++ b/pkgs/development/python-modules/openexr/default.nix
+@@ -16,9 +16,9 @@ buildPythonPackage {
+   inherit (pkgs.openexr) version src;
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "blastem";
--    rev = "1935a96634f89ff43ee43bcdbeb1d7257c70afdb";
--    hash = "sha256-gqqWFVLxDf8u9LwPDdGvQdlCYvINeEAFezokkw8r55Q=";
-+    rev = "b910633a2564a167939891c1c66b8b8de0c6f22f";
-+    hash = "sha256-jC+T7MY3TTP/g192yiGmKnWLNuWA3oqajK27dngHliw=";
-   };
++  # for some reason pythonRelaxDeps has no effect
+   postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace-fail "==" ">="
++    sed -i 's/==[^"]*"/"/g' pyproject.toml
+   '';
  
-   # cpu_dsl.py generates the CPU cores at build time
+   cmakeFlags = [
