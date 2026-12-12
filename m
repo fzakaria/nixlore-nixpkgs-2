@@ -1,36 +1,32 @@
 From: "Holiu" <165534185+Holiu618@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] maintainers: add Holiu0618
-Date: Sat, 12 Dec 2026 19:06:31 +0000
-Message-ID: <601482.patch.d9b058c63b86@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] notepad-next: adopt package
+Date: Sat, 12 Dec 2026 19:06:32 +0000
+Message-ID: <601482.patch.85fcf5e4f473@nixpkgs.nixlore.dev>
 In-Reply-To: <601482@nixpkgs.nixlore.dev>
 References: <601482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601482/commits/d9b058c63b867dd8f18d783525297f539e93dc49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601482/commits/85fcf5e4f473a4dfe2c2949e3f361a38d1c530bb
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0d003add5a2a354e5780fa624f2252b937ab274c)
+(cherry picked from commit 3ae317a2b33510ce74ca2b6dbfbd20908f171046)
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/no/notepad-next/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index a6235f7837ac..4cdbaccb5a6a 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -11042,6 +11042,12 @@
-     github = "HolgerPeters";
-     githubId = 4097049;
+diff --git a/pkgs/by-name/no/notepad-next/package.nix b/pkgs/by-name/no/notepad-next/package.nix
+index 0497d4e13b2f..72ed17c8c341 100644
+--- a/pkgs/by-name/no/notepad-next/package.nix
++++ b/pkgs/by-name/no/notepad-next/package.nix
+@@ -48,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "Cross-platform, reimplementation of Notepad++";
+     license = lib.licenses.gpl3Plus;
+     platforms = lib.platforms.unix;
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ Holiu0618 ];
+     broken = stdenv.hostPlatform.isAarch64;
+     mainProgram = "NotepadNext";
    };
-+  Holiu0618 = {
-+    email = "zvttt9db@anonaddy.me";
-+    github = "Holiu0618";
-+    githubId = 165534185;
-+    name = "Holiu";
-+  };
-   hollowman6 = {
-     email = "hollowman@hollowman.ml";
-     github = "HollowMan6";
