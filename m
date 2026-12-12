@@ -1,17 +1,22 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] perlPackages.CryptOpenPGP: 1.12 -> 1.23
-Date: Sat, 12 Dec 2026 20:58:51 +0000
-Message-ID: <599759.c7659735715@nixpkgs.nixlore.dev>
-In-Reply-To: <599759@nixpkgs.nixlore.dev>
-References: <599759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3.pkgs.openexr: fix build
+Date: Sat, 12 Dec 2026 20:59:29 +0000
+Message-ID: <601430.rc4900600533@nixpkgs.nixlore.dev>
+In-Reply-To: <601430.rc4900531305@nixpkgs.nixlore.dev>
+References: <601430@nixpkgs.nixlore.dev> <601430.rc4900531305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599759#issuecomment-7659735715
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601430#discussion_r4900600533
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/python-modules/openexr/default.nix b/pkgs/development/python-modules/openexr/default.nix
+> @@ -16,9 +16,9 @@ buildPythonPackage {
+>    inherit (pkgs.openexr) version src;
+>    pyproject = true;
+>  
+> +  # for some reason pythonRelaxDeps has no effect
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/8172
+thank you
