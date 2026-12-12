@@ -1,15 +1,33 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "staticdev" <staticdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update glibcLocales more often?
-Date: Fri, 03 Apr 2026 07:11:16 +0000
-Message-ID: <202548.closed.1775200276@nixpkgs.nixlore.dev>
-In-Reply-To: <202548@nixpkgs.nixlore.dev>
-References: <202548@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aurral: 3.2.0 -> 3.4.0
+Date: Sat, 12 Dec 2026 17:34:12 +0000
+Message-ID: <601436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202548
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601436
+X-GitHub-Login: staticdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212173412.M4Q1DjooSq8GV3rRs3-yHthj8teyC3P-nuS0r-eAklg@z>
 
-Closed as not planned.
+Updates Aurral to [3.4.0](https://github.com/lklynet/aurral/releases/tag/v3.4.0), superseding #600581. Builds the bundled backend, excludes desktop dependencies, and fixes the remaining generated test executable's shebang.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested:
+  - [x] Package build, including unit and integration tests.
+  - [x] NixOS VM test (using a package build with package checks disabled; the full package checks passed separately).
+  - [x] Ran nixpkgs-review.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition or significant update.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601436
+base-commit: 6f3abe6bc7a94ef3a97a8da369d439f159b14dd3
