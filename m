@@ -1,17 +1,17 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/14] aks-mcp-server, az-pim-cli, chamber and 11 more: enable structuredAttrs
-Date: Fri, 11 Dec 2026 20:39:01 +0000
-Message-ID: <601020@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] dict, gnuastro, gpscorrelate, mepo and 2 more: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 00:15:57 +0000
+Message-ID: <601095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601095
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211203901.w5C0Thwfe9s72pi3OdQIoVLgd4YCglfj7mSvg8spmFw@z>
+Message-ID: <20261212001557.uhfdDbEdoK_Cfb6AOI4WmVLK2HmQy7ZtjUsJqfBVnDo@z>
 
-Sets `__structuredAttrs = true;` on these fourteen Go packages, which already build with strictDeps.  With structured attributes, list attributes such as `ldflags` reach the builder as Bash arrays instead of space-separated strings.  The outputs have the same files, references and shebangs as before on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
+Adds bashNonInteractive to buildInputs for the shebangs of installed scripts (dict, gnuastro, mepo), because patchShebangs uses only host inputs for installed scripts.  Adds flex (dict), hareThirdParty.hare-ev (hare-http, whose hareHook finds libraries only in nativeBuildInputs) and apacheHttpd (mod_mbtiles, which runs apxs) to nativeBuildInputs, because strictDeps puts only nativeBuildInputs on PATH during the build.  Adds exiv2 to nativeCheckInputs of gpscorrelate, because nativeCheckInputs hold the tools the check phase runs and its tests call the exiv2 program.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
 
 ## Things done
 
@@ -48,5 +48,5 @@ Sets `__structuredAttrs = true;` on these fourteen Go packages, which already bu
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601020
-base-commit: aa927a1a636d8064ab0d0a955d376287ebaad315
+GitHub: https://github.com/NixOS/nixpkgs/pull/601095
+base-commit: 5f9d1f822b7bc6a69943f2de75118a7ca4aa5e17
