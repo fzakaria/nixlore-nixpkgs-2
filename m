@@ -1,19 +1,19 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] dunst, emmet-language-server, omnisharp-roslyn and 1 more: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 11:59:11 +0000
-Message-ID: <601294@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] grb, kafka-cmak, mlvwm, scrub and 2 more: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 12:02:13 +0000
+Message-ID: <601295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601295
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212115911.kk2V0gZYabpuKI7jqq-4wN35tKyVbDY0fd65x5Rzlt0@z>
+Message-ID: <20261212120213.AzjXASQP8cADqlHKdCmbq151WPuqfrGUiveMrUrXzok@z>
 
-Adds bashNonInteractive to buildInputs of dunst and stylelint-lsp and nodejs-slim to buildInputs of emmet-language-server and stylelint-lsp for the shebangs of installed scripts, because patchShebangs uses only host inputs for installed scripts.  In dunst it also adds gdk-pixbuf to nativeBuildInputs for its setup hook, moves systemdLibs to buildInputs because systemd.pc is found only through the PKG_CONFIG_PATH of host inputs, and writes the make variable `VERSION=$(version)` as `VERSION=${finalAttrs.version}`, because structuredAttrs does not export attributes as environment variables and make would see nothing.  Splits the `--framework net10.0` dotnet flags of omnisharp-roslyn into two list elements, because structuredAttrs passes list attributes as Bash arrays.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
+Adds bashNonInteractive to buildInputs for the shebangs of installed scripts (grb, kafka-cmak, vul), because patchShebangs uses only host inputs for installed scripts.  Moves gccmakedep and imake (mlvwm) and libtool (scrub) from buildInputs to nativeBuildInputs, because strictDeps puts only nativeBuildInputs on PATH during the build.  Replaces `substituteAllInPlace src/donate.h` with `substituteInPlace src/donate.h --subst-var donateLevel` in xmrig, because structuredAttrs does not export attributes as environment variables and `substituteAllInPlace` would see nothing.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
 
-Packages: dunst, emmet-language-server, omnisharp-roslyn, stylelint-lsp.
+Packages: grb, kafka-cmak, mlvwm, scrub, vul, xmrig.
 
 ## Things done
 
@@ -50,5 +50,5 @@ Packages: dunst, emmet-language-server, omnisharp-roslyn, stylelint-lsp.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601294
-base-commit: 7c22213ea7b85f80b4b4c9cfef28a93cfa6bae6c
+GitHub: https://github.com/NixOS/nixpkgs/pull/601295
+base-commit: 35a696d567ee3f45ebd85f8cba495dbcf20c90d8
