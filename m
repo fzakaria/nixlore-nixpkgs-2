@@ -1,41 +1,62 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] hfst: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 20:12:01 +0000
-Message-ID: <601519.patch.258080675196@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] omorfi: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 20:12:02 +0000
+Message-ID: <601519.patch.33a50d6ff36e@nixpkgs.nixlore.dev>
 In-Reply-To: <601519@nixpkgs.nixlore.dev>
 References: <601519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601519/commits/2580806751960319fc83f64ad13d507065777b49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601519/commits/33a50d6ff36e2db0815f668e41387b0d1c6c58c5
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/hf/hfst/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/om/omorfi/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/by-name/hf/hfst/package.nix b/pkgs/by-name/hf/hfst/package.nix
-index 438beb5e29d0..1e03e8a15592 100644
---- a/pkgs/by-name/hf/hfst/package.nix
-+++ b/pkgs/by-name/hf/hfst/package.nix
-@@ -25,6 +25,9 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-inDLCRiFTLhZTbxBN4/6WCoDvkqgfhlarhtRy17Zdw4=";
-   };
+diff --git a/pkgs/by-name/om/omorfi/package.nix b/pkgs/by-name/om/omorfi/package.nix
+index 7ebf4943e2be..b5ae2d56b339 100644
+--- a/pkgs/by-name/om/omorfi/package.nix
++++ b/pkgs/by-name/om/omorfi/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   autoreconfHook,
++  bashNonInteractive,
+   cg3,
+   fetchFromGitHub,
+   fetchpatch,
+@@ -41,17 +42,23 @@ stdenv.mkDerivation (finalAttrs: {
+     ln -s $out/share/omorfi/{omorfi.hyphenate-rules.hfst,omorfi.hyphenate.hfst}
+   '';
  
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
    nativeBuildInputs = [
      autoreconfHook
-     bison
-@@ -44,6 +47,8 @@ stdenv.mkDerivation (finalAttrs: {
-   configureFlags = [
-     "--enable-all-tools"
-     "--with-foma-upstream=true"
-+    # Host icu-config, which is not on PATH; the pkg-config fallback misses libicuuc
-+    "ICU_CONFIG=${lib.getDev icu}/bin/icu-config"
+     cg3
++    hfst # hfst-lexc and other tools
+     makeWrapper
+     pkg-config
+     python3
++    python3.pkgs.hfst # AX_PYTHON_MODULE([libhfst])
+     zip
+     python3.pkgs.wrapPython
+   ];
+ 
+   buildInputs = [
++    bashNonInteractive # Shebangs of installed bash scripts
+     python3.pkgs.hfst
+     hfst-ospell
+     libvoikko
+@@ -80,6 +87,7 @@ stdenv.mkDerivation (finalAttrs: {
+     "--enable-lemmatiser"
+     "--enable-segmenter"
+     "--enable-hyphenator"
++    "ac_cv_path_HOSPELL=${lib.getExe' hfst-ospell "hfst-ospell"}"
    ];
  
    meta = {
