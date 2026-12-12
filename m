@@ -1,56 +1,53 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] frr: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 23:03:48 +0000
-Message-ID: <601580.patch.dc8f3d952688@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] uudeview: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 23:03:49 +0000
+Message-ID: <601580.patch.e036b6c1ba03@nixpkgs.nixlore.dev>
 In-Reply-To: <601580@nixpkgs.nixlore.dev>
 References: <601580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601580/commits/dc8f3d952688dc003cfe80d6b7ff34d10e33faa4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601580/commits/e036b6c1ba035d731ccfc90cf9d92ac196804632
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fr/frr/package.nix | 7 +++++++
+ pkgs/by-name/uu/uudeview/package.nix | 7 +++++++
  1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/by-name/fr/frr/package.nix b/pkgs/by-name/fr/frr/package.nix
-index c5e64dac6e5f..7c2bd169c0a8 100644
---- a/pkgs/by-name/fr/frr/package.nix
-+++ b/pkgs/by-name/fr/frr/package.nix
-@@ -17,9 +17,11 @@
-   which,
- 
-   # runtime
+diff --git a/pkgs/by-name/uu/uudeview/package.nix b/pkgs/by-name/uu/uudeview/package.nix
+index d14e02a8eb4a..2516feddac85 100644
+--- a/pkgs/by-name/uu/uudeview/package.nix
++++ b/pkgs/by-name/uu/uudeview/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
 +  bashNonInteractive,
-   c-ares,
-   json_c,
-   libcap,
-+  libxcrypt,
-   elfutils,
-   libunwind,
-   libyang,
-@@ -107,6 +109,9 @@ stdenv.mkDerivation (finalAttrs: {
-   # compilation errors.
-   env.CXXFLAGS = "-std=gnu++23";
+   tcl,
+   tk,
+   autoreconfHook,
+@@ -18,9 +19,13 @@ stdenv.mkDerivation {
+     hash = "sha256-IdHxkrXe+2I+aJpZ0bhimXq4xEXE9HDXrL5DtCs7MKk=";
+   };
  
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
-   nativeBuildInputs = [
-     autoreconfHook
-     bison
-@@ -122,9 +127,11 @@ stdenv.mkDerivation (finalAttrs: {
+   buildInputs = [
+     tcl
+     tk
++    bashNonInteractive # Shebang of xdeview
    ];
  
-   buildInputs = [
-+    bashNonInteractive # Shebangs of frr, frrinit.sh and others
-     c-ares
-     json_c
-     libunwind
-+    libxcrypt # Otherwise configure falls back to DES_crypt from OpenSSL
-     libyang
-     openssl
-     pam
+   nativeBuildInputs = [ autoreconfHook ];
+@@ -28,6 +33,8 @@ stdenv.mkDerivation {
+   configureFlags = [
+     "--enable-tk=${tk.dev}"
+     "--enable-tcl=${tcl}"
++    # tkConfig.sh, otherwise only found next to wish in PATH
++    "--with-libs=${tk}/lib"
+   ];
+ 
+   postPatch = ''
