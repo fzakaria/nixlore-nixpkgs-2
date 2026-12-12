@@ -1,41 +1,49 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] cgminer: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 22:33:24 +0000
-Message-ID: <601560.patch.d3daf6e32fe2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] gummi: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 22:33:25 +0000
+Message-ID: <601560.patch.9166e77001c0@nixpkgs.nixlore.dev>
 In-Reply-To: <601560@nixpkgs.nixlore.dev>
 References: <601560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601560/commits/d3daf6e32fe2463f7f20d1c46a5dfc6f3b220921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601560/commits/9166e77001c0d9b3374524b85a80f1caad91e0c4
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212223324.FGpz6r3sFw9zU2OestyojDj2QvAjYA6HvaVv-k0s_YA@z>
+Message-ID: <20261212223325.F5PhLfeKdBWkhgunGLtchAMvmLLGtx3MhMYar2pJqnA@z>
 
 ---
- pkgs/by-name/cg/cgminer/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/by-name/gu/gummi/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/by-name/cg/cgminer/package.nix b/pkgs/by-name/cg/cgminer/package.nix
-index 19d1e5f0cab3..624634baa639 100644
---- a/pkgs/by-name/cg/cgminer/package.nix
-+++ b/pkgs/by-name/cg/cgminer/package.nix
-@@ -28,13 +28,16 @@ stdenv.mkDerivation (finalAttrs: {
-     sha256 = "0l1ms3nxnjzh4mpiadikvngcr9k3jnjqy3yna207za0va0c28dj5";
-   };
+diff --git a/pkgs/by-name/gu/gummi/package.nix b/pkgs/by-name/gu/gummi/package.nix
+index 700fc22ee346..d4df884c4abb 100644
+--- a/pkgs/by-name/gu/gummi/package.nix
++++ b/pkgs/by-name/gu/gummi/package.nix
+@@ -13,6 +13,7 @@
+   intltool,
+   autoreconfHook,
+   wrapGAppsHook3,
++  bashNonInteractive,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -36,6 +37,9 @@ stdenv.mkDerivation (finalAttrs: {
+     })
+   ];
  
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
    nativeBuildInputs = [
      pkg-config
-     autoconf
-     automake
-+    libtool
+     intltool
+@@ -43,6 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
+     wrapGAppsHook3
    ];
    buildInputs = [
--    libtool
-     curl
-     ncurses
-     ocl-icd
++    bashNonInteractive # Shebang of latex_dvi.sh
+     glib
+     gtksourceview3
+     gtk3
