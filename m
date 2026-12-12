@@ -1,43 +1,38 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] android-file-transfer: enable strictDeps and structuredAttrs
+Subject: [PATCH 1/1] eigenmath: 351 -> 352
 Date: Sat, 12 Dec 2026 19:50:44 +0000
-Message-ID: <601503.patch.56d1e296634e@nixpkgs.nixlore.dev>
-In-Reply-To: <601503@nixpkgs.nixlore.dev>
-References: <601503@nixpkgs.nixlore.dev>
+Message-ID: <601504.patch.e8cb05b79cd3@nixpkgs.nixlore.dev>
+In-Reply-To: <601504@nixpkgs.nixlore.dev>
+References: <601504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601503/commits/56d1e296634e61028da5fe841062fd60b7c17846
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601504/commits/e8cb05b79cd35bef26ff2fc4738eef3374518d73
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/an/android-file-transfer/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/by-name/ei/eigenmath/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/an/android-file-transfer/package.nix b/pkgs/by-name/an/android-file-transfer/package.nix
-index 231dce2fa51f..64fa89849b2e 100644
---- a/pkgs/by-name/an/android-file-transfer/package.nix
-+++ b/pkgs/by-name/an/android-file-transfer/package.nix
-@@ -22,9 +22,11 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/ei/eigenmath/package.nix b/pkgs/by-name/ei/eigenmath/package.nix
+index 7d277c7adae8..2b4f4b156438 100644
+--- a/pkgs/by-name/ei/eigenmath/package.nix
++++ b/pkgs/by-name/ei/eigenmath/package.nix
+@@ -8,13 +8,13 @@
  
-   patches = [ ./darwin-dont-vendor-dependencies.patch ];
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "eigenmath";
+-  version = "351";
++  version = "352";
  
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   nativeBuildInputs = [
-     cmake
--    readline
-     pkg-config
-     qt6.wrapQtAppsHook
-   ];
-@@ -33,6 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
-     fuse3
-     qt6.qtbase
-     qt6.qttools
-+    readline
-   ];
+   src = fetchFromGitHub {
+     owner = "georgeweigt";
+     repo = "eigenmath";
+     tag = finalAttrs.version;
+-    hash = "sha256-V8HNzbNg/YfE9KPPBEeXw5oOkG97AgQcBKDzAAjFvnA=";
++    hash = "sha256-VG6LnQltsj0/kHXp8SqEiQQ5WgrLEJ4+9hZIaEocnWE=";
+   };
  
-   postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+   checkPhase =
