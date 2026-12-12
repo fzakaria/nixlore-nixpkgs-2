@@ -1,19 +1,19 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] cuetools, shntool, uqm: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 20:02:54 +0000
-Message-ID: <601511@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] hercules, ifmetric, lc3tools: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 20:05:56 +0000
+Message-ID: <601513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601511
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601513
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212200254.AjM_YIQM_yy4xOohmNvSYFKc3FoY7YBYah9HhCVQoi8@z>
+Message-ID: <20261212200556.9soIz-1-Ue3_8llN5qV4QGIvJi8dBcQa7YOSZz8tf0Y@z>
 
-Adds bashNonInteractive to buildInputs of cuetools (where available on the host platform) and uqm for the shebangs of installed scripts, because patchShebangs uses only host inputs for installed scripts.  Substitutes the sdl2-config store path in uqm, because strictDeps puts only nativeBuildInputs on PATH during the build, and replaces `patches="$patches $additional_patches"` with `appendToVar` in shntool, because structuredAttrs passes list attributes as Bash arrays.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
+Adds bashNonInteractive to buildInputs of hercules and, where available on the host platform, of lc3tools for the shebangs of installed scripts, because patchShebangs uses only host inputs for installed scripts.  Moves lynx of ifmetric from buildInputs to nativeBuildInputs and substitutes the wish store path in configure for lc3tools, because strictDeps puts only nativeBuildInputs on PATH during the build.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
 
-Packages: cuetools, shntool, uqm.
+Packages: hercules, ifmetric, lc3tools.
 
 ## Things done
 
@@ -50,5 +50,5 @@ Packages: cuetools, shntool, uqm.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601511
+GitHub: https://github.com/NixOS/nixpkgs/pull/601513
 base-commit: 7b78400c6db81c8e44cfb34c37d61bca9797406d
