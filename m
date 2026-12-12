@@ -1,47 +1,58 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] kubernetes-helmPlugins.helm-git: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 22:33:26 +0000
-Message-ID: <601560.patch.8eb631aa879e@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] libisds: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 22:33:27 +0000
+Message-ID: <601560.patch.87831c950cfc@nixpkgs.nixlore.dev>
 In-Reply-To: <601560@nixpkgs.nixlore.dev>
 References: <601560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601560/commits/8eb631aa879e14a5c0943eda2165789637cf3128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601560/commits/87831c950cfcbb7667b2c8f6f80dcad5da36e062
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212223326.d3fqtKaRUoKz64MKi-MncIgTTPIVMn75Gj7dAf1evE4@z>
+Message-ID: <20261212223327.wM_BWEJ4LR35R8M0N-styr8othsTnsCnFiQJAYTRz3s@z>
 
 ---
- .../networking/cluster/helm/plugins/helm-git.nix          | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/by-name/li/libisds/package.nix | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/cluster/helm/plugins/helm-git.nix b/pkgs/applications/networking/cluster/helm/plugins/helm-git.nix
-index ad019170b4d2..a82ea77bbe01 100644
---- a/pkgs/applications/networking/cluster/helm/plugins/helm-git.nix
-+++ b/pkgs/applications/networking/cluster/helm/plugins/helm-git.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
+diff --git a/pkgs/by-name/li/libisds/package.nix b/pkgs/by-name/li/libisds/package.nix
+index 1a99cb241907..e7b0dacdd408 100644
+--- a/pkgs/by-name/li/libisds/package.nix
++++ b/pkgs/by-name/li/libisds/package.nix
+@@ -3,6 +3,7 @@
    stdenv,
-+  bashNonInteractive,
-   fetchFromGitHub,
-   coreutils,
-   findutils,
-@@ -21,8 +22,15 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-JSy6bI6XHW4JkXwffbfSFJj46BUqJvRG83sfOi8AcHM=";
-   };
+   fetchurl,
+   expat,
++  gettext,
+   gpgme,
+   libgcrypt,
+   libxml2,
+@@ -22,6 +23,18 @@ stdenv.mkDerivation (finalAttrs: {
  
+   configureFlags = [
+     "--with-docbook-xsl-stylesheets=${docbook_xsl}/xml/xsl/docbook"
++    "--with-gpgme-prefix=${lib.getDev gpgme}"
++    "--with-libcurl=${lib.getDev curl}"
++    "--with-libgcrypt-prefix=${lib.getDev libgcrypt}"
++    "XML2_CONFIG=${lib.getExe' (lib.getDev libxml2) "xml2-config"}"
++  ];
++
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
-   nativeBuildInputs = [ makeWrapper ];
++  nativeBuildInputs = [
++    gettext
++    libxslt # xsltproc
+   ];
  
-+  buildInputs = [
-+    bashNonInteractive # Shebangs of helm-git and helm-git-plugin.sh
-+  ];
-+
-   # NOTE: helm-git is comprised of shell scripts.
-   dontBuild = true;
- 
+   buildInputs = [
+@@ -29,7 +42,6 @@ stdenv.mkDerivation (finalAttrs: {
+     gpgme
+     libgcrypt
+     libxml2
+-    libxslt
+     curl
+     docbook_xsl
+   ];
