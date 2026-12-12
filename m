@@ -1,17 +1,19 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] gnu-cim, pokemonsay, pulsar, rmate-sh, silice: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 11:31:49 +0000
-Message-ID: <601267@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] alice-lg, bed, cunicu, go-import-lint and 2 more: enable structuredAttrs
+Date: Sat, 12 Dec 2026 11:34:52 +0000
+Message-ID: <601269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601269
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212113149.oQgj-KRhXkShysiMZ8w59C3OK_YM11XH3aIzk7gLUgs@z>
+Message-ID: <20261212113452.Cz35VOmwxb0lwBinRSQwPSiPeODORDQmEuRZ42CK6yc@z>
 
-Adds bashNonInteractive to buildInputs of all five packages for the shebangs of installed scripts, because patchShebangs uses only host inputs for installed scripts.  The diff changes nothing else.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
+Sets `__structuredAttrs = true;` on these six Go packages, which already build with strictDeps.  With structured attributes, list attributes such as `ldflags` reach the builder as Bash arrays instead of space-separated strings.  The outputs have the same files, references and shebangs as before on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
+
+Packages: alice-lg, bed, cunicu, go-import-lint, gose, guesswidth.
 
 ## Things done
 
@@ -48,5 +50,5 @@ Adds bashNonInteractive to buildInputs of all five packages for the shebangs of 
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601267
-base-commit: f02612aea48745750f39d71ca9c58ab89ac48e7d
+GitHub: https://github.com/NixOS/nixpkgs/pull/601269
+base-commit: 8323ff4ee0521fbb1728d2043ae44d108c60db48
