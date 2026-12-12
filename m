@@ -1,45 +1,53 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] unscii: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 22:30:29 +0000
-Message-ID: <601557.patch.d8802f84ca6e@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] vifm: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 22:30:30 +0000
+Message-ID: <601557.patch.09e7332a9b3c@nixpkgs.nixlore.dev>
 In-Reply-To: <601557@nixpkgs.nixlore.dev>
 References: <601557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601557/commits/d8802f84ca6e3fc0bfced7b82cd0a7aaab6f4142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601557/commits/09e7332a9b3c9f9e0ca48637c745e48365f20f67
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/un/unscii/package.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ pkgs/by-name/vi/vifm/package.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/un/unscii/package.nix b/pkgs/by-name/un/unscii/package.nix
-index fada10e28a64..8b3564ed4468 100644
---- a/pkgs/by-name/un/unscii/package.nix
-+++ b/pkgs/by-name/un/unscii/package.nix
-@@ -26,13 +26,21 @@ stdenv.mkDerivation (finalAttrs: {
-     sha256 = "0msvqrq7x36p76a2n5bzkadh95z954ayqa08wxd017g4jpa1a4jd";
+diff --git a/pkgs/by-name/vi/vifm/package.nix b/pkgs/by-name/vi/vifm/package.nix
+index ce85d6015b67..17ec52ad64bb 100644
+--- a/pkgs/by-name/vi/vifm/package.nix
++++ b/pkgs/by-name/vi/vifm/package.nix
+@@ -1,5 +1,6 @@
+ {
+   stdenv,
++  bashNonInteractive,
+   fetchurl,
+   makeWrapper,
+   perl, # used to generate help tags
+@@ -30,17 +31,21 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-XeM/1mN86Rzc4WI1jsOT9v5elzTesYM+oWd21hmWBCI=";
    };
  
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
    nativeBuildInputs = [
-     perlenv
-     bdftopcf
-     fontforge
-+    SDL # sdl-config
-+    mkfontscale
-+  ];
-+
-+  # Libraries of bm2uns, which the build compiles with the host compiler
-+  buildInputs = [
-     SDL
-     SDL_image
--    mkfontscale
+     perl
+     pkg-config
+     makeWrapper
++    groff
++    which
+   ];
+   buildInputs = [
+     ncurses
+     libx11
+     file
+-    which
+-    groff
++    bashNonInteractive # Shebangs of vifm-pause, vifm-screen-split and vifm-media
    ];
  
-   # Fixes shebang -> wrapper problem on Darwin
+   postPatch = ''
