@@ -1,19 +1,17 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] git-reparent, git-secrets, git-test, git-vendor and 3 more: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 11:16:38 +0000
-Message-ID: <601255@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] deheader, lilo, passage, terminal-colors: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 11:19:40 +0000
+Message-ID: <601257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601257
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212111638.-W7Mv6XDGTUxP_Hm3nAaj45fiaJULF1chGiahTnpQ5w@z>
+Message-ID: <20261212111940.fifun5no772YgWXuzIn_2Gz0msSyi2h0XzTm0WQYVYY@z>
 
-Adds bashNonInteractive to buildInputs of all seven packages for the shebangs of installed scripts (top-git also gets gawk), because patchShebangs uses only host inputs for installed scripts.  git-vendor also moves its stub git, which make install runs, from buildInputs to nativeBuildInputs, because strictDeps puts only nativeBuildInputs on PATH during the build.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
-
-Packages: gitflow, git-reparent, git-secrets, git-test, git-vendor, top-git, transcrypt.
+Adds bashNonInteractive (lilo, passage) and python3 (deheader, terminal-colors) to buildInputs for the shebangs of installed scripts, because patchShebangs uses only host inputs for installed scripts.  Adds python3 to nativeBuildInputs of deheader, which runs it in checkPhase, and terminal-colors, which runs it for help2man, because strictDeps puts only nativeBuildInputs on PATH during the build.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
 
 ## Things done
 
@@ -50,5 +48,5 @@ Packages: gitflow, git-reparent, git-secrets, git-test, git-vendor, top-git, tra
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601255
+GitHub: https://github.com/NixOS/nixpkgs/pull/601257
 base-commit: 136cdd50224e5d0b1ee939034a369ac37546396a
