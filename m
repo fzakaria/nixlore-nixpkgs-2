@@ -1,22 +1,29 @@
-From: "chuangzhu" <chuangzhu@users.noreply.github.com>
+From: "RichardScharf" <RichardScharf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pyqtgraph: fix tests with Qt 6.12.1
-Date: Sat, 12 Dec 2026 18:34:05 +0000
-Message-ID: <601459@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] madness-interactive-reloaded: init at 0.51.1-beta
+Date: Sat, 12 Dec 2026 19:03:20 +0000
+Message-ID: <601481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601459
-X-GitHub-Login: chuangzhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601481
+X-GitHub-Login: RichardScharf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212183405.8SSFWaVw34TUAq4NNFaSFjj_snFDxq4OL-prPPHhEzc@z>
+Message-ID: <20261212190320.aS8qI2z4PY4ClXddkbnxdayra8CzBCk_DJsbNCjQjSg@z>
 
-Bumping qt 6.12.0 -> 6.12.1 broke test_arrayToQPath. Fix the test, as upstream did in
-https://github.com/pyqtgraph/pyqtgraph/pull/3642/changes#diff-f98909e4b12774660110f3dd91988cef3428192aae2b73ac556680370a64ba9bL413
+[Madness Interactive Reloaded](https://github.com/studio-minus/madness-interactive-reloaded/) by [Studio Minus](https://studiominus.nl/madness-interactive-reloaded) is a moddable action video game based on Madness Combat.
 
-Resolves #599862
+_Create your own character and fight your way through enemies who have done you wrong, with animations, graphics, and weapons that make you feel like you're playing in an original Madness Combat episode._
+_Play through a short campaign to get revenge on a certain someone, while an original soundtrack by Lothyde plays in the background to feel even more immersed in the Madness universe. You can also play in experiment mode where you create your own scenarios to test and train your skills to become more efficient at killing agents._
+_And just like the old Madness Interactive, modding is a very big part of the game. Development tools allow to easily create new levels, weapons, or apparel._
 
-Assisted-by: Claude Code (claude-opus-5-5)
+**AI disclaimer:** Google Gemini Neon (high) was used to draft and troubleshoot the package, the [AUR PKGBUILD](https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=madness-interactive-reloaded) was used as guidance. The reviewing, building and testing of the package was done by me on NixOS 26.05
+
+
+notes: 
+- for cutscenes to work, EOL ffmpeg5.1 is required and thus added as a minimal version. (decode only, networking and programs disabled)
+- to fix the assets (.png icons) in the experiment mode not displaying, caused by a version mismatch of skiasharp the appropriate version had to be pinned postPatch.
+
 
 ## Things done
 
@@ -24,7 +31,7 @@ Assisted-by: Claude Code (claude-opus-5-5)
 - [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [x] aarch64-linux
+  - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
@@ -37,7 +44,8 @@ Assisted-by: Claude Code (claude-opus-5-5)
 - [NixOS Release Notes]
   - [ ] Module addition: when adding a new NixOS module.
   - [ ] Module update: when the change is significant.
-
+  
+  
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
 [NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
 [nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
@@ -53,5 +61,5 @@ Assisted-by: Claude Code (claude-opus-5-5)
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601459
-base-commit: 378ba83b9a95627a77967e3a9243a31c72bf3563
+GitHub: https://github.com/NixOS/nixpkgs/pull/601481
+base-commit: 68b57327b2d8c01bd565f7002f1d45283e6a2fa7
