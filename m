@@ -1,51 +1,47 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] corosync, git-annex-remote-rclone and 3 more: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 19:59:51 +0000
-Message-ID: <601510@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] corosync: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 19:59:52 +0000
+Message-ID: <601510.patch.066c56401a3d@nixpkgs.nixlore.dev>
+In-Reply-To: <601510@nixpkgs.nixlore.dev>
+References: <601510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601510/commits/066c56401a3d4bbfc3f8738dc9cbe534dd31f8e3
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Packages: corosync, git-annex-remote-rclone, git-remote-gcrypt, remmina, ssl-cert-check.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601510
-base-commit: 7b78400c6db81c8e44cfb34c37d61bca9797406d
+ pkgs/by-name/co/corosync/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/by-name/co/corosync/package.nix b/pkgs/by-name/co/corosync/package.nix
+index a83bb61cd856..abd5c6400784 100644
+--- a/pkgs/by-name/co/corosync/package.nix
++++ b/pkgs/by-name/co/corosync/package.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   fetchurl,
+   fetchpatch2,
++  bashNonInteractive,
+   makeWrapper,
+   pkg-config,
+   kronosnet,
+@@ -41,12 +42,16 @@ stdenv.mkDerivation (finalAttrs: {
+     })
+   ];
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   nativeBuildInputs = [
+     makeWrapper
+     pkg-config
+   ];
+ 
+   buildInputs = [
++    bashNonInteractive # Shebang of corosync-blackbox
+     kronosnet
+     nss
+     nspr
