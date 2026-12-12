@@ -1,19 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Borgvall" <Borgvall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zapfast: 0.21.3 -> 0.22.0
-Date: Sat, 12 Dec 2026 20:22:53 +0000
-Message-ID: <601186.r6315212593@nixpkgs.nixlore.dev>
-In-Reply-To: <601186@nixpkgs.nixlore.dev>
-References: <601186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] treewide: install desktop entries (Rust packages)
+Date: Sat, 12 Dec 2026 19:56:21 +0000
+Message-ID: <601434.c7658779885@nixpkgs.nixlore.dev>
+In-Reply-To: <601434@nixpkgs.nixlore.dev>
+References: <601434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601186#pullrequestreview-6315212593
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601434#issuecomment-7658779885
+X-GitHub-Login: Borgvall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, thanks! Tested basic functionality on x86_64-linux
-
-Reviewed-by: iedame <iedame@users.noreply.github.com>
+I am unsure, is it possible to add the installation of desktop entries to the `buildRustPackage` function?
