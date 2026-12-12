@@ -1,57 +1,55 @@
-From: "chuangzhu" <chuangzhu@users.noreply.github.com>
+From: "Chuang Zhu" <git@chuang.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pyqtgraph: fix tests with Qt 6.12.1
-Date: Sat, 12 Dec 2026 18:34:05 +0000
-Message-ID: <601459@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pyqtgraph: fix tests with Qt 6.12.1
+Date: Sat, 12 Dec 2026 18:34:06 +0000
+Message-ID: <601459.patch.c3b166b8efd5@nixpkgs.nixlore.dev>
+In-Reply-To: <601459@nixpkgs.nixlore.dev>
+References: <601459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601459/commits/c3b166b8efd5d8b9ff7213de266a779d9278319d
 X-GitHub-Login: chuangzhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212183405.zLChmax7hljgWBqLOg3Zuz_6_sd1QVj-lS8kNa2jKnE@z>
 
-Bumping qt 6.12.0 -> 6.12.1 broke test_arrayToQPath. Fix the test, as upstream did in
+Bumping qt 6.12.0 -> 6.12.1 broke test_arrayToQPath.
+Fix the test, as upstream did in
 https://github.com/pyqtgraph/pyqtgraph/pull/3642/changes#diff-f98909e4b12774660110f3dd91988cef3428192aae2b73ac556680370a64ba9bL413
 
 Resolves #599862
 
 Assisted-by: Claude Code (claude-opus-5-5)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601459
-base-commit: 31fb9454a28ce04a1617566de6e8ce5acd1816f0
+ .../development/python-modules/pyqtgraph/default.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/pkgs/development/python-modules/pyqtgraph/default.nix b/pkgs/development/python-modules/pyqtgraph/default.nix
+index 6ee92d850f6e..eef68e170fe3 100644
+--- a/pkgs/development/python-modules/pyqtgraph/default.nix
++++ b/pkgs/development/python-modules/pyqtgraph/default.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
++  fetchpatch,
+ 
+   # build-system
+   setuptools,
+@@ -38,6 +39,17 @@ buildPythonPackage (finalAttrs: {
+     hash = "sha256-T5rhaBtcKP/sYjCmYNMYR0BGttkiLhWTfEbZNeAdJJ0=";
+   };
+ 
++  patches = [
++    # Qt 6.12.1 folds consecutive MoveTo elements when reading a QPainterPath
++    # from a QDataStream; adjust the test expectation accordingly.
++    # Remove once a release includes https://github.com/pyqtgraph/pyqtgraph/pull/3642
++    (fetchpatch {
++      url = "https://github.com/pyqtgraph/pyqtgraph/commit/36b2206ff426e4dbd915a8e8247c483165f2a253.patch";
++      includes = [ "tests/test_functions.py" ];
++      hash = "sha256-cziRJHNfy6tUbzL+yN2KcC6LEJg/cbeOta2QHUBYC8I=";
++    })
++  ];
++
+   build-system = [
+     setuptools
+   ];
