@@ -1,19 +1,19 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] asc, cgui, cl-launch, cvc3 and 6 more: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 22:30:20 +0000
-Message-ID: <601557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] besu, cgminer, gummi and 4 more: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 22:33:22 +0000
+Message-ID: <601560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601557
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601560
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212223020.6gmpX2U8bXnP7l42UnxbnPlcdwBT1J_ZK73g-IBFl7Y@z>
+Message-ID: <20261212223322.W0_kUKvi1KD583vRJLKZ3xikpkT8qbrEWvartXI1990@z>
 
-Adds bashNonInteractive to buildInputs for the shebangs of installed scripts (cl-launch, gp2c, jmol, polymake, vifm), because patchShebangs uses only host inputs for installed scripts.  Moves perl and zip (asc), allegro (cgui), flex, bison and perl (cvc3), perl (gp2c) and SDL (unscii) to nativeBuildInputs and passes store paths of wx-config, sdl-config and freetype-config (asc), allegro-config (cgui), perl, enscript and the CUPS backend directory (foomatic-filters) and singular (polymake) through flags or postPatch, because strictDeps puts only nativeBuildInputs on PATH during the build.  unscii keeps SDL and SDL_image in buildInputs for the libraries of bm2uns.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
+Adds bashNonInteractive to buildInputs for the shebangs of installed scripts (besu, gummi, helm-git), because patchShebangs uses only host inputs for installed scripts; besu builds its LD_LIBRARY_PATH from jemalloc directly instead of from buildInputs, so the wrapper stays as before.  Moves libtool (cgminer) to nativeBuildInputs, adds gettext and libxslt to libisds with store paths of gpgme, libcurl, libgcrypt and xml2-config as configure flags, because strictDeps puts only nativeBuildInputs on PATH during the build.  Adds qtbase and qtsvg to buildInputs of web-eid-app, because wrapQtAppsHook takes Qt plugins only from host inputs; qdigidoc only gains the two attributes.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
 
-Packages: asc, cgui, cl-launch, cvc3, foomatic-filters, gp2c, jmol, polymake, unscii, vifm, vifm-full.
+Packages: besu, cgminer, gummi, kubernetes-helmPlugins.helm-git, libisds, qdigidoc, web-eid-app.
 
 ## Things done
 
@@ -50,5 +50,5 @@ Packages: asc, cgui, cl-launch, cvc3, foomatic-filters, gp2c, jmol, polymake, un
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601557
+GitHub: https://github.com/NixOS/nixpkgs/pull/601560
 base-commit: f8601f91b3fb5ce8bac67c125a29b2ea1c2adb35
