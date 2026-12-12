@@ -1,36 +1,52 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cudaPackages.cuda-bindings: 12.9.7 -> 12.9.11
-Date: Sun, 13 Dec 2026 14:27:16 +0000
-Message-ID: <601876.patch.3100b2a3abd1@nixpkgs.nixlore.dev>
-In-Reply-To: <601876@nixpkgs.nixlore.dev>
-References: <601876@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] bpm-tools, castget, comedilib, ddccontrol and 3 more: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 00:19:00 +0000
+Message-ID: <601097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601876/commits/3100b2a3abd14bfc0452a077abbd8090edc25e08
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601097
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212001900.5OZnLEje8F3ODhWZeTlPkOMF5Z6ycdMKQ4Q1-lZ600c@z>
 
-Diff: https://github.com/NVIDIA/cuda-python/compare/v12.9.7...v12.9.11
+Adds bashNonInteractive to buildInputs for the shebangs of installed scripts (bpm-tools, comedilib), because patchShebangs uses only host inputs for installed scripts.  Adds glib and gtk3 (ddccontrol) and the Python environment (ocrfeeder) to nativeBuildInputs and passes store paths of curl-config (castget) and wx-config (wxmaxima) as flags, because strictDeps puts only nativeBuildInputs on PATH during the build.  Moves cppunit of syncthingtray to checkInputs, because checkInputs are host inputs for the check phase and the tests link cppunit.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
 
-Changelog: https://github.com/NVIDIA/cuda-python/compare/v12.9.7...v12.9.11
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/development/python-modules/cuda-bindings/12_9.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/cuda-bindings/12_9.nix b/pkgs/development/python-modules/cuda-bindings/12_9.nix
-index 9578583e75b4..0d5f75827b27 100644
---- a/pkgs/development/python-modules/cuda-bindings/12_9.nix
-+++ b/pkgs/development/python-modules/cuda-bindings/12_9.nix
-@@ -3,8 +3,8 @@
-   cudaLibPaths,
- }:
- {
--  version = "12.9.7";
--  sourceHash = "sha256-782NIynBe3YiBozwt6c/K60wOXwEJlRllLXyC9+XQLc=";
-+  version = "12.9.11";
-+  sourceHash = "sha256-2ITFNF/DqrXORH9wVzlBQZIelqebPniR2uqW2RnSMRQ=";
- 
-   nvidiaLibsPatch = replaceVars ./patch-nvidia-libs-paths_12_9.patch {
-     inherit (cudaLibPaths)
+GitHub: https://github.com/NixOS/nixpkgs/pull/601097
+base-commit: e841f0434654f80c4b5a37989a53e7214016a2de
