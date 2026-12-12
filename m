@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: remove Technical27
-Date: Sat, 12 Dec 2026 19:02:21 +0000
-Message-ID: <598190.merged.1797102141@nixpkgs.nixlore.dev>
-In-Reply-To: <598190@nixpkgs.nixlore.dev>
-References: <598190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [26.05] Nextcloud updates
+Date: Sat, 12 Dec 2026 19:02:35 +0000
+Message-ID: <600673.merged.1797102155@nixpkgs.nixlore.dev>
+In-Reply-To: <600673@nixpkgs.nixlore.dev>
+References: <600673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598190
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600673
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 68b57327b2d8c01bd565f7002f1d45283e6a2fa7.
+Merged into release-26.05 as 2c5687c4e9b22da96fe0c153d57ce70495e261e6.
