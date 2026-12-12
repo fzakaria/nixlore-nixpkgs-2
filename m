@@ -1,42 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "IanHollow" <IanHollow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vals: 0.52.0 -> 0.53.0
-Date: Sun, 13 Dec 2026 04:34:22 +0000
-Message-ID: <601672.patch.f743cf6da281@nixpkgs.nixlore.dev>
-In-Reply-To: <601672@nixpkgs.nixlore.dev>
-References: <601672@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spotify: set meta.mainDarwinApp on Darwin
+Date: Sat, 12 Dec 2026 22:44:57 +0000
+Message-ID: <601566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601672/commits/f743cf6da281544e280f00afa647bf3fc5e50971
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601566
+X-GitHub-Login: IanHollow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212224457.j1SbCGwwzFpX0_CNpHsoI5-KDKyPDyHPAdaakAzYOHQ@z>
+
+Set meta.mainDarwinApp to Spotify.app so Darwin consumers can use lib.getDarwinApp to locate the bundle without hardcoding its path.
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+## Evidence
+```text
+aarch64-darwin  lib.getDarwinApp  missing metadata → Applications/Spotify.app
+aarch64-darwin  drvPath / outPath  identical
+x86_64-linux     drvPath / outPath  identical
+```
+| Field | Value |
+| --- | --- |
+| AI assistance | OpenAI Codex (gpt-6.2-sol), code and validation |
+| Human review | Reviewed by the contributor |
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/va/vals/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/va/vals/package.nix b/pkgs/by-name/va/vals/package.nix
-index ce415036db0e..c46a820e773c 100644
---- a/pkgs/by-name/va/vals/package.nix
-+++ b/pkgs/by-name/va/vals/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "vals";
--  version = "0.52.0";
-+  version = "0.53.0";
- 
-   src = fetchFromGitHub {
-     rev = "v${finalAttrs.version}";
-     owner = "helmfile";
-     repo = "vals";
--    sha256 = "sha256-oFo6i7SH51dJP5pWIzSK3kqzk2S4MSUIvPVDUoq+pZU=";
-+    sha256 = "sha256-U4vjKi5By7KSHIdbcinFfaaGbrujzfBOwG7BDWkNGTg=";
-   };
- 
--  vendorHash = "sha256-ZHLBxNVRS0Bw/deVXf6E5p11uLN83hprk6ysETKffhc=";
-+  vendorHash = "sha256-gVwMLTfFurrNf6LHzujcfYQLdanbcniKwezDXn5u4eo=";
- 
-   proxyVendor = true;
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/601566
+base-commit: 8a41a8d21c89ac74092b599b9dabed314015d58b
