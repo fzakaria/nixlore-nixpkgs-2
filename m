@@ -1,19 +1,19 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] bupc, ovh-ttyrec, shab: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 19:53:45 +0000
-Message-ID: <601505@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] direvent, sbt-extras, uvcdynctrl: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 19:56:48 +0000
+Message-ID: <601507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601507
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212195345.WHgbW4Wc4EqTz08sKkCPNKEUO00c5L0XyzaFRQsBJkw@z>
+Message-ID: <20261212195648.hDQlZ0EtZg0sMxxxCyYDTjcdAO0aDVtfEzhPDcsBzLg@z>
 
-Adds bashNonInteractive to buildInputs of bupc and shab for the shebangs of installed scripts, because patchShebangs uses only host inputs for installed scripts.  Adds perl to nativeBuildInputs of bupc, which runs multiconf.pl in configure, because strictDeps puts only nativeBuildInputs on PATH during the build.  Moves zstd of ovh-ttyrec from nativeBuildInputs to buildInputs, because under strictDeps the setup hooks add only host inputs (buildInputs) to the compiler and linker flags.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
+Adds bashNonInteractive to buildInputs of sbt-extras and uvcdynctrl for the shebangs of installed scripts, because patchShebangs uses only host inputs for installed scripts.  Adds libintl to buildInputs of direvent for NLS where libc has no gettext, because under strictDeps the setup hooks add only host inputs (buildInputs) to the compiler and linker flags.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
 
-Packages: bupc, ovh-ttyrec, shab.
+Packages: direvent, sbt-extras, uvcdynctrl.
 
 ## Things done
 
@@ -50,5 +50,5 @@ Packages: bupc, ovh-ttyrec, shab.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601505
+GitHub: https://github.com/NixOS/nixpkgs/pull/601507
 base-commit: 7b78400c6db81c8e44cfb34c37d61bca9797406d
