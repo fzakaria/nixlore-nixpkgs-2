@@ -1,77 +1,46 @@
-From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opencommit: 3.3.12 -> 4.0.0
-Date: Sat, 12 Dec 2026 23:33:04 +0000
-Message-ID: <601591.patch.07a897fa3317@nixpkgs.nixlore.dev>
-In-Reply-To: <601591@nixpkgs.nixlore.dev>
-References: <601591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] twitch-tui: 3.0.0 -> 3.0.3
+Date: Sat, 12 Dec 2026 23:33:21 +0000
+Message-ID: <601588.c7662064294@nixpkgs.nixlore.dev>
+In-Reply-To: <601588@nixpkgs.nixlore.dev>
+References: <601588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601591/commits/07a897fa33173723a614dcfaf3aa9767b9cd36ff
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601588#issuecomment-7662064294
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Codex (GPT-6.3-Astra)
----
- doc/release-notes/rl-2705.section.md   | 5 +++++
- pkgs/by-name/op/opencommit/package.nix | 9 ++++++---
- 2 files changed, 11 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
-index bb757c7658de..f82d20366367 100644
---- a/doc/release-notes/rl-2705.section.md
-+++ b/doc/release-notes/rl-2705.section.md
-@@ -30,6 +30,11 @@
- 
- - `rauthy` has been updated from 0.37 to 0.38, which contains breaking changes. See the [upstream changelog](https://github.com/sebadob/rauthy/releases/tag/v0.38.0) for more details.
- 
-+- `opencommit` 4.0.0 only reads commit message formatting options from the repository's `.env` file.
-+  Set other options in the shell or with `oco config set`. Use `OCO_API_KEY` for providers that require a key.
-+  `oco --yes` no longer prompts, stages files or pushes commits.
-+  See the [upstream release notes](https://github.com/di-sukharev/opencommit/releases/tag/v4.0.0) for provider changes and migration instructions.
-+
- - `secretive` has been updated from 3.0.4 to 4.0.0, which requires macOS 15 or later. See the [upstream release notes](https://github.com/maxgoedjen/secretive/releases/tag/v4.0.0).
- 
- - The `velero` 1.19.0 server skips existing Restic backups during sync and can no longer restore them.
-diff --git a/pkgs/by-name/op/opencommit/package.nix b/pkgs/by-name/op/opencommit/package.nix
-index 79ea75b926b4..9cc87d719fea 100644
---- a/pkgs/by-name/op/opencommit/package.nix
-+++ b/pkgs/by-name/op/opencommit/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildNpmPackage,
-   fetchFromGitHub,
-+  gitMinimal,
-   nix-update-script,
-   npm-lockfile-fix,
- }:
-@@ -10,23 +11,25 @@ buildNpmPackage (finalAttrs: {
-   __structuredAttrs = true;
- 
-   pname = "opencommit";
--  version = "3.3.12";
-+  version = "4.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "di-sukharev";
-     repo = "opencommit";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-5mI7D+KUXkLLuRi18IqI+xOiW49YKNbvG6MkAzbfl6I=";
-+    hash = "sha256-WD5GFQBL2r03XKUnEowNf8/O8up01KPHVcPggn+mgt4=";
-     postFetch = ''
-       # Fix lockfile issues with bundled dependencies
-       ${lib.getExe npm-lockfile-fix} $out/package-lock.json
-     '';
-   };
- 
--  npmDepsHash = "sha256-m4TtvXOffgJV6ZlhGLslnllOdRTl4Q5EriE6r24QYVI=";
-+  npmDepsHash = "sha256-6DeRtxpxrM8k10W8QTYCrW97qogDJXAAtiFX6ickUFQ=";
- 
-   doCheck = true;
- 
-+  nativeCheckInputs = [ gitMinimal ];
-+
-   checkPhase = ''
-     runHook preCheck
-     npm run test:unit
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 601588`
+Commit: [`2866044c2d50c1ac91b140381b2fca3969ecba26`](https://github.com/NixOS/nixpkgs/commit/2866044c2d50c1ac91b140381b2fca3969ecba26) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2866044c2d50c1ac91b140381b2fca3969ecba26..pull/601588/head))
+Merge: [`0958f94e1ea479bd65bcaf65b8fbe4ba67d97104`](https://github.com/NixOS/nixpkgs/commit/0958f94e1ea479bd65bcaf65b8fbe4ba67d97104)
+
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/49039412741/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- twitch-tui
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- twitch-tui
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- twitch-tui
