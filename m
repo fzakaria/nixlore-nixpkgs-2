@@ -1,22 +1,52 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xorgproto: 2025.1 -> 2026.1
-Date: Sun, 13 Dec 2026 04:23:03 +0000
-Message-ID: <572349.r6317617872@nixpkgs.nixlore.dev>
-In-Reply-To: <572349@nixpkgs.nixlore.dev>
-References: <572349@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] authz0, cryptoscan, gobuster, ipinfo, jsonwatch: enable structuredAttrs
+Date: Sat, 12 Dec 2026 00:25:05 +0000
+Message-ID: <601100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572349#pullrequestreview-6317617872
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601100
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212002505.XRoYOxL9a_SbwhGhSFa-3764Z1FSr_YaA1Hr2--pZg8@z>
 
-Approved.
+Sets `__structuredAttrs = true;` on these five Go packages, which already build with strictDeps.  With structured attributes, list attributes such as `ldflags` reach the builder as Bash arrays instead of space-separated strings.  The outputs have the same files, references and shebangs as before on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
 
-announcement: https://lists.x.org/archives/xorg-announce/2026-October/003746.html
-diff: https://gitlab.freedesktop.org/xorg/proto/xorgproto/-/compare/xorgproto-2025.1...xorgproto-2026.1
+## Things done
 
-relatively small. yeah sure, that's probably fine. it and a mostly-random selection of direct dependents build just fine on x86_64-linux on a recent staging commit.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601100
+base-commit: 5f9d1f822b7bc6a69943f2de75118a7ca4aa5e17
