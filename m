@@ -1,51 +1,33 @@
-From: "faukah" <faukah@users.noreply.github.com>
+From: "faukah" <fau@faukah.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ipopt: fix typo in strictDeps
-Date: Sat, 12 Dec 2026 23:39:12 +0000
-Message-ID: <601595@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ipopt: fix typo in strictDeps
+Date: Sat, 12 Dec 2026 23:39:13 +0000
+Message-ID: <601595.patch.6293a82f8382@nixpkgs.nixlore.dev>
+In-Reply-To: <601595@nixpkgs.nixlore.dev>
+References: <601595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601595
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601595/commits/6293a82f8382bbc3f43d010fba6eddf7b956fdd2
 X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: faukah <fau@faukah.com>
 Change-Id: Id4c0e6c2291d5a32f5d280f43b1fe5086a6a6964
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601595
-base-commit: b2b65c6b96acb5588fabbad157ba2b89c0bf2135
+ pkgs/by-name/ip/ipopt/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ip/ipopt/package.nix b/pkgs/by-name/ip/ipopt/package.nix
+index a32442a52d70..de3435c69dbc 100644
+--- a/pkgs/by-name/ip/ipopt/package.nix
++++ b/pkgs/by-name/ip/ipopt/package.nix
+@@ -22,7 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
+   version = "3.14.20";
+ 
+   __structuredAttrs = true;
+-  srictDeps = true;
++  strictDeps = true;
+ 
+   src = fetchFromGitHub {
+     owner = "coin-or";
