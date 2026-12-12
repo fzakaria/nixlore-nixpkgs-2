@@ -1,17 +1,17 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] drumgizmo, jamin, meterbridge, non: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 09:14:23 +0000
-Message-ID: <601211@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] automysqlbackup, incron, musikcube: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 10:58:24 +0000
+Message-ID: <601243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601243
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212091423.9sphbCUeREiTxUKPixJRgeQwGhp8P25nIkRuXwqpyds@z>
+Message-ID: <20261212105824.3xuBuDmFb24a_dHn99bxK99VnLZ48KhPwm_t9atglPw@z>
 
-Adds gettext (drumgizmo), glib (jamin) and ntk (non) to nativeBuildInputs and passes the sdl-config store path to meterbridge as a configure flag, because strictDeps puts only nativeBuildInputs on PATH during the build.  The diff changes nothing else.  Built on x86_64-linux and aarch64-linux.  Related: #205690.
+Adds bashNonInteractive to buildInputs of automysqlbackup and, where it is available on the host platform, of musikcube for the shebangs of installed scripts, because patchShebangs uses only host inputs for installed scripts; incron only gains the two attributes.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
 
 ## Things done
 
@@ -20,7 +20,7 @@ Adds gettext (drumgizmo), glib (jamin) and ntk (non) to nativeBuildInputs and pa
 - Built on platform:
   - [x] x86_64-linux
   - [x] aarch64-linux
-  - [ ] aarch64-darwin
+  - [x] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
@@ -48,5 +48,5 @@ Adds gettext (drumgizmo), glib (jamin) and ntk (non) to nativeBuildInputs and pa
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601211
-base-commit: e353c1182a03116ab466431d643f0b197fb34e94
+GitHub: https://github.com/NixOS/nixpkgs/pull/601243
+base-commit: 515874847b4a29eb63ffa417820de7c5ae5cc8f9
