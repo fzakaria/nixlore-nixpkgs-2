@@ -1,16 +1,41 @@
-From: "sachin-sankar" <sachin-sankar@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pyinfra: 3.9.2 -> 3.11.3, add pyinfra-testing
-Date: Sat, 05 Dec 2026 22:14:25 +0000
-Message-ID: <549338.c7446493529@nixpkgs.nixlore.dev>
-In-Reply-To: <549338@nixpkgs.nixlore.dev>
-References: <549338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.codediff-nvim: 4.0.8 -> 4.2.2
+Date: Sat, 12 Dec 2026 22:16:03 +0000
+Message-ID: <601361.c7660966463@nixpkgs.nixlore.dev>
+In-Reply-To: <601361@nixpkgs.nixlore.dev>
+References: <601361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549338#issuecomment-7446493529
-X-GitHub-Login: sachin-sankar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601361#issuecomment-7660966463
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261205221425.rGPigqLhqH3inq20VGJCYT3B6Xvu7lKg9mzTJyUau8Q@z>
 
-@nankeen the upstream has updated to `3.11.3` update your PR to match with upstream.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 601361`
+Commit: `7143d88c46bee96b829e6e6489957a6fa8530e08`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- vimPlugins.codediff-nvim
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- vimPlugins.codediff-nvim
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- vimPlugins.codediff-nvim
