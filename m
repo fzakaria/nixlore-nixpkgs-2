@@ -1,42 +1,52 @@
-From: "faukah" <fau@faukah.com>
+From: "repparw" <repparw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/32] shuffledns: run version check
-Date: Sun, 13 Dec 2026 18:41:09 +0000
-Message-ID: <601965.patch.dc1fce5f8c1b@nixpkgs.nixlore.dev>
-In-Reply-To: <601965@nixpkgs.nixlore.dev>
-References: <601965@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixosTests.docker: keep the container running until docker stop
+Date: Sat, 12 Dec 2026 21:30:23 +0000
+Message-ID: <601542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601965/commits/dc1fce5f8c1ba653577cc31fc2cebb50f5ef262f
-X-GitHub-Login: faukah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601542
+X-GitHub-Login: repparw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212213023.6EyvdV51KtVcQZwzkEeVy4PYXZD8KmwUlWN5WqrN_js@z>
 
-Signed-off-by: faukah <fau@faukah.com>
-Change-Id: Ia26e20776386d077d77b6e712b0961ab6a6a6964
+In `nixos/tests/docker.nix`, the test container runs `/bin/sleep 10`. Under load, the container can exit before `docker ps | grep sleeping` runs, failing the test.
+
+Change the container command to `/bin/sleep infinity` so it stays up until `docker stop sleeping`, and pass `--init` so PID 1 handles `SIGTERM` and stops in ~0.2s instead of waiting 10s for `SIGKILL`.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+```console
+$ nix build .#nixosTests.docker --no-link -L --rebuild
+vm-test-run-docker> [18.52s] docker: (finished: must succeed: docker stop sleeping, in 0.21 seconds)
+vm-test-run-docker> [19.58s] test script finished in 19.57s
+```
+Reproducer with 11s delay before docker ps (d2b7e2af8f91)
+```diff
++    docker.sleep(11)
+     docker.succeed("docker ps | grep sleeping")
+```
+| `docker run` | `docker ps \| grep sleeping` | `docker stop sleeping` |
+| --- | --- | --- |
+| `/bin/sleep 10` | exit 1 | N/A |
+| `--init` + `/bin/sleep infinity` | exit 0 | 0.26s |
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+
+Assisted-by: OpenAI Codex (GPT-6.3-Astra) · patch, VM tests, PR
+
 ---
- pkgs/by-name/sh/shuffledns/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/sh/shuffledns/package.nix b/pkgs/by-name/sh/shuffledns/package.nix
-index 3c6eca9d9541..53ba54f536b7 100644
---- a/pkgs/by-name/sh/shuffledns/package.nix
-+++ b/pkgs/by-name/sh/shuffledns/package.nix
-@@ -20,15 +20,15 @@ buildGoModule (finalAttrs: {
- 
-   subPackages = [ "cmd/shuffledns" ];
- 
-+  doInstallCheck = true;
-   nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "-version";
- 
-   ldflags = [
-     "-s"
-     "-w"
-   ];
- 
--  versionCheckProgramArg = "-version";
--
-   meta = {
-     description = "massDNS wrapper to bruteforce and resolve the subdomains with wildcard handling support";
-     longDescription = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/601542
+base-commit: 1070813e9c51d0d156d6eb28845db224bfd1b1bc
