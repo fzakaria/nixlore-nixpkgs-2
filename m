@@ -1,15 +1,15 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "fifty-six" <fifty-six@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] installShellFiles: ensure shell completion has more than 256 bytes
-Date: Sun, 27 Sep 2026 00:05:14 +0000
-Message-ID: <247099.closed.1790467514@nixpkgs.nixlore.dev>
-In-Reply-To: <247099@nixpkgs.nixlore.dev>
-References: <247099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] switch-to-configuration-ng: add check for active user service manager
+Date: Sat, 12 Dec 2026 21:50:16 +0000
+Message-ID: <575744.c7660583658@nixpkgs.nixlore.dev>
+In-Reply-To: <575744@nixpkgs.nixlore.dev>
+References: <575744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247099
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575744#issuecomment-7660583658
+X-GitHub-Login: fifty-six
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@jmbaur bump(?). sorry to be a bother.
