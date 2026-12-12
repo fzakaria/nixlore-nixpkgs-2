@@ -1,24 +1,44 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gopher64-netplay-server: drop
-Date: Fri, 11 Dec 2026 15:58:49 +0000
-Message-ID: <600597.rc4890239865@nixpkgs.nixlore.dev>
-In-Reply-To: <600597.patch.0d45148a2d68@nixpkgs.nixlore.dev>
-References: <600597@nixpkgs.nixlore.dev> <600597.patch.0d45148a2d68@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] ammonite: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 11:37:55 +0000
+Message-ID: <601270.patch.b231dc4ad6b8@nixpkgs.nixlore.dev>
+In-Reply-To: <601270@nixpkgs.nixlore.dev>
+References: <601270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600597#discussion_r4890239865
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601270/commits/b231dc4ad6b8c4b015d670325e8590761e704dc6
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211155849.ZGgRADlssnVob2ePYKvWYJwHMVDsjrWSLVAZW8NDfrk@z>
+Message-ID: <20261212113755.3HnJBZsdBcun-LmiWUBQ0lYMXmHOdykrM4lOWJPkIds@z>
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -2591,7 +2592,7 @@ mapAliases {
->    silver-searcher = throw "'silver-searcher' has been removed as it has seen no development since 2020 and is stuck on the obsolete pcre library. Consider using 'silver-searcher-ng', which is a fork with support for PCRE2.";
->    silverbullet-cli = lib.warnOnInstantiate "'silverbullet-cli' has been merged with 'silverbullet'. This package is now redundant." silverbullet; # Added 2026-10-28
->    simple64 = throw "'simple64' has been removed as it is archived and unmaintained upstream. Consider using 'gopher64' or 'rmg' instead."; # Added 2026-10-31
-> -  simple64-netplay-server = gopher64-netplay-server; # Added 2026-08-01
-> +  simple64-netplay-server = throw "'simple64-netplay-server' has been renamed to/replaced by 'gopher64-netplay-server'"; # Converted to throw 2026-12-10
+---
+ pkgs/development/tools/ammonite/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-This is confusing though, can we use the same "removed" message?
+diff --git a/pkgs/development/tools/ammonite/default.nix b/pkgs/development/tools/ammonite/default.nix
+index b682fcb2044c7..84d41a3d4ff80 100644
+--- a/pkgs/development/tools/ammonite/default.nix
++++ b/pkgs/development/tools/ammonite/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchurl,
++  bashNonInteractive,
+   jre,
+   writeShellApplication,
+   common-updater-scripts,
+@@ -45,6 +46,12 @@ let
+         inherit hash;
+       };
+ 
++      strictDeps = true;
++      __structuredAttrs = true;
++
++      # Shebang of bin/amm
++      buildInputs = [ bashNonInteractive ];
++
+       dontUnpack = true;
+ 
+       # ammonite.AmmoniteMain is class-file 55, so an older jre fails the install
