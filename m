@@ -1,34 +1,36 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "con-f-use" <con-f-use@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] miniupnpd: 2.3.10 -> 2.3.12
-Date: Sat, 12 Dec 2026 23:37:10 +0000
-Message-ID: <601575.c7662116480@nixpkgs.nixlore.dev>
-In-Reply-To: <601575@nixpkgs.nixlore.dev>
-References: <601575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.devpi-*: updates & broken test
+Date: Sat, 12 Dec 2026 23:38:54 +0000
+Message-ID: <584100.rc4901266574@nixpkgs.nixlore.dev>
+In-Reply-To: <584100.rc4892369374@nixpkgs.nixlore.dev>
+References: <584100@nixpkgs.nixlore.dev> <584100.rc4892369374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601575#issuecomment-7662116480
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584100#discussion_r4901266574
+X-GitHub-Login: con-f-use
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/de/devpi-client/package.nix b/pkgs/by-name/de/devpi-client/package.nix
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Question: devpi-server has this:
 
-Command: `nixpkgs-review pr 601575 --tests`
-Commit: `6d783ca2ad774adc9d035a03db7271da4a3cc389`
+```
+  passthru = {
+    # bulk updater uses wrong tag
+    skipBulkUpdate = true;
+    tests = {
+      devpi-server = nixosTests.devpi-server;
+      version = testers.testVersion {
+        package = devpi-server;
+      };
+    };
+    # devpi uses a monorepo for server, common, client and web
+    updateScript = gitUpdater {
+      rev-prefix = "server-";
+    };
+  };
+```
 
----
-### `x86_64-linux`
-
-  ✅ 3 tests built:
-
-- miniupnpd.tests.bittorrent-integration (miniupnpd-nftables.tests.bittorrent-integration)
-- miniupnpd.tests.upnp.nftables (miniupnpd-nftables.tests.upnp.nftables)
-- miniupnpd.tests.upnp.iptables (miniupnpd-nftables.tests.upnp.iptables)
-
-  ✅ 2 packages built:
-
-- miniupnpd-nftables
-- miniupnpd
+Is all that still necessary and if so, is it for the other devi-* packages in order for the updater to work?
