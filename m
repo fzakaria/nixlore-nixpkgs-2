@@ -1,66 +1,59 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "repparw" <repparw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.mkdocs-section-index: 0.3.10 -> 0.3.12
-Date: Tue, 10 Nov 2026 15:42:37 +0000
-Message-ID: <586193.patch.91b8e5eb683e@nixpkgs.nixlore.dev>
-In-Reply-To: <586193@nixpkgs.nixlore.dev>
-References: <586193@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tests/networking: remove sleeps after stopping scripted virtual interfaces
+Date: Sat, 12 Dec 2026 23:11:47 +0000
+Message-ID: <601584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586193/commits/91b8e5eb683ee74a8873c4ede12aadf32646229d
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601584
+X-GitHub-Login: repparw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212231147.QvwDpRoSw-aL3sjravSutU9yz7_AbTiZiOhryeotRyI@z>
+
+Remove five `machine.sleep(10)` calls after blocking `systemctl stop` calls in `nixosTests.networking.scripted.virtual`. This cuts ~50s per run from a `nixos-unstable` `tested` VM test without changing any assertions.
+
+Each stop hook runs synchronously before `systemctl stop` returns:
+
+| Unit | Hook | Existing check |
+| --- | --- | --- |
+| `network-addresses-tap0` | `ExecStop` deletes addresses on `tap0` | `192.168.1.1` is absent |
+| `network-addresses-tun0` | `ExecStop` deletes addresses on `tun0` | `192.168.1.2` is absent |
+| `tap0-netdev` | `ExecStopPost` runs `ip link del dev tap0` | Final TUN/TAP list is empty |
+| `tun0-netdev` | `ExecStopPost` runs `ip link del dev tun0` | Final TUN/TAP list is empty |
+| `tun1-netdev` | `ExecStopPost` runs `ip link del dev tun1` | Final TUN/TAP list is empty |
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+
+Verified on `x86_64-linux` with forced rebuilds at base `99a61e6c29b3` and at this commit:
+
+```sh
+nix build .#nixosTests.networking.scripted.virtual --no-link
+timeout 95 nix build .#nixosTests.networking.scripted.virtual --offline --no-link --rebuild -L
+```
+
+| Measurement | Before | After |
+| --- | ---: | ---: |
+| Test interfaces' addresses clean up | 20.21s | 0.17s |
+| Test interfaces clean up | 30.29s | 0.17s |
+| Test script total | 59.45s | 9.13s |
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+
+Assisted-by: OpenAI Codex (GPT-6.3-Astra) and OpenCode (Muse Ember 1.1 Free) · patch, VM tests, PR
 
 ---
- .../mkdocs-section-index/default.nix               | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/mkdocs-section-index/default.nix b/pkgs/development/python-modules/mkdocs-section-index/default.nix
-index c077554302c2..4431fe3ffe51 100644
---- a/pkgs/development/python-modules/mkdocs-section-index/default.nix
-+++ b/pkgs/development/python-modules/mkdocs-section-index/default.nix
-@@ -1,9 +1,17 @@
- {
-   lib,
-+  stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
-+
-+  # Build system
-   hatchling,
-+
-+  # Dependencies
-   mkdocs,
-+  properdocs,
-+
-+  # Tests
-   pytestCheckHook,
-   mechanicalsoup,
-   testfixtures,
-@@ -13,14 +21,15 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "mkdocs-section-index";
--  version = "0.3.10";
-+  version = "0.3.12";
-   pyproject = true;
-+  __darwinAllowLocalNetworking = true;
- 
-   src = fetchFromGitHub {
-     owner = "oprypin";
-     repo = "mkdocs-section-index";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-cw/a17xliK68vStC20f+IHI3nQl1/s/lIIj1tyQJti0=";
-+    hash = "sha256-gQ3hOEwds8isv96J3dp9iTPJ737z0z8R7Cgxa71tjXw=";
-   };
- 
-   build-system = [
-@@ -29,6 +38,7 @@ buildPythonPackage (finalAttrs: {
- 
-   dependencies = [
-     mkdocs
-+    properdocs
-   ];
- 
-   pythonImportsCheck = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/601584
+base-commit: 31fb9454a28ce04a1617566de6e8ce5acd1816f0
