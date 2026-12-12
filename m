@@ -1,50 +1,44 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] direvent: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 19:56:49 +0000
-Message-ID: <601507.patch.04795b167b78@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] sbt-extras: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 19:56:50 +0000
+Message-ID: <601507.patch.71f05b77a85c@nixpkgs.nixlore.dev>
 In-Reply-To: <601507@nixpkgs.nixlore.dev>
 References: <601507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601507/commits/04795b167b78d5844fdfce8dba9a91b630f0368c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601507/commits/71f05b77a85ca3791ac67ef0b2bf454202c587da
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/di/direvent/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/by-name/sb/sbt-extras/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/by-name/di/direvent/package.nix b/pkgs/by-name/di/direvent/package.nix
-index c7ad63aa944e..39c9f4089c8c 100644
---- a/pkgs/by-name/di/direvent/package.nix
-+++ b/pkgs/by-name/di/direvent/package.nix
-@@ -3,6 +3,7 @@
+diff --git a/pkgs/by-name/sb/sbt-extras/package.nix b/pkgs/by-name/sb/sbt-extras/package.nix
+index 296c36bbfee1..8d377bd9e369 100644
+--- a/pkgs/by-name/sb/sbt-extras/package.nix
++++ b/pkgs/by-name/sb/sbt-extras/package.nix
+@@ -2,6 +2,7 @@
+   lib,
    stdenv,
-   fetchurl,
-   autoreconfHook,
-+  libintl,
- }:
+   fetchFromGitHub,
++  bashNonInteractive,
+   which,
+   curl,
+   makeWrapper,
+@@ -30,8 +31,13 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation (finalAttrs: {
-@@ -19,12 +20,19 @@ stdenv.mkDerivation (finalAttrs: {
-     ./use-nonosleep-if-clock-nanosleep-not-available.patch
-   ];
+   dontBuild = true;
  
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
-   nativeBuildInputs = [
-     # The nanosleep patch about modifies configure.ac so we use autoreconfHook.
-     # We should be able to remove this when we drop the nanosleep patch.
-     autoreconfHook
-   ];
+   nativeBuildInputs = [ makeWrapper ];
  
-+  buildInputs = [
-+    libintl # NLS where libc has no gettext
-+  ];
++  buildInputs = [ bashNonInteractive ]; # Shebang of bin/sbt
 +
-   meta = {
-     description = "Directory event monitoring daemon";
-     mainProgram = "direvent";
+   installPhase = ''
+     runHook preInstall
+ 
