@@ -1,19 +1,19 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] bfscripts, frr, uudeview, zfsnap: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 23:03:46 +0000
-Message-ID: <601580@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] door-knocker, kdiskmark, os-prober: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 23:06:48 +0000
+Message-ID: <601581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601581
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212230346.0N-siuFglfdYmoU7_sUW61zQFFXTGoibyYn7-dBoSC0@z>
+Message-ID: <20261212230648.vrdNx0YZrojzM9YFOtT0fTUy3LwbJrY10dlL0eUEUEc@z>
 
-Adds bashNonInteractive to buildInputs of all four packages for the shebangs of installed scripts, because patchShebangs uses only host inputs for installed scripts.  Also adds libxcrypt to buildInputs of frr, so that configure does not fall back to DES_crypt from OpenSSL, and passes `--with-libs=${tk}/lib` to uudeview, because strictDeps puts only nativeBuildInputs on PATH during the build and tkConfig.sh is otherwise only found next to wish in PATH.  Built on x86_64-linux and aarch64-linux.  Related: #205690.
+Adds bashNonInteractive to buildInputs of os-prober for the shebangs of installed scripts, because patchShebangs uses only host inputs for installed scripts.  Moves extra-cmake-modules of kdiskmark from nativeBuildInputs to buildInputs, because under strictDeps the setup hooks add only host inputs (buildInputs) to CMake's search path and find_package(ECM) needs it there; door-knocker only gains the two attributes.  Built on x86_64-linux and aarch64-linux.  Related: #205690.
 
-Packages: bfscripts, frr, uudeview, zfsnap.
+Packages: door-knocker, kdiskmark, os-prober.
 
 ## Things done
 
@@ -50,5 +50,5 @@ Packages: bfscripts, frr, uudeview, zfsnap.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601580
+GitHub: https://github.com/NixOS/nixpkgs/pull/601581
 base-commit: e49ccdfbe1c63fab15f068519b8f04d3c81abe1d
