@@ -1,45 +1,53 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oxfmt: 0.80.0 -> 0.82.0
-Date: Sat, 12 Dec 2026 23:32:53 +0000
-Message-ID: <601441.c7662057909@nixpkgs.nixlore.dev>
-In-Reply-To: <601441@nixpkgs.nixlore.dev>
-References: <601441@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gh: 2.106.1 -> 2.107.0
+Date: Sat, 12 Dec 2026 23:32:57 +0000
+Message-ID: <601590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601441#issuecomment-7662057909
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601590
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Diff: https://github.com/cli/cli/compare/v2.106.1...v2.107.0
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+Changelog: https://github.com/cli/cli/releases/tag/v2.107.0
 
-Command: `nixpkgs-review pr 601441`
-Commit: [`a017f4697b55a60c5058253dc7098b227aa54ccf`](https://github.com/NixOS/nixpkgs/commit/a017f4697b55a60c5058253dc7098b227aa54ccf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a017f4697b55a60c5058253dc7098b227aa54ccf..pull/601441/head))
-Merge: [`c0a91b58c7ab2eff9eae413273e23b46184c5b0b`](https://github.com/NixOS/nixpkgs/commit/c0a91b58c7ab2eff9eae413273e23b46184c5b0b)
+## Things done
 
-Triggered by @iamanaws (78835633)
-Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/49039460345/attempts/1
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- oxfmt
-- vscode-extensions.oxc.oxc-vscode
-
----
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- oxfmt
-- vscode-extensions.oxc.oxc-vscode
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 2 packages built:
-
-- oxfmt
-- vscode-extensions.oxc.oxc-vscode
+GitHub: https://github.com/NixOS/nixpkgs/pull/601590
+base-commit: e49ccdfbe1c63fab15f068519b8f04d3c81abe1d
