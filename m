@@ -1,37 +1,54 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rill: init at 0.8.0
-Date: Sat, 12 Dec 2026 22:03:10 +0000
-Message-ID: <575637.c7660777052@nixpkgs.nixlore.dev>
-In-Reply-To: <575637@nixpkgs.nixlore.dev>
-References: <575637@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nym-wallet: init at 1.2.24
+Date: Sat, 12 Dec 2026 22:11:34 +0000
+Message-ID: <601549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575637#issuecomment-7660777052
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601549
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212220310.GJnU700yNJ897hzRmm8x5Tj7dvSM3lgFAv62snsbsQU@z>
+Message-ID: <20261212221134.Un3O5-6_k5LT-OXj7uBQTHAFSj3Rf8vt5maedlvNazU@z>
 
-## :white_check_mark: `nixpkgs-review` result
+Add [Nym Wallet](https://nym.com/wallet), a graphical wallet accompanying the existing `pkgs.nym`.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+Change assisted by claude.
 
-Command: `nixpkgs-review pr 575637`
-Commit: [`41565e33a04ee9bf01f6611497bb57adaa0c112c`](https://github.com/NixOS/nixpkgs/commit/41565e33a04ee9bf01f6611497bb57adaa0c112c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/41565e33a04ee9bf01f6611497bb57adaa0c112c..pull/575637/head))
-Merge: [`fd85e67f3bc553430588e029bc480f40a0029bfb`](https://github.com/NixOS/nixpkgs/commit/fd85e67f3bc553430588e029bc480f40a0029bfb)
+## Things done
 
-Triggered by @evanwporter (115374841)
-Logs: https://github.com/evanwporter/nixpkgs-review-gha/actions/runs/49031136309/attempts/1
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- rill
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- rill
+GitHub: https://github.com/NixOS/nixpkgs/pull/601549
+base-commit: 0578e463f86a08bee8a88d05b9fa1bdb24fbb4cf
