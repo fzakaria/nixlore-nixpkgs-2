@@ -1,43 +1,46 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] s-tar: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 23:00:46 +0000
-Message-ID: <601578.patch.1ff22f4143e1@nixpkgs.nixlore.dev>
-In-Reply-To: <601578@nixpkgs.nixlore.dev>
-References: <601578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] noriskclient-launcher-unwrapped: 0.6.31 -> 0.6.32, disable self-update
+Date: Sat, 12 Dec 2026 23:00:48 +0000
+Message-ID: <601563.c7661602273@nixpkgs.nixlore.dev>
+In-Reply-To: <601563@nixpkgs.nixlore.dev>
+References: <601563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601578/commits/1ff22f4143e1f0e3738d126b3c3b96f6fb6668f9
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601563#issuecomment-7661602273
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/s-/s-tar/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/s-/s-tar/package.nix b/pkgs/by-name/s-/s-tar/package.nix
-index e48fb7b1cdeb..ba4cc677e693 100644
---- a/pkgs/by-name/s-/s-tar/package.nix
-+++ b/pkgs/by-name/s-/s-tar/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchurl,
-+  bashNonInteractive,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -12,6 +13,12 @@ stdenv.mkDerivation (finalAttrs: {
-     sha256 = "0xpp8gf0ghwdgncdwx17fpadxislwrj48gcm42851hz6p8p6c60v";
-   };
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  # Shebangs of share/doc/star/testscripts/mk and mk2
-+  buildInputs = [ bashNonInteractive ];
-+
-   preConfigure = "rm configure";
-   preBuild = "sed 's_/bin/__g' -i RULES/*";
-   makeFlags = [ "GMAKE_NOWARN=true" ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 601563`
+Commit: [`9e7f2c4faf802d39f4ffa05bc4e096d75d75efe1`](https://github.com/NixOS/nixpkgs/commit/9e7f2c4faf802d39f4ffa05bc4e096d75d75efe1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9e7f2c4faf802d39f4ffa05bc4e096d75d75efe1..pull/601563/head))
+Merge: [`a153d73fd7c50b78eea9e61c331f8f5077ae38ae`](https://github.com/NixOS/nixpkgs/commit/a153d73fd7c50b78eea9e61c331f8f5077ae38ae)
+
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/49035486399/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- noriskclient-launcher-unwrapped
+- noriskclient-launcher
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- noriskclient-launcher-unwrapped
+- noriskclient-launcher
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
