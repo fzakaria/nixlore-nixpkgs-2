@@ -1,58 +1,52 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "dmfrpro" <dmfrpro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tuicr: 0.30.0 -> 0.31.0
-Date: Sat, 12 Dec 2026 18:06:44 +0000
-Message-ID: <601449.patch.3b7952e401f9@nixpkgs.nixlore.dev>
-In-Reply-To: <601449@nixpkgs.nixlore.dev>
-References: <601449@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] qaic: init at 01.00.51
+Date: Sat, 12 Dec 2026 21:23:19 +0000
+Message-ID: <601539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601449/commits/3b7952e401f91bad8adb61f48dfb178ac66fc2e4
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601539
+X-GitHub-Login: dmfrpro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212212319.jtiA0TKWL9HJ08rnU4hmRzC8AISD-pH9AoWCzJxRnQU@z>
 
-Diff: https://github.com/agavra/tuicr/compare/v0.30.0...v0.31.0
+This is a supplementary package needed for Qualcomm Hexagon stack (at least, llama-cpp-hexagon will require this package as a dependency)
 
-Changelog: https://github.com/agavra/tuicr/blob/v0.31.0/CHANGELOG.md
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/tu/tuicr/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/tu/tuicr/package.nix b/pkgs/by-name/tu/tuicr/package.nix
-index 7d506d26f1e0..017e6c7da56f 100644
---- a/pkgs/by-name/tu/tuicr/package.nix
-+++ b/pkgs/by-name/tu/tuicr/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   rustPlatform,
-   fetchFromGitHub,
-+  aws-lc,
-   gitMinimal,
-   versionCheckHook,
-   libgit2,
-@@ -13,7 +14,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "tuicr";
--  version = "0.30.0";
-+  version = "0.31.0";
- 
-   __structuredAttrs = true;
- 
-@@ -21,12 +22,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "agavra";
-     repo = "tuicr";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-NmQGLpZrwaI0jEz6Nj7y7E5bLfM6cXVS2ASM+p3Iusw=";
-+    hash = "sha256-zz5Zk9anj0OcHkb/HDcBR6kn2HtJxanz5iksJiRRke4=";
-   };
- 
--  cargoHash = "sha256-bAHBnC0AmlETp262/Wx9INBv9QX7WUw6c3tXQ3K8x5s=";
-+  cargoHash = "sha256-iX3Tx+/HgkuVNfvs0jLLDw1SI7nNTyKhF8v2uRqocD4=";
- 
-   buildInputs = [
-+    aws-lc
-     libgit2
-     oniguruma
-   ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/601539
+base-commit: 99a61e6c29b39c59b3cfd1586b36a707c3c5c214
