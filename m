@@ -1,54 +1,49 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] cuetools, shntool, uqm: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 20:02:54 +0000
-Message-ID: <601511@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] uqm: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 20:02:57 +0000
+Message-ID: <601511.patch.a5ce1ae62b1c@nixpkgs.nixlore.dev>
+In-Reply-To: <601511@nixpkgs.nixlore.dev>
+References: <601511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601511
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601511/commits/a5ce1ae62b1c9fa78e5ae90c284e1ef3bd6aec00
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212200254.w2vKyfFmBb8ndQ7g8tByskuT-IML1-n6n7owJbxO8fw@z>
-
-Adds bashNonInteractive to buildInputs of cuetools (where available on the host platform) and uqm for the shebangs of installed scripts, because patchShebangs uses only host inputs for installed scripts.  Adds SDL2 and libmikmod to nativeBuildInputs of uqm for sdl2-config and libmikmod-config, because strictDeps puts only nativeBuildInputs on PATH during the build, and replaces `patches="$patches $additional_patches"` with `appendToVar` in shntool, because structuredAttrs passes list attributes as Bash arrays.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
-
-Packages: cuetools, shntool, uqm.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601511
-base-commit: 39b5f66b5e5b20ccd09f8bb68dfb44126068fe94
+ pkgs/by-name/uq/uqm/package.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/uq/uqm/package.nix b/pkgs/by-name/uq/uqm/package.nix
+index 82bd61c48c59..c3dc673fa76e 100644
+--- a/pkgs/by-name/uq/uqm/package.nix
++++ b/pkgs/by-name/uq/uqm/package.nix
+@@ -4,6 +4,7 @@
+   fetchurl,
+   fetchFromGitHub,
+   pkg-config,
++  bashNonInteractive,
+   libGLU,
+   libGL,
+   SDL2,
+@@ -76,8 +77,17 @@ stdenv.mkDerivation (finalAttrs: {
+     sha256 = "RM087H6VabQRettNd/FSKJCXJWYmc5GuCWMUhdIx2Lk=";
+   };
+ 
+-  nativeBuildInputs = [ pkg-config ];
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  nativeBuildInputs = [
++    pkg-config
++    # sdl2-config and libmikmod-config, which build/unix/config_proginfo_host runs
++    SDL2
++    libmikmod
++  ];
+   buildInputs = [
++    bashNonInteractive # Shebang of uqm
+     SDL2
+     libpng
+     libvorbis
