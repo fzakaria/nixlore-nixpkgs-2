@@ -1,43 +1,87 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "IanHollow" <IanHollow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openbaoPlugins.secrets-oauthapp: 3.4.1 -> 3.4.2
-Date: Sat, 12 Dec 2026 18:17:30 +0000
-Message-ID: <601453.patch.8598d562a3bd@nixpkgs.nixlore.dev>
-In-Reply-To: <601453@nixpkgs.nixlore.dev>
-References: <601453@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] rea: 7.1.0, source-built helpers, and a skills output
+Date: Sat, 12 Dec 2026 20:05:19 +0000
+Message-ID: <601512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601453/commits/8598d562a3bda51807855b81540c370af8b69efb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601512
+X-GitHub-Login: IanHollow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212181730.l4ii6ZPBqgp1FP-4ctyi27A39N1I1Nr96Yc-nX3lhFk@z>
+Message-ID: <20261212200519.eKPeo4q8omw9-nwvoaEacKgriCKwFTaOhZ0TSxq0MFE@z>
+
+## Summary
+
+- [REA 7.1.0](https://github.com/morluto/rea/releases/tag/rea-agents-7.1.0)
+- [Darwin helper support](https://github.com/morluto/rea/pull/19319)
+- [Related Nixpkgs proposal](https://github.com/NixOS/nixpkgs/pull/574658)
+
+| | Before | After |
+| --- | --- | --- |
+| Node | `nodejs` + engine substitutions | `nodejs_24` |
+| PTY | `@lydell/node-pty-*` prebuilds | Lydell `v1.1.0` + `node-gyp` |
+| macOS Swift helpers | Runtime `xcrun swiftc` | `bridge/process/rea-process-token-reader` + `bridge/native/rea-native-ui` |
+| Outputs | `out` | `out`, `skills` |
+| Linux process inventory | System `ps` / caller PATH | System `ps` / Nix store `procps` in the shared resolver |
+| Frida | npm package without a native binding | omitted |
+```text
+ pkgs/by-name/re/rea/darwin-helpers.nix            |  41 ++++++++
+ pkgs/by-name/re/rea/node-pty.nix                  |  68 +++++++++++++
+ pkgs/by-name/re/rea/package.nix                   | 114 ++++++++++++++++++----
+ pkgs/by-name/re/rea/prebuilt-darwin-helpers.patch |  77 +++++++++++++++
+ pkgs/by-name/re/rea/smoke-test.mjs                |  92 +++++++++++++++++
+ pkgs/by-name/re/rea/smoke-test.nix                |  13 +++
+ 6 files changed, 388 insertions(+), 17 deletions(-)
+```
+## Evidence
+
+| Environment | Result |
+| --- | --- |
+| x86_64-linux | REA 7.1.0 sandbox build and `rea.tests.smoke` passed, including direct Node PTY capture with empty PATH |
+| aarch64-linux | Evaluation passed |
+| aarch64-darwin | Evaluation passed |
+| x86_64-freebsd | Evaluation passed |
+| `rea.skills` | 0 store references |
+```sh
+nix-build --no-out-link -A rea -A rea.tests.smoke
+```
+**Assisted-by** · Codex (`gpt-6.2-sol`) · code, tests, draft preparation
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- .../by-name/op/openbao/plugins/secrets-oauthapp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/op/openbao/plugins/secrets-oauthapp/package.nix b/pkgs/by-name/op/openbao/plugins/secrets-oauthapp/package.nix
-index 1347ef4d7e95b..68b1de2c48ff4 100644
---- a/pkgs/by-name/op/openbao/plugins/secrets-oauthapp/package.nix
-+++ b/pkgs/by-name/op/openbao/plugins/secrets-oauthapp/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "openbao-plugin-secrets-oauthapp";
--  version = "3.4.1";
-+  version = "3.4.2";
- 
-   src = fetchFromGitHub {
-     owner = "openbao";
-     repo = "openbao-plugin-secrets-oauthapp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-/ww6SpHxPWiChbiU1J7b8pd3pxSCUplj7ncju6Dg1ow=";
-+    hash = "sha256-qzlxsEtbUQNOqA7yBsPunTACtPVb0yu2mr9hlT6jxc4=";
-   };
- 
--  vendorHash = "sha256-NpB/ZlXDZ9TRKIK5m5o2QMrjduvR9n2CFc3DKndcNoU=";
-+  vendorHash = "sha256-O/0kHlcMtBxk+QgVEW/WUGgfp0Vz3haOnoxSGH9fD0A=";
- 
-   subPackages = [ "cmd/openbao-plugin-secrets-oauthapp" ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/601512
+base-commit: 7b78400c6db81c8e44cfb34c37d61bca9797406d
