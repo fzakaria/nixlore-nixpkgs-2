@@ -1,107 +1,158 @@
-From: "Richard Scharf" <72913455+RichardScharf@users.noreply.github.com>
+From: "IanHollow" <72767437+IanHollow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] madness-interactive-reloaded: fix vet and eval checks
-Date: Sat, 12 Dec 2026 19:03:24 +0000
-Message-ID: <601481.patch.b56590d3074f@nixpkgs.nixlore.dev>
-In-Reply-To: <601481@nixpkgs.nixlore.dev>
-References: <601481@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] teams: 25255.703.3981.5698 -> 26304.1206.5384.1209
+Date: Sat, 12 Dec 2026 19:44:30 +0000
+Message-ID: <601497.patch.511e65e5c686@nixpkgs.nixlore.dev>
+In-Reply-To: <601497@nixpkgs.nixlore.dev>
+References: <601497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601481/commits/b56590d3074fc36a4e1d1944d15f3c41fa471376
-X-GitHub-Login: RichardScharf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601497/commits/511e65e5c686b8f9f70105f57f4e9a093d22fc0f
+X-GitHub-Login: IanHollow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Gemini (Neon, High)
+Assisted-by: OpenAI Codex (GPT-6.2-sol)
 ---
- .../ma/madness-interactive-reloaded/deps.json | 30 -------------------
- .../madness-interactive-reloaded/package.nix  | 12 ++++++--
- 2 files changed, 9 insertions(+), 33 deletions(-)
+ pkgs/by-name/te/teams/package.nix | 69 ++++++++++++++++---------------
+ pkgs/by-name/te/teams/update.sh   | 28 +++++++++++++
+ 2 files changed, 64 insertions(+), 33 deletions(-)
+ create mode 100755 pkgs/by-name/te/teams/update.sh
 
-diff --git a/pkgs/by-name/ma/madness-interactive-reloaded/deps.json b/pkgs/by-name/ma/madness-interactive-reloaded/deps.json
-index 9e492af40557..e3e21c281039 100644
---- a/pkgs/by-name/ma/madness-interactive-reloaded/deps.json
-+++ b/pkgs/by-name/ma/madness-interactive-reloaded/deps.json
-@@ -9,16 +9,6 @@
-     "version": "2.3.5",
-     "hash": "sha256-HWacddaeYE3t+ii/DixUauNeCUUham44d0ZtH3/P4FA="
-   },
--  {
--    "pname": "Microsoft.AspNetCore.App.Ref",
--    "version": "8.0.33",
--    "hash": "sha256-eC4NCkKUEA2AaRlfi447UrGstFKy85zx3j17NMTdcHw="
--  },
--  {
--    "pname": "Microsoft.AspNetCore.App.Runtime.linux-x64",
--    "version": "8.0.33",
--    "hash": "sha256-6Fyns6E4os6WmK6gcogQl7L8SEvnK86gNDwtmbGUZKI="
--  },
-   {
-     "pname": "Microsoft.CodeAnalysis.Analyzers",
-     "version": "3.3.4",
-@@ -114,26 +104,6 @@
-     "version": "9.0.0",
-     "hash": "sha256-ZNLusK1CRuq5BZYZMDqaz04PIKScE2Z7sS2tehU7EJs="
-   },
--  {
--    "pname": "Microsoft.NET.ILLink.Tasks",
--    "version": "8.0.33",
--    "hash": "sha256-Pw5sZAESO7+F9x6Onb0KX753C4dm3at4Uz9on30n2Qw="
--  },
--  {
--    "pname": "Microsoft.NETCore.App.Host.linux-x64",
--    "version": "8.0.33",
--    "hash": "sha256-RIRrs9NI/sIj7Rce9zOhn7ZDcGLi4uZLvDwd6szv7h4="
--  },
--  {
--    "pname": "Microsoft.NETCore.App.Ref",
--    "version": "8.0.33",
--    "hash": "sha256-FU1+KthdcxBhoVP23AsUofPQXeB5BUdXH2q/PFVuZC4="
--  },
--  {
--    "pname": "Microsoft.NETCore.App.Runtime.linux-x64",
--    "version": "8.0.33",
--    "hash": "sha256-2xa/T/ah2Q3ROUs52/lyON6LEBYwH2y1dJETJPOFF0A="
--  },
-   {
-     "pname": "NativeFileDialogExtendedSharp",
-     "version": "0.1.0",
-diff --git a/pkgs/by-name/ma/madness-interactive-reloaded/package.nix b/pkgs/by-name/ma/madness-interactive-reloaded/package.nix
-index 3c2c47ba654b..f2790e9f48b4 100644
---- a/pkgs/by-name/ma/madness-interactive-reloaded/package.nix
-+++ b/pkgs/by-name/ma/madness-interactive-reloaded/package.nix
-@@ -62,6 +62,9 @@ buildDotnetModule rec {
-   pname = "madness-interactive-reloaded";
-   version = "0.51.1-beta";
+diff --git a/pkgs/by-name/te/teams/package.nix b/pkgs/by-name/te/teams/package.nix
+index 22bb6711d7e8..d71266734fe5 100644
+--- a/pkgs/by-name/te/teams/package.nix
++++ b/pkgs/by-name/te/teams/package.nix
+@@ -1,40 +1,19 @@
+ {
+   lib,
+-  stdenv,
++  stdenvNoCC,
+   fetchurl,
+   xar,
+   pbzx,
+   cpio,
+ }:
  
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitHub {
-     owner = "studio-minus";
-     repo = "madness-interactive-reloaded";
-@@ -83,7 +86,7 @@ buildDotnetModule rec {
-     })
+-let
++stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "teams";
+-  versions = {
+-    darwin = "25255.703.3981.5698";
+-  };
+-  hashes = {
+-    darwin = "sha256-p9tAvOJxoIO0d8z0qdfc4sokUNfaYKq2NtBHKOWYBM4=";
+-  };
+-  meta = {
+-    description = "Microsoft Teams";
+-    homepage = "https://teams.microsoft.com";
+-    downloadPage = "https://teams.microsoft.com/downloads";
+-    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+-    license = lib.licenses.unfree;
+-    maintainers = with lib.maintainers; [ tricktron ];
+-    platforms = [
+-      "aarch64-darwin"
+-    ];
+-    mainProgram = "teams";
+-  };
+-in
+-stdenv.mkDerivation {
+-  inherit pname meta;
+-  version = versions.darwin;
++  version = "26304.1206.5384.1209";
+ 
+   src = fetchurl {
+-    url = "https://statics.teams.cdn.office.net/production-osx/${versions.darwin}/MicrosoftTeams.pkg";
+-    hash = hashes.darwin;
++    url = "https://statics.teams.cdn.office.net/production-osx/${finalAttrs.version}/MicrosoftTeams.pkg";
++    hash = "sha256-UjwXOULxN134wo/pchcRMTy1ZFYlehgCU6gL8ndIvoM=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -43,21 +22,45 @@ stdenv.mkDerivation {
+     cpio
    ];
  
--  # Upstream PR #426 adds SkiaSharp.NativeAssets.Linux 3.116.1 while Walgelijk 0.30.0 uses
-+# Upstream PR #426 adds SkiaSharp.NativeAssets.Linux 3.116.1 while Walgelijk 0.30.0 uses
-   # SkiaSharp 2.88.9, causing SkiaSharp.SKData to fail initialization (ABI 116 vs 88).
-   # Pin the Linux native assets to 2.88.9 to match the managed assembly.
-   postPatch = ''
-@@ -97,10 +100,13 @@ buildDotnetModule rec {
-   executables = [ "MIR" ];
-   nugetDeps = ./deps.json;
++  strictDeps = true;
++  sourceRoot = ".";
+   unpackPhase = ''
+-    xar -xf $src
++    runHook preUnpack
++    xar -xf "$src"
++    runHook postUnpack
+   '';
  
--  dotnet-sdk = dotnetCorePackages.sdk_9_0;
-+  dotnet-sdk = dotnetCorePackages.combinePackages [
-+    dotnetCorePackages.sdk_9_0
-+    dotnetCorePackages.sdk_8_0
+   dontPatch = true;
+   dontConfigure = true;
+   dontBuild = true;
++  # Preserve the vendor's Developer ID signature and notarized bundle.
++  dontFixup = true;
+ 
+   installPhase = ''
+     runHook preInstall
+-    workdir=$(pwd)
+-    APP_DIR=$out/Applications
+-    mkdir -p $APP_DIR
+-    cd $APP_DIR
+-    pbzx -n "$workdir/MicrosoftTeams_app.pkg/Payload" | cpio -idm
++
++    install -d "$out/Applications" "$out/bin"
++    pbzx -n MicrosoftTeams_app.pkg/Payload | cpio -idm -D "$out/Applications"
++    test -x "$out/Applications/Microsoft Teams.app/Contents/MacOS/MSTeams"
++    ln -s "$out/Applications/Microsoft Teams.app/Contents/MacOS/MSTeams" "$out/bin/teams"
++
+     runHook postInstall
+   '';
+-}
++
++  passthru.updateScript = [
++    ./update.sh
++    finalAttrs.version
 +  ];
-   dotnet-runtime = dotnetCorePackages.runtime_9_0;
- 
--  DOTNET_ROOT = "${dotnet-sdk}/share/dotnet";
-+  env.DOTNET_ROOT = "${dotnet-sdk}/share/dotnet";
- 
-   dotnetFlags = [
-     "-p:PublishTrimmed=true"
++
++  meta = {
++    description = "Microsoft Teams";
++    homepage = "https://teams.microsoft.com";
++    downloadPage = "https://teams.microsoft.com/downloads";
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    license = lib.licenses.unfree;
++    maintainers = with lib.maintainers; [ tricktron ];
++    platforms = [ "aarch64-darwin" ];
++    mainProgram = "teams";
++    mainDarwinApp = "Microsoft Teams.app";
++  };
++})
+diff --git a/pkgs/by-name/te/teams/update.sh b/pkgs/by-name/te/teams/update.sh
+new file mode 100755
+index 000000000000..1e265c34cd0e
+--- /dev/null
++++ b/pkgs/by-name/te/teams/update.sh
+@@ -0,0 +1,28 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p coreutils curl git jq nix-update
++# shellcheck shell=bash
++
++set -euo pipefail
++
++current_version="${UPDATE_NIX_OLD_VERSION:-${1:?expected current Teams version}}"
++attr_path="${UPDATE_NIX_ATTR_PATH:-teams}"
++config_url="https://config.teams.microsoft.com/config/v1/MicrosoftTeams/$current_version?environment=prod&audienceGroup=general&teamsRing=general&agent=TeamsBuilds"
++
++version=$(
++  curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 30 "$config_url" |
++    jq -er '.BuildSettings.WebView2Canary.macOS.latestVersion | select(type == "string" and test("^[0-9]+(\\.[0-9]+){3}$"))'
++)
++
++if [[ "$version" == "$current_version" ]]; then
++  exit 0
++fi
++
++if ! printf '%s\n%s\n' "$current_version" "$version" | LC_ALL=C sort --version-sort --check=quiet; then
++  printf 'Microsoft returned Teams %s, older than the pinned version %s.\n' "$version" "$current_version" >&2
++  exit 1
++fi
++
++# Fetch and hash the fixed macOS payload on the updater's system.
++export NIXPKGS_ALLOW_UNFREE=1 NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1
++repo_root=$(git rev-parse --show-toplevel)
++exec nix-update --file "$repo_root" --version "$version" "$attr_path"
