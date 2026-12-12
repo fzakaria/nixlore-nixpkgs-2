@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_016/100]_mjpegtools:_enable_strictDeps,_enable_structure?= =?utf-8?q?dAttrs,_modernize_(#59=E2=80=A6?=
-Date: Sat, 12 Dec 2026 15:19:28 +0000
-Message-ID: <601400.patch.24416493fe91@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] fontforge: patch CVE-2026-135295 (#593461)
+Date: Sat, 12 Dec 2026 15:19:29 +0000
+Message-ID: <601400.patch.46e106d01bc0@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/24416493fe91a65e14605564dff72be37f84e9a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/46e106d01bc019c07a9ec4641ac0f83f4467966f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151928.Jy-fLU9dNW_yO4ktf3pDBGqb05pJiX-MdyxkYJSJbvk@z>
+Message-ID: <20261212151929.5SEr_B4o79nJ1m8LNCeE7La2hQ6dEpOSOTzkf-vCnTY@z>
 
-[nixlore: commit 24416493fe91a65e14605564dff72be37f84e9a3 is a merge and has no patch of its own.]
+[nixlore: commit 46e106d01bc019c07a9ec4641ac0f83f4467966f is a merge and has no patch of its own.]
