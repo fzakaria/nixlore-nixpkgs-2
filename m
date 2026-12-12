@@ -1,42 +1,42 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] gcc-arm-embedded-13: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 11:44:03 +0000
-Message-ID: <601276.patch.285a49632fa0@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] gcc-arm-embedded-14: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 11:44:04 +0000
+Message-ID: <601276.patch.2babf5551fe2@nixpkgs.nixlore.dev>
 In-Reply-To: <601276@nixpkgs.nixlore.dev>
 References: <601276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601276/commits/285a49632fa090db29a6a40f1c68692f155e5214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601276/commits/2babf5551fe2f8c95b128af2c0aead0feb39d120
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212114403.MfBaKpHiUhmDuPrCsLFNQ_MTOBYA2vCdRSEFcE3M8io@z>
+Message-ID: <20261212114404.MCARikVodWT7D3GVMGRIB1k5hEd2mniXGwpuz35UxI8@z>
 
 ---
- pkgs/by-name/gc/gcc-arm-embedded-13/package.nix | 7 +++++++
+ pkgs/by-name/gc/gcc-arm-embedded-14/package.nix | 7 +++++++
  1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/by-name/gc/gcc-arm-embedded-13/package.nix b/pkgs/by-name/gc/gcc-arm-embedded-13/package.nix
-index ce3ab36c637d5..1ebc8fb95d560 100644
---- a/pkgs/by-name/gc/gcc-arm-embedded-13/package.nix
-+++ b/pkgs/by-name/gc/gcc-arm-embedded-13/package.nix
+diff --git a/pkgs/by-name/gc/gcc-arm-embedded-14/package.nix b/pkgs/by-name/gc/gcc-arm-embedded-14/package.nix
+index d065bf82623ce..3513266e2725c 100644
+--- a/pkgs/by-name/gc/gcc-arm-embedded-14/package.nix
++++ b/pkgs/by-name/gc/gcc-arm-embedded-14/package.nix
 @@ -2,6 +2,7 @@
    lib,
    stdenv,
    fetchurl,
 +  bashNonInteractive,
-   ncurses5,
+   ncurses6,
    libxcrypt-legacy,
- }:
-@@ -37,6 +38,12 @@ stdenv.mkDerivation (finalAttrs: {
-     ./info-fix.patch
-   ];
+   xz,
+@@ -33,6 +34,12 @@ stdenv.mkDerivation (finalAttrs: {
+       .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+   };
  
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
-+  # Shebangs of arm-none-eabi-gdb-add-index and the install-tools scripts
++  # Shebangs of the gdb-add-index and install-tools scripts
 +  buildInputs = [ bashNonInteractive ];
 +
    dontConfigure = true;
