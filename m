@@ -1,17 +1,17 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] git-quick-stats, libcoap, vimv: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 12:11:20 +0000
-Message-ID: <601301@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] livekit-libwebrtc, shaka-packager, tenacity: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 12:14:22 +0000
+Message-ID: <601304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601304
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212121120.XHXsdPgQCzxI-KDM6AcN9fYLwZ8PAk_oIiSKEqFHqSs@z>
+Message-ID: <20261212121422.TepkwBslY4i2iM0fv2_75U-sKSsPTCwuCd7bXISD6WQ@z>
 
-Adds bashNonInteractive to buildInputs of git-quick-stats and vimv for the shebangs of installed scripts, because patchShebangs uses only host inputs for installed scripts.  Moves gnutls of libcoap from nativeBuildInputs to buildInputs, because under strictDeps the setup hooks add only host inputs (buildInputs) to the compiler and linker flags and PKG_CONFIG_PATH.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
+Adds the Python environment with protobuf (shaka-packager) and glib for its setup hook (tenacity) to nativeBuildInputs, and passes the wx-config store path to tenacity as a cmake flag, because strictDeps puts only nativeBuildInputs on PATH during the build; livekit-libwebrtc only gains the two attributes.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
 
 ## Things done
 
@@ -48,5 +48,5 @@ Adds bashNonInteractive to buildInputs of git-quick-stats and vimv for the sheba
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601301
+GitHub: https://github.com/NixOS/nixpkgs/pull/601304
 base-commit: 35a696d567ee3f45ebd85f8cba495dbcf20c90d8
