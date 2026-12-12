@@ -1,38 +1,32 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] geoipjava: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 20:24:21 +0000
-Message-ID: <601527.patch.a99d0320b1aa@nixpkgs.nixlore.dev>
-In-Reply-To: <601527@nixpkgs.nixlore.dev>
-References: <601527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cockpit-zfs: fix cross compile
+Date: Sat, 12 Dec 2026 20:24:22 +0000
+Message-ID: <601421.c7659210887@nixpkgs.nixlore.dev>
+In-Reply-To: <601421@nixpkgs.nixlore.dev>
+References: <601421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601527/commits/a99d0320b1aaa3563f7b045903bc4df767231f89
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601421#issuecomment-7659210887
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ge/geoipjava/package.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ge/geoipjava/package.nix b/pkgs/by-name/ge/geoipjava/package.nix
-index be68dbea92fb..da2f526c74ab 100644
---- a/pkgs/by-name/ge/geoipjava/package.nix
-+++ b/pkgs/by-name/ge/geoipjava/package.nix
-@@ -14,8 +14,13 @@ stdenv.mkDerivation (finalAttrs: {
-     url = "https://geolite.maxmind.com/download/geoip/api/java/GeoIPJava-${finalAttrs.version}.zip";
-     sha256 = "1gb2d0qvvq7xankz7l7ymbr3qprwk9bifpy4hlgw0sq4i6a55ypd";
-   };
--  nativeBuildInputs = [ unzip ];
--  buildInputs = [ jdk ];
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  nativeBuildInputs = [
-+    jdk
-+    unzip
-+  ];
-   buildPhase = ''
-     cd source
-     javac $(find . -name \*.java)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
+
+Command: `nixpkgs-review pr 601421`
+Commit: [`2f125cdbc43e4b0bb8469829008d04ee5f18ec74`](https://github.com/NixOS/nixpkgs/commit/2f125cdbc43e4b0bb8469829008d04ee5f18ec74) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2f125cdbc43e4b0bb8469829008d04ee5f18ec74..pull/601421/head))
+Merge: [`12b52b745de76b20f88d2531ba9966e3d6be4095`](https://github.com/NixOS/nixpkgs/commit/12b52b745de76b20f88d2531ba9966e3d6be4095)
+
+Logs: https://github.com/hatch01/nixpkgs-review-gha/actions/runs/49021881054/attempts/1
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
