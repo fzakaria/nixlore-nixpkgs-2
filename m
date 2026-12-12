@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "AiroPi" <47398145+AiroPi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] whatsapp-for-mac: 2.26.40.20 -> 2.26.48.19
-Date: Sat, 12 Dec 2026 19:37:57 +0000
-Message-ID: <601492@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] whatsapp-for-mac: 2.26.40.20 -> 2.26.48.19
+Date: Sat, 12 Dec 2026 19:37:58 +0000
+Message-ID: <601492.patch.1cc90a66d0d8@nixpkgs.nixlore.dev>
+In-Reply-To: <601492@nixpkgs.nixlore.dev>
+References: <601492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601492/commits/1cc90a66d0d80925a9437ae14db33126d353906c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #597418.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 73f45f9db065cab91e5e3d15aedcde115339f990)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601492
-base-commit: 98eb00889dd202218c842ce1802e0ddd9132925b
+ pkgs/by-name/wh/whatsapp-for-mac/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/wh/whatsapp-for-mac/package.nix b/pkgs/by-name/wh/whatsapp-for-mac/package.nix
+index ab5d0b77af7c..d0c90ad8d25b 100644
+--- a/pkgs/by-name/wh/whatsapp-for-mac/package.nix
++++ b/pkgs/by-name/wh/whatsapp-for-mac/package.nix
+@@ -10,13 +10,13 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "whatsapp-for-mac";
+-  version = "2.26.40.20";
++  version = "2.26.48.19";
+ 
+   src = fetchzip {
+     extension = "zip";
+     name = "WhatsApp.app";
+     url = "https://web.whatsapp.com/desktop/mac_native/release/?version=${finalAttrs.version}&extension=zip&configuration=Release&branch=master";
+-    hash = "sha256-WN2mOYL/rQgStXIgV4YqC8mGAKdQXPY0a4qeawnnJjA=";
++    hash = "sha256-om+4+Z6G1D2BsqGY3ZaTWDPlr3a5mIzsHZjydEL2EJw=";
+   };
+ 
+   dontConfigure = true;
