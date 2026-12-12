@@ -1,52 +1,44 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] bpm-tools, castget, comedilib, ddccontrol and 3 more: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 00:19:00 +0000
-Message-ID: <601097@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] castget: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 00:19:02 +0000
+Message-ID: <601097.patch.9008f415a553@nixpkgs.nixlore.dev>
+In-Reply-To: <601097@nixpkgs.nixlore.dev>
+References: <601097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601097/commits/9008f415a553557b505a41a205de946726523a49
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212001900.5OZnLEje8F3ODhWZeTlPkOMF5Z6ycdMKQ4Q1-lZ600c@z>
-
-Adds bashNonInteractive to buildInputs for the shebangs of installed scripts (bpm-tools, comedilib), because patchShebangs uses only host inputs for installed scripts.  Adds glib and gtk3 (ddccontrol) and the Python environment (ocrfeeder) to nativeBuildInputs and passes store paths of curl-config (castget) and wx-config (wxmaxima) as flags, because strictDeps puts only nativeBuildInputs on PATH during the build.  Moves cppunit of syncthingtray to checkInputs, because checkInputs are host inputs for the check phase and the tests link cppunit.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601097
-base-commit: e841f0434654f80c4b5a37989a53e7214016a2de
+ pkgs/by-name/ca/castget/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/by-name/ca/castget/package.nix b/pkgs/by-name/ca/castget/package.nix
+index ea63f33a8c38..a2dd9184adf9 100644
+--- a/pkgs/by-name/ca/castget/package.nix
++++ b/pkgs/by-name/ca/castget/package.nix
+@@ -44,6 +44,10 @@ stdenv.mkDerivation (finalAttrs: {
+     libxml2
+     taglib
+   ];
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   nativeBuildInputs = [
+     autoreconfHook
+     # See comment on locale above
+@@ -51,6 +55,10 @@ stdenv.mkDerivation (finalAttrs: {
+     pkg-config
+   ];
+ 
++  configureFlags = [
++    "CURL_CONFIG=${lib.getExe' (lib.getDev curl) "curl-config"}"
++  ];
++
+   meta = {
+     description = "Simple, command-line based RSS enclosure downloader";
+     mainProgram = "castget";
