@@ -1,61 +1,54 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.dlib: pass cmake flags through CMAKE_ARGS
-Date: Sun, 13 Dec 2026 05:30:24 +0000
-Message-ID: <601698.patch.bd7be355743f@nixpkgs.nixlore.dev>
-In-Reply-To: <601698@nixpkgs.nixlore.dev>
-References: <601698@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] bibtool, cloc, hd-idle, limitcpu: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 23:09:50 +0000
+Message-ID: <601582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601698/commits/bd7be355743f91ccbd91d0f5ef7bb927b2c9640b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601582
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212230950.d-E_LtNWhYsqtHBYWsem4p4btjFhGUGOFPlEkp72bcg@z>
+
+Adds perl to nativeBuildInputs of cloc for podchecker and pod2man, because strictDeps puts only nativeBuildInputs on PATH during the build.  Moves perl of bibtool from buildInputs to nativeCheckInputs, because nativeCheckInputs hold the tools the check phase runs and perl runs its test suite.  limitcpu only gains the two attributes, and hd-idle only gains structuredAttrs.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
+
+Packages: bibtool, cloc, hd-idle, limitcpu.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- .../python-modules/dlib/default.nix            | 18 ++++++++++--------
- 1 file changed, 10 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/development/python-modules/dlib/default.nix b/pkgs/development/python-modules/dlib/default.nix
-index c71bda7617fe..f9684404aaf9 100644
---- a/pkgs/development/python-modules/dlib/default.nix
-+++ b/pkgs/development/python-modules/dlib/default.nix
-@@ -1,4 +1,5 @@
- {
-+  lib,
-   buildPythonPackage,
-   cmake,
-   dlib,
-@@ -13,7 +14,6 @@ buildPythonPackage.override { inherit (dlib) stdenv; } {
-     src
-     nativeBuildInputs
-     buildInputs
--    cmakeFlags
-     passthru
-     meta
-     ;
-@@ -26,15 +26,17 @@ buildPythonPackage.override { inherit (dlib) stdenv; } {
-     setuptools
-   ];
- 
--  # Pass CMake flags through to the build script
--  preConfigure = ''
--    for flag in $cmakeFlags; do
--      if [[ "$flag" == -D* ]]; then
--        setupPyBuildFlags+=" --set ''${flag#-D}"
--      fi
--    done
-+  # setup.py only forwards DLIB_* environment variables to CMake and rejects
-+  # its own --set option, so make it read the flags from CMAKE_ARGS
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace-fail \
-+        "cmake_args += cmake_extra_options" \
-+        "cmake_args += cmake_extra_options + os.environ.get('CMAKE_ARGS', ' ').split()"
-   '';
- 
-+  env.CMAKE_ARGS = toString dlib.cmakeFlags;
-+
-   dontUseCmakeConfigure = true;
- 
-   nativeCheckInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/601582
+base-commit: e49ccdfbe1c63fab15f068519b8f04d3c81abe1d
