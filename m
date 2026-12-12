@@ -1,17 +1,17 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] libnvidia-container, restream, trino-cli, xtensor, xtl: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 11:04:29 +0000
-Message-ID: <601249@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] asn, iptraf-ng, profanity, profile-cleaner: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 11:07:31 +0000
+Message-ID: <601251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601251
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212110429.FkPfB9-aGB1_YTqH-s5jXVPTIQEPfbYX3XPlLiUPMQ4@z>
+Message-ID: <20261212110731.oEex9IrWB54GTWqWKvA0d5KtGNSTsZ79khcL5Jw2tlw@z>
 
-Adds bashNonInteractive to buildInputs of restream and trino-cli for the shebangs of installed scripts, because patchShebangs uses only host inputs for installed scripts.  Changes nativeCheckInputs to checkInputs in xtensor and xtl, because checkInputs are host inputs for the check phase and the tests use the doctest library; libnvidia-container only gains the two attributes.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
+Adds bashNonInteractive to buildInputs of asn and profile-cleaner for the shebangs of installed scripts, because patchShebangs uses only host inputs for installed scripts.  Substitutes the ncursesw6-config store path in the Makefile of iptraf-ng and moves terminal-notifier of profanity into nativeBuildInputs on Darwin, because strictDeps puts only nativeBuildInputs on PATH during the build.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
 
 ## Things done
 
@@ -48,5 +48,5 @@ Adds bashNonInteractive to buildInputs of restream and trino-cli for the shebang
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601249
-base-commit: 515874847b4a29eb63ffa417820de7c5ae5cc8f9
+GitHub: https://github.com/NixOS/nixpkgs/pull/601251
+base-commit: 136cdd50224e5d0b1ee939034a369ac37546396a
