@@ -1,17 +1,19 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] coturn, dune3d, qdmr, tacacsplus: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 11:56:08 +0000
-Message-ID: <601289@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] dunst, emmet-language-server, omnisharp-roslyn and 1 more: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 11:59:11 +0000
+Message-ID: <601294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601294
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212115608.2Wm715zhRHzeRaLXwywY_g6Fd1ciUFEIsdGRrJCqtqw@z>
+Message-ID: <20261212115911.kk2V0gZYabpuKI7jqq-4wN35tKyVbDY0fd65x5Rzlt0@z>
 
-Adds sqlite (coturn), moves librsvg and libxslt (qdmr) and the Python environment with pygobject3 (dune3d) to nativeBuildInputs, and passes the perl store path to tacacsplus as a configure flag, because strictDeps puts only nativeBuildInputs on PATH during the build.  The diff changes nothing else.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
+Adds bashNonInteractive to buildInputs of dunst and stylelint-lsp and nodejs-slim to buildInputs of emmet-language-server and stylelint-lsp for the shebangs of installed scripts, because patchShebangs uses only host inputs for installed scripts.  In dunst it also adds gdk-pixbuf to nativeBuildInputs for its setup hook, moves systemdLibs to buildInputs because systemd.pc is found only through the PKG_CONFIG_PATH of host inputs, and writes the make variable `VERSION=$(version)` as `VERSION=${finalAttrs.version}`, because structuredAttrs does not export attributes as environment variables and make would see nothing.  Splits the `--framework net10.0` dotnet flags of omnisharp-roslyn into two list elements, because structuredAttrs passes list attributes as Bash arrays.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
+
+Packages: dunst, emmet-language-server, omnisharp-roslyn, stylelint-lsp.
 
 ## Things done
 
@@ -48,5 +50,5 @@ Adds sqlite (coturn), moves librsvg and libxslt (qdmr) and the Python environmen
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601289
-base-commit: c95de8b469653c0af1fd8432b3a181c1e13f54d0
+GitHub: https://github.com/NixOS/nixpkgs/pull/601294
+base-commit: 7c22213ea7b85f80b4b4c9cfef28a93cfa6bae6c
