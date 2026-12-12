@@ -1,15 +1,15 @@
 From: "IanHollow" <IanHollow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spotify: preserve the Darwin code signature
+Subject: [PATCH 0/1] spotify: verify Darwin archive before updating
 Date: Sat, 12 Dec 2026 22:44:57 +0000
-Message-ID: <601567@nixpkgs.nixlore.dev>
+Message-ID: <601568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601567
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601568
 X-GitHub-Login: IanHollow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212224457.-gg0P3uUHXQdYsDz3dMdzfPd5lpuibrmVEVMs2euwrs@z>
+Message-ID: <20261212224457.nd8lA9Vk_SFDVZ2dSxpL2r61_DhZyFEIpj7XqjU8zWQ@z>
 
 ## Things done
 
@@ -33,12 +33,11 @@ Message-ID: <20261212224457.-gg0P3uUHXQdYsDz3dMdzfPd5lpuibrmVEVMs2euwrs@z>
 
 ## Evidence
 ```text
-https://github.com/NixOS/nixpkgs/pull/575992
-Spotify 1.2.98.301 · aarch64-darwin · macOS 27.2.1 · nixpkgs c555305170f8b
-Read-only mount / undmg / pre-fixup copy  codesign --verify --deep --strict  exit 0
-Stock Nix build and stock fixup replay    codesign --verify --deep --strict  exit 1
-Stock fixup with dontStrip                codesign --verify --deep --strict  exit 0
-Stock fixup error: code has no resources but signature indicates they must be present
+bash -n pkgs/by-name/sp/spotify/update.sh
+17 synthetic scenarios passed
+PASS success / unchanged / linux-update / wrong-host / wrong-timestamp / wrong-version
+PASS rolling-network / capture-network / replay-network / same-pin
+Live Wayback capture: untested
 ```
 | Field | Value |
 | --- | --- |
@@ -60,5 +59,5 @@ Stock fixup error: code has no resources but signature indicates they must be pr
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601567
-base-commit: a17f07738077750ad5f755481bf804072b56260b
+GitHub: https://github.com/NixOS/nixpkgs/pull/601568
+base-commit: e49ccdfbe1c63fab15f068519b8f04d3c81abe1d
