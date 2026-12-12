@@ -1,79 +1,49 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] ocrfeeder: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 00:19:05 +0000
-Message-ID: <601097.patch.c5352174dd7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] syncthingtray: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 00:19:06 +0000
+Message-ID: <601097.patch.265deffdbd11@nixpkgs.nixlore.dev>
 In-Reply-To: <601097@nixpkgs.nixlore.dev>
 References: <601097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601097/commits/c5352174dd7b6fab96900e60f3d16cd9e404b5dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601097/commits/265deffdbd1150cbba99f71275001837e53601f4
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/oc/ocrfeeder/package.nix | 29 +++++++++++++++++----------
- 1 file changed, 18 insertions(+), 11 deletions(-)
+ pkgs/by-name/sy/syncthingtray/package.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/oc/ocrfeeder/package.nix b/pkgs/by-name/oc/ocrfeeder/package.nix
-index 623ae417237f..939cec38d738 100644
---- a/pkgs/by-name/oc/ocrfeeder/package.nix
-+++ b/pkgs/by-name/oc/ocrfeeder/package.nix
-@@ -17,6 +17,19 @@
-   extraOcrEngines ? [ ], # other supported engines are: ocrad gocr cuneiform
- }:
- 
-+let
-+  pythonEnv = python3.withPackages (
-+    ps: with ps; [
-+      pyenchant
-+      sane
-+      pillow
-+      reportlab
-+      odfpy
-+      pygobject3
-+      standard-imghdr
-+    ]
-+  );
-+in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ocrfeeder";
-   version = "0.8.5";
-@@ -26,6 +39,9 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-sD0qWUndguJzTw0uy0FIqupFf4OX6dTFvcd+Mz+8Su0=";
-   };
+diff --git a/pkgs/by-name/sy/syncthingtray/package.nix b/pkgs/by-name/sy/syncthingtray/package.nix
+index 487692da34f5..9bf55d64d439 100644
+--- a/pkgs/by-name/sy/syncthingtray/package.nix
++++ b/pkgs/by-name/sy/syncthingtray/package.nix
+@@ -61,18 +61,21 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ lib.optionals kioPluginSupport [ kdePackages.kio ]
+   ++ lib.optionals plasmoidSupport [ kdePackages.libplasma ];
  
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
    nativeBuildInputs = [
-     pkg-config
-     wrapGAppsHook3
-@@ -33,6 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
-     itstool
-     libxml2
-     gobject-introspection
-+    pythonEnv # AM_PATH_PYTHON and AX_PYTHON_MODULE checks
-   ];
+     kdePackages.wrapQtAppsHook
+     cmake
+     kdePackages.qttools
+-    # Although these are test dependencies, we add them anyway so that we test
+-    # whether the test units compile. On Darwin we don't run the tests but we
+-    # still build them.
+-    cppunit
+-    syncthing
++    syncthing # Server started by the tests
+   ]
+   ++ lib.optionals plasmoidSupport [ kdePackages.extra-cmake-modules ];
  
-   postPatch = ''
-@@ -47,17 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
-     goocanvas_2
-     gtkspell3
-     isocodes
--    (python3.withPackages (
--      ps: with ps; [
--        pyenchant
--        sane
--        pillow
--        reportlab
--        odfpy
--        pygobject3
--        standard-imghdr
--      ]
--    ))
-+    pythonEnv
-   ];
-   patches = [
-     # Compiles, but doesn't launch without this, see:
++  checkInputs = [
++    cppunit
++  ];
++
+   # syncthing server seems to hang on darwin, causing tests to fail.
+   doCheck = !stdenv.hostPlatform.isDarwin;
+   preCheck = ''
