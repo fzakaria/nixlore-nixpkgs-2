@@ -1,17 +1,17 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] globalplatform, libnfc-nci, rastertoezpl and 2 more: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 08:54:48 +0000
-Message-ID: <601201@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] clapgrep, synchrony, tomboy-ng, wikiman, x16: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 09:05:15 +0000
+Message-ID: <601204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601204
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212085448.v2SFqqx8uklnfVjWWzirRGGG_sjkXt-zTnCDoISOAns@z>
+Message-ID: <20261212090515.QjrqRbr2wH4xZ4xBNMewtm_eI1GlyRmF7Ji-xkI6sKY@z>
 
-Adds bashNonInteractive to buildInputs of globalplatform for the shebangs of its example scripts, because patchShebangs uses only host inputs for installed scripts.  Moves autoreconfHook (libnfc-nci) and the Python environment (vsmartcard-pcsc-relay) from buildInputs to nativeBuildInputs and passes store paths of cups-config (rastertoezpl) and the Python interpreter (vsmartcard-vpcd) as configure flags, because strictDeps puts only nativeBuildInputs on PATH during the build.  Changes nativeCheckInputs to checkInputs in globalplatform, because checkInputs are host inputs for the check phase and the tests link cmocka.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
+Adds nodejs to buildInputs of synchrony and bashNonInteractive to buildInputs of wikiman for the shebangs of installed scripts, because patchShebangs uses only host inputs for installed scripts.  Adds gettext to nativeBuildInputs of tomboy-ng and passes the sdl2-config store path to x16 as a make flag, because strictDeps puts only nativeBuildInputs on PATH during the build; clapgrep only gains the two attributes.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
 
 ## Things done
 
@@ -48,5 +48,5 @@ Adds bashNonInteractive to buildInputs of globalplatform for the shebangs of its
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601201
+GitHub: https://github.com/NixOS/nixpkgs/pull/601204
 base-commit: e353c1182a03116ab466431d643f0b197fb34e94
