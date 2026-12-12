@@ -1,19 +1,19 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] aspectj, bonnmotion, funambol, galen and 5 more: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 20:24:16 +0000
-Message-ID: <601527@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] asc, cgui, cl-launch, cvc3 and 6 more: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 22:30:20 +0000
+Message-ID: <601557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601557
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212202416.h2Y4dNqH6BSsoTYVTq6MMW3Mb2wiN4PXJ9pxHiaZ6rE@z>
+Message-ID: <20261212223020.6gmpX2U8bXnP7l42UnxbnPlcdwBT1J_ZK73g-IBFl7Y@z>
 
-Adds bashNonInteractive to buildInputs for the shebangs of installed scripts (aspectj, galen, gwt240, javacc, jflex, leiningen), because patchShebangs uses only host inputs for installed scripts.  Moves jdk of geoipjava from buildInputs to nativeBuildInputs and substitutes the curl-config store path in configure.ac for funambol, because strictDeps puts only nativeBuildInputs on PATH during the build; bonnmotion only gains the two attributes, and aspectj only gains strictDeps because it already sets structuredAttrs.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
+Adds bashNonInteractive to buildInputs for the shebangs of installed scripts (cl-launch, gp2c, jmol, polymake, vifm), because patchShebangs uses only host inputs for installed scripts.  Moves perl and zip (asc), allegro (cgui), flex, bison and perl (cvc3), perl (gp2c) and SDL (unscii) to nativeBuildInputs and passes store paths of wx-config, sdl-config and freetype-config (asc), allegro-config (cgui), perl, enscript and the CUPS backend directory (foomatic-filters) and singular (polymake) through flags or postPatch, because strictDeps puts only nativeBuildInputs on PATH during the build.  unscii keeps SDL and SDL_image in buildInputs for the libraries of bm2uns.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
 
-Packages: aspectj, bonnmotion, funambol, galen, geoipjava, gwt240, javacc, jflex, leiningen.
+Packages: asc, cgui, cl-launch, cvc3, foomatic-filters, gp2c, jmol, polymake, unscii, vifm, vifm-full.
 
 ## Things done
 
@@ -50,5 +50,5 @@ Packages: aspectj, bonnmotion, funambol, galen, geoipjava, gwt240, javacc, jflex
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601527
-base-commit: db7fbe5da83ab225e14511c3e77ffc9721b4f8b6
+GitHub: https://github.com/NixOS/nixpkgs/pull/601557
+base-commit: f8601f91b3fb5ce8bac67c125a29b2ea1c2adb35
