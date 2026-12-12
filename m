@@ -1,46 +1,50 @@
-From: "Josef Hofer" <me@jhofer.de>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/clevis,nixos/clevis-luks-askpass: add tpm2 policy tools to initrd
-Date: Sat, 12 Dec 2026 22:32:24 +0000
-Message-ID: <601558.patch.df532f4e323c@nixpkgs.nixlore.dev>
-In-Reply-To: <601558@nixpkgs.nixlore.dev>
-References: <601558@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fooyin: 0.16.0 -> 0.16.1
+Date: Sat, 12 Dec 2026 22:32:26 +0000
+Message-ID: <601559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601558/commits/df532f4e323cd1de15b63c88f8ebee90cfc0856e
-X-GitHub-Login: ojsef39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601559
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Opus 5.5)
----
- nixos/modules/system/boot/clevis-luks-askpass.nix | 2 ++
- nixos/modules/system/boot/clevis.nix              | 2 ++
- 2 files changed, 4 insertions(+)
+<https://github.com/fooyin/fooyin/releases/tag/v0.16.1>
 
-diff --git a/nixos/modules/system/boot/clevis-luks-askpass.nix b/nixos/modules/system/boot/clevis-luks-askpass.nix
-index cdc23f3bb9ac..5494788dad0b 100644
---- a/nixos/modules/system/boot/clevis-luks-askpass.nix
-+++ b/nixos/modules/system/boot/clevis-luks-askpass.nix
-@@ -60,6 +60,8 @@ in
-         "${pkgs.tpm2-tools}/bin/tpm2_createprimary"
-         "${pkgs.tpm2-tools}/bin/tpm2_flushcontext"
-         "${pkgs.tpm2-tools}/bin/tpm2_load"
-+        "${pkgs.tpm2-tools}/bin/tpm2_policypcr"
-+        "${pkgs.tpm2-tools}/bin/tpm2_startauthsession"
-         "${pkgs.tpm2-tools}/bin/tpm2_unseal"
-       ];
- 
-diff --git a/nixos/modules/system/boot/clevis.nix b/nixos/modules/system/boot/clevis.nix
-index 7d7211488345..c36e015eb0e6 100644
---- a/nixos/modules/system/boot/clevis.nix
-+++ b/nixos/modules/system/boot/clevis.nix
-@@ -92,6 +92,8 @@ in
-           "${pkgs.tpm2-tools}/bin/tpm2_createprimary"
-           "${pkgs.tpm2-tools}/bin/tpm2_flushcontext"
-           "${pkgs.tpm2-tools}/bin/tpm2_load"
-+          "${pkgs.tpm2-tools}/bin/tpm2_policypcr"
-+          "${pkgs.tpm2-tools}/bin/tpm2_startauthsession"
-           "${pkgs.tpm2-tools}/bin/tpm2_unseal"
-         ];
-       };
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601559
+base-commit: f8601f91b3fb5ce8bac67c125a29b2ea1c2adb35
