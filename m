@@ -1,103 +1,20 @@
-From: "Dmitry Alekhine" <dmfr2021y@gmail.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qaic: init at 01.00.51
-Date: Sat, 12 Dec 2026 21:23:20 +0000
-Message-ID: <601539.patch.dca73444f708@nixpkgs.nixlore.dev>
-In-Reply-To: <601539@nixpkgs.nixlore.dev>
-References: <601539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitMinimal: build without gettext
+Date: Sat, 12 Dec 2026 21:13:59 +0000
+Message-ID: <598661.c7659984546@nixpkgs.nixlore.dev>
+In-Reply-To: <598661@nixpkgs.nixlore.dev>
+References: <598661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601539/commits/dca73444f708f8cad9217ed25cdbd4b534415283
-X-GitHub-Login: dmfrpro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598661#issuecomment-7659984546
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212211359._Y9UKm3NN0zUHVXW6hqCyF4hAsdXlds86lQnXLkSO7E@z>
 
----
- pkgs/by-name/qa/qaic/package.nix | 78 ++++++++++++++++++++++++++++++++
- 1 file changed, 78 insertions(+)
- create mode 100644 pkgs/by-name/qa/qaic/package.nix
+> One thing I actually realised just now; despite changes to`withGettext`, `gettext` itself should have also not been included in build-time deps unconditionally. Probably something for the next major git release? Not sure if we want to make another PR to target git right now, since it's a build-time only issue, with `gettext` not persisting beyond that.
 
-diff --git a/pkgs/by-name/qa/qaic/package.nix b/pkgs/by-name/qa/qaic/package.nix
-new file mode 100644
-index 000000000000..4447267afcb2
---- /dev/null
-+++ b/pkgs/by-name/qa/qaic/package.nix
-@@ -0,0 +1,78 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  haskell,
-+  writeText,
-+}:
-+
-+let
-+  haskellPackages = haskell.packages.ghc9103;
-+  src = fetchFromGitHub {
-+    owner = "qualcomm";
-+    repo = "QAIC";
-+    rev = "a66a0019fb488abae955bbc9b3a9de3dc15962d0";
-+    hash = "sha256-L8XWR4mZaokiIFrpEXILvlFLjSYlZNszHjJBjYNbyw8=";
-+  };
-+in
-+haskellPackages.mkDerivation {
-+  pname = "qaic";
-+  version = "01.00.51";
-+
-+  inherit src;
-+
-+  sourceRoot = "${src.name}/src";
-+
-+  isLibrary = false;
-+  isExecutable = true;
-+  doHaddock = false;
-+
-+  executableHaskellDepends = with haskellPackages; [
-+    array
-+    base
-+    binary
-+    bytestring
-+    containers
-+    directory
-+    filepath
-+    mtl
-+    parsec
-+    pretty
-+    process
-+    syb
-+    text
-+    transformers
-+  ];
-+
-+  preBuild = ''
-+    cat ${writeText "qaic-version-info.hs" ''
-+      gitcommit :: String
-+      gitcommit = "${src.rev}"
-+      ghcVersion :: String
-+      ghcVersion = "${haskellPackages.ghc.version}"
-+      cabalVersion :: String
-+      cabalVersion = "cabal-install not used"
-+      platform :: String
-+      platform = "${stdenv.buildPlatform.system}"
-+    ''} >> Compiler/Version.hs
-+
-+    ghc -dynamic -O2 -outputdir build/file2hs -o file2hs-tool file2hs/file2hs.hs
-+    for name in Stub Skel CStub Env Allocator Wstring Slim; do
-+      ./file2hs-tool "Language.SO.$name" source \
-+        < "Language/SO/$name.c" > "Language/SO/$name.hs"
-+    done
-+  '';
-+
-+  postInstall = ''
-+    install -Dm644 ../LICENSE.txt $out/share/licenses/qaic/LICENSE.txt
-+    mkdir -p $out/share/qaic
-+    cp -r ../inc $out/share/qaic/idl
-+  '';
-+
-+  description = "Qualcomm IDL compiler for FastRPC stubs and DSP skeletons";
-+  homepage = "https://github.com/qualcomm/QAIC";
-+  license = lib.licenses.bsd3Clear;
-+  mainProgram = "qaic";
-+  maintainers = with lib.maintainers; [ dmfrpro ];
-+  platforms = with lib.platforms; [ linux darwin ];
-+}
+Good spot! I'm going to include that change with this PR, as I think it's a reasonable part of this PR and if we need to rebuild everything depending on gitMinimal anyway, we might as well bunch that up.
+
+**Edit**: wait, the build fails without gettext in build inputs, apparently because it can't find `tclsh`.  I'm not sure *why* including `gettext` in `nativeBuildInputs` means `tclsh` is available, but it clearly is...
