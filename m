@@ -1,78 +1,39 @@
 From: "MJ Moriarity" <matt@mattmoriarity.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.brei: 0.2.4 -> 0.3.3
-Date: Sat, 12 Dec 2026 23:10:07 +0000
-Message-ID: <601583.patch.d22924717e06@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] entangled: 2.4.3 -> 2.8.1
+Date: Sat, 12 Dec 2026 23:10:08 +0000
+Message-ID: <601583.patch.a6b75265195b@nixpkgs.nixlore.dev>
 In-Reply-To: <601583@nixpkgs.nixlore.dev>
 References: <601583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601583/commits/d22924717e062f8474da8c4692dda7975eec70c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601583/commits/a6b75265195b44c4e21ffcdc3f402bb3e3f42b11
 X-GitHub-Login: mjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/brei/default.nix           | 23 ++++++++-----------
- 1 file changed, 10 insertions(+), 13 deletions(-)
+ pkgs/by-name/en/entangled/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/brei/default.nix b/pkgs/development/python-modules/brei/default.nix
-index 733899f54d07..b9fd2b215c4e 100644
---- a/pkgs/development/python-modules/brei/default.nix
-+++ b/pkgs/development/python-modules/brei/default.nix
-@@ -2,10 +2,11 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  poetry-core,
--  argh,
-+  hatchling,
-+  click,
-+  msgspec,
-   rich,
--  rich-argparse,
-+  rich-click,
-   pytestCheckHook,
-   hypothesis,
-   pytest-asyncio,
-@@ -14,22 +15,23 @@
+diff --git a/pkgs/by-name/en/entangled/package.nix b/pkgs/by-name/en/entangled/package.nix
+index a8d59f8c1e61..4eecf2f275d1 100644
+--- a/pkgs/by-name/en/entangled/package.nix
++++ b/pkgs/by-name/en/entangled/package.nix
+@@ -7,14 +7,14 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "brei";
--  version = "0.2.4";
-+  version = "0.3.3";
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "entangled";
+-  version = "2.4.3";
++  version = "2.8.1";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "entangled";
-     repo = "brei";
+     repo = "entangled.py";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-6AwveNt+HUc/lRjKhdoxGLee8AqzIUePHfEK46nLuJY=";
-+    hash = "sha256-VyIv0MP9RtikBDg50mZKcz7qfRotYIV9jsCV5WsQtrM=";
+-    hash = "sha256-ORUjjoxHRseupuB7K/BO8xBEgn3hTbkGuUp2VTP6PLs=";
++    hash = "sha256-5gxfRMZ7f3SkPLFPIF9uJUrJG2hKP+NK6Ka39hKFS7Q=";
    };
  
--  build-system = [ poetry-core ];
-+  build-system = [ hatchling ];
- 
-   dependencies = [
--    argh
-+    click
-+    msgspec
-     rich
--    rich-argparse
-+    rich-click
-   ];
- 
-   nativeCheckInputs = [
-@@ -39,11 +41,6 @@ buildPythonPackage (finalAttrs: {
-     pytest-timeout
-   ];
- 
--  pythonRelaxDeps = [
--    "argh"
--    "rich"
--  ];
--
-   pythonImportsCheck = [
-     "brei"
-   ];
+   build-system = [ python3Packages.hatchling ];
