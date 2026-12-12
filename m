@@ -1,133 +1,51 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "JohannesKleine" <JohannesKleine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.gcovr: 8.4 -> 8.9
-Date: Sun, 01 Feb 2026 01:49:06 +0000
-Message-ID: <485804.patch.435d650d2f51@nixpkgs.nixlore.dev>
-In-Reply-To: <485804@nixpkgs.nixlore.dev>
-References: <485804@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] marktext: 0.19.1 -> 0.24.0
+Date: Sat, 12 Dec 2026 19:17:53 +0000
+Message-ID: <601488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485804/commits/435d650d2f5198ec2a1f4f9a053a1fb8227ad601
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601488
+X-GitHub-Login: JohannesKleine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude (Claude Opus 5.5)
----
- .../python-modules/gcovr/default.nix          | 60 +++++++++++++------
- 1 file changed, 42 insertions(+), 18 deletions(-)
+fixes #590929
 
-diff --git a/pkgs/development/python-modules/gcovr/default.nix b/pkgs/development/python-modules/gcovr/default.nix
-index c415cb93f965..0cb0ab2260fb 100644
---- a/pkgs/development/python-modules/gcovr/default.nix
-+++ b/pkgs/development/python-modules/gcovr/default.nix
-@@ -10,25 +10,30 @@
-   jinja2,
-   lxml,
-   pygments,
-+  addBinToPathHook,
-   writableTmpDirAsHomeHook,
-   pytestCheckHook,
-+  pytest-check,
-+  pytest-env,
-   pytest-timeout,
-+  pytest-xdist,
-   yaxmldiff,
-+  cmake,
-+  ninja,
-   nox,
--  requests,
-   gitMinimal,
- }:
- 
- buildPythonPackage (finalAttrs: {
-   pname = "gcovr";
--  version = "8.4";
-+  version = "8.9";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "gcovr";
-     repo = "gcovr";
-     tag = finalAttrs.version;
--    hash = "sha256-v3jNODYD9qa3mwttfuldhhIHrfR5LcsZ+WNWiOWb35E=";
-+    hash = "sha256-+Td58+YAOYv35d+OKnHBF2lYEkWHqVoHOqmPAY6zezg=";
-   };
- 
-   build-system = [
-@@ -40,11 +45,11 @@ buildPythonPackage (finalAttrs: {
-   # pythonRelaxDeps do not work on pyproject.toml
-   preBuild = ''
-     substituteInPlace pyproject.toml \
--      --replace-fail "hatchling==1.26.3" "hatchling"
-+      --replace-fail "hatchling==1.27.0" "hatchling"
-     substituteInPlace pyproject.toml \
--      --replace-fail "hatch-fancy-pypi-readme==24.1.0" "hatch-fancy-pypi-readme>=24.1.0"
-+      --replace-fail "hatch-fancy-pypi-readme==25.1.0" "hatch-fancy-pypi-readme"
-     substituteInPlace pyproject.toml \
--      --replace-fail "hatch-vcs==0.4.0" "hatch-vcs>=0.4.0"
-+      --replace-fail "hatch-vcs==0.5.0" "hatch-vcs"
-   '';
- 
-   dependencies = [
-@@ -59,29 +64,48 @@ buildPythonPackage (finalAttrs: {
-     "gcovr.configuration"
-   ];
- 
--  preCheck = ''
--    rm -rf src # this causes some pycache issues
--    rm -rf admin/bump_version.py
--    export CC_REFERENCE="gcc-${lib.versions.major stdenv.cc.version}"
--  '';
-+  preCheck =
-+    let
-+      cov =
-+        if stdenv.cc.isClang then
-+          lib.getExe' stdenv.cc.cc.libllvm "llvm-cov"
-+        else
-+          lib.getExe' stdenv.cc.cc "gcov";
-+    in
-+    ''
-+      rm -rf src # this causes some pycache issues
-+      rm -rf admin/bump_version.py
-+
-+      patchShebangs tests
-+
-+      substituteInPlace tests/conftest.py --replace-fail \
-+        'GCOV = [CC.parent / CC.name.replace("clang", "llvm-cov").replace("gcc", "gcov")]' \
-+        'GCOV = [Path("${cov}")]'
-+    '';
- 
-   nativeCheckInputs = [
-+    addBinToPathHook
-     writableTmpDirAsHomeHook
-     pytestCheckHook
-+    pytest-check
-+    pytest-env
-     pytest-timeout
-+    pytest-xdist
-     yaxmldiff
-+    cmake
-+    ninja
-     nox
--    requests
-     gitMinimal
-   ];
- 
-+  dontUseCmakeConfigure = true; # cmake is invoked within the tests
-+
-+  # mess with the compiler output, and thus the tests
-+  hardeningDisable = [ "fortify" ];
-+
-   disabledTests = [
--    # too fragile
--    "test_build"
--    "test_example"
--    # assert 40 == 30 on log levels
--    "test_multiple_output_formats_to_stdout"
--    "test_multiple_output_formats_to_stdout_1"
-+    # expect upstream WORKDIR setup `/gcovr`, test hashes use abspath
-+    "test_different_branches"
-   ];
- 
-   meta = {
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601488
+base-commit: 47deb17d6f9eb815230c5bf7a74e8d1e92ae2eaf
