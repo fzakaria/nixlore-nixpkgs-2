@@ -1,31 +1,64 @@
-From: "Richard Scharf" <72913455+RichardScharf@users.noreply.github.com>
+From: "IanHollow" <IanHollow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] ran nixfmt
-Date: Sat, 12 Dec 2026 19:03:25 +0000
-Message-ID: <601481.patch.7546c78e0577@nixpkgs.nixlore.dev>
-In-Reply-To: <601481@nixpkgs.nixlore.dev>
-References: <601481@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] navidromePlugins.audiomuseai: allow restricting HTTP hosts
+Date: Sat, 12 Dec 2026 19:44:29 +0000
+Message-ID: <601498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601481/commits/7546c78e057719fc45dadbd50418f19a5ac74fc9
-X-GitHub-Login: RichardScharf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601498
+X-GitHub-Login: IanHollow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212194429.0RbTfEPsfusC1DFvNDT6oSNW9r43yHYtNt-ie50OnLw@z>
+
+Add an optional `httpHosts` argument for deployments with a fixed AudioMuse API endpoint. A loopback deployment can narrow the plugin’s HTTP permission to `127.0.0.1`, while the default follows the upstream wildcard. Both builds produced byte-identical WASM, and the host list was the only difference between their manifests.
+```nix
+services.navidrome.withPlugins = plugins: [
+  (plugins.audiomuseai.override {
+    httpHosts = [ "127.0.0.1" ];
+  })
+];
+```
+[AudioMuse-AI v12 manifest](https://github.com/NeptuneHub/AudioMuse-AI-NV-plugin/blob/v12/manifest.json)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Default and restricted WASI archives cross-built on x86_64-linux
+  - [x] WASM and manifest comparison
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+Assisted-by: OpenAI Codex (GPT-6.2-sol). The contributor selected the summary and supplied it for the description.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/ma/madness-interactive-reloaded/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/ma/madness-interactive-reloaded/package.nix b/pkgs/by-name/ma/madness-interactive-reloaded/package.nix
-index f2790e9f48b4..99aea6eda8cc 100644
---- a/pkgs/by-name/ma/madness-interactive-reloaded/package.nix
-+++ b/pkgs/by-name/ma/madness-interactive-reloaded/package.nix
-@@ -86,7 +86,7 @@ buildDotnetModule rec {
-     })
-   ];
- 
--# Upstream PR #426 adds SkiaSharp.NativeAssets.Linux 3.116.1 while Walgelijk 0.30.0 uses
-+  # Upstream PR #426 adds SkiaSharp.NativeAssets.Linux 3.116.1 while Walgelijk 0.30.0 uses
-   # SkiaSharp 2.88.9, causing SkiaSharp.SKData to fail initialization (ABI 116 vs 88).
-   # Pin the Linux native assets to 2.88.9 to match the managed assembly.
-   postPatch = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/601498
+base-commit: 7b78400c6db81c8e44cfb34c37d61bca9797406d
