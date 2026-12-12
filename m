@@ -1,63 +1,30 @@
-From: "Keenan Weaver" <keenanweaver@protonmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ps3-disc-dumper: add desktop item
-Date: Sat, 12 Dec 2026 19:58:25 +0000
-Message-ID: <601509.patch.3bc9165fbcd6@nixpkgs.nixlore.dev>
-In-Reply-To: <601509@nixpkgs.nixlore.dev>
-References: <601509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tixati: 3.44 -> 3.45
+Date: Sat, 12 Dec 2026 20:16:36 +0000
+Message-ID: <601327.c7659085379@nixpkgs.nixlore.dev>
+In-Reply-To: <601327@nixpkgs.nixlore.dev>
+References: <601327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601509/commits/3bc9165fbcd6e908c72080b3e7fd3879a0c1d24b
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601327#issuecomment-7659085379
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ps/ps3-disc-dumper/package.nix | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+@Fl-ris wants to merge this PR.
 
-diff --git a/pkgs/by-name/ps/ps3-disc-dumper/package.nix b/pkgs/by-name/ps/ps3-disc-dumper/package.nix
-index a2042627cd1f..c84632bc3630 100644
---- a/pkgs/by-name/ps/ps3-disc-dumper/package.nix
-+++ b/pkgs/by-name/ps/ps3-disc-dumper/package.nix
-@@ -2,10 +2,12 @@
-   lib,
-   fetchFromGitHub,
-   buildDotnetModule,
-+  copyDesktopItems,
-   dbus,
-   dotnetCorePackages,
-   libGL,
-   libxkbcommon,
-+  makeDesktopItem,
-   nix-update-script,
-   wayland,
- }:
-@@ -24,10 +26,27 @@ buildDotnetModule (finalAttrs: {
-     hash = "sha256-GAqZNecXgvW7N5sdS/PNH7R0qa4ufJUOplu79HLXIpg=";
-   };
- 
-+  nativeBuildInputs = [ copyDesktopItems ];
-+
-   doCheck = true;
- 
-+  postInstall = ''
-+    install -Dm644 UI.Avalonia/Assets/icon.svg $out/share/icons/hicolor/scalable/apps/ps3-disc-dumper.svg
-+  '';
-+
-   buildType = "Linux";
- 
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "ps3-disc-dumper";
-+      categories = [ "Utility" ];
-+      comment = finalAttrs.meta.description;
-+      desktopName = "PS3 Disc Dumper";
-+      exec = "ps3-disc-dumper";
-+      icon = "ps3-disc-dumper";
-+    })
-+  ];
-+
-   # needs network
-   disabledTests = [
-     "Tests.IrdTests.DiscDecryptionKeyTest"
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Fl-ris is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: Fl-ris is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
