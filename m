@@ -1,39 +1,39 @@
 From: "Evan Porter" <evanwporter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] python3Packages.grpcio-testing: 1.85.1 -> 1.86.0
-Date: Sat, 12 Dec 2026 15:20:41 +0000
-Message-ID: <601400.patch.82e949a33426@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] python3Packages.grpcio-tools: 1.85.1 -> 1.86.0
+Date: Sat, 12 Dec 2026 15:20:42 +0000
+Message-ID: <601400.patch.8e7a21a81a1f@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/82e949a334266c7f91357275fdd536dbb7ebb881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/8e7a21a81a1fc0369a76bf33799b758d0a11d719
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212152041.Q0BIPuOLNJjT3LHrsZ15dkqo-tzURcn1KmZLZ_E0-gc@z>
+Message-ID: <20261212152042.AQal5XWLfeC-KW4qGnJWwMEsh1wbRN3IXefv8XHvsuc@z>
 
 ---
- pkgs/development/python-modules/grpcio-testing/default.nix | 4 ++--
+ pkgs/development/python-modules/grpcio-tools/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/grpcio-testing/default.nix b/pkgs/development/python-modules/grpcio-testing/default.nix
-index e967466f97ef..b102fa2a52a2 100644
---- a/pkgs/development/python-modules/grpcio-testing/default.nix
-+++ b/pkgs/development/python-modules/grpcio-testing/default.nix
-@@ -12,13 +12,13 @@
+diff --git a/pkgs/development/python-modules/grpcio-tools/default.nix b/pkgs/development/python-modules/grpcio-tools/default.nix
+index 2cef8e2c9b64..5024614a182e 100644
+--- a/pkgs/development/python-modules/grpcio-tools/default.nix
++++ b/pkgs/development/python-modules/grpcio-tools/default.nix
+@@ -13,13 +13,13 @@
  # nixpkgs-update: no auto update
  buildPythonPackage rec {
-   pname = "grpcio-testing";
+   pname = "grpcio-tools";
 -  version = "1.85.1";
 +  version = "1.86.0";
    pyproject = true;
  
    src = fetchPypi {
-     pname = "grpcio_testing";
+     pname = "grpcio_tools";
      inherit version;
--    hash = "sha256-ebWi9Udie3FOZHcI4h7NF0h0AEnGGi7OyPceVKDftWY=";
-+    hash = "sha256-VGHMB1oTYEO0v02m/3U6y0MJ5NCOsxluVj9HdPXjUHQ=";
+-    hash = "sha256-1vHuIToH3pRiyQ7l3r5KeN/yAwag+zlKZdSLL5T+MaE=";
++    hash = "sha256-LwKiJWpllVj3bdBCF6gQZpaD0VZfRwTSaUWZo6aiNGQ=";
    };
  
    postPatch = ''
