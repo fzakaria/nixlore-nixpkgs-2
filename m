@@ -1,44 +1,54 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] python3Packages.pikepdf: 10.18.3 -> 10.18.4
-Date: Sat, 12 Dec 2026 15:19:36 +0000
-Message-ID: <601400.patch.d82a905c3ed1@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] libnice: build with openssl
+Date: Sat, 12 Dec 2026 15:19:37 +0000
+Message-ID: <601400.patch.eb1184a13603@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/d82a905c3ed1c0718e99c9ed54776ccf62c23c3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/eb1184a13603b2864c479785c583efc6b450b866
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151936.w-FnDWeaeVjLhWiI8RfoWRkguayj-Nham_Dpi66e62Y@z>
 
-Diff: https://github.com/pikepdf/pikepdf/compare/v10.18.3...v10.18.4
-
-Changelog: https://github.com/pikepdf/pikepdf/blob/v10.18.4/docs/releasenotes/version10.md
+gnutls does not support PQC and is generally not that well maintained.
+Upstream supports both openssl and gnutls, so use openssl.
 ---
- pkgs/development/python-modules/pikepdf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/li/libnice/package.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pikepdf/default.nix b/pkgs/development/python-modules/pikepdf/default.nix
-index 437f3723ce1b..3bddc6eb011b 100644
---- a/pkgs/development/python-modules/pikepdf/default.nix
-+++ b/pkgs/development/python-modules/pikepdf/default.nix
-@@ -26,7 +26,7 @@
+diff --git a/pkgs/by-name/li/libnice/package.nix b/pkgs/by-name/li/libnice/package.nix
+index 8a162fcbeb4f..670a7882577a 100644
+--- a/pkgs/by-name/li/libnice/package.nix
++++ b/pkgs/by-name/li/libnice/package.nix
+@@ -10,7 +10,7 @@
+   glib,
+   gupnp-igd,
+   gst_all_1,
+-  gnutls,
++  openssl,
+   enableDocumentation ? stdenv.buildPlatform == stdenv.hostPlatform,
+   gtk-doc,
+   docbook_xsl,
+@@ -86,7 +86,7 @@ stdenv.mkDerivation (finalAttrs: {
+   buildInputs = [
+     gst_all_1.gstreamer
+     gst_all_1.gst-plugins-base
+-    gnutls
++    openssl
+     gupnp-igd
+   ];
  
- buildPythonPackage (finalAttrs: {
-   pname = "pikepdf";
--  version = "10.18.3";
-+  version = "10.18.4";
-   pyproject = true;
+@@ -94,7 +94,10 @@ stdenv.mkDerivation (finalAttrs: {
+     glib
+   ];
  
-   src = fetchFromGitHub {
-@@ -39,7 +39,7 @@ buildPythonPackage (finalAttrs: {
-     postFetch = ''
-       rm "$out/.git_archival.txt"
-     '';
--    hash = "sha256-2JssGs0Q65rYmFhE46BHPmyrnvGFQF+fJEc6fbbKmxc=";
-+    hash = "sha256-X2M9ph3UbdrAvIxW2nec2PIbFQzPESvNLZgtIMsl/K4=";
-   };
+-  mesonFlags = lib.mapAttrsToList lib.mesonEnable {
++  mesonFlags = [
++    (lib.mesonOption "crypto-library" "openssl")
++  ]
++  ++ lib.mapAttrsToList lib.mesonEnable {
+     gtk_doc = enableDocumentation;
+     introspection = withIntrospection;
  
-   patches = [
