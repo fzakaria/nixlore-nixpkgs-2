@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixosclaw" <nixosclaw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whatsapp-for-mac: add iamppborah as maintainer
-Date: Sat, 12 Dec 2026 19:18:20 +0000
-Message-ID: <588591.c7658185208@nixpkgs.nixlore.dev>
-In-Reply-To: <588591@nixpkgs.nixlore.dev>
-References: <588591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zeroclaw: 0.8.7 -> 0.9.0
+Date: Sat, 12 Dec 2026 19:18:27 +0000
+Message-ID: <601187.c7658186853@nixpkgs.nixlore.dev>
+In-Reply-To: <601187@nixpkgs.nixlore.dev>
+References: <601187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588591#issuecomment-7658185208
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601187#issuecomment-7658186853
+X-GitHub-Login: nixosclaw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #601490
+@NixOS/nixpkgs-merge-bot merge
