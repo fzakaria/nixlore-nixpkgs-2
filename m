@@ -1,15 +1,15 @@
-From: "brianmay" <brianmay@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openbaoPlugins.secrets-oauthapp: 3.4.1 -> 3.4.2
-Date: Sat, 12 Dec 2026 20:41:15 +0000
-Message-ID: <601453.c7659473257@nixpkgs.nixlore.dev>
-In-Reply-To: <601453@nixpkgs.nixlore.dev>
-References: <601453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] makemkv: 2.0.0 -> 2.1.0
+Date: Sat, 12 Dec 2026 20:43:16 +0000
+Message-ID: <601526.merged.1797108196@nixpkgs.nixlore.dev>
+In-Reply-To: <601526@nixpkgs.nixlore.dev>
+References: <601526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601453#issuecomment-7659473257
-X-GitHub-Login: brianmay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601526
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into release-26.11 as 6f8e119093c45682fb3610f6ff29362df67c5f75.
