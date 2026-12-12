@@ -1,54 +1,30 @@
-From: "mjm" <mjm@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] entangled: 2.4.3 -> 2.8.1
-Date: Sat, 12 Dec 2026 23:10:05 +0000
-Message-ID: <601583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] archisteamfarm: 7.0.0.11 -> 7.0.1.2
+Date: Sat, 12 Dec 2026 23:11:28 +0000
+Message-ID: <601463.c7661757637@nixpkgs.nixlore.dev>
+In-Reply-To: <601463@nixpkgs.nixlore.dev>
+References: <601463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601583
-X-GitHub-Login: mjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601463#issuecomment-7661757637
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212231005.Wf5LWuuj7tgQaXVeNe8rpcQZxHeIfOXK2_ZHoDSPHFY@z>
 
-https://github.com/entangled/entangled.py/releases
+## :white_check_mark: `nixpkgs-review` result
 
-Update entangled to the latest version, which also requires updating its dependencies brei and repl-session. brei is now using uv so its build-system also needed to be updated.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`624a2c3`](https://github.com/Defelo/nixpkgs-review-gha/commit/624a2c3d2cfeaf2d4263ff894a3558f5bab91778))
 
-## Things done
+Command: `nixpkgs-review pr 601463`
+Commit: [`7d111b98812220573031f54e5f432dd1299a427c`](https://github.com/NixOS/nixpkgs/commit/7d111b98812220573031f54e5f432dd1299a427c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7d111b98812220573031f54e5f432dd1299a427c..pull/601463/head))
+Merge: [`66237f3be39ebe9190dcaf73f72339d484b4530e`](https://github.com/NixOS/nixpkgs/commit/66237f3be39ebe9190dcaf73f72339d484b4530e)
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/49038332112/attempts/1
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601583
-base-commit: e49ccdfbe1c63fab15f068519b8f04d3c81abe1d
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- archisteamfarm
