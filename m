@@ -1,54 +1,59 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] dwarfs: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 22:42:31 +0000
-Message-ID: <601565.patch.6c7d74f808d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] proton-pass: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 22:42:32 +0000
+Message-ID: <601565.patch.4d460a9a7a24@nixpkgs.nixlore.dev>
 In-Reply-To: <601565@nixpkgs.nixlore.dev>
 References: <601565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601565/commits/6c7d74f808d14de47a1784c9feaea975b6e2bc74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601565/commits/4d460a9a7a247045db6402eb7e1321042f7a18c1
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/dw/dwarfs/package.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/by-name/pr/proton-pass/darwin.nix | 6 ++++++
+ pkgs/by-name/pr/proton-pass/linux.nix  | 3 +++
+ 2 files changed, 9 insertions(+)
 
-diff --git a/pkgs/by-name/dw/dwarfs/package.nix b/pkgs/by-name/dw/dwarfs/package.nix
-index 60013265ed37..b34e29002151 100644
---- a/pkgs/by-name/dw/dwarfs/package.nix
-+++ b/pkgs/by-name/dw/dwarfs/package.nix
-@@ -57,11 +57,13 @@ stdenv.mkDerivation (finalAttrs: {
-     "-DWITH_TESTS=ON"
-   ];
+diff --git a/pkgs/by-name/pr/proton-pass/darwin.nix b/pkgs/by-name/pr/proton-pass/darwin.nix
+index 6c5d2afa3dc2..c9df7f150a10 100644
+--- a/pkgs/by-name/pr/proton-pass/darwin.nix
++++ b/pkgs/by-name/pr/proton-pass/darwin.nix
+@@ -1,6 +1,7 @@
+ {
+   stdenv,
+   undmg,
++  bashNonInteractive,
+   pname,
+   version,
+   passthru,
+@@ -17,8 +18,13 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = passthru.sources.${stdenv.hostPlatform.system};
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   nativeBuildInputs = [ undmg ];
+ 
++  buildInputs = [ bashNonInteractive ]; # Shebang of uninstall.sh
++
+   sourceRoot = ".";
+ 
+   installPhase = ''
+diff --git a/pkgs/by-name/pr/proton-pass/linux.nix b/pkgs/by-name/pr/proton-pass/linux.nix
+index ad7614c2d1aa..9a8559442cdf 100644
+--- a/pkgs/by-name/pr/proton-pass/linux.nix
++++ b/pkgs/by-name/pr/proton-pass/linux.nix
+@@ -19,6 +19,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     meta
+     ;
  
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
    nativeBuildInputs = [
-     bison
-     cmake
-     pkg-config
--    range-v3 # header-only library
-     ronn
-     (python3.withPackages (ps: [ ps.mistletoe ])) # for man pages
-   ];
-@@ -70,6 +72,7 @@ stdenv.mkDerivation (finalAttrs: {
-     # dwarfs
-     parallel-hashmap
-     nlohmann_json
-+    range-v3 # header-only library
-     boost
-     brotli
-     flac # optional; allows automatic audio compression
-@@ -92,7 +95,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   doCheck = true;
--  nativeCheckInputs = [
-+  checkInputs = [
-     # https://github.com/mhx/dwarfs/issues/188#issuecomment-1907574427
-     # `dwarfs` sets C++20 as the minimum, see
-     #     https://github.com/mhx/dwarfs/blob/2cb5542a5d4274225c5933370adcf00035f6c974/CMakeLists.txt#L129
+     dpkg
+     makeWrapper
