@@ -1,49 +1,66 @@
-From: "Holiu" <165534185+Holiu618@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] maintainers: rename Holiu0618 -> Holiu618
-Date: Sat, 12 Dec 2026 19:06:33 +0000
-Message-ID: <601482.patch.8df9523de06c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] maintainers: remove Technical27
+Date: Sat, 12 Dec 2026 19:06:34 +0000
+Message-ID: <601482.patch.f99c9de95669@nixpkgs.nixlore.dev>
 In-Reply-To: <601482@nixpkgs.nixlore.dev>
 References: <601482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601482/commits/8df9523de06c5e23ccd92192204522d9dade7c10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601482/commits/f99c9de95669b3900a08fd47c2e074b82bb68939
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2f097cc5ccac6209de674aff467e10be47c7cf42)
+Inactive.
+
+(cherry picked from commit 7521e98b22dd63bc418130e807cfaa4c426dcb8d)
 ---
- maintainers/maintainer-list.nix          | 4 ++--
- pkgs/by-name/no/notepad-next/package.nix | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ maintainers/maintainer-list.nix          | 5 -----
+ pkgs/by-name/fc/fcitx5-m17n/package.nix  | 4 +++-
+ pkgs/by-name/lu/lunar-client/package.nix | 1 -
+ 3 files changed, 3 insertions(+), 7 deletions(-)
 
 diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 4cdbaccb5a6a..db394add085a 100644
+index db394add085a..8f5aa275b5f0 100644
 --- a/maintainers/maintainer-list.nix
 +++ b/maintainers/maintainer-list.nix
-@@ -11042,9 +11042,9 @@
-     github = "HolgerPeters";
-     githubId = 4097049;
+@@ -27319,11 +27319,6 @@
+     githubId = 164197;
+     name = "techknowlogick";
    };
--  Holiu0618 = {
-+  Holiu618 = {
-     email = "zvttt9db@anonaddy.me";
--    github = "Holiu0618";
-+    github = "Holiu618";
-     githubId = 165534185;
-     name = "Holiu";
+-  Technical27 = {
+-    github = "Technical27";
+-    githubId = 38222826;
+-    name = "Aamaruvi Yogamani";
+-  };
+   technobaboo = {
+     github = "technobaboo";
+     githubId = 4541968;
+diff --git a/pkgs/by-name/fc/fcitx5-m17n/package.nix b/pkgs/by-name/fc/fcitx5-m17n/package.nix
+index 576ca57ebcd7..1a912870206d 100644
+--- a/pkgs/by-name/fc/fcitx5-m17n/package.nix
++++ b/pkgs/by-name/fc/fcitx5-m17n/package.nix
+@@ -44,7 +44,9 @@ stdenv.mkDerivation rec {
+     description = "m17n support for Fcitx5";
+     homepage = "https://github.com/fcitx/fcitx5-m17n";
+     license = lib.licenses.lgpl21Plus;
+-    maintainers = with lib.maintainers; [ Technical27 ];
++    maintainers = with lib.maintainers; [
++      Holiu618
++    ];
+     platforms = lib.platforms.linux;
    };
-diff --git a/pkgs/by-name/no/notepad-next/package.nix b/pkgs/by-name/no/notepad-next/package.nix
-index 72ed17c8c341..1d67e743ecfe 100644
---- a/pkgs/by-name/no/notepad-next/package.nix
-+++ b/pkgs/by-name/no/notepad-next/package.nix
-@@ -48,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Cross-platform, reimplementation of Notepad++";
-     license = lib.licenses.gpl3Plus;
-     platforms = lib.platforms.unix;
--    maintainers = with lib.maintainers; [ Holiu0618 ];
-+    maintainers = with lib.maintainers; [ Holiu618 ];
-     broken = stdenv.hostPlatform.isAarch64;
-     mainProgram = "NotepadNext";
-   };
+ }
+diff --git a/pkgs/by-name/lu/lunar-client/package.nix b/pkgs/by-name/lu/lunar-client/package.nix
+index 5f1e1757f80b..106ac0223e65 100644
+--- a/pkgs/by-name/lu/lunar-client/package.nix
++++ b/pkgs/by-name/lu/lunar-client/package.nix
+@@ -37,7 +37,6 @@ appimageTools.wrapType2 rec {
+     license = with lib.licenses; [ unfree ];
+     mainProgram = "lunarclient";
+     maintainers = with lib.maintainers; [
+-      Technical27
+       surfaceflinger
+     ];
+     platforms = [ "x86_64-linux" ];
