@@ -1,17 +1,17 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] clapgrep, synchrony, tomboy-ng, wikiman, x16: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 09:05:15 +0000
-Message-ID: <601204@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] costa, dl-poly-classic-mpi, findent, mo and 5 more: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 09:08:18 +0000
+Message-ID: <601206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601206
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212090515.QjrqRbr2wH4xZ4xBNMewtm_eI1GlyRmF7Ji-xkI6sKY@z>
+Message-ID: <20261212090818.kzOpUdnS8h-K6nWj2Hx15CCq1sWOfZZX6M1_aI2QFdY@z>
 
-Adds nodejs to buildInputs of synchrony and bashNonInteractive to buildInputs of wikiman for the shebangs of installed scripts, because patchShebangs uses only host inputs for installed scripts.  Adds gettext to nativeBuildInputs of tomboy-ng and passes the sdl2-config store path to x16 as a make flag, because strictDeps puts only nativeBuildInputs on PATH during the build; clapgrep only gains the two attributes.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
+Adds bashNonInteractive to buildInputs for the shebangs of installed scripts (findent, mo, quantum-espresso, siesta), because patchShebangs uses only host inputs for installed scripts.  Adds mpi to nativeBuildInputs for the MPI compiler wrappers (costa, dl-poly-classic-mpi, quantum-espresso, scipopt-ug, siesta) and moves gfortran there from buildInputs (scipopt-papilo, scipopt-scip), because strictDeps puts only nativeBuildInputs on PATH during the build.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
 
 ## Things done
 
@@ -48,5 +48,5 @@ Adds nodejs to buildInputs of synchrony and bashNonInteractive to buildInputs of
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601204
+GitHub: https://github.com/NixOS/nixpkgs/pull/601206
 base-commit: e353c1182a03116ab466431d643f0b197fb34e94
