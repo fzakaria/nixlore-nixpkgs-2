@@ -1,31 +1,54 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.torch-bin: add every extraRunpaths element to the runpath
-Date: Sun, 13 Dec 2026 05:24:20 +0000
-Message-ID: <601696.patch.d8cdc532a644@nixpkgs.nixlore.dev>
-In-Reply-To: <601696@nixpkgs.nixlore.dev>
-References: <601696@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] dar, mydumper, nifi: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 20:18:11 +0000
+Message-ID: <601522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601696/commits/d8cdc532a64403b4f17c13ec11baab41463f6b4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601522
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212201811.WK3Q8Xm8Q6sjYNLuTrx3vp6oUVElo07HUQVRWC-splM@z>
+
+Adds bashNonInteractive to buildInputs of nifi for the shebang of nifi-env.sh, because patchShebangs uses only host inputs for installed scripts.  Passes the gpgme prefix to dar and the mariadb_config store path to mydumper as flags, because strictDeps puts only nativeBuildInputs on PATH during the build.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
+
+Packages: dar, mydumper, nifi.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/development/python-modules/torch/bin/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/torch/bin/default.nix b/pkgs/development/python-modules/torch/bin/default.nix
-index cdadb507ffda..15731e9c8335 100644
---- a/pkgs/development/python-modules/torch/bin/default.nix
-+++ b/pkgs/development/python-modules/torch/bin/default.nix
-@@ -153,7 +153,7 @@ buildPythonPackage {
-   postPhases = lib.optionals stdenv.hostPlatform.isLinux [ "postPatchelfPhase" ];
-   postPatchelfPhase = ''
-     while IFS= read -r -d $'\0' elf ; do
--      for extra in $extraRunpaths ; do
-+      for extra in "''${extraRunpaths[@]}"; do
-         echo patchelf "$elf" --add-rpath "$extra" >&2
-         patchelf "$elf" --add-rpath "$extra"
-       done
+GitHub: https://github.com/NixOS/nixpkgs/pull/601522
+base-commit: 4e1d5fc2bd7cb0ef1ea715068b2aa8263cdf3423
