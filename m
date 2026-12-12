@@ -1,20 +1,40 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "repparw" <repparw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitMinimal: build without gettext
-Date: Sat, 12 Dec 2026 21:13:59 +0000
-Message-ID: <598661.c7659984546@nixpkgs.nixlore.dev>
-In-Reply-To: <598661@nixpkgs.nixlore.dev>
-References: <598661@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixosTests.docker: keep the container running until docker stop
+Date: Sat, 12 Dec 2026 21:30:23 +0000
+Message-ID: <601542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598661#issuecomment-7659984546
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601542
+X-GitHub-Login: repparw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212211359._Y9UKm3NN0zUHVXW6hqCyF4hAsdXlds86lQnXLkSO7E@z>
 
-> One thing I actually realised just now; despite changes to`withGettext`, `gettext` itself should have also not been included in build-time deps unconditionally. Probably something for the next major git release? Not sure if we want to make another PR to target git right now, since it's a build-time only issue, with `gettext` not persisting beyond that.
+`/bin/sleep 10` → `--init` + `/bin/sleep infinity`
 
-Good spot! I'm going to include that change with this PR, as I think it's a reasonable part of this PR and if we need to rebuild everything depending on gitMinimal anyway, we might as well bunch that up.
+## Things done
 
-**Edit**: wait, the build fails without gettext in build inputs, apparently because it can't find `tclsh`.  I'm not sure *why* including `gettext` in `nativeBuildInputs` means `tclsh` is available, but it clearly is...
+- Built on platform:
+  - [x] x86_64-linux
+- Tested, as applicable:
+  - [x] NixOS tests in `nixos/tests`
+```console
+$ nix build .#nixosTests.docker --no-link -L --rebuild
+vm-test-run-docker> [18.52s] docker: (finished: must succeed: docker stop sleeping, in 0.21 seconds)
+vm-test-run-docker> [19.58s] test script finished in 19.57s
+```
+Reproducer · local VM · d2b7e2af8f91
+```diff
++    docker.sleep(11)
+     docker.succeed("docker ps | grep sleeping")
+```
+| `docker run` | `docker ps \| grep sleeping` | `docker stop sleeping` |
+| --- | --- | --- |
+| `/bin/sleep 10` | exit 1 | N/A |
+| `--init` + `/bin/sleep infinity` | exit 0 | 0.26 s |
+
+Assisted-by: OpenAI Codex (GPT-6.3-Astra) · patch, VM tests, PR
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601542
+base-commit: 1070813e9c51d0d156d6eb28845db224bfd1b1bc
