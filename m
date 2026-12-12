@@ -1,15 +1,15 @@
-From: "JohannesKleine" <JohannesKleine@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adminer: 6.3.1 -> 6.3.2
-Date: Sat, 12 Dec 2026 21:11:46 +0000
-Message-ID: <600033.c7659935616@nixpkgs.nixlore.dev>
-In-Reply-To: <600033@nixpkgs.nixlore.dev>
-References: <600033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions: stop pinning metadata.json
+Date: Sat, 12 Dec 2026 21:12:33 +0000
+Message-ID: <601536.c7659953419@nixpkgs.nixlore.dev>
+In-Reply-To: <601536@nixpkgs.nixlore.dev>
+References: <601536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600033#issuecomment-7659935616
-X-GitHub-Login: JohannesKleine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601536#issuecomment-7659953419
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My logic is: newer version which is not affected by those security issues -> problems solved. I doubt that there is going to be anything done regarding 26.05. I am unfamiliar with 26.05 so, if this pull request needs some changes let me know.
+The `extensions.json` file is now small enough that it can be viewed in the [GitHub preview page](https://github.com/Skyb0rg007/nixpkgs/blob/0c95eb60747968ff1b9da1429d081ea2e6485e3c/pkgs/desktops/gnome/extensions/extensions.json)!
