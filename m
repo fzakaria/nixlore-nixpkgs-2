@@ -1,28 +1,15 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] fceux: fix CVE-2026-136918, CVE-2026-136919 and CVE-2026-142492
-Date: Sat, 12 Dec 2026 22:37:32 +0000
-Message-ID: <601541.c7661273033@nixpkgs.nixlore.dev>
-In-Reply-To: <601541@nixpkgs.nixlore.dev>
-References: <601541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.11] python3Packages.orjson: turn into wrapper around meteorjson
+Date: Sat, 12 Dec 2026 22:37:59 +0000
+Message-ID: <601514.merged.1797115079@nixpkgs.nixlore.dev>
+In-Reply-To: <601514@nixpkgs.nixlore.dev>
+References: <601514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601541#issuecomment-7661273033
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601514
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 601541`
-Commit: `bba82b74e663e105e8f09486eb7f123eb8e0a085`
-
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- fceux-qt6
-- fceux (fceux-qt5)
+Merged into staging-26.11 as 5ac721e69599234f46dc7a9e89de6c60b1554e3c.
