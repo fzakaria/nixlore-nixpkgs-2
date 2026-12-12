@@ -1,53 +1,20 @@
 From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] gitMinimal: build without gettext
-Date: Tue, 08 Dec 2026 16:41:29 +0000
-Message-ID: <598661.c7523873479@nixpkgs.nixlore.dev>
+Date: Sat, 12 Dec 2026 21:13:59 +0000
+Message-ID: <598661.c7659984546@nixpkgs.nixlore.dev>
 In-Reply-To: <598661@nixpkgs.nixlore.dev>
 References: <598661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598661#issuecomment-7523873479
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598661#issuecomment-7659984546
 X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261208164129.v0WwVTuRDivfB7TE3C1HLNClO6aVJtAM65lhW7KsMcQ@z>
+Message-ID: <20261212211359.-wXAHc-OYy6RVYt7gWqWJ3PUuEQY2kL9y5Z_kWvj4SE@z>
 
-Results for building `gitMinimal` and its test suite (in particular including all the fetchgit tests and the buildbot NixOS test). Commits are a bit awkward as I cherry-picked things onto nixpkgs-unstable to reduce how much of the world I needed to rebuild.
+> One thing I actually realised just now; despite changes to`withGettext`, `gettext` itself should have also not been included in build-time deps unconditionally. Probably something for the next major git release? Not sure if we want to make another PR to target git right now, since it's a build-time only issue, with `gettext` not persisting beyond that.
 
-## [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · 9166c1c574e359658c018c4a8a852ded7e553a18 → a271001673612d0ee9e5d9b336a6f3401fc77acf
-```sh
-npb -p gitMinimal -s x86_64-linux --base 9166c1c574e359658c018c4a8a852ded7e553a18 --head a271001673612d0ee9e5d9b336a6f3401fc77acf
-```
-Expand this for a legend of all symbols below.
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
+Good spot! I'm going to include that change with this PR, as I think it's a reasonable part of this PR and if we need to rebuild everything depending on gitMinimal anyway, we might as well bunch that up.
 
-### `x86_64-linux`
-
-✅ → ✅ · 21 packages
-- `gitMinimal.tests.buildbot-integration`
-- `gitMinimal.tests.cached-prefetch-avoids-fetch`
-- `gitMinimal.tests.collect-rev`
-- `gitMinimal.tests.describe-tag-from-rev`
-- `gitMinimal.tests.describe-tag`
-- `gitMinimal.tests.dumb-http-signed-tag`
-- `gitMinimal.tests.fetchTags`
-- `gitMinimal.tests.leave-git`
-- `gitMinimal.tests.prefetch-git-no-add-path`
-- `gitMinimal.tests.rootDir`
-- `gitMinimal.tests.simple-tag`
-- `gitMinimal.tests.simple`
-- `gitMinimal.tests.sparseCheckoutNonConeMode`
-- `gitMinimal.tests.sparseCheckout`
-- `gitMinimal.tests.submodule-deep`
-- `gitMinimal.tests.submodule-leave-git-deep`
-- `gitMinimal.tests.submodule-leave-git`
-- `gitMinimal.tests.submodule-revision-count`
-- `gitMinimal.tests.submodule-simple`
-- `gitMinimal.tests.withGitConfig`
-- `gitMinimal`
+**Edit**: wait, the build fails without gettext in build inputs, apparently because it can't find `tclsh`.  I'm not sure *why* including `gettext` in `nativeBuildInputs` means `tclsh` is available, but it clearly is...
