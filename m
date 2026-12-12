@@ -1,27 +1,17 @@
-From: "fk29g" <fk29g@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teamspeak6-client: 6.0.0-beta5.2 -> 6.0.0-beta5.3, fetch from Internet Archive
-Date: Sat, 12 Dec 2026 22:05:46 +0000
-Message-ID: <601375.c7660815793@nixpkgs.nixlore.dev>
-In-Reply-To: <601375@nixpkgs.nixlore.dev>
-References: <601375@nixpkgs.nixlore.dev>
+Subject: Re: cockpit: certificates inside /etc/cockpit/ws-certs.d are deleted by systemd-tmpfiles
+Date: Sat, 12 Dec 2026 22:06:10 +0000
+Message-ID: <601385.c7660821844@nixpkgs.nixlore.dev>
+In-Reply-To: <601385@nixpkgs.nixlore.dev>
+References: <601385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601375#issuecomment-7660815793
-X-GitHub-Login: fk29g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/601385#issuecomment-7660821844
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ```suggestion
->     url = "https://web.archive.org/web/20261212135413/https://files.teamspeak-services.com/pre_releases/client/${finalAttrs.version}/teamspeak-client.tar.xz";
-> ```
->
-> Nitpick, LGTM otherwise.
+I actually don't know. I probably didn't note that because the cockpit cert is self-signed anyway.
 
-I also thought about doing this but decided against it since (to me)
-this implies the archive url is dynamic, whereas it actually needs to be
-fully replaced each update.
-
-Yes, the version string is always going to be contained, but *this exact
-url* will never contain another version string. So hard coding feels
-more natural to me here.
+Can you add a test case in the NixOS and push the fix?
