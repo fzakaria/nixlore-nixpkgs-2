@@ -1,19 +1,19 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] android-file-transfer, netproc, pyzy, uchmviewer: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 19:50:43 +0000
-Message-ID: <601503@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] bupc, ovh-ttyrec, shab: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 19:53:45 +0000
+Message-ID: <601505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601505
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212195043.NFiSDusAX4WwanoAIZvquKORFAqz_rmfs_Uy3St7I6k@z>
+Message-ID: <20261212195345.WHgbW4Wc4EqTz08sKkCPNKEUO00c5L0XyzaFRQsBJkw@z>
 
-Adds glib and sqlite (pyzy) and gettext (uchmviewer) to nativeBuildInputs and substitutes the ncursesw6-config store path in the Makefile of netproc, because strictDeps puts only nativeBuildInputs on PATH during the build.  Moves readline of android-file-transfer from nativeBuildInputs to buildInputs, because under strictDeps the setup hooks add only host inputs (buildInputs) to the compiler and linker flags.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
+Adds bashNonInteractive to buildInputs of bupc and shab for the shebangs of installed scripts, because patchShebangs uses only host inputs for installed scripts.  Adds perl to nativeBuildInputs of bupc, which runs multiconf.pl in configure, because strictDeps puts only nativeBuildInputs on PATH during the build.  Moves zstd of ovh-ttyrec from nativeBuildInputs to buildInputs, because under strictDeps the setup hooks add only host inputs (buildInputs) to the compiler and linker flags.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
 
-Packages: android-file-transfer, netproc, pyzy, uchmviewer.
+Packages: bupc, ovh-ttyrec, shab.
 
 ## Things done
 
@@ -50,5 +50,5 @@ Packages: android-file-transfer, netproc, pyzy, uchmviewer.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601503
+GitHub: https://github.com/NixOS/nixpkgs/pull/601505
 base-commit: 7b78400c6db81c8e44cfb34c37d61bca9797406d
