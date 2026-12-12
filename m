@@ -1,27 +1,29 @@
-From: "RSWilli" <RSWilli@users.noreply.github.com>
+From: "IanHollow" <IanHollow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gnome File Sharing doesn't work
-Date: Sun, 24 May 2026 22:29:32 +0000
-Message-ID: <234003.c4530285582@nixpkgs.nixlore.dev>
-In-Reply-To: <234003@nixpkgs.nixlore.dev>
-References: <234003@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spotify: set meta.mainDarwinApp on Darwin
+Date: Sat, 12 Dec 2026 22:44:57 +0000
+Message-ID: <601566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/234003#issuecomment-4530285582
-X-GitHub-Login: RSWilli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601566
+X-GitHub-Login: IanHollow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212224457.pF3H4AaxIBQ1qdpYd8BjIf-mmH1CLJQoE1rrWw5MSpE@z>
 
-I just ran into this as well, and after some debugging I got it working. With the help of:
+## Evidence
 
-* https://discourse.gnome.org/t/help-what-is-the-port-range-that-gnome-user-share-uses/16793
-* https://gitlab.gnome.org/GNOME/gnome-user-share/-/work_items/25
-* https://gitlab.gnome.org/GNOME/gnome-user-share/-/work_items/28
+```text
+aarch64-darwin  lib.getDarwinApp  missing metadata → Applications/Spotify.app
+aarch64-darwin  drvPath / outPath  identical
+x86_64-linux     drvPath / outPath  identical
+```
 
-Reasons why this didn't work:
+| Field | Value |
+| --- | --- |
+| AI assistance | OpenAI Codex (gpt-6.2-sol), code and validation |
+| Human review | Reviewed by the contributor |
 
-1. The firewall blocks the port. Check if you have `networking.firewall.enable = true` (which is the default)
-2. gnome user share chooses a random free port. This means you either need to disable the firewall or permit a whole range of ports (not quite sure what the actual range is).
-3. The gnome UI didn't show me the port as part of the address, only the hostname. In my case it showed `dav://think` but I needed `dav://think:40561` on the other machine to access the files. I found this port using `ss` / `nmap`.
-
-CC @bobby285271 @dasj19 @hedning @jtojnar
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601566
+base-commit: 8a41a8d21c89ac74092b599b9dabed314015d58b
