@@ -1,112 +1,42 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nmrs-gui: init at 2.3.0
-Date: Sat, 12 Dec 2026 13:18:33 +0000
-Message-ID: <601343.patch.158bc6640f0e@nixpkgs.nixlore.dev>
-In-Reply-To: <601343@nixpkgs.nixlore.dev>
-References: <601343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ukmm: fix build with zstd 1.6
+Date: Sat, 12 Dec 2026 20:46:11 +0000
+Message-ID: <601529.c7659548311@nixpkgs.nixlore.dev>
+In-Reply-To: <601529@nixpkgs.nixlore.dev>
+References: <601529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601343/commits/158bc6640f0e1e2eecd47cf067d164da43bbdd67
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601529#issuecomment-7659548311
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Description: Wayland friendly Rust frontend for NetworkManager
-Link: https://github.com/freedesktop-rs/nmrs-gui
+## :white_check_mark: `nixpkgs-review` result
 
-CC https://github.com/NixOS/nixpkgs/pull/467311 the previous attempt
-It's based on GPUI now, previously it used to be made in GTK
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
 
-Assisted-By: OpenCode (SubQ Savant 1.4)
+Command: `nixpkgs-review pr 601529`
+Commit: [`d7e3dd020c2f7728fe5581d5a698e2e404d0c4f8`](https://github.com/NixOS/nixpkgs/commit/d7e3dd020c2f7728fe5581d5a698e2e404d0c4f8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d7e3dd020c2f7728fe5581d5a698e2e404d0c4f8..pull/601529/head))
+Merge: [`52cee73c871648e94565872a7ccb0c6abec41578`](https://github.com/NixOS/nixpkgs/commit/52cee73c871648e94565872a7ccb0c6abec41578)
+
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/49022643652/attempts/1
+
 ---
- pkgs/by-name/nm/nmrs-gui/package.nix | 80 ++++++++++++++++++++++++++++
- 1 file changed, 80 insertions(+)
- create mode 100644 pkgs/by-name/nm/nmrs-gui/package.nix
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-diff --git a/pkgs/by-name/nm/nmrs-gui/package.nix b/pkgs/by-name/nm/nmrs-gui/package.nix
-new file mode 100644
-index 000000000000..600704236e1e
---- /dev/null
-+++ b/pkgs/by-name/nm/nmrs-gui/package.nix
-@@ -0,0 +1,80 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  versionCheckHook,
-+  nix-update-script,
-+  fontconfig,
-+  freetype,
-+  libxkbcommon,
-+  libx11,
-+  libxcb,
-+  wayland,
-+  vulkan-loader,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "nmrs-gui";
-+  version = "2.3.0";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "freedesktop-rs";
-+    repo = "nmrs-gui";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-8zk6Okdhj5q5B6OB7Q1qH835f/BVsJCuIOz8Rx59nh8=";
-+  };
-+
-+  cargoHash = "sha256-8YdnwWUWxKY8rT3Pje12AsXjDGKSPNTYTKbZPjMugLw=";
-+
-+  postPatch = ''
-+    rm rust-toolchain.toml
-+  '';
-+
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [
-+    fontconfig
-+    freetype
-+    libxkbcommon
-+    libx11
-+    libxcb
-+    wayland
-+    vulkan-loader
-+  ];
-+
-+  postInstall = ''
-+    install -Dm644 nmrs.desktop -t $out/share/applications
-+    install -Dm644 assets/nmrs.svg -t $out/share/icons/hicolor/scalable/apps
-+    install -Dm644 nmrs-tray.service -t $out/lib/systemd/user
-+    substituteInPlace $out/lib/systemd/user/nmrs-tray.service \
-+      --replace-fail /usr/bin/nmrs-gui $out/bin/nmrs-gui
-+  '';
-+
-+  # These are dlopen()ed at runtime
-+  postFixup = ''
-+    patchelf $out/bin/nmrs-gui \
-+      --add-rpath ${lib.makeLibraryPath finalAttrs.buildInputs} \
-+      --add-needed libvulkan.so.1 \
-+      --add-needed libwayland-client.so.0 \
-+      --add-needed libwayland-egl.so.1
-+  '';
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "--version";
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Wayland friendly Rust frontend for NetworkManager";
-+    homepage = "https://github.com/freedesktop-rs/nmrs-gui";
-+    changelog = "https://github.com/freedesktop-rs/nmrs-gui/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ johnrtitor ];
-+    mainProgram = "nmrs-gui";
-+  };
-+})
+- ukmm
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
