@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] cc-wrapper: fix conditional involving warning suppression (#598456)
-Date: Sat, 12 Dec 2026 15:19:51 +0000
-Message-ID: <601400.patch.a5b9888f8eb1@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] Merge staging-next into staging
+Date: Sat, 12 Dec 2026 15:19:52 +0000
+Message-ID: <601400.patch.c6d44a498d41@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/a5b9888f8eb12308012ae0e8bc29f2701225b42a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/c6d44a498d417485eb55a995654bf441b95cfc1e
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151951.27f-xnx4mc30CQJ9kBZnPPThbIFvbLhnY9A7UXZ4q8o@z>
+Message-ID: <20261212151952.FR2ZJiZg8GpU9YPKVfclAVqtqOZknwN70HujhIU_3AE@z>
 
-[nixlore: commit a5b9888f8eb12308012ae0e8bc29f2701225b42a is a merge and has no patch of its own.]
+[nixlore: commit c6d44a498d417485eb55a995654bf441b95cfc1e is a merge and has no patch of its own.]
