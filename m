@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] Merge staging-next into staging
-Date: Sat, 12 Dec 2026 15:20:14 +0000
-Message-ID: <601400.patch.c06bf88ca893@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] nghttp2: 1.70.0 -> 1.71.0 (#582298)
+Date: Sat, 12 Dec 2026 15:20:15 +0000
+Message-ID: <601400.patch.ee30d62a48f1@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/c06bf88ca89361d449c8a4848e09541d19fd0b52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/ee30d62a48f1eafe2f37e59ae59348d86e1f7c5b
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212152014.zpMRkR9zq5yCKrFawSpVPPT1JPS2dsIyfiNtNh4zrCE@z>
+Message-ID: <20261212152015.bkXCs5Tzbou_aH5weyPJrjmcskq2F1b3ZIOMPw5uYLk@z>
 
-[nixlore: commit c06bf88ca89361d449c8a4848e09541d19fd0b52 is a merge and has no patch of its own.]
+[nixlore: commit ee30d62a48f1eafe2f37e59ae59348d86e1f7c5b is a merge and has no patch of its own.]
