@@ -1,49 +1,57 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.syrupy: drop superfluous patch
-Date: Sat, 12 Dec 2026 19:33:29 +0000
-Message-ID: <601491@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.syrupy: drop superfluous patch
+Date: Sat, 12 Dec 2026 19:33:30 +0000
+Message-ID: <601491.patch.d7cba9bf74bf@nixpkgs.nixlore.dev>
+In-Reply-To: <601491@nixpkgs.nixlore.dev>
+References: <601491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601491/commits/d7cba9bf74bf43b008b7e8ddad5450714d81a2c9
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601491
-base-commit: 75ea9f9fcedd4dfc03dfb1a23ef0113d7e013999
+ .../python-modules/syrupy/default.nix            |  4 ----
+ .../syrupy/pytest-9.2-compat.patch               | 16 ----------------
+ 2 files changed, 20 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/syrupy/pytest-9.2-compat.patch
+
+diff --git a/pkgs/development/python-modules/syrupy/default.nix b/pkgs/development/python-modules/syrupy/default.nix
+index 4413dc04e961..5238973d9854 100644
+--- a/pkgs/development/python-modules/syrupy/default.nix
++++ b/pkgs/development/python-modules/syrupy/default.nix
+@@ -22,10 +22,6 @@ buildPythonPackage (finalAttrs: {
+     hash = "sha256-JGMT3YZATFmO+QUg+ZHmRfYAPmTc00ptSLtIWGMA+xU=";
+   };
+ 
+-  patches = [
+-    ./pytest-9.2-compat.patch
+-  ];
+-
+   build-system = [ hatchling ];
+ 
+   buildInputs = [ pytest ];
+diff --git a/pkgs/development/python-modules/syrupy/pytest-9.2-compat.patch b/pkgs/development/python-modules/syrupy/pytest-9.2-compat.patch
+deleted file mode 100644
+index 01feac34846b..000000000000
+--- a/pkgs/development/python-modules/syrupy/pytest-9.2-compat.patch
++++ /dev/null
+@@ -1,16 +0,0 @@
+-diff --git a/tests/integration/test_pytest_extension.py b/tests/integration/test_pytest_extension.py
+-index e2469ac..d211169 100644
+---- a/tests/integration/test_pytest_extension.py
+-+++ b/tests/integration/test_pytest_extension.py
+-@@ -5,7 +5,10 @@ def test_ignores_non_function_nodes(testdir, plugin_args):
+-         class CustomItem(pytest.Item):
+-             def __init__(self, name, **kwargs):
+-                 super().__init__(name, **kwargs)
+--                self._nodeid += "::CUSTOM"
+-+
+-+            @property
+-+            def nodeid(self):
+-+                return super().nodeid + "::CUSTOM"
+- 
+-             def runtest(self):
+-                 pass
