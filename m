@@ -1,15 +1,24 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] halloy: 2026.10 -> 2026.10.1
-Date: Sat, 12 Dec 2026 20:15:32 +0000
-Message-ID: <599786.merged.1797106532@nixpkgs.nixlore.dev>
-In-Reply-To: <599786@nixpkgs.nixlore.dev>
-References: <599786@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] halloy: 2026.10 -> 2026.10.1
+Date: Sat, 12 Dec 2026 20:15:56 +0000
+Message-ID: <601521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599786
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601521
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4e1d5fc2bd7cb0ef1ea715068b2aa8263cdf3423.
+Bot-based backport to `release-26.11`, triggered by a label in #599786.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601521
+base-commit: b945080f7672fbd25570d3ea5d1386a8b112352e
