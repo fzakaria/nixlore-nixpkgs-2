@@ -1,16 +1,26 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] clboss, eclair, elfio, gcc-arm-embedded-{13,14,15}: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 12:24:19 +0000
-Message-ID: <601276.c7651518933@nixpkgs.nixlore.dev>
-In-Reply-To: <601276@nixpkgs.nixlore.dev>
-References: <601276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gnu-cim, pokemonsay, pulsar, rmate-sh, silice: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 15:06:08 +0000
+Message-ID: <601267.rc4899048462@nixpkgs.nixlore.dev>
+In-Reply-To: <601267.patch.c517fd7b60fc@nixpkgs.nixlore.dev>
+References: <601267@nixpkgs.nixlore.dev> <601267.patch.c517fd7b60fc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601276#issuecomment-7651518933
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601267#discussion_r4899048462
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212122419.uSKCcujYBdsNWT9uOxmEbTCAhxO_lGCFLRLNxOcBHxI@z>
+Message-ID: <20261212150608.7oG3XfDlLxUMoy-B-H6IEub_zu0gIqxcX5Q2XM9lLiw@z>
 
-What about gcc-arm-embedded-15 ?
+> diff --git a/pkgs/by-name/si/silice/package.nix b/pkgs/by-name/si/silice/package.nix
+> @@ -37,7 +41,9 @@ stdenv.mkDerivation (finalAttrs: {
+>    ];
+>    buildInputs = [
+>      libuuid
+> -  ];
+> +  ]
+> +  # Shebangs of the board scripts under frameworks
+> +  ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive;
+
+why the availableOn logic here?
