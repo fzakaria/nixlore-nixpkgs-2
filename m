@@ -1,19 +1,19 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] cups-brother-mfcl2800dw, dwarfs, proton-pass: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 22:42:29 +0000
-Message-ID: <601565@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] audio-mirroring, cfs-zen-tweaks, wg-friendly-peer-names: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 22:45:32 +0000
+Message-ID: <601569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601569
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212224229.VWUnKW-I4L689StswK9bo7pbMjz0ALnz4OdZzYnmIIQ@z>
+Message-ID: <20261212224532.YeuYOGzxn2UcOR19cpg6wS-oMufXYChlK4eJe46tiE8@z>
 
-Adds bashNonInteractive to buildInputs of cups-brother-mfcl2800dw and the Darwin build of proton-pass for the shebangs of installed scripts, because patchShebangs uses only host inputs for installed scripts.  In dwarfs it moves range-v3 from nativeBuildInputs to buildInputs, because under strictDeps the setup hooks add only host inputs (buildInputs) to the compiler flags, and changes nativeCheckInputs to checkInputs, because checkInputs are host inputs for the check phase (libraries the tests link).  The Linux build of proton-pass only gains the two attributes.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
+Adds bashNonInteractive to buildInputs of cfs-zen-tweaks and wg-friendly-peer-names for the shebangs of installed scripts, because patchShebangs uses only host inputs for installed scripts.  Moves desktop-file-utils of audio-mirroring from buildInputs to nativeBuildInputs, because strictDeps puts only nativeBuildInputs on PATH during the build.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
 
-Packages: cups-brother-mfcl2800dw, dwarfs, proton-pass.
+Packages: audio-mirroring, cfs-zen-tweaks, wg-friendly-peer-names.
 
 ## Things done
 
@@ -50,5 +50,5 @@ Packages: cups-brother-mfcl2800dw, dwarfs, proton-pass.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601565
+GitHub: https://github.com/NixOS/nixpkgs/pull/601569
 base-commit: beff6a6e342a1fede644de95ba2c2bd4aed5d3ab
