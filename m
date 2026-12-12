@@ -1,42 +1,40 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] deadpixi-sam-unstable: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 19:44:42 +0000
-Message-ID: <601499.patch.e7879d85b053@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] lenmus: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 19:44:43 +0000
+Message-ID: <601499.patch.7c025f2664dc@nixpkgs.nixlore.dev>
 In-Reply-To: <601499@nixpkgs.nixlore.dev>
 References: <601499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601499/commits/e7879d85b0533cd8dd2ccb55b1bec1255412b7db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601499/commits/7c025f2664dc0ff7c61c458b1c701109266a0a7c
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/de/deadpixi-sam-unstable/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/le/lenmus/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/by-name/de/deadpixi-sam-unstable/package.nix b/pkgs/by-name/de/deadpixi-sam-unstable/package.nix
-index d38784d1e8fd..db22fe6ccbbd 100644
---- a/pkgs/by-name/de/deadpixi-sam-unstable/package.nix
-+++ b/pkgs/by-name/de/deadpixi-sam-unstable/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  bashNonInteractive,
-   freetype,
-   libx11,
-   libxi,
-@@ -29,7 +30,11 @@ stdenv.mkDerivation {
+diff --git a/pkgs/by-name/le/lenmus/package.nix b/pkgs/by-name/le/lenmus/package.nix
+index 745f08915694..ea67b75fc5d6 100644
+--- a/pkgs/by-name/le/lenmus/package.nix
++++ b/pkgs/by-name/le/lenmus/package.nix
+@@ -42,6 +42,9 @@ stdenv.mkDerivation (finalAttrs: {
+     sed -i 's/fixup_bundle.*")/")/g' CMakeLists.txt
+   '';
  
-   env.CFLAGS = "-D_DARWIN_C_SOURCE";
-   makeFlags = [ "DESTDIR=$(out)" ];
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
-   buildInputs = [
-+    bashNonInteractive # Shebang of ssam
-     libx11
-     libxi
-     libxt
+   nativeBuildInputs = [
+     cmake
+     pkg-config
+@@ -74,6 +77,7 @@ stdenv.mkDerivation (finalAttrs: {
+     "-DCMAKE_INSTALL_PREFIX=${placeholder "out"}"
+     "-DLENMUS_INSTALL_SOUNDFONT=ON"
+     "-DMAN_INSTALL_DIR=${placeholder "out"}/share/man"
++    "-DwxWidgets_CONFIG_EXECUTABLE=${lib.getExe' (lib.getDev wxwidgets_3_2) "wx-config"}"
+   ];
+ 
+   postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
