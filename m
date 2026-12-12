@@ -1,15 +1,17 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-copilot-cli: 1.0.118 -> 1.0.125
-Date: Sat, 12 Dec 2026 19:09:50 +0000
-Message-ID: <601432.merged.1797102590@nixpkgs.nixlore.dev>
-In-Reply-To: <601432@nixpkgs.nixlore.dev>
-References: <601432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tauon: 1.14.0 -> 1.15.1, python3Packages.janome: init at 0.5.2
+Date: Sat, 12 Dec 2026 19:09:52 +0000
+Message-ID: <600440.c7658057268@nixpkgs.nixlore.dev>
+In-Reply-To: <600440@nixpkgs.nixlore.dev>
+References: <600440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601432
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600440#issuecomment-7658057268
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec5374bb3e6bf2e6ce7847777be5515c50f0a97a.
+> It should be able to do conversions down through kanji, hiragana, and katakana, as well as to romaji, afaict.
+
+yeah I checked all the options (furigana i.e. kana on top of kanji), everything to hiragana, and everything to romaji
