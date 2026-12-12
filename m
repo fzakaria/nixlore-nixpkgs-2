@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] expr: 1.18.1 -> 1.18.2
-Date: Sat, 12 Dec 2026 22:22:02 +0000
-Message-ID: <601467.merged.1797114122@nixpkgs.nixlore.dev>
-In-Reply-To: <601467@nixpkgs.nixlore.dev>
-References: <601467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] python3Packages.spsdk-pyocd: fix runtime dependency check
+Date: Sat, 12 Dec 2026 22:22:11 +0000
+Message-ID: <601364.r6315901865@nixpkgs.nixlore.dev>
+In-Reply-To: <601364@nixpkgs.nixlore.dev>
+References: <601364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601467
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601364#pullrequestreview-6315901865
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bed71967637e1e9cc156c09faeda3695391701f4.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
