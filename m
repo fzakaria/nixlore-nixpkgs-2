@@ -1,42 +1,16 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] nixos-test-driver: fix version in pyproject.toml
-Date: Sat, 12 Dec 2026 15:19:38 +0000
-Message-ID: <601400.patch.e85d0cda61bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] qpdf: enable strictDeps, structuredAttrs, modernize (#599201)
+Date: Sat, 12 Dec 2026 15:19:39 +0000
+Message-ID: <601400.patch.5337f9718044@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/e85d0cda61bd1bbf58518a39ae19259fa2bf974d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/5337f971804437ab6dce4850a3b6befea7c8d681
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151938.IX1vLbsZoIX9STjWgE3JEZm_xZgPuHPFWa6-otR_aFU@z>
+Message-ID: <20261212151939.jFVczLwCQZMzuvelWMSui1jLxbAGDBQeleGsNo2Z8xc@z>
 
----
- nixos/lib/test-driver/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/nixos/lib/test-driver/default.nix b/nixos/lib/test-driver/default.nix
-index 19f988ba87b4..ab4c5dba0294 100644
---- a/nixos/lib/test-driver/default.nix
-+++ b/nixos/lib/test-driver/default.nix
-@@ -10,6 +10,7 @@
-   junit-xml,
-   ptpython,
-   pydantic,
-+  pyprojectVersionPatchHook,
-   pytest,
-   python,
-   ovmfvartool,
-@@ -39,6 +40,10 @@ buildPythonApplication {
- 
-   src = ./src;
- 
-+  nativeBuildInputs = [
-+    pyprojectVersionPatchHook
-+  ];
-+
-   build-system = [
-     setuptools
-   ];
+[nixlore: commit 5337f971804437ab6dce4850a3b6befea7c8d681 is a merge and has no patch of its own.]
