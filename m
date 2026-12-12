@@ -1,27 +1,18 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alfred-launcher: init at 5.1.4_2195
-Date: Sat, 13 Sep 2025 18:22:36 +0000
-Message-ID: <242079.rc2346884779@nixpkgs.nixlore.dev>
-In-Reply-To: <242079.patch.baba2931e6b9@nixpkgs.nixlore.dev>
-References: <242079@nixpkgs.nixlore.dev> <242079.patch.baba2931e6b9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adminer: 6.3.1 -> 6.3.2
+Date: Sat, 12 Dec 2026 22:47:53 +0000
+Message-ID: <600033.c7661420021@nixpkgs.nixlore.dev>
+In-Reply-To: <600033@nixpkgs.nixlore.dev>
+References: <600033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242079#discussion_r2346884779
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600033#issuecomment-7661420021
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212224753.-vmVfugoTJDsVE9wZwdofsok1EeX9AxnoD57I9SlA9M@z>
 
-> diff --git a/pkgs/by-name/al/alfred-launcher/package.nix b/pkgs/by-name/al/alfred-launcher/package.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +, stdenvNoCC
-> +, fetchurl
-> +, undmg
-> +}:
-> +
-> +stdenvNoCC.mkDerivation (finalAttrs: {
-> +  pname = "alfred-launcher";
-> +  version = "5.1.4_2195";
+our backports are cherry-picks, so you can't just backport a new version bump. you need to backport all intermediate bumps too, unless you explicitly go out of your way to skip intermediate versions. so no harm in backporting this update as well, but you'd have to also backport the previous updates.
 
-https://cachefly.alfredapp.com/Alfred_5.6.2_2296.dmg
+i don't see any issues with this PR, you'll just need someone to review it. preferably one of the maintainers who are familiar with this package.
