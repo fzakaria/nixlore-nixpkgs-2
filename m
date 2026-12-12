@@ -1,19 +1,19 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] dar, mydumper, nifi: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 20:18:11 +0000
-Message-ID: <601522@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] byzanz, epic5, libbde: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 20:21:14 +0000
+Message-ID: <601524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601524
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212201811.WK3Q8Xm8Q6sjYNLuTrx3vp6oUVElo07HUQVRWC-splM@z>
+Message-ID: <20261212202114.gVA4KF8ds-vSGrlU_X0rkwFyS7r15ka7_MqhwLveM30@z>
 
-Adds bashNonInteractive to buildInputs of nifi for the shebang of nifi-env.sh, because patchShebangs uses only host inputs for installed scripts.  Passes the gpgme prefix to dar and the mariadb_config store path to mydumper as flags, because strictDeps puts only nativeBuildInputs on PATH during the build.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
+Moves glib, which provides glib-gettextize, and wrapGAppsHook3 of byzanz from buildInputs to nativeBuildInputs, adds python3 to nativeBuildInputs of libbde and passes the ruby store path to epic5 as a configure flag, because strictDeps puts only nativeBuildInputs on PATH during the build.  The diff changes nothing else.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
 
-Packages: dar, mydumper, nifi.
+Packages: byzanz, epic5, libbde.
 
 ## Things done
 
@@ -50,5 +50,5 @@ Packages: dar, mydumper, nifi.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601522
+GitHub: https://github.com/NixOS/nixpkgs/pull/601524
 base-commit: 4e1d5fc2bd7cb0ef1ea715068b2aa8263cdf3423
