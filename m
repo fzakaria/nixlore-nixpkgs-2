@@ -1,35 +1,47 @@
-From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3.pkgs.openexr: fix build
-Date: Sat, 12 Dec 2026 17:18:45 +0000
-Message-ID: <601430.patch.74c8ee7f509e@nixpkgs.nixlore.dev>
-In-Reply-To: <601430@nixpkgs.nixlore.dev>
-References: <601430@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bacon: 3.26.0 -> 3.27.0
+Date: Sat, 12 Dec 2026 18:03:20 +0000
+Message-ID: <601447.patch.29ba96d5178f@nixpkgs.nixlore.dev>
+In-Reply-To: <601447@nixpkgs.nixlore.dev>
+References: <601447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601430/commits/74c8ee7f509ea5ce4e6e4a1ef08d67a689bae0f1
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601447/commits/29ba96d5178f51001b65385c078d2f1d514b01ae
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212171845.vVegse8mGZ9E3CrpepxovjRiXJUeYtmXddMhHOOAg4Y@z>
+Message-ID: <20261212180320.3NTDYZvdScthrvyoBLERiZP79G24QnHrJRtpBrbDUP0@z>
 
+Diff: https://github.com/Canop/bacon/compare/v3.26.0...v3.27.0
+
+Changelog: https://github.com/Canop/bacon/blob/v3.27.0/CHANGELOG.md
 ---
- pkgs/development/python-modules/openexr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ba/bacon/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/openexr/default.nix b/pkgs/development/python-modules/openexr/default.nix
-index 623d77a336716..b38254915b711 100644
---- a/pkgs/development/python-modules/openexr/default.nix
-+++ b/pkgs/development/python-modules/openexr/default.nix
-@@ -16,9 +16,9 @@ buildPythonPackage {
-   inherit (pkgs.openexr) version src;
-   pyproject = true;
+diff --git a/pkgs/by-name/ba/bacon/package.nix b/pkgs/by-name/ba/bacon/package.nix
+index 208d89f456f37..3b3bfb72e674d 100644
+--- a/pkgs/by-name/ba/bacon/package.nix
++++ b/pkgs/by-name/ba/bacon/package.nix
+@@ -27,17 +27,17 @@ in
  
-+  # for some reason pythonRelaxDeps has no effect
-   postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace-fail "==" ">="
-+    sed -i 's/==[^"]*"/"/g' pyproject.toml
-   '';
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "bacon";
+-  version = "3.26.0";
++  version = "3.27.0";
+   __structuredAttrs = true;
  
-   cmakeFlags = [
+   src = fetchFromGitHub {
+     owner = "Canop";
+     repo = "bacon";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-PFPHGY8akIZntz/LHUyQph6c+YD4OlppAPd3ols8Htg=";
++    hash = "sha256-G7eqk/KLM9qNnd6EeETovcpFxlHoDJrkdl8uAZpEVFY=";
+   };
+ 
+-  cargoHash = "sha256-Sl7122Z8irYPVTGUlkwTyrt/f3ZCPlLJG6GP+C7ENGM=";
++  cargoHash = "sha256-LdGgAoz7HpO901NYqgHUxH1nwmFe1H8Dyo3a9M+kIQk=";
+ 
+   buildFeatures = lib.optionals withSound [
+     "sound"
