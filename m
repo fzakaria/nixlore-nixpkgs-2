@@ -1,17 +1,17 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] agi, focuswriter, netbeans, scala_2_{12,13}: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 11:22:43 +0000
-Message-ID: <601260@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] cgterm, discord-sh, tinystatus, ucblogo: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 11:25:45 +0000
+Message-ID: <601264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601264
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212112243.XfVsYLvmbQVpNt3LwPNbnXh89gmlhCcHyChRkLEfu5M@z>
+Message-ID: <20261212112545.GBx1xaDaD_7pcJbv70uU9YRoxiDqRcLb8zq1BREbkjU@z>
 
-Adds bashNonInteractive to buildInputs of the scala 2.x expression (scala_2_12 and scala_2_13) for the shebangs of the scripts in bin, because patchShebangs uses only host inputs for installed scripts.  Moves perl of netbeans from buildInputs to nativeBuildInputs, because strictDeps puts only nativeBuildInputs on PATH during the build; agi and focuswriter only gain the two attributes.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
+Adds bashNonInteractive to buildInputs of discord-sh and tinystatus for the shebangs of installed scripts, because patchShebangs uses only host inputs for installed scripts.  Substitutes the sdl-config store path in the Makefile of cgterm and, for ucblogo, adds wxwidgets_3_2 to nativeBuildInputs and passes the wx-config store path as a configure flag, because strictDeps puts only nativeBuildInputs on PATH during the build.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
 
 ## Things done
 
@@ -48,5 +48,5 @@ Adds bashNonInteractive to buildInputs of the scala 2.x expression (scala_2_12 a
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601260
-base-commit: 11b55e4cd0254555ff8a218eafca65210432d8ad
+GitHub: https://github.com/NixOS/nixpkgs/pull/601264
+base-commit: 063dab6c0ff177883ce59c34d0c82db7e50ee34f
