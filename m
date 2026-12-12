@@ -1,15 +1,16 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] the-powder-toy: drop unused lua input
-Date: Sun, 13 Dec 2026 22:24:36 +0000
-Message-ID: <602032.c7681610586@nixpkgs.nixlore.dev>
-In-Reply-To: <602032@nixpkgs.nixlore.dev>
-References: <602032@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] Merge staging-next into staging
+Date: Sat, 12 Dec 2026 15:19:13 +0000
+Message-ID: <601400.patch.384c6418fac6@nixpkgs.nixlore.dev>
+In-Reply-To: <601400@nixpkgs.nixlore.dev>
+References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602032#issuecomment-7681610586
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/384c6418fac641d1783fa9c78ec4ad976eb7afe8
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212151913.ugW01KQKzpj8a2Hijn4UKpA8Qhx9Ou1xrtTMLmeckhs@z>
 
-Thanks!
+[nixlore: commit 384c6418fac641d1783fa9c78ec4ad976eb7afe8 is a merge and has no patch of its own.]
