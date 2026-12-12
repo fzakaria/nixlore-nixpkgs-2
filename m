@@ -1,49 +1,47 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] gummi: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 22:33:25 +0000
-Message-ID: <601560.patch.9166e77001c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] kubernetes-helmPlugins.helm-git: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 22:33:26 +0000
+Message-ID: <601560.patch.8eb631aa879e@nixpkgs.nixlore.dev>
 In-Reply-To: <601560@nixpkgs.nixlore.dev>
 References: <601560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601560/commits/9166e77001c0d9b3374524b85a80f1caad91e0c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601560/commits/8eb631aa879e14a5c0943eda2165789637cf3128
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212223325.F5PhLfeKdBWkhgunGLtchAMvmLLGtx3MhMYar2pJqnA@z>
+Message-ID: <20261212223326.d3fqtKaRUoKz64MKi-MncIgTTPIVMn75Gj7dAf1evE4@z>
 
 ---
- pkgs/by-name/gu/gummi/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ .../networking/cluster/helm/plugins/helm-git.nix          | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/by-name/gu/gummi/package.nix b/pkgs/by-name/gu/gummi/package.nix
-index 700fc22ee346..d4df884c4abb 100644
---- a/pkgs/by-name/gu/gummi/package.nix
-+++ b/pkgs/by-name/gu/gummi/package.nix
-@@ -13,6 +13,7 @@
-   intltool,
-   autoreconfHook,
-   wrapGAppsHook3,
+diff --git a/pkgs/applications/networking/cluster/helm/plugins/helm-git.nix b/pkgs/applications/networking/cluster/helm/plugins/helm-git.nix
+index ad019170b4d2..a82ea77bbe01 100644
+--- a/pkgs/applications/networking/cluster/helm/plugins/helm-git.nix
++++ b/pkgs/applications/networking/cluster/helm/plugins/helm-git.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   stdenv,
 +  bashNonInteractive,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -36,6 +37,9 @@ stdenv.mkDerivation (finalAttrs: {
-     })
-   ];
+   fetchFromGitHub,
+   coreutils,
+   findutils,
+@@ -21,8 +22,15 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-JSy6bI6XHW4JkXwffbfSFJj46BUqJvRG83sfOi8AcHM=";
+   };
  
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
-   nativeBuildInputs = [
-     pkg-config
-     intltool
-@@ -43,6 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
-     wrapGAppsHook3
-   ];
-   buildInputs = [
-+    bashNonInteractive # Shebang of latex_dvi.sh
-     glib
-     gtksourceview3
-     gtk3
+   nativeBuildInputs = [ makeWrapper ];
+ 
++  buildInputs = [
++    bashNonInteractive # Shebangs of helm-git and helm-git-plugin.sh
++  ];
++
+   # NOTE: helm-git is comprised of shell scripts.
+   dontBuild = true;
+ 
