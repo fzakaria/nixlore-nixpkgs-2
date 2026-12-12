@@ -1,25 +1,15 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] gnu-cim, pokemonsay, pulsar, rmate-sh, silice: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 19:39:48 +0000
-Message-ID: <601267.rc4900237024@nixpkgs.nixlore.dev>
-In-Reply-To: <601267.rc4899048462@nixpkgs.nixlore.dev>
-References: <601267@nixpkgs.nixlore.dev> <601267.rc4899048462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: remove unused patches and other files
+Date: Sat, 12 Dec 2026 19:40:07 +0000
+Message-ID: <600599.merged.1797104407@nixpkgs.nixlore.dev>
+In-Reply-To: <600599@nixpkgs.nixlore.dev>
+References: <600599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601267#discussion_r4900237024
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600599
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/si/silice/package.nix b/pkgs/by-name/si/silice/package.nix
-> @@ -37,7 +41,9 @@ stdenv.mkDerivation (finalAttrs: {
->    ];
->    buildInputs = [
->      libuuid
-> -  ];
-> +  ]
-> +  # Shebangs of the board scripts under frameworks
-> +  ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive;
-
-No good reason.  silice sets no meta.platforms, so I copied the guard intltool and tzdata use, but it changes nothing on any platform silice builds on.
+Merged into master as 560a17fc53506853ba4e2992245576e77e4cb0d8.
