@@ -1,38 +1,53 @@
-From: "Evan Porter" <evanwporter@gmail.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] python3Packages.grpcio-testing: 1.85.1 -> 1.86.0
-Date: Sat, 12 Dec 2026 15:20:52 +0000
-Message-ID: <601400.patch.82e949a33426@nixpkgs.nixlore.dev>
-In-Reply-To: <601400@nixpkgs.nixlore.dev>
-References: <601400@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libsForQt5.qtbase: add fedora patch for openssl 4
+Date: Sat, 12 Dec 2026 19:56:12 +0000
+Message-ID: <601506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/82e949a334266c7f91357275fdd536dbb7ebb881
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601506
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/grpcio-testing/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+openssl 4 makes many types opaque and makes lots of return types constant, which needs adjustment in qt 5. fedora already did the work with some very straightforward patches, so borrow their work.
 
-diff --git a/pkgs/development/python-modules/grpcio-testing/default.nix b/pkgs/development/python-modules/grpcio-testing/default.nix
-index e967466f97ef..b102fa2a52a2 100644
---- a/pkgs/development/python-modules/grpcio-testing/default.nix
-+++ b/pkgs/development/python-modules/grpcio-testing/default.nix
-@@ -12,13 +12,13 @@
- # nixpkgs-update: no auto update
- buildPythonPackage rec {
-   pname = "grpcio-testing";
--  version = "1.85.1";
-+  version = "1.86.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "grpcio_testing";
-     inherit version;
--    hash = "sha256-ebWi9Udie3FOZHcI4h7NF0h0AEnGGi7OyPceVKDftWY=";
-+    hash = "sha256-VGHMB1oTYEO0v02m/3U6y0MJ5NCOsxluVj9HdPXjUHQ=";
-   };
- 
-   postPatch = ''
+split out from #600497 because i would prefer that one be smaller and this is simple.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601506
+base-commit: 0a4e76c424ba7efa35722139f2e9d4c72795a2d2
