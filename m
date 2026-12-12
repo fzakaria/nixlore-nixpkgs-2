@@ -1,46 +1,43 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] jstest-gtk: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 23:00:45 +0000
-Message-ID: <601578.patch.17932df27a87@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] s-tar: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 23:00:46 +0000
+Message-ID: <601578.patch.1ff22f4143e1@nixpkgs.nixlore.dev>
 In-Reply-To: <601578@nixpkgs.nixlore.dev>
 References: <601578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601578/commits/17932df27a87375dc21629b1d9a0a54f85a7c7aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601578/commits/1ff22f4143e1f0e3738d126b3c3b96f6fb6668f9
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/js/jstest-gtk/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/s-/s-tar/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/by-name/js/jstest-gtk/package.nix b/pkgs/by-name/js/jstest-gtk/package.nix
-index b5ceca969b97..3e5f4dd13bd5 100644
---- a/pkgs/by-name/js/jstest-gtk/package.nix
-+++ b/pkgs/by-name/js/jstest-gtk/package.nix
+diff --git a/pkgs/by-name/s-/s-tar/package.nix b/pkgs/by-name/s-/s-tar/package.nix
+index e48fb7b1cdeb..ba4cc677e693 100644
+--- a/pkgs/by-name/s-/s-tar/package.nix
++++ b/pkgs/by-name/s-/s-tar/package.nix
 @@ -2,6 +2,7 @@
-   stdenv,
    lib,
-   fetchFromGitHub,
+   stdenv,
+   fetchurl,
 +  bashNonInteractive,
-   cmake,
-   pkg-config,
-   gtkmm3,
-@@ -20,11 +21,15 @@ stdenv.mkDerivation {
-     sha256 = "sha256-ypGMxN0k+Y72Hjk5OKJMdc4mci38xg3DJYkboOpa/fs=";
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -12,6 +13,12 @@ stdenv.mkDerivation (finalAttrs: {
+     sha256 = "0xpp8gf0ghwdgncdwx17fpadxislwrj48gcm42851hz6p8p6c60v";
    };
  
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
-   nativeBuildInputs = [
-     cmake
-     pkg-config
-   ];
-   buildInputs = [
-+    bashNonInteractive # Shebang of the jstest-gtk launcher script
-     gtkmm3
-     libsigcxx_2_0
-     libx11
++  # Shebangs of share/doc/star/testscripts/mk and mk2
++  buildInputs = [ bashNonInteractive ];
++
+   preConfigure = "rm configure";
+   preBuild = "sed 's_/bin/__g' -i RULES/*";
+   makeFlags = [ "GMAKE_NOWARN=true" ];
