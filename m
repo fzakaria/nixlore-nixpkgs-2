@@ -1,19 +1,19 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] besu, cgminer, gummi and 4 more: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 22:33:22 +0000
-Message-ID: <601560@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] eaglemode, ejabberd, iio-oscilloscope, pipeline: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 22:36:24 +0000
+Message-ID: <601561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601561
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212223322.W0_kUKvi1KD583vRJLKZ3xikpkT8qbrEWvartXI1990@z>
+Message-ID: <20261212223624.ZFZECdVbrvX_K36xsSWJuqS7V2Tda9DCk2RkttXTYhU@z>
 
-Adds bashNonInteractive to buildInputs for the shebangs of installed scripts (besu, gummi, helm-git), because patchShebangs uses only host inputs for installed scripts; besu builds its LD_LIBRARY_PATH from jemalloc directly instead of from buildInputs, so the wrapper stays as before.  Moves libtool (cgminer) to nativeBuildInputs, adds gettext and libxslt to libisds with store paths of gpgme, libcurl, libgcrypt and xml2-config as configure flags, because strictDeps puts only nativeBuildInputs on PATH during the build.  Adds qtbase and qtsvg to buildInputs of web-eid-app, because wrapQtAppsHook takes Qt plugins only from host inputs; qdigidoc only gains the two attributes.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
+Adds bashNonInteractive to buildInputs of eaglemode and iio-oscilloscope for the shebangs of installed scripts, because patchShebangs uses only host inputs for installed scripts.  Adds perl (eaglemode, which runs make.pl) and erlang (ejabberd) to nativeBuildInputs, because strictDeps puts only nativeBuildInputs on PATH during the build; pipeline only gains the two attributes.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
 
-Packages: besu, cgminer, gummi, kubernetes-helmPlugins.helm-git, libisds, qdigidoc, web-eid-app.
+Packages: eaglemode, ejabberd, iio-oscilloscope, pipeline.
 
 ## Things done
 
@@ -50,5 +50,5 @@ Packages: besu, cgminer, gummi, kubernetes-helmPlugins.helm-git, libisds, qdigid
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601560
-base-commit: f8601f91b3fb5ce8bac67c125a29b2ea1c2adb35
+GitHub: https://github.com/NixOS/nixpkgs/pull/601561
+base-commit: beff6a6e342a1fede644de95ba2c2bd4aed5d3ab
