@@ -1,15 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.blastem: 0-unstable-2026-11-25 -> 0-unstable-2026-12-09
-Date: Sat, 12 Dec 2026 20:32:24 +0000
-Message-ID: <601404.c7659342652@nixpkgs.nixlore.dev>
-In-Reply-To: <601404@nixpkgs.nixlore.dev>
-References: <601404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] home-assistant-custom-components.localthings: 0.37.0 -> 0.41.0"
+Date: Sat, 12 Dec 2026 20:32:48 +0000
+Message-ID: <600983.c7659348910@nixpkgs.nixlore.dev>
+In-Reply-To: <600983@nixpkgs.nixlore.dev>
+References: <600983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601404#issuecomment-7659342652
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600983#issuecomment-7659348910
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+@K900 regarding that last commit, I had proposed https://github.com/NixOS/nixpkgs/pull/551597 a while back
