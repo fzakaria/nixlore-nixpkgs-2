@@ -1,49 +1,31 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "kafu-densha" <git@kafu.observer>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] taskflow: fix build with clang 22+
-Date: Sat, 05 Dec 2026 04:59:13 +0000
-Message-ID: <597802.patch.e0cd762e9e27@nixpkgs.nixlore.dev>
-In-Reply-To: <597802@nixpkgs.nixlore.dev>
-References: <597802@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] cups: add meta.changelog
+Date: Sat, 12 Dec 2026 15:19:13 +0000
+Message-ID: <601400.patch.65ec1abce5c2@nixpkgs.nixlore.dev>
+In-Reply-To: <601400@nixpkgs.nixlore.dev>
+References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597802/commits/e0cd762e9e270f3f860337c90d87068d7659661d
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/65ec1abce5c2d14db8e011200b5f5f27417299c2
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212151913.M2OTtiNN0wzD0dUFUl5XZOaaSuWbx_xtuTJpondEROs@z>
 
-doctest 2.5.0+ tries to work around some changes in clang 22, which
-seems like the right move for most users. however, taskflow uses several
-doctest declarations on the same line via macros, which breaks the test
-compilation. in https://redirect.github.com/doctest/doctest/pull/1079,
-doctest upstream describes how to effectively opt-out, so let's use the
-relevant define to do that.
 ---
- pkgs/by-name/ta/taskflow/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/cu/cups/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/ta/taskflow/package.nix b/pkgs/by-name/ta/taskflow/package.nix
-index 5db3cbcd2e71..5e810551d8cf 100644
---- a/pkgs/by-name/ta/taskflow/package.nix
-+++ b/pkgs/by-name/ta/taskflow/package.nix
-@@ -20,6 +20,8 @@ stdenv.mkDerivation (finalAttrs: {
-   };
- 
-   patches = [
-+    # replace this with the native TF_USE_SYSTEM_DOCTEST once
-+    # https://github.com/taskflow/taskflow/pull/820 is released.
-     (replaceVars ./unvendor-doctest.patch {
-       inherit doctest;
-     })
-@@ -54,6 +56,11 @@ stdenv.mkDerivation (finalAttrs: {
-   cmakeFlags = [
-     # building the tests implies running them in the buildPhase
-     (lib.cmakeBool "TF_BUILD_TESTS" finalAttrs.finalPackage.doCheck)
-+
-+    # taskflow registers many tests in one macro, which breaks with newer
-+    # doctest versions which try to accomodate for clang 22+. use the opt-out
-+    # described in https://github.com/doctest/doctest/pull/1079.
-+    (lib.cmakeFeature "CMAKE_CXX_FLAGS" "-DDOCTEST_COUNTER=__COUNTER__")
-   ];
- 
-   doCheck = true;
+diff --git a/pkgs/by-name/cu/cups/package.nix b/pkgs/by-name/cu/cups/package.nix
+index 7c0acda11772..79712d97ccab 100644
+--- a/pkgs/by-name/cu/cups/package.nix
++++ b/pkgs/by-name/cu/cups/package.nix
+@@ -188,6 +188,7 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = {
+     homepage = "https://openprinting.github.io/cups/";
+     description = "Standards-based printing system for UNIX";
++    changelog = "https://github.com/OpenPrinting/cups/blob/v${finalAttrs.version}/CHANGES.md";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [
+       nick-linux
