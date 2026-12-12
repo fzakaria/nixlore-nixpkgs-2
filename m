@@ -1,12 +1,12 @@
 From: "IanHollow" <72767437+IanHollow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] craft-fonts: 0-unstable-2026-10-25 -> 0-unstable-2026-11-15
+Subject: [PATCH 1/1] teams: 25255.703.3981.5698 -> 26304.1206.5384.1209
 Date: Sat, 12 Dec 2026 19:44:30 +0000
-Message-ID: <601496.patch.747afddae606@nixpkgs.nixlore.dev>
-In-Reply-To: <601496@nixpkgs.nixlore.dev>
-References: <601496@nixpkgs.nixlore.dev>
+Message-ID: <601497.patch.dddc24313836@nixpkgs.nixlore.dev>
+In-Reply-To: <601497@nixpkgs.nixlore.dev>
+References: <601497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601496/commits/747afddae60640bd5319a7b636d66d53df76ceda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601497/commits/dddc24313836450bf3cb761893e7305d5b76c612
 X-GitHub-Login: IanHollow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,38 +14,130 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: OpenAI Codex (GPT-6.2-sol)
 ---
- pkgs/by-name/cr/craft-fonts/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/by-name/te/teams/package.nix | 66 +++++++++++++++----------------
+ pkgs/by-name/te/teams/update.sh   | 16 ++++++++
+ 2 files changed, 49 insertions(+), 33 deletions(-)
+ create mode 100755 pkgs/by-name/te/teams/update.sh
 
-diff --git a/pkgs/by-name/cr/craft-fonts/package.nix b/pkgs/by-name/cr/craft-fonts/package.nix
-index f6e17b329280..f69b477c93c3 100644
---- a/pkgs/by-name/cr/craft-fonts/package.nix
-+++ b/pkgs/by-name/cr/craft-fonts/package.nix
-@@ -7,7 +7,7 @@
+diff --git a/pkgs/by-name/te/teams/package.nix b/pkgs/by-name/te/teams/package.nix
+index 22bb6711d7e8..57eace3ced07 100644
+--- a/pkgs/by-name/te/teams/package.nix
++++ b/pkgs/by-name/te/teams/package.nix
+@@ -1,40 +1,19 @@
+ {
+   lib,
+-  stdenv,
++  stdenvNoCC,
+   fetchurl,
+   xar,
+   pbzx,
+   cpio,
+ }:
  
- stdenvNoCC.mkDerivation {
-   pname = "craft-fonts";
--  version = "0-unstable-2026-10-25";
-+  version = "0-unstable-2026-11-15";
+-let
++stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "teams";
+-  versions = {
+-    darwin = "25255.703.3981.5698";
+-  };
+-  hashes = {
+-    darwin = "sha256-p9tAvOJxoIO0d8z0qdfc4sokUNfaYKq2NtBHKOWYBM4=";
+-  };
+-  meta = {
+-    description = "Microsoft Teams";
+-    homepage = "https://teams.microsoft.com";
+-    downloadPage = "https://teams.microsoft.com/downloads";
+-    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+-    license = lib.licenses.unfree;
+-    maintainers = with lib.maintainers; [ tricktron ];
+-    platforms = [
+-      "aarch64-darwin"
+-    ];
+-    mainProgram = "teams";
+-  };
+-in
+-stdenv.mkDerivation {
+-  inherit pname meta;
+-  version = versions.darwin;
++  version = "26304.1206.5384.1209";
  
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -15,8 +15,8 @@ stdenvNoCC.mkDerivation {
-   src = fetchFromGitHub {
-     owner = "storytold";
-     repo = "craft-fonts";
--    rev = "aced4137c022f1f587624d48e81ec77e1914a9cc";
--    hash = "sha256-5GjvL6EMCtOzK1/XbbzuBJDYpHC4SfBbOpGbPRjeME8=";
-+    rev = "cc9269cd8d8258785dac603fba3122e5d2556795";
-+    hash = "sha256-UkHBp/wbax4NqoOQqPRvJ4l3sbv0nG8qV/EqXE6kUAU=";
+   src = fetchurl {
+-    url = "https://statics.teams.cdn.office.net/production-osx/${versions.darwin}/MicrosoftTeams.pkg";
+-    hash = hashes.darwin;
++    url = "https://statics.teams.cdn.office.net/production-osx/${finalAttrs.version}/MicrosoftTeams.pkg";
++    hash = "sha256-UjwXOULxN134wo/pchcRMTy1ZFYlehgCU6gL8ndIvoM=";
    };
  
-   nativeBuildInputs = [ installFonts ];
-@@ -25,6 +25,7 @@ stdenvNoCC.mkDerivation {
-   # so mirror upstream's tree here, symlinking to the fonts installFonts installed
-   # instead of copying them, so each font only exists once in $out.
-   postInstall = ''
-+    install -Dm644 -t "$out/share/doc/craft-fonts" ATTRIBUTION.md LICENSE-MIT LICENSE-APACHE
-     install -d $out/fonts
-     install -m644 fonts/manifest.txt $out/fonts/
-     install -m644 fonts/simplified-chinese-manifest.txt $out/fonts/
+   nativeBuildInputs = [
+@@ -43,21 +22,42 @@ stdenv.mkDerivation {
+     cpio
+   ];
+ 
++  strictDeps = true;
++  sourceRoot = ".";
+   unpackPhase = ''
+-    xar -xf $src
++    runHook preUnpack
++    xar -xf "$src"
++    runHook postUnpack
+   '';
+ 
+   dontPatch = true;
+   dontConfigure = true;
+   dontBuild = true;
++  # Preserve the vendor's Developer ID signature and notarized bundle.
++  dontFixup = true;
+ 
+   installPhase = ''
+     runHook preInstall
+-    workdir=$(pwd)
+-    APP_DIR=$out/Applications
+-    mkdir -p $APP_DIR
+-    cd $APP_DIR
+-    pbzx -n "$workdir/MicrosoftTeams_app.pkg/Payload" | cpio -idm
++
++    install -d "$out/Applications" "$out/bin"
++    pbzx -n MicrosoftTeams_app.pkg/Payload | cpio -idm -D "$out/Applications"
++    test -x "$out/Applications/Microsoft Teams.app/Contents/MacOS/MSTeams"
++    ln -s "$out/Applications/Microsoft Teams.app/Contents/MacOS/MSTeams" "$out/bin/teams"
++
+     runHook postInstall
+   '';
+-}
++
++  passthru.updateScript = ./update.sh;
++
++  meta = {
++    description = "Microsoft Teams";
++    homepage = "https://teams.microsoft.com";
++    downloadPage = "https://teams.microsoft.com/downloads";
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    license = lib.licenses.unfree;
++    maintainers = with lib.maintainers; [ tricktron ];
++    platforms = [ "aarch64-darwin" ];
++    mainProgram = "teams";
++    mainDarwinApp = "Microsoft Teams.app";
++  };
++})
+diff --git a/pkgs/by-name/te/teams/update.sh b/pkgs/by-name/te/teams/update.sh
+new file mode 100755
+index 000000000000..b17350317ca9
+--- /dev/null
++++ b/pkgs/by-name/te/teams/update.sh
+@@ -0,0 +1,16 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p curl jq nix-update
++# shellcheck shell=bash
++
++set -euo pipefail
++
++currentVersion=$(nix eval --raw --impure --expr '(import ./. { system = "aarch64-darwin"; config.allowUnfree = true; }).teams.version')
++configUrl="https://config.teams.microsoft.com/config/v1/MicrosoftTeams/$currentVersion?environment=prod&audienceGroup=general&teamsRing=general&agent=TeamsBuilds"
++version=$(
++    curl --fail --silent --show-error --location "$configUrl" |
++        jq -er '.BuildSettings.WebView2Canary.macOS.latestVersion | select(type == "string" and test("^[0-9]+(\\.[0-9]+){3}$"))'
++)
++
++# The source is a fixed macOS payload. Fetch and hash it on the updater's
++# system so the updater also works on Linux.
++NIXPKGS_ALLOW_UNFREE=1 NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1 nix-update --version "$version" teams
