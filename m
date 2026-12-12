@@ -1,574 +1,64 @@
-From: "Richard Scharf" <72913455+RichardScharf@users.noreply.github.com>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] madness-interactive-reloaded: init at 0.51.1-beta
-Date: Sat, 12 Dec 2026 19:03:22 +0000
-Message-ID: <601481.patch.3262c0de5f54@nixpkgs.nixlore.dev>
-In-Reply-To: <601481@nixpkgs.nixlore.dev>
-References: <601481@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] veryfasttree: adopt and modernize
+Date: Sat, 12 Dec 2026 18:54:29 +0000
+Message-ID: <601471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601481/commits/3262c0de5f54a759394d2f4f61d0dc2acef529a9
-X-GitHub-Login: RichardScharf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601471
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212185429.WgY7HkMiseK9sUxR6O8slFLgXReTEPfuGvmR-RroqPQ@z>
 
-Assisted-by: Gemini (Neon, High)
+veryfasttree lost its last maintainer in cd5b7a7ee7e2. I take it over. No version bump: 4.0.5 is still the latest upstream release.
+
+The build fails on both darwin arches. The hydra logs show it dies compiling the vendored zlib: the `fdopen` macro in `libs/zlib/zutil.h` breaks the SDK `stdio.h` under clang 21, see https://hydra.nixos.org/build/310770740 . The same vendored zlib and bzip2 never receive security updates. `-DUSE_SHARED=ON` fixes both problems: the binary links nixpkgs zlib, bzip2, robin-map, xxhash and boost headers instead of the copies under `libs/`, which is also how Debian builds it, https://salsa.debian.org/med-team/veryfasttree . `-DUSE_NATIVE=OFF` drops `-march=native`, which tunes the binary to the build machine. With the vendored objects gone from the build, I removed the darwin `broken` mark.
+
+nixpkgs robin-map is 1.4.x, which does not compile under the C++11 upstream pins. I apply Debian's C++17 bump patch, credited to @emollier, its author, and remove three obsolete `register` uses in `src/Knuth.cpp` that clang treats as an error under C++17.
+
+On top: the custom installPhase gives way to the upstream install rule, the shipped man page is installed, and the expression gains changelog, updateScript, strictDeps, parallel building and a passthru.tests entry that infers a newick tree from a small test alignment.
+
+Linkage after the change: `otool -L` on aarch64-darwin and `readelf -d` on x86_64-linux show libz and libbz2 from the store, and `strings` finds no bundled zlib or bzip2 version markers in the binary. x86_64-darwin was not built here; its failure sat in the same zutil.c translation unit this change removes from the build.
+
+## AI disclosure
+
+OpenCode (model qwen3.8-flash) drafted the expression changes and this text after measurements taken in the session (hydra logs, source inspection, local builds). I reviewed every line before submitting. The commit carries the `Assisted-by:` trailer.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- .../ma/madness-interactive-reloaded/deps.json | 367 ++++++++++++++++++
- .../madness-interactive-reloaded/package.nix  | 173 +++++++++
- 2 files changed, 540 insertions(+)
- create mode 100644 pkgs/by-name/ma/madness-interactive-reloaded/deps.json
- create mode 100644 pkgs/by-name/ma/madness-interactive-reloaded/package.nix
-
-diff --git a/pkgs/by-name/ma/madness-interactive-reloaded/deps.json b/pkgs/by-name/ma/madness-interactive-reloaded/deps.json
-new file mode 100644
-index 000000000000..9e492af40557
---- /dev/null
-+++ b/pkgs/by-name/ma/madness-interactive-reloaded/deps.json
-@@ -0,0 +1,367 @@
-+[
-+  {
-+    "pname": "FFmpeg.AutoGen",
-+    "version": "5.1.2.3",
-+    "hash": "sha256-+Zjzu8MdC1/I5oEWOhLYkvU4wwiM8N7It9QQbZFvxFA="
-+  },
-+  {
-+    "pname": "Lib.Harmony",
-+    "version": "2.3.5",
-+    "hash": "sha256-HWacddaeYE3t+ii/DixUauNeCUUham44d0ZtH3/P4FA="
-+  },
-+  {
-+    "pname": "Microsoft.AspNetCore.App.Ref",
-+    "version": "8.0.33",
-+    "hash": "sha256-eC4NCkKUEA2AaRlfi447UrGstFKy85zx3j17NMTdcHw="
-+  },
-+  {
-+    "pname": "Microsoft.AspNetCore.App.Runtime.linux-x64",
-+    "version": "8.0.33",
-+    "hash": "sha256-6Fyns6E4os6WmK6gcogQl7L8SEvnK86gNDwtmbGUZKI="
-+  },
-+  {
-+    "pname": "Microsoft.CodeAnalysis.Analyzers",
-+    "version": "3.3.4",
-+    "hash": "sha256-qDzTfZBSCvAUu9gzq2k+LOvh6/eRvJ9++VCNck/ZpnE="
-+  },
-+  {
-+    "pname": "Microsoft.CodeAnalysis.Common",
-+    "version": "4.12.0",
-+    "hash": "sha256-mm/OKG3zPLAeTVGZtuLxSG+jpQDOchn1oyHqBBJW2Ho="
-+  },
-+  {
-+    "pname": "Microsoft.CodeAnalysis.CSharp",
-+    "version": "4.12.0",
-+    "hash": "sha256-m1i1Q5pyEq4lAoYjNE9baEjTplH8+bXx5wSA+eMmehk="
-+  },
-+  {
-+    "pname": "Microsoft.CodeAnalysis.CSharp.Scripting",
-+    "version": "4.12.0",
-+    "hash": "sha256-CiCGoxL/EgyLp7j1CT99x0SnUwMO/7zS1K6BCnO5XEs="
-+  },
-+  {
-+    "pname": "Microsoft.CodeAnalysis.Scripting.Common",
-+    "version": "4.12.0",
-+    "hash": "sha256-Ci6ULpUvAqoHIcBGBk6/qincQgkh+bkyI+jDd2J8Y/Q="
-+  },
-+  {
-+    "pname": "Microsoft.CSharp",
-+    "version": "4.7.0",
-+    "hash": "sha256-Enknv2RsFF68lEPdrf5M+BpV1kHoLTVRApKUwuk/pj0="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Configuration",
-+    "version": "9.0.0",
-+    "hash": "sha256-uBLeb4z60y8z7NelHs9uT3cLD6wODkdwyfJm6/YZLDM="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Configuration.Abstractions",
-+    "version": "9.0.0",
-+    "hash": "sha256-xtG2USC9Qm0f2Nn6jkcklpyEDT3hcEZOxOwTc0ep7uc="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Configuration.Binder",
-+    "version": "9.0.0",
-+    "hash": "sha256-6ajYWcNOQX2WqftgnoUmVtyvC1kkPOtTCif4AiKEffU="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.DependencyInjection",
-+    "version": "9.0.0",
-+    "hash": "sha256-dAH52PPlTLn7X+1aI/7npdrDzMEFPMXRv4isV1a+14k="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.DependencyInjection.Abstractions",
-+    "version": "7.0.0",
-+    "hash": "sha256-55lsa2QdX1CJn1TpW1vTnkvbGXKCeE9P0O6AkW49LaA="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.DependencyInjection.Abstractions",
-+    "version": "9.0.0",
-+    "hash": "sha256-CncVwkKZ5CsIG2O0+OM9qXuYXh3p6UGyueTHSLDVL+c="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Logging",
-+    "version": "9.0.0",
-+    "hash": "sha256-kR16c+N8nQrWeYLajqnXPg7RiXjZMSFLnKLEs4VfjcM="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Logging.Abstractions",
-+    "version": "9.0.0",
-+    "hash": "sha256-iBTs9twjWXFeERt4CErkIIcoJZU1jrd1RWCI8V5j7KU="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Logging.Configuration",
-+    "version": "9.0.0",
-+    "hash": "sha256-ysPjBq64p6JM4EmeVndryXnhLWHYYszzlVpPxRWkUkw="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Logging.Console",
-+    "version": "9.0.0",
-+    "hash": "sha256-N2t9EUdlS6ippD4Z04qUUyBuQ4tKSR/8TpmKScb5zRw="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Options",
-+    "version": "9.0.0",
-+    "hash": "sha256-DT5euAQY/ItB5LPI8WIp6Dnd0lSvBRP35vFkOXC68ck="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Options.ConfigurationExtensions",
-+    "version": "9.0.0",
-+    "hash": "sha256-r1Z3sEVSIjeH2UKj+KMj86har68g/zybSqoSjESBcoA="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Primitives",
-+    "version": "9.0.0",
-+    "hash": "sha256-ZNLusK1CRuq5BZYZMDqaz04PIKScE2Z7sS2tehU7EJs="
-+  },
-+  {
-+    "pname": "Microsoft.NET.ILLink.Tasks",
-+    "version": "8.0.33",
-+    "hash": "sha256-Pw5sZAESO7+F9x6Onb0KX753C4dm3at4Uz9on30n2Qw="
-+  },
-+  {
-+    "pname": "Microsoft.NETCore.App.Host.linux-x64",
-+    "version": "8.0.33",
-+    "hash": "sha256-RIRrs9NI/sIj7Rce9zOhn7ZDcGLi4uZLvDwd6szv7h4="
-+  },
-+  {
-+    "pname": "Microsoft.NETCore.App.Ref",
-+    "version": "8.0.33",
-+    "hash": "sha256-FU1+KthdcxBhoVP23AsUofPQXeB5BUdXH2q/PFVuZC4="
-+  },
-+  {
-+    "pname": "Microsoft.NETCore.App.Runtime.linux-x64",
-+    "version": "8.0.33",
-+    "hash": "sha256-2xa/T/ah2Q3ROUs52/lyON6LEBYwH2y1dJETJPOFF0A="
-+  },
-+  {
-+    "pname": "NativeFileDialogExtendedSharp",
-+    "version": "0.1.0",
-+    "hash": "sha256-y+Fg1ezndze3ONMe2mDVSl7XWa+rv1LmR1IaYdSINTE="
-+  },
-+  {
-+    "pname": "Newtonsoft.Json",
-+    "version": "13.0.3",
-+    "hash": "sha256-hy/BieY4qxBWVVsDqqOPaLy1QobiIapkbrESm6v2PHc="
-+  },
-+  {
-+    "pname": "NVorbis",
-+    "version": "0.10.5",
-+    "hash": "sha256-1DKSHcK+KcBiqVyuJH4SlVybcJ/TR4I9Ad/WihbFOHo="
-+  },
-+  {
-+    "pname": "OpenTK",
-+    "version": "4.8.2",
-+    "hash": "sha256-PnE/hFTE90bH95jjECBjiSbHnpT/Esb6sxfXTdHom58="
-+  },
-+  {
-+    "pname": "OpenTK.Audio.OpenAL",
-+    "version": "4.8.2",
-+    "hash": "sha256-i5KRiTYTNMB4Y5Qd5xewaYrb9sBbnXMDu2QXbM3RCeU="
-+  },
-+  {
-+    "pname": "OpenTK.Compute",
-+    "version": "4.8.2",
-+    "hash": "sha256-n3IjP9lOWvwGPtJz721MkyA13I1m17wRGpZtGd/ditc="
-+  },
-+  {
-+    "pname": "OpenTK.Core",
-+    "version": "4.8.2",
-+    "hash": "sha256-59S4Vj13y8HtZT6RZTwO6ZZbk1GUNDcYx1rMdv5jr4I="
-+  },
-+  {
-+    "pname": "OpenTK.Graphics",
-+    "version": "4.8.2",
-+    "hash": "sha256-DNpXqtM9Oj6wDGYSF2FD4A4ueWG892Wk6uGWffNspo0="
-+  },
-+  {
-+    "pname": "OpenTK.Input",
-+    "version": "4.8.2",
-+    "hash": "sha256-jIIdhNaOlH2D2alRzZl60XaVapDWtpboBiOaHsu/V+U="
-+  },
-+  {
-+    "pname": "OpenTK.Mathematics",
-+    "version": "4.8.2",
-+    "hash": "sha256-TPsts443n6iEajfH2EuYTKtubrWuTLiCrTB1F4FndIo="
-+  },
-+  {
-+    "pname": "OpenTK.redist.glfw",
-+    "version": "3.3.8.39",
-+    "hash": "sha256-bg8bGfoDDqmZ/efLFVm8l5etQajIVvOcQ/Nv+yKD4Bc="
-+  },
-+  {
-+    "pname": "OpenTK.Windowing.Common",
-+    "version": "4.8.2",
-+    "hash": "sha256-62E0rxgkNOg02WWqG/seMtNuIYksPK3Zjm24oRHblpw="
-+  },
-+  {
-+    "pname": "OpenTK.Windowing.Desktop",
-+    "version": "4.8.2",
-+    "hash": "sha256-55Pbe8x1snZqqM87gmgrp2hD14A6XwTcW1PBjN/hWao="
-+  },
-+  {
-+    "pname": "OpenTK.Windowing.GraphicsLibraryFramework",
-+    "version": "4.8.2",
-+    "hash": "sha256-a1MGtU+27pBNns55g8mOsxXpZxfEr6M62zLkIkkJTIY="
-+  },
-+  {
-+    "pname": "org.k2fsa.portaudio.runtime.linux-x64",
-+    "version": "1.0.4",
-+    "hash": "sha256-VZ7XGipAWF7GBne378nn8NFhZgnCeIanc+e9wdAe1Kg="
-+  },
-+  {
-+    "pname": "org.k2fsa.portaudio.runtime.osx-arm64",
-+    "version": "1.0.4",
-+    "hash": "sha256-wFN4aTtwwkXSfXXmqvf0ObkwL+HkJxYjBco3cq1FNBY="
-+  },
-+  {
-+    "pname": "org.k2fsa.portaudio.runtime.osx-x64",
-+    "version": "1.0.4",
-+    "hash": "sha256-18NQOqPT2vKiqU5mmAySNlQy+uorSEVgdc9QkloCshI="
-+  },
-+  {
-+    "pname": "org.k2fsa.portaudio.runtime.win-x64",
-+    "version": "1.0.4",
-+    "hash": "sha256-Yf9ehkPuQMQkxbf1GskvoS+VxnSu1wV+I8p1CHrKDOY="
-+  },
-+  {
-+    "pname": "PortAudioSharp2",
-+    "version": "1.0.4",
-+    "hash": "sha256-GN4Kg0ds+jnKd1WlHo9vrdq568nyveBt/hh3ou650e4="
-+  },
-+  {
-+    "pname": "SkiaSharp",
-+    "version": "2.88.9",
-+    "hash": "sha256-jZ/4nVXYJtrz9SBf6sYc/s0FxS7ReIYM4kMkrhZS+24="
-+  },
-+  {
-+    "pname": "SkiaSharp.NativeAssets.Linux",
-+    "version": "2.88.9",
-+    "hash": "sha256-mQ/oBaqRR71WfS66mJCvcc3uKW7CNEHoPN2JilDbw/A="
-+  },
-+  {
-+    "pname": "SkiaSharp.NativeAssets.macOS",
-+    "version": "2.88.9",
-+    "hash": "sha256-qvGuAmjXGjGKMzOPBvP9VWRVOICSGb7aNVejU0lLe/g="
-+  },
-+  {
-+    "pname": "SkiaSharp.NativeAssets.Win32",
-+    "version": "2.88.9",
-+    "hash": "sha256-kP5XM5GgwHGfNJfe4T2yO5NIZtiF71Ddp0pd1vG5V/4="
-+  },
-+  {
-+    "pname": "System.Collections.Immutable",
-+    "version": "8.0.0",
-+    "hash": "sha256-F7OVjKNwpqbUh8lTidbqJWYi476nsq9n+6k0+QVRo3w="
-+  },
-+  {
-+    "pname": "System.CommandLine",
-+    "version": "2.0.0-beta4.22272.1",
-+    "hash": "sha256-zSO+CYnMH8deBHDI9DHhCPj79Ce3GOzHCyH1/TiHxcc="
-+  },
-+  {
-+    "pname": "System.CommandLine.DragonFruit",
-+    "version": "0.4.0-alpha.22272.1",
-+    "hash": "sha256-huMottS6w/YIu6l10DWE8jYm++pNkcpjXSV7IcAo6zg="
-+  },
-+  {
-+    "pname": "System.CommandLine.NamingConventionBinder",
-+    "version": "2.0.0-beta4.22272.1",
-+    "hash": "sha256-Ffzs51XiFraSX1efQRO1IyiNraIgi8aOdkRRzCT6DB4="
-+  },
-+  {
-+    "pname": "System.CommandLine.Rendering",
-+    "version": "0.4.0-alpha.22272.1",
-+    "hash": "sha256-nA23gLd8D1njsoIDqaIzbLvyhbq195ILhk1GN818KbY="
-+  },
-+  {
-+    "pname": "System.IO.Hashing",
-+    "version": "8.0.0",
-+    "hash": "sha256-szOGt0TNBo6dEdC3gf6H+e9YW3Nw0woa6UnCGGGK5cE="
-+  },
-+  {
-+    "pname": "System.Memory",
-+    "version": "4.5.3",
-+    "hash": "sha256-Cvl7RbRbRu9qKzeRBWjavUkseT2jhZBUWV1SPipUWFk="
-+  },
-+  {
-+    "pname": "System.Reflection.Metadata",
-+    "version": "8.0.0",
-+    "hash": "sha256-dQGC30JauIDWNWXMrSNOJncVa1umR1sijazYwUDdSIE="
-+  },
-+  {
-+    "pname": "System.Runtime.CompilerServices.Unsafe",
-+    "version": "5.0.0",
-+    "hash": "sha256-neARSpLPUzPxEKhJRwoBzhPxK+cKIitLx7WBYncsYgo="
-+  },
-+  {
-+    "pname": "System.Text.Json",
-+    "version": "9.0.1",
-+    "hash": "sha256-2dqE+Mx5eJZ8db74ofUiUXHOSxDCmXw5n9VC9w4fUr0="
-+  },
-+  {
-+    "pname": "System.ValueTuple",
-+    "version": "4.5.0",
-+    "hash": "sha256-niH6l2fU52vAzuBlwdQMw0OEoRS/7E1w5smBFoqSaAI="
-+  },
-+  {
-+    "pname": "TextCopy",
-+    "version": "6.2.1",
-+    "hash": "sha256-Lb+e9BwWdRFhxyshIIZAywhDFA5ql3uIV6iQTFUkGUA="
-+  },
-+  {
-+    "pname": "Walgelijk",
-+    "version": "0.30.0",
-+    "hash": "sha256-xZz57zYAcb5iW2P5pUz4V5RgfKzEAVOjBLCNIwCyLlQ="
-+  },
-+  {
-+    "pname": "Walgelijk.AssetManager",
-+    "version": "0.17.0",
-+    "hash": "sha256-QUxQ1Op+EuRedc8Zth5g0Y249o+TMcmrLj2C9ssmcbc="
-+  },
-+  {
-+    "pname": "Walgelijk.CommonAssetDeserialisers",
-+    "version": "0.9.0",
-+    "hash": "sha256-0qrLTl9LgTLbzQvJq3k34iCwzvA65hHMXMyupfUQG10="
-+  },
-+  {
-+    "pname": "Walgelijk.Localisation",
-+    "version": "1.2.0",
-+    "hash": "sha256-VxZlg9NgifvYzdtPtwMVSxGdcb19mR/WDicau+R8lo0="
-+  },
-+  {
-+    "pname": "Walgelijk.Onion",
-+    "version": "0.6.0",
-+    "hash": "sha256-5QzHKpJmJD3zLoccWJWBd2FLE3yn5uyBkFY8nbgyj9E="
-+  },
-+  {
-+    "pname": "Walgelijk.OpenTK",
-+    "version": "0.24.0",
-+    "hash": "sha256-pOAymvWGstQ/Jbpx8f96gFhauIrJkdc6m/+P2HJQEkU="
-+  },
-+  {
-+    "pname": "Walgelijk.OpenTK.MotionTK",
-+    "version": "1.2.0",
-+    "hash": "sha256-4JLlxgliQWSpUKL6PICDy1AW9Yz4onCHM6gS7Chg93M="
-+  },
-+  {
-+    "pname": "Walgelijk.ParticleSystem",
-+    "version": "0.3.0",
-+    "hash": "sha256-cRq9GynqgzSfRw9OTKsmw8J/Ug/lloqK12pd2qRXgt0="
-+  },
-+  {
-+    "pname": "Walgelijk.Physics",
-+    "version": "0.4.0",
-+    "hash": "sha256-un3cs97SN/WllBPV80p7NkNUgeScXC4XAwBSvJsa6q0="
-+  },
-+  {
-+    "pname": "Walgelijk.PortAudio",
-+    "version": "0.5.0",
-+    "hash": "sha256-Z47yJlbKrmZv+GTbJGnNpD9t4qpUkOlKD1eZFStP9ag="
-+  },
-+  {
-+    "pname": "Walgelijk.SimpleDrawing",
-+    "version": "1.27.0",
-+    "hash": "sha256-h27QPNDdkm9LM8UQMuMjTapHSG2hMzwiMvN5PBHlsCk="
-+  }
-+]
-diff --git a/pkgs/by-name/ma/madness-interactive-reloaded/package.nix b/pkgs/by-name/ma/madness-interactive-reloaded/package.nix
-new file mode 100644
-index 000000000000..3c2c47ba654b
---- /dev/null
-+++ b/pkgs/by-name/ma/madness-interactive-reloaded/package.nix
-@@ -0,0 +1,173 @@
-+{
-+  lib,
-+  stdenv,
-+  buildDotnetModule,
-+  dotnetCorePackages,
-+  fetchFromGitHub,
-+  fetchpatch2,
-+  fetchurl,
-+  pkg-config,
-+  nasm,
-+  openal,
-+  nativefiledialog-extended,
-+  xdg-utils,
-+  makeDesktopItem,
-+  copyDesktopItems,
-+  libGL,
-+  libxkbcommon,
-+  wayland,
-+  libx11,
-+  libxcursor,
-+  libxrandr,
-+  libxi,
-+  libxinerama,
-+  fontconfig,
-+}:
-+
-+let
-+  # Minimal, decode-only, network-disabled FFmpeg 5.1 shared libraries for bundled local cutscenes.
-+  # Upstream's video backend (Walgelijk.OpenTK.MotionTK) binds against FFmpeg.AutoGen 5.x (.so.59 ABI)
-+  # and throws System.NotSupportedException with ffmpeg_6. Can be dropped once upstream upgrades to FFmpeg 6+.
-+  ffmpeg_5 = stdenv.mkDerivation rec {
-+    pname = "ffmpeg";
-+    version = "5.1.10";
-+
-+    src = fetchurl {
-+      url = "https://ffmpeg.org/releases/ffmpeg-${version}.tar.xz";
-+      hash = "sha256-OSMG1vxF2rDp4OpVOB4HGELoOi+zHTIK7aQEd6d2YpM=";
-+    };
-+
-+    nativeBuildInputs = [
-+      nasm
-+      pkg-config
-+    ];
-+    enableParallelBuilding = true;
-+
-+    configureFlags = [
-+      "--enable-shared"
-+      "--disable-static"
-+      "--disable-programs"
-+      "--disable-doc"
-+      "--disable-encoders"
-+      "--disable-muxers"
-+      "--disable-devices"
-+      "--disable-filters"
-+      "--disable-network"
-+      "--enable-gpl"
-+      "--enable-version3"
-+    ];
-+  };
-+in
-+buildDotnetModule rec {
-+  pname = "madness-interactive-reloaded";
-+  version = "0.51.1-beta";
-+
-+  src = fetchFromGitHub {
-+    owner = "studio-minus";
-+    repo = "madness-interactive-reloaded";
-+    rev = "v${version}";
-+    fetchSubmodules = true; # Automatically pulls src/BigGustave
-+    hash = "sha256-4LRCwnZJPxojoDCdBZ2dJmmMAiBubu98SvM+amY4wNo=";
-+  };
-+
-+  patches = [
-+    # Fix Lib.Harmony package resolution during .NET build (upstream PR #426)
-+    (fetchpatch2 {
-+      name = "fix-harmony-build.patch";
-+      url = "https://github.com/studio-minus/madness-interactive-reloaded/commit/aaaba84f8fdb9bcd21e240827eea44c0ba14cf7c.patch?full_index=1";
-+      includes = [
-+        "src/MIR.sln"
-+        "src/MadnessInteractiveReloaded/MIR.csproj"
-+      ];
-+      hash = "sha256-ucOULJClGrCXOFRqRTh83PRU2rhSvW1ZSVs+UG7keKA=";
-+    })
-+  ];
-+
-+  # Upstream PR #426 adds SkiaSharp.NativeAssets.Linux 3.116.1 while Walgelijk 0.30.0 uses
-+  # SkiaSharp 2.88.9, causing SkiaSharp.SKData to fail initialization (ABI 116 vs 88).
-+  # Pin the Linux native assets to 2.88.9 to match the managed assembly.
-+  postPatch = ''
-+    substituteInPlace src/MadnessInteractiveReloaded/MIR.csproj \
-+      --replace-fail \
-+        'Include="SkiaSharp.NativeAssets.Linux" Version="3.116.1"' \
-+        'Include="SkiaSharp.NativeAssets.Linux" Version="2.88.9"'
-+  '';
-+
-+  projectFile = "src/MadnessInteractiveReloaded/MIR.csproj";
-+  executables = [ "MIR" ];
-+  nugetDeps = ./deps.json;
-+
-+  dotnet-sdk = dotnetCorePackages.sdk_9_0;
-+  dotnet-runtime = dotnetCorePackages.runtime_9_0;
-+
-+  DOTNET_ROOT = "${dotnet-sdk}/share/dotnet";
-+
-+  dotnetFlags = [
-+    "-p:PublishTrimmed=true"
-+    "-p:TrimMode=partial"
-+    "-p:DebugType=none"
-+  ];
-+
-+  nativeBuildInputs = [ copyDesktopItems ];
-+
-+  # Automatically injected into LD_LIBRARY_PATH by buildDotnetModule
-+  runtimeDeps = [
-+    ffmpeg_5
-+    openal
-+    nativefiledialog-extended
-+    libGL
-+    libxkbcommon
-+    wayland
-+    libx11
-+    libxcursor
-+    libxrandr
-+    libxi
-+    libxinerama
-+    fontconfig
-+  ];
-+
-+  # Game resolves its resources/ directory relative to the current working directory
-+  makeWrapperArgs = [
-+    "--chdir"
-+    "${placeholder "out"}/lib/${pname}"
-+    "--prefix"
-+    "PATH"
-+    ":"
-+    "${lib.makeBinPath [ xdg-utils ]}"
-+  ];
-+
-+  # Drop stray Windows FFmpeg DLLs if copied by the csproj, symlink our minimal FFmpeg 5.1 libs,
-+  # and install the icon for the desktop entry
-+  postInstall = ''
-+    rm -f $out/lib/${pname}/*.dll.win* $out/lib/${pname}/avcodec-*.dll $out/lib/${pname}/avformat-*.dll
-+    ln -sf ${ffmpeg_5}/lib/lib*.so.* $out/lib/${pname}/
-+    install -Dm644 $out/lib/${pname}/resources/textures/icon.png $out/share/pixmaps/${pname}.png
-+  '';
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = pname;
-+      exec = "MIR";
-+      icon = pname;
-+      desktopName = "Madness Interactive Reloaded";
-+      comment = "Moddable action video game based on Madness Combat";
-+      categories = [
-+        "Game"
-+        "ActionGame"
-+      ];
-+    })
-+  ];
-+
-+  meta = {
-+    description = "Moddable action video game based on Madness Combat";
-+    homepage = "https://studiominus.nl/madness-interactive-reloaded";
-+    license = with lib.licenses; [
-+      gpl3Only
-+      mit
-+      asl20
-+    ];
-+    maintainers = with lib.maintainers; [ richardscharf ];
-+    platforms = [ "x86_64-linux" ];
-+    mainProgram = "MIR";
-+  };
-+}
+GitHub: https://github.com/NixOS/nixpkgs/pull/601471
+base-commit: f12452bee689c98dc78af495aa5c32c9a3e61b5d
