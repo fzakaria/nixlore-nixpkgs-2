@@ -1,19 +1,17 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] grb, kafka-cmak, mlvwm, scrub and 2 more: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 12:02:13 +0000
-Message-ID: <601295@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] guile_1_8, guile_2_0, guile_2_2: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 12:05:15 +0000
+Message-ID: <601296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601296
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212120213.AzjXASQP8cADqlHKdCmbq151WPuqfrGUiveMrUrXzok@z>
+Message-ID: <20261212120515.jyAeVsZU2276ypletjyZeBnBKzZmKNGvy8ojstGVDsE@z>
 
-Adds bashNonInteractive to buildInputs for the shebangs of installed scripts (grb, kafka-cmak, vul), because patchShebangs uses only host inputs for installed scripts.  Moves gccmakedep and imake (mlvwm) and libtool (scrub) from buildInputs to nativeBuildInputs, because strictDeps puts only nativeBuildInputs on PATH during the build.  Replaces `substituteAllInPlace src/donate.h` with `substituteInPlace src/donate.h --subst-var donateLevel` in xmrig, because structuredAttrs does not export attributes as environment variables and `substituteAllInPlace` would see nothing.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
-
-Packages: grb, kafka-cmak, mlvwm, scrub, vul, xmrig.
+Adds bashNonInteractive to buildInputs of guile_1_8, guile_2_0 and guile_2_2 for the shebangs of guile-snarf, guile-tools, guild and the installed scripts, only where it is available on the host platform, because patchShebangs uses only host inputs for installed scripts.  The diff changes nothing else.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
 
 ## Things done
 
@@ -50,5 +48,5 @@ Packages: grb, kafka-cmak, mlvwm, scrub, vul, xmrig.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601295
+GitHub: https://github.com/NixOS/nixpkgs/pull/601296
 base-commit: 35a696d567ee3f45ebd85f8cba495dbcf20c90d8
