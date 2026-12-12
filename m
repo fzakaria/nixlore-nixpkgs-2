@@ -1,19 +1,19 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] bibtool, cloc, hd-idle, limitcpu: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 23:09:50 +0000
-Message-ID: <601582@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] google-drive-ocamlfuse, syscall_limiter, treesheets, yeshup: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 23:12:52 +0000
+Message-ID: <601585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601585
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212230950.d-E_LtNWhYsqtHBYWsem4p4btjFhGUGOFPlEkp72bcg@z>
+Message-ID: <20261212231252.noilrT938THibgA2F3fKhxmyCD-4AnOj14hQJvdIkm4@z>
 
-Adds perl to nativeBuildInputs of cloc for podchecker and pod2man, because strictDeps puts only nativeBuildInputs on PATH during the build.  Moves perl of bibtool from buildInputs to nativeCheckInputs, because nativeCheckInputs hold the tools the check phase runs and perl runs its test suite.  limitcpu only gains the two attributes, and hd-idle only gains structuredAttrs.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
+Adds bashNonInteractive to buildInputs of syscall_limiter for the shebang of limit_syscalls_monitor.sh, because patchShebangs uses only host inputs for installed scripts.  Passes the wx-config store path to treesheets as a cmake flag, because strictDeps puts only nativeBuildInputs on PATH during the build; yeshup only gains the two attributes, and google-drive-ocamlfuse only gains structuredAttrs.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
 
-Packages: bibtool, cloc, hd-idle, limitcpu.
+Packages: google-drive-ocamlfuse, syscall_limiter, treesheets, yeshup.
 
 ## Things done
 
@@ -50,5 +50,5 @@ Packages: bibtool, cloc, hd-idle, limitcpu.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601582
+GitHub: https://github.com/NixOS/nixpkgs/pull/601585
 base-commit: e49ccdfbe1c63fab15f068519b8f04d3c81abe1d
