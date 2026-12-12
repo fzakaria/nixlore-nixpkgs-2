@@ -1,17 +1,17 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] costa, dl-poly-classic-mpi, findent, mo and 5 more: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 09:08:18 +0000
-Message-ID: <601206@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] asciidoctorj, micronaut, spring-boot-cli, sshoogr, visualvm: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 09:11:21 +0000
+Message-ID: <601209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601206
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601209
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212090818.kzOpUdnS8h-K6nWj2Hx15CCq1sWOfZZX6M1_aI2QFdY@z>
+Message-ID: <20261212091121.TRfLzAidjG77vGW1uHZC6N_tg8R00jxG3QWmFIjr_zk@z>
 
-Adds bashNonInteractive to buildInputs for the shebangs of installed scripts (findent, mo, quantum-espresso, siesta), because patchShebangs uses only host inputs for installed scripts.  Adds mpi to nativeBuildInputs for the MPI compiler wrappers (costa, dl-poly-classic-mpi, quantum-espresso, scipopt-ug, siesta) and moves gfortran there from buildInputs (scipopt-papilo, scipopt-scip), because strictDeps puts only nativeBuildInputs on PATH during the build.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
+Adds bashNonInteractive to buildInputs of all five packages for the shebangs of installed scripts, because patchShebangs uses only host inputs for installed scripts.  The diff changes nothing else.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
 
 ## Things done
 
@@ -48,5 +48,5 @@ Adds bashNonInteractive to buildInputs for the shebangs of installed scripts (fi
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601206
+GitHub: https://github.com/NixOS/nixpkgs/pull/601209
 base-commit: e353c1182a03116ab466431d643f0b197fb34e94
