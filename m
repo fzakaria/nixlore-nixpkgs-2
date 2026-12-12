@@ -1,17 +1,29 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] adwaita-icon-theme: enable strictDeps and structuredAttrs
-Date: Fri, 04 Dec 2026 07:57:43 +0000
-Message-ID: <597393@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] veryfasttree: adopt and modernize
+Date: Sat, 12 Dec 2026 18:54:29 +0000
+Message-ID: <601471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597393
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601471
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261204075743.3bTQFVMbaZItFO-TiRIsLYevOv4tLSbLTTg75IqAESk@z>
+Message-ID: <20261212185429.sCrsLauS61o5fG-u5NAFHIc2Nj9HlDvHSoFxA3Suk8s@z>
 
-#178468
+I want to adopt veryfastree which doesn't have any maintainer since https://github.com/NixOS/nixpkgs/commit/cd5b7a7ee7e297fdd3a14dc5a824348c8b698535
+
+- Avoid all vendored libraries in favor nixos ones with "-DUSE_SHARED=ON" cmake flag fixing darwin build
+- Avoided --march=native with  "-DUSE_NATIVE=OFF" cmake flag as Debian
+- Debian's C++17 bump patch for robin-map 1.4.x from @emollier to remove three obsolete `register` uses in `src/Knuth.cpp` that clang treats as an error under C++17.
+- Added install rule for man page
+- Added passthru.tests entry that infers a newick tree from a small test alignment
+- Enabled parallel building
+
+## AI disclosure
+
+Assisted by OpenCode (model qwen3.8-flash): draft expression changes, hydra logs, source inspection, local builds.
+I reviewed every line before submitting. The commit carries the `Assisted-by:` trailer.
 
 ## Things done
 
@@ -19,12 +31,12 @@ Message-ID: <20261204075743.3bTQFVMbaZItFO-TiRIsLYevOv4tLSbLTTg75IqAESk@z>
 - [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [x] aarch64-linux
+  - [ ] aarch64-linux
   - [x] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
@@ -48,5 +60,5 @@ Message-ID: <20261204075743.3bTQFVMbaZItFO-TiRIsLYevOv4tLSbLTTg75IqAESk@z>
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597393
-base-commit: acdca89be3ff29df18042c459c7c8235064120d8
+GitHub: https://github.com/NixOS/nixpkgs/pull/601471
+base-commit: f12452bee689c98dc78af495aa5c32c9a3e61b5d
