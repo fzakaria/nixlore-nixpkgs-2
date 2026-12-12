@@ -1,38 +1,40 @@
-From: "81reap" <81reap@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cudaPackages: support overriding manifests
-Date: Thu, 05 Nov 2026 04:49:06 +0000
-Message-ID: <251288.c6649965880@nixpkgs.nixlore.dev>
-In-Reply-To: <251288@nixpkgs.nixlore.dev>
-References: <251288@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.langchain-mistralai: 1.2.0 -> 1.2.1
+Date: Sat, 12 Dec 2026 10:38:19 +0000
+Message-ID: <601236.patch.c6ed0715f15b@nixpkgs.nixlore.dev>
+In-Reply-To: <601236@nixpkgs.nixlore.dev>
+References: <601236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251288#issuecomment-6649965880
-X-GitHub-Login: 81reap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601236/commits/c6ed0715f15b41f0a2a6f00a68cb894991dc7218
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212103819.hCqPFDdF2sjE6ju25ldbXDzPw-NGY0BjT2Cr7ErdZAc@z>
 
-I think this is supported now?
+---
+ .../python-modules/langchain-mistralai/default.nix            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-```bash
-$ git diff --staged
-diff --git a/overlay.nix b/overlay.nix
-new file mode 100644
-index 000000000000..4fcd539fb474
---- /dev/null
-+++ b/overlay.nix
-@@ -0,0 +1,7 @@
-+final: prev: {
-+  cudaPackages = prev.cudaPackages.override (old: {
-+    manifests = old.manifests // {
-+      cuda = prev.lib.importJSON ./my-manifest.json;
-+    };
-+  });
-+}
-
-$ nix-build --no-out-link -A cudaPackages.cuda_cudart --arg config '{ allowUnfree = true; cudaSupport = true; }'
-/nix/store/jxbk61wyavpw40855lyhmpil4f90q45h-cuda13.4-cuda_cudart-13.4.92
-
-$ nix-build --no-out-link -A cudaPackages.cuda_cudart --arg config '{ allowUnfree = true; cudaSupport = true; }' --arg overlays '[ (import /tmp/claude-1000/-home-reap-Desktop-nixpkgs/c23520ef-16b3-4023-abb9-b8f53c124319/scratchpad/mf/overlay.nix) ]'
-/nix/store/8kz6z77ad4wk5idmr597ipp1chaq4n0s-cuda13.4-cuda_cudart-13.3.29
-```
+diff --git a/pkgs/development/python-modules/langchain-mistralai/default.nix b/pkgs/development/python-modules/langchain-mistralai/default.nix
+index f89935c43f165..9836466e00a35 100644
+--- a/pkgs/development/python-modules/langchain-mistralai/default.nix
++++ b/pkgs/development/python-modules/langchain-mistralai/default.nix
+@@ -24,14 +24,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "langchain-mistralai";
+-  version = "1.2.0";
++  version = "1.2.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "langchain-ai";
+     repo = "langchain";
+     tag = "langchain-mistralai==${finalAttrs.version}";
+-    hash = "sha256-eEmnkvqJSYR+jcnLOEc6ALsKK4uXdl70o7CmLyyUpW0=";
++    hash = "sha256-MWxhnxe99p1HFOgRGcqy9S5iy9EoVFAKE6juv8ICoiA=";
+   };
+ 
+   sourceRoot = "${finalAttrs.src.name}/libs/partners/mistralai";
