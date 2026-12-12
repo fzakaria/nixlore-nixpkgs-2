@@ -1,46 +1,43 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] cgui: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 22:30:22 +0000
-Message-ID: <601557.patch.2411e964e729@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] cl-launch: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 22:30:23 +0000
+Message-ID: <601557.patch.5baac9813328@nixpkgs.nixlore.dev>
 In-Reply-To: <601557@nixpkgs.nixlore.dev>
 References: <601557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601557/commits/2411e964e7297d7137c8cccfb013aec2bd4c50b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601557/commits/5baac98133285372bd63b920eb5302c41ee8d234
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cg/cgui/package.nix | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
+ pkgs/by-name/cl/cl-launch/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/by-name/cg/cgui/package.nix b/pkgs/by-name/cg/cgui/package.nix
-index abd0c6eaa952..762989f84ab3 100644
---- a/pkgs/by-name/cg/cgui/package.nix
-+++ b/pkgs/by-name/cg/cgui/package.nix
-@@ -21,10 +21,21 @@ stdenv.mkDerivation (finalAttrs: {
-     ./fix-gcc15.patch
-   ];
+diff --git a/pkgs/by-name/cl/cl-launch/package.nix b/pkgs/by-name/cl/cl-launch/package.nix
+index 122cd5fe9479..61c9023b6888 100644
+--- a/pkgs/by-name/cl/cl-launch/package.nix
++++ b/pkgs/by-name/cl/cl-launch/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchurl,
++  bashNonInteractive,
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "cl-launch";
+@@ -12,6 +13,12 @@ stdenv.mkDerivation (finalAttrs: {
+     sha256 = "sha256-v5aURs2Verhn2HmGiijvY9br20OTPFrOGBWsb6cHhSQ=";
+   };
  
--  buildInputs = [
-+  postPatch = ''
-+    substituteInPlace misc/makefile.uni \
-+      --replace-fail "allegro-config" "${lib.getExe' allegro "allegro-config"}"
-+  '';
-+
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
-+  nativeBuildInputs = [
-     texinfo
--    allegro
-     perl
-+  ];
++  # Shebang of bin/cl-launch
++  buildInputs = [ bashNonInteractive ];
 +
-+  buildInputs = [
-+    allegro
-     libx11
-   ];
- 
+   preConfigure = ''
+     mkdir -p "$out/bin"
+   '';
