@@ -1,90 +1,54 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] liberation-circuit, msfpc, simbaplusplus and 1 more: enable strictDeps and structuredAttrs
-Date: Sun, 13 Dec 2026 04:51:05 +0000
-Message-ID: <601253.c7666221002@nixpkgs.nixlore.dev>
-In-Reply-To: <601253@nixpkgs.nixlore.dev>
-References: <601253@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] barrage, cuyo, kobodeluxe, lbreakout2 and 6 more: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 11:13:36 +0000
+Message-ID: <601254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601253#issuecomment-7666221002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601254
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212111336.5AApIZUofRMRkWm5wubWtsy8WcHRGgG6r5vmZXnOelc@z>
 
-## :white_check_mark: `nixpkgs-review` result
+Points the SDL build at the store path of sdl-config or sdl2-config through configureFlags (barrage, cuyo, kobodeluxe, lbreakout2) or postPatch substitutions (lbreakouthd, lpairs2, njam, teetertorture, vectoroids), because strictDeps puts only nativeBuildInputs on PATH during the build; njam also sets `ac_cv_prog_SDL_CONFIG=yes` to skip the PATH check for sdl-config.  Adds bashNonInteractive to buildInputs of pong3d for the shebangs of its scripts, because patchShebangs uses only host inputs for installed scripts.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a61d6cb`](https://github.com/Defelo/nixpkgs-review-gha/commit/a61d6cbe01eeb54effe6af7ac3a38d3cc577d205))
+Packages: barrage, cuyo, kobodeluxe, lbreakout2, lbreakouthd, lpairs2, njam, pong3d, teetertorture, vectoroids.
 
-Command: `nixpkgs-review pr 601253`
-Commit: [`6ad266b3524f927ff75c9ae37680b9ea24f0b2c4`](https://github.com/NixOS/nixpkgs/commit/6ad266b3524f927ff75c9ae37680b9ea24f0b2c4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6ad266b3524f927ff75c9ae37680b9ea24f0b2c4..pull/601253/head))
-Merge: [`0e8d7c230d932a9606b0694f31025f000448eba8`](https://github.com/NixOS/nixpkgs/commit/0e8d7c230d932a9606b0694f31025f000448eba8)
+## Things done
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/48973301230/attempts/1
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Download packages from cache:
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/wbbwkk1d3vhbf6k9wpbpcdq6b2xg1x2q-msfpc-1.4.5 \
-  /nix/store/231dvw3f8y7jj615p5a88h20w60ngbjk-simbaplusplus-0-unstable-2025-11-05 \
-  /nix/store/r50srwjvpcbpyswj0pracmh2clflpp95-liberation-circuit-1.3-unstable-2022-01-02 \
-  /nix/store/qi567vdlfy8fia2y55kdi0vmkmfh7dmc-linux-exploit-suggester-1.2-unstable-2026-03-20
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/120q8y16i7fs2cb4hx8lvpig2y5lpkin-linux-exploit-suggester-1.2-unstable-2026-03-20 \
-  /nix/store/m4v7klwkiaw6mphh885dpgnhaanxd1k6-simbaplusplus-0-unstable-2025-11-05 \
-  /nix/store/fvkjyx1s62szm4x25p6x9ym0zxbnq4vv-msfpc-1.4.5 \
-  /nix/store/m2njs97w79fwidln01m11y1pfmkg100j-liberation-circuit-1.3-unstable-2022-01-02
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/acwyscr1m0bv69k4zmklbdj36iyaf85j-msfpc-1.4.5 \
-  /nix/store/d9lqhkh95kba69ayc4ggcpfk8mka1g4p-simbaplusplus-0-unstable-2025-11-05
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- linux-exploit-suggester
-- simbaplusplus
-- msfpc
-- liberation-circuit
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- linux-exploit-suggester
-- simbaplusplus
-- msfpc
-- liberation-circuit
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- msfpc
-- simbaplusplus
+GitHub: https://github.com/NixOS/nixpkgs/pull/601254
+base-commit: 136cdd50224e5d0b1ee939034a369ac37546396a
