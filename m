@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] {s2n-tls,aws-c-cal}: build against aws-lc (#599961)
-Date: Sat, 12 Dec 2026 15:20:12 +0000
-Message-ID: <601400.patch.181b6705b21e@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] cups: 2.4.20 -> 2.4.21 (#599600)
+Date: Sat, 12 Dec 2026 15:20:13 +0000
+Message-ID: <601400.patch.2e5a88fa462d@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/181b6705b21eecb5de63c5da4903f2318a2126a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/2e5a88fa462d31568003609da069467df5ab1cce
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212152012.XGJ4iE4ajtTvMhHFU3_lWG8cqgFQXvvyNclszrnMn6Q@z>
+Message-ID: <20261212152013.9r88svgAoSLKhWGeXTmZU_o9kGVzajWKibNSN3dKp-4@z>
 
-[nixlore: commit 181b6705b21eecb5de63c5da4903f2318a2126a0 is a merge and has no patch of its own.]
+[nixlore: commit 2e5a88fa462d31568003609da069467df5ab1cce is a merge and has no patch of its own.]
