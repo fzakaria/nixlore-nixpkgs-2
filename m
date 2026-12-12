@@ -1,17 +1,17 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] ghidra-bin, git-octopus, kaldi, nixos-shell: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 11:47:01 +0000
-Message-ID: <601280@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] hypre, kassert, sowing, viskores: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 11:50:04 +0000
+Message-ID: <601282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601282
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212114701.FyN_8Sq_nqpRScx23aULFcPOTANuwJT8VJxIjWCGcPw@z>
+Message-ID: <20261212115004.A5nBZvYpb8pu_47hx3WLKZkcjiHN0wHDFSwzIndPbq4@z>
 
-Adds bashNonInteractive to buildInputs of all four packages for the shebangs of installed scripts, because patchShebangs uses only host inputs for installed scripts.  The diff changes nothing else.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
+Adds mpi to nativeBuildInputs of hypre and viskores (when MPI is enabled) for CMake FindMPI, because strictDeps puts only nativeBuildInputs on PATH during the build.  Adds bashNonInteractive to buildInputs of sowing for the shebangs of installed scripts, because patchShebangs uses only host inputs for installed scripts.  Changes nativeCheckInputs to checkInputs in kassert, because checkInputs are host inputs for the check phase and the tests link gtest.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
 
 ## Things done
 
@@ -48,5 +48,5 @@ Adds bashNonInteractive to buildInputs of all four packages for the shebangs of 
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601280
+GitHub: https://github.com/NixOS/nixpkgs/pull/601282
 base-commit: f9d61f45a78382342b09c83bc27d027088d75b0f
