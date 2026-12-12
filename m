@@ -1,76 +1,46 @@
-From: "repparw" <ubritos@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] codex: reuse the latest release tag for nix-update
-Date: Sat, 12 Dec 2026 21:33:44 +0000
-Message-ID: <601543.patch.a49282ff32f1@nixpkgs.nixlore.dev>
-In-Reply-To: <601543@nixpkgs.nixlore.dev>
-References: <601543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] fceux: fix CVE-2026-136918, CVE-2026-136919 and CVE-2026-142492
+Date: Sat, 12 Dec 2026 21:34:09 +0000
+Message-ID: <601541.c7660349472@nixpkgs.nixlore.dev>
+In-Reply-To: <601541@nixpkgs.nixlore.dev>
+References: <601541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601543/commits/a49282ff32f19ae5161aca4ccc601eff45c22bfd
-X-GitHub-Login: repparw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601541#issuecomment-7660349472
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The GitHub releases list can exceed 30 MB and fail with HTTP 504 or an incomplete read. Pass the stable version from the tag already used to resolve buildCommit to nix-update.
+## :white_check_mark: `nixpkgs-review` result
 
-Assisted-by: OpenAI Codex (GPT-6.3-astra)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 601541`
+Commit: [`bba82b74e663e105e8f09486eb7f123eb8e0a085`](https://github.com/NixOS/nixpkgs/commit/bba82b74e663e105e8f09486eb7f123eb8e0a085) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bba82b74e663e105e8f09486eb7f123eb8e0a085..pull/601541/head))
+Merge: [`65e8832ca9008a3e3884b3e614a448b00e17917f`](https://github.com/NixOS/nixpkgs/commit/65e8832ca9008a3e3884b3e614a448b00e17917f)
+
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/49028054568/attempts/1
+
 ---
- pkgs/by-name/co/codex/package.nix            | 8 --------
- pkgs/by-name/co/codex/update-build-commit.sh | 8 +++++++-
- 2 files changed, 7 insertions(+), 9 deletions(-)
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
 
-diff --git a/pkgs/by-name/co/codex/package.nix b/pkgs/by-name/co/codex/package.nix
-index 2928f54b0747..ed03a3a64383 100644
---- a/pkgs/by-name/co/codex/package.nix
-+++ b/pkgs/by-name/co/codex/package.nix
-@@ -23,7 +23,6 @@
-   },
-   linkFarm,
-   lld,
--  nix-update-script,
-   oniguruma,
-   pkg-config,
-   openssl,
-@@ -275,13 +274,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   passthru.updateScript = _experimental-update-script-combinators.sequence [
-     ./update-build-commit.sh
--    (nix-update-script {
--      extraArgs = [
--        "--use-github-releases"
--        "--version-regex"
--        "^rust-v(\\d+\\.\\d+\\.\\d+)$"
--      ];
--    })
-     ./update-librusty.sh
-   ];
- 
-diff --git a/pkgs/by-name/co/codex/update-build-commit.sh b/pkgs/by-name/co/codex/update-build-commit.sh
-index 1962e9df2b7c..97cc66193562 100755
---- a/pkgs/by-name/co/codex/update-build-commit.sh
-+++ b/pkgs/by-name/co/codex/update-build-commit.sh
-@@ -1,5 +1,5 @@
- #!/usr/bin/env nix-shell
--#!nix-shell -i bash -p curl jq gnused
-+#!nix-shell -i bash -p curl jq gnused nix-update
- # shellcheck shell=bash
- 
- set -eu -o pipefail
-@@ -9,6 +9,10 @@ package_file="$package_dir/package.nix"
- release=$(curl ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} --silent --fail --location \
-   "https://api.github.com/repos/openai/codex/releases/latest")
- tag=$(jq --exit-status --raw-output '.tag_name' <<<"$release")
-+if [[ ! "$tag" =~ ^rust-v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-+  echo "Unexpected Codex release tag: $tag" >&2
-+  exit 1
-+fi
- commit=$(curl ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} --silent --fail --location \
-   "https://api.github.com/repos/openai/codex/commits/$tag" \
-   | jq --exit-status --raw-output '.sha')
-@@ -16,3 +20,5 @@ commit=$(curl ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} --silent --fail --location \
- sed --in-place --regexp-extended \
-   "s|buildCommit = \"[0-9a-f]{40}\";|buildCommit = \"$commit\";|" \
-   "$package_file"
-+
-+nix-update --version "${tag#rust-v}" "${UPDATE_NIX_ATTR_PATH:-codex}"
+- fceux (fceux-qt5)
+- fceux-qt6
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- fceux-qt6
+- fceux (fceux-qt5)
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
