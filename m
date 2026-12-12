@@ -1,62 +1,46 @@
 From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] dotnetCorePackages.fetchNupkg: add Wayland libs to Avalonia.Wayland
-Date: Sat, 12 Dec 2026 20:34:36 +0000
-Message-ID: <601531.patch.6142b52ca8c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] wheelwizard: drop runtimeDeps provided by Avalonia.Wayland
+Date: Sat, 12 Dec 2026 20:34:37 +0000
+Message-ID: <601531.patch.c0818affdeec@nixpkgs.nixlore.dev>
 In-Reply-To: <601531@nixpkgs.nixlore.dev>
 References: <601531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601531/commits/6142b52ca8c38561292ae6cd12099adfa7be6ba6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601531/commits/c0818affdeec7ed0aa7216bd00750adf98e3fd3c
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../dotnet/fetch-nupkg/overrides.nix            | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ pkgs/by-name/wh/wheelwizard/package.nix | 10 ----------
+ 1 file changed, 10 deletions(-)
 
-diff --git a/pkgs/build-support/dotnet/fetch-nupkg/overrides.nix b/pkgs/build-support/dotnet/fetch-nupkg/overrides.nix
-index 91b78b9f0e6d..2ddc0b7c947b 100644
---- a/pkgs/build-support/dotnet/fetch-nupkg/overrides.nix
-+++ b/pkgs/build-support/dotnet/fetch-nupkg/overrides.nix
-@@ -3,6 +3,7 @@
+diff --git a/pkgs/by-name/wh/wheelwizard/package.nix b/pkgs/by-name/wh/wheelwizard/package.nix
+index d894320bc850..c7bb8c14e7cf 100644
+--- a/pkgs/by-name/wh/wheelwizard/package.nix
++++ b/pkgs/by-name/wh/wheelwizard/package.nix
+@@ -5,10 +5,6 @@
    dotnetCorePackages,
-   fontconfig,
-   lib,
-+  libGL,
-   libice,
-   libsm,
-   libx11,
-@@ -10,8 +11,10 @@
-   libxext,
-   libxfixes,
-   libxi,
-+  libxkbcommon,
-   libxrandr,
-   stdenv,
-+  wayland,
-   writeText,
-   allowSdkPackages ? false,
+   fetchFromGitHub,
+   makeWrapper,
+-  # Runtime dependencies
+-  libglvnd,
+-  libxkbcommon,
+-  wayland,
+   # passthru
+   nix-update-script,
  }:
-@@ -74,6 +77,20 @@
-       }
-     );
+@@ -37,12 +33,6 @@ buildDotnetModule (finalAttrs: {
+     desktop-file-utils
+   ];
  
-+  "Avalonia.Wayland" =
-+    package:
-+    package.overrideAttrs (
-+      old:
-+      lib.optionalAttrs (!stdenv.hostPlatform.isDarwin) {
-+        setupHook = writeText "setupHook.sh" ''
-+          prependToVar dotnetRuntimeDeps \
-+            "${lib.getLib libGL}" \
-+            "${lib.getLib libxkbcommon}" \
-+            "${lib.getLib wayland}"
-+        '';
-+      }
-+    );
-+
-   "Avalonia.BuildServices" =
-     package:
-     package.overrideAttrs (old: {
+-  runtimeDeps = [
+-    libglvnd
+-    libxkbcommon
+-    wayland
+-  ];
+-
+   installPhase = ''
+     runHook preInstall
+ 
