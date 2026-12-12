@@ -1,15 +1,15 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] weaviate: 1.41.0 -> 1.41.3
-Date: Sat, 12 Dec 2026 22:09:41 +0000
-Message-ID: <601548.patch.9956b8e25fd3@nixpkgs.nixlore.dev>
-In-Reply-To: <601548@nixpkgs.nixlore.dev>
-References: <601548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bacon: 3.26.0 -> 3.27.0
+Date: Sat, 12 Dec 2026 22:10:31 +0000
+Message-ID: <601447.merged.1797113431@nixpkgs.nixlore.dev>
+In-Reply-To: <601447@nixpkgs.nixlore.dev>
+References: <601447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601548/commits/9956b8e25fd31bab18a89f5a560d792f433ce9ad
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601447
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 9956b8e25fd31bab18a89f5a560d792f433ce9ad is not available, so this message has no patch.]
+Merged into master as 0578e463f86a08bee8a88d05b9fa1bdb24fbb4cf.
