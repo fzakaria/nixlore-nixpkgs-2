@@ -1,32 +1,45 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cockpit-zfs: fix cross compile
+Subject: [PATCH 6/9] gwt240: enable strictDeps and structuredAttrs
 Date: Sat, 12 Dec 2026 20:24:22 +0000
-Message-ID: <601421.c7659210887@nixpkgs.nixlore.dev>
-In-Reply-To: <601421@nixpkgs.nixlore.dev>
-References: <601421@nixpkgs.nixlore.dev>
+Message-ID: <601527.patch.13217be31108@nixpkgs.nixlore.dev>
+In-Reply-To: <601527@nixpkgs.nixlore.dev>
+References: <601527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601421#issuecomment-7659210887
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601527/commits/13217be311085394139688ea7f2b584745d1f6c7
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
-
-Command: `nixpkgs-review pr 601421`
-Commit: [`2f125cdbc43e4b0bb8469829008d04ee5f18ec74`](https://github.com/NixOS/nixpkgs/commit/2f125cdbc43e4b0bb8469829008d04ee5f18ec74) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2f125cdbc43e4b0bb8469829008d04ee5f18ec74..pull/601421/head))
-Merge: [`12b52b745de76b20f88d2531ba9966e3d6be4095`](https://github.com/NixOS/nixpkgs/commit/12b52b745de76b20f88d2531ba9966e3d6be4095)
-
-Logs: https://github.com/hatch01/nixpkgs-review-gha/actions/runs/49021881054/attempts/1
-
-
 ---
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
+ pkgs/by-name/gw/gwt240/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
+diff --git a/pkgs/by-name/gw/gwt240/package.nix b/pkgs/by-name/gw/gwt240/package.nix
+index 03ef01b78f0f..5b259e5d6b07 100644
+--- a/pkgs/by-name/gw/gwt240/package.nix
++++ b/pkgs/by-name/gw/gwt240/package.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   fetchurl,
+   unzip,
++  bashNonInteractive,
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -14,8 +15,14 @@ stdenv.mkDerivation rec {
+     sha256 = "1gvyg00vx7fdqgfl2w7nhql78clg3abs6fxxy7m03pprdm5qmm17";
+   };
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   nativeBuildInputs = [ unzip ];
+ 
++  # Shebangs of benchmarkViewer, i18nCreator and webAppCreator
++  buildInputs = [ bashNonInteractive ];
++
+   installPhase = ''
+     mkdir -p $out
+     unzip $src
