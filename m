@@ -1,51 +1,57 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] cuetools, shntool, uqm: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 20:02:54 +0000
-Message-ID: <601511@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] cuetools: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 20:02:55 +0000
+Message-ID: <601511.patch.cd7757691bb4@nixpkgs.nixlore.dev>
+In-Reply-To: <601511@nixpkgs.nixlore.dev>
+References: <601511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601511
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601511/commits/cd7757691bb41111697e1aba20f929a936bc88e1
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Packages: cuetools, shntool, uqm.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601511
-base-commit: 7b78400c6db81c8e44cfb34c37d61bca9797406d
+ pkgs/by-name/cu/cuetools/package.nix | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/cu/cuetools/package.nix b/pkgs/by-name/cu/cuetools/package.nix
+index 897eb590cce8..d62ca4cf4315 100644
+--- a/pkgs/by-name/cu/cuetools/package.nix
++++ b/pkgs/by-name/cu/cuetools/package.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   fetchFromGitHub,
+   autoreconfHook,
++  bashNonInteractive,
+   bison,
+   flac,
+   flex,
+@@ -21,15 +22,22 @@ stdenv.mkDerivation (finalAttrs: {
+     sha256 = "02ksv1ahf1v4cr2xbclsfv5x17m9ivzbssb5r8xjm97yh8a7spa3";
+   };
+ 
+-  nativeBuildInputs = [ autoreconfHook ];
++  strictDeps = true;
++  __structuredAttrs = true;
+ 
+-  buildInputs = [
++  nativeBuildInputs = [
++    autoreconfHook
+     bison
+-    flac
+     flex
++  ];
++
++  buildInputs = [
++    flac
+     id3v2
+     vorbis-tools
+-  ];
++  ]
++  # Shebang of cuetag.sh
++  ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive;
+ 
+   postInstall = ''
+     # add link for compatibility with Debian-based distros, which package `cuetag.sh` as `cuetag`
