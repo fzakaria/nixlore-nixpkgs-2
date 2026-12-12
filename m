@@ -1,59 +1,58 @@
-From: "Maxim" <palshin.maxim.alekseevich@yandex.ru>
+From: "sinavir" <sinavir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nyaterm: 2.1.0 -> 2.1.1
-Date: Tue, 08 Dec 2026 03:55:08 +0000
-Message-ID: <599059.patch.bee1b5c6da64@nixpkgs.nixlore.dev>
-In-Reply-To: <599059@nixpkgs.nixlore.dev>
-References: <599059@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gvisor: 20261116.0 -> 20261123.2
+Date: Sat, 12 Dec 2026 20:07:03 +0000
+Message-ID: <601515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599059/commits/bee1b5c6da645aa066a239e8b8bda0619de3e36f
-X-GitHub-Login: maxim-palshin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601515
+X-GitHub-Login: sinavir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212200703.MDclphybiBl6MbVOl1z8tdErarUnOoCbh8rvXka_pV8@z>
 
-Diff: https://github.com/nyakang/nyaterm/compare/v2.1.0...v2.1.1
+This takes change proposed in https://github.com/NixOS/nixpkgs/pull/597243
 
-Changelog: https://github.com/nyakang/nyaterm/releases/tag/v2.1.1
-Assisted-by: Codex (GPT-6)
+I privately discussed with @RaitoBezarius who is ok that I do that.
+
+I also added grist as a reverse test for GVisor.
+
+Thanks to @RaitoBezarius for the work.
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/ny/nyaterm/package.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/by-name/ny/nyaterm/package.nix b/pkgs/by-name/ny/nyaterm/package.nix
-index a80e9c961c9b..17432af094cf 100644
---- a/pkgs/by-name/ny/nyaterm/package.nix
-+++ b/pkgs/by-name/ny/nyaterm/package.nix
-@@ -1,6 +1,6 @@
- {
-   lib,
--  rustPlatform,
-+  rustPackages_1_100,
-   fetchFromGitHub,
-   aws-lc,
-   cmake,
-@@ -24,19 +24,20 @@
-   xdg-utils,
- }:
- 
--rustPlatform.buildRustPackage (finalAttrs: {
-+# GPUI uses std::mem::DropGuard, stabilized in Rust 1.100.
-+rustPackages_1_100.rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "nyaterm";
--  version = "2.1.0";
-+  version = "2.1.1";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "nyakang";
-     repo = "nyaterm";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-XbUy5A3voZKWaC0ehg4+S/78wIfw8ovwvOJ65hFk4o0=";
-+    hash = "sha256-dc3kowDZohYZU/50TMtD4R/afzyxXSuxsgt9SWnfTkI=";
-   };
- 
--  cargoHash = "sha256-pOGJdOcezljhAzKHkbEDdPvQU9HE4YX6hskMzzWLlTo=";
-+  cargoHash = "sha256-z6zRiS8+2Ye8OpqcXGnTZwrEJ6FJ0KIKroGf9AYG1mo=";
- 
-   nativeBuildInputs = [
-     cmake
+GitHub: https://github.com/NixOS/nixpkgs/pull/601515
+base-commit: 91faee3690ee1807e886269865ea04c6b0854ffb
