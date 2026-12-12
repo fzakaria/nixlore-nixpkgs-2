@@ -1,15 +1,45 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gst_all_1.gst-plugins-bad: remove unused gnutls dependency
-Date: Sun, 13 Dec 2026 08:17:01 +0000
-Message-ID: <599731.merged.1797149821@nixpkgs.nixlore.dev>
-In-Reply-To: <599731@nixpkgs.nixlore.dev>
-References: <599731@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] dbus: 1.16.4 -> 1.16.6
+Date: Sat, 12 Dec 2026 15:19:13 +0000
+Message-ID: <601400.patch.5d7958becbe4@nixpkgs.nixlore.dev>
+In-Reply-To: <601400@nixpkgs.nixlore.dev>
+References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599731
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/5d7958becbe4a76b442709146576f8284fee72bb
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212151913.b69cfxQQMqhOI-WS8Q3G91FkHzxTobeoeiXpAcTPpgc@z>
 
-Merged into staging-next as c084ea848135910d7e827e9c9b7f8e28139b0c0e.
+changelog: https://gitlab.freedesktop.org/dbus/dbus/-/blob/dbus-1.16.6/NEWS
+diff: https://gitlab.freedesktop.org/dbus/dbus/-/compare/dbus-1.16.4...dbus-1.16.6
+
+Fixes: CVE-2026-143951, CVE-2026-143952
+---
+ pkgs/by-name/db/dbus/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/db/dbus/package.nix b/pkgs/by-name/db/dbus/package.nix
+index 3365f016ed9e..e9dc8a852b2a 100644
+--- a/pkgs/by-name/db/dbus/package.nix
++++ b/pkgs/by-name/db/dbus/package.nix
+@@ -25,7 +25,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "dbus";
+-  version = "1.16.4";
++  version = "1.16.6";
+ 
+   outputs = [
+     "out"
+@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "https://dbus.freedesktop.org/releases/dbus/dbus-${finalAttrs.version}.tar.xz";
+-    sha256 = "sha256-0IsFUmwst5ZqX7eSENYRKxrKPRNfMVwbMC4UtLApfaw=";
++    sha256 = "sha256-siiGVI7CGiqDR7R/MvC5fskRxMrIbEIdwemsUu1NNUo=";
+   };
+ 
+   patches = [
