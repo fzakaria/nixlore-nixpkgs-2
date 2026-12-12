@@ -1,17 +1,17 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] confy, meteor, palette, shipments and 3 more: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 08:45:41 +0000
-Message-ID: <601197@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] bicon, colormake, geteltorito, lifelines and 6 more: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 08:48:44 +0000
+Message-ID: <601199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601199
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212084541.j8l4GjbW2VV_N9_ZH_y39lOhOMwRvQv1HartrvqH13w@z>
+Message-ID: <20261212084844.7G12aZCRf3Vk4dxN7B0UKs-PFu-wvcHQttcOfvkBtco@z>
 
-Adds bashNonInteractive to buildInputs of meteor for the shebangs of its scripts, because patchShebangs uses only host inputs for installed scripts.  Adds gettext and gtk4 (palette, typography) and the Python environment (shipments, telegraph) to nativeBuildInputs, because strictDeps puts only nativeBuildInputs on PATH during the build; confy and warehouse only gain the two attributes.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
+Adds bashNonInteractive to buildInputs for the shebangs of installed scripts (colormake, perf-tools, pkgdiff, signing-party, smokeping, sslmate), because patchShebangs uses only host inputs for installed scripts.  Adds kbd and perl (bicon), perl (pkgdiff, smokeping) and urn-rt (urn) to nativeBuildInputs and moves ronn of geteltorito from buildInputs to nativeBuildInputs, because strictDeps puts only nativeBuildInputs on PATH during the build.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
 
 ## Things done
 
@@ -48,5 +48,5 @@ Adds bashNonInteractive to buildInputs of meteor for the shebangs of its scripts
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601197
+GitHub: https://github.com/NixOS/nixpkgs/pull/601199
 base-commit: e353c1182a03116ab466431d643f0b197fb34e94
