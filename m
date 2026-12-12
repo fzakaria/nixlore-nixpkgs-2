@@ -1,21 +1,21 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bacon: 3.26.0 -> 3.27.0
-Date: Sat, 12 Dec 2026 18:03:19 +0000
-Message-ID: <601447@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tuicr: 0.30.0 -> 0.31.0
+Date: Sat, 12 Dec 2026 18:06:43 +0000
+Message-ID: <601449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601449
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212180319.-k1fC4TrbFLWEkSVuHCtPqFTOLH33SwhD4j7uf6xzUw@z>
+Message-ID: <20261212180643.WcrB6oNOUpRnLASL0M3ol4JYAxqVNGay_S8sTTJjric@z>
 
 
-Diff: https://github.com/Canop/bacon/compare/v3.26.0...v3.27.0
-Changelog: https://github.com/Canop/bacon/blob/v3.27.0/CHANGELOG.md
+Diff: https://github.com/agavra/tuicr/compare/v0.30.0...v0.31.0
+Changelog: https://github.com/agavra/tuicr/blob/v0.31.0/CHANGELOG.md
 
-cc @FlorianFranzen @matthiasbeyer
+cc @Br1ght0ne
 
 ## Things done
 
@@ -52,5 +52,5 @@ cc @FlorianFranzen @matthiasbeyer
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601447
-base-commit: 38d5dd78bfd1b413fc9806dfe5478af79b2907e9
+GitHub: https://github.com/NixOS/nixpkgs/pull/601449
+base-commit: 99a61e6c29b39c59b3cfd1586b36a707c3c5c214
