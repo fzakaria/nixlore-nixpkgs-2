@@ -1,17 +1,17 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] bicon, colormake, geteltorito, lifelines and 6 more: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 08:48:44 +0000
-Message-ID: <601199@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] globalplatform, libnfc-nci, rastertoezpl and 2 more: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 08:54:48 +0000
+Message-ID: <601201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601201
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212084844.7G12aZCRf3Vk4dxN7B0UKs-PFu-wvcHQttcOfvkBtco@z>
+Message-ID: <20261212085448.v2SFqqx8uklnfVjWWzirRGGG_sjkXt-zTnCDoISOAns@z>
 
-Adds bashNonInteractive to buildInputs for the shebangs of installed scripts (colormake, perf-tools, pkgdiff, signing-party, smokeping, sslmate), because patchShebangs uses only host inputs for installed scripts.  Adds kbd and perl (bicon), perl (pkgdiff, smokeping) and urn-rt (urn) to nativeBuildInputs and moves ronn of geteltorito from buildInputs to nativeBuildInputs, because strictDeps puts only nativeBuildInputs on PATH during the build.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
+Adds bashNonInteractive to buildInputs of globalplatform for the shebangs of its example scripts, because patchShebangs uses only host inputs for installed scripts.  Moves autoreconfHook (libnfc-nci) and the Python environment (vsmartcard-pcsc-relay) from buildInputs to nativeBuildInputs and passes store paths of cups-config (rastertoezpl) and the Python interpreter (vsmartcard-vpcd) as configure flags, because strictDeps puts only nativeBuildInputs on PATH during the build.  Changes nativeCheckInputs to checkInputs in globalplatform, because checkInputs are host inputs for the check phase and the tests link cmocka.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
 
 ## Things done
 
@@ -48,5 +48,5 @@ Adds bashNonInteractive to buildInputs for the shebangs of installed scripts (co
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601199
+GitHub: https://github.com/NixOS/nixpkgs/pull/601201
 base-commit: e353c1182a03116ab466431d643f0b197fb34e94
