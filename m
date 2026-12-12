@@ -1,58 +1,17 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] noriskclient-launcher-unwrapped: disable self-update
-Date: Sat, 12 Dec 2026 22:38:18 +0000
-Message-ID: <601563.patch.9e7f2c4faf80@nixpkgs.nixlore.dev>
-In-Reply-To: <601563@nixpkgs.nixlore.dev>
-References: <601563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.openai-agents: 0.26.1 -> 0.27.0
+Date: Sat, 12 Dec 2026 22:39:12 +0000
+Message-ID: <601310.r6315972594@nixpkgs.nixlore.dev>
+In-Reply-To: <601310@nixpkgs.nixlore.dev>
+References: <601310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601563/commits/9e7f2c4faf802d39f4ffa05bc4e096d75d75efe1
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601310#pullrequestreview-6315972594
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-5)
----
- .../disable-self-update.patch                   | 17 +++++++++++++++++
- .../noriskclient-launcher-unwrapped/package.nix |  3 +++
- 2 files changed, 20 insertions(+)
- create mode 100644 pkgs/by-name/no/noriskclient-launcher-unwrapped/disable-self-update.patch
+Approved.
 
-diff --git a/pkgs/by-name/no/noriskclient-launcher-unwrapped/disable-self-update.patch b/pkgs/by-name/no/noriskclient-launcher-unwrapped/disable-self-update.patch
-new file mode 100644
-index 000000000000..60e1bf309a77
---- /dev/null
-+++ b/pkgs/by-name/no/noriskclient-launcher-unwrapped/disable-self-update.patch
-@@ -0,0 +1,17 @@
-+--- a/src-tauri/src/utils/updater_utils.rs
-++++ b/src-tauri/src/utils/updater_utils.rs
-+@@ -121,10 +121,14 @@
-+ /// # Returns
-+ ///
-+ /// * `Result<Option<UpdateCheckResult>>` - Detailed update information with the pending update, or None if up to date.
-++#[allow(unreachable_code)]
-+ pub async fn check_update_available_detailed(
-+     app_handle: &AppHandle,
-+     is_beta_channel: bool,
-+ ) -> AppResult<Option<UpdateCheckResult>> {
-++    // Updates are managed by Nix
-++    return Ok(None);
-++
-+     let current_version = app_handle.package_info().version.to_string();
-+     let channel = if is_beta_channel { "Beta" } else { "Stable" };
-+ 
-diff --git a/pkgs/by-name/no/noriskclient-launcher-unwrapped/package.nix b/pkgs/by-name/no/noriskclient-launcher-unwrapped/package.nix
-index c92e40ddb110..feae80e91eae 100644
---- a/pkgs/by-name/no/noriskclient-launcher-unwrapped/package.nix
-+++ b/pkgs/by-name/no/noriskclient-launcher-unwrapped/package.nix
-@@ -40,6 +40,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-     # Make the launcher find java from PATH, instead of downloading its own, which is not going to work on NixOS.
-     ./java-from-path.patch
-+
-+    # Make the launcher not update itself, as it would try to install a .deb package with dpkg.
-+    ./disable-self-update.patch
-   ];
- 
-   postPatch = ''
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
