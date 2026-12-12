@@ -1,40 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.fireworks-ai: 1.2.40 -> 1.2.44
-Date: Sat, 12 Dec 2026 11:18:56 +0000
-Message-ID: <601256.patch.01b3cc567d19@nixpkgs.nixlore.dev>
-In-Reply-To: <601256@nixpkgs.nixlore.dev>
-References: <601256@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3.pkgs.openexr: fix build
+Date: Sat, 12 Dec 2026 17:18:44 +0000
+Message-ID: <601430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601256/commits/01b3cc567d1921c29c392e90a406b206c4161115
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601430
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212111856.r0ydR6zh_3FT4pAIk6SZMI0wOsOugGaakaFUAr99GV0@z>
+Message-ID: <20261212171844._L8OhVrnjhG1Qqhr7yLhtk8-oEVVQf2Y3Td4HvwNg74@z>
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/development/python-modules/fireworks-ai/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/fireworks-ai/default.nix b/pkgs/development/python-modules/fireworks-ai/default.nix
-index 4138e2862d1e7..7d82c4d241fe1 100644
---- a/pkgs/development/python-modules/fireworks-ai/default.nix
-+++ b/pkgs/development/python-modules/fireworks-ai/default.nix
-@@ -37,14 +37,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "fireworks-ai";
--  version = "1.2.40";
-+  version = "1.2.44";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "fw-ai-external";
-     repo = "python-sdk";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-wuO8TuKmohJ+esmp1VxaCaL/6S3Nj+X6Y5wL3GkyJAo=";
-+    hash = "sha256-4jsArtUnpzfWo9ksvOlOc6LIY+oUPvSIpshbsbTthyk=";
-   };
- 
-   postPatch = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/601430
+base-commit: c35e25cb957eeab2efe75a63348bd11c977bc448
