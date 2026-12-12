@@ -1,38 +1,33 @@
-From: "Evan Porter" <evanwporter@gmail.com>
+From: "staticdev" <staticdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] python3Packages.grpcio-channelz: 1.85.1 -> 1.86.0
-Date: Sat, 12 Dec 2026 15:20:52 +0000
-Message-ID: <601400.patch.475242480b95@nixpkgs.nixlore.dev>
-In-Reply-To: <601400@nixpkgs.nixlore.dev>
-References: <601400@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aurral: 3.2.0 -> 3.4.0
+Date: Sat, 12 Dec 2026 17:34:12 +0000
+Message-ID: <601436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/475242480b95a49f062a6d932a4f107b7fd21fa0
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601436
+X-GitHub-Login: staticdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212173412.uwwUjhVIYOwPjurx1SEHl7pdC0sKv8yGOLXXFBNMyTQ@z>
+
+Updates Aurral to [3.4.0](https://github.com/lklynet/aurral/releases/tag/v3.4.0), superseding #600581. Builds the bundled backend, excludes desktop dependencies, and fixes the remaining generated test executable's shebang.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested:
+  - [x] Package build, including unit and integration tests.
+  - [x] NixOS VM test (using a package build with package checks disabled; the full package checks passed separately).
+  - [x] Ran nixpkgs-review.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition or significant update.
 
 ---
- pkgs/development/python-modules/grpcio-channelz/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/grpcio-channelz/default.nix b/pkgs/development/python-modules/grpcio-channelz/default.nix
-index 2a16c646c6d9..5a05b3d01194 100644
---- a/pkgs/development/python-modules/grpcio-channelz/default.nix
-+++ b/pkgs/development/python-modules/grpcio-channelz/default.nix
-@@ -12,13 +12,13 @@
- # nixpkgs-update: no auto update
- buildPythonPackage rec {
-   pname = "grpcio-channelz";
--  version = "1.85.1";
-+  version = "1.86.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "grpcio_channelz";
-     inherit version;
--    hash = "sha256-urkzSagg5xTGuCfjdLsQiW2/as+kXfa2zPqa8TMB5No=";
-+    hash = "sha256-xzQqLKWrghBRsE7CPoLU44Sjay/CxvXw+PymYiaGRfo=";
-   };
- 
-   build-system = [ setuptools ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/601436
+base-commit: 6f3abe6bc7a94ef3a97a8da369d439f159b14dd3
