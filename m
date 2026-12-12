@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] yara: 4.5.7 -> 4.6.0 (#582475)
-Date: Sat, 12 Dec 2026 15:20:16 +0000
-Message-ID: <601400.patch.6c90faa7107c@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] Merge staging-next into staging
+Date: Sat, 12 Dec 2026 15:20:17 +0000
+Message-ID: <601400.patch.c06bf88ca893@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/6c90faa7107c081d6231d63e6542401f4e6f09b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/c06bf88ca89361d449c8a4848e09541d19fd0b52
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212152016.V_iJgFP6FON4452gGBdZ3s7ML7meNskzsc8RHLZAPBc@z>
+Message-ID: <20261212152017.AOfrB7-KeFEyo4HHUBZdqjaiP-XtoUOrnSVcpvZ12P8@z>
 
-[nixlore: commit 6c90faa7107c081d6231d63e6542401f4e6f09b3 is a merge and has no patch of its own.]
+[nixlore: commit c06bf88ca89361d449c8a4848e09541d19fd0b52 is a merge and has no patch of its own.]
