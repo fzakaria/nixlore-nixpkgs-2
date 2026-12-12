@@ -1,15 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ufolint: migrate toPythonApplication call to by-name
+Subject: Re: [PATCH 0/1] python3Packages.types-mock: 5.2.0.20260518 -> 5.2.0.20261122
 Date: Sat, 12 Dec 2026 19:33:08 +0000
-Message-ID: <592350.merged.1797103988@nixpkgs.nixlore.dev>
-In-Reply-To: <592350@nixpkgs.nixlore.dev>
-References: <592350@nixpkgs.nixlore.dev>
+Message-ID: <593080.merged.1797103988@nixpkgs.nixlore.dev>
+In-Reply-To: <593080@nixpkgs.nixlore.dev>
+References: <593080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592350
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593080
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1b35e299f86f1aa39e8fe7424ca4992e0b80b26f.
+Merged into master as 164e112237f47d84907206cdba2c70e390d28ef1.
