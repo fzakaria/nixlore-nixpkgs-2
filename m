@@ -1,53 +1,69 @@
-From: "JohannesKleine" <JohannesKleine@users.noreply.github.com>
+From: "IanHollow" <IanHollow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] marktext: 0.19.1 -> 0.24.0
-Date: Sat, 12 Dec 2026 19:17:53 +0000
-Message-ID: <601488@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] teams: 25255.703.3981.5698 -> 26304.1206.5384.1209
+Date: Sat, 12 Dec 2026 19:44:29 +0000
+Message-ID: <601497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601488
-X-GitHub-Login: JohannesKleine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601497
+X-GitHub-Login: IanHollow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212191753.oem_uWQolAU-L3IYVtLf7umwZgOApZ1cxr6SPhpsc1o@z>
+Message-ID: <20261212194429.yhrUJJjnYAOtlp9l6tPJlZdvQLXdfabv6iCL5bsL1ug@z>
 
-fixes #590929
-fixes #479177
+## Summary
+
+```diff
+- version = "25255.703.3981.5698";
++ version = "26304.1206.5384.1209";
++ dontFixup = true;
++ mainDarwinApp = "Microsoft Teams.app";
+```
+
+```text
+Applications/Microsoft Teams.app
+bin/teams -> Applications/Microsoft Teams.app/Contents/MacOS/MSTeams
+```
+
+[Version update history for Teams app deployments](https://learn.microsoft.com/en-us/officeupdates/teams-app-versioning)
+
+## Evidence
+
+```console
+$ bash pkgs/by-name/te/teams/update.sh
+Update 25255.703.3981.5698 -> 26304.1206.5384.1209
+```
+
+```text
+sha256-UjwXOULxN134wo/pchcRMTy1ZFYlehgCU6gL8ndIvoM=
+```
+
+```console
+$ codesign --verify --deep --strict "$app"
+$ codesign -dv --verbose=4 "$app"
+Identifier=com.microsoft.teams2
+Authority=Developer ID Application: Microsoft Corporation (UBF8T346G9)
+TeamIdentifier=UBF8T346G9
+$ spctl --assess --type execute --verbose=2 "$app"
+source=Notarized Developer ID
+```
 
 ## Things done
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
+- [x] Fits [CONTRIBUTING.md] and [pkgs/README.md].
+- [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
+  - [x] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR.
 
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+Assisted-by: OpenAI Codex (GPT-6.2-sol)
 
 [CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
 [pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601488
-base-commit: 47deb17d6f9eb815230c5bf7a74e8d1e92ae2eaf
+GitHub: https://github.com/NixOS/nixpkgs/pull/601497
+base-commit: 560a17fc53506853ba4e2992245576e77e4cb0d8
