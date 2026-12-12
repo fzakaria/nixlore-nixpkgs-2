@@ -1,51 +1,42 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] audacious-bare, audacious-plugins and 4 more: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 19:44:39 +0000
-Message-ID: <601499@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] audacious-bare: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 19:44:40 +0000
+Message-ID: <601499.patch.639054666bc9@nixpkgs.nixlore.dev>
+In-Reply-To: <601499@nixpkgs.nixlore.dev>
+References: <601499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601499/commits/639054666bc9f75529e21d522a1d3f4342e2d6f0
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Packages: audacious, audacious-bare, audacious-plugins, deadpixi-sam-unstable, lenmus, mame, pngpp.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601499
-base-commit: 560a17fc53506853ba4e2992245576e77e4cb0d8
+ pkgs/by-name/au/audacious-bare/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/by-name/au/audacious-bare/package.nix b/pkgs/by-name/au/audacious-bare/package.nix
+index b37430eed1bd..2d6d3fd67b3a 100644
+--- a/pkgs/by-name/au/audacious-bare/package.nix
++++ b/pkgs/by-name/au/audacious-bare/package.nix
+@@ -4,6 +4,7 @@
+   _experimental-update-script-combinators,
+   audacious-plugins,
+   fetchFromGitHub,
++  gettext,
+   meson,
+   ninja,
+   nix-update-script,
+@@ -23,7 +24,11 @@ stdenv.mkDerivation rec {
+     hash = "sha256-+WzKbPtY9LuuT8INH4A6fiCoK0Z4RG1drmintQ7Lh5A=";
+   };
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   nativeBuildInputs = [
++    gettext
+     meson
+     ninja
+     pkg-config
