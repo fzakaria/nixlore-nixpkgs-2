@@ -1,26 +1,25 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] gcc-arm-embedded-14: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 11:44:04 +0000
-Message-ID: <601276.patch.2babf5551fe2@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] gcc-arm-embedded-15: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 11:44:05 +0000
+Message-ID: <601276.patch.3287fd9ed025@nixpkgs.nixlore.dev>
 In-Reply-To: <601276@nixpkgs.nixlore.dev>
 References: <601276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601276/commits/2babf5551fe2f8c95b128af2c0aead0feb39d120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601276/commits/3287fd9ed025e4c09ff4b02c854b3ee4adbf7023
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212114404.AjlBqH72oUu0SQoD0Td1Ck3buIHvXekJeeMzSWn8W_E@z>
 
 ---
- pkgs/by-name/gc/gcc-arm-embedded-14/package.nix | 7 +++++++
+ pkgs/by-name/gc/gcc-arm-embedded-15/package.nix | 7 +++++++
  1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/by-name/gc/gcc-arm-embedded-14/package.nix b/pkgs/by-name/gc/gcc-arm-embedded-14/package.nix
-index d065bf82623c..3513266e2725 100644
---- a/pkgs/by-name/gc/gcc-arm-embedded-14/package.nix
-+++ b/pkgs/by-name/gc/gcc-arm-embedded-14/package.nix
+diff --git a/pkgs/by-name/gc/gcc-arm-embedded-15/package.nix b/pkgs/by-name/gc/gcc-arm-embedded-15/package.nix
+index abeb70248246..fc145e6577e4 100644
+--- a/pkgs/by-name/gc/gcc-arm-embedded-15/package.nix
++++ b/pkgs/by-name/gc/gcc-arm-embedded-15/package.nix
 @@ -2,6 +2,7 @@
    lib,
    stdenv,
@@ -36,7 +35,7 @@ index d065bf82623c..3513266e2725 100644
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
-+  # Shebangs of the gdb-add-index and install-tools scripts
++  # Shebangs of the gdb-add-index, gstack and install-tools scripts
 +  buildInputs = [ bashNonInteractive ];
 +
    dontConfigure = true;
