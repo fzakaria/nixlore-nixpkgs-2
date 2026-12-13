@@ -1,31 +1,26 @@
-From: "Malix - Alix Brunet" <alixbrunetcontact@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/doc: add services.rayfish to 27.05 release notes
-Date: Sun, 13 Dec 2026 11:38:17 +0000
-Message-ID: <601808.patch.6c4199862c97@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/rayfish: init
+Date: Sun, 13 Dec 2026 11:38:56 +0000
+Message-ID: <601808.r6319521011@nixpkgs.nixlore.dev>
 In-Reply-To: <601808@nixpkgs.nixlore.dev>
 References: <601808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601808/commits/6c4199862c977b5dd30c4b722a2af232a1fafdd3
-X-GitHub-Login: Malix-Labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601808#pullrequestreview-6319521011
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2705.section.md | 2 ++
- 1 file changed, 2 insertions(+)
+Thanks for contributing to the documentation.
 
-diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-index f32619527df7..9ae67dad8515 100644
---- a/nixos/doc/manual/release-notes/rl-2705.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2705.section.md
-@@ -16,6 +16,8 @@
- 
- - [LiberaForms](https://liberaforms.org), a libre software tool for creating online forms. Available as [services.liberaforms](#opt-services.liberaforms.enable).
- 
-+- [Rayfish](https://rayfish.xyz), a peer-to-peer mesh VPN powered by Iroh. Available as [services.rayfish](#opt-services.rayfish.enable).
-+
- - [RPCS3](https://rpcs3.net), a PlayStation 3 emulator and debugger. Available as [programs.rpcs3](#opt-programs.rpcs3.enable). It also raises the hard `memlock` limit so RPCS3 can lock the 2 GiB it requests on startup.
- 
- ## Backward Incompatibilities {#sec-release-27.05-incompatibilities}
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
