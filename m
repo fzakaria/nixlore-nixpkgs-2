@@ -1,17 +1,24 @@
-From: "MadGQL" <MadGQL@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aria2: fix aria2 module listen-port and firewall settings
-Date: Sun, 13 Dec 2026 19:48:56 +0000
-Message-ID: <600585.c7679179429@nixpkgs.nixlore.dev>
-In-Reply-To: <600585@nixpkgs.nixlore.dev>
-References: <600585@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] hifile: 0.9.22.0 -> 0.10.1.0
+Date: Sun, 13 Dec 2026 19:49:02 +0000
+Message-ID: <601982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600585#issuecomment-7679179429
-X-GitHub-Login: MadGQL
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601982
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> what is wrongly defined for `listen-port`?
+Bot-based backport to `release-26.11`, triggered by a label in #600048.
 
-"listen-port" is actually the TCP port for BitTorrent download, "dht-listen-port" is the real UDP port for DHT.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601982
+base-commit: b4681fe5671c4cd7bda11fb3e5fe49e2553b2a66
