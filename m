@@ -11,5 +11,6 @@ X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261213134124.aLqovS0EuerPgYxaBguvawT-DM6I6cwefPrblV7ZvsY@z>
 
-Can you add an update script? [`soloist`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/so/soloist/update.sh) has one that takes a snapshot from archive.org.
+Can you update the update script? [`soloist`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/so/soloist/update.sh) has one that takes a snapshot from archive.org.
