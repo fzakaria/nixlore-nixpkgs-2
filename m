@@ -1,62 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cyclopts: 5.7.3 -> 5.7.5
-Date: Sun, 13 Dec 2026 11:39:50 +0000
-Message-ID: <601341.c7671517352@nixpkgs.nixlore.dev>
-In-Reply-To: <601341@nixpkgs.nixlore.dev>
-References: <601341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] the-island-of-linux: init at 1.1.3
+Date: Sun, 13 Dec 2026 12:15:14 +0000
+Message-ID: <600246.c7672003992@nixpkgs.nixlore.dev>
+In-Reply-To: <600246@nixpkgs.nixlore.dev>
+References: <600246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601341#issuecomment-7671517352
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600246#issuecomment-7672003992
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261213121514._OW1HqM-5GoS9WM_5Q7QjPCI-8k17ofWUMr_O_a6frw@z>
 
-## `nixpkgs-review` result
+> Welcome to Nixpkgs. Unfortunately, this package doesn't yet meet the requirements for inclusion outlined in [pkgs/README.md](https://github.com/NixOS/Nixpkgs/tree/master/pkgs/README.md) --- specifically, they say that the project should be mature, likely to be long-lasting, and have a realistic chance at being used by other people. At this point that can't be confidently said. For this reason I will close this PR for the time being.
+> 
+> Do you think that this could be better suited for the [Nix User Repository](https://github.com/nix-community/NUR) for the time being? The beauty of Nix is that it's incredibly easy to make and use your own packages; not everything needs to be in Nixpkgs :)
+> 
+> You are of course welcome to reopen this or make a new PR once the package grows more. Hope to see you here again!
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Everything you’ve brought up are recommendations—not absolute deal-breakers—and you can’t just alienate people like that. That’s something you have to leave up to the author. At the end of the day, we’re all just people who treat maintaining nixpkgs as a hobby, dedicating our own free time to it. Simply put: no. I’m taking a stand against this—which is certainly my right—because your behavior is completely unacceptable. (To be fair, I really don’t get to decide much. Fair enough. At least I’m allowed to reopen a PR. :) )
 
-Command: `nixpkgs-review pr 601341`
-Commit: `d0971dd16e16a4f8de852dc3dbf1d26bbdd8e04b`
-
----
-### `x86_64-linux`
-
-  ✅ 36 packages built:
-
-- connect-box
-- python313Packages.cyclopts
-- python313Packages.connect-box3
-- ark-pixel-font
-- ghcherry
-- past-time
-- prefect
-- ha-mcp
-- home-assistant-custom-components.ha_mcp_tools
-- mcp-nixos
-- mcp-clickhouse
-- powerview
-- pdf-mcp
-- python314Packages.cyclopts
-- bambuddy
-- python314Packages.fast-simplification
-- python314Packages.gstools
-- python314Packages.connect-box3
-- python313Packages.emsutil
-- python313Packages.fast-simplification
-- python313Packages.ha-mcp
-- python314Packages.ha-mcp
-- python313Packages.gstools
-- python313Packages.emerge
-- python313Packages.prefect
-- python314Packages.pyvista
-- python313Packages.emmiai-noether
-- python314Packages.prefect
-- python314Packages.emsutil
-- python314Packages.emerge
-- python314Packages.pykrige
-- python313Packages.pyvista
-- python314Packages.emmiai-noether
-- python313Packages.pykrige
-- hindsight-api-slim
-- music-assistant
+As a maintainer and reviewer, I often have to field a lot of criticism, and I certainly take it in. I’m capable of learning from it—and you should be, too. We’re going to pass this on to the author now. If they want to close the PR, that’s their call. If they don’t, that’s also up to them. That’s not something for us, as reviewers, to decide.
