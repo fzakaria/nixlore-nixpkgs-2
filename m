@@ -1,31 +1,31 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/80] honeycomb-refinery: allow local networking on darwin
-Date: Sun, 13 Dec 2026 19:57:24 +0000
-Message-ID: <601985.patch.4e120231104a@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/80] infracost: allow local networking on darwin
+Date: Sun, 13 Dec 2026 19:57:25 +0000
+Message-ID: <601985.patch.7aeaaee5ea55@nixpkgs.nixlore.dev>
 In-Reply-To: <601985@nixpkgs.nixlore.dev>
 References: <601985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601985/commits/4e120231104a3acd9bdbf1dd326126d4e245100c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601985/commits/7aeaaee5ea55be64755710083542d77524d4ae03
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ho/honeycomb-refinery/package.nix | 2 ++
+ pkgs/by-name/in/infracost/package.nix | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/ho/honeycomb-refinery/package.nix b/pkgs/by-name/ho/honeycomb-refinery/package.nix
-index 1729e845d5da..3e73cf2182d6 100644
---- a/pkgs/by-name/ho/honeycomb-refinery/package.nix
-+++ b/pkgs/by-name/ho/honeycomb-refinery/package.nix
-@@ -39,6 +39,8 @@ buildGoModule (finalAttrs: {
+diff --git a/pkgs/by-name/in/infracost/package.nix b/pkgs/by-name/in/infracost/package.nix
+index 79849628e72b..b48be83ded2c 100644
+--- a/pkgs/by-name/in/infracost/package.nix
++++ b/pkgs/by-name/in/infracost/package.nix
+@@ -28,6 +28,8 @@ buildGoModule (finalAttrs: {
  
-   vendorHash = "sha256-34iw4RCdKwBp8TRFNcdO6No0AfR8InUGKhTeclDqido=";
+   nativeBuildInputs = [ installShellFiles ];
  
 +  __darwinAllowLocalNetworking = true;
 +
-   doCheck = true;
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
+   preCheck = ''
+     # Feed in all tests for testing
+     # This is because subPackages above limits what is built to just what we
