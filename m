@@ -1,16 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tlp: get `x86_energy_perf_policy` from `config.boot`'s kernelPackages
-Date: Sun, 13 Dec 2026 13:36:13 +0000
-Message-ID: <601834.c7673273514@nixpkgs.nixlore.dev>
-In-Reply-To: <601834@nixpkgs.nixlore.dev>
-References: <601834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] pmbootstrap: 3.12.1 -> 3.13.0
+Date: Sun, 13 Dec 2026 13:36:15 +0000
+Message-ID: <601851.merged.1797168975@nixpkgs.nixlore.dev>
+In-Reply-To: <601851@nixpkgs.nixlore.dev>
+References: <601851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601834#issuecomment-7673273514
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601851
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: the original llm-assisted patch is no longer present in any form.
-The approach was changed after i discussed with K900 on matrix.
+Merged into release-26.11 as 54fde3054e4a006e8394855802ea19f4ae03bb2a.
