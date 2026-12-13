@@ -1,40 +1,24 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] miniupnpd: 2.3.10 -> 2.3.12
-Date: Sun, 13 Dec 2026 17:42:31 +0000
-Message-ID: <601575.r6321214169@nixpkgs.nixlore.dev>
-In-Reply-To: <601575@nixpkgs.nixlore.dev>
-References: <601575@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] gitpulsar: use system oniguruma and use vendored libgit2
+Date: Sun, 13 Dec 2026 17:42:35 +0000
+Message-ID: <601943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601575#pullrequestreview-6321214169
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601943
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.11`, triggered by a label in #590102.
 
-Looks fine and upstream changelog appears to be reasonable.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-## `nixpkgs-review` result
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 601575 --tests`
-Commit: `6d783ca2ad774adc9d035a03db7271da4a3cc389`
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  ✅ 3 tests built:
-
-- miniupnpd.tests.bittorrent-integration (miniupnpd-nftables.tests.bittorrent-integration)
-- miniupnpd.tests.upnp.iptables (miniupnpd-nftables.tests.upnp.iptables)
-- miniupnpd.tests.upnp.nftables (miniupnpd-nftables.tests.upnp.nftables)
-
-  ✅ 2 packages built:
-
-- miniupnpd
-- miniupnpd-nftables
-
-Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/601943
+base-commit: ed0fbb6a2ed4fe7d12dba60c942b0c8f6f439781
