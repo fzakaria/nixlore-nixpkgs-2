@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cups-brother-hll2340dw, gsmartcontrol, mcrypt: enable strictDeps and structuredAttrs
-Date: Sun, 13 Dec 2026 14:38:35 +0000
-Message-ID: <601771.c7674243872@nixpkgs.nixlore.dev>
-In-Reply-To: <601771@nixpkgs.nixlore.dev>
-References: <601771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] bedops, genmap, samblaster, varscan: enable strictDeps and structuredAttrs
+Date: Sun, 13 Dec 2026 14:38:43 +0000
+Message-ID: <601769.c7674245912@nixpkgs.nixlore.dev>
+In-Reply-To: <601769@nixpkgs.nixlore.dev>
+References: <601769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601771#issuecomment-7674243872
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601769#issuecomment-7674245912
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a61d6cb`](https://github.com/Defelo/nixpkgs-review-gha/commit/a61d6cbe01eeb54effe6af7ac3a38d3cc577d205))
 
-Command: `nixpkgs-review pr 601771`
-Commit: [`7eab18d62546f26f92f087f62f918477b932b1ef`](https://github.com/NixOS/nixpkgs/commit/7eab18d62546f26f92f087f62f918477b932b1ef) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7eab18d62546f26f92f087f62f918477b932b1ef..pull/601771/head))
-Merge: [`a6aafd266471110f3427f95cd3eca25e5601d922`](https://github.com/NixOS/nixpkgs/commit/a6aafd266471110f3427f95cd3eca25e5601d922)
+Command: `nixpkgs-review pr 601769`
+Commit: [`8e654075f3ad5dafd71e91d02f669d6a47383fba`](https://github.com/NixOS/nixpkgs/commit/8e654075f3ad5dafd71e91d02f669d6a47383fba) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8e654075f3ad5dafd71e91d02f669d6a47383fba..pull/601769/head))
+Merge: [`ed3349f54bf0c6107a0530507e390d4e81841455`](https://github.com/NixOS/nixpkgs/commit/ed3349f54bf0c6107a0530507e390d4e81841455)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/49122213139/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/49122081195/attempts/1
 
 Download packages from cache:
 
@@ -32,9 +32,10 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/5fp6v3cf4wpawr3b0ljx19mj3v3xxq24-mcrypt-2.6.8 \
-  /nix/store/xhl7vbdwncsjygfrhyyci3lnxci6wnb1-gsmartcontrol-2.0.2 \
-  /nix/store/61jjzprmmcz0i512llcn0ck8hml4111f-cups-brother-hll2340dw-3.2.0-1
+  /nix/store/kcwbvp8brbr00zzspy21ys7fckxpn6s6-varscan-2.4.6 \
+  /nix/store/2zbq60vzz5z2q0mgc8b99glbk567mm2y-genmap-1.3.0 \
+  /nix/store/bk33aj0p04q1b47l558p4mp9gysr55n2-bedops-2.4.42 \
+  /nix/store/kjkywsqjlr0q0ss6k19wj6d3ml4h2v23-samblaster-0.1.26
 ```
 - `aarch64-linux`
 ```shell
@@ -44,8 +45,9 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/d9jcby4y3ifjxk3kzsc1j2mbzmf36v1f-mcrypt-2.6.8 \
-  /nix/store/gwbklygwl092w5zz6s4fxhvz55qq5w1m-gsmartcontrol-2.0.2
+  /nix/store/p5pqblimsbfgc49mr6i8rhflc3hlhcg9-samblaster-0.1.26 \
+  /nix/store/xw1448cmixim9l0ak7pd55n4d88jw36a-varscan-2.4.6 \
+  /nix/store/10l1c2gpjpqr6w21dkmkxxpm09jaywqr-genmap-1.3.0
 ```
 - `aarch64-darwin`
 ```shell
@@ -55,28 +57,30 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/ffbcm4a8zzwhqjx5ga526a8z0rrmz2ix-mcrypt-2.6.8
+  /nix/store/bag09fkv4yrgbrksr11k6kfkqjdjmf7m-varscan-2.4.6
 ```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 4 packages built:
 
-- mcrypt
-- cups-brother-hll2340dw
-- gsmartcontrol
+- samblaster
+- bedops
+- genmap
+- varscan
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 3 packages built:
 
-- mcrypt
-- gsmartcontrol
+- samblaster
+- genmap
+- varscan
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- mcrypt
+- varscan
