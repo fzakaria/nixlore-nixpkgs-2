@@ -1,88 +1,20 @@
-From: "levonk" <277861+levonk@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] prnsd: init at 0.3.8
-Date: Sun, 06 Dec 2026 20:45:45 +0000
-Message-ID: <598453.patch.ba2e3602924e@nixpkgs.nixlore.dev>
-In-Reply-To: <598453@nixpkgs.nixlore.dev>
-References: <598453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] atlauncher: 3.4.42.0 -> 3.4.43.0, fix darwin build
+Date: Sun, 13 Dec 2026 20:09:02 +0000
+Message-ID: <595266.c7679485056@nixpkgs.nixlore.dev>
+In-Reply-To: <595266@nixpkgs.nixlore.dev>
+References: <595266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598453/commits/ba2e3602924eb776874dc5eaf9e73bf222489390
-X-GitHub-Login: levonk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595266#issuecomment-7679485056
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261213200902.t3Xjqe6XXFsK9VjUnw8I4KzJSirnSTtx7KjwoYlFEdA@z>
 
-Assisted-by: Devin (SWE-2.1)
----
- pkgs/by-name/pr/prnsd/package.nix | 62 +++++++++++++++++++++++++++++++
- 1 file changed, 62 insertions(+)
- create mode 100644 pkgs/by-name/pr/prnsd/package.nix
+I built 3.4.42.0 and 3.4.43.0 on linux and darwin to check if this is platform specific or introduced in the latest update: all of them have that 403 on the logs.
 
-diff --git a/pkgs/by-name/pr/prnsd/package.nix b/pkgs/by-name/pr/prnsd/package.nix
-new file mode 100644
-index 000000000000..bf394f6eef8d
---- /dev/null
-+++ b/pkgs/by-name/pr/prnsd/package.nix
-@@ -0,0 +1,62 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  perl,
-+  versionCheckHook,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "prnsd";
-+  version = "0.3.8";
-+
-+  src = fetchFromGitHub {
-+    owner = "KenAKAFrosty";
-+    repo = "Prns";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-eJ/r0OJPc6ZvHv1EJ2q9rk0RKqZECqFXSR+nacRIh0k=";
-+  };
-+
-+  cargoHash = "sha256-Jijbp4RtIAU12D0SypdKC86rQ3ypeq4Zs1PSxYrgRAI=";
-+
-+  cargoRoot = "prnsd";
-+  buildAndTestSubdir = "prnsd";
-+
-+  buildNoDefaultFeatures = true;
-+  buildFeatures = [
-+    "tokio-host"
-+    "observability"
-+    "tray"
-+  ];
-+  cargoBuildFlags = [
-+    "--package"
-+    "prnsd"
-+    "--bin"
-+    "prnsd"
-+  ];
-+
-+  env.PRNS_BUILD_COMMIT = "f4d5dcb8ffaaa0b87e96974c4cd8676b11c7a82a";
-+
-+  nativeBuildInputs = [ perl ];
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  meta = {
-+    description = "Thin daemon host for the Personal Reticulum engine";
-+    homepage = "https://reticulum.rs";
-+    changelog = "https://github.com/KenAKAFrosty/Prns/releases/tag/v${finalAttrs.version}";
-+    license = with lib.licenses; [
-+      mit
-+      asl20
-+    ];
-+    maintainers = with lib.maintainers; [ levonk ];
-+    mainProgram = "prnsd";
-+    platforms = [
-+      "x86_64-linux"
-+      "aarch64-linux"
-+      "x86_64-darwin"
-+      "aarch64-darwin"
-+    ];
-+  };
-+})
+Seems to be unrelated to this PR changes, see https://github.com/ATLauncher/ATLauncher/issues/742 https://github.com/ATLauncher/ATLauncher/issues/745 and the most relevant is https://github.com/NixOS/nixpkgs/issues/536972
+
+I'd like to try to fix that, I will further investigate however it seems the only real fix is upstream. But this PR should be fine as-is, we just hit the same problem on both platforms now. :P
