@@ -1,12 +1,12 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] icon-lang, latex2html, noweb and 1 more: enable strictDeps and structuredAttrs
+Subject: Re: [PATCH 0/4] ghidra-bin, git-octopus, kaldi, nixos-shell: enable strictDeps and structuredAttrs
 Date: Sun, 13 Dec 2026 23:40:31 +0000
-Message-ID: <601271.closed.1797205231@nixpkgs.nixlore.dev>
-In-Reply-To: <601271@nixpkgs.nixlore.dev>
-References: <601271@nixpkgs.nixlore.dev>
+Message-ID: <601280.closed.1797205231@nixpkgs.nixlore.dev>
+In-Reply-To: <601280@nixpkgs.nixlore.dev>
+References: <601280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601280
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
