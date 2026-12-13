@@ -1,50 +1,31 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/66] python3Packages: fix tests in the darwin sandbox
-Date: Sun, 13 Dec 2026 20:11:57 +0000
-Message-ID: <601992@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/66] python3Packages.pytomorrowio: allow local networking on darwin
+Date: Sun, 13 Dec 2026 20:11:58 +0000
+Message-ID: <601992.patch.f36c03014e44@nixpkgs.nixlore.dev>
+In-Reply-To: <601992@nixpkgs.nixlore.dev>
+References: <601992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601992/commits/f36c03014e44e8078f68000612a2e515825fc6f1
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601992
-base-commit: 95298fe40cdc412ed8e90e600ba8bfe6bdfc85d9
+ pkgs/development/python-modules/pytomorrowio/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/python-modules/pytomorrowio/default.nix b/pkgs/development/python-modules/pytomorrowio/default.nix
+index 683f112ddedb..8201989aa5d1 100644
+--- a/pkgs/development/python-modules/pytomorrowio/default.nix
++++ b/pkgs/development/python-modules/pytomorrowio/default.nix
+@@ -20,6 +20,8 @@ buildPythonPackage rec {
+ 
+   propagatedBuildInputs = [ aiohttp ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     pytest-aiohttp
+     pytest-asyncio
