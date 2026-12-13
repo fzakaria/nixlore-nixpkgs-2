@@ -1,17 +1,18 @@
-From: "Valodim" <Valodim@users.noreply.github.com>
+From: "DmitrySkibitsky" <DmitrySkibitsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nginxModules.lua is broken.
-Date: Mon, 05 Oct 2026 07:16:23 +0000
-Message-ID: <227759.c5989882031@nixpkgs.nixlore.dev>
-In-Reply-To: <227759@nixpkgs.nixlore.dev>
-References: <227759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotifast: 0.17.3 -> 0.18.0
+Date: Sun, 13 Dec 2026 01:07:20 +0000
+Message-ID: <601228.c7663354942@nixpkgs.nixlore.dev>
+In-Reply-To: <601228@nixpkgs.nixlore.dev>
+References: <601228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227759#issuecomment-5989882031
-X-GitHub-Login: Valodim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601228#issuecomment-7663354942
+X-GitHub-Login: DmitrySkibitsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For those coming back here when `set_by_lua` calls started crashing: it seems that develkit is currently somehow broken, see https://github.com/vision5/ngx_devel_kit/issues/43
+@Cleboost Thank you for the update, but could you please close this PR? As I don’t have merge permissions for the master branch, I can’t merge this PR, but I can approve PRs created by the bot and merge them into the master branch myself.
+I went into more detail about this in the previous PR: https://github.com/NixOS/nixpkgs/pull/596178#issuecomment-7324208187
 
-I didn't dig deeper on this one, but moved from `set_by_lua` to a `rewrite_by_lua_block` and dropped develkit
+We closed that pull request; the bot was able to create a new pull request https://github.com/NixOS/nixpkgs/pull/596569 , and I merged it myself.
