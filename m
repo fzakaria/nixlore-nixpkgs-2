@@ -1,29 +1,37 @@
 From: "lepinx" <lepinx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] frigate: add hailo8l support
-Date: Sun, 13 Dec 2026 21:37:09 +0000
-Message-ID: <591153.c7680840009@nixpkgs.nixlore.dev>
-In-Reply-To: <591153@nixpkgs.nixlore.dev>
-References: <591153@nixpkgs.nixlore.dev>
+Date: Sun, 13 Dec 2026 23:13:15 +0000
+Message-ID: <591153.rc4906779571@nixpkgs.nixlore.dev>
+In-Reply-To: <591153.rc4906686180@nixpkgs.nixlore.dev>
+References: <591153@nixpkgs.nixlore.dev> <591153.rc4906686180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591153#issuecomment-7680840009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591153#discussion_r4906779571
 X-GitHub-Login: lepinx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213213709.uy2mhLtqo-l9oBzO61YUNkgA6Dpgv2EC0rh-AEKIFKQ@z>
+Message-ID: <20261213231315.hr_8tv5BDpNTGEk52OxvC6eXbLQGnjfSTPBVYXq1p2U@z>
 
-Disclosure: I used an AI assistant to help draft this; every version, path and claim below was verified by building and running it on my hardware.
+> diff --git a/nixos/modules/services/video/frigate.nix b/nixos/modules/services/video/frigate.nix
+> @@ -736,6 +737,9 @@ in
+>        pcie.enable = mkDefault withCoralPCI;
+>      };
+>  
+> +    boot.extraModulePackages = lib.optionals withHailo8l [ config.boot.kernelPackages.hailo8 ];
+> +    hardware.firmware = lib.optionals withHailo8l [ pkgs.hailo8-firmware ];
+> +
 
-`hailo_platform` (pyhailort) is what the detector imports and it is not in this PR. I packaged it on top of `hailort_4` from here and it works with Frigate 0.17.2.
+Disclosure: drafted with an AI assistant; I verified the device behaviour below on real hardware myself.
 
-Facts that cost me time, in case they help whoever writes it:
+Agreed on a separate `hardware.hailo8l`, and that this PR should not carry the driver.
 
-- pybind11 must be 2.13.6, which is upstream's pin; 3.0.4 does not compile against these bindings.
-- `future` has to go from `install_requires` on 3.13.
-- It needs `hailort_4`'s `src` and patch set, not only the built library, because the binding translation units include headers from the source tree.
-- `setup.py` drives cmake itself: `dontUseCmakeConfigure = true`, and `HAILORT_INCLUDE_DIR`, `LIBHAILORT_PATH`, `PYTHON_EXECUTABLE` are forwarded as cmake variables.
-- Built artifact is `_pyhailort.cpython-313-x86_64-linux-gnu.so`.
-- Without the udev mode rule on `/dev/hailo0` the detector cannot open the device.
+One thing the module needs that the current snippet lacks is the udev mode rule. `hailo_pci` creates `/dev/hailo0` as `root:root 0600`, and a non-root consumer then gets `HAILO_OUT_OF_PHYSICAL_DEVICES`. Upstream ships:
 
-Verified on a Hailo-8L (`1e60:2864`): `hailortcli fw-control identify` reports HAILO8L and the detector runs across 4 cameras.
+```
+SUBSYSTEM=="hailo_chardev", MODE="0666"
+```
+
+Kernel note: `hailo_pci` 4.24.0 oopses on 6.18 in `hailo_vdma_buffer_map()` (`mmap_read_lock` with a NULL `mm`) and wedges the card until reboot; it works on 6.12. Probably worth a line in the option description.
+
+I can open the module as its own PR if that is easier to review.
