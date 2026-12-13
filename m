@@ -1,35 +1,15 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] pantheon.switchboard-with-plugs: Set dontMoveSystemdUserUnits
-Date: Sun, 13 Dec 2026 09:23:58 +0000
-Message-ID: <601757.patch.a0e5cea9ddeb@nixpkgs.nixlore.dev>
-In-Reply-To: <601757@nixpkgs.nixlore.dev>
-References: <601757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] besu, cgminer, gummi and 4 more: enable strictDeps and structuredAttrs
+Date: Sun, 13 Dec 2026 09:24:26 +0000
+Message-ID: <601560.c7669705962@nixpkgs.nixlore.dev>
+In-Reply-To: <601560@nixpkgs.nixlore.dev>
+References: <601560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601757/commits/a0e5cea9ddeb5a8be48cfa2e97e40cd05071cc44
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601560#issuecomment-7669705962
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-mv: '/nix/store/xxx-switchboard-with-plugs-8.0.3/lib/systemd/user/pantheon-parental-controls-client.service'
-and '/nix/store/xxx-switchboard-with-plugs-8.0.3/share/systemd/user/pantheon-parental-controls-client.service'
-are the same file
----
- pkgs/desktops/pantheon/apps/switchboard/wrapper.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/desktops/pantheon/apps/switchboard/wrapper.nix b/pkgs/desktops/pantheon/apps/switchboard/wrapper.nix
-index f95d1cdb63cd..4731be6a7607 100644
---- a/pkgs/desktops/pantheon/apps/switchboard/wrapper.nix
-+++ b/pkgs/desktops/pantheon/apps/switchboard/wrapper.nix
-@@ -44,6 +44,9 @@ stdenv.mkDerivation {
-   dontConfigure = true;
-   dontBuild = true;
- 
-+  # $output/lib/systemd/user is already a symlink
-+  dontMoveSystemdUserUnits = true;
-+
-   preferLocalBuild = true;
-   allowSubstitutes = false;
-   strictDeps = true;
+That's an odd way to group packages 🤣 Can you slice qdigidoc and web-eid app into a separate PR? Happy to review and merge these, but I'm the wrong person to review the rest.
