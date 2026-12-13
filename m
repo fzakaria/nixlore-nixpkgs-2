@@ -1,57 +1,30 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyvex: fix build
-Date: Sun, 13 Dec 2026 12:57:28 +0000
-Message-ID: <601842.patch.46f2a165c183@nixpkgs.nixlore.dev>
-In-Reply-To: <601842@nixpkgs.nixlore.dev>
-References: <601842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] worktrunk-sync: 0.3.1 -> 0.6.1
+Date: Sun, 13 Dec 2026 13:15:23 +0000
+Message-ID: <589762.c7672959419@nixpkgs.nixlore.dev>
+In-Reply-To: <589762@nixpkgs.nixlore.dev>
+References: <589762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601842/commits/46f2a165c1836c4f032ccb3ceb32180c0556426c
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589762#issuecomment-7672959419
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyvex/default.nix | 5 +++--
- pkgs/top-level/python-packages.nix                | 4 ++--
- 2 files changed, 5 insertions(+), 4 deletions(-)
+@steveej wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/pyvex/default.nix b/pkgs/development/python-modules/pyvex/default.nix
-index d40fca51154e..4643018c127d 100644
---- a/pkgs/development/python-modules/pyvex/default.nix
-+++ b/pkgs/development/python-modules/pyvex/default.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   stdenv,
--  bitstring,
-+  bitstring_4,
-   buildPackages,
-   buildPythonPackage,
-   cffi,
-@@ -34,7 +34,8 @@ buildPythonPackage (finalAttrs: {
-   ];
- 
-   dependencies = [
--    bitstring
-+    # pyvex requires bitstring<5 (uses the removed ConstBitStream API)
-+    bitstring_4
-     cffi
-   ];
- 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7fca2a405b04..02eb2203c948 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2525,8 +2525,8 @@ self: super: with self; {
- 
-   bitstring = callPackage ../development/python-modules/bitstring { };
- 
--  # Only for pyln-proto, which still uses the bitstring 4 API; remove once
--  # pyln-proto supports bitstring 5.
-+  # Only for pyln-proto and pyvex, which still use the bitstring 4 API; remove once
-+  # they support bitstring 5.
-   bitstring_4 = callPackage ../development/python-modules/bitstring/4.nix { };
- 
-   bitstruct = callPackage ../development/python-modules/bitstruct { };
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: steveej is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: steveej is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
