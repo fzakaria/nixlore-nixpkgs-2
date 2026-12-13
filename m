@@ -1,68 +1,31 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.ms-python.python: pass every propagatedBuildInputs element to buildPythonPath
-Date: Sun, 13 Dec 2026 05:00:01 +0000
-Message-ID: <601685@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.ms-python.python: pass every propagatedBuildInputs element to buildPythonPath
+Date: Sun, 13 Dec 2026 05:00:02 +0000
+Message-ID: <601685.patch.a8b51d9b128f@nixpkgs.nixlore.dev>
+In-Reply-To: <601685@nixpkgs.nixlore.dev>
+References: <601685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601685/commits/a8b51d9b128fc296923747453a1e529502e2eec7
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`postPatch` runs `buildPythonPath "$propagatedBuildInputs"`.  Since buildVscodeMarketplaceExtension enables `__structuredAttrs` (ff6b395f209e, #538285), `$propagatedBuildInputs` expands to the first array element only (debugpy).  `run-jedi-language-server.py` therefore adds only the debugpy site directory to `sys.path` and then imports `jedi_language_server`.
-
-This passes `"${propagatedBuildInputs[*]}"`.
-
-Before (first line of `python_files/run-jedi-language-server.py`, cache.nixos.org output):
-```
-site.addsitedir(p, k), ['/nix/store/...-python3.14-debugpy-1.8.22/lib/python3.14/site-packages']
-```
-After (x86_64-linux, local build):
-```
-site.addsitedir(p, k), ['/nix/store/...-python3.14-debugpy-1.8.22/lib/python3.14/site-packages','/nix/store/...-python3.14-jedi-language-server-0.47.0/lib/python3.14/site-packages','/nix/store/...-python3.14-docstring-to-markdown-0.17/lib/python3.14/site-packages', ...]
-```
-The fixed path list has jedi-language-server and its 11 dependencies.
-
-Sandbox builds on GitHub runners, Nixpkgs 478c8314389e without (before) and with (after) this commit, x86_64-linux and aarch64-linux:
-```
-before: run-jedi-language-server.py adds 1 site directory (debugpy)
-after:  run-jedi-language-server.py adds 13 site directories (debugpy, jedi-language-server and its 11 dependencies)
-```
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601685
-base-commit: 42119f4a80cf6c17bfbc47da81c7ca3c960ae939
+ .../editors/vscode/extensions/ms-python.python/default.nix      | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/editors/vscode/extensions/ms-python.python/default.nix b/pkgs/applications/editors/vscode/extensions/ms-python.python/default.nix
+index d88989b0b40d..37c2c5e3f4a2 100644
+--- a/pkgs/applications/editors/vscode/extensions/ms-python.python/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/ms-python.python/default.nix
+@@ -54,7 +54,7 @@ vscode-utils.buildVscodeMarketplaceExtension {
+     rm -r python_files/lib
+     mkdir -p python_files/lib/python/
+     ln -s ${python3.pkgs.debugpy}/lib/*/site-packages/debugpy python_files/lib/python/
+-    buildPythonPath "$propagatedBuildInputs"
++    buildPythonPath "''${propagatedBuildInputs[*]}"
+     for i in python_files/*.py; do
+       patchPythonScript "$i"
+     done
