@@ -1,48 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lemmy-ui: 0.19.21 -> 0.19.22
-Date: Sun, 13 Dec 2026 23:05:19 +0000
-Message-ID: <602111.patch.c79c57855a62@nixpkgs.nixlore.dev>
-In-Reply-To: <602111@nixpkgs.nixlore.dev>
-References: <602111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teeworlds: drop unused lua input
+Date: Sun, 13 Dec 2026 23:05:20 +0000
+Message-ID: <602031.c7682236958@nixpkgs.nixlore.dev>
+In-Reply-To: <602031@nixpkgs.nixlore.dev>
+References: <602031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602111/commits/c79c57855a621b47e4cfafa3df12f3223145ffab
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602031#issuecomment-7682236958
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/le/lemmy-ui/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/le/lemmy-ui/package.nix b/pkgs/by-name/le/lemmy-ui/package.nix
-index 9c0abee7a9c2..722a69e9c198 100644
---- a/pkgs/by-name/le/lemmy-ui/package.nix
-+++ b/pkgs/by-name/le/lemmy-ui/package.nix
-@@ -14,14 +14,14 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "lemmy-ui";
--  version = "0.19.21";
-+  version = "0.19.22";
- 
-   src = fetchFromGitHub {
-     owner = "LemmyNet";
-     repo = "lemmy-ui";
-     tag = finalAttrs.version;
-     fetchSubmodules = true;
--    hash = "sha256-2M5noLwLo6x44dfrwLkz+X3BUpSiWoXmoahGGT94yak=";
-+    hash = "sha256-+MbZbQT1HxTuBru2gwd+YzE91faoSMT0G11MHeRqr0E=";
-   };
- 
-   nativeBuildInputs = [
-@@ -39,7 +39,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     inherit (finalAttrs) pname version src;
-     pnpm = pnpm_11;
-     fetcherVersion = 4;
--    hash = "sha256-hCyA8hKamPKfxJ8nq7wj+teoihhsijBnLGY6KI5DCbg=";
-+    hash = "sha256-slHRaBbao+Ocr5PeTXIfonkKDPfABrke9CHJubNdE3w=";
-   };
- 
-   buildPhase = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 602031`
+Commit: `bb8e2d2f0320c18adf051ded2c865486b08d4c64`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- teeworlds-server
+- teeworlds
+
+---
+### `aarch64-linux`
+
+  ✅ 2 packages built:
+
+- teeworlds-server
+- teeworlds
+
+---
+### `aarch64-darwin`
+
+  ✅ 2 packages built:
+
+- teeworlds-server
+- teeworlds
