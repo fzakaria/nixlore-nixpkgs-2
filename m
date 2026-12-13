@@ -1,31 +1,28 @@
-From: "Yueh-Shun Li" <shamrocklee@posteo.net>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] losslesscut: fix unstable version commit date (3.70.2-unstable-2026-10-24 -> 3.70.2-unstable-2026-10-29)
-Date: Sun, 13 Dec 2026 23:28:52 +0000
-Message-ID: <602117.patch.b4742c479f8e@nixpkgs.nixlore.dev>
-In-Reply-To: <602117@nixpkgs.nixlore.dev>
-References: <602117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-wrapper,bintools-wrapper: quote response files correctly
+Date: Sun, 13 Dec 2026 23:31:34 +0000
+Message-ID: <598900.c7682634177@nixpkgs.nixlore.dev>
+In-Reply-To: <598900@nixpkgs.nixlore.dev>
+References: <598900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602117/commits/b4742c479f8e08adae1de4e3c33ca9e5429c5188
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598900#issuecomment-7682634177
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261213233134.dq255pHFaaeAjUf7taM8SgBtxQPUs9e0aPrI_88TIEA@z>
 
----
- pkgs/by-name/lo/losslesscut/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> I guess a link to LLVM parser implementation would be helpful. I can double-check the sources later myself 🫠
 
-diff --git a/pkgs/by-name/lo/losslesscut/package.nix b/pkgs/by-name/lo/losslesscut/package.nix
-index 89284c0148c9..65da1369b3c3 100644
---- a/pkgs/by-name/lo/losslesscut/package.nix
-+++ b/pkgs/by-name/lo/losslesscut/package.nix
-@@ -19,7 +19,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "losslesscut";
--  version = "3.70.2-unstable-2026-10-24";
-+  version = "3.70.2-unstable-2026-10-29";
- 
-   src = fetchFromGitHub {
-     owner = "mifi";
+The code is all over the place, but eventually the `ExpansionContext::expandResponseFile()` function is called...
+
+https://github.com/llvm/llvm-project/blob/55812af9cebb0995d501277464c04e7f5c7dd76e/llvm/lib/Support/CommandLine.cpp#L1162
+
+...which tokenizes the file with `Tokenizer::run()`...
+
+https://github.com/llvm/llvm-project/blob/cafc56ea93bae9ea41e9f156e6dd88e4ade5860e/llvm/tools/llvm-rc/ResourceScriptToken.cpp#L168
+
+...which only recognizes strings of the form `"..."`, `L"..."`, and `l"..."`
+
+https://github.com/llvm/llvm-project/blob/cafc56ea93bae9ea41e9f156e6dd88e4ade5860e/llvm/tools/llvm-rc/ResourceScriptToken.cpp#L331
