@@ -1,64 +1,75 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Hal223" <Hal223@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] geant4: 11.4.3 -> 11.5.0
-Date: Mon, 07 Dec 2026 02:13:42 +0000
-Message-ID: <598557.patch.53ca17fdcfe8@nixpkgs.nixlore.dev>
-In-Reply-To: <598557@nixpkgs.nixlore.dev>
-References: <598557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fresh-editor: 0.5.4 -> 0.5.11
+Date: Sun, 13 Dec 2026 09:50:21 +0000
+Message-ID: <601763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598557/commits/53ca17fdcfe814c10ede4adfc48609341f4825e6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601763
+X-GitHub-Login: Hal223
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261213095021.7qX19aO7Y_SnMHaiShOFnWoO_Xnm2JUaWmACBVFukjs@z>
+
+Updating Fresh from 0.5.4 to 0.5.11
+
+Change log: 
+- https://github.com/sinelaw/fresh/releases/tag/v0.5.11
+- https://github.com/sinelaw/fresh/releases/tag/v0.5.10
+- https://github.com/sinelaw/fresh/releases/tag/v0.5.9
+- https://github.com/sinelaw/fresh/releases/tag/v0.5.8
+- https://github.com/sinelaw/fresh/releases/tag/v0.5.7
+
+## AI disclosure 
+Claude Code (Claude Opus 5.5) was used in assisting tracing testing errors, proposing fixes, and double checking that I am following within the community guidelines 
+
+## Things done
+
+Test changes needed for the new release:
+- Tests call `setsid` , added `util-linux` to `nativeCheckInputs` 
+- A test checks the update cache is not under the temp dir, `preCheck` sets a writable `HOME` and a separate `TMPDIR` to account for this
+- skipped tests that spawn `sh` through a PTY or use `#!/usr/bin/env`, which the
+  sandbox can not provide
+- getting intermittent results, 2/5 identical builds failed due to `crash_during_an_in_place_write_keeps_the_unsaved_work` skipped this
+- appended new `plugins::embedded::tests` skips, previous change added this due to import paths issues
+
+Testing the application:
+- basic functionality:navigation, editing, saving, shortcuts, and syntax highlighting
+- plugin support: since most plugin tests are skipped , ran git find file and git grep using fresh's command-palette, plugins did appear in a new cache folder with logs of calling, reran build with `--noplugins` as a controll 
+
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/ge/geant4/datasets.nix | 8 ++++----
- pkgs/by-name/ge/geant4/package.nix  | 4 ++--
- 2 files changed, 6 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/by-name/ge/geant4/datasets.nix b/pkgs/by-name/ge/geant4/datasets.nix
-index 87e9a9d62c6a..3162b3e1c9ec 100644
---- a/pkgs/by-name/ge/geant4/datasets.nix
-+++ b/pkgs/by-name/ge/geant4/datasets.nix
-@@ -59,8 +59,8 @@ builtins.listToAttrs (
- 
-       {
-         pname = "G4EMLOW";
--        version = "8.8";
--        sha256 = "sha256-tgz9YxdvXRYQfiols1sjUVUDLRc110lnDKUP7eEmJM8=";
-+        version = "9.0";
-+        sha256 = "sha256-QT+/7ipb++PKcOWUe9s8jcldyOkOtmNr6WWINjggwx8=";
-         envvar = "LE";
-       }
- 
-@@ -73,8 +73,8 @@ builtins.listToAttrs (
- 
-       {
-         pname = "G4RadioactiveDecay";
--        version = "6.1.2";
--        sha256 = "sha256-pA1+Prxk01VVxKSdD/HglFzWBdhDVNBTEhKTkUyuoTo=";
-+        version = "6.1.4";
-+        sha256 = "sha256-3rH4YDE08L0A7Pomf0ObxE3WjTloKw7bHIYMy1X+sYc=";
-         envvar = "RADIOACTIVE";
-       }
- 
-diff --git a/pkgs/by-name/ge/geant4/package.nix b/pkgs/by-name/ge/geant4/package.nix
-index c725ef07ec1b..09fe935aa0d1 100644
---- a/pkgs/by-name/ge/geant4/package.nix
-+++ b/pkgs/by-name/ge/geant4/package.nix
-@@ -38,12 +38,12 @@ let
- in
- 
- stdenv.mkDerivation (finalAttrs: {
--  version = "11.4.3";
-+  version = "11.5.0";
-   pname = "geant4";
- 
-   src = fetchurl {
-     url = "https://cern.ch/geant4-data/releases/geant4-v${finalAttrs.version}.tar.gz";
--    hash = "sha256-8ZK9WApuOk9gYADoHD99cIlkTeKQakIjPZ8iO3S0qUQ=";
-+    hash = "sha256-FMOKRo2nWJjQGYF7VuHqPP+vlUz0PlEDOMiDdFo01mM=";
-   };
- 
-   # Fix broken paths in a .pc
+GitHub: https://github.com/NixOS/nixpkgs/pull/601763
+base-commit: 2329eece176af66bf67d4dc865045ba9143f3065
