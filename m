@@ -1,31 +1,31 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/80] ffuf: allow local networking on darwin
-Date: Sun, 13 Dec 2026 19:57:07 +0000
-Message-ID: <601985.patch.b5f0348ac6cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/80] filebrowser: allow local networking on darwin
+Date: Sun, 13 Dec 2026 19:57:08 +0000
+Message-ID: <601985.patch.776f1d8a5205@nixpkgs.nixlore.dev>
 In-Reply-To: <601985@nixpkgs.nixlore.dev>
 References: <601985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601985/commits/b5f0348ac6cd1d66c8ace85ba6a0306b710385bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601985/commits/776f1d8a5205f4137766c03a665ddf280591f132
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ff/ffuf/package.nix | 2 ++
+ pkgs/by-name/fi/filebrowser/package.nix | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/ff/ffuf/package.nix b/pkgs/by-name/ff/ffuf/package.nix
-index a9126d473022..6dbb2966f623 100644
---- a/pkgs/by-name/ff/ffuf/package.nix
-+++ b/pkgs/by-name/ff/ffuf/package.nix
-@@ -30,6 +30,8 @@ buildGoModule (finalAttrs: {
- 
-   versionCheckProgramArg = "-V";
+diff --git a/pkgs/by-name/fi/filebrowser/package.nix b/pkgs/by-name/fi/filebrowser/package.nix
+index 2e75481654d2..74dd514a6b2c 100644
+--- a/pkgs/by-name/fi/filebrowser/package.nix
++++ b/pkgs/by-name/fi/filebrowser/package.nix
+@@ -85,6 +85,8 @@ buildGoModule {
+     "-X github.com/filebrowser/filebrowser/v2/version.Version=v${version}"
+   ];
  
 +  __darwinAllowLocalNetworking = true;
 +
-   checkFlags = [
-     # These integration tests require a local server
-     "-skip=^(TestE2E_JSONOutput|TestE2E_DefaultMatcher|TestE2E_MatcherSuppressesDefault)$"
+   passthru = {
+     updateScript = nix-update-script {
+       extraArgs = [
