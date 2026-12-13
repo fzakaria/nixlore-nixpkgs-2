@@ -1,15 +1,17 @@
-From: "David-Moody" <David-Moody@users.noreply.github.com>
+From: "al3xtjames" <al3xtjames@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextflow: 26.10.7 -> 26.10.8
-Date: Sun, 13 Dec 2026 23:17:18 +0000
-Message-ID: <601976.c7682419493@nixpkgs.nixlore.dev>
-In-Reply-To: <601976@nixpkgs.nixlore.dev>
-References: <601976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnuplot: Fix build on Darwin
+Date: Sun, 13 Dec 2026 23:17:34 +0000
+Message-ID: <601750.r6322854514@nixpkgs.nixlore.dev>
+In-Reply-To: <601750@nixpkgs.nixlore.dev>
+References: <601750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601976#issuecomment-7682419493
-X-GitHub-Login: David-Moody
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601750#pullrequestreview-6322854514
+X-GitHub-Login: al3xtjames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't currently have access to a MacOS machine for building / testing purposes so I can't support that case. Are prior versions already broken for MacOS and/or do we just drop MacOS support?
+Approved.
+
+Reviewed-by: al3xtjames <al3xtjames@users.noreply.github.com>
