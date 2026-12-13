@@ -1,37 +1,36 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "con-f-use" <con-f-use@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] artalk: 2.10.1 -> 2.10.1-unstable-2026-12-07
-Date: Sun, 13 Dec 2026 18:11:15 +0000
-Message-ID: <597334.r6321363145@nixpkgs.nixlore.dev>
-In-Reply-To: <597334@nixpkgs.nixlore.dev>
-References: <597334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.devpi-*: updates & broken test
+Date: Sun, 13 Dec 2026 18:11:38 +0000
+Message-ID: <584100.c7677552351@nixpkgs.nixlore.dev>
+In-Reply-To: <584100@nixpkgs.nixlore.dev>
+References: <584100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597334#pullrequestreview-6321363145
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584100#issuecomment-7677552351
+X-GitHub-Login: con-f-use
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-Approved.
-
-Ideally upstream would cut a release. I however skimmed the git log, this seems fine.
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 597334 --tests`
-Commit: `89bcb6d9d3ad21082aaa50be21a554322aab6d93`
+Command: `nixpkgs-review pr 584100`
+Commit: `c34f213738c1b2a98cdf0aef139e09914415234f`
 
 ---
-### `aarch64-linux`
+### `x86_64-linux`
 
-  ✅ 1 test built:
+  ✅ 10 packages built:
 
-- artalk.tests.artalk
-
-  ✅ 1 package built:
-
-- artalk
-
-Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
+- python313Packages.devpi-common
+- devpi-server
+- python313Packages.devpi-ldap
+- python313Packages.devpi-web
+- python314Packages.devpi-common
+- python313Packages.devpi-server
+- python314Packages.devpi-server
+- devpi-client
+- python314Packages.devpi-web
+- python314Packages.devpi-ldap
