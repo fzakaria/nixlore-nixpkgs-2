@@ -1,15 +1,19 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] surrealdb: fix build with system zstd and jemalloc
-Date: Sun, 13 Dec 2026 19:08:40 +0000
-Message-ID: <601904.merged.1797188920@nixpkgs.nixlore.dev>
-In-Reply-To: <601904@nixpkgs.nixlore.dev>
-References: <601904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proton-ge-bin: GE-Proton11-16 -> GE-Proton11-17
+Date: Sun, 13 Dec 2026 19:08:45 +0000
+Message-ID: <601961.r6321641146@nixpkgs.nixlore.dev>
+In-Reply-To: <601961@nixpkgs.nixlore.dev>
+References: <601961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601904
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601961#pullrequestreview-6321641146
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 98fedb870818ccb44608846a77890334565c1df1.
+Approved.
+
+Been running this version for a few days, looks good.
+
+Reviewed-by: Gliczy <Gliczy@users.noreply.github.com>
