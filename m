@@ -1,16 +1,54 @@
-From: "m0nhawk" <m0nhawk@users.noreply.github.com>
+From: "C0D3-M4513R" <C0D3-M4513R@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] codex: 0.175.0 -> 0.177.4
-Date: Fri, 11 Dec 2026 16:30:38 +0000
-Message-ID: <600896@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bitfocus-companion: more customisation over LD_LIBRARY_PATH
+Date: Sun, 13 Dec 2026 01:38:18 +0000
+Message-ID: <601630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600896
-X-GitHub-Login: m0nhawk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601630
+X-GitHub-Login: C0D3-M4513R
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211163038.9kvyFYClCiFHKgOaam_tahmQZFqsEq0JzMWPIVylOqk@z>
+Message-ID: <20261213013818.l0yvTSsXH9_vTIWdL-jsrMMW1ZXSDoSq0QLAhg5e5bE@z>
 
+This commit makes the LD_LIBRARY_PATH user customisable, via overrides. This also changes the LD_LIBRARY_PATH in the wrapper to add onto it, instead of completely replacing LD_LIBRARY_PATH.
+
+This change is necessary, as some modules require certain system-libraries to exist in order to function. An example of this is the surface-midi module, which require alsa.
+I am also working on updating the pulseaudio-server module, which requires pulseaudio.
+Furthermore I have created a pipewire-server module, which requires pipewire.
+
+This pr DOES NOT add all those libs. Instead it just provides a way for users to add libs via overrides, as there might be many more modules, which require libraries and it is unclear how many users would be using those modules in the first place.
+
+supersedes: #591916
+
+@Tiebe What do you think of this?
+
+https://github.com/NixOS/nixpkgs/pull/591916#pullrequestreview-6015995946
+
+Confirmed working via home-manager:
+```nix
+{config, lib, pkgs, nixpkgs-companion, ...}:
+
+let 
+ companion = nixpkgs-companion.pkgs.bitfocus-companion.override (previous: {
+    moduleLibraries = (previous.moduleLibraries or []) ++ [
+      pkgs.udev
+      pkgs.libusb1
+      pkgs.alsa-lib
+      pkgs.libpulseaudio
+      pkgs.pipewire
+    ];
+  });
+
+in
+{
+  systemd.user.services.companion = {
+    Service = {
+      ExecStart = "${lib.getExe companion} --extra-module-path ${config.home.homeDirectory}/Projects/Companion/dev-modules";
+    };
+  };
+}
+```
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
@@ -46,5 +84,5 @@ Message-ID: <20261211163038.9kvyFYClCiFHKgOaam_tahmQZFqsEq0JzMWPIVylOqk@z>
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600896
-base-commit: b2b65c6b96acb5588fabbad157ba2b89c0bf2135
+GitHub: https://github.com/NixOS/nixpkgs/pull/601630
+base-commit: 9a8037a80510c2ecba58bf6f5fd1d865f3c9ef89
