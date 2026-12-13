@@ -1,74 +1,59 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jrl-cmakemodules: fix typo in strictDeps, fix resulting failing build
-Date: Sun, 13 Dec 2026 21:14:05 +0000
-Message-ID: <601596.c7680485434@nixpkgs.nixlore.dev>
-In-Reply-To: <601596@nixpkgs.nixlore.dev>
-References: <601596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jsonrpclib-pelix: 1.2.0 -> 1.2.1
+Date: Sun, 13 Dec 2026 21:14:10 +0000
+Message-ID: <601805.c7680486711@nixpkgs.nixlore.dev>
+In-Reply-To: <601805@nixpkgs.nixlore.dev>
+References: <601805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601596#issuecomment-7680485434
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601805#issuecomment-7680486711
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-diffoscope
+## :x: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a61d6cb`](https://github.com/Defelo/nixpkgs-review-gha/commit/a61d6cbe01eeb54effe6af7ac3a38d3cc577d205))
+
+Command: `nixpkgs-review pr 601805`
+Commit: [`0c586e212db567fb2631be4e7857218d8c9fd446`](https://github.com/NixOS/nixpkgs/commit/0c586e212db567fb2631be4e7857218d8c9fd446) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0c586e212db567fb2631be4e7857218d8c9fd446..pull/601805/head))
+Merge: [`e253b88792335d564a7cd56bbc116a14e72583ca`](https://github.com/NixOS/nixpkgs/commit/e253b88792335d564a7cd56bbc116a14e72583ca)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/49163900769/attempts/1
+
+Download packages from cache:
+
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/snqqdlnk4w63xdm85vr32a3rks84hwms-python3.14-jsonrpclib-pelix-1.2.1-dist \
+  /nix/store/vkb7flj3g67r55438d4mk6kvqfz5bcj0-electrum-grs-4.5.4 \
+  /nix/store/051nllzlam0lid0vi44dvghqbd1qw1zi-electrum-4.8.4-dist \
+  /nix/store/6yixd1q2cnb25029vmgijp8099kb4wl8-python3.14-jsonrpclib-pelix-1.2.1 \
+  /nix/store/02vgzahwbcynmc1x463y8w35snblqkwy-python3.13-jsonrpclib-pelix-1.2.1 \
+  /nix/store/3dnjkhhmrxii6xprjp880d40f0xn7bz8-electrum-grs-4.5.4-dist \
+  /nix/store/gmmr363pi9hiyi5saj3az2z7nr1qfmhj-python3.13-jsonrpclib-pelix-1.2.1-dist \
+  /nix/store/pyn86ki3bpdvxbg92my8gha2nd8g3dfh-electrum-4.8.4 \
+  /nix/store/akq2ls4hf3yzj1a9yqgrgr2xq1ccvg35-electron-cash-4.4.6-dist \
+  /nix/store/4kyzaqf5rz0xvs5fsmcyh7j4d1ki24z2-electron-cash-4.4.6
 ```
-/nix/store/0w4d5l2f9hcrl9xwbzpg4k0sz4i8854x-jrl-cmakemodules-2.4.0
---- result-local
-+++ result-remote
-├── stat {}
-│ @@ -1,7 +1,7 @@
-│  
-│    Size: 66        	Blocks: 8          IO Block: 4096   symbolic link
-│  Device: 259,3	Access: (0777/lrwxrwxrwx)  Uid: ( 1000/sigmanificient)   Gid: (  100/   users)
-│  
-│ -Modify: 2026-12-13 21:11:35.337640298 +0000
-│ +Modify: 2026-12-13 21:13:25.284308296 +0000
-│   --- result-local/share
-├── +++ result-remote/share
-│ │   --- result-local/share/cmake
-│ ├── +++ result-remote/share/cmake
-│ │ │   --- result-local/share/cmake/jrl-cmakemodules
-│ │ ├── +++ result-remote/share/cmake/jrl-cmakemodules
-│ │ │ │   --- result-local/share/cmake/jrl-cmakemodules/fix-license.sh
-│ │ │ ├── +++ result-remote/share/cmake/jrl-cmakemodules/fix-license.sh
-│ │ │ │ @@ -1,8 +1,8 @@
-│ │ │ │ +#!/bin/sh
-│ │ │ │ -#!/nix/store/0pyz2yqh3dicxn8sgiqgbvp052rxm42h-bash-5.3p20/bin/sh
-│ │ │ │  # Copyright (C) 2008-2014 LAAS-CNRS, JRL AIST-CNRS.
-│ │ │ │  #
-│ │ │ │  # This program is free software: you can redistribute it and/or modify
-│ │ │ │  # it under the terms of the GNU General Public License as published by
-│ │ │ │  # the Free Software Foundation, either version 3 of the License, or
-│ │ │ │  # (at your option) any later version.
-│ │ │ │  #
-│ │ │ │ ├── stat {}
-│ │ │ │ │ @@ -1,7 +1,7 @@
-│ │ │ │ │  
-│ │ │ │ │ +  Size: 1394      	Blocks: 8          IO Block: 4096   regular file
-│ │ │ │ │ -  Size: 1449      	Blocks: 8          IO Block: 4096   regular file
-│ │ │ │ │  Device: 259,3	Access: (0555/-r-xr-xr-x)  Uid: (    0/    root)   Gid: (    0/    root)
-│ │ │ │ │  
-│ │ │ │ │  Modify: 1970-01-01 00:00:01.000000000 +0000
-│ │ │ │   --- result-local/share/cmake/jrl-cmakemodules/git-archive-all.sh
-│ │ │ ├── +++ result-remote/share/cmake/jrl-cmakemodules/git-archive-all.sh
-│ │ │ │ @@ -1,8 +1,8 @@
-│ │ │ │ +#!/bin/bash -
-│ │ │ │ -#!/nix/store/0pyz2yqh3dicxn8sgiqgbvp052rxm42h-bash-5.3p20/bin/bash -
-│ │ │ │  #
-│ │ │ │  # File:        git-archive-all.sh
-│ │ │ │  #
-│ │ │ │  # Description: A utility script that builds an archive file(s) of all
-│ │ │ │  #              git repositories and submodules in the current path.
-│ │ │ │  #              Useful for creating a single tarfile of a git super-
-│ │ │ │  #              project that contains other submodules.
-│ │ │ │ ├── stat {}
-│ │ │ │ │ @@ -1,7 +1,7 @@
-│ │ │ │ │  
-│ │ │ │ │ +  Size: 8187      	Blocks: 16         IO Block: 4096   regular file
-│ │ │ │ │ -  Size: 8242      	Blocks: 24         IO Block: 4096   regular file
-│ │ │ │ │  Device: 259,3	Access: (0555/-r-xr-xr-x)  Uid: (    0/    root)   Gid: (    0/    root)
-│ │ │ │ │  
-│ │ │ │ │  Modify: 1970-01-01 00:00:01.000000000 +0000
-```
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- electrum-ltc
+
+  :white_check_mark: 5 packages built:
+
+- electron-cash
+- electrum-grs
+- python314Packages.jsonrpclib-pelix
+- electrum
+- python313Packages.jsonrpclib-pelix
