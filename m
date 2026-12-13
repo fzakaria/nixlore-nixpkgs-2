@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] dsssl: init at 1.79; docbook2x: added __structuredAttrs = true; docbook-utils: init at 0.6.15; openjade: added dsssl installation; fcron: modernizing
-Date: Sun, 13 Dec 2026 12:37:02 +0000
-Message-ID: <601807.reopened.1797165422@nixpkgs.nixlore.dev>
-In-Reply-To: <601807@nixpkgs.nixlore.dev>
-References: <601807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lxmf: 1.3.1 -> 1.3.2
+Date: Sun, 13 Dec 2026 12:37:38 +0000
+Message-ID: <601723.merged.1797165458@nixpkgs.nixlore.dev>
+In-Reply-To: <601723@nixpkgs.nixlore.dev>
+References: <601723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601807
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601723
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as 24db1e6a81f8b433fc66b19355508d8ce54d6905.
