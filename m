@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] librelp: 1.12.0 -> 1.15.0
-Date: Sun, 13 Dec 2026 17:54:11 +0000
-Message-ID: <597896.merged.1797184451@nixpkgs.nixlore.dev>
-In-Reply-To: <597896@nixpkgs.nixlore.dev>
-References: <597896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] pgadmin4: 9.19 -> 9.20
+Date: Sun, 13 Dec 2026 17:54:12 +0000
+Message-ID: <601913.merged.1797184452@nixpkgs.nixlore.dev>
+In-Reply-To: <601913@nixpkgs.nixlore.dev>
+References: <601913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597896
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601913
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ad10ecd0aeaf9bec0722e03b36e7d529fd5caacb.
+Merged into release-26.11 as b0627db964056ef6b847a816e82cd86add4a9e07.
