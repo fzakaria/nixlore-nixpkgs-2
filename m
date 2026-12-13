@@ -1,50 +1,43 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] bluez-alsa: enable strictDeps and structuredAttrs
-Date: Sun, 13 Dec 2026 10:39:20 +0000
-Message-ID: <601788.patch.03e20d51feac@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cmus: enable strictDeps and structuredAttrs
+Date: Sun, 13 Dec 2026 10:39:21 +0000
+Message-ID: <601788.patch.5c1e6163b999@nixpkgs.nixlore.dev>
 In-Reply-To: <601788@nixpkgs.nixlore.dev>
 References: <601788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601788/commits/03e20d51feacbb112912db577b9547c76cf89c5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601788/commits/5c1e6163b999e928200f67fe988a2c3d8bcf458a
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bl/bluez-alsa/package.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/by-name/cm/cmus/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/by-name/bl/bluez-alsa/package.nix b/pkgs/by-name/bl/bluez-alsa/package.nix
-index f396a7720525..61a31636a4f8 100644
---- a/pkgs/by-name/bl/bluez-alsa/package.nix
-+++ b/pkgs/by-name/bl/bluez-alsa/package.nix
-@@ -35,12 +35,15 @@ stdenv.mkDerivation (finalAttrs: {
-     patchShebangs src/dbus-codegen.py
-   '';
+diff --git a/pkgs/by-name/cm/cmus/package.nix b/pkgs/by-name/cm/cmus/package.nix
+index ab1d92cca55f..c4243bcb1e07 100644
+--- a/pkgs/by-name/cm/cmus/package.nix
++++ b/pkgs/by-name/cm/cmus/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  bashNonInteractive,
+   ncurses,
+   pkg-config,
+   libiconv,
+@@ -138,8 +139,12 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-8hgibGtkiwzenMI9YImIApRmw2EzTwE6RhglALpUkp4=";
+   };
  
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
-   nativeBuildInputs = [
-     autoreconfHook
-+    glib # gdbus-codegen
-     pkg-config
-     python3
--  ]
--  ++ lib.optional systemdSupport systemdLibs;
-+  ];
- 
+   nativeBuildInputs = [ pkg-config ];
    buildInputs = [
-     alsa-lib
-@@ -52,7 +55,8 @@ stdenv.mkDerivation (finalAttrs: {
-     libbsd
++    bashNonInteractive # Shebang of cmus-status-display
      ncurses
    ]
--  ++ lib.optional aacSupport fdk_aac;
-+  ++ lib.optional aacSupport fdk_aac
-+  ++ lib.optional systemdSupport systemdLibs;
- 
-   configureFlags = [
-     (lib.enableFeature aacSupport "aac")
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
