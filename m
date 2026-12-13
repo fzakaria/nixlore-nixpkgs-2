@@ -1,27 +1,19 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sable-next-unwrapped, sable-next: init at 26.12.2
-Date: Sun, 13 Dec 2026 09:44:34 +0000
-Message-ID: <577286.c7669972091@nixpkgs.nixlore.dev>
-In-Reply-To: <577286@nixpkgs.nixlore.dev>
-References: <577286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kage: init at 1.0.3
+Date: Sun, 13 Dec 2026 09:45:24 +0000
+Message-ID: <598820.c7669983141@nixpkgs.nixlore.dev>
+In-Reply-To: <598820@nixpkgs.nixlore.dev>
+References: <598820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577286#issuecomment-7669972091
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598820#issuecomment-7669983141
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Welcome to Nixpkgs. Unfortunately, this package doesn't yet meet the requirements for inclusion outlined in [pkgs/README.md](https://github.com/NixOS/Nixpkgs/tree/master/pkgs/README.md) --- specifically, they say that the project should be mature, likely to be long-lasting, and have a realistic chance at being used by other people. At this point that can't be confidently said. For this reason I will close this PR for the time being.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Do you think that this could be better suited for the [Nix User Repository](https://github.com/nix-community/NUR) for the time being? Alternatively, I see you control the upstream repository. Perhaps including a `flake.nix` file could work well? The beauty of Nix is that it's incredibly easy to make and use your own packages; not everything needs to be in Nixpkgs :)
 
-Command: `nixpkgs-review pr 577286`
-Commit: `7822357a7b236a2ef6d915363d8f6e559dba03e4`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- sable-next (sable-next-unwrapped)
+You are of course welcome to reopen this or make a new PR once the package grows more. Hope to see you here again!
