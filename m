@@ -1,42 +1,24 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdrangel: 8.1.0 -> 8.2.0
-Date: Sun, 13 Dec 2026 14:06:36 +0000
-Message-ID: <588792.c7673748390@nixpkgs.nixlore.dev>
-In-Reply-To: <588792@nixpkgs.nixlore.dev>
-References: <588792@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] samira: fix build with system sqlite
+Date: Sun, 13 Dec 2026 14:06:49 +0000
+Message-ID: <601870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588792#issuecomment-7673748390
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601870
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+Bot-based backport to `release-26.11`, triggered by a label in #601562.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 588792`
-Commit: [`d8baa4ac419a09cf5ad44a9e6b77903df883476d`](https://github.com/NixOS/nixpkgs/commit/d8baa4ac419a09cf5ad44a9e6b77903df883476d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d8baa4ac419a09cf5ad44a9e6b77903df883476d..pull/588792/head))
-Merge: [`4e8a93b638081ba1470083dea15630b2a993ce42`](https://github.com/NixOS/nixpkgs/commit/4e8a93b638081ba1470083dea15630b2a993ce42)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Triggered by @sikmir (688044)
-Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/49112248458/attempts/1
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- sdrangel
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- sdrangel
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 1 package failed to build:
-
-- sdrangel
+GitHub: https://github.com/NixOS/nixpkgs/pull/601870
+base-commit: 5eec59cd7875aac2033f43b82067904455f497d3
