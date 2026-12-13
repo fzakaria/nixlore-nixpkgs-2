@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [staging-next] taskflow: fix build with clang 22+
-Date: Sun, 13 Dec 2026 18:19:47 +0000
-Message-ID: <597802.closed.1797185987@nixpkgs.nixlore.dev>
+Date: Sun, 13 Dec 2026 18:19:49 +0000
+Message-ID: <597802.reopened.1797185989@nixpkgs.nixlore.dev>
 In-Reply-To: <597802@nixpkgs.nixlore.dev>
 References: <597802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
