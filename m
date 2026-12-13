@@ -1,15 +1,19 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adwaita-icon-theme: enable strictDeps and structuredAttrs
-Date: Sun, 13 Dec 2026 16:42:33 +0000
-Message-ID: <597393.merged.1797180153@nixpkgs.nixlore.dev>
-In-Reply-To: <597393@nixpkgs.nixlore.dev>
-References: <597393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfr: 0.15.0 -> 0.15.1
+Date: Sun, 13 Dec 2026 16:42:59 +0000
+Message-ID: <601485.r6320961695@nixpkgs.nixlore.dev>
+In-Reply-To: <601485@nixpkgs.nixlore.dev>
+References: <601485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597393
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601485#pullrequestreview-6320961695
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 4198ecb6707dd2ef3279f5e9d6453bb996a53068.
+Approved.
+
+Did a quick test. Seems to work
+
+Reviewed-by: herbetom <herbetom@users.noreply.github.com>
