@@ -1,39 +1,56 @@
-From: "pgattic" <pgattic@users.noreply.github.com>
+From: "beviu" <beviu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] horizon: init at 0.2.87 & 2026-12-07
-Date: Fri, 11 Dec 2026 23:19:36 +0000
-Message-ID: <580999.rc4895184936@nixpkgs.nixlore.dev>
-In-Reply-To: <580999@nixpkgs.nixlore.dev>
-References: <580999@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bcachefs-tools: 1.39.7 -> 1.40.1
+Date: Sun, 13 Dec 2026 15:54:48 +0000
+Message-ID: <601905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580999#discussion_r4895184936
-X-GitHub-Login: pgattic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601905
+X-GitHub-Login: beviu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211231936.-jNq_l2NJm7DmDp__0R02VzbuzE92VIA26LmdDWDm_I@z>
+Message-ID: <20261213155448.aZu5_xaJeFPli2h8T0y4Yd8wl8Wf0eg7ohf-L8orh5g@z>
 
-> diff --git a/pkgs/by-name/ho/horizon-launcher/package.nix b/pkgs/by-name/ho/horizon-launcher/package.nix
-> @@ -0,0 +1,177 @@
-> [...]
-> +      hash = "sha256-vOUyT+ujaEpHPUK7t8xICuXsIEoQv3ENxIp14m1tmaw=";
-> +    };
-> +
-> +    cargoRoot = "launcher";
-> +    buildAndTestSubdir = "launcher";
-> +
-> +    cargoHash = "sha256-/G8XR0GHfeIeD0liU6XqfmimWF9gwJG6ftliyVu+6sY=";
-> +
+Changelog: https://github.com/koverstreet/bcachefs-tools/blob/v1.40.1/Changelog.mdwn
 
-I know the relevant logic was moved to a different file since the last time I suggested this, so I understand if you don't want to maintain the patch anymore, but this is how we would prevent it from creating desktop entries in the user's home directory as of the latest updates. Up to you if we do it still or not. (I think it is still the correct thing to do though.)
+## Things done
 
-```suggestion
+Booted a system with Linux 7.4.0-rc6 and the bcachefs 1.40.1 module and tested basic bcachefs-tools commands like `show-super`, `version` and `fs top`.
 
-    # Nix installs the desktop entries and icons. Do not create per-user copies
-    # at startup; keep explicit desktop-entry commands available.
-    postPatch = ''
-      substituteInPlace launcher/src/launcher_setup.rs \
-        --replace-fail 'let _ = horizon_launcher::desktop::repair(backend::exe_path());' \
-          '// Desktop integration is provided by the Nix package.'
-    '';
-```
+This was on top of `nixos-unstable`. I rebased on top of `master` after testing.
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601905
+base-commit: 5c0773e67a0c34bcbb5c30ea7db68d17b2544424
