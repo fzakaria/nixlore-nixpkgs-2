@@ -1,31 +1,36 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] varscan: enable strictDeps and structuredAttrs
-Date: Sun, 13 Dec 2026 10:05:58 +0000
-Message-ID: <601769.patch.8e654075f3ad@nixpkgs.nixlore.dev>
-In-Reply-To: <601769@nixpkgs.nixlore.dev>
-References: <601769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] sable-desktop: init at 2.3.8
+Date: Sun, 13 Dec 2026 10:06:45 +0000
+Message-ID: <573087.c7670265359@nixpkgs.nixlore.dev>
+In-Reply-To: <573087@nixpkgs.nixlore.dev>
+References: <573087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601769/commits/8e654075f3ad5dafd71e91d02f669d6a47383fba
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573087#issuecomment-7670265359
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/va/varscan/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/va/varscan/package.nix b/pkgs/by-name/va/varscan/package.nix
-index d748f75bfaad..620ff0a4aa7f 100644
---- a/pkgs/by-name/va/varscan/package.nix
-+++ b/pkgs/by-name/va/varscan/package.nix
-@@ -17,6 +17,8 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ makeWrapper ];
-   buildInputs = [ jre ];
-+  strictDeps = true;
-+  __structuredAttrs = true;
- 
-   dontUnpack = true;
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 573087`
+Commit: `3038c45237e1fcb721900dae16f7cefe5d230d9b`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- sable-desktop
+- sable-next (sable-next-unwrapped)
+
+---
+### `aarch64-linux`
+
+  :x: 2 packages failed to build:
+
+- sable-desktop
+- sable-next (sable-next-unwrapped)
