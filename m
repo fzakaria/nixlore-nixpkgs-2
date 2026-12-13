@@ -1,15 +1,18 @@
 From: "ThomasLachaux" <ThomasLachaux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnomeExtensions: auto-update
-Date: Fri, 04 Dec 2026 00:55:59 +0000
-Message-ID: <597284.patch.f9b1f4149dae@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions: auto-update
+Date: Sun, 13 Dec 2026 11:12:13 +0000
+Message-ID: <597284.c7671142677@nixpkgs.nixlore.dev>
 In-Reply-To: <597284@nixpkgs.nixlore.dev>
 References: <597284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597284/commits/f9b1f4149dae7447f054303b5611e8d3de9ce88f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597284#issuecomment-7671142677
 X-GitHub-Login: ThomasLachaux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261213111213.IMa6FusnajBibroGTWsRvDfD-OSbE0mkO0n4uzTWl2w@z>
 
-[nixlore: commit f9b1f4149dae7447f054303b5611e8d3de9ce88f is not available, so this message has no patch.]
+> Can you rerun this to catch [Rayzeq/quick-settings-audio-panel#140](https://github.com/Rayzeq/quick-settings-audio-panel/issues/140) too? Reached the website/repo [Dec 8](https://extensions.gnome.org/review/79550).
+
+Just re-ran it, I hope it's good
