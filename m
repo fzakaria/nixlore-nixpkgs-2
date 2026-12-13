@@ -1,45 +1,19 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] time-ghc-modules: enable strictDeps and structuredAttrs
-Date: Sun, 13 Dec 2026 22:03:57 +0000
-Message-ID: <602071.patch.0c414af61e50@nixpkgs.nixlore.dev>
-In-Reply-To: <602071@nixpkgs.nixlore.dev>
-References: <602071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] lnxlink: init at 2026.9.0, with its python dependencies
+Date: Sun, 13 Dec 2026 22:05:42 +0000
+Message-ID: <570735.c7681303911@nixpkgs.nixlore.dev>
+In-Reply-To: <570735@nixpkgs.nixlore.dev>
+References: <570735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602071/commits/0c414af61e5036aa3a9f468faf21f07c44f11e7b
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570735#issuecomment-7681303911
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ti/time-ghc-modules/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+I agree the PRs are related, but we really try to scope changes as much as possible, and I think that in this case, it would be quite natural.
+For instance there are a few package additions and changes that are fully independent and that should go in different PRs (`nvitop`, `nvsmi`, `pyamdgpuinfo`). The `dbus-*` ones can go together.
+Sorry for being annoying, but I have to review a lot of PRs every day and the more scoped and precise each one of them is, the easiest and faster it is to review.
 
-diff --git a/pkgs/by-name/ti/time-ghc-modules/package.nix b/pkgs/by-name/ti/time-ghc-modules/package.nix
-index b2ed0eef3c2f..3b151bb58686 100644
---- a/pkgs/by-name/ti/time-ghc-modules/package.nix
-+++ b/pkgs/by-name/ti/time-ghc-modules/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  bashNonInteractive,
-   makeWrapper,
-   sqlite,
-   python3,
-@@ -21,8 +22,14 @@ stdenv.mkDerivation (finalAttrs: {
-     sha256 = "sha256-/PhJAhP3KCWFyeSk8e5JV0cpBueH/eVDwQTMZSnnZCo=";
-   };
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   nativeBuildInputs = [ makeWrapper ];
- 
-+  # Shebangs of time-ghc-modules and lib/process
-+  buildInputs = [ bashNonInteractive ];
-+
-   buildPhase = ''
-     runHook preBuild
- 
+I hope you can understand, thanks a lot!
