@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sway-unwrapped: fix build failure
-Date: Sun, 13 Dec 2026 13:13:22 +0000
-Message-ID: <601729.merged.1797167602@nixpkgs.nixlore.dev>
-In-Reply-To: <601729@nixpkgs.nixlore.dev>
-References: <601729@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: sway-unwrapped
+Date: Sun, 13 Dec 2026 13:13:24 +0000
+Message-ID: <601724.closed.1797167604@nixpkgs.nixlore.dev>
+In-Reply-To: <601724@nixpkgs.nixlore.dev>
+References: <601724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/601724
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3584e7fe41e00d8de92772dde2fd18ea69eb3696.
+Closed.
