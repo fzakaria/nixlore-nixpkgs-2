@@ -1,10 +1,12 @@
-From: "flaviut" <flaviut@users.noreply.github.com>
+From: "Flaviu Tamas" <me@flaviutamas.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libmad: fix CMake configuration on armv7l
-Date: Sun, 13 Dec 2026 15:05:30 +0000
-Message-ID: <601886@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libmad: fix CMake configuration on armv7l
+Date: Sun, 13 Dec 2026 15:05:31 +0000
+Message-ID: <601886.patch.436db77320cf@nixpkgs.nixlore.dev>
+In-Reply-To: <601886@nixpkgs.nixlore.dev>
+References: <601886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601886/commits/436db77320cfd616bec1931392f978886d7e9ab9
 X-GitHub-Login: flaviut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,41 +27,34 @@ Otherwise, it fails with
     -- Configuring incomplete, errors occurred!
 
 Test with `nix-build --no-out-link -A pkgsCross.armv7l-hf-multiplatform.libmad`
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601886
-base-commit: d97660cb7d904936b0e88522056b4fae127e977f
+ pkgs/by-name/li/libmad/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/by-name/li/libmad/package.nix b/pkgs/by-name/li/libmad/package.nix
+index 98a437f470c0..0edf288f7540 100644
+--- a/pkgs/by-name/li/libmad/package.nix
++++ b/pkgs/by-name/li/libmad/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromCodeberg,
++  fetchpatch,
+   cmake,
+   ninja,
+   testers,
+@@ -26,6 +27,14 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-zfjfP5xiijRTVaYauVTY6Pwsq4XhjYMpHZ/aH0e5Tds=";
+   };
+ 
++  patches = [
++    # Fix CMake configuration on 32-bit ARM.
++    (fetchpatch {
++      url = "https://codeberg.org/tenacityteam/libmad/commit/9dd96b40c5caf76fd1c6ef9dcc80ba330eb57a79.patch";
++      hash = "sha256-j6x9ivcw/kdr5Y8jXg38noLL95QgZoD/zBnYUfJSuC8=";
++    })
++  ];
++
+   outputs = [
+     "out"
+     "dev"
