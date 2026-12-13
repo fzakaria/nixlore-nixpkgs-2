@@ -1,25 +1,23 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gpgme: enable strictDeps and structuredAttrs
-Date: Fri, 04 Dec 2026 08:00:46 +0000
-Message-ID: <597394@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.fast-hdbscan: disable plscan_matrix cannot-link tests on aarch64
+Date: Sun, 13 Dec 2026 21:07:22 +0000
+Message-ID: <602040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602040
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261204080046.rKbrGqcOrw3jLELvA12Dfj3IqEUVGAB1dyoJNsYAo6M@z>
 
-#178468
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
   - [x] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
@@ -48,5 +46,5 @@ Message-ID: <20261204080046.rKbrGqcOrw3jLELvA12Dfj3IqEUVGAB1dyoJNsYAo6M@z>
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597394
-base-commit: acdca89be3ff29df18042c459c7c8235064120d8
+GitHub: https://github.com/NixOS/nixpkgs/pull/602040
+base-commit: 22ca236c38b8ab5b0b22deaefaaede592313cb3d
