@@ -1,49 +1,43 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yt-dlp, python3Packages.yt-dlp-ejs: add maintainer
-Date: Sun, 13 Dec 2026 01:42:04 +0000
-Message-ID: <601632@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yt-dlp, python3Packages.yt-dlp-ejs: add maintainer
+Date: Sun, 13 Dec 2026 01:42:05 +0000
+Message-ID: <601632.patch.512a77fff1df@nixpkgs.nixlore.dev>
+In-Reply-To: <601632@nixpkgs.nixlore.dev>
+References: <601632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601632/commits/512a77fff1df5b8dca0513fd2c08cce96b94f0f4
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601632
-base-commit: 9a8037a80510c2ecba58bf6f5fd1d865f3c9ef89
+ pkgs/by-name/yt/yt-dlp/package.nix                     | 1 +
+ pkgs/development/python-modules/yt-dlp-ejs/default.nix | 1 +
+ 2 files changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/yt/yt-dlp/package.nix b/pkgs/by-name/yt/yt-dlp/package.nix
+index d5b552b71a01..a31406fd4e14 100644
+--- a/pkgs/by-name/yt/yt-dlp/package.nix
++++ b/pkgs/by-name/yt/yt-dlp/package.nix
+@@ -178,6 +178,7 @@ python3Packages.buildPythonApplication rec {
+     maintainers = with lib.maintainers; [
+       SuperSandro2000
+       _4evy
++      zowoq
+     ];
+   };
+ }
+diff --git a/pkgs/development/python-modules/yt-dlp-ejs/default.nix b/pkgs/development/python-modules/yt-dlp-ejs/default.nix
+index f117a988b1db..2979e0c486c7 100644
+--- a/pkgs/development/python-modules/yt-dlp-ejs/default.nix
++++ b/pkgs/development/python-modules/yt-dlp-ejs/default.nix
+@@ -60,6 +60,7 @@ buildPythonPackage rec {
+     maintainers = with lib.maintainers; [
+       SuperSandro2000
+       _4evy
++      zowoq
+     ];
+   };
+ }
