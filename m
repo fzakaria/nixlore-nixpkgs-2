@@ -1,15 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.hypopg: 1.4.5 -> 1.4.6
-Date: Sun, 13 Dec 2026 13:27:37 +0000
-Message-ID: <600755.merged.1797168457@nixpkgs.nixlore.dev>
-In-Reply-To: <600755@nixpkgs.nixlore.dev>
-References: <600755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] shopify-cli: 5.0.1 -> 5.2.2
+Date: Sun, 13 Dec 2026 13:27:57 +0000
+Message-ID: <601849.c7673152196@nixpkgs.nixlore.dev>
+In-Reply-To: <601849@nixpkgs.nixlore.dev>
+References: <601849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600755
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601849#issuecomment-7673152196
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cfb57b7006d7953febdda64be11a4e308d5230ec.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 601849`
+Commit: `e452c07bbb58f28971a3d77851f880b5d42bec81`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- shopify-cli
