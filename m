@@ -1,15 +1,34 @@
-From: "ZeikoFr" <ZeikoFr@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: swaylock isn't added to `/etc/pam.d` by default
-Date: Mon, 07 Dec 2026 23:19:48 +0000
-Message-ID: <143365.closed.1796685588@nixpkgs.nixlore.dev>
-In-Reply-To: <143365@nixpkgs.nixlore.dev>
-References: <143365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evelens: init at 1.5.5
+Date: Sun, 13 Dec 2026 17:36:52 +0000
+Message-ID: <601820.rc4905312219@nixpkgs.nixlore.dev>
+In-Reply-To: <601820.patch.7bfc424bed51@nixpkgs.nixlore.dev>
+References: <601820@nixpkgs.nixlore.dev> <601820.patch.7bfc424bed51@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143365
-X-GitHub-Login: ZeikoFr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601820#discussion_r4905312219
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/ev/evelens/package.nix b/pkgs/by-name/ev/evelens/package.nix
+> @@ -0,0 +1,132 @@
+> [...]
+> +  runtimeDeps = [
+> +    libGL
+> +    glib
+> +    libx11
+> +    libxrandr
+> +    libxi
+> +    libxcursor
+> +  ];
+
+```suggestion
+  runtimeDeps = [
+    libGL
+    glib
+  ];
+```
+
+`Avalonia.X11` adds these
