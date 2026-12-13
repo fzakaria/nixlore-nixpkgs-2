@@ -1,21 +1,15 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: calls
-Date: Sun, 13 Dec 2026 19:03:33 +0000
-Message-ID: <601968.c7678386905@nixpkgs.nixlore.dev>
-In-Reply-To: <601968@nixpkgs.nixlore.dev>
-References: <601968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gsoap: 2.8.147 -> 2.8.148
+Date: Sun, 13 Dec 2026 19:05:55 +0000
+Message-ID: <600625.merged.1797188755@nixpkgs.nixlore.dev>
+In-Reply-To: <600625@nixpkgs.nixlore.dev>
+References: <600625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/601968#issuecomment-7678386905
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600625
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213190333.udZYKraw7MvfzhOj4v45yFXqE8dELhBOyz62qgZONR8@z>
 
-calls builds on Hydra, the tests are just a little flaky sometimes.
-
-https://hydra.nixos.org/job/nixpkgs/unstable/calls.x86_64-linux
-https://hydra.nixos.org/job/nixpkgs/unstable/calls.aarch64-linux
-
-However, the build log you posted doesn't match the Hydra logs of the failure. Any chance you're building on a system that generally doesn't support bwrap / user namespaces, such as GitHub Actions?
+Merged into master as 8ef85cad0af2acba951efdb003d63b216c3c00fa.
