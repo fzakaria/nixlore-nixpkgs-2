@@ -1,29 +1,30 @@
-From: "dmfrpro" <dmfrpro@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] qaic: init at 01.00.51
-Date: Sat, 12 Dec 2026 21:23:19 +0000
-Message-ID: <601539@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] goattracker, libhubbub, libresprite and 2 more: enable strictDeps and structuredAttrs
+Date: Sun, 13 Dec 2026 21:21:23 +0000
+Message-ID: <602046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601539
-X-GitHub-Login: dmfrpro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602046
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212212319.zGUWwHTEwEMXDoc7MXkHO_HkVh56K8wP6zqSl0ovVwc@z>
 
-This is a supplementary package needed for Qualcomm Hexagon stack (at least, llama-cpp-hexagon will require this package as a dependency)
+Moves gperf and perl of libhubbub and nsgenbind of netsurf-browser to nativeBuildInputs and substitutes the store path of sdl-config in the makefile of goattracker, because strictDeps puts only nativeBuildInputs on PATH during the build.  Adds bashNonInteractive to buildInputs of libresprite for the shebang of libresprite-thumbnailer, because patchShebangs uses only host inputs for installed scripts.  openmoji sources its font generation script in a subshell, because structuredAttrs does not export the format lists as environment variables.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
+
+Packages: goattracker, goattracker-stereo, libhubbub, libresprite, netsurf-browser, openmoji-black, openmoji-color.
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
+- [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
   - [x] aarch64-linux
   - [x] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -48,5 +49,5 @@ This is a supplementary package needed for Qualcomm Hexagon stack (at least, lla
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601539
-base-commit: 99a61e6c29b39c59b3cfd1586b36a707c3c5c214
+GitHub: https://github.com/NixOS/nixpkgs/pull/602046
+base-commit: a32240a726a20f3e6764c60ad65f58ded886c175
