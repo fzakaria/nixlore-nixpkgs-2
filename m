@@ -1,23 +1,28 @@
-From: "faukah" <faukah@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mamba-cpp: enable existing versionCheckHook
-Date: Sun, 13 Dec 2026 13:36:08 +0000
-Message-ID: <601859@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cudaPackages.cudnn-frontend: 1.34.0 -> 1.35.0
+Date: Sun, 13 Dec 2026 13:37:59 +0000
+Message-ID: <601860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601859
-X-GitHub-Login: faukah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601860
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213133608.0AVXxNO3Zshu6nhpXilb5xdHMGrtoR_LgZkDo4a-tiw@z>
+Message-ID: <20261213133759.YURoOYyf4C2ONlJ2lTOcEmd1DviuPhqBoo_WO21xs3c@z>
 
+
+Diff: https://github.com/NVIDIA/cudnn-frontend/compare/v1.34.0...v1.36.0.dev90062921
+Changelog: https://github.com/NVIDIA/cudnn-frontend/releases/tag/v1.36.0.dev90062921
+
+cc @ConnorBaker @SomeoneSerge @YorikSar @samuela @81reap @ethancedwards8
 
 ## Things done
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
@@ -47,5 +52,5 @@ Message-ID: <20261213133608.0AVXxNO3Zshu6nhpXilb5xdHMGrtoR_LgZkDo4a-tiw@z>
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601859
+GitHub: https://github.com/NixOS/nixpkgs/pull/601860
 base-commit: 4ba2f0cab2548592de59061c595b98cd83bafb72
