@@ -1,15 +1,25 @@
-From: "ZeikoFr" <ZeikoFr@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Miniflux: PostgreSQL server is forced to be local
-Date: Mon, 07 Dec 2026 23:18:34 +0000
-Message-ID: <108386.closed.1796685514@nixpkgs.nixlore.dev>
-In-Reply-To: <108386@nixpkgs.nixlore.dev>
-References: <108386@nixpkgs.nixlore.dev>
+Subject: CI: PRs with `Assisted-by:` commits are (wrongly) labelled `llm-assisted`
+Date: Sun, 13 Dec 2026 23:59:32 +0000
+Message-ID: <602126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108386
-X-GitHub-Login: ZeikoFr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/602126
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261213235932.wY2YQMK9k0bzW8yBsxMS_E6vIahjvsS2t-amGPw6muM@z>
 
-Closed.
+[The Automation/AI Policy in CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) requires disclosures of non-trivial automation during contribution, which is not limited to LLM-based AI tools.
+
+However, current CI labels every PR which contains the "Assisted-by:" commit messages as `llm-assisted`, which is not aligned to the Automation/AI Policy.
+
+Possible solutions include:
+* Give the `llm-assisted` label a better name
+* Add another label and instruct contributors in `CONTRIBUTING.md` to manually add the appropriate label from their PRs when LLMs are not involved.
+  * Current CI will add the `llm-assisted` label back after it is manually removed.
+* Introduce more informative `Assisted-by:` statements to distinguish LLM-assisted commits from other kinds of automation.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/602126
