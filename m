@@ -1,44 +1,56 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencolorio: fix i686 build
-Date: Sun, 13 Dec 2026 01:26:10 +0000
-Message-ID: <536904.rc4901659348@nixpkgs.nixlore.dev>
-In-Reply-To: <536904.patch.60d2b77df53a@nixpkgs.nixlore.dev>
-References: <536904@nixpkgs.nixlore.dev> <536904.patch.60d2b77df53a@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aws-lc: 5.16.0 -> 5.17.0
+Date: Sun, 13 Dec 2026 01:29:56 +0000
+Message-ID: <601628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536904#discussion_r4901659348
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601628
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opencolorio/package.nix b/pkgs/by-name/op/opencolorio/package.nix
-> @@ -23,13 +23,13 @@
-> [...]
->  
->    src = fetchFromGitHub {
->      owner = "AcademySoftwareFoundation";
->      repo = "OpenColorIO";
->      rev = "v${version}";
-> -    hash = "sha256-b4tdQ9VH9M7hAD5Uuxu4QKwwpaVwroj/Bvg+Zsy0M1M=";
-> +    hash = "sha256-iI32dnGZdizLBOs7IQtmLUYMPWxadvWNeqZjy49AWb0=";
->    };
+changelog: https://github.com/aws/aws-lc/releases/tag/v5.17.0
+diff: https://github.com/aws/aws-lc/compare/v5.16.0...v5.17.0
 
-I'd include this fix in a separate commit here
+no api breaking changes.
 
-```suggestion
-  src = fetchFromGitHub {
-    owner = "AcademySoftwareFoundation";
-    repo = "OpenColorIO";
-    rev = "v${version}";
-    hash = "sha256-iI32dnGZdizLBOs7IQtmLUYMPWxadvWNeqZjy49AWb0=";
-  };
-  
-  # Fix floating-point conversion on 32-bit platforms
-  patches = lib.optionals stdenv.hostPlatform.is32bit [
-    (fetchpatch2 {
-      url = "https://github.com/jbeder/yaml-cpp/commit/ebb85dd462f1d5842f4a059225553ded71c5c5e2.patch?full_index=1";
-      hash = "sha256-R59bACHzQZrCTFWiRJtdKY+p2Hu/l2mtpGzNeiOtvZM=";
-    })
-  ];
-```
+on x86_64-linux, built `aws-lc`, `pkgsStatic.aws-lc`, `pkgsCross.aarch64-multiplatform.aws-lc`,`s2n-tls`, `python3Packages.awscrt`, and `npins`, and all the things seem fine.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601628
+base-commit: 53464a2ffd11191082e35036aeb662ea847ced0d
