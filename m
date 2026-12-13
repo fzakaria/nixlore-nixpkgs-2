@@ -1,110 +1,81 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] lazysql: patch modernc netdb on darwin
-Date: Sun, 13 Dec 2026 20:01:58 +0000
-Message-ID: <601987.patch.740bd2ef5cb9@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] matcha-rss-digest: redirect etc protocols on darwin
+Date: Sun, 13 Dec 2026 20:01:59 +0000
+Message-ID: <601987.patch.7b9789466483@nixpkgs.nixlore.dev>
 In-Reply-To: <601987@nixpkgs.nixlore.dev>
 References: <601987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601987/commits/740bd2ef5cb98fdd6a29042f554be3c0dce50645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601987/commits/7b978946648308f63b6140990525eedaeecc1e29
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/la/lazysql/package.nix | 84 ++++++++++++++++-------------
- 1 file changed, 47 insertions(+), 37 deletions(-)
+ pkgs/by-name/ma/matcha-rss-digest/package.nix | 50 ++++++++++++-------
+ 1 file changed, 32 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/by-name/la/lazysql/package.nix b/pkgs/by-name/la/lazysql/package.nix
-index 2a195c69378f..2c828692fbf5 100644
---- a/pkgs/by-name/la/lazysql/package.nix
-+++ b/pkgs/by-name/la/lazysql/package.nix
-@@ -8,40 +8,50 @@
-   writableTmpDirAsHomeHook,
+diff --git a/pkgs/by-name/ma/matcha-rss-digest/package.nix b/pkgs/by-name/ma/matcha-rss-digest/package.nix
+index 8905b887c274..d8b97aa7f129 100644
+--- a/pkgs/by-name/ma/matcha-rss-digest/package.nix
++++ b/pkgs/by-name/ma/matcha-rss-digest/package.nix
+@@ -2,26 +2,40 @@
+   lib,
+   buildGoModule,
+   fetchFromGitHub,
++  iana-etc,
++  libredirect,
++  stdenv,
  }:
  
 -buildGoModule (finalAttrs: {
--  pname = "lazysql";
--  version = "0.7.0";
--
--  __structuredAttrs = true;
--
--  src = fetchFromGitHub {
--    owner = "jorgerojas26";
--    repo = "lazysql";
--    tag = "v${finalAttrs.version}";
--    hash = "sha256-s22JHYS8H1KQb54mExJlh1yrADcgLohf5/xeevnrxAo=";
--  };
--
--  vendorHash = "sha256-dhQRURBA8WzA0uweIWcS/x9edClGatbMCcOn55xlF2w=";
--
--  ldflags = [
--    "-X main.version=${finalAttrs.version}"
--  ];
--
--  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ libx11 ];
--
--  nativeInstallCheckInputs = [
--    versionCheckHook
--    writableTmpDirAsHomeHook
--  ];
--  versionCheckKeepEnvironment = [ "HOME" ];
--  doInstallCheck = true;
--
--  meta = {
--    description = "Cross-platform TUI database management tool written in Go";
--    homepage = "https://github.com/jorgerojas26/lazysql";
--    changelog = "https://github.com/jorgerojas26/lazysql/releases/tag/${finalAttrs.src.tag}";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ kamadorueda ];
--    mainProgram = "lazysql";
--  };
--})
+-  pname = "matcha-rss-digest";
+-  version = "0.9.0";
 +buildGoModule (
 +  finalAttrs:
 +  {
-+    pname = "lazysql";
-+    version = "0.7.0";
-+
-+    __structuredAttrs = true;
-+
++    pname = "matcha-rss-digest";
++    version = "0.9.0";
+ 
+-  src = fetchFromGitHub {
+-    owner = "piqoni";
+-    repo = "matcha";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-ezwZmJVJjbrrWJAsZ3+CUZ7K4WpA1HLKL9V+kTZTfj8=";
+-  };
 +    src = fetchFromGitHub {
-+      owner = "jorgerojas26";
-+      repo = "lazysql";
-+      tag = "v${finalAttrs.version}";
-+      hash = "sha256-s22JHYS8H1KQb54mExJlh1yrADcgLohf5/xeevnrxAo=";
++      owner = "piqoni";
++      repo = "matcha";
++      rev = "v${finalAttrs.version}";
++      hash = "sha256-ezwZmJVJjbrrWJAsZ3+CUZ7K4WpA1HLKL9V+kTZTfj8=";
 +    };
-+
-+    vendorHash = "sha256-dhQRURBA8WzA0uweIWcS/x9edClGatbMCcOn55xlF2w=";
-+
-+    ldflags = [
-+      "-X main.version=${finalAttrs.version}"
-+    ];
-+
-+    buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ libx11 ];
-+
-+    nativeInstallCheckInputs = [
-+      versionCheckHook
-+      writableTmpDirAsHomeHook
-+    ];
-+    versionCheckKeepEnvironment = [ "HOME" ];
-+    doInstallCheck = true;
-+
+ 
+-  vendorHash = "sha256-CURFy92K4aNF9xC8ik6RDadRAvlw8p3Xc+gWE2un6cc=";
++    vendorHash = "sha256-CURFy92K4aNF9xC8ik6RDadRAvlw8p3Xc+gWE2un6cc=";
+ 
+-  meta = {
+-    homepage = "https://github.com/piqoni/matcha";
+-    description = "Daily digest generator from a list of RSS feeds";
+-    license = lib.licenses.mit;
+-    mainProgram = "matcha";
+-    maintainers = [ ];
+-  };
+-})
 +    meta = {
-+      description = "Cross-platform TUI database management tool written in Go";
-+      homepage = "https://github.com/jorgerojas26/lazysql";
-+      changelog = "https://github.com/jorgerojas26/lazysql/releases/tag/${finalAttrs.src.tag}";
++      homepage = "https://github.com/piqoni/matcha";
++      description = "Daily digest generator from a list of RSS feeds";
 +      license = lib.licenses.mit;
-+      maintainers = with lib.maintainers; [ kamadorueda ];
-+      mainProgram = "lazysql";
++      mainProgram = "matcha";
++      maintainers = [ ];
 +    };
 +  }
 +  // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
-+    # modernc.org/libc panics when /etc/protocols exists but is not readable
-+    preBuild = ''
-+      substituteInPlace vendor/modernc.org/libc/honnef.co/go/netdb/netdb.go \
-+        --replace-fail '!os.IsNotExist(err)' '!os.IsNotExist(err) && !os.IsPermission(err)'
++    nativeCheckInputs = [ libredirect.hook ];
++
++    preCheck = ''
++      # modernc.org/libc reads /etc/protocols and /etc/services during init
++      export NIX_REDIRECTS=/etc/protocols=${iana-etc}/etc/protocols:/etc/services=${iana-etc}/etc/services
 +    '';
 +  }
 +)
