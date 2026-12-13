@@ -1,48 +1,51 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "jon-garmilla-dev" <jon-garmilla-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] pfetch: enable strictDeps
+Subject: [PATCH 0/1] xf86-input-vmmouse: 13.2.0 -> 13.2.1
 Date: Sun, 13 Dec 2026 10:18:07 +0000
-Message-ID: <601776.patch.81f81719434e@nixpkgs.nixlore.dev>
-In-Reply-To: <601776@nixpkgs.nixlore.dev>
-References: <601776@nixpkgs.nixlore.dev>
+Message-ID: <601777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601776/commits/81f81719434e7e14d18ac396aac9a92ec50d9aae
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601777
+X-GitHub-Login: jon-garmilla-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pf/pfetch/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Diff: https://gitlab.freedesktop.org/xorg/driver/xf86-input-vmmouse/-/compare/xf86-input-vmmouse-13.2.0...xf86-input-vmmouse-13.2.1
 
-diff --git a/pkgs/by-name/pf/pfetch/package.nix b/pkgs/by-name/pf/pfetch/package.nix
-index 8a214851da80..e5988b3fb0d0 100644
---- a/pkgs/by-name/pf/pfetch/package.nix
-+++ b/pkgs/by-name/pf/pfetch/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenvNoCC,
-   fetchFromGitHub,
-+  bashNonInteractive,
-   nix-update-script,
-   versionCheckHook,
- }:
-@@ -10,6 +11,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "pfetch";
-   version = "1.11.0";
-   __structuredAttrs = true;
-+  strictDeps = true;
- 
-   src = fetchFromGitHub {
-     owner = "Un1q32";
-@@ -18,6 +20,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     hash = "sha256-QxHbk27A45awUqLGS/HZmOLOi0sQ1DVfwCFhyOlSCKk=";
-   };
- 
-+  # Shebang of pfetch
-+  buildInputs = [ bashNonInteractive ];
-+
-   dontBuild = true;
- 
-   installPhase = ''
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601777
+base-commit: d67c86a84b59454a22ec95a729488ea002fddaa0
