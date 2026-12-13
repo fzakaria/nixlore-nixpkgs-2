@@ -1,30 +1,32 @@
-From: "Thomas Lachaux" <21559770+ThomasLachaux@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gnomeExtensions: auto-update
-Date: Fri, 04 Dec 2026 00:56:00 +0000
-Message-ID: <597284.patch.9a4d80196c85@nixpkgs.nixlore.dev>
-In-Reply-To: <597284@nixpkgs.nixlore.dev>
-References: <597284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fex: 2612 -> 2612.1
+Date: Sun, 13 Dec 2026 11:10:07 +0000
+Message-ID: <601748.rc4903694378@nixpkgs.nixlore.dev>
+In-Reply-To: <601748.rc4903487026@nixpkgs.nixlore.dev>
+References: <601748@nixpkgs.nixlore.dev> <601748.rc4903487026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597284/commits/9a4d80196c85c16fb0d2c20094d2662a1fa0531e
-X-GitHub-Login: ThomasLachaux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601748#discussion_r4903694378
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-re-ran ./pkgs/desktops/gnome/extensions/update-extensions.py
-removed internet-speed-meter-2 as not existing anymore:
-https://extensions.gnome.org/extension/9828/internet-speed-meter/
----
- .../desktops/gnome/extensions/collisions.json |   4 -
- .../gnome/extensions/extensionRenames.nix     |   3 -
- .../desktops/gnome/extensions/extensions.json | 524 +++++++++++-------
- 3 files changed, 328 insertions(+), 203 deletions(-)
+> diff --git a/pkgs/by-name/fe/fex/package.nix b/pkgs/by-name/fe/fex/package.nix
+> @@ -99,13 +99,15 @@ let
+>  in
+>  llvmPackages.stdenv.mkDerivation (finalAttrs: {
+>    pname = "fex";
+> -  version = "2612";
+> +  version = "2612.1";
+>  
+> +  # The update bot builds on x86_64-linux, where this package is unavailable
+> +  # nixpkgs-update: no auto update
 
-[nixlore: this patch is 805706 bytes, so its hunks are left out. The file headers below are complete.]
+Yes, we use an external tool since adding to lib.teams would get us a ton of noise for ~1300 packages: https://nixkeeper.com/?team=Gaming
 
-diff --git a/pkgs/desktops/gnome/extensions/collisions.json b/pkgs/desktops/gnome/extensions/collisions.json
-diff --git a/pkgs/desktops/gnome/extensions/extensionRenames.nix b/pkgs/desktops/gnome/extensions/extensionRenames.nix
-diff --git a/pkgs/desktops/gnome/extensions/extensions.json b/pkgs/desktops/gnome/extensions/extensions.json
+https://github.com/user-attachments/assets/532ccf0c-7563-40f2-94e4-d5dae705af7e
 
-The whole patch: https://github.com/NixOS/nixpkgs/commit/9a4d80196c85c16fb0d2c20094d2662a1fa0531e.patch
+This is what we see: outdated status, its open PR, open issues, hydra build failures (if there is any, none right now) and update failure.
+
+I started this PR because I received an outdated notification. :)
