@@ -1,74 +1,24 @@
-From: "Austin Eschweiler" <austin.eschweiler@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pocket-id: 2.19.3 -> 3.0.0
-Date: Fri, 11 Dec 2026 18:59:34 +0000
-Message-ID: <600960.patch.aa236e731232@nixpkgs.nixlore.dev>
-In-Reply-To: <600960@nixpkgs.nixlore.dev>
-References: <600960@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] usbeehive: init at 0.12.1
+Date: Sun, 13 Dec 2026 01:22:14 +0000
+Message-ID: <601627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600960/commits/aa236e731232ae76573d8f8a961233d4c1e1e678
-X-GitHub-Login: Eschguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601627
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/pocket-id/package.nix | 15 +++++++--------
- 1 file changed, 7 insertions(+), 8 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #595400.
 
-diff --git a/pkgs/by-name/po/pocket-id/package.nix b/pkgs/by-name/po/pocket-id/package.nix
-index 8e0ca13feeb1..dd9dd89961c6 100644
---- a/pkgs/by-name/po/pocket-id/package.nix
-+++ b/pkgs/by-name/po/pocket-id/package.nix
-@@ -4,7 +4,7 @@
-   buildGoModule,
-   stdenvNoCC,
-   nodejs,
--  pnpm_11,
-+  pnpm,
-   fetchPnpmDeps,
-   pnpmConfigHook,
-   pnpmBuildHook,
-@@ -14,22 +14,22 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "pocket-id";
--  version = "2.19.3";
-+  version = "3.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "pocket-id";
-     repo = "pocket-id";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-OUMV3F9exAEQEJYndv1aToncDaMQ0ILck7RF3gBM63g=";
-+    hash = "sha256-mNx3ZbGvb/0BMRxhUj3CFh1NiY5im9fxmWUzIyQs9YY=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/backend";
- 
--  vendorHash = "sha256-Cm/YWyByIaLgF/AVVo94kCQFncZlHafNP5aRA58rcDM=";
-+  vendorHash = "sha256-5XYBLVb524U/+/mF/pZ3tTkl11NgyVnXvMvvQrpUymM=";
- 
-   env.CGO_ENABLED = 0;
-   ldflags = [
--    "-X github.com/pocket-id/pocket-id/backend/internal/common.Version=${finalAttrs.version}"
-+    "-X github.com/pocket-id/pocket-id/backend/internal/version.Current=${finalAttrs.version}"
-     "-buildid=${finalAttrs.version}"
-   ];
- 
-@@ -64,13 +64,12 @@ buildGoModule (finalAttrs: {
-       nodejs
-       pnpmConfigHook
-       pnpmBuildHook
--      pnpm_11
-+      pnpm
-     ];
-     pnpmDeps = fetchPnpmDeps {
-       inherit (finalAttrs) pname version src;
--      pnpm = pnpm_11;
-       fetcherVersion = 5;
--      hash = "sha256-ioO8DfAs5UgqsRdwIHYhqQv67PLOslk03k+LXd1yKXA=";
-+      hash = "sha256-3W/S/NPmxIaosDNLCcEjTTOGziUcIDyLFztlq/iRL44=";
-     };
- 
-     env.BUILD_OUTPUT_PATH = "dist";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601627
+base-commit: 9ba6b75a871b82c535a5fcd0f0d729f6c422cb76
