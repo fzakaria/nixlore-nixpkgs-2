@@ -1,44 +1,55 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] bam: drop unused lua input
-Date: Sun, 13 Dec 2026 20:59:37 +0000
-Message-ID: <602025.patch.69120aa30f32@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] widelands-unwrapped: drop unused lua input
+Date: Sun, 13 Dec 2026 20:59:38 +0000
+Message-ID: <602025.patch.18b5e2aa71f5@nixpkgs.nixlore.dev>
 In-Reply-To: <602025@nixpkgs.nixlore.dev>
 References: <602025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602025/commits/69120aa30f32294e2298b30622e6705591f8f5da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602025/commits/18b5e2aa71f53c7d514e43b89b75c01c13f58d35
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-make_unix.sh compiles the Lua 5.3 bundled in src/lua, so the lua5_3
-input is never used.
+Widelands builds its bundled Eris, a Lua 5.3 fork, from
+src/third_party/eris and never looks for a system Lua, so the
+lua5_2_compat input is never used.
 
 Part of https://github.com/NixOS/nixpkgs/issues/570322.
 
 Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- pkgs/by-name/ba/bam/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/by-name/wi/widelands-unwrapped/package.nix | 5 -----
+ 1 file changed, 5 deletions(-)
 
-diff --git a/pkgs/by-name/ba/bam/package.nix b/pkgs/by-name/ba/bam/package.nix
-index d704f8e5fa0d..0d186e64ccf1 100644
---- a/pkgs/by-name/ba/bam/package.nix
-+++ b/pkgs/by-name/ba/bam/package.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  lua5_3,
+diff --git a/pkgs/by-name/wi/widelands-unwrapped/package.nix b/pkgs/by-name/wi/widelands-unwrapped/package.nix
+index 8dc0e09f3ddf..bdecf3873e87 100644
+--- a/pkgs/by-name/wi/widelands-unwrapped/package.nix
++++ b/pkgs/by-name/wi/widelands-unwrapped/package.nix
+@@ -17,7 +17,6 @@
+   icu,
+   installShellFiles,
+   libpng,
+-  lua5_2_compat,
    python3,
+   zlib,
+   minizip,
+@@ -27,9 +26,6 @@
+   libxext,
+   libx11,
  }:
+-let
+-  lua = lua5_2_compat;
+-in
  
-@@ -18,7 +17,6 @@ stdenv.mkDerivation (finalAttrs: {
-   };
- 
-   nativeBuildInputs = [
--    lua5_3
-     python3
-   ];
- 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "widelands-unwrapped";
+@@ -74,7 +70,6 @@ stdenv.mkDerivation (finalAttrs: {
+     glew
+     icu
+     libpng
+-    lua
+     zlib
+     minizip
+     asio
