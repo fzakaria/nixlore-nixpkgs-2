@@ -1,18 +1,37 @@
-From: "con-f-use" <con-f-use@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.devpi-*: updates & broken test
-Date: Sun, 13 Dec 2026 18:09:13 +0000
-Message-ID: <584100.c7677515717@nixpkgs.nixlore.dev>
-In-Reply-To: <584100@nixpkgs.nixlore.dev>
-References: <584100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] artalk: 2.10.1 -> 2.10.1-unstable-2026-12-07
+Date: Sun, 13 Dec 2026 18:11:15 +0000
+Message-ID: <597334.r6321363145@nixpkgs.nixlore.dev>
+In-Reply-To: <597334@nixpkgs.nixlore.dev>
+References: <597334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584100#issuecomment-7677515717
-X-GitHub-Login: con-f-use
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597334#pullrequestreview-6321363145
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213180913.5quY-avc_theHmIqa1hKlFDmbrk3dNfBUWy0_yGYdvw@z>
 
-Well thank you for your patience, promptness and thoroughness. Awesome that you took the time.
+Approved.
 
-I lack that extent of patience, but I get why in a giant project like nixpkgs that is required. However, sometimes I wonder if that much strictness and procedure is worth that much precious life- and CI-time and also if there's a better way to transfer the institutional knowledge to less experienced or involved contributors.
+Ideally upstream would cut a release. I however skimmed the git log, this seems fine.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 597334 --tests`
+Commit: `89bcb6d9d3ad21082aaa50be21a554322aab6d93`
+
+---
+### `aarch64-linux`
+
+  ✅ 1 test built:
+
+- artalk.tests.artalk
+
+  ✅ 1 package built:
+
+- artalk
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
