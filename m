@@ -1,24 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] socket-vmnet: pass every makeFlags element to make install
-Date: Sun, 13 Dec 2026 20:46:56 +0000
-Message-ID: <602019@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] socket-vmnet: pass every makeFlags element to make install
+Date: Sun, 13 Dec 2026 20:46:57 +0000
+Message-ID: <602019.patch.8a55b14f5a18@nixpkgs.nixlore.dev>
+In-Reply-To: <602019@nixpkgs.nixlore.dev>
+References: <602019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602019/commits/8a55b14f5a185cf71e521a4d62b0e9846422fe7b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #601690.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 6456db9d51b431f09cd76351acbbcafde6404727)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602019
-base-commit: 572ddb5040f44f24816b6ba89e70805ead8a8fe0
+ pkgs/by-name/so/socket-vmnet/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/so/socket-vmnet/package.nix b/pkgs/by-name/so/socket-vmnet/package.nix
+index 678569b83e1f..4aca2ad79f1b 100644
+--- a/pkgs/by-name/so/socket-vmnet/package.nix
++++ b/pkgs/by-name/so/socket-vmnet/package.nix
+@@ -48,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
+   installPhase = ''
+     runHook preInstall
+ 
+-    make PREFIX=$out $makeFlags install.{bin,doc}
++    make PREFIX=$out "''${makeFlags[@]}" install.{bin,doc}
+ 
+     runHook postInstall
+   '';
