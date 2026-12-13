@@ -1,55 +1,33 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "faukah" <fau@faukah.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] dsssl: init at 1.79; docbook2x: added __structuredAttrs = true; docbook-utils: init at 0.6.15; openjade: added dsssl installation; fcron: modernizing
-Date: Sun, 13 Dec 2026 11:35:09 +0000
-Message-ID: <601807@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] ipopt: fix typo in strictDeps
+Date: Sun, 13 Dec 2026 11:35:10 +0000
+Message-ID: <601807.patch.ed476bbd6868@nixpkgs.nixlore.dev>
+In-Reply-To: <601807@nixpkgs.nixlore.dev>
+References: <601807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601807/commits/ed476bbd686891e8fe5c81f39a770493a55144a4
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213113509.5pYSZJ-2Kf3BJYsmuUu0h0D3TMrcyZuBgYS4RcU2ApU@z>
 
-## Things done
-I’ve simply adjusted things so that fcron is now built directly from the package source. Nothing major—I just wanted more control over the build process. I’m not quite finished yet. I wanted to add a modular service on top of that.
-- dsssl: init at 1.79
-- docbook-utils: init at 0.6.15
-- openjade: added dsssl installation
-- fcron: modernizing
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: faukah <fau@faukah.com>
+Change-Id: Id4c0e6c2291d5a32f5d280f43b1fe5086a6a6964
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601807
-base-commit: 0287a8620d0c1c9f89b2037e18b43e8fd0a23849
+ pkgs/by-name/ip/ipopt/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ip/ipopt/package.nix b/pkgs/by-name/ip/ipopt/package.nix
+index a32442a52d70..de3435c69dbc 100644
+--- a/pkgs/by-name/ip/ipopt/package.nix
++++ b/pkgs/by-name/ip/ipopt/package.nix
+@@ -22,7 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
+   version = "3.14.20";
+ 
+   __structuredAttrs = true;
+-  srictDeps = true;
++  strictDeps = true;
+ 
+   src = fetchFromGitHub {
+     owner = "coin-or";
