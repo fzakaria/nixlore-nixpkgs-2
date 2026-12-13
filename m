@@ -1,27 +1,30 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cups-brother-mfcl2800dw, dwarfs, proton-pass: enable strictDeps and structuredAttrs
-Date: Sun, 13 Dec 2026 04:46:21 +0000
-Message-ID: <601565.rc4902404061@nixpkgs.nixlore.dev>
-In-Reply-To: <601565.rc4901115251@nixpkgs.nixlore.dev>
-References: <601565@nixpkgs.nixlore.dev> <601565.rc4901115251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yandex-music: 5.129.0 -> 5.131.0
+Date: Sun, 13 Dec 2026 04:46:42 +0000
+Message-ID: <601523.c7666160998@nixpkgs.nixlore.dev>
+In-Reply-To: <601523@nixpkgs.nixlore.dev>
+References: <601523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601565#discussion_r4902404061
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601523#issuecomment-7666160998
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/proton-pass/darwin.nix b/pkgs/by-name/pr/proton-pass/darwin.nix
-> @@ -17,8 +18,13 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->    src = passthru.sources.${stdenv.hostPlatform.system};
->  
-> +  strictDeps = true;
-> +  __structuredAttrs = true;
-> +
->    nativeBuildInputs = [ undmg ];
->  
-> +  buildInputs = [ bashNonInteractive ]; # Shebang of uninstall.sh
+@ndenissov wants to merge this PR.
 
-With strictDeps, `patchShebangs` looks for interpreters only in buildInputs, so without bashNonInteractive there `uninstall.sh` keeps `#!/bin/sh` and the output loses its bash reference (checked on aarch64-darwin).  With it, the output is the same as before.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: ndenissov is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: ndenissov is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
