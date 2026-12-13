@@ -1,19 +1,27 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: disable ACPI_TINY_POWER_BUTTON
-Date: Sun, 13 Dec 2026 23:27:20 +0000
-Message-ID: <602114.r6322905789@nixpkgs.nixlore.dev>
-In-Reply-To: <602114@nixpkgs.nixlore.dev>
-References: <602114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kooha: actually run installCheckPhase
+Date: Sun, 13 Dec 2026 23:27:41 +0000
+Message-ID: <601863.c7682575937@nixpkgs.nixlore.dev>
+In-Reply-To: <601863@nixpkgs.nixlore.dev>
+References: <601863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602114#pullrequestreview-6322905789
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601863#issuecomment-7682575937
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-The PR's base branch is set to `master`, but this PR causes 1797 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 601863`
+Commit: `ec80eeb845210e544f9ede76e601afe11a0091d2`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- kooha
