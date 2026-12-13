@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "cashewna" <cashewna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ty: 1.3.0 -> 1.4.0
-Date: Sun, 13 Dec 2026 13:44:19 +0000
-Message-ID: <601117.r6320140607@nixpkgs.nixlore.dev>
-In-Reply-To: <601117@nixpkgs.nixlore.dev>
-References: <601117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluxer-bin: 2026.1206.41017 -> 2026.1213.22759
+Date: Sun, 13 Dec 2026 13:44:29 +0000
+Message-ID: <601829.c7673394894@nixpkgs.nixlore.dev>
+In-Reply-To: <601829@nixpkgs.nixlore.dev>
+References: <601829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601117#pullrequestreview-6320140607
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601829#issuecomment-7673394894
+X-GitHub-Login: cashewna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
