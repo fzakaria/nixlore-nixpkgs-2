@@ -1,72 +1,58 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wordcraft: 0.19.1 -> 0.21.0
-Date: Sun, 13 Dec 2026 06:49:33 +0000
-Message-ID: <601716.patch.26f838b54cfb@nixpkgs.nixlore.dev>
-In-Reply-To: <601716@nixpkgs.nixlore.dev>
-References: <601716@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] upki: 1.0.4 -> 1.0.5
+Date: Sun, 13 Dec 2026 06:44:14 +0000
+Message-ID: <601715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601716/commits/26f838b54cfb58675ef61282aa4636eddc9c16e1
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601715
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261213064414.CLiqjs7Y87hmHOuWr9_q9_EcaBPHFYtPoQN7_ruWxCY@z>
 
-Changelog: https://github.com/storytold/wordcraft/releases/tag/v0.21.0
-(cherry picked from commit f635c03319655834a4a68d174d8f1b17bac43d4b)
+[upki](https://github.com/rustls/upki/) now performs intermediate certificate fetching -- this means web servers that only send their leaf certificates could be handled by adding the contents of `/var/cache/upki/intermediates` to the cert pool. That set isn't meant to be trusted but just allows for their use in building a chain from root to leaf.
+
+This release also makes post-quantum cryptography the default by updating rustls.
+
+Integration with TLS libraries will need to be done later.
+
+@cpu the `CacheDirectory=upki/revocation` has to be changed to `CacheDirectory=upki` now that the service writes to`/var/cache/upki/intermediates` -- you should change that upstream too.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/wo/wordcraft/package.nix | 27 +++++++++++++++++++++++----
- 1 file changed, 23 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/wo/wordcraft/package.nix b/pkgs/by-name/wo/wordcraft/package.nix
-index 50b9c3c4012a..bb100f1cea84 100644
---- a/pkgs/by-name/wo/wordcraft/package.nix
-+++ b/pkgs/by-name/wo/wordcraft/package.nix
-@@ -36,10 +36,20 @@ let
-     vulkan-loader
-     dbus
-   ];
-+
-+  # harfbuzz-subset-sys compiles HarfBuzz from `../../src` (the repo root, two
-+  # levels above the crate), but cargo vendor only copies the crate directory.
-+  # Keep this in sync with the harfbuzz rev in Cargo.lock.
-+  harfbuzzSrc = fetchFromGitHub {
-+    owner = "storytold";
-+    repo = "harfbuzz";
-+    rev = "f32ed1e548eaa8852bff47e49a90629a013a2faa";
-+    hash = "sha256-PlEbAy24wV10hgRVj5hNVA+x9f6nR6ltWKOPC2LTDZw=";
-+  };
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "wordcraft";
--  version = "0.18.1";
-+  version = "0.21.0";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -55,13 +65,22 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "storytold";
-     repo = "wordcraft";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-n8BQIiX6C3D8pd8pil/reM/ffSW+cPEsI/OuQSUrYus=";
-+    hash = "sha256-Qos4vrmK4DX8ZWrdjS/Y64/DbUxWjj3WgOE62qlUkg8=";
-   };
- 
--  cargoHash = "sha256-gsiSbjdpjKKtWfYr2xcyLiGWamy7qGGSKOraRvnaVAM=";
-+  cargoHash = "sha256-a58tG5ymz3kNeEwjGXchuc43pWskIN+MD/ToOCoy9Rw=";
- 
-   postPatch = ''
--    sed -i -E '/^(egui_demo_lib|egui_inspection|egui_system_font_provider) = /d' Cargo.toml
-+    # [[patch.unused]] entries in Cargo.toml (egui forks, hayro) break cargo --offline in the sandbox.
-+    sed -i -E '/^(egui_demo_lib|egui_inspection|egui_system_font_provider|hayro) = /d' Cargo.toml
-+
-+    # The vendored harfbuzz-subset-sys compiles HarfBuzz from `../../src`; give it
-+    # the source tree that cargo vendor does not copy.
-+    cp -R ${harfbuzzSrc}/src "$cargoDepsCopy/src"
-+
-+    # No upstream opt-out yet: https://github.com/storytold/craft-libs/issues/492
-+    substituteInPlace apps/wordcraft/src/main.rs \
-+      --replace-fail 'app.set_startup_update_check(true);' 'app.set_startup_update_check(false);'
-   '';
- 
-   cargoBuildFlags = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/601715
+base-commit: 4a22a43295b46c1a86f489bc7a28a35e8f1182d1
