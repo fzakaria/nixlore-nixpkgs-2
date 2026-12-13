@@ -1,15 +1,24 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weechat: 4.10.5 -> 4.10.6
-Date: Sun, 13 Dec 2026 17:22:31 +0000
-Message-ID: <601926.merged.1797182551@nixpkgs.nixlore.dev>
-In-Reply-To: <601926@nixpkgs.nixlore.dev>
-References: <601926@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] weechat: 4.10.5 -> 4.10.6
+Date: Sun, 13 Dec 2026 17:22:49 +0000
+Message-ID: <601935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601926
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601935
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d96bf671f4340040559750078c32d31def8f46eb.
+Bot-based backport to `release-26.05`, triggered by a label in #601926.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601935
+base-commit: c45db5f8ede4aecce28fdf8ff70104fca6ea0a7f
