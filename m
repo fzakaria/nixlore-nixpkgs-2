@@ -1,25 +1,27 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd initrd loads graphics driver too late
-Date: Sun, 01 Nov 2026 09:44:44 +0000
-Message-ID: <202846.c6556284441@nixpkgs.nixlore.dev>
-In-Reply-To: <202846@nixpkgs.nixlore.dev>
-References: <202846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-cachalot: pass pytest -o options as single arguments
+Date: Sun, 13 Dec 2026 06:05:00 +0000
+Message-ID: <601675.c7667162973@nixpkgs.nixlore.dev>
+In-Reply-To: <601675@nixpkgs.nixlore.dev>
+References: <601675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202846#issuecomment-6556284441
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601675#issuecomment-7667162973
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Setting
-> ```nix
-> { boot.initrd.systemd.services.systemd-udevd.after = [ "systemd-modules-load.service" ]; }
-> ```
-> fixes both issues.
+## `nixpkgs-review` result
 
-for me it only fixes the issue of the font being reset, however the ordering is now different:
-1. initrd starts with the default font
-2. kernel loads smth, setting the font to Terminus _and_ doing that skipping half a screen thing
-3. LUKS prompt appears
-4. only later brightness restores (apparently from a file in /var instead of firmware, like the original initrd did)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 601675 --package nixosTests.paperless`
+Commit: `bbb453b2a70163fe77cac8a4b9d01bf5538e2446`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 test built:
+
+- nixosTests.paperless
