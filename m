@@ -1,31 +1,38 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] arrow-cpp: enable strictDeps
-Date: Sun, 13 Dec 2026 20:26:19 +0000
-Message-ID: <602001.patch.c7f0a0671ede@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] netcdf: add bashNonInteractive for the nc-config shebang
+Date: Sun, 13 Dec 2026 20:26:20 +0000
+Message-ID: <602001.patch.5e912858d723@nixpkgs.nixlore.dev>
 In-Reply-To: <602001@nixpkgs.nixlore.dev>
 References: <602001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602001/commits/c7f0a0671ede739190049a6e3d8f2419866e10d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602001/commits/5e912858d7238ce99adbab4d184012eee9e38fc0
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ar/arrow-cpp/package.nix | 2 ++
+ pkgs/by-name/ne/netcdf/package.nix | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/ar/arrow-cpp/package.nix b/pkgs/by-name/ar/arrow-cpp/package.nix
-index 076f34e74b76..2ecbfe638c3a 100644
---- a/pkgs/by-name/ar/arrow-cpp/package.nix
-+++ b/pkgs/by-name/ar/arrow-cpp/package.nix
-@@ -232,6 +232,8 @@ stdenv.mkDerivation (finalAttrs: {
-   # fails tests on glibc with this enabled
-   hardeningDisable = [ "glibcxxassertions" ];
+diff --git a/pkgs/by-name/ne/netcdf/package.nix b/pkgs/by-name/ne/netcdf/package.nix
+index 34e5b3f47459..c7bd3519e3e5 100644
+--- a/pkgs/by-name/ne/netcdf/package.nix
++++ b/pkgs/by-name/ne/netcdf/package.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   stdenv,
++  bashNonInteractive,
+   fetchurl,
+   unzip,
+   hdf5,
+@@ -47,6 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
  
-+  strictDeps = true;
-+
-   preConfigure = ''
-     patchShebangs build-support/
-     substituteInPlace "src/arrow/vendored/datetime/tz.cpp" \
+   buildInputs = [
++    bashNonInteractive # Shebang of bin/nc-config
+     curl
+     hdf5
+     libxml2
