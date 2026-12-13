@@ -1,42 +1,43 @@
-From: =?utf-8?q?=C4=B0lkecan_Bozdo=C4=9Fan?= <ilkecan@protonmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] surrealdb: fix build with system zstd and jemalloc
-Date: Sun, 13 Dec 2026 15:52:41 +0000
-Message-ID: <601904.patch.6dd1ae601e7b@nixpkgs.nixlore.dev>
-In-Reply-To: <601904@nixpkgs.nixlore.dev>
-References: <601904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] recomplauncher-unwrapped: 0.95.0-beta.1 -> 0.95.0-beta.2
+Date: Sun, 13 Dec 2026 15:52:54 +0000
+Message-ID: <601877.c7675395691@nixpkgs.nixlore.dev>
+In-Reply-To: <601877@nixpkgs.nixlore.dev>
+References: <601877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601904/commits/6dd1ae601e7b882af709684bb93b548fdd5bc15e
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601877#issuecomment-7675395691
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ca0c41cb415558be466100bdd7ea1db592be5f5b)
----
- pkgs/by-name/su/surrealdb/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/su/surrealdb/package.nix b/pkgs/by-name/su/surrealdb/package.nix
-index 9d0662d48103..f12ebd200af6 100644
---- a/pkgs/by-name/su/surrealdb/package.nix
-+++ b/pkgs/by-name/su/surrealdb/package.nix
-@@ -5,7 +5,9 @@
-   pkg-config,
-   openssl,
-   rocksdb,
-+  rust-jemalloc-sys,
-   testers,
-+  zstd,
-   protobuf,
-   backend ? "rocksdb",
- }:
-@@ -65,6 +67,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   buildInputs = [
-     openssl
-+    rust-jemalloc-sys
-+    zstd
-   ];
- 
-   doCheck = false;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 601877`
+Commit: [`360c2cb3eeb13bdb5638d9acae7659247e029443`](https://github.com/NixOS/nixpkgs/commit/360c2cb3eeb13bdb5638d9acae7659247e029443) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/360c2cb3eeb13bdb5638d9acae7659247e029443..pull/601877/head))
+Merge: [`8db742d168e0ee3b33fbe22949eaa88907110972`](https://github.com/NixOS/nixpkgs/commit/8db742d168e0ee3b33fbe22949eaa88907110972)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/49126414587/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- recomplauncher-unwrapped
+- recomplauncher
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- recomplauncher-unwrapped
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- recomplauncher-unwrapped
