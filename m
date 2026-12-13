@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "tree-sapii" <tree-sapii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] matrix-nexus: init at 1.1.4, nixos/matrix-nexus: init module
-Date: Sun, 13 Dec 2026 00:10:58 +0000
-Message-ID: <589765.c7662584834@nixpkgs.nixlore.dev>
-In-Reply-To: <589765@nixpkgs.nixlore.dev>
-References: <589765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwarden-desktop: 2026.11.0 -> 2026.11.1
+Date: Sun, 13 Dec 2026 00:11:03 +0000
+Message-ID: <600948.r6316386764@nixpkgs.nixlore.dev>
+In-Reply-To: <600948@nixpkgs.nixlore.dev>
+References: <600948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589765#issuecomment-7662584834
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600948#pullrequestreview-6316386764
+X-GitHub-Login: tree-sapii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3579
+Reviewed-by: tree-sapii <tree-sapii@users.noreply.github.com>
