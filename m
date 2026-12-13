@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] miniupnpd: 2.3.10 -> 2.3.12
-Date: Sun, 13 Dec 2026 17:50:12 +0000
-Message-ID: <601575.c7677212484@nixpkgs.nixlore.dev>
-In-Reply-To: <601575@nixpkgs.nixlore.dev>
-References: <601575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anubis: 1.28.2 -> 1.29.0
+Date: Sun, 13 Dec 2026 17:51:08 +0000
+Message-ID: <600683.merged.1797184268@nixpkgs.nixlore.dev>
+In-Reply-To: <600683@nixpkgs.nixlore.dev>
+References: <600683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601575#issuecomment-7677212484
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600683
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #601946
+Merged into master as cd06f4fdb8c362321e456f3b6a78c1a49fc35656.
