@@ -1,27 +1,19 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libresprite: drop unused lua input
-Date: Sun, 13 Dec 2026 21:07:43 +0000
-Message-ID: <602028.c7680386271@nixpkgs.nixlore.dev>
-In-Reply-To: <602028@nixpkgs.nixlore.dev>
-References: <602028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpgme: enable strictDeps and structuredAttrs
+Date: Sun, 13 Dec 2026 21:07:52 +0000
+Message-ID: <597394.r6322202237@nixpkgs.nixlore.dev>
+In-Reply-To: <597394@nixpkgs.nixlore.dev>
+References: <597394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602028#issuecomment-7680386271
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597394#pullrequestreview-6322202237
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Builds, including gpgme.tests.*
 
-Command: `nixpkgs-review pr 602028`
-Commit: `96cee484a6372c79b31a05aeb138a4f71cc93315`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- libresprite
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
