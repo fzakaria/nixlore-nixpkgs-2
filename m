@@ -1,33 +1,74 @@
-From: "faukah" <fau@faukah.com>
+From: "faukah" <faukah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] os-agent: set main.version to finalAttrs.version
-Date: Sun, 13 Dec 2026 11:56:22 +0000
-Message-ID: <601813.patch.5403472baa97@nixpkgs.nixlore.dev>
-In-Reply-To: <601813@nixpkgs.nixlore.dev>
-References: <601813@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] os-agent: fix mispelled ldflags, use correct version
+Date: Sun, 13 Dec 2026 11:56:20 +0000
+Message-ID: <601813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601813/commits/5403472baa976650c24a8172e88b34a6ab502130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601813
 X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261213115620.A8hTR2etDE_VQ0Wmf1lOAgu5pON3-dg4PzdC-h2SNtE@z>
 
+previously:
+```
+$ /nix/store/35j7xv5wy1i4w2ldxjcmv19cxjdv6mnp-os-agent-1.14.0/bin/os-agent
+
+INFO: 2026/12/13 12:48:30 main.go:36: Start OS-Agent dev
+CRITICAL: 2026/12/13 12:48:30 main.go:60: Request to own name refused by policy
+```
+after commit no. 1:
+```
+$ /nix/store/xg5nc6iqrc78rcq1a9r0zrp0c803iasw-os-agent-1.14.0/bin/os-agent
+
+INFO: 2026/12/13 12:52:15 main.go:36: Start OS-Agent
+CRITICAL: 2026/12/13 12:52:20 main.go:60: Request to own name refused by policy
+```
+after commit no. 2:
+```
+$ /nix/store/8h9gnpm2219s4p8ifcbiq58faz5h64yb-os-agent-1.14.0/bin/os-agent
+
+INFO: 2026/12/13 12:53:40 main.go:36: Start OS-Agent 1.14.0
+CRITICAL: 2026/12/13 12:53:40 main.go:60: Request to own name refused by policy
+```
 Signed-off-by: faukah <fau@faukah.com>
-Change-Id: I4ff90e14b0da529b871e54aad8db8b776a6a6964
----
- pkgs/by-name/os/os-agent/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Change-Id: I5a9d1d9683aec15748b7be22b0a7d25c6a6a6964
 
-diff --git a/pkgs/by-name/os/os-agent/package.nix b/pkgs/by-name/os/os-agent/package.nix
-index b437cfc5b91f..5c656a9dfcb3 100644
---- a/pkgs/by-name/os/os-agent/package.nix
-+++ b/pkgs/by-name/os/os-agent/package.nix
-@@ -19,7 +19,7 @@ buildGoModule (finalAttrs: {
-   vendorHash = "sha256-HMf6K0TZzi3qXibPdeYLzrGdxPHrSxft+fCDzNChu/4=";
- 
-   ldflags = [
--    "-X main.version="
-+    "-X main.version=${finalAttrs.version}"
-   ];
- 
-   passthru = {
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601813
+base-commit: 131e4f23c765f1ca6c5dfe24f5dd747d5a0a9478
