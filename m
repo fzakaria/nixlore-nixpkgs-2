@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] frigate: add hailo8l support
-Date: Sun, 13 Dec 2026 22:54:13 +0000
-Message-ID: <591153.r6322719350@nixpkgs.nixlore.dev>
-In-Reply-To: <591153@nixpkgs.nixlore.dev>
-References: <591153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docuseal: export RAILS_ENV and NODE_ENV to the web assets build
+Date: Sun, 13 Dec 2026 22:54:20 +0000
+Message-ID: <602083.merged.1797202460@nixpkgs.nixlore.dev>
+In-Reply-To: <602083@nixpkgs.nixlore.dev>
+References: <602083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591153#pullrequestreview-6322719350
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602083
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as 80eef90984c12793eda4d937eea62513fcf53ff2.
