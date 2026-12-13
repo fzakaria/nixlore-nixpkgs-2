@@ -1,34 +1,43 @@
-From: "faukah" <fau@faukah.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] ipopt: fix typo in strictDeps
-Date: Sun, 13 Dec 2026 11:35:10 +0000
-Message-ID: <601807.patch.ed476bbd6868@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] python3Packages.iamdata: 0.1.202612111 -> 0.1.202612121
+Date: Sun, 13 Dec 2026 11:35:11 +0000
+Message-ID: <601807.patch.0fc953fa2b45@nixpkgs.nixlore.dev>
 In-Reply-To: <601807@nixpkgs.nixlore.dev>
 References: <601807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601807/commits/ed476bbd686891e8fe5c81f39a770493a55144a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601807/commits/0fc953fa2b45b814a56bdc4004d05942bc0b7fde
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213113510.jsgJ501WULv0q4eyXWzvdpYkYt4n_1n0kWmXv5aN2Og@z>
+Message-ID: <20261213113511.e18prJPNHc6ZwW2pMBHEMn1VJ5h8KRmp-26ttnE1QH8@z>
 
-Signed-off-by: faukah <fau@faukah.com>
-Change-Id: Id4c0e6c2291d5a32f5d280f43b1fe5086a6a6964
+Diff: https://github.com/act-security-labs/iam-data-python/compare/v0.1.202612111...v0.1.202612121
+
+Changelog: https://github.com/act-security-labs/iam-data-python/releases/tag/v0.1.202612121
 ---
- pkgs/by-name/ip/ipopt/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/iamdata/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ip/ipopt/package.nix b/pkgs/by-name/ip/ipopt/package.nix
-index a32442a52d70..de3435c69dbc 100644
---- a/pkgs/by-name/ip/ipopt/package.nix
-+++ b/pkgs/by-name/ip/ipopt/package.nix
-@@ -22,7 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
-   version = "3.14.20";
+diff --git a/pkgs/development/python-modules/iamdata/default.nix b/pkgs/development/python-modules/iamdata/default.nix
+index b68c0cd16100..4dbf8b1be56a 100644
+--- a/pkgs/development/python-modules/iamdata/default.nix
++++ b/pkgs/development/python-modules/iamdata/default.nix
+@@ -8,14 +8,14 @@
  
-   __structuredAttrs = true;
--  srictDeps = true;
-+  strictDeps = true;
+ buildPythonPackage (finalAttrs: {
+   pname = "iamdata";
+-  version = "0.1.202612111";
++  version = "0.1.202612121";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "coin-or";
+     owner = "act-security-labs";
+     repo = "iam-data-python";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-kAhUjAAL2nbfGHAHH2GlDKP3yuGz3b/rl3RdA072RQs=";
++    hash = "sha256-69UewdRrp4jVtFAnKw3Qk9Y1I7I9zts1fcUdIRcGMtc=";
+   };
+ 
+   __darwinAllowLocalNetworking = true;
