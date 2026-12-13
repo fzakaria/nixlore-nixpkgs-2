@@ -1,65 +1,58 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc/lua: describe what lua and luaPackages refer to
-Date: Sun, 13 Dec 2026 15:55:41 +0000
-Message-ID: <601906@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc/lua: describe what lua and luaPackages refer to
+Date: Sun, 13 Dec 2026 15:55:42 +0000
+Message-ID: <601906.patch.6c1622dad225@nixpkgs.nixlore.dev>
+In-Reply-To: <601906@nixpkgs.nixlore.dev>
+References: <601906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601906/commits/6c1622dad225d8ecbb95f270e18f458a34aad863
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Lua manual says `lua` and `lua5` point at `lua5_5`, and that `lua.withPackages` passes `luaPackages`. Neither is true: `lua` and `lua5` refer to `lua5_5_compat`, which keeps deprecated functions such as `math.pow`, while `luaPackages` refers to `lua55Packages`, whose libraries are built against `lua5_5`.
+The manual said `lua` and `lua5` point at `lua5_5`, and that
+`lua.withPackages` passes `luaPackages`. Since the aliases were added,
+`lua` and `lua5` have referred to `lua5_5_compat`, while `luaPackages`
+refers to `lua55Packages`, which is built against `lua5_5`.
 
-This documents the difference: `lua.pkgs` is a separate package set from `luaPackages`, Hydra does not build it, and libraries from the two sets cannot share one environment because each brings its own `bin/lua`.
+That makes `lua.pkgs` a separate package set from `luaPackages`. Hydra
+does not build it, so its libraries usually come from source, and
+mixing libraries from the two sets in one environment fails on
+conflicting `bin/lua` paths. Document both.
 
-Part of #570322. Documentation only, no rebuilds. Whether the two defaults should be brought back in line is a separate question.
-
-#424906 rewrites the same section; whichever lands second will need a small rebase.
-
-Checked on x86_64-linux at `6c1622dad225`:
-
-- `lua` and `lua5` evaluate to `lua5_5_compat`, and `luaPackages.lua` to `lua5_5`.
-- `math.pow` exists in `lua5_5_compat` and not in `lua5_5`.
-- `nix-build --dry-run -A lua5_5_compat.pkgs.luacheck` wants to build 23 derivations.
-- `lua5_5_compat.withPackages (_: [ lua55Packages.inspect ])` fails with conflicting `bin/lua` paths.
-- `nix-build doc` succeeds.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601906
-base-commit: f61f4f7b7124bab01018046214c7c50266e8278d
+ doc/languages-frameworks/lua.section.md | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/doc/languages-frameworks/lua.section.md b/doc/languages-frameworks/lua.section.md
+index d2dd289ac484..13c25f189117 100644
+--- a/doc/languages-frameworks/lua.section.md
++++ b/doc/languages-frameworks/lua.section.md
+@@ -17,8 +17,12 @@ The main package set contains attributes for these package sets, e.g.
+ `lua52Packages` refers to `lua5_2.pkgs` and `lua55Packages` to
+ `lua5_5.pkgs`.
+ 
+-`lua`, `lua5` and `luaPackages` are convenience aliases for use outside of
+-nixpkgs and are currently assigned to `lua5_5` and `lua55Packages`.
++`lua`, `lua5` and `luaPackages` are convenience aliases for use outside of nixpkgs.
++`lua` and `lua5` refer to `lua5_5_compat`, a Lua 5.5 build that keeps deprecated functions such as `math.pow`.
++`luaPackages` refers to `lua55Packages`, whose libraries are built against `lua5_5`.
++Because the interpreter builds differ, `lua.pkgs` and `luaPackages` are separate package sets.
++Hydra builds `lua55Packages` but not `lua5_5_compat.pkgs`, so libraries from `lua.pkgs` are usually built from source instead of downloaded from the binary cache.
++Libraries from the two sets cannot be combined in one environment: each brings its own interpreter, so the environment fails to build with two conflicting `bin/lua` paths.
+ 
+ Note that nixpkgs patches the non-luajit interpreters to avoid referring to
+ `/usr` and have `;;` (a [placeholder](https://www.lua.org/manual/5.1/manual.html#pdf-package.path) replaced with the default LUA_PATH) work correctly.
+@@ -287,7 +291,8 @@ Using the `withPackages` function, the previous example for the luafilesystem en
+ lua.withPackages (ps: [ ps.luafilesystem ])
+ ```
+ 
+-`withPackages` passes the correct package set for the specific interpreter version as an argument to the function. In the above example, `ps` equals `luaPackages`.
++`withPackages` passes the correct package set for the specific interpreter version as an argument to the function.
++In the above example, `ps` equals `lua.pkgs`.
+ But you can also easily switch to using `lua5_1`:
+ 
+ ```nix
