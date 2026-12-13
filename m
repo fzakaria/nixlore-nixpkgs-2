@@ -1,26 +1,35 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] megacmd, pianobooster, session-desktop: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 12:17:24 +0000
-Message-ID: <601306@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sydbox: pass every makeFlags element to make
+Date: Sun, 13 Dec 2026 05:18:14 +0000
+Message-ID: <601694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601694
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212121724.9zaDqeHguk3bn4Bv3XnfN-aPTDtzaYlB7MiFftU8F0M@z>
 
-Adds bashNonInteractive to buildInputs of megacmd and session-desktop for the shebangs of installed scripts, because patchShebangs uses only host inputs for installed scripts.  pianobooster only gains the two attributes, and megacmd only gains strictDeps because it already sets structuredAttrs.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
+`postInstall` runs `make $makeFlags install-{man,vim}`, and the package sets `__structuredAttrs = true` (b606c9edd777).  `makeFlags` has one element today, so nothing is lost now; an additional element would be dropped.
 
+This passes `"${makeFlags[@]}"`.
+
+`make` argv, replayed with the evaluated array (same before and after today):
+```
+<make> <PREFIX=...> <install-man> <install-vim>
+```
+Sandbox build on a GitHub runner, Nixpkgs 478c8314389e without (before) and with (after) this commit, x86_64-linux, same argv on both sides:
+```
+<make> <PREFIX=/nix/store/...-sydbox-3.60.0> <install-man> <install-vim>
+```
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
@@ -48,5 +57,5 @@ Adds bashNonInteractive to buildInputs of megacmd and session-desktop for the sh
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601306
-base-commit: b87562a3f61fbf8183b05d79be42f15d8df5308d
+GitHub: https://github.com/NixOS/nixpkgs/pull/601694
+base-commit: 42119f4a80cf6c17bfbc47da81c7ca3c960ae939
