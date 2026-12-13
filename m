@@ -1,15 +1,15 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.11] perlPackages.CryptOpenPGP: 1.12 -> 1.23
-Date: Sun, 13 Dec 2026 08:13:32 +0000
-Message-ID: <601540.merged.1797149612@nixpkgs.nixlore.dev>
-In-Reply-To: <601540@nixpkgs.nixlore.dev>
-References: <601540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pytensor: 3.3.8 -> 3.4.1; python3Packages.pymc: 6.4.0 -> 6.5.0
+Date: Sun, 13 Dec 2026 08:15:02 +0000
+Message-ID: <599144.merged.1797149702@nixpkgs.nixlore.dev>
+In-Reply-To: <599144@nixpkgs.nixlore.dev>
+References: <599144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601540
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599144
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as c947c0c89b47102eccac3463d8de9986711720b2.
+Merged into master as e774ea24357d6be4036fb0ea1ccc24889c105245.
