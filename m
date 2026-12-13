@@ -1,24 +1,16 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "David-Moody" <David-Moody@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] frigate: add hailo8l support
-Date: Sun, 13 Dec 2026 23:25:17 +0000
-Message-ID: <591153.rc4906831980@nixpkgs.nixlore.dev>
-In-Reply-To: <591153.rc4906686180@nixpkgs.nixlore.dev>
-References: <591153@nixpkgs.nixlore.dev> <591153.rc4906686180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextflow: 26.10.7 -> 26.10.8
+Date: Sun, 13 Dec 2026 23:17:18 +0000
+Message-ID: <601976.c7682419493@nixpkgs.nixlore.dev>
+In-Reply-To: <601976@nixpkgs.nixlore.dev>
+References: <601976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591153#discussion_r4906831980
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601976#issuecomment-7682419493
+X-GitHub-Login: David-Moody
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261213231718.eb50SpgwZZYwQm9z-PG9rbDCny6VakX7tufQeGP_y5Y@z>
 
-> diff --git a/nixos/modules/services/video/frigate.nix b/nixos/modules/services/video/frigate.nix
-> @@ -736,6 +737,9 @@ in
->        pcie.enable = mkDefault withCoralPCI;
->      };
->  
-> +    boot.extraModulePackages = lib.optionals withHailo8l [ config.boot.kernelPackages.hailo8 ];
-> +    hardware.firmware = lib.optionals withHailo8l [ pkgs.hailo8-firmware ];
-> +
-
-I get the suspicion that your prose is LLM generated. This is not allowed in nixpkgs per https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#use-of-llm-output-in-prose.
+I don't currently have access to a MacOS machine for building / testing purposes so I can't support that case. @mulatta I think you might be the only one with MacOS. I can see you last had good darwin nixpkgs-review for upgrading to 26.10.0 https://github.com/NixOS/nixpkgs/pull/574461. Could you please try building at some point? It might've broke due to me re-adding strict deps in https://github.com/NixOS/nixpkgs/pull/599678.
