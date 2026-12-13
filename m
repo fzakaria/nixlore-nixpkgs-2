@@ -1,32 +1,33 @@
 From: "faukah" <fau@faukah.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 74/83] ntlm_theft: drop ignored doInstallCheck
-Date: Sun, 13 Dec 2026 17:30:43 +0000
-Message-ID: <601939.patch.27f6224d53a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 75/83] xsser: drop ignored doInstallCheck
+Date: Sun, 13 Dec 2026 17:30:44 +0000
+Message-ID: <601939.patch.99a462a71efb@nixpkgs.nixlore.dev>
 In-Reply-To: <601939@nixpkgs.nixlore.dev>
 References: <601939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601939/commits/27f6224d53a8d44eec63917968698719bc7b3170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601939/commits/99a462a71efb6a92136de11a2f61814830526aa3
 X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: faukah <fau@faukah.com>
-Change-Id: I3ab2ef8b6092481ff4b0a3ec59ce2dec6a6a6964
+Change-Id: I5deb03d4c9133934cec38ff3234bc8d36a6a6964
 ---
- pkgs/by-name/nt/ntlm_theft/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/by-name/xs/xsser/package.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/by-name/nt/ntlm_theft/package.nix b/pkgs/by-name/nt/ntlm_theft/package.nix
-index 01cb12388f02..067c1f372e0b 100644
---- a/pkgs/by-name/nt/ntlm_theft/package.nix
-+++ b/pkgs/by-name/nt/ntlm_theft/package.nix
-@@ -33,7 +33,6 @@ python3Packages.buildPythonApplication {
+diff --git a/pkgs/by-name/xs/xsser/package.nix b/pkgs/by-name/xs/xsser/package.nix
+index f78e7c05e5e0..a3edc867e725 100644
+--- a/pkgs/by-name/xs/xsser/package.nix
++++ b/pkgs/by-name/xs/xsser/package.nix
+@@ -62,8 +62,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
  
    nativeInstallCheckInputs = [ versionCheckHook ];
-   preVersionCheck = "export version=0.1.0";
+ 
 -  doInstallCheck = true;
- 
-   passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
- 
+-
+   preFixup = ''
+     makeWrapperArgs+=(--prefix PATH : ${
+       lib.makeBinPath [
