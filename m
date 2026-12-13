@@ -1,12 +1,12 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jqjq: init at 0-unstable-2026-08-02
+Subject: Re: [PATCH 0/1] less-unstable: init at 712
 Date: Sun, 13 Dec 2026 23:39:30 +0000
-Message-ID: <507192.closed.1797205170@nixpkgs.nixlore.dev>
-In-Reply-To: <507192@nixpkgs.nixlore.dev>
-References: <507192@nixpkgs.nixlore.dev>
+Message-ID: <510218.closed.1797205170@nixpkgs.nixlore.dev>
+In-Reply-To: <510218@nixpkgs.nixlore.dev>
+References: <510218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510218
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
