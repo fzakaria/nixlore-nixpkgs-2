@@ -1,30 +1,17 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] syncyomi: 1.1.8 -> 1.9.1
-Date: Sun, 13 Dec 2026 15:48:17 +0000
-Message-ID: <601881.rc4904883356@nixpkgs.nixlore.dev>
-In-Reply-To: <601881.patch.777a4b3109a1@nixpkgs.nixlore.dev>
-References: <601881@nixpkgs.nixlore.dev> <601881.patch.777a4b3109a1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mpd-discord-rpc: 1.11.0 -> 1.12.0
+Date: Sun, 13 Dec 2026 16:56:57 +0000
+Message-ID: <599421.c7676387349@nixpkgs.nixlore.dev>
+In-Reply-To: <599421@nixpkgs.nixlore.dev>
+References: <599421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601881#discussion_r4904883356
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599421#issuecomment-7676387349
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213154817.O57OCil6ALnR5imFVdFdEVAt6yUiY-YpLV9YBxu4pV8@z>
 
-> diff --git a/pkgs/by-name/sy/syncyomi/package.nix b/pkgs/by-name/sy/syncyomi/package.nix
-> @@ -97,12 +47,55 @@ buildGoModule (finalAttrs: {
-> [...]
-> +  };
->  
->    meta = {
->      description = "Open-source project to synchronize Tachiyomi manga reading progress and library across multiple devices";
-> -    homepage = "https://github.com/SyncYomi/SyncYomi";
-> -    changelog = "https://github.com/SyncYomi/SyncYomi/releases/tag/v${finalAttrs.version}";
-> +    homepage = "https://github.com/syncyomi/syncyomi";
-> +    changelog = "https://github.com/syncyomi/syncyomi/releases/tag/v${finalAttrs.version}";
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```suggestion
-    changelog = "https://github.com/syncyomi/syncyomi/releases/tag/${finalAttrs.src.tag}";
-```
+https://discourse.nixos.org/t/prs-ready-for-review/3032/8176
