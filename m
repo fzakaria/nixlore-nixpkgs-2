@@ -1,34 +1,33 @@
 From: "faukah" <fau@faukah.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 72/83] kerbrute: drop doCheck to re-enable installCheckPhase
-Date: Sun, 13 Dec 2026 17:30:41 +0000
-Message-ID: <601939.patch.7c42c3a70e99@nixpkgs.nixlore.dev>
+Subject: [PATCH 73/83] kubexhunt: drop ignored doInstallCheck
+Date: Sun, 13 Dec 2026 17:30:42 +0000
+Message-ID: <601939.patch.bc9ec1aed523@nixpkgs.nixlore.dev>
 In-Reply-To: <601939@nixpkgs.nixlore.dev>
 References: <601939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601939/commits/7c42c3a70e99e8975fb626718ac01284e974d88b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601939/commits/bc9ec1aed5235f78ba212681d53559f933023c8f
 X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: faukah <fau@faukah.com>
-Change-Id: I64766694e4b346d5f4236c1c4203d99c6a6a6964
+Change-Id: I429b32e2b73e40ba63c3c9259ffcda436a6a6964
 ---
- pkgs/by-name/ke/kerbrute/package.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ pkgs/by-name/ku/kubexhunt/package.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/by-name/ke/kerbrute/package.nix b/pkgs/by-name/ke/kerbrute/package.nix
-index 9eaecfbbf20e..e84240b5f947 100644
---- a/pkgs/by-name/ke/kerbrute/package.nix
-+++ b/pkgs/by-name/ke/kerbrute/package.nix
-@@ -14,9 +14,6 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-     hash = "sha256-ok/yttRSkCaEdV4aM2670qERjgDBll6Oi3L5TV5YEEA=";
-   };
+diff --git a/pkgs/by-name/ku/kubexhunt/package.nix b/pkgs/by-name/ku/kubexhunt/package.nix
+index 32169ded49ad..3b1f91488ece 100644
+--- a/pkgs/by-name/ku/kubexhunt/package.nix
++++ b/pkgs/by-name/ku/kubexhunt/package.nix
+@@ -38,8 +38,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
  
--  # This package does not have any tests
--  doCheck = false;
+   pythonImportsCheck = [ "kubexhunt" ];
+ 
+-  doInstallCheck = true;
 -
-   propagatedBuildInputs = with python3.pkgs; [
-     impacket
-   ];
+   passthru.updateScript = nix-update-script { };
+ 
+   meta = {
