@@ -1,41 +1,15 @@
-From: "jon" <jon.garmilla.dev@gmail.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xf86-input-void: 1.4.2 -> 1.4.3
-Date: Sun, 13 Dec 2026 10:21:17 +0000
-Message-ID: <601780.patch.062636e44933@nixpkgs.nixlore.dev>
-In-Reply-To: <601780@nixpkgs.nixlore.dev>
-References: <601780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] remotecrab: init at 1.4.5
+Date: Sun, 13 Dec 2026 10:22:49 +0000
+Message-ID: <592997.c7670484363@nixpkgs.nixlore.dev>
+In-Reply-To: <592997@nixpkgs.nixlore.dev>
+References: <592997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601780/commits/062636e44933dc3d2487f552ab77f03d2d52edb7
-X-GitHub-Login: jon-garmilla-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592997#issuecomment-7670484363
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.freedesktop.org/xorg/driver/xf86-input-void/-/compare/xf86-input-void-1.4.2...xf86-input-void-1.4.3
----
- pkgs/by-name/xf/xf86-input-void/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/xf/xf86-input-void/package.nix b/pkgs/by-name/xf/xf86-input-void/package.nix
-index 17a855f094a6..b50d27daa30d 100644
---- a/pkgs/by-name/xf/xf86-input-void/package.nix
-+++ b/pkgs/by-name/xf/xf86-input-void/package.nix
-@@ -11,7 +11,7 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "xf86-input-void";
--  version = "1.4.2";
-+  version = "1.4.3";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.freedesktop.org";
-@@ -19,7 +19,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "driver";
-     repo = "xf86-input-void";
-     tag = "xf86-input-void-${finalAttrs.version}";
--    hash = "sha256-R2c+FUBJQ9GfMcZ9NKSgT0lfOkqiCKrA+lFVu8l6e10=";
-+    hash = "sha256-B80GyJ3TYiN32RIWvf0gHmgihhU26Ulb9RJPMzdaMuA=";
-   };
- 
-   strictDeps = true;
+Welcome to Nixpkgs. Your PR doesn't currently comply with out automation/AI policy, please review it and make the required changes. Also, it's not clear to me whether or not this package qualifies for inclusion. Could you please read the relevant policy and say whether you still believe it does? (If not, you also have the option to make an external repository with a `flake.nix` file, which others can then easily include in their configuration.) Last, please restore the PR template to the default version -- I am not sure where this one is from, but it's very outdated, and the one we have by default includes lots of helpful information for both you and reviewers.
