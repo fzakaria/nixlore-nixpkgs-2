@@ -1,45 +1,43 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rnp: enable strictDeps and structuredAttrs
-Date: Sun, 13 Dec 2026 22:00:54 +0000
-Message-ID: <602069.patch.399486d8af29@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] sexpp: enable strictDeps and structuredAttrs
+Date: Sun, 13 Dec 2026 22:00:55 +0000
+Message-ID: <602069.patch.0e6e4a59001d@nixpkgs.nixlore.dev>
 In-Reply-To: <602069@nixpkgs.nixlore.dev>
 References: <602069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602069/commits/399486d8af29e29e9fc9d6d11ddfe77faca97772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602069/commits/0e6e4a59001d4e4e1f77a5b5bfb4451cd12a41d7
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/rn/rnp/package.nix | 5 ++++-
+ pkgs/by-name/se/sexpp/package.nix | 5 ++++-
  1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/rn/rnp/package.nix b/pkgs/by-name/rn/rnp/package.nix
-index c3eff4c93851..69d0ff9a0621 100644
---- a/pkgs/by-name/rn/rnp/package.nix
-+++ b/pkgs/by-name/rn/rnp/package.nix
-@@ -32,6 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
-     json_c
-     botan3
-     sexpp
-+    gtest # Tests are always built
+diff --git a/pkgs/by-name/se/sexpp/package.nix b/pkgs/by-name/se/sexpp/package.nix
+index 93469b073041..05ceb3288bcd 100644
+--- a/pkgs/by-name/se/sexpp/package.nix
++++ b/pkgs/by-name/se/sexpp/package.nix
+@@ -23,6 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
+   buildInputs = [
+     zlib
+     bzip2
++    gtest # Needed at configure time by WITH_SEXP_TESTS
    ];
  
-   patches = [
-@@ -48,11 +49,13 @@ stdenv.mkDerivation (finalAttrs: {
-     "-DSYSTEM_LIBSEXPP=on"
+   cmakeFlags = [
+@@ -34,9 +35,11 @@ stdenv.mkDerivation (finalAttrs: {
+     "-DWITH_SANITIZERS=off"
    ];
  
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
    nativeBuildInputs = [
-     asciidoctor
      cmake
-     gnupg
 -    gtest
      pkg-config
-     python3
    ];
+ 
