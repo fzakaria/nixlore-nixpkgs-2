@@ -1,17 +1,30 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ma, notemap, redo-sh: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 11:53:06 +0000
-Message-ID: <601286@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kitops: pass every checkFlags element to go test
+Date: Sun, 13 Dec 2026 05:15:12 +0000
+Message-ID: <601693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601693
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212115306.8bIkKsCgjYKBKS26_6NAYwpC0Htzr7k9zqdgS0_uv1s@z>
 
-Adds bashNonInteractive to buildInputs of all three packages for the shebangs of installed scripts, because patchShebangs uses only host inputs for installed scripts.  The diff changes nothing else.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
+`checkPhase` runs `go test ./... "$checkFlags"`, and the package sets `__structuredAttrs = true` since its init (e49cb845fca8).  `checkFlags` has one element today, so nothing is lost now; an additional element would be dropped.
+
+This passes `"${checkFlags[@]}"`.
+
+`go test` argv, replayed with the evaluated array and with `checkFlags = [ ... "-v" ]`:
+```
+today, before and after: <go> <test> <./...> <-skip=^(TestDevCommand|TestDevDirectory|TestDevReferenceExtraction|TestListFormatVariants)$>
+with -v, before:         <go> <test> <./...> <-skip=^(...)$>
+with -v, after:          <go> <test> <./...> <-skip=^(...)$> <-v>
+```
+Sandbox build on a GitHub runner, Nixpkgs 478c8314389e without (before) and with (after) this commit, x86_64-linux, same argv on both sides:
+```
+<go> <test> <./...> <-skip=^(TestDevCommand|TestDevDirectory|TestDevReferenceExtraction|TestListFormatVariants)$>
+```
+`go test` printed 19 `ok` lines on both sides.
 
 ## Things done
 
@@ -19,8 +32,8 @@ Adds bashNonInteractive to buildInputs of all three packages for the shebangs of
 - [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
@@ -48,5 +61,5 @@ Adds bashNonInteractive to buildInputs of all three packages for the shebangs of
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601286
-base-commit: f9d61f45a78382342b09c83bc27d027088d75b0f
+GitHub: https://github.com/NixOS/nixpkgs/pull/601693
+base-commit: 42119f4a80cf6c17bfbc47da81c7ca3c960ae939
