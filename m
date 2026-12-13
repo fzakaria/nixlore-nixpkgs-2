@@ -1,16 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant-custom-components.localthings: 0.37.0 -> 0.41.0"
-Date: Sat, 12 Dec 2026 20:32:48 +0000
-Message-ID: <600983.c7659348910@nixpkgs.nixlore.dev>
-In-Reply-To: <600983@nixpkgs.nixlore.dev>
-References: <600983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] paperless-ngx: 3.5.1 -> 3.6.0
+Date: Sun, 13 Dec 2026 18:27:08 +0000
+Message-ID: <601443.r6321443559@nixpkgs.nixlore.dev>
+In-Reply-To: <601443@nixpkgs.nixlore.dev>
+References: <601443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600983#issuecomment-7659348910
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601443#pullrequestreview-6321443559
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212203248.Nfgb_G6ruucmVdVJ8LxFa2EAxwAkzr_Mf5ajeZ_HabE@z>
 
-@K900 regarding that last commit, I had proposed https://github.com/NixOS/nixpkgs/pull/551597 a while back
+Approved.
+
+Reviewed-by: sarahec <sarahec@users.noreply.github.com>
