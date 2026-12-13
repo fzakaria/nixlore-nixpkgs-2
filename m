@@ -1,55 +1,29 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "Tom Herbers" <mail@tomherbers.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] todds: mark aarch64-linux as broken
-Date: Sun, 13 Dec 2026 17:05:36 +0000
-Message-ID: <601931@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] todds: mark aarch64-linux as broken
+Date: Sun, 13 Dec 2026 17:05:37 +0000
+Message-ID: <601931.patch.34ad60e50d47@nixpkgs.nixlore.dev>
+In-Reply-To: <601931@nixpkgs.nixlore.dev>
+References: <601931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601931/commits/34ad60e50d47f120ae3e075ea20041897afec46a
 X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested that it seems to be working on an aarch64-linux host.
-
-https://hydra.nixos.org/job/nixos/unstable/nixpkgs.todds.aarch64-linux
-
-https://hydra.nixos.org/job/nixos/release-26.11/nixpkgs.todds.aarch64-linux
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601931
-base-commit: 5c0773e67a0c34bcbb5c30ea7db68d17b2544424
+ pkgs/by-name/to/todds/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/to/todds/package.nix b/pkgs/by-name/to/todds/package.nix
+index 05d90549f37c..efb6f5bee3da 100644
+--- a/pkgs/by-name/to/todds/package.nix
++++ b/pkgs/by-name/to/todds/package.nix
+@@ -80,5 +80,6 @@ stdenv.mkDerivation (finalAttrs: {
+     ];
+     mainProgram = "todds";
+     platforms = lib.platforms.linux;
++    broken = stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64;
+   };
+ })
