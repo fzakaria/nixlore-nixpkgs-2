@@ -1,34 +1,30 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] dsssl: init at 1.79; docbook2x: added __structuredAttrs = true; docbook-utils: init at 0.6.15; openjade: added dsssl installation; fcron: modernizing
-Date: Sun, 13 Dec 2026 11:35:09 +0000
-Message-ID: <601807@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pyvex: fix build by relaxing bitstring
+Date: Sun, 13 Dec 2026 12:57:27 +0000
+Message-ID: <601842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601807
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601842
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213113509.JmgvS_WQDrNRBZaqrIGTFnP5KNqeGTku7N7Ln2Jv9Ik@z>
+Message-ID: <20261213125727.bbhGKA3S6Jla9bazCQkUmxK1EibgdXfaqqoDGxyv1GM@z>
+
 
 ## Things done
-I’ve simply adjusted things so that fcron is now built directly from the package source. Nothing major—I just wanted more control over the build process. I’m not quite finished yet. I wanted to add a modular service on top of that.
-- dsssl: init at 1.79
-- docbook-utils: init at 0.6.15
-- openjade: added dsssl installation
-- fcron: modernizing
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
@@ -51,5 +47,5 @@ I’ve simply adjusted things so that fcron is now built directly from the packa
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601807
-base-commit: 0287a8620d0c1c9f89b2037e18b43e8fd0a23849
+GitHub: https://github.com/NixOS/nixpkgs/pull/601842
+base-commit: 3584e7fe41e00d8de92772dde2fd18ea69eb3696
