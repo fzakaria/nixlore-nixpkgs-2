@@ -1,37 +1,19 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] openbsd.lorder: add bashNonInteractive for the lorder shebang
-Date: Sun, 13 Dec 2026 20:08:05 +0000
-Message-ID: <601990.patch.24e6f1f1cc1d@nixpkgs.nixlore.dev>
-In-Reply-To: <601990@nixpkgs.nixlore.dev>
-References: <601990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] atlauncher: 3.4.42.0 -> 3.4.43.0, fix darwin build
+Date: Sun, 13 Dec 2026 20:09:02 +0000
+Message-ID: <595266.c7679485056@nixpkgs.nixlore.dev>
+In-Reply-To: <595266@nixpkgs.nixlore.dev>
+References: <595266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601990/commits/24e6f1f1cc1d7c40321f0b4be24e888ef7ece82e
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595266#issuecomment-7679485056
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/bsd/openbsd/pkgs/lorder.nix | 3 +++
- 1 file changed, 3 insertions(+)
+I built 3.4.42.0 and 3.4.43.0 on linux and darwin to check if this is platform specific or introduced in the latest update: all of them have that 403 on the logs.
 
-diff --git a/pkgs/os-specific/bsd/openbsd/pkgs/lorder.nix b/pkgs/os-specific/bsd/openbsd/pkgs/lorder.nix
-index c923a8431768..351ba3cfdc00 100644
---- a/pkgs/os-specific/bsd/openbsd/pkgs/lorder.nix
-+++ b/pkgs/os-specific/bsd/openbsd/pkgs/lorder.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  bashNonInteractive,
-   mkDerivation,
-   bsdSetupHook,
-   openbsdSetupHook,
-@@ -17,5 +18,7 @@ mkDerivation {
-     install
-   ];
- 
-+  buildInputs = [ bashNonInteractive ]; # Shebang of bin/lorder
-+
-   meta.platforms = lib.platforms.unix;
- }
+Seems to be unrelated to this PR changes, see https://github.com/ATLauncher/ATLauncher/issues/742 https://github.com/ATLauncher/ATLauncher/issues/745 and the most relevant is https://github.com/NixOS/nixpkgs/issues/536972
+
+I'd like to try to fix that, I will further investigate. But this PR should be fine as-is, we just hit the same problem on both platforms now. :P
