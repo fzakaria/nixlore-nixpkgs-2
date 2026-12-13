@@ -1,83 +1,74 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "faukah" <faukah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcat-unwrapped: 0.6.8 -> 0.7.0
-Date: Tue, 24 Nov 2026 07:39:57 +0000
-Message-ID: <591905.c7125236673@nixpkgs.nixlore.dev>
-In-Reply-To: <591905@nixpkgs.nixlore.dev>
-References: <591905@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] os-agent: fix mispelled ldflags, use correct version
+Date: Sun, 13 Dec 2026 11:56:20 +0000
+Message-ID: <601813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591905#issuecomment-7125236673
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601813
+X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261124073957.GxDC1kexqBaA4ZyYfcg7srnEtrKaBHNdnZ4aj32EmPs@z>
+Message-ID: <20261213115620.Pd4Y97XDwuoIEKNWXUvkm-0pTOVAl_ZLJknPDQIGAwY@z>
 
-## :white_check_mark: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
-
-Command: `nixpkgs-review pr 591905`
-Commit: [`d7d9126f4f133a7440c62c1184f83c1838ca42e4`](https://github.com/NixOS/nixpkgs/commit/d7d9126f4f133a7440c62c1184f83c1838ca42e4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d7d9126f4f133a7440c62c1184f83c1838ca42e4..pull/591905/head))
-Merge: [`fb7012ee2e12675ce429a2a91ae283414453b39f`](https://github.com/NixOS/nixpkgs/commit/fb7012ee2e12675ce429a2a91ae283414453b39f)
-
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45347226620/attempts/1
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/r75p4pbml71ps3jclmxfn32bmrhdy9v8-mcat \
-  /nix/store/li2xwaj88s9adx1d58bxyvhfzjxi5r1s-mcat-unwrapped-0.6.9
+previously:
 ```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/mgmw9rv4sczkvcp9y79kyjj210116qg5-mcat-unwrapped-0.6.9 \
-  /nix/store/wkpdz6573kw5nhgbzl5jkhvp763z5fvp-mcat
+$ /nix/store/35j7xv5wy1i4w2ldxjcmv19cxjdv6mnp-os-agent-1.14.0/bin/os-agent
+
+INFO: 2026/12/13 12:48:30 main.go:36: Start OS-Agent dev
+CRITICAL: 2026/12/13 12:48:30 main.go:60: Request to own name refused by policy
 ```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/swf5rs0f8sva8q650aimw960nkhsmi9m-mcat \
-  /nix/store/7ws1f6ix0vf8ph0k8a3ibf2h943glds1-mcat-unwrapped-0.6.9
+after commit no. 1:
 ```
----
-### `x86_64-linux`
+$ /nix/store/xg5nc6iqrc78rcq1a9r0zrp0c803iasw-os-agent-1.14.0/bin/os-agent
 
-  :white_check_mark: 2 packages built:
+INFO: 2026/12/13 12:52:15 main.go:36: Start OS-Agent
+CRITICAL: 2026/12/13 12:52:20 main.go:60: Request to own name refused by policy
+```
+after commit no. 2:
+```
+$ /nix/store/8h9gnpm2219s4p8ifcbiq58faz5h64yb-os-agent-1.14.0/bin/os-agent
 
-- mcat-unwrapped
-- mcat
+INFO: 2026/12/13 12:53:40 main.go:36: Start OS-Agent 1.14.0
+CRITICAL: 2026/12/13 12:53:40 main.go:60: Request to own name refused by policy
+```
+Signed-off-by: faukah <fau@faukah.com>
+Change-Id: I5a9d1d9683aec15748b7be22b0a7d25c6a6a6964
 
----
-### `aarch64-linux`
+## Things done
 
-  :white_check_mark: 2 packages built:
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-- mcat-unwrapped
-- mcat
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- mcat
-- mcat-unwrapped
+GitHub: https://github.com/NixOS/nixpkgs/pull/601813
+base-commit: 131e4f23c765f1ca6c5dfe24f5dd747d5a0a9478
