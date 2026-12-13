@@ -1,65 +1,20 @@
-From: "yvnth" <yvnth@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lua-language-server: 3.19.2 -> 3.19.3
-Date: Sun, 13 Dec 2026 08:52:29 +0000
-Message-ID: <601747.c7669278174@nixpkgs.nixlore.dev>
-In-Reply-To: <601747@nixpkgs.nixlore.dev>
-References: <601747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.eliot: 1.18.1 -> 1.19.0
+Date: Sun, 13 Dec 2026 08:53:18 +0000
+Message-ID: <601726.rc4903229430@nixpkgs.nixlore.dev>
+In-Reply-To: <601726.rc4903104726@nixpkgs.nixlore.dev>
+References: <601726@nixpkgs.nixlore.dev> <601726.rc4903104726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601747#issuecomment-7669278174
-X-GitHub-Login: yvnth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601726#discussion_r4903229430
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/eliot/default.nix b/pkgs/development/python-modules/eliot/default.nix
+> @@ -29,14 +29,14 @@
+>  
+>  buildPythonPackage (finalAttrs: {
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
-
-Command: `nixpkgs-review pr 601747`
-Commit: [`e40b9386fe6ae1fd3fc3b26072169922343ce9f9`](https://github.com/NixOS/nixpkgs/commit/e40b9386fe6ae1fd3fc3b26072169922343ce9f9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e40b9386fe6ae1fd3fc3b26072169922343ce9f9..pull/601747/head))
-Merge: [`34490a242c366079ad0090e7d3118645d13c45a3`](https://github.com/NixOS/nixpkgs/commit/34490a242c366079ad0090e7d3118645d13c45a3)
-
-Logs: https://github.com/yvnth/nixpkgs-review-gha-fork/actions/runs/49088712320/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- lua-language-server
-- lua53Packages.llscheck
-- lua54Packages.llscheck
-- lua55Packages.llscheck
-- lua52Packages.llscheck
-- vscode-extensions.sumneko.lua
-- luajitPackages.llscheck
-- lua51Packages.llscheck
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- lua-language-server
-- lua53Packages.llscheck
-- lua51Packages.llscheck
-- lua52Packages.llscheck
-- luajitPackages.llscheck
-- vscode-extensions.sumneko.lua
-- lua55Packages.llscheck
-- lua54Packages.llscheck
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 8 packages built:
-
-- lua-language-server
-- lua51Packages.llscheck
-- lua52Packages.llscheck
-- lua53Packages.llscheck
-- lua54Packages.llscheck
-- lua55Packages.llscheck
-- luajitPackages.llscheck
-- vscode-extensions.sumneko.lua
+Indeed, removed!
