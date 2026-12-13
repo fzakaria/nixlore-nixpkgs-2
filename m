@@ -1,19 +1,19 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.devpi-*: updates & broken test
-Date: Sun, 13 Dec 2026 17:14:34 +0000
-Message-ID: <584100.rc4905227625@nixpkgs.nixlore.dev>
-In-Reply-To: <584100.rc4892369374@nixpkgs.nixlore.dev>
-References: <584100@nixpkgs.nixlore.dev> <584100.rc4892369374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weechat: 4.10.5 -> 4.10.6
+Date: Sun, 13 Dec 2026 17:14:59 +0000
+Message-ID: <601926.r6321097437@nixpkgs.nixlore.dev>
+In-Reply-To: <601926@nixpkgs.nixlore.dev>
+References: <601926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584100#discussion_r4905227625
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601926#pullrequestreview-6321097437
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/de/devpi-client/package.nix b/pkgs/by-name/de/devpi-client/package.nix
+Approved.
 
-We still need `skipBulkUpdate = true`
+Simple version bump, authored by our maintainer. Builds and tests are running. Not sure what more we could want. Thanks :)
 
-There's a fast update tool for Python that ignores `passthru.updateScript` and just grabs the latest release. If it's a monorepo, that can grab the wrong package and change your derivation to use the wrong prefix and version. That breaks p[when built and you're left stuck fixing it.
+Reviewed-by: herbetom <herbetom@users.noreply.github.com>
