@@ -1,26 +1,17 @@
-From: "lajp" <lajp@users.noreply.github.com>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyqtgraph: fix tests with Qt 6.12.1
-Date: Sun, 13 Dec 2026 12:18:03 +0000
-Message-ID: <601459.rc4903936793@nixpkgs.nixlore.dev>
-In-Reply-To: <601459.rc4903862540@nixpkgs.nixlore.dev>
-References: <601459@nixpkgs.nixlore.dev> <601459.rc4903862540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] boost193: 1.93.0-beta1 -> 1.93.0, boost{180,182,189}: drop, nix: use boost193, clean up nix reverse dependencies
+Date: Sun, 13 Dec 2026 12:18:05 +0000
+Message-ID: <601518.c7672044979@nixpkgs.nixlore.dev>
+In-Reply-To: <601518@nixpkgs.nixlore.dev>
+References: <601518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601459#discussion_r4903936793
-X-GitHub-Login: lajp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601518#issuecomment-7672044979
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyqtgraph/default.nix b/pkgs/development/python-modules/pyqtgraph/default.nix
-> @@ -38,6 +38,13 @@ buildPythonPackage (finalAttrs: {
->      hash = "sha256-T5rhaBtcKP/sYjCmYNMYR0BGttkiLhWTfEbZNeAdJJ0=";
->    };
->  
-> +  patches = [
-> +    # Qt 6.12.1 folds consecutive MoveTo elements when reading a QPainterPath
-> +    # from a QDataStream; adjust the test expectation accordingly.
-> +    # Remove once a release includes https://github.com/pyqtgraph/pyqtgraph/pull/3642
-> +    ./qt-6.12.1-fold-moveto.patch
+Tbh at the moment I'd prefer to just address the more pressing issue of nix. Boost is pretty unmaintained in nixpkgs in my experience. What could be removed I removed. Some other versions are required by cuda while others are used some ancient abandonware that hasn't been updated in a long time.
 
-There's no patch to fetch, is there? The upstream PR does a bunch of other things
+Also I'd rather not have the nix changes go through staging for now.
