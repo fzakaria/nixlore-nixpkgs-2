@@ -1,15 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Adding mitzasql
-Date: Tue, 02 Sep 2025 15:39:48 +0000
-Message-ID: <134953.closed.1756827588@nixpkgs.nixlore.dev>
-In-Reply-To: <134953@nixpkgs.nixlore.dev>
-References: <134953@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: calls
+Date: Sun, 13 Dec 2026 19:03:33 +0000
+Message-ID: <601968.c7678386905@nixpkgs.nixlore.dev>
+In-Reply-To: <601968@nixpkgs.nixlore.dev>
+References: <601968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/134953
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/601968#issuecomment-7678386905
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261213190333.-C8a037Ble3_KDmpv1PIudlUgnA8nL8n2a41hlf__pI@z>
 
-Closed as not planned.
+calls builds on Hydra, the tests are just a little flaky sometimes.
+
+https://hydra.nixos.org/job/nixpkgs/unstable/calls.x86_64-linux
+https://hydra.nixos.org/job/nixpkgs/unstable/calls.aarch64-linux
+
+However, the build log you posted doesn't match the Hydra logs of the failure. Any chance you're building on a system that generally doesn't support bwrap, such as GitHub Actions?
