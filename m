@@ -1,15 +1,15 @@
-From: "ckiyme" <ckiyme@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vite-plus: init at 1.1.0
-Date: Sun, 13 Dec 2026 18:13:18 +0000
-Message-ID: <533925.c7677579972@nixpkgs.nixlore.dev>
-In-Reply-To: <533925@nixpkgs.nixlore.dev>
-References: <533925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.11] tomlplusplus: 3.4.0 -> 3.5.1
+Date: Sun, 13 Dec 2026 18:13:28 +0000
+Message-ID: <599222.merged.1797185608@nixpkgs.nixlore.dev>
+In-Reply-To: <599222@nixpkgs.nixlore.dev>
+References: <599222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533925#issuecomment-7677579972
-X-GitHub-Login: ckiyme
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599222
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fengmk2 Hi, I was wondering if this is still a WIP or it has been abandoned (or the action has moved somewhere else but I lost track of it eheh)?
+Merged into release-26.11 as 4acba1133e9e4b99c9ed333109000068a2210cb6.
