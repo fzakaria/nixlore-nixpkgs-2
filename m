@@ -1,37 +1,65 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] irori-unwrapped: 1.6.0 -> 1.6.5, irori: add wayland session
-Date: Sun, 13 Dec 2026 05:45:05 +0000
-Message-ID: <601674.c7666924632@nixpkgs.nixlore.dev>
-In-Reply-To: <601674@nixpkgs.nixlore.dev>
-References: <601674@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildLuarocksPackage: pass every makeWrapperArgs element to wrapProgram
+Date: Sun, 13 Dec 2026 05:45:36 +0000
+Message-ID: <601705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601674#issuecomment-7666924632
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601705
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+`wrapLuaProgramsIn` builds the wrapper arguments with `local -a user_args="($makeWrapperArgs)"`.  buildLuarocksPackage sets `__structuredAttrs = true`, so `$makeWrapperArgs` expands to the first array element only.  No luarocks package in Nixpkgs sets `makeWrapperArgs` today, so nothing is lost now; a package that sets it would pass only its first element to `wrapProgram`.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+This uses the array when `makeWrapperArgs` is an array and the previous string parsing otherwise, the same code as `wrapPythonProgramsIn` in pkgs/development/interpreters/python/wrap.sh.
 
-Command: `nixpkgs-review pr 601674`
-Commit: [`04315c3cc57da467f4b189722b4c0ff634746cdf`](https://github.com/NixOS/nixpkgs/commit/04315c3cc57da467f4b189722b4c0ff634746cdf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/04315c3cc57da467f4b189722b4c0ff634746cdf..pull/601674/head))
-Merge: [`5811b7f4f5a3e9c4f4095618f66bf2c3d6dc5a1a`](https://github.com/NixOS/nixpkgs/commit/5811b7f4f5a3e9c4f4095618f66bf2c3d6dc5a1a)
+`wrapProgram` argv, replayed with `makeWrapperArgs = [ "--set" "FOO" "a b" ]`:
+```
+before: <wrapProgram> <bin/x> <--set>
+after:  <wrapProgram> <bin/x> <--set> <FOO> <a b>
+```
+Rebuilds every buildLuarocksPackage package and their dependents, including neovim-unwrapped, so the target is staging.  Not built on the staging base.
 
-Triggered by @keenanweaver (37268985)
-Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/49068210691/attempts/1
+Sandbox builds of `luaPackages.luacheck` with `makeWrapperArgs = [ "--set" "SX1_MARK" "yes" ]` added, on GitHub runners, Nixpkgs 478c8314389e without (before) and with (after) this commit, x86_64-linux and aarch64-linux:
+```
+before: fails in versionCheckPhase: bin/luacheck: line 50: export: `=': not a valid identifier
+after:  builds, versionCheckPhase finds Luacheck: 1.2.0
+```
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- irori-unwrapped
-- irori
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- irori-unwrapped
+GitHub: https://github.com/NixOS/nixpkgs/pull/601705
+base-commit: de71a9331a9a2319cfc4f8cbf4cfff286c94f54e
