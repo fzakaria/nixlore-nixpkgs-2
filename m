@@ -1,26 +1,25 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcovr: 8.4 -> 8.9
-Date: Sun, 13 Dec 2026 13:54:10 +0000
-Message-ID: <485804.r6320193825@nixpkgs.nixlore.dev>
-In-Reply-To: <485804@nixpkgs.nixlore.dev>
-References: <485804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] treewide: install desktop entries (Rust packages)
+Date: Sun, 13 Dec 2026 13:54:14 +0000
+Message-ID: <601434.rc4904409480@nixpkgs.nixlore.dev>
+In-Reply-To: <601434.rc4900661289@nixpkgs.nixlore.dev>
+References: <601434@nixpkgs.nixlore.dev> <601434.rc4900661289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485804#pullrequestreview-6320193825
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601434#discussion_r4904409480
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+> diff --git a/pkgs/by-name/vo/voxtype/package.nix b/pkgs/by-name/vo/voxtype/package.nix
+> @@ -160,6 +160,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>      install -Dm644 config/default.toml \
+>        $out/share/voxtype/default-config.toml
+>  
+> +    install -Dm644 packaging/voxtype-configure.desktop -t $out/share/applications
+> +    install -Dm755 packaging/scripts/voxtype-configure-launcher -t $out/bin
+> +    wrapProgram $out/bin/voxtype-configure-launcher \
+> +      --prefix PATH : $out/bin:${lib.makeBinPath [ libnotify ]}
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+I would be fine with it, but I only added the HIP support, so I let @DuskyElf decide.
