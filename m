@@ -1,29 +1,17 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "greg-hellings" <greg-hellings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prisma_7: use nodejs_26
-Date: Sun, 13 Dec 2026 07:24:50 +0000
-Message-ID: <598696.c7668154706@nixpkgs.nixlore.dev>
-In-Reply-To: <598696@nixpkgs.nixlore.dev>
-References: <598696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.filelock: Fix tests on powerpc64-linux
+Date: Sun, 13 Dec 2026 07:30:36 +0000
+Message-ID: <601616.r6318552784@nixpkgs.nixlore.dev>
+In-Reply-To: <601616@nixpkgs.nixlore.dev>
+References: <601616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598696#issuecomment-7668154706
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601616#pullrequestreview-6318552784
+X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 598696`
-Commit: `9b9591f91fd2390359c259b65336ed24e3bef91a`
-
----
-### `x86_64-linux`
-
-  ✅ 3 packages built:
-
-- prisma_7
-- ghostfolio
-- umami
+Reviewed-by: greg-hellings <greg-hellings@users.noreply.github.com>
