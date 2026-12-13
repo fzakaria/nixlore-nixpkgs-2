@@ -1,32 +1,33 @@
 From: "faukah" <fau@faukah.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/32] droast: enable version check
-Date: Sun, 13 Dec 2026 18:40:43 +0000
-Message-ID: <601965.patch.f04080f9fd51@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/32] famly-fetch: enable version check
+Date: Sun, 13 Dec 2026 18:40:44 +0000
+Message-ID: <601965.patch.2a75a15a313e@nixpkgs.nixlore.dev>
 In-Reply-To: <601965@nixpkgs.nixlore.dev>
 References: <601965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601965/commits/f04080f9fd515516f763f0d94dc4668e21179b5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601965/commits/2a75a15a313e71498c4f9397972c8d9caf31c8d5
 X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: faukah <fau@faukah.com>
-Change-Id: I35f8a1f597f4b235072fb2a0be9d59526a6a6964
+Change-Id: I7c3e0ea945594bd9bba5d8c461706ede6a6a6964
 ---
- pkgs/by-name/dr/droast/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/fa/famly-fetch/package.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/by-name/dr/droast/package.nix b/pkgs/by-name/dr/droast/package.nix
-index fc0803c215df..ac77d1ecad70 100644
---- a/pkgs/by-name/dr/droast/package.nix
-+++ b/pkgs/by-name/dr/droast/package.nix
-@@ -24,6 +24,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   # available from the release archive used by fetchFromGitHub.
-   doCheck = false;
+diff --git a/pkgs/by-name/fa/famly-fetch/package.nix b/pkgs/by-name/fa/famly-fetch/package.nix
+index afb40e82406b..c538b30275bd 100644
+--- a/pkgs/by-name/fa/famly-fetch/package.nix
++++ b/pkgs/by-name/fa/famly-fetch/package.nix
+@@ -29,8 +29,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
  
-+  doInstallCheck = true;
+   pythonImportsCheck = [ "famly_fetch" ];
+ 
+-  # No tests in the repository
+-  doCheck = false;
    nativeInstallCheckInputs = [ versionCheckHook ];
-   versionCheckProgramArg = "--version";
  
+   meta = {
