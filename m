@@ -1,33 +1,30 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskell.compiler.ghc966DebianBinary: pin llvm
-Date: Sun, 13 Dec 2026 21:16:44 +0000
-Message-ID: <602043.patch.9b03bde074e2@nixpkgs.nixlore.dev>
-In-Reply-To: <602043@nixpkgs.nixlore.dev>
-References: <602043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fresh-editor: 0.5.4 -> 0.5.11
+Date: Sun, 13 Dec 2026 21:17:19 +0000
+Message-ID: <601763.c7680536152@nixpkgs.nixlore.dev>
+In-Reply-To: <601763@nixpkgs.nixlore.dev>
+References: <601763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602043/commits/9b03bde074e2def4ffaf32115f9e209d26ee5702
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601763#issuecomment-7680536152
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/haskell-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-index 984f88c5df2e..3cb08c8a69b7 100644
---- a/pkgs/top-level/haskell-packages.nix
-+++ b/pkgs/top-level/haskell-packages.nix
-@@ -99,7 +99,9 @@ in
-         inherit llvmPackages;
-       };
- 
--      ghc966DebianBinary = callPackage ../development/compilers/ghc/9.6.6-debian-binary.nix { };
-+      ghc966DebianBinary = callPackage ../development/compilers/ghc/9.6.6-debian-binary.nix {
-+        inherit llvmPackages;
-+      };
- 
-       ghc984Binary = callPackage ../development/compilers/ghc/9.8.4-binary.nix { };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 601763`
+Commit: [`fbb6a63d922e2a282a26f7267a36bff1022b208a`](https://github.com/NixOS/nixpkgs/commit/fbb6a63d922e2a282a26f7267a36bff1022b208a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fbb6a63d922e2a282a26f7267a36bff1022b208a..pull/601763/head))
+Merge: [`211b575dd3c6d538f767f9157a480d84903bd53c`](https://github.com/NixOS/nixpkgs/commit/211b575dd3c6d538f767f9157a480d84903bd53c)
+
+Triggered by @Hal223 (164954929)
+Logs: https://github.com/Hal223/nixpkgs-review-gha/actions/runs/49161061631/attempts/1
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- fresh-editor
