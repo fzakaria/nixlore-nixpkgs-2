@@ -1,30 +1,46 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oh-my-rime: 0-unstable-2026-11-29 -> 0-unstable-2026-12-13
-Date: Sun, 13 Dec 2026 13:00:51 +0000
-Message-ID: <601815.c7672671266@nixpkgs.nixlore.dev>
-In-Reply-To: <601815@nixpkgs.nixlore.dev>
-References: <601815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evelens: init at 1.5.5
+Date: Sun, 13 Dec 2026 13:01:15 +0000
+Message-ID: <601820.c7672678688@nixpkgs.nixlore.dev>
+In-Reply-To: <601820@nixpkgs.nixlore.dev>
+References: <601820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601815#issuecomment-7672671266
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601820#issuecomment-7672678688
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ulic-youthlic wants to merge this PR.
+## :x: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: ulic-youthlic is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: ulic-youthlic is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 601820`
+Commit: [`5deccedb2406eb0d92090a5c02d2dfb4931ff200`](https://github.com/NixOS/nixpkgs/commit/5deccedb2406eb0d92090a5c02d2dfb4931ff200) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5deccedb2406eb0d92090a5c02d2dfb4931ff200..pull/601820/head))
+Merge: [`8c55910a2f87f2378a864e34c9e66f2d597017a9`](https://github.com/NixOS/nixpkgs/commit/8c55910a2f87f2378a864e34c9e66f2d597017a9)
+
+Triggered by @Nivalux (88719017)
+Logs: https://github.com/Nivalux/nixpkgs-review-gha/actions/runs/49112349041/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- evelens
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- evelens
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- evelens
