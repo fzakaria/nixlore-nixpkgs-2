@@ -1,15 +1,15 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] speedify: 16.7.0-12928 -> 17.3.0-12956, add updateScript
-Date: Mon, 14 Dec 2026 02:21:07 +0000
-Message-ID: <599033.merged.1797214867@nixpkgs.nixlore.dev>
-In-Reply-To: <599033@nixpkgs.nixlore.dev>
-References: <599033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] yt-dlp: 2026.11.23 -> 2026.12.12; python3Packages.yt-dlp-ejs: 0.8.0 -> 0.9.0
+Date: Sun, 13 Dec 2026 09:01:56 +0000
+Message-ID: <598223.c7669402116@nixpkgs.nixlore.dev>
+In-Reply-To: <598223@nixpkgs.nixlore.dev>
+References: <598223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599033
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598223#issuecomment-7669402116
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 02a6aedab5d611d64807c2dd36fbe0b2794c7830.
+Thank you @zowoq !
