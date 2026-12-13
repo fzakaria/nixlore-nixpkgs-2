@@ -1,16 +1,27 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] lxgw-{wenkai{,-tc,-screen},neoxihei}: remove to be replaced by lxgw-fonts
-Date: Sun, 08 Mar 2026 04:21:38 +0000
-Message-ID: <471872.c4018296161@nixpkgs.nixlore.dev>
+Date: Sun, 13 Dec 2026 07:18:34 +0000
+Message-ID: <471872.r6318486338@nixpkgs.nixlore.dev>
 In-Reply-To: <471872@nixpkgs.nixlore.dev>
 References: <471872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471872#issuecomment-4018296161
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471872#pullrequestreview-6318486338
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260308042138.FPYTrljoM-x1ZHFMnNb9jCm-hxpSPAXbLm7a9QlIYlU@z>
+Message-ID: <20261213071834.ag33DCNvtz5CYcxSntj83bgxn3wZzzX1QXyWB3BsP_k@z>
 
-Please resolve conflicts.
+Thanks for contributing to the documentation.
+
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
