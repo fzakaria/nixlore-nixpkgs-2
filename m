@@ -1,15 +1,17 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-generate-config generates double entry preventing me from rebuilding
-Date: Tue, 21 Oct 2025 01:42:54 +0000
-Message-ID: <185151.closed.1761010974@nixpkgs.nixlore.dev>
-In-Reply-To: <185151@nixpkgs.nixlore.dev>
-References: <185151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sable-next-unwrapped, sable-next: init at 26.12.2
+Date: Sun, 13 Dec 2026 09:49:18 +0000
+Message-ID: <577286.r6319111156@nixpkgs.nixlore.dev>
+In-Reply-To: <577286@nixpkgs.nixlore.dev>
+References: <577286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185151
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577286#pullrequestreview-6319111156
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as a duplicate.
+Changes requested.
+
+The output has no `/bin/` ... is that expected? There's nothing to run from this package!
