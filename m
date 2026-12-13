@@ -1,51 +1,54 @@
-From: "yaaaarn" <yaaaarn@users.noreply.github.com>
+From: "yarncat" <git@yarncat.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vuetorrent: use finalAttrs insead of rec syntax
-Date: Sun, 13 Dec 2026 23:33:37 +0000
-Message-ID: <602118@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vuetorrent: use finalAttrs insead of rec syntax
+Date: Sun, 13 Dec 2026 23:33:38 +0000
+Message-ID: <602118.patch.6b93b419f64e@nixpkgs.nixlore.dev>
+In-Reply-To: <602118@nixpkgs.nixlore.dev>
+References: <602118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602118/commits/6b93b419f64ec03182efdd74abc3b70d09ec287c
 X-GitHub-Login: yaaaarn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I made `vuetorrent` use `finalAttrs` instead of `rec`.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602118
-base-commit: 6e934ce883ada862c7eea968fd2a1f63cb4184de
+ pkgs/by-name/vu/vuetorrent/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/vu/vuetorrent/package.nix b/pkgs/by-name/vu/vuetorrent/package.nix
+index 8789c23f8c50..15b62be9444d 100644
+--- a/pkgs/by-name/vu/vuetorrent/package.nix
++++ b/pkgs/by-name/vu/vuetorrent/package.nix
+@@ -5,14 +5,14 @@
+   nix-update-script,
+ }:
+ 
+-buildNpmPackage rec {
++buildNpmPackage (finalAttrs: {
+   pname = "vuetorrent";
+   version = "2.37.0";
+ 
+   src = fetchFromGitHub {
+     owner = "VueTorrent";
+     repo = "VueTorrent";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-Z34k5GrNF5ybhWSngWzJ8zAT/3v/wj2KmDa3FqyqmxM=";
+   };
+ 
+@@ -32,7 +32,7 @@ buildNpmPackage rec {
+   meta = {
+     description = "Full-featured BitTorrent client written in Vue";
+     homepage = "https://github.com/VueTorrent/VueTorrent";
+-    changelog = "https://github.com/VueTorrent/VueTorrent/releases/tag/${src.tag}";
++    changelog = "https://github.com/VueTorrent/VueTorrent/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.gpl3Only;
+     platforms = lib.platforms.all;
+     maintainers = with lib.maintainers; [
+@@ -40,4 +40,4 @@ buildNpmPackage rec {
+       yarn
+     ];
+   };
+-}
++})
