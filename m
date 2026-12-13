@@ -1,27 +1,17 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "korken89" <korken89@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] python3Packages.django-cachalot: pass pytest -o options as single arguments
-Date: Sun, 13 Dec 2026 06:45:54 +0000
-Message-ID: <601710.c7667671997@nixpkgs.nixlore.dev>
-In-Reply-To: <601710@nixpkgs.nixlore.dev>
-References: <601710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kicad: 10.0.8 -> 10.0.9
+Date: Sun, 13 Dec 2026 06:46:05 +0000
+Message-ID: <601643.r6318383496@nixpkgs.nixlore.dev>
+In-Reply-To: <601643@nixpkgs.nixlore.dev>
+References: <601643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601710#issuecomment-7667671997
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601643#pullrequestreview-6318383496
+X-GitHub-Login: korken89
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 601710 --package nixosTests.paperless`
-Commit: `3bdfc683a0741f9517ab945103fa99990222f5a8`
-
----
-### `x86_64-linux`
-
-  ✅ 1 test built:
-
-- nixosTests.paperless
+Reviewed-by: korken89 <korken89@users.noreply.github.com>
