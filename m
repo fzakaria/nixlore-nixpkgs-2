@@ -1,29 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages.cudnn-frontend: 1.34.0 -> 1.35.1
-Date: Sun, 13 Dec 2026 14:25:38 +0000
-Message-ID: <601860.c7674046792@nixpkgs.nixlore.dev>
-In-Reply-To: <601860@nixpkgs.nixlore.dev>
-References: <601860@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.11] romm: Add required systemd services for scan and streaming workers
+Date: Sun, 13 Dec 2026 14:25:42 +0000
+Message-ID: <601874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601860#issuecomment-7674046792
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601874
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.11`, triggered by a label in #594877.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 601860 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }' --package cudaPackages.cudnn-frontend --package python313Packages.nvidia-cudnn-frontend --package python314Packages.nvidia-cudnn-frontend`
-Commit: `568035cb43f33fe13730b5a0eac2f6121660d919`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  ✅ 3 packages built:
-
-- cudaPackages.cudnn-frontend
-- python314Packages.nvidia-cudnn-frontend
-- python313Packages.nvidia-cudnn-frontend
+GitHub: https://github.com/NixOS/nixpkgs/pull/601874
+base-commit: 5eec59cd7875aac2033f43b82067904455f497d3
