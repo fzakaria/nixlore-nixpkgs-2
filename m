@@ -1,24 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] surrealdb: fix build with system zstd and jemalloc
-Date: Sun, 13 Dec 2026 15:52:40 +0000
-Message-ID: <601904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] surrealdb: fix build with system zstd and jemalloc
+Date: Sun, 13 Dec 2026 15:52:41 +0000
+Message-ID: <601827.c7675392332@nixpkgs.nixlore.dev>
+In-Reply-To: <601827@nixpkgs.nixlore.dev>
+References: <601827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601827#issuecomment-7675392332
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #601827.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/601904
-base-commit: 099273dce4903248fc9da49556444aa53146faa6
+Successfully created backport PR for `release-26.11`:
+- #601904
