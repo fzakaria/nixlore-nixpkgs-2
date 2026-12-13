@@ -1,27 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] psst: 0-unstable-2026-08-18 -> 0-unstable-2026-12-08
-Date: Sun, 13 Dec 2026 11:53:28 +0000
-Message-ID: <601229.c7671704406@nixpkgs.nixlore.dev>
-In-Reply-To: <601229@nixpkgs.nixlore.dev>
-References: <601229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio{,-plugins}: move to by-name
+Date: Sun, 13 Dec 2026 11:53:43 +0000
+Message-ID: <601677.c7671707843@nixpkgs.nixlore.dev>
+In-Reply-To: <601677@nixpkgs.nixlore.dev>
+References: <601677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601229#issuecomment-7671704406
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601677#issuecomment-7671707843
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Also, who is considered to be the maintainer of these packages by the merge bot? Only the people/teams listed in the outer `package.nix`?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+The team wrapping, and any individual maintainers listed within each package
 
-Command: `nixpkgs-review pr 601229`
-Commit: `d9b89af4b9e4cd50eed85d8056faebf62a6b65bc`
+> Yes, but why introduce a stub package?
+> Can't we just do the custom stuff inside pkgs/by-name/ob/obs-studio/plugins?
 
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- psst
+we can if you want, I just did it to sort of seperate the main package and the plugins, it makes more sense in my head at least to have them seperate like that, I prefer how it flows
