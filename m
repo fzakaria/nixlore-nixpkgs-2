@@ -1,50 +1,44 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] c3c: provide the macOS SDK to the tests in the darwin sandbox
-Date: Sun, 13 Dec 2026 20:47:13 +0000
-Message-ID: <602020@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] c3c: provide the macOS SDK to the tests in the darwin sandbox
+Date: Sun, 13 Dec 2026 20:47:14 +0000
+Message-ID: <602020.patch.643096d2711f@nixpkgs.nixlore.dev>
+In-Reply-To: <602020@nixpkgs.nixlore.dev>
+References: <602020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602020/commits/643096d2711f7e82e96d2d037e5a13e31c8c50fb
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602020
-base-commit: d52a4ada7fbb07e294afcce9b8f252e6f1b41768
+ pkgs/by-name/c3/c3c/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/by-name/c3/c3c/package.nix b/pkgs/by-name/c3/c3c/package.nix
+index a76070b6468b..d88a9c4cf80e 100644
+--- a/pkgs/by-name/c3/c3c/package.nix
++++ b/pkgs/by-name/c3/c3c/package.nix
+@@ -8,6 +8,8 @@
+   libxml2,
+   libffi,
+   xar,
++  apple-sdk,
++  linkFarm,
+   versionCheckHook,
+   rev ? "unknown",
+   debug ? false,
+@@ -56,6 +58,12 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
+ 
+   nativeCheckInputs = [ python3 ];
+ 
++  # c3c looks for a macOS SDK in Xcode or the Command Line Tools, which the
++  # build sandbox hides, and then in $XDG_CACHE_HOME/c3/MacOSX.sdk
++  env = lib.optionalAttrs llvmPackages.stdenv.hostPlatform.isDarwin {
++    XDG_CACHE_HOME = linkFarm "c3c-sdk-cache" { "c3/MacOSX.sdk" = apple-sdk.sdkroot; };
++  };
++
+   doCheck =
+     lib.elem llvmPackages.stdenv.system [
+       "x86_64-linux"
