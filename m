@@ -1,17 +1,47 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sable-next-unwrapped, sable-next: init at 26.12.2
-Date: Sun, 13 Dec 2026 08:36:45 +0000
-Message-ID: <577286.r6318839316@nixpkgs.nixlore.dev>
-In-Reply-To: <577286@nixpkgs.nixlore.dev>
-References: <577286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.eliot: 1.18.1 -> 1.19.0
+Date: Sun, 13 Dec 2026 08:38:04 +0000
+Message-ID: <601726.c7669086582@nixpkgs.nixlore.dev>
+In-Reply-To: <601726@nixpkgs.nixlore.dev>
+References: <601726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577286#pullrequestreview-6318839316
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601726#issuecomment-7669086582
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 601726`
+Commit: `a160efd478a70065201c85abe11ef7db56cd4c0f`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- python314Packages.eliot
+- eliot-tree
+- python313Packages.eliot
+
+---
+### `aarch64-linux`
+
+  ✅ 3 packages built:
+
+- eliot-tree
+- python314Packages.eliot
+- python313Packages.eliot
+
+---
+### `aarch64-darwin`
+
+  ✅ 3 packages built:
+
+- eliot-tree
+- python314Packages.eliot
+- python313Packages.eliot
