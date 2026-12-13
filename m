@@ -1,122 +1,15 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] treewide: adopt various XR/AR/VR packages
-Date: Sun, 13 Dec 2026 23:40:39 +0000
-Message-ID: <602120.patch.34ca18ad41b2@nixpkgs.nixlore.dev>
-In-Reply-To: <602120@nixpkgs.nixlore.dev>
-References: <602120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cryptography: 50.0.2 -> 51.0.1
+Date: Sun, 13 Dec 2026 23:44:27 +0000
+Message-ID: <602068.c7682824888@nixpkgs.nixlore.dev>
+In-Reply-To: <602068@nixpkgs.nixlore.dev>
+References: <602068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602120/commits/34ca18ad41b28d3654da5a07f70c3f110c3b8220
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602068#issuecomment-7682824888
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
----
- nixos/modules/services/hardware/monado.nix  | 2 +-
- nixos/modules/services/video/wivrn.nix      | 6 +++++-
- pkgs/by-name/mo/monado/package.nix          | 2 +-
- pkgs/by-name/op/opencomposite/package.nix   | 2 +-
- pkgs/by-name/pr/proton-rtsp-bin/package.nix | 3 +++
- pkgs/by-name/wi/wivrn/package.nix           | 1 +
- pkgs/by-name/xr/xrizer/package.nix          | 2 +-
- 7 files changed, 13 insertions(+), 5 deletions(-)
-
-diff --git a/nixos/modules/services/hardware/monado.nix b/nixos/modules/services/hardware/monado.nix
-index 488f0af850fb..c15d975496be 100644
---- a/nixos/modules/services/hardware/monado.nix
-+++ b/nixos/modules/services/hardware/monado.nix
-@@ -138,5 +138,5 @@ in
-     };
-   };
- 
--  meta.maintainers = with lib.maintainers; [ Scrumplex ];
-+  meta.teams = with lib.teams; [ xr ];
- }
-diff --git a/nixos/modules/services/video/wivrn.nix b/nixos/modules/services/video/wivrn.nix
-index e02af2015107..5a4dc533b944 100644
---- a/nixos/modules/services/video/wivrn.nix
-+++ b/nixos/modules/services/video/wivrn.nix
-@@ -25,6 +25,7 @@ let
-     types
-     maintainers
-     makeBinPath
-+    teams
-     ;
-   cfg = config.services.wivrn;
-   configFormat = pkgs.formats.json { };
-@@ -263,5 +264,8 @@ in
-       pathsToLink = [ "/share/openxr" ];
-     };
-   };
--  meta.maintainers = with maintainers; [ passivelemon ];
-+  meta = {
-+    maintainers = with maintainers; [ passivelemon ];
-+    teams = with teams; [ xr ];
-+  };
- }
-diff --git a/pkgs/by-name/mo/monado/package.nix b/pkgs/by-name/mo/monado/package.nix
-index 4803acdee4d3..7adcd5e822da 100644
---- a/pkgs/by-name/mo/monado/package.nix
-+++ b/pkgs/by-name/mo/monado/package.nix
-@@ -175,7 +175,7 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Open source XR runtime";
-     homepage = "https://monado.freedesktop.org/";
-     license = lib.licenses.boost;
--    maintainers = with lib.maintainers; [ Scrumplex ];
-+    teams = with lib.teams; [ xr ];
-     platforms = lib.platforms.linux;
-     mainProgram = "monado-cli";
-   };
-diff --git a/pkgs/by-name/op/opencomposite/package.nix b/pkgs/by-name/op/opencomposite/package.nix
-index 70ad070f8ad6..887ee3c3a401 100644
---- a/pkgs/by-name/op/opencomposite/package.nix
-+++ b/pkgs/by-name/op/opencomposite/package.nix
-@@ -60,7 +60,7 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Reimplementation of OpenVR, translating calls to OpenXR";
-     homepage = "https://gitlab.com/znixian/OpenOVR";
-     license = lib.licenses.gpl3Only;
--    maintainers = with lib.maintainers; [ Scrumplex ];
-+    teams = with lib.teams; [ xr ];
-     # Upstream supports Windows and Linux only
-     platforms = lib.platforms.linux;
-   };
-diff --git a/pkgs/by-name/pr/proton-rtsp-bin/package.nix b/pkgs/by-name/pr/proton-rtsp-bin/package.nix
-index 61d716ad8d09..1ca198662013 100644
---- a/pkgs/by-name/pr/proton-rtsp-bin/package.nix
-+++ b/pkgs/by-name/pr/proton-rtsp-bin/package.nix
-@@ -40,5 +40,8 @@ mkProtonBinDerivation (finalAttrs: {
-     maintainers = with lib.maintainers; [
-       mistyttm
-     ];
-+    teams = with lib.teams; [
-+      xr
-+    ];
-   };
- })
-diff --git a/pkgs/by-name/wi/wivrn/package.nix b/pkgs/by-name/wi/wivrn/package.nix
-index a1bd6f966a7c..c9c30d093888 100644
---- a/pkgs/by-name/wi/wivrn/package.nix
-+++ b/pkgs/by-name/wi/wivrn/package.nix
-@@ -213,6 +213,7 @@ stdenv.mkDerivation (finalAttrs: {
-       ImSapphire
-       passivelemon
-     ];
-+    teams = with lib.teams; [ xr ];
-     platforms = lib.platforms.linux;
-     mainProgram = "wivrn-server";
-     sourceProvenance = [ lib.sourceTypes.fromSource ];
-diff --git a/pkgs/by-name/xr/xrizer/package.nix b/pkgs/by-name/xr/xrizer/package.nix
-index f047acba84ac..6ee030801db2 100644
---- a/pkgs/by-name/xr/xrizer/package.nix
-+++ b/pkgs/by-name/xr/xrizer/package.nix
-@@ -69,7 +69,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     description = "XR-ize your favorite OpenVR games";
-     homepage = "https://github.com/Supreeeme/xrizer";
-     license = lib.licenses.gpl3Only;
--    maintainers = with lib.maintainers; [ Scrumplex ];
-+    teams = with lib.teams; [ xr ];
-     platforms = builtins.attrNames platformPaths;
-   };
- })
+have not done super comprehensive testing, but while testing openssl 4, found that this breaks at least `trustme` ([unmerged upstream pr](https://redirect.github.com/python-trio/trustme/pull/732)), which may be of note
