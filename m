@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: purple-libnotify
-Date: Thu, 18 Sep 2025 15:50:04 +0000
-Message-ID: <142043.closed.1758210604@nixpkgs.nixlore.dev>
-In-Reply-To: <142043@nixpkgs.nixlore.dev>
-References: <142043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.devpi-*: updates & broken test
+Date: Sun, 13 Dec 2026 17:57:25 +0000
+Message-ID: <584100.r6321297694@nixpkgs.nixlore.dev>
+In-Reply-To: <584100@nixpkgs.nixlore.dev>
+References: <584100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142043
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584100#pullrequestreview-6321297694
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Approved.
+
+Reviewed-by: sarahec <sarahec@users.noreply.github.com>
