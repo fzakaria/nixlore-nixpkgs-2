@@ -1,31 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pumpkin: 0.2.2+26.3-26.60 -> 0.3.0+26.4-26.70
-Date: Sun, 13 Dec 2026 14:55:44 +0000
-Message-ID: <601885.patch.bf4ae7843fe0@nixpkgs.nixlore.dev>
-In-Reply-To: <601885@nixpkgs.nixlore.dev>
-References: <601885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] syncyomi: 1.1.8 -> 1.9.1
+Date: Sun, 13 Dec 2026 14:55:50 +0000
+Message-ID: <601881.c7674506895@nixpkgs.nixlore.dev>
+In-Reply-To: <601881@nixpkgs.nixlore.dev>
+References: <601881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601885/commits/bf4ae7843fe08cc1a6b964bdad8c2764bd5100b6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601881#issuecomment-7674506895
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pu/pumpkin/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pu/pumpkin/package.nix b/pkgs/by-name/pu/pumpkin/package.nix
-index 44a3bf025ec3..105f18e599d9 100644
---- a/pkgs/by-name/pu/pumpkin/package.nix
-+++ b/pkgs/by-name/pu/pumpkin/package.nix
-@@ -10,7 +10,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "pumpkin";
--  version = "0.2.2+26.3-26.60";
-+  version = "0.3.0+26.4-26.70";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 601881`
+Commit: [`fe20268704bd32475aa39eb30faffe7a17835356`](https://github.com/NixOS/nixpkgs/commit/fe20268704bd32475aa39eb30faffe7a17835356) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fe20268704bd32475aa39eb30faffe7a17835356..pull/601881/head))
+Merge: [`2b1a77124418a928af501434e0ccd87e07ee1bc7`](https://github.com/NixOS/nixpkgs/commit/2b1a77124418a928af501434e0ccd87e07ee1bc7)
+
+Triggered by @Irgendeinwer (175053643)
+Logs: https://github.com/Irgendeinwer/nixpkgs-review-gha/actions/runs/49123614891/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- syncyomi
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- syncyomi
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- syncyomi
