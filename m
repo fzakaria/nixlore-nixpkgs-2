@@ -1,38 +1,17 @@
-From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tweetxvault: init at 0.2.5
-Date: Wed, 08 Jul 2026 00:35:04 +0000
-Message-ID: <539135.rc3540492603@nixpkgs.nixlore.dev>
-In-Reply-To: <539135.patch.5cc364d3b42a@nixpkgs.nixlore.dev>
-References: <539135@nixpkgs.nixlore.dev> <539135.patch.5cc364d3b42a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] freeradius: 3.2.10 -> 3.2.11
+Date: Sun, 13 Dec 2026 15:31:27 +0000
+Message-ID: <601891.r6320649356@nixpkgs.nixlore.dev>
+In-Reply-To: <601891@nixpkgs.nixlore.dev>
+References: <601891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539135#discussion_r3540492603
-X-GitHub-Login: HigherOrderLogic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601891#pullrequestreview-6320649356
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260708003504.GDVXiuwRawnRmjioj7-_z9Z2oWkRFhvs5UcrGIDYTJQ@z>
 
-> diff --git a/pkgs/by-name/tw/tweetxvault/package.nix b/pkgs/by-name/tw/tweetxvault/package.nix
-> @@ -0,0 +1,71 @@
-> [...]
-> +
-> +  optional-dependencies = with python3Packages; {
-> +    embed = [
-> +      huggingface-hub
-> +      onnxruntime
-> +      tokenizers
-> +    ];
-> +  };
+Approved.
 
-```suggestion
-  optional-dependencies = {
-    embed = with python3Packages; [
-      huggingface-hub
-      onnxruntime
-      tokenizers
-    ];
-  };
-```
-
-I think this is better for readability.
+Reviewed-by: herbetom <herbetom@users.noreply.github.com>
