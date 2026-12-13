@@ -1,39 +1,37 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] paperless-ngx: 3.5.1 -> 3.6.0
-Date: Sun, 13 Dec 2026 17:44:00 +0000
-Message-ID: <601443.c7677119017@nixpkgs.nixlore.dev>
-In-Reply-To: <601443@nixpkgs.nixlore.dev>
-References: <601443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anubis: 1.28.2 -> 1.29.0
+Date: Sun, 13 Dec 2026 17:44:01 +0000
+Message-ID: <600683.r6321220507@nixpkgs.nixlore.dev>
+In-Reply-To: <600683@nixpkgs.nixlore.dev>
+References: <600683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601443#issuecomment-7677119017
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600683#pullrequestreview-6321220507
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+
+Approved.
+
+Looks good.
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 601443 --checkout commit`
-Commit: `925970ccae0b8d8a9a8ad8182fb5b837cdf64de8`
+Command: `nixpkgs-review pr 600683 --tests`
+Commit: `46d3b03a95306349d263d2d1e1030da0eed4ca08`
 
 ---
-### `aarch64-darwin`
+### `aarch64-linux`
 
-  ✅ 13 packages built:
+  ✅ 1 test built:
 
-- python313Packages.langgraph-checkpoint-sqlite
-- python313Packages.sqlite-vec
-- python313Packages.tantivy
-- python313Packages.whoosh-compat
-- python313Packages.lancedb
-- python314Packages.lancedb
-- python314Packages.sqlite-vec
-- python314Packages.tantivy
-- python314Packages.whoosh-compat
-- sqlite-vec
-- python314Packages.langgraph-checkpoint-sqlite
-- paperless-ngx
-- headroom
+- anubis.tests.anubis
+
+  ✅ 1 package built:
+
+- anubis
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
