@@ -1,67 +1,39 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] pantheon.elementary-mail: 8.0.1 -> 8.0.2
-Date: Sun, 13 Dec 2026 09:23:50 +0000
-Message-ID: <601757.patch.79bd662b2e5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] pantheon.switchboard-plug-applications: 8.3.0 -> 8.3.1
+Date: Sun, 13 Dec 2026 09:23:51 +0000
+Message-ID: <601757.patch.0e0f12b2e08e@nixpkgs.nixlore.dev>
 In-Reply-To: <601757@nixpkgs.nixlore.dev>
 References: <601757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601757/commits/79bd662b2e5f28add1dcb4e0ed120fbbb9d6584b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601757/commits/0e0f12b2e08ea31e38cb96f6835c434af8a5cdef
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/mail/compare/8.0.1...8.0.2
+https://github.com/elementary/settings-applications/compare/8.3.0...8.3.1
 ---
- .../pantheon/apps/elementary-mail/default.nix    | 16 ++--------------
- 1 file changed, 2 insertions(+), 14 deletions(-)
+ .../pantheon/apps/switchboard-plugs/applications/default.nix  | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/apps/elementary-mail/default.nix b/pkgs/desktops/pantheon/apps/elementary-mail/default.nix
-index 237b485c7bfb..e0863bdad4e3 100644
---- a/pkgs/desktops/pantheon/apps/elementary-mail/default.nix
-+++ b/pkgs/desktops/pantheon/apps/elementary-mail/default.nix
-@@ -2,14 +2,12 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  fetchpatch,
-   nix-update-script,
-   pkg-config,
-   meson,
-   ninja,
-   vala,
-   gtk3,
--  libxml2,
-   libhandy,
-   libportal-gtk3,
-   webkitgtk_4_1,
-@@ -25,26 +23,16 @@
+diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/applications/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/applications/default.nix
+index 65d68b372e24..1172a2dda8a8 100644
+--- a/pkgs/desktops/pantheon/apps/switchboard-plugs/applications/default.nix
++++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/applications/default.nix
+@@ -18,13 +18,13 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "elementary-mail";
--  version = "8.0.1";
-+  version = "8.0.2";
+ stdenv.mkDerivation rec {
+   pname = "switchboard-plug-applications";
+-  version = "8.3.0";
++  version = "8.3.1";
  
    src = fetchFromGitHub {
      owner = "elementary";
-     repo = "mail";
-     tag = finalAttrs.version;
--    hash = "sha256-6DY8pJXPXz6uaBKR/qLxYpAQfpzlzi/wtj1douhSjpQ=";
-+    hash = "sha256-aBkWfyTA/euI5Ywoj9AuBOH1LakU8gkHnh4tRiVQmkk=";
+     repo = "settings-applications";
+     tag = version;
+-    hash = "sha256-2sa6D+vOQidFwBBiqFioOocN//3A3RLKX7w0U62K4oI=";
++    hash = "sha256-LcPO4mepAy7OEbP0GTxQqwCNw5XZE1KWCB/sHih8e1I=";
    };
  
--  patches = [
--    # Adapt to libcamel API changes in 3.57.1
--    # https://github.com/elementary/mail/pull/1023
--    (fetchpatch {
--      url = "https://github.com/elementary/mail/commit/8cb5bb87ceca9000c2a556bafeb059b9f1cbf2f1.patch";
--      hash = "sha256-NFZVvKJyPTV+lRcefTIgm2jOmCfrY+TlawDYzGTBd7Y=";
--    })
--  ];
--
    nativeBuildInputs = [
--    libxml2
-     meson
-     ninja
-     pkg-config
