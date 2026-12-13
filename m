@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] noriskclient-launcher-unwrapped: 0.6.24 -> 0.6.31
-Date: Sun, 13 Dec 2026 17:14:30 +0000
-Message-ID: <601923.c7676661996@nixpkgs.nixlore.dev>
-In-Reply-To: <601923@nixpkgs.nixlore.dev>
-References: <601923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.11] noriskclient-launcher-unwrapped: 0.6.24 -> 0.6.31
+Date: Sun, 13 Dec 2026 17:14:31 +0000
+Message-ID: <601922.c7676662274@nixpkgs.nixlore.dev>
+In-Reply-To: <601922@nixpkgs.nixlore.dev>
+References: <601922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601923#issuecomment-7676661996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601922#issuecomment-7676662274
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,6 +25,6 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
 - :white_check_mark: Hythera is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: Hythera is a maintainer of all touched packages on the release-26.05 branch.
+- :white_check_mark: Hythera is a maintainer of all touched packages on the release-26.11 branch.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
