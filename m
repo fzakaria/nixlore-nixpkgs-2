@@ -1,30 +1,31 @@
-From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <dev@biobits.be>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.dicomtk: fix missing sysdep
-Date: Sun, 13 Dec 2026 20:33:21 +0000
-Message-ID: <602008.patch.8daab8865eb6@nixpkgs.nixlore.dev>
-In-Reply-To: <602008@nixpkgs.nixlore.dev>
-References: <602008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextflow: 26.10.7 -> 26.10.8
+Date: Sun, 13 Dec 2026 20:33:43 +0000
+Message-ID: <601976.c7679865953@nixpkgs.nixlore.dev>
+In-Reply-To: <601976@nixpkgs.nixlore.dev>
+References: <601976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602008/commits/8daab8865eb679d66a28d0675ba707df738c0622
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601976#issuecomment-7679865953
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index a883678caaf2..dca8c4d6cd49 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -1561,6 +1561,7 @@ let
-       libjpeg
-       zlib
-     ];
-+    dicomtk = [ pkgs.zlib ];
-     diffHic = with pkgs; [
-       xz
-       bzip2
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a61d6cb`](https://github.com/Defelo/nixpkgs-review-gha/commit/a61d6cbe01eeb54effe6af7ac3a38d3cc577d205))
+
+Command: `nixpkgs-review pr 601976`
+Commit: [`642056daee89e4cb5c0908a33a78bcce2afeac93`](https://github.com/NixOS/nixpkgs/commit/642056daee89e4cb5c0908a33a78bcce2afeac93) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/642056daee89e4cb5c0908a33a78bcce2afeac93..pull/601976/head))
+Merge: [`c609d9cf985fdfc7655eba55d26d8c94ace76921`](https://github.com/NixOS/nixpkgs/commit/c609d9cf985fdfc7655eba55d26d8c94ace76921)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/49159475443/attempts/1
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 2 packages failed to build:
+
+- nextflow
+- nf-test
