@@ -1,27 +1,19 @@
-From: "proItheus" <proItheus@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tformula: init at 0.3.1
-Date: Sun, 13 Dec 2026 10:14:08 +0000
-Message-ID: <601770.c7670368747@nixpkgs.nixlore.dev>
-In-Reply-To: <601770@nixpkgs.nixlore.dev>
-References: <601770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] onpush-census: init at 0.1.0
+Date: Sun, 13 Dec 2026 10:14:23 +0000
+Message-ID: <594046.c7670371915@nixpkgs.nixlore.dev>
+In-Reply-To: <594046@nixpkgs.nixlore.dev>
+References: <594046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601770#issuecomment-7670368747
-X-GitHub-Login: proItheus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594046#issuecomment-7670371915
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Welcome to Nixpkgs. Unfortunately, this package doesn't yet meet the requirements for inclusion outlined in [pkgs/README.md](https://github.com/NixOS/Nixpkgs/tree/master/pkgs/README.md) --- specifically, they say that the project should be mature, likely to be long-lasting, and have a realistic chance at being used by other people. At this point that can't be confidently said. For this reason I will close this PR for the time being.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Do you think that this could be better suited for the [Nix User Repository](https://github.com/nix-community/NUR) for the time being? Alternatively, I see you control the upstream repository. Perhaps including a `flake.nix` file could work well? The beauty of Nix is that it's incredibly easy to make and use your own packages; not everything needs to be in Nixpkgs :)
 
-Command: `nixpkgs-review pr 601770`
-Commit: `652e3a0dd28fd07d52a2d7af6a330d2c93aaab31`
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- tformula
+You are of course welcome to reopen this or make a new PR once the package grows more. Hope to see you here again!
