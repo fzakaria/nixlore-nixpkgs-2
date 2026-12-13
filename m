@@ -1,17 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "returntoreality" <returntoreality@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.11] romm: Add required systemd services for scan and streaming workers
-Date: Sun, 13 Dec 2026 14:37:49 +0000
-Message-ID: <601874.r6320407381@nixpkgs.nixlore.dev>
-In-Reply-To: <601874@nixpkgs.nixlore.dev>
-References: <601874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.beets-filetote: 1.3.7 -> 1.4.0
+Date: Sun, 13 Dec 2026 14:38:15 +0000
+Message-ID: <601772.c7674238848@nixpkgs.nixlore.dev>
+In-Reply-To: <601772@nixpkgs.nixlore.dev>
+References: <601772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601874#pullrequestreview-6320407381
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601772#issuecomment-7674238848
+X-GitHub-Login: returntoreality
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+Oh sorry did not see yours. I have no idea why. I was wondering why I had to set "by package maintainer" and the bot did not ask for a review from the second maintainer, although I was not able to request that either. Maybe that is the reason?
