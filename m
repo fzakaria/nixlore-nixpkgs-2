@@ -1,12 +1,12 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ecl, lisp-modules: support strictDeps and structuredAttrs
+Subject: Re: [PATCH 00/66] python3Packages: fix tests in the darwin sandbox
 Date: Sun, 13 Dec 2026 23:41:19 +0000
-Message-ID: <601991.closed.1797205279@nixpkgs.nixlore.dev>
-In-Reply-To: <601991@nixpkgs.nixlore.dev>
-References: <601991@nixpkgs.nixlore.dev>
+Message-ID: <601992.closed.1797205279@nixpkgs.nixlore.dev>
+In-Reply-To: <601992@nixpkgs.nixlore.dev>
+References: <601992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601992
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
