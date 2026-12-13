@@ -1,53 +1,49 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dit: use lua5_3
-Date: Sun, 13 Dec 2026 22:31:12 +0000
-Message-ID: <602094@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dit: use lua5_3
+Date: Sun, 13 Dec 2026 22:31:13 +0000
+Message-ID: <602094.patch.11d7ce6bf8bb@nixpkgs.nixlore.dev>
+In-Reply-To: <602094@nixpkgs.nixlore.dev>
+References: <602094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602094/commits/11d7ce6bf8bbb808cfa8dd436a0e47f5755b9f54
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-dit already uses system Lua when it's 5.1 to 5.3, but its scripts expect 5.3. On 5.2 opening any `.lua` file errors in `scripts/lua.lua`; with `lua5_3` that works and luacheck highlighting shows up.
+dit already links system Lua when it is in 5.1-5.3, but its scripts target
+5.3: on 5.2, opening a .lua file errors in scripts/lua.lua because
+table.concat on the buffer userdata needs 5.3 metamethod support.
 
-Part of #570322.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602094
-base-commit: f93cd8cc6c6d079a8faae823245ac5763508557d
+ pkgs/by-name/di/dit/package.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/di/dit/package.nix b/pkgs/by-name/di/dit/package.nix
+index 206062ce4a8f..3a5662530abc 100644
+--- a/pkgs/by-name/di/dit/package.nix
++++ b/pkgs/by-name/di/dit/package.nix
+@@ -4,11 +4,8 @@
+   stdenv,
+   libiconv,
+   ncurses,
+-  lua5_2_compat,
++  lua5_3,
+ }:
+-let
+-  lua = lua5_2_compat;
+-in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "dit";
+@@ -21,7 +18,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   buildInputs = [
+     ncurses
+-    lua
++    lua5_3
+   ]
+   ++ lib.optional stdenv.hostPlatform.isDarwin libiconv;
+ 
