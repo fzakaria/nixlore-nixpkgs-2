@@ -1,28 +1,49 @@
-From: "dmfrpro" <dmfrpro@users.noreply.github.com>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fastrpc: init at 1.0.10
-Date: Sat, 12 Dec 2026 04:52:01 +0000
-Message-ID: <595228.c7644782838@nixpkgs.nixlore.dev>
-In-Reply-To: <595228@nixpkgs.nixlore.dev>
-References: <595228@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] rke2: update all packages
+Date: Sun, 13 Dec 2026 16:25:51 +0000
+Message-ID: <601916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595228#issuecomment-7644782838
-X-GitHub-Login: dmfrpro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601916
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212045201.3iC-6HUS1DNoXSIuvuNicS6qw84MRDGxUQgiTRKSE4k@z>
 
-Hello, fyi this package (I wanted to package it myself but you did this first haha) will require additional patching for local inference stack and successful hardware tests, starting from fixing their udev rules with syntax errors
-https://github.com/dmfrpro/glymur-hardware/commit/3768bbf7b2c7e28cc46ea16fb4944f39d17466d5
+## Things done
 
-Also this is still unresolved: https://github.com/qualcomm/fastrpc/issues/377#issuecomment-6448751906 - I tested on the latest BIOS 314 on my ux3607oa and it seems this firmware bug isn't fixed.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Third, a nixos module will be required as well: https://github.com/dmfrpro/glymur-hardware/commit/6a577053c2e4a8b0dc9fc5063f50e5f32a3ca211
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Could you please add me (dmfrpro) as a second maintainer? I would also like to cooperate on upstreaming a lot of stuff, I'm currently working on qcom-va-api  driver upstreaming with CDSP support (which fixitFoundry doesn't cover rn) and Hexagon toolchain stack (aiming for llama-cpp-hexagon package built fully from source). Ping me in case you package something related to qualcomm hardware, especially X2 Elite laptops, I will review your PRs
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
-FYI: https://github.com/dmfrpro/glymur-hardware - here I maintain a downstream hardware adaptation
-FYI: https://github.com/burk3/glymur-flake - this guy packaged initial heaxgon inference stack but this needs future work as well, there's also additional interesting libcamera patches for Hm1092 sensor
-
-If you have a discord server or anything like this for discussing glymur upstreaming status - i'd like to join
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601916
+base-commit: de3f9b5e0448da185898bbf94eea2a7eac318d16
