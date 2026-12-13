@@ -1,42 +1,46 @@
-From: "Tom Hunze" <dev@thunze.de>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.meteorjson: disable `test_deep_loads_with_small_stack`
-Date: Sun, 13 Dec 2026 12:34:33 +0000
-Message-ID: <601828.patch.edb5a1368528@nixpkgs.nixlore.dev>
-In-Reply-To: <601828@nixpkgs.nixlore.dev>
-References: <601828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apify-cli: 1.14.0 -> 1.15.0
+Date: Sun, 13 Dec 2026 12:44:57 +0000
+Message-ID: <601261.c7672421252@nixpkgs.nixlore.dev>
+In-Reply-To: <601261@nixpkgs.nixlore.dev>
+References: <601261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601828/commits/edb5a13685283ad36722348f91f0903e67d493e6
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601261#issuecomment-7672421252
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/build/357381475/step/2/log
+## :white_check_mark: `nixpkgs-review` result
 
-Locally reproducing the test failure shows that the segfault already
-happens at import time. A stack size limit of 96K seems very low for
-running Python in general, and the actual stack usage can vary depending
-on various factors, so I don't think this test is very useful for us.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+
+Command: `nixpkgs-review pr 601261`
+Commit: [`527e68f4c1ba72029b613a98494202562e557ab8`](https://github.com/NixOS/nixpkgs/commit/527e68f4c1ba72029b613a98494202562e557ab8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/527e68f4c1ba72029b613a98494202562e557ab8..pull/601261/head))
+Merge: [`adaf171bfd27be3c49a1e39145d2bb3e3d0274c9`](https://github.com/NixOS/nixpkgs/commit/adaf171bfd27be3c49a1e39145d2bb3e3d0274c9)
+
+Triggered by @artogahr (22445057)
+Logs: https://github.com/artogahr/nixpkgs-review-gha/actions/runs/49110523025/attempts/1
+
 ---
- pkgs/development/python-modules/meteorjson/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-diff --git a/pkgs/development/python-modules/meteorjson/default.nix b/pkgs/development/python-modules/meteorjson/default.nix
-index 8ad10adb676e..0917b582b3a0 100644
---- a/pkgs/development/python-modules/meteorjson/default.nix
-+++ b/pkgs/development/python-modules/meteorjson/default.nix
-@@ -55,6 +55,13 @@ buildPythonPackage (finalAttrs: {
-     pytz
-   ];
- 
-+  disabledTestPaths = [
-+    # Segfaults at import time. A stack size limit of 96K seems very low for
-+    # running Python in general, and the actual stack usage can vary depending
-+    # on various factors.
-+    "test/test_issue19.py::test_deep_loads_with_small_stack"
-+  ];
-+
-   meta = {
-     changelog = "https://github.com/trailofbits/meteorjson/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     description = "Fast Python JSON library";
+- apify-cli
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- apify-cli
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- apify-cli
