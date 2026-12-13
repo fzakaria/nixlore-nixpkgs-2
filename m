@@ -1,15 +1,17 @@
-From: "kamadorueda" <kamadorueda@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gcsfuse: 3.11.6 -> 3.13.1
-Date: Sun, 13 Dec 2026 00:10:39 +0000
-Message-ID: <598953.closed.1797120639@nixpkgs.nixlore.dev>
-In-Reply-To: <598953@nixpkgs.nixlore.dev>
-References: <598953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matrix-nexus: init at 1.1.4, nixos/matrix-nexus: init module
+Date: Sun, 13 Dec 2026 00:10:58 +0000
+Message-ID: <589765.c7662584834@nixpkgs.nixlore.dev>
+In-Reply-To: <589765@nixpkgs.nixlore.dev>
+References: <589765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598953
-X-GitHub-Login: kamadorueda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589765#issuecomment-7662584834
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3579
