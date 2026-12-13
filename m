@@ -1,24 +1,25 @@
-From: "ilkecan" <ilkecan@users.noreply.github.com>
+From: "faukah" <faukah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] surrealdb: fix build with system zstd and jemalloc
-Date: Sun, 13 Dec 2026 12:26:13 +0000
-Message-ID: <601827@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] baresip: various improvements
+Date: Sun, 13 Dec 2026 12:56:51 +0000
+Message-ID: <601841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601827
-X-GitHub-Login: ilkecan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601841
+X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213122613.XiKYy3541BBXiR4cACmqRq66tMxxPBcVvg5nRHyPAPs@z>
 
-`surrealdb` and `surrealdb-surrealkv` fail to build since 44cddf92c432. The hook breaks two `-sys` crates:
+commits are fairly self-explanatory.
 
-- It exports `ZSTD_SYS_USE_PKG_CONFIG=1`, so `zstd-sys` now requires a system `libzstd`:
+1. actually run the installcheckphase, drop modules that have been removed upstream
+2. clean up installcheckPhase so we get a nice error log of _which_ modules are actually missing. this makes debugging missing modules much nicer. :)
+3. add all missing default modules to the installcheckphase.
+4. fix disabling dbus support, that was borked.
+5. modernize, i.e. set strictDeps, __structuredAttrs, and fix the build failing as a result of that.
 
-  ```
-  The system library `libzstd` required by crate `zstd-sys` was not found.
-  ```
-- Unless the package provides `JEMALLOC_OVERRIDE`, the hook sets it to a non-existent path, and the build script of `tikv-jemalloc-sys` panics on it. The setup hook of `rust-jemalloc-sys` (added here) points `JEMALLOC_OVERRIDE` at its library.
+Signed-off-by: faukah <fau@faukah.com>
+Change-Id: I3f4893c41a57c8e90945eb7aeb986c0c6a6a6964
 
 ## Things done
 
@@ -30,7 +31,7 @@ Message-ID: <20261213122613.XiKYy3541BBXiR4cACmqRq66tMxxPBcVvg5nRHyPAPs@z>
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -55,5 +56,5 @@ Message-ID: <20261213122613.XiKYy3541BBXiR4cACmqRq66tMxxPBcVvg5nRHyPAPs@z>
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601827
-base-commit: e5e248fef98394acfbb7cb6b86d40e3ed1713cda
+GitHub: https://github.com/NixOS/nixpkgs/pull/601841
+base-commit: 0c6eb89811fb47a9bc8ad3ba9eaf2ca36a2274ec
