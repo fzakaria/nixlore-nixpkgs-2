@@ -1,12 +1,12 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cataclysm-dda, gloox: enable strictDeps and structuredAttrs
-Date: Sun, 13 Dec 2026 23:41:12 +0000
-Message-ID: <601782.closed.1797205272@nixpkgs.nixlore.dev>
-In-Reply-To: <601782@nixpkgs.nixlore.dev>
-References: <601782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] logkeys, ricty: enable strictDeps and structuredAttrs
+Date: Sun, 13 Dec 2026 23:41:13 +0000
+Message-ID: <601784.closed.1797205273@nixpkgs.nixlore.dev>
+In-Reply-To: <601784@nixpkgs.nixlore.dev>
+References: <601784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601784
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
