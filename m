@@ -1,15 +1,23 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "avlnoir" <avlnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] portaudio: build with JACK on linux
-Date: Wed, 08 Feb 2023 10:43:54 +0000
-Message-ID: <157561.closed.1675853034@nixpkgs.nixlore.dev>
-In-Reply-To: <157561@nixpkgs.nixlore.dev>
-References: <157561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] postgresqlPackages.pg_local_cache: init at 3.1.1
+Date: Sun, 13 Dec 2026 14:53:38 +0000
+Message-ID: <572290.r6320479462@nixpkgs.nixlore.dev>
+In-Reply-To: <572290@nixpkgs.nixlore.dev>
+References: <572290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157561
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572290#pullrequestreview-6320479462
+X-GitHub-Login: avlnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Built and tested on x86_64-linux against PostgreSQL 14–19, all good.
+
+One nit: could you squash the follow-up commits into the init commit? e903dcb marks PG19 broken and the next one drops it again.
+
+LGTM otherwise. Thanks :)
+
+Reviewed-by: avlnoir <avlnoir@users.noreply.github.com>
