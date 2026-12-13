@@ -1,47 +1,47 @@
-From: "repparw" <repparw@users.noreply.github.com>
+From: "repparw" <ubritos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests/gitlab: create Alice's and Bob's tokens in one rails runner
-Date: Sun, 13 Dec 2026 00:33:16 +0000
-Message-ID: <601615@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests/gitlab: create Alice's and Bob's tokens in one rails runner
+Date: Sun, 13 Dec 2026 00:33:17 +0000
+Message-ID: <601615.patch.c60a42ea7140@nixpkgs.nixlore.dev>
+In-Reply-To: <601615@nixpkgs.nixlore.dev>
+References: <601615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601615/commits/c60a42ea7140b612a7d542de047a57e664942e71
 X-GitHub-Login: repparw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213003316.0RvAQksHRF_IzZQ4aaExz9CHJDi1SdT_vWYW2siD3pQ@z>
 
-In `nixos/tests/gitlab/gitlab.nix`, Alice's and Bob's personal access tokens are created in two separate `gitlab-rails runner` calls. Each call pays a full Rails boot (~38–39s locally, ~58–63s on Hydra).
-
-Create both tokens in one `gitlab-rails runner` call after both users exist, keeping `save!` after each token so failures still abort the test. The root token stays separate because Alice and Bob user creation via the API depends on it.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-
-Verified on `x86_64-linux` with `nix build .#nixosTests.gitlab.gitlab --no-link --print-build-logs` (both runs passed):
-
-| Measurement | Before | After |
-| --- | ---: | ---: |
-| Alice + Bob token creation | 77.15s (38.06s + 39.09s) | 37.48s |
-| Test script total | 588.93s | 530.97s |
-
-Direct saving on the token step is 39.67s locally; the rest of the total delta is run-to-run variance.
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-
-Assisted-by: OpenCode (Muse Ember 1.1 Free) · patch, VM tests, PR
-
+Assisted-by: OpenCode (Muse Ember 1.1 Free)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601615
-base-commit: 31fb9454a28ce04a1617566de6e8ce5acd1816f0
+ nixos/tests/gitlab/gitlab.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/tests/gitlab/gitlab.nix b/nixos/tests/gitlab/gitlab.nix
+index 9461d8b953a6..b26091d37738 100644
+--- a/nixos/tests/gitlab/gitlab.nix
++++ b/nixos/tests/gitlab/gitlab.nix
+@@ -242,16 +242,19 @@ in
+               gitlab.succeed(
+                   """[ "$(curl -o /dev/null -w '%{http_code}' -X POST -H 'Content-Type: application/json' -H 'Authorization: Bearer ${rootPAT}' -d @${createUserAlice} http://gitlab/api/v4/users)" = "201" ]"""
+               )
+-              gitlab.succeed(
+-                  "/run/wrappers/bin/sudo -u gitlab gitlab-rails runner \"token = User.find_by_username('alice').personal_access_tokens.create(scopes: ['api'], name: 'Test Token', expires_at: 365.days.from_now); token.set_token('${alicePAT}'); token.save!\""
+-              )
+ 
+           with subtest("Create user Bob"):
+               gitlab.succeed(
+                   """ [ "$(curl -o /dev/null -w '%{http_code}' -X POST -H 'Content-Type: application/json' -H 'Authorization: Bearer ${rootPAT}' -d @${createUserBob} http://gitlab/api/v4/users)" = "201" ]"""
+               )
++
++          # Create Alice's and Bob's personal access tokens in a single
++          # `gitlab-rails runner` invocation. Booting Rails dominates the
++          # cost of token creation, so running it twice would repeat that
++          # startup.
++          with subtest("Create personal access tokens for Alice and Bob"):
+               gitlab.succeed(
+-                "/run/wrappers/bin/sudo -u gitlab gitlab-rails runner \"token = User.find_by_username('bob').personal_access_tokens.create(scopes: ['api'], name: 'Test Token', expires_at: 365.days.from_now); token.set_token('${bobPAT}'); token.save!\""
++                  "/run/wrappers/bin/sudo -u gitlab gitlab-rails runner \"token = User.find_by_username('alice').personal_access_tokens.create(scopes: ['api'], name: 'Test Token', expires_at: 365.days.from_now); token.set_token('${alicePAT}'); token.save!; token = User.find_by_username('bob').personal_access_tokens.create(scopes: ['api'], name: 'Test Token', expires_at: 365.days.from_now); token.set_token('${bobPAT}'); token.save!\""
+               )
+ 
+           with subtest("Setup Git and SSH for Alice"):
