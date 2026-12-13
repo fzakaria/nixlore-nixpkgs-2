@@ -1,15 +1,28 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cloup: 4.0.0 -> 4.1.0
-Date: Sun, 13 Dec 2026 07:34:44 +0000
-Message-ID: <601725.patch.c79e1a945d21@nixpkgs.nixlore.dev>
-In-Reply-To: <601725@nixpkgs.nixlore.dev>
-References: <601725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prisma_7: use nodejs_26
+Date: Sun, 13 Dec 2026 07:36:05 +0000
+Message-ID: <598696.c7668295157@nixpkgs.nixlore.dev>
+In-Reply-To: <598696@nixpkgs.nixlore.dev>
+References: <598696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601725/commits/c79e1a945d217df3a0816343c7778a8fed79eeeb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598696#issuecomment-7668295157
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit c79e1a945d217df3a0816343c7778a8fed79eeeb is not available, so this message has no patch.]
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 598696 --package nixosTests.umami --package nixosTests.ghostfolio`
+Commit: `9b9591f91fd2390359c259b65336ed24e3bef91a`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 tests built:
+
+- nixosTests.ghostfolio
+- nixosTests.umami
