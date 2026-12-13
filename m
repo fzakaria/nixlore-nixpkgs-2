@@ -1,60 +1,126 @@
-From: "Irgendeinwer" <Irgendeinwer@users.noreply.github.com>
+From: "Irgendeinwer" <irgendeinwer@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] syncyomi: 1.1.8 -> 1.9.1
-Date: Sun, 13 Dec 2026 14:43:56 +0000
-Message-ID: <601881@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] syncyomi: fix updateScript and set subPackages
+Date: Sun, 13 Dec 2026 14:43:57 +0000
+Message-ID: <601881.patch.4568e52b64b1@nixpkgs.nixlore.dev>
+In-Reply-To: <601881@nixpkgs.nixlore.dev>
+References: <601881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601881/commits/4568e52b64b197f904b3a550cd0967b9762e5a00
 X-GitHub-Login: Irgendeinwer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #599599
-
-Changelog: https://github.com/syncyomi/syncyomi/releases/tag/v1.9.1
-Diff: https://github.com/syncyomi/syncyomi/compare/v1.1.8...v1.9.1
-
-- Expose `web` via `passthru` and pass `--subpackage web` to `nix-update-script` so automated updates also update `pnpmDeps.hash`.
-- Pin `subPackages = [ "." ];` so `buildGoModule` does not build `e2e/harness/cmd/*` binaries.
-- Bump `1.1.8` -> `1.9.1` and `pnpm_10` -> `pnpm_11` (`fetcherVersion = 5`) to match upstream.
-- Remove unused `lockedEsbuild` / `ESBUILD_BINARY_PATH` after upstream's migration to Vite 8.
-- Update GitHub owner/repo and `meta` URLs from `SyncYomi/SyncYomi` to `syncyomi/syncyomi`.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601881
-base-commit: 8e23c9763854e75c66e8ea8e50aa0c03e53b80a8
+ pkgs/by-name/sy/syncyomi/package.nix | 88 ++++++++++++++++------------
+ 1 file changed, 49 insertions(+), 39 deletions(-)
+
+diff --git a/pkgs/by-name/sy/syncyomi/package.nix b/pkgs/by-name/sy/syncyomi/package.nix
+index efa5fe51b9cc..90d3c9d92612 100644
+--- a/pkgs/by-name/sy/syncyomi/package.nix
++++ b/pkgs/by-name/sy/syncyomi/package.nix
+@@ -39,46 +39,11 @@ buildGoModule (finalAttrs: {
+ 
+   vendorHash = "sha256-7AySGQBQHaTp2M1uj5581ZqcpzgexI1KvanWMOc6rx0=";
+ 
+-  web = stdenvNoCC.mkDerivation (webFinalAttrs: {
+-    pname = "${finalAttrs.pname}-web";
+-    inherit (finalAttrs) src version;
+-    sourceRoot = "${webFinalAttrs.src.name}/web";
+-
+-    pnpmDeps = fetchPnpmDeps {
+-      inherit (webFinalAttrs)
+-        pname
+-        version
+-        src
+-        sourceRoot
+-        ;
+-      pnpm = pnpm_10;
+-      fetcherVersion = 4;
+-      hash = "sha256-i4ji/NjK6/hpqrma+DJ2x5kKq/YEN3Cy8mKQLy1M+dU=";
+-    };
+-
+-    nativeBuildInputs = [
+-      nodejs
+-      pnpmConfigHook
+-      pnpm_10
+-    ];
+-
+-    env.ESBUILD_BINARY_PATH = lib.getExe lockedEsbuild;
+-
+-    buildPhase = ''
+-      runHook preBuild
+-      pnpm build
+-      runHook postBuild
+-    '';
+-
+-    installPhase = ''
+-      runHook preInstall
+-      cp -r dist $out
+-      runHook postInstall
+-    '';
+-  });
++  subPackages = [ "." ];
+ 
+   preConfigure = ''
+-    cp -r $web/* web/dist
++    mkdir -p web/dist
++    cp -r ${finalAttrs.passthru.web}/* web/dist
+   '';
+ 
+   nativeCheckInputs = lib.optionals stdenvNoCC.hostPlatform.isDarwin [ libredirect.hook ];
+@@ -97,7 +62,52 @@ buildGoModule (finalAttrs: {
+     mv $out/bin/SyncYomi $out/bin/syncyomi
+   '';
+ 
+-  passthru.updateScript = nix-update-script { };
++  passthru = {
++    web = stdenvNoCC.mkDerivation (webFinalAttrs: {
++      pname = "${finalAttrs.pname}-web";
++      inherit (finalAttrs) src version;
++      sourceRoot = "${webFinalAttrs.src.name}/web";
++
++      pnpmDeps = fetchPnpmDeps {
++        inherit (webFinalAttrs)
++          pname
++          version
++          src
++          sourceRoot
++          ;
++        pnpm = pnpm_10;
++        fetcherVersion = 4;
++        hash = "sha256-i4ji/NjK6/hpqrma+DJ2x5kKq/YEN3Cy8mKQLy1M+dU=";
++      };
++
++      nativeBuildInputs = [
++        nodejs
++        pnpmConfigHook
++        pnpm_10
++      ];
++
++      env.ESBUILD_BINARY_PATH = lib.getExe lockedEsbuild;
++
++      buildPhase = ''
++        runHook preBuild
++        pnpm build
++        runHook postBuild
++      '';
++
++      installPhase = ''
++        runHook preInstall
++        cp -r dist $out
++        runHook postInstall
++      '';
++    });
++
++    updateScript = nix-update-script {
++      extraArgs = [
++        "--subpackage"
++        "web"
++      ];
++    };
++  };
+ 
+   meta = {
+     description = "Open-source project to synchronize Tachiyomi manga reading progress and library across multiple devices";
