@@ -1,19 +1,24 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evelens: init at 1.5.5
-Date: Sun, 13 Dec 2026 17:49:44 +0000
-Message-ID: <601820.r6321189651@nixpkgs.nixlore.dev>
-In-Reply-To: <601820@nixpkgs.nixlore.dev>
-References: <601820@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] miniupnpd: 2.3.10 -> 2.3.12
+Date: Sun, 13 Dec 2026 17:50:00 +0000
+Message-ID: <601945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601820#pullrequestreview-6321189651
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601945
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Bot-based backport to `release-26.05`, triggered by a label in #601575.
 
-Thanks for your contribution. Here are some observations.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-I also noticed that on first launch it creates a desktop entry in `~/.local/share/applications` that uses the full nix store path for the unwrapped binary, which would be garbage collected every time it updates. I think we'll want to patch out that functionality altogether.
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601945
+base-commit: c45db5f8ede4aecce28fdf8ff70104fca6ea0a7f
