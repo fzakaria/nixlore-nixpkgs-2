@@ -1,30 +1,30 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] ocamlPackages.cmdliner: enable strictDeps
-Date: Sun, 13 Dec 2026 20:29:22 +0000
-Message-ID: <602004.patch.e018dab47739@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] ocamlPackages.findlib: enable strictDeps
+Date: Sun, 13 Dec 2026 20:29:23 +0000
+Message-ID: <602004.patch.dc25f435f4f9@nixpkgs.nixlore.dev>
 In-Reply-To: <602004@nixpkgs.nixlore.dev>
 References: <602004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602004/commits/e018dab47739f4924298298b6af3c680cf5e1e0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602004/commits/dc25f435f4f9713e1c7d4493d2b7d4498dc4ce22
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/cmdliner/default.nix | 1 +
+ pkgs/development/tools/ocaml/findlib/default.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/ocaml-modules/cmdliner/default.nix b/pkgs/development/ocaml-modules/cmdliner/default.nix
-index fe17d9d50d5f..a44f57cfb1f6 100644
---- a/pkgs/development/ocaml-modules/cmdliner/default.nix
-+++ b/pkgs/development/ocaml-modules/cmdliner/default.nix
-@@ -22,6 +22,7 @@ stdenv.mkDerivation {
-   };
+diff --git a/pkgs/development/tools/ocaml/findlib/default.nix b/pkgs/development/tools/ocaml/findlib/default.nix
+index b7888b3d4b29..8c07fc1fdd79 100644
+--- a/pkgs/development/tools/ocaml/findlib/default.nix
++++ b/pkgs/development/tools/ocaml/findlib/default.nix
+@@ -18,6 +18,7 @@ stdenv.mkDerivation rec {
  
    nativeBuildInputs = [ ocaml ];
+   buildInputs = lib.optional (lib.versionOlder ocaml.version "4.07") ncurses;
 +  strictDeps = true;
  
-   makeFlags = [ "PREFIX=$(out)" ];
-   installTargets = "install install-doc";
+   patches = [
+     ./ldconf.patch
