@@ -1,16 +1,17 @@
-From: "gabbieblue" <gabbieblue@users.noreply.github.com>
+From: "shunueda" <shunueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tailscale: services.tailscale.loginServer && services.tailscale.preAuthKey && systemd.services.tailscale-autoconnect
-Date: Sat, 28 Mar 2026 07:52:40 +0000
-Message-ID: <204622.c4147560323@nixpkgs.nixlore.dev>
-In-Reply-To: <204622@nixpkgs.nixlore.dev>
-References: <204622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cups-brother-mfcl2800dw, dwarfs, proton-pass: enable strictDeps and structuredAttrs
+Date: Sun, 13 Dec 2026 05:54:40 +0000
+Message-ID: <601565.r6318212034@nixpkgs.nixlore.dev>
+In-Reply-To: <601565@nixpkgs.nixlore.dev>
+References: <601565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204622#issuecomment-4147560323
-X-GitHub-Login: gabbieblue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601565#pullrequestreview-6318212034
+X-GitHub-Login: shunueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would like to add here that having a file option for `loginServer`, `loginServerFile` would be nice for those of us who want to keep our VPS IP address/domain a secret but still publish everything to git.
-Sorry for necroposting! Just something I have run into recently :)
+Approved.
+
+Reviewed-by: shunueda <shunueda@users.noreply.github.com>
