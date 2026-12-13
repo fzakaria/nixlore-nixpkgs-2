@@ -1,15 +1,15 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] perlPackages.BC: expand incompatible-pointer-types allow to all compilers
-Date: Sun, 13 Dec 2026 21:44:26 +0000
-Message-ID: <596858.merged.1797198266@nixpkgs.nixlore.dev>
-In-Reply-To: <596858@nixpkgs.nixlore.dev>
-References: <596858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fsuae: drop unused lua input
+Date: Sun, 13 Dec 2026 21:44:28 +0000
+Message-ID: <602027.merged.1797198268@nixpkgs.nixlore.dev>
+In-Reply-To: <602027@nixpkgs.nixlore.dev>
+References: <602027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596858
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602027
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as a3338fe7cff09b7b0891f668390b5b9c0b555170.
+Merged into master as ea508e92ddbe1bc7fbb2d009f174c62fa3482dff.
