@@ -1,49 +1,110 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] ncps: allow local networking and disable dialer timeout test on darwin
-Date: Sun, 13 Dec 2026 20:01:57 +0000
-Message-ID: <601987.patch.531af349d116@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] lazysql: patch modernc netdb on darwin
+Date: Sun, 13 Dec 2026 20:01:58 +0000
+Message-ID: <601987.patch.740bd2ef5cb9@nixpkgs.nixlore.dev>
 In-Reply-To: <601987@nixpkgs.nixlore.dev>
 References: <601987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601987/commits/531af349d11688c69bbc5a35c054801b65e8e7a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601987/commits/740bd2ef5cb98fdd6a29042f554be3c0dce50645
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/nc/ncps/package.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ pkgs/by-name/la/lazysql/package.nix | 84 ++++++++++++++++-------------
+ 1 file changed, 47 insertions(+), 37 deletions(-)
 
-diff --git a/pkgs/by-name/nc/ncps/package.nix b/pkgs/by-name/nc/ncps/package.nix
-index cc085fd71b05..7baa6d0c6d7a 100644
---- a/pkgs/by-name/nc/ncps/package.nix
-+++ b/pkgs/by-name/nc/ncps/package.nix
-@@ -5,6 +5,7 @@
-   makeWrapper,
-   nix-update-script,
-   nixosTests,
-+  stdenv,
-   xz,
+diff --git a/pkgs/by-name/la/lazysql/package.nix b/pkgs/by-name/la/lazysql/package.nix
+index 2a195c69378f..2c828692fbf5 100644
+--- a/pkgs/by-name/la/lazysql/package.nix
++++ b/pkgs/by-name/la/lazysql/package.nix
+@@ -8,40 +8,50 @@
+   writableTmpDirAsHomeHook,
  }:
  
-@@ -47,9 +48,17 @@ buildGoModule (finalAttrs: {
-     wrapProgram $out/bin/ncps --set XZ_BINARY_PATH ${lib.getExe' xz "xz"}
-   '';
- 
-+  __darwinAllowLocalNetworking = true;
+-buildGoModule (finalAttrs: {
+-  pname = "lazysql";
+-  version = "0.7.0";
+-
+-  __structuredAttrs = true;
+-
+-  src = fetchFromGitHub {
+-    owner = "jorgerojas26";
+-    repo = "lazysql";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-s22JHYS8H1KQb54mExJlh1yrADcgLohf5/xeevnrxAo=";
+-  };
+-
+-  vendorHash = "sha256-dhQRURBA8WzA0uweIWcS/x9edClGatbMCcOn55xlF2w=";
+-
+-  ldflags = [
+-    "-X main.version=${finalAttrs.version}"
+-  ];
+-
+-  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ libx11 ];
+-
+-  nativeInstallCheckInputs = [
+-    versionCheckHook
+-    writableTmpDirAsHomeHook
+-  ];
+-  versionCheckKeepEnvironment = [ "HOME" ];
+-  doInstallCheck = true;
+-
+-  meta = {
+-    description = "Cross-platform TUI database management tool written in Go";
+-    homepage = "https://github.com/jorgerojas26/lazysql";
+-    changelog = "https://github.com/jorgerojas26/lazysql/releases/tag/${finalAttrs.src.tag}";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ kamadorueda ];
+-    mainProgram = "lazysql";
+-  };
+-})
++buildGoModule (
++  finalAttrs:
++  {
++    pname = "lazysql";
++    version = "0.7.0";
 +
-   doCheck = true;
- 
--  checkFlags = [ "-race" ];
-+  checkFlags = [
-+    "-race"
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    # Dialing an unreachable address fails at once instead of timing out
-+    "-skip=^TestNewWithOptions/DialerTimeout_fires_on_unreachable_host$"
-+  ];
- 
-   passthru = {
-     tests = {
++    __structuredAttrs = true;
++
++    src = fetchFromGitHub {
++      owner = "jorgerojas26";
++      repo = "lazysql";
++      tag = "v${finalAttrs.version}";
++      hash = "sha256-s22JHYS8H1KQb54mExJlh1yrADcgLohf5/xeevnrxAo=";
++    };
++
++    vendorHash = "sha256-dhQRURBA8WzA0uweIWcS/x9edClGatbMCcOn55xlF2w=";
++
++    ldflags = [
++      "-X main.version=${finalAttrs.version}"
++    ];
++
++    buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ libx11 ];
++
++    nativeInstallCheckInputs = [
++      versionCheckHook
++      writableTmpDirAsHomeHook
++    ];
++    versionCheckKeepEnvironment = [ "HOME" ];
++    doInstallCheck = true;
++
++    meta = {
++      description = "Cross-platform TUI database management tool written in Go";
++      homepage = "https://github.com/jorgerojas26/lazysql";
++      changelog = "https://github.com/jorgerojas26/lazysql/releases/tag/${finalAttrs.src.tag}";
++      license = lib.licenses.mit;
++      maintainers = with lib.maintainers; [ kamadorueda ];
++      mainProgram = "lazysql";
++    };
++  }
++  // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
++    # modernc.org/libc panics when /etc/protocols exists but is not readable
++    preBuild = ''
++      substituteInPlace vendor/modernc.org/libc/honnef.co/go/netdb/netdb.go \
++        --replace-fail '!os.IsNotExist(err)' '!os.IsNotExist(err) && !os.IsPermission(err)'
++    '';
++  }
++)
