@@ -1,17 +1,26 @@
-From: "Nivalux" <Nivalux@users.noreply.github.com>
+From: "Irgendeinwer" <Irgendeinwer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] evelens: init at 1.5.5
-Date: Sun, 13 Dec 2026 12:11:13 +0000
-Message-ID: <601820@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] syncyomi: 1.1.8 -> 1.9.1
+Date: Sun, 13 Dec 2026 14:43:56 +0000
+Message-ID: <601881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601820
-X-GitHub-Login: Nivalux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601881
+X-GitHub-Login: Irgendeinwer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213121113.j8SrqJ3vypAjYKgImAePiS7iQOqY74XF7g5t2TaOi68@z>
+Message-ID: <20261213144356.Vwy9hZov48lXP5yC2qEMnA6V3u8Nz9PCG_JdwP_iVyU@z>
 
-Adds the EVELens tool, which is a Skill Planner for EVE Online.
+Resolves #599599
+
+Changelog: https://github.com/syncyomi/syncyomi/releases/tag/v1.9.1
+Diff: https://github.com/syncyomi/syncyomi/compare/v1.1.8...v1.9.1
+
+- Expose `web` via `passthru` and pass `--subpackage web` to `nix-update-script` so automated updates also update `pnpmDeps.hash`.
+- Pin `subPackages = [ "." ];` so `buildGoModule` does not build `e2e/harness/cmd/*` binaries.
+- Bump `1.1.8` -> `1.9.1` and `pnpm_10` -> `pnpm_11` (`fetcherVersion = 5`) to match upstream.
+- Remove unused `lockedEsbuild` / `ESBUILD_BINARY_PATH` after upstream's migration to Vite 8.
+- Update GitHub owner/repo and `meta` URLs from `SyncYomi/SyncYomi` to `syncyomi/syncyomi`.
 
 ## Things done
 
@@ -19,12 +28,12 @@ Adds the EVELens tool, which is a Skill Planner for EVE Online.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
@@ -48,5 +57,5 @@ Adds the EVELens tool, which is a Skill Planner for EVE Online.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601820
-base-commit: bf55552f15b6f82d1751e930b08ffe000d4fa6ec
+GitHub: https://github.com/NixOS/nixpkgs/pull/601881
+base-commit: 8e23c9763854e75c66e8ea8e50aa0c03e53b80a8
