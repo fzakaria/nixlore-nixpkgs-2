@@ -1,41 +1,48 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] dirb: enable strictDeps and structuredAttrs
-Date: Sun, 13 Dec 2026 21:30:31 +0000
-Message-ID: <602054.patch.5afcec951f2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] freenect: enable strictDeps and structuredAttrs
+Date: Sun, 13 Dec 2026 21:30:32 +0000
+Message-ID: <602054.patch.83564ee2fda3@nixpkgs.nixlore.dev>
 In-Reply-To: <602054@nixpkgs.nixlore.dev>
 References: <602054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602054/commits/5afcec951f2dcfa2fb7baf8dd4f85fceaf9a1dea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602054/commits/83564ee2fda350513e566d4a3a95d7ffb375d524
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/di/dirb/package.nix | 5 +++++
+ pkgs/by-name/fr/freenect/package.nix | 5 +++++
  1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/by-name/di/dirb/package.nix b/pkgs/by-name/di/dirb/package.nix
-index 7b8eed782016..2a16a195b309 100644
---- a/pkgs/by-name/di/dirb/package.nix
-+++ b/pkgs/by-name/di/dirb/package.nix
-@@ -19,6 +19,9 @@ stdenv.mkDerivation (finalAttrs: {
-     sha256 = "0b7wc2gvgnyp54rxf1n9arn6ymrvdb633v6b3ah138hw4gg8lx7k";
+diff --git a/pkgs/by-name/fr/freenect/package.nix b/pkgs/by-name/fr/freenect/package.nix
+index 4f7d2fc8a9dc..56f27d30e875 100644
+--- a/pkgs/by-name/fr/freenect/package.nix
++++ b/pkgs/by-name/fr/freenect/package.nix
+@@ -2,6 +2,7 @@
+   stdenv,
+   lib,
+   fetchFromGitHub,
++  bashNonInteractive,
+   cmake,
+   libusb1,
+   pkg-config,
+@@ -23,6 +24,9 @@ stdenv.mkDerivation (finalAttrs: {
+     sha256 = "sha256-PpJGFWrlQ5sK7TJxQNoPujw1MxWRjphvblwOqnF+mSg=";
    };
  
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
-   nativeBuildInputs = [ autoreconfHook ];
-   buildInputs = [ curl ];
+   buildInputs = [
+     libusb1
+     libglut
+@@ -30,6 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libGL
+     libxi
+     libxmu
++    bashNonInteractive # Shebang of fakenect
+   ];
  
-@@ -30,6 +33,8 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   postPatch = ''
-     sed -i "s#/usr#$out#" src/dirb.c
-+    substituteInPlace configure.ac \
-+      --replace-fail 'curl-config --' '${lib.getExe' (lib.getDev curl) "curl-config"} --'
-   '';
- 
-   # Workaround build failure on -fno-common toolchains like upstream
+   nativeBuildInputs = [
