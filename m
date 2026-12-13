@@ -1,37 +1,57 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anubis: 1.28.2 -> 1.29.0
-Date: Sun, 13 Dec 2026 17:44:01 +0000
-Message-ID: <600683.r6321220507@nixpkgs.nixlore.dev>
-In-Reply-To: <600683@nixpkgs.nixlore.dev>
-References: <600683@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] dsssl: init at 1.79; docbook2x: added __structuredAttrs = true; docbook-utils: init at 0.6.15; openjade: added dsssl installation; fcron: modernizing; nixos/system/services/fcron: init; nixos/tests: added fcron modularServices test
+Date: Sun, 13 Dec 2026 11:35:09 +0000
+Message-ID: <601807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600683#pullrequestreview-6321220507
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601807
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261213113509.vU0oUbaodON8Fo9YBOzfZuyXm8wcFqVakPzAegK0NrQ@z>
 
-Approved.
+## Things done
+I’ve simply adjusted things so that fcron is now built directly from the package source. Nothing major—I just wanted more control over the build process. I’m not quite finished yet. I wanted to add a modular service on top of that.
+- dsssl: init at 1.79
+- docbook-utils: init at 0.6.15
+- openjade: added dsssl installation
+- fcron: modernizing
+- nixos/system/services/fcron: init
+- nixos/tests: added fcron modularServices tests
 
-Looks good.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-## `nixpkgs-review` result
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 600683 --tests`
-Commit: `46d3b03a95306349d263d2d1e1030da0eed4ca08`
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `aarch64-linux`
-
-  ✅ 1 test built:
-
-- anubis.tests.anubis
-
-  ✅ 1 package built:
-
-- anubis
-
-Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/601807
+base-commit: 4892b18aa41eec2dee2e6cdfffd3847326ed2368
