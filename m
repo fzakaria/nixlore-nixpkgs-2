@@ -1,52 +1,35 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-next] libvpx: fix loongarch64-linux build
-Date: Sun, 13 Dec 2026 09:27:33 +0000
-Message-ID: <601759@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libvpx: fix loongarch64-linux build
+Date: Sun, 13 Dec 2026 09:27:34 +0000
+Message-ID: <601759.patch.7f40b8f65718@nixpkgs.nixlore.dev>
+In-Reply-To: <601759@nixpkgs.nixlore.dev>
+References: <601759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601759/commits/7f40b8f65718a24658e4e2e1c6d54835430e9632
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nix4loong.cn/build/64212/step/6/log
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] loongarch64-linux
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601759
-base-commit: 1ace10509c2afaa712a1a824007a2e0aee182d93
+ pkgs/by-name/li/libvpx/package.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/li/libvpx/package.nix b/pkgs/by-name/li/libvpx/package.nix
+index a4b94e1e3989..9e5e4e5ae749 100644
+--- a/pkgs/by-name/li/libvpx/package.nix
++++ b/pkgs/by-name/li/libvpx/package.nix
+@@ -228,10 +228,8 @@ stdenv.mkDerivation (finalAttrs: {
+       experimentalSpatialSvcSupport || experimentalFpMbStatsSupport || experimentalEmulateHardwareSupport
+     ) "experimental")
+   ]
+-  ++ optionals (target != null) [
+-    "--target=${target}"
+-    (lib.optionalString stdenv.hostPlatform.isCygwin "--enable-static-msvcrt")
+-  ]
++  ++ optional (target != null) "--target=${target}"
++  ++ optional (target != null && isCygwin) "--enable-static-msvcrt"
+   # Experimental features
+   ++ optional experimentalSpatialSvcSupport "--enable-spatial-svc"
+   ++ optional experimentalFpMbStatsSupport "--enable-fp-mb-stats"
