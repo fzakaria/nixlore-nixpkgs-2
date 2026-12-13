@@ -1,39 +1,39 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] pantheon.switchboard-plug-applications: 8.3.0 -> 8.3.1
-Date: Sun, 13 Dec 2026 09:23:51 +0000
-Message-ID: <601757.patch.0e0f12b2e08e@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] pantheon.switchboard-plug-security-privacy: 8.0.2 -> 8.0.3
+Date: Sun, 13 Dec 2026 09:23:52 +0000
+Message-ID: <601757.patch.181eae43f0d0@nixpkgs.nixlore.dev>
 In-Reply-To: <601757@nixpkgs.nixlore.dev>
 References: <601757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601757/commits/0e0f12b2e08ea31e38cb96f6835c434af8a5cdef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601757/commits/181eae43f0d002deec02f8925f8f36015f741e21
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/settings-applications/compare/8.3.0...8.3.1
+https://github.com/elementary/settings-security-privacy/compare/8.0.2...8.0.3
 ---
- .../pantheon/apps/switchboard-plugs/applications/default.nix  | 4 ++--
+ .../apps/switchboard-plugs/security-privacy/default.nix       | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/applications/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/applications/default.nix
-index 65d68b372e24..1172a2dda8a8 100644
---- a/pkgs/desktops/pantheon/apps/switchboard-plugs/applications/default.nix
-+++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/applications/default.nix
-@@ -18,13 +18,13 @@
+diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/security-privacy/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/security-privacy/default.nix
+index 31ee3b506ee1..32e2ed159e4b 100644
+--- a/pkgs/desktops/pantheon/apps/switchboard-plugs/security-privacy/default.nix
++++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/security-privacy/default.nix
+@@ -22,13 +22,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "switchboard-plug-applications";
--  version = "8.3.0";
-+  version = "8.3.1";
+   pname = "switchboard-plug-security-privacy";
+-  version = "8.0.2";
++  version = "8.0.3";
  
    src = fetchFromGitHub {
      owner = "elementary";
-     repo = "settings-applications";
+     repo = "settings-security-privacy";
      tag = version;
--    hash = "sha256-2sa6D+vOQidFwBBiqFioOocN//3A3RLKX7w0U62K4oI=";
-+    hash = "sha256-LcPO4mepAy7OEbP0GTxQqwCNw5XZE1KWCB/sHih8e1I=";
+-    hash = "sha256-OlLeeS0b4IMCvOMyHlIRaQl11ivn4Y2+vYdXOzIlvaw=";
++    hash = "sha256-g7XDzT3UiBG9mq5t9HZm31TgffACJ3XY3ExKjiwbAn8=";
    };
  
    nativeBuildInputs = [
