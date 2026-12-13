@@ -1,31 +1,31 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/15] tcping-rs: allow local networking on darwin
-Date: Sun, 13 Dec 2026 20:07:02 +0000
-Message-ID: <601988.patch.7a607a5aaf22@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/15] encrypted-dns-server: allow local networking on darwin
+Date: Sun, 13 Dec 2026 20:07:03 +0000
+Message-ID: <601988.patch.046314cbcd72@nixpkgs.nixlore.dev>
 In-Reply-To: <601988@nixpkgs.nixlore.dev>
 References: <601988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601988/commits/7a607a5aaf2257a91aa80e2a68cd6d8b723c1b83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601988/commits/046314cbcd72e32e1852653a3ef081f1d4410f7e
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/tc/tcping-rs/package.nix | 2 ++
+ pkgs/by-name/en/encrypted-dns-server/package.nix | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/tc/tcping-rs/package.nix b/pkgs/by-name/tc/tcping-rs/package.nix
-index 2429974e7b83..8dc5a6bbc6b6 100644
---- a/pkgs/by-name/tc/tcping-rs/package.nix
-+++ b/pkgs/by-name/tc/tcping-rs/package.nix
-@@ -18,6 +18,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+diff --git a/pkgs/by-name/en/encrypted-dns-server/package.nix b/pkgs/by-name/en/encrypted-dns-server/package.nix
+index f5da3b8c67e4..a8088f5b718b 100644
+--- a/pkgs/by-name/en/encrypted-dns-server/package.nix
++++ b/pkgs/by-name/en/encrypted-dns-server/package.nix
+@@ -30,6 +30,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
-   cargoHash = "sha256-O94qItpOhLyWxdj7TXljacMbufbYGZw4F5FRS/o7qME=";
+   passthru.updateScript = nix-update-script { };
  
 +  __darwinAllowLocalNetworking = true;
 +
-   checkFlags = [
-     # This test requires external network access
-     "--skip=resolve_domain"
+   nativeInstallCheckInputs = [ versionCheckHook ];
+   doInstallCheck = true;
+   versionCheckProgram = "${placeholder "out"}/bin/encrypted-dns";
