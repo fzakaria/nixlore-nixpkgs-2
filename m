@@ -1,10 +1,12 @@
-From: "faukah" <faukah@users.noreply.github.com>
+From: "faukah" <fau@faukah.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gfan: fix non-functional checkPhase
-Date: Sun, 13 Dec 2026 13:22:43 +0000
-Message-ID: <601853@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gfan: fix non-functional checkPhase
+Date: Sun, 13 Dec 2026 13:22:44 +0000
+Message-ID: <601853.patch.1713b295f222@nixpkgs.nixlore.dev>
+In-Reply-To: <601853@nixpkgs.nixlore.dev>
+References: <601853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601853/commits/1713b295f2227927432bc6e871bfc774ab82a349
 X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,40 +14,39 @@ Content-Transfer-Encoding: 8bit
 
 Bash exempts negated commands from `set -e`.
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: faukah <fau@faukah.com>
+Change-Id: I87417d8ed63d5bca314e446f4356ac1d6a6a6964
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601853
-base-commit: 63a832e1eb9462d1aee594844c89898981e76f5d
+ pkgs/by-name/gf/gfan/package.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/gf/gfan/package.nix b/pkgs/by-name/gf/gfan/package.nix
+index eb5d726b4c6d..6be8ae786dad 100644
+--- a/pkgs/by-name/gf/gfan/package.nix
++++ b/pkgs/by-name/gf/gfan/package.nix
+@@ -23,7 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
+   patches = [
+     ./gfan-0.6.2-cddlib-prefix.patch
+   ]
+-  ++ lib.optionals (stdenv.cc.isClang) [
++  ++ lib.optionals stdenv.cc.isClang [
+     ./gfan-0.8beta-libcxx-threading.patch
+     (fetchpatch {
+       name = "clang-fix-miscompilation.patch";
+@@ -65,11 +65,14 @@ stdenv.mkDerivation (finalAttrs: {
+   # stdout to see if anything failed.
+   checkPhase = ''
+     runHook preCheck
++
+     make check | tee "$TMPDIR/test.log"
+-    ! grep -q "Failed tests:" "$TMPDIR/test.log"
++    if grep -q "^Failed tests:" "$TMPDIR/test.log"; then
++      exit 1
++    fi
++
+     runHook postCheck
+   '';
+-
+   meta = {
+     description = "Software package for computing Gröbner fans and tropical varieties";
+     license =
