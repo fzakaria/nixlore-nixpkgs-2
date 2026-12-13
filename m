@@ -1,32 +1,33 @@
 From: "faukah" <fau@faukah.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 51/83] python3Packages.ffmpeg-progress-yield: drop ignored doInstallCheck
-Date: Sun, 13 Dec 2026 17:30:20 +0000
-Message-ID: <601939.patch.22af18847915@nixpkgs.nixlore.dev>
+Subject: [PATCH 52/83] xsstrike: drop ignored doInstallCheck
+Date: Sun, 13 Dec 2026 17:30:21 +0000
+Message-ID: <601939.patch.cbf3f9791ffb@nixpkgs.nixlore.dev>
 In-Reply-To: <601939@nixpkgs.nixlore.dev>
 References: <601939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601939/commits/22af188479155052ada1594ce97da4035523adf4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601939/commits/cbf3f9791ffb3c11e70ae19d2f61161c4f3609a3
 X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: faukah <fau@faukah.com>
-Change-Id: Icc00c1909908122014b24a2d3fd3bb666a6a6964
+Change-Id: Ia6d7e260d45e6ccd19d6e52c2764fe976a6a6964
 ---
- .../development/python-modules/ffmpeg-progress-yield/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/by-name/xs/xsstrike/package.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ffmpeg-progress-yield/default.nix b/pkgs/development/python-modules/ffmpeg-progress-yield/default.nix
-index 202bdb7a7370..1f7ff34a7f71 100644
---- a/pkgs/development/python-modules/ffmpeg-progress-yield/default.nix
-+++ b/pkgs/development/python-modules/ffmpeg-progress-yield/default.nix
-@@ -50,7 +50,6 @@ buildPythonPackage rec {
-   pythonImportsCheck = [ "ffmpeg_progress_yield" ];
+diff --git a/pkgs/by-name/xs/xsstrike/package.nix b/pkgs/by-name/xs/xsstrike/package.nix
+index faa0c49839d6..c27cd1fb5599 100644
+--- a/pkgs/by-name/xs/xsstrike/package.nix
++++ b/pkgs/by-name/xs/xsstrike/package.nix
+@@ -51,8 +51,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
  
    nativeInstallCheckInputs = [ versionCheckHook ];
--  doInstallCheck = true;
  
-   meta = {
-     description = "Run an ffmpeg command with progress";
+-  doInstallCheck = true;
+-
+   versionCheckProgramArg = [ "-h" ];
+ 
+   passthru.updateScript = nix-update-script { };
