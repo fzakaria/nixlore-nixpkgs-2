@@ -1,113 +1,246 @@
 From: "GueLaKais" <koroyeldiores@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] fcron: modernizing
-Date: Sun, 13 Dec 2026 11:35:13 +0000
-Message-ID: <601807.patch.506a0919992a@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] nixos/system/services/fcron: init
+Date: Sun, 13 Dec 2026 11:35:14 +0000
+Message-ID: <601807.patch.4cc23c2606e4@nixpkgs.nixlore.dev>
 In-Reply-To: <601807@nixpkgs.nixlore.dev>
 References: <601807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601807/commits/506a0919992affc92900f361d571a02e8009c5bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601807/commits/4cc23c2606e4932fb34b8c2e392280b6bb6d8c23
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213113513.egbuedXKAh3MN5TkbFqGj3zltD8DCBHDCogXe43OphA@z>
 
 ---
- pkgs/by-name/fc/fcron/package.nix | 47 +++++++++++++++++++++++++++----
- 1 file changed, 41 insertions(+), 6 deletions(-)
+ .../misc/documentation/modular-services.nix   |   1 +
+ pkgs/by-name/fc/fcron/package.nix             |   9 +-
+ pkgs/by-name/fc/fcron/service.nix             | 180 ++++++++++++++++++
+ 3 files changed, 189 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/by-name/fc/fcron/service.nix
 
+diff --git a/nixos/modules/misc/documentation/modular-services.nix b/nixos/modules/misc/documentation/modular-services.nix
+index 639e11ab6292..af09fcfcb504 100644
+--- a/nixos/modules/misc/documentation/modular-services.nix
++++ b/nixos/modules/misc/documentation/modular-services.nix
+@@ -23,6 +23,7 @@ let
+         fakeSubmodule pkgs.autopush-rs.services.autoconnect;
+       "<imports = [ pkgs.autopush-rs.services.autoendpoint ]>" =
+         fakeSubmodule pkgs.autopush-rs.services.autoendpoint;
++      "<imports = [ pkgs.fcron.services.default ]>" = fakeSubmodule pkgs.fcron.services.default;
+       "<imports = [ pkgs.ghostunnel.services.default ]>" = fakeSubmodule pkgs.ghostunnel.services.default;
+       "<imports = [ pkgs.git-pages.services.default ]>" = fakeSubmodule pkgs.git-pages.services.default;
+       "<imports = [ pkgs.ktls-utils.services.default ]>" = fakeSubmodule pkgs.ktls-utils.services.default;
 diff --git a/pkgs/by-name/fc/fcron/package.nix b/pkgs/by-name/fc/fcron/package.nix
-index 6e5919366711..3ead35c232e7 100644
+index 3ead35c232e7..e317d437f2c7 100644
 --- a/pkgs/by-name/fc/fcron/package.nix
 +++ b/pkgs/by-name/fc/fcron/package.nix
-@@ -4,13 +4,19 @@
- {
-   lib,
-   stdenv,
--  fetchurl,
-+  fetchFromGitHub,
-   fetchpatch2,
-   autoreconfHook,
-   perl,
-   buildPackages,
-   busybox,
-   vim,
-+  docbook2x,
-+  docbook_sgml_dtd_41,
-+  dsssl,
-+  lynx,
-+  openjade,
-+  python3,
+@@ -17,6 +17,7 @@
+   lynx,
+   openjade,
+   python3,
++  pkgs,
    sendmailProgram ?
      if lib.meta.availableOn stdenv.hostPlatform busybox then "${busybox}/sbin/sendmail" else null,
    editorProgram ? if lib.meta.availableOn stdenv.hostPlatform vim then "${vim}/bin/vi" else null,
-@@ -19,16 +25,25 @@
+@@ -120,7 +121,13 @@ stdenv.mkDerivation (finalAttrs: {
+     find -type f | xargs sed -i -e 's@^\(\s\)*chown@\1:@' -e 's@^\(\s\)*chgrp@\1:@'
+   '';
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fcron";
--  version = "3.4.1";
-+  version = "3_4_1";
+-  passthru.tests.nixos = nixosTests.fcron;
++  passthru = {
++    services.default = {
++      imports = [ (lib.modules.importApply ./service.nix { inherit pkgs; }) ];
++      fcron.package = lib.mkDefault finalAttrs.finalPackage;
++    };
++    tests.nixos = nixosTests.fcron;
++  };
  
--  src = fetchurl {
--    url = "http://fcron.free.fr/archives/fcron-${finalAttrs.version}.src.tar.gz";
--    sha256 = "sha256-dXF+ORbLzvvN5Y57/VFRUNdfdjI4Wy22vdL7wkKJ7NU=";
-+  src = fetchFromGitHub {
-+    owner = "yo8192";
-+    repo = "fcron";
-+    tag = "ver${finalAttrs.version}";
-+    sha256 = "sha256-OvYD9Cb1Kzt/rBZpO0Ahu7nmtRJHPH2gfYZSXZ6EFMY=";
-   };
- 
-   # fcron-test-for-fdatasync.patch below modifies configure.in and config.h.in,
-   # so configure needs to be rebuilt.
--  nativeBuildInputs = [ autoreconfHook ];
-+  nativeBuildInputs = [
-+    autoreconfHook
-+    docbook2x
-+    dsssl
-+    lynx
-+    openjade
-+    python3
-+  ];
- 
-   buildInputs = [ perl ];
- 
-@@ -56,11 +71,30 @@ stdenv.mkDerivation (finalAttrs: {
-     "--with-rootname=root"
-     "--with-rootgroup=root"
-     "--disable-checks"
-+    "--with-db2man=${docbook2x}/bin/docbook2man"
-+    "--with-dsssl-dir=${dsssl}/share/sgml/docbook/dsssl-stylesheets"
-   ]
-   ++ lib.optionals (!(stdenv.buildPlatform.canExecute stdenv.hostPlatform)) [
-     "ac_cv_func_memcmp_working=yes"
-   ];
- 
-+  # The GitHub source does not include prebuilt documentation.
-+  postPatch = ''
-+    substituteInPlace doc/Makefile.in \
-+      --replace-fail 'install-staged: doc-if-none clean' 'install-staged: doc-if-none' \
-+      --replace-fail '> /dev/null 2>&1 ;' ';'
+   meta = {
+     description = "Command scheduler with extended capabilities over cron and anacron";
+diff --git a/pkgs/by-name/fc/fcron/service.nix b/pkgs/by-name/fc/fcron/service.nix
+new file mode 100644
+index 000000000000..ce29185ff9db
+--- /dev/null
++++ b/pkgs/by-name/fc/fcron/service.nix
+@@ -0,0 +1,180 @@
++# Non-module dependencies (`importApply`)
++{ pkgs }:
++
++# Service module
++{
++  config,
++  lib,
++  options,
++  ...
++}:
++let
++  inherit (lib)
++    getExe
++    literalExpression
++    mkOption
++    mkPackageOption
++    optionalString
++    types
++    ;
++
++  cfg = config.fcron;
++
++  allowDenyFile =
++    name: users: pkgs.writeText "fcron.${name}" (lib.concatMapStrings (u: "${u}\n") users);
++
++  fcronConf = pkgs.writeText "fcron.conf" ''
++    fcrontabs   =       /var/spool/fcron
++    pidfile     =       /run/fcron.pid
++    fifofile    =       /run/fcron.fifo
++    fcronallow  =       ${allowDenyFile "allow" cfg.allow}
++    fcrondeny   =       ${allowDenyFile "deny" cfg.deny}
++    shell       =       /bin/sh
++    sendmail    =       ${cfg.sendmail}
++    editor      =       ${cfg.editor}
 +  '';
 +
-+  env.SGML_CATALOG_FILES = lib.concatStringsSep ":" [
-+    "${openjade}/share/sgml/openjade/catalog"
-+    "${docbook_sgml_dtd_41}/sgml/dtd/docbook-4.1/docbook.cat"
-+  ];
-+
-+  # docbook2x's docbook2man expects SGML input.
-+  preBuild = ''
-+    makeFlagsArray+=("DB2MAN_BEFORE=docbook2man --sgml" "DB2MAN_AFTER=")
++  systab = pkgs.writeText "fcron-systab" ''
++    SHELL=${getExe cfg.systemCronJobs.shell}
++    PATH=${cfg.systemCronJobs.path}
++    ${optionalString (cfg.systemCronJobs.mailto != null) ''
++      MAILTO="${cfg.systemCronJobs.mailto}"
++    ''}
++    NIX_CONF_DIR=/etc/nix
++    ${lib.concatMapStrings (job: job + "\n") cfg.systemCronJobs.jobs}
++    ${cfg.systab}
 +  '';
++in
++{
++  _class = "service";
 +
-   installTargets = [ "install-staged" ]; # install does also try to change permissions of /etc/* files
- 
-   # fcron tries to install pid into system directory on install
-@@ -93,5 +127,6 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "http://fcron.free.fr";
-     license = lib.licenses.gpl2Plus;
-     platforms = lib.platforms.all;
-+    maintainers = with lib.maintainers; [ guelakais ];
-   };
- })
++  options = {
++    fcron = {
++      package = mkPackageOption pkgs "fcron" {
++        default = [ "fcron" ];
++        example = "pkgs.fcron";
++        defaultText = "The fcron package that provided this module.";
++      };
++
++      allow = mkOption {
++        type = types.listOf types.str;
++        default = [ "all" ];
++        description = ''
++          Users allowed to use fcrontab and fcrondyn (one name per
++          line, `all` for everyone).
++        '';
++      };
++
++      deny = mkOption {
++        type = types.listOf types.str;
++        default = [ ];
++        description = "Users forbidden from using fcron.";
++      };
++
++      maxSerialJobs = mkOption {
++        type = types.int;
++        default = 1;
++        description = "Maximum number of serial jobs which can run simultaneously.";
++      };
++
++      queuelen = mkOption {
++        type = types.int;
++        default = 0;
++        description = "Number of jobs the serial queue and the lavg queue can contain.";
++      };
++
++      systab = mkOption {
++        type = types.lines;
++        default = "";
++        description = ''The "system" crontab contents.'';
++      };
++
++      systemCronJobs = lib.submodule {
++        description = "Structured settings used to generate the system fcrontab.";
++        default = { };
++        type = types.submodule {
++          options = {
++            shell = mkPackageOption pkgs "zsh" {
++              default = [ "zsh" ];
++              example = "bash";
++              extraDescription = "The shell used for system cron jobs.";
++            };
++
++            path = mkOption {
++              type = types.str;
++              default = "/run/current-system/sw/bin:/run/current-system/sw/sbin";
++              description = "PATH value used for system cron jobs.";
++            };
++
++            mailto = mkOption {
++              type = types.nullOr types.str;
++              default = null;
++              description = "Email address to which job output will be mailed.";
++            };
++
++            jobs = mkOption {
++              type = types.listOf types.str;
++              default = [ ];
++              example = literalExpression ''[ "* * * * * root echo hello" ]'';
++              description = "System cron job lines to include in the generated systab.";
++            };
++          };
++        };
++      };
++
++      sendmail = mkOption {
++        type = types.str;
++        default = "/run/wrappers/bin/sendmail";
++        description = "Path to the sendmail-compatible binary used by fcron.";
++      };
++
++      editor = mkOption {
++        type = types.str;
++        default = "/run/current-system/sw/bin/vi";
++        description = "Path to the editor used by fcrontab.";
++      };
++    };
++  };
++
++  config = {
++    process.argv = [
++      (lib.getExe' cfg.package "fcron")
++      "-f"
++      "-c"
++      "${fcronConf}"
++      "-m"
++      (toString cfg.maxSerialJobs)
++    ]
++    ++ lib.optionals (cfg.queuelen > 0) [
++      "-q"
++      (toString cfg.queuelen)
++    ];
++
++    # Expose generated files for inspection and for systemd integration.
++    configData."fcron.conf".source = fcronConf;
++    configData."fcron.allow".source = allowDenyFile "allow" cfg.allow;
++    configData."fcron.deny".source = allowDenyFile "deny" cfg.deny;
++    configData."systab".source = systab;
++  }
++  // lib.optionalAttrs (options ? systemd) {
++    systemd.service = {
++      description = "fcron daemon";
++      documentation = [ "man:fcron(8)" ];
++      after = [ "local-fs.target" ];
++      wantedBy = [ "multi-user.target" ];
++
++      path = [ cfg.package ];
++
++      preStart = ''
++        install --mode 0770 --directory /var/spool/fcron
++        ${lib.getExe' cfg.package "fcrontab"} -u systab -c ${fcronConf} - < ${systab}
++      '';
++
++      serviceConfig = {
++        Type = "simple";
++      };
++    };
++  };
++
++  meta.maintainers = with lib.maintainers; [ guelakais ];
++}
