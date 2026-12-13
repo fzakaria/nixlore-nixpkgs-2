@@ -1,32 +1,37 @@
 From: "faukah" <fau@faukah.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/32] tdf: enable version check
-Date: Sun, 13 Dec 2026 18:40:59 +0000
-Message-ID: <601965.patch.2c127d92818d@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/32] trzsz-ssh: enable version check
+Date: Sun, 13 Dec 2026 18:41:00 +0000
+Message-ID: <601965.patch.5b61e84e9f33@nixpkgs.nixlore.dev>
 In-Reply-To: <601965@nixpkgs.nixlore.dev>
 References: <601965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601965/commits/2c127d92818db0194f2436c7a273efea1aa6f273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601965/commits/5b61e84e9f33988c4cde37184cc9bacaf1ad8868
 X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: faukah <fau@faukah.com>
-Change-Id: I38e3af9aa79fb48039f64d81f2c0affa6a6a6964
+Change-Id: Icd08740c6dcf40bc366734b0bc4bc94e6a6a6964
 ---
- pkgs/by-name/td/tdf/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/tr/trzsz-ssh/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/td/tdf/package.nix b/pkgs/by-name/td/tdf/package.nix
-index 79c19539ee5f..016eec9b7cb6 100644
---- a/pkgs/by-name/td/tdf/package.nix
-+++ b/pkgs/by-name/td/tdf/package.nix
-@@ -27,6 +27,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     pkg-config
-   ];
+diff --git a/pkgs/by-name/tr/trzsz-ssh/package.nix b/pkgs/by-name/tr/trzsz-ssh/package.nix
+index 7c0a99754d9c..3d9219a48ab6 100644
+--- a/pkgs/by-name/tr/trzsz-ssh/package.nix
++++ b/pkgs/by-name/tr/trzsz-ssh/package.nix
+@@ -27,9 +27,9 @@ buildGoModule (finalAttrs: {
+   # Allow tests to bind to localhost in the Darwin sandbox
+   __darwinAllowLocalNetworking = true;
  
+-  nativeCheckInputs = [
+-    versionCheckHook
+-  ];
 +  doInstallCheck = true;
-   nativeInstallCheckInputs = [ versionCheckHook ];
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = "-v";
  
-   buildFeatures = [
+   passthru.updateScript = nix-update-script { };
+ 
