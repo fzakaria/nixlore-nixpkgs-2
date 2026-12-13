@@ -1,19 +1,31 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] cargo-binstall: 1.29.0 -> 1.30.0
-Date: Sun, 13 Dec 2026 00:39:32 +0000
-Message-ID: <601610.r6316563319@nixpkgs.nixlore.dev>
-In-Reply-To: <601610@nixpkgs.nixlore.dev>
-References: <601610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matrix-nexus: init at 1.1.4, nixos/matrix-nexus: init module
+Date: Sun, 13 Dec 2026 00:40:27 +0000
+Message-ID: <589765.rc4901494120@nixpkgs.nixlore.dev>
+In-Reply-To: <589765.patch.979bcc7bb871@nixpkgs.nixlore.dev>
+References: <589765@nixpkgs.nixlore.dev> <589765.patch.979bcc7bb871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601610#pullrequestreview-6316563319
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589765#discussion_r4901494120
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ma/matrix-nexus/wrap-pkg-config.nix b/pkgs/by-name/ma/matrix-nexus/wrap-pkg-config.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +    gtk3
+> +    libx11
+> +    libxi
+> +  ];
+> +
+> +  installPhase = ''
+> +    makeWrapper ${pkg-config-unwrapped}/bin/pkg-config $out/bin/pkg-config \
+> +      --prefix PKG_CONFIG_PATH : "$PKG_CONFIG_PATH"
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+This is broken in the cross-compilation case, should be:
+```suggestion
+      --prefix PKG_CONFIG_PATH : "$PKG_CONFIG_PATH_${pkg-config.suffixSalt}"
+```
+I have no idea how well flutter supports cross-comp, so non-blocking.
