@@ -1,36 +1,15 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] etherpad-lite: patch workspace shebangs on darwin
-Date: Sun, 13 Dec 2026 20:42:13 +0000
-Message-ID: <602017.patch.6e912904478e@nixpkgs.nixlore.dev>
-In-Reply-To: <602017@nixpkgs.nixlore.dev>
-References: <602017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler.ghc984Binary: enable strictDeps
+Date: Sun, 13 Dec 2026 20:44:42 +0000
+Message-ID: <602007.c7680033388@nixpkgs.nixlore.dev>
+In-Reply-To: <602007@nixpkgs.nixlore.dev>
+References: <602007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602017/commits/6e912904478e6b396440ee9ff84e5f4dadb59fcb
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602007#issuecomment-7680033388
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/et/etherpad-lite/package.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/et/etherpad-lite/package.nix b/pkgs/by-name/et/etherpad-lite/package.nix
-index e51bacb7f0bb..1e0a532520a0 100644
---- a/pkgs/by-name/et/etherpad-lite/package.nix
-+++ b/pkgs/by-name/et/etherpad-lite/package.nix
-@@ -47,7 +47,12 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   buildPhase = ''
-     runHook preBuild
--    NODE_ENV="production" pnpm run build:etherpad
-+    ${lib.optionalString stdenv.hostPlatform.isDarwin ''
-+      # pnpm 12 shims of workspace packages run under /bin/sh, which is bash 3.2 on
-+      # Darwin and looks helpers such as sed up in a system path the sandbox hides
-+      find . -type d -path "*/node_modules/.bin" -not -path "./node_modules/*" -print0 |
-+        while IFS= read -r -d "" dir; do patchShebangs "$dir"; done
-+    ''}NODE_ENV="production" pnpm run build:etherpad
-     runHook postBuild
-   '';
- 
+The PR description reads a lot like it was written by an LLM or assisted by it when doing so. Are you sure you are following the current AI policy, especially https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#use-of-llm-output-in-prose? This was recently changed, so you might have missed it.
