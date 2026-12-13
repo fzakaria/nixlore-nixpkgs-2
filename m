@@ -1,43 +1,27 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "FKouhai" <FKouhai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pipdeptree: 4.2.18 -> 4.2.20
-Date: Sun, 13 Dec 2026 00:41:30 +0000
-Message-ID: <601611.c7663006254@nixpkgs.nixlore.dev>
-In-Reply-To: <601611@nixpkgs.nixlore.dev>
-References: <601611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argocd: 3.6.4 -> 3.6.6
+Date: Sun, 13 Dec 2026 00:42:35 +0000
+Message-ID: <600688.c7663021146@nixpkgs.nixlore.dev>
+In-Reply-To: <600688@nixpkgs.nixlore.dev>
+References: <600688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601611#issuecomment-7663006254
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600688#issuecomment-7663021146
+X-GitHub-Login: FKouhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · 3459edc85ad7c4ef6d99cd2bf2bb88ea56f490d4 → e956b4315c1480482fe4a65095d55cdef00b533b
-```sh
-npb -s x86_64-linux -s aarch64-linux -s aarch64-darwin --base 3459edc85ad7c4ef6d99cd2bf2bb88ea56f490d4 --head e49ccdfbe1c63fab15f068519b8f04d3c81abe1d --patch e49ccdfbe1c63fab15f068519b8f04d3c81abe1d...e956b4315c1480482fe4a65095d55cdef00b533b
-```
-Expand this for a legend of all symbols below.
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
+## `nixpkgs-review` result
 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 600688`
+Commit: `a332c1f4c47a8471308213820dae5b8249f5e9fd`
+
+---
 ### `x86_64-linux`
 
-✅ → ✅ · 2 packages
-- `python313Packages.pipdeptree`
-- `python314Packages.pipdeptree`
+  ✅ 1 package built:
 
-### `aarch64-linux`
-
-✅ → ✅ · 2 packages
-- `python313Packages.pipdeptree`
-- `python314Packages.pipdeptree`
-
-### `aarch64-darwin`
-
-✅ → ✅ · 2 packages
-- `python313Packages.pipdeptree`
-- `python314Packages.pipdeptree`
+- argocd
