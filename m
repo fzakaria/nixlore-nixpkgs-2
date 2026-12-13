@@ -1,19 +1,17 @@
-From: "vifino" <vifino@users.noreply.github.com>
+From: "faukah" <faukah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hercules, ifmetric, lc3tools: enable strictDeps and structuredAttrs
-Date: Sun, 13 Dec 2026 12:21:40 +0000
-Message-ID: <601513.r6319691604@nixpkgs.nixlore.dev>
-In-Reply-To: <601513@nixpkgs.nixlore.dev>
-References: <601513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graphest: run checkPhase
+Date: Sun, 13 Dec 2026 12:22:27 +0000
+Message-ID: <601816.c7672107061@nixpkgs.nixlore.dev>
+In-Reply-To: <601816@nixpkgs.nixlore.dev>
+References: <601816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601513#pullrequestreview-6319691604
-X-GitHub-Login: vifino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601816#issuecomment-7672107061
+X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Oh sorry did not look carefully. The check you enabled is for the TypeScript part.
 
-LGTM for hercules
-
-Reviewed-by: vifino <vifino@users.noreply.github.com>
+sorry, should've specified that better. yes, this runs the `checkPhase` using `yarn test`, i.e. the frontend's one. :)
