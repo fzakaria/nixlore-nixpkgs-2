@@ -1,15 +1,54 @@
-From: "andsens" <andsens@users.noreply.github.com>
+From: "pma1999" <pma1999@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Question: Is it possible to sign packages with cosign?
-Date: Thu, 19 Feb 2026 08:46:10 +0000
-Message-ID: <221031.c3925673866@nixpkgs.nixlore.dev>
-In-Reply-To: <221031@nixpkgs.nixlore.dev>
-References: <221031@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] .github/ISSUE_TEMPLATE: explain how to check Hydra for evaluation errors
+Date: Sun, 13 Dec 2026 02:34:41 +0000
+Message-ID: <601641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221031#issuecomment-3925673866
-X-GitHub-Login: andsens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601641
+X-GitHub-Login: pma1999
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261213023441.OO7MRRRnokthncBr2BEYeK5OTe329bavOhnogo0z8_U@z>
 
-IIUC cosign is a _tool_ for signing, while sigstore is a centralized service that delegates trust via OIDC. One need not support the entirety of sigstore to support cosign. I would argue that this should be reopened so the (likely) rejection of sigstore support doesn't kill the effort of supporting an independent and fairly well-designed signing standard.
+Resolves #546498
+
+Assisted-by: Claude Code (Claude Opus 5.5, claude-opus-5-5)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601641
+base-commit: 325ca495cd9977ffb2c443c8f1ae190837d61e22
