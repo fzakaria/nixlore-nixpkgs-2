@@ -1,35 +1,17 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "Patryk27" <Patryk27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.11] bazarr: 1.6.2 -> 1.6.3
-Date: Sun, 13 Dec 2026 15:29:54 +0000
-Message-ID: <601884.r6320642944@nixpkgs.nixlore.dev>
-In-Reply-To: <601884@nixpkgs.nixlore.dev>
-References: <601884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcloud: 2.3.1 -> 2.4.0
+Date: Sun, 13 Dec 2026 15:30:01 +0000
+Message-ID: <601373.c7675041742@nixpkgs.nixlore.dev>
+In-Reply-To: <601373@nixpkgs.nixlore.dev>
+References: <601373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601884#pullrequestreview-6320642944
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601373#issuecomment-7675041742
+X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Hi! Seems the v2.4.0 is working fine, which in my dictionary means the derivation is fine 😄 
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 601884 --tests`
-Commit: `c333c6c2febbb5226b394b013fdf057ee3519fe9`
-
----
-### `x86_64-linux`
-
-  ✅ 1 test built:
-
-- bazarr.tests.smoke-test
-
-  ✅ 1 package built:
-
-- bazarr
-
-Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
+Perhaps it could be simplified though, I'll see what I can do (in a follow-up).
