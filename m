@@ -1,15 +1,24 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] noriskclient-launcher-unwrapped: 0.6.24 -> 0.6.31
-Date: Sun, 13 Dec 2026 17:19:58 +0000
-Message-ID: <601923.merged.1797182398@nixpkgs.nixlore.dev>
-In-Reply-To: <601923@nixpkgs.nixlore.dev>
-References: <601923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.devpi-*: updates & broken test
+Date: Sun, 13 Dec 2026 17:15:49 +0000
+Message-ID: <584100.rc4905232368@nixpkgs.nixlore.dev>
+In-Reply-To: <584100.patch.0da060895460@nixpkgs.nixlore.dev>
+References: <584100@nixpkgs.nixlore.dev> <584100.patch.0da060895460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601923
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584100#discussion_r4905232368
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as c45db5f8ede4aecce28fdf8ff70104fca6ea0a7f.
+> diff --git a/pkgs/by-name/de/devpi-client/package.nix b/pkgs/by-name/de/devpi-client/package.nix
+> @@ -69,14 +69,20 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+>  
+>    pythonImportsCheck = [ "devpi" ];
+>  
+> -  passthru.updateScript = nix-update-script { };
+> +  passthru.updateScript = nix-update-script {
+> +    extraArgs = [
+
+Add `passthru.skipBulkUpdate = true;` above the update script.
