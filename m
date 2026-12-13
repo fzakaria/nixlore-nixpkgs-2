@@ -1,17 +1,15 @@
-From: "theeasternfurry" <theeasternfurry@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sabiql: 3.3.0 -> 3.4.0
-Date: Sun, 13 Dec 2026 12:13:44 +0000
-Message-ID: <601817.r6319660383@nixpkgs.nixlore.dev>
-In-Reply-To: <601817@nixpkgs.nixlore.dev>
-References: <601817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graphest: run checkPhase
+Date: Sun, 13 Dec 2026 12:13:50 +0000
+Message-ID: <601816.c7671984500@nixpkgs.nixlore.dev>
+In-Reply-To: <601816@nixpkgs.nixlore.dev>
+References: <601816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601817#pullrequestreview-6319660383
-X-GitHub-Login: theeasternfurry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601816#issuecomment-7671984500
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: theeasternfurry <theeasternfurry@users.noreply.github.com>
+Oh sorry did not look carefully. The check you enabled is for the TypeScript part.
