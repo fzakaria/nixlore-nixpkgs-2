@@ -1,23 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/podman: Fix AppArmor support
-Date: Tue, 10 Nov 2026 05:28:37 +0000
-Message-ID: <146969.rc4521450249@nixpkgs.nixlore.dev>
-In-Reply-To: <146969.patch.edfb8a3c51d0@nixpkgs.nixlore.dev>
-References: <146969@nixpkgs.nixlore.dev> <146969.patch.edfb8a3c51d0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] bash-supergenpass, cht-sh, domination, hivelytracker and 6 more: enable strictDeps and structuredAttrs
+Date: Sun, 13 Dec 2026 16:56:12 +0000
+Message-ID: <600691.merged.1797180972@nixpkgs.nixlore.dev>
+In-Reply-To: <600691@nixpkgs.nixlore.dev>
+References: <600691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146969#discussion_r4521450249
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600691
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/podman/default.nix b/nixos/modules/virtualisation/podman/default.nix
-> @@ -94,7 +94,8 @@ in
->  
->      extraPackages = mkOption {
->        type = with types; listOf package;
-> -      default = [ ];
-> +      default = [ ]
-
-Prefer lib.optionals. It makes brackets explicit, less cognitive load for everybody, less magic.
+Merged into master as 47107ecd8a27d8790b71cf1982fd377aea99b65d.
