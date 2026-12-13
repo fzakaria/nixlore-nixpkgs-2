@@ -1,31 +1,31 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 76/80] zabbixctl: allow local networking on darwin
-Date: Sun, 13 Dec 2026 19:58:04 +0000
-Message-ID: <601985.patch.cbe581fb6baf@nixpkgs.nixlore.dev>
+Subject: [PATCH 77/80] prometheus-apcupsd-exporter: allow local networking on darwin
+Date: Sun, 13 Dec 2026 19:58:05 +0000
+Message-ID: <601985.patch.b6c4a0af587c@nixpkgs.nixlore.dev>
 In-Reply-To: <601985@nixpkgs.nixlore.dev>
 References: <601985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601985/commits/cbe581fb6bafed4f81bfa14931b41c0a38d8c086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601985/commits/b6c4a0af587c30c59383b46a3bafffdd86298917
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/za/zabbixctl/package.nix | 2 ++
+ pkgs/by-name/pr/prometheus-apcupsd-exporter/package.nix | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/za/zabbixctl/package.nix b/pkgs/by-name/za/zabbixctl/package.nix
-index 12f4e74e888e..0a8de35fe228 100644
---- a/pkgs/by-name/za/zabbixctl/package.nix
-+++ b/pkgs/by-name/za/zabbixctl/package.nix
-@@ -22,6 +22,8 @@ buildGoModule {
-     "-w"
-   ];
+diff --git a/pkgs/by-name/pr/prometheus-apcupsd-exporter/package.nix b/pkgs/by-name/pr/prometheus-apcupsd-exporter/package.nix
+index c7b8de5c3951..484036d35592 100644
+--- a/pkgs/by-name/pr/prometheus-apcupsd-exporter/package.nix
++++ b/pkgs/by-name/pr/prometheus-apcupsd-exporter/package.nix
+@@ -20,6 +20,8 @@ buildGoModule rec {
+ 
+   passthru.tests = { inherit (nixosTests.prometheus-exporters) apcupsd; };
  
 +  __darwinAllowLocalNetworking = true;
 +
    meta = {
-     description = "Most effective way for operating in Zabbix Server";
-     homepage = "https://github.com/kovetskiy/zabbixctl";
+     description = "Provides a Prometheus exporter for the apcupsd Network Information Server (NIS)";
+     mainProgram = "apcupsd_exporter";
