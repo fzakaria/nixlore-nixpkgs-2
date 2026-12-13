@@ -1,15 +1,17 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "con-f-use" <con-f-use@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cockpit: certificates inside /etc/cockpit/ws-certs.d are deleted by systemd-tmpfiles
-Date: Sun, 13 Dec 2026 18:08:23 +0000
-Message-ID: <601385.c7677503132@nixpkgs.nixlore.dev>
-In-Reply-To: <601385@nixpkgs.nixlore.dev>
-References: <601385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.devpi-*: updates & broken test
+Date: Sun, 13 Dec 2026 18:09:13 +0000
+Message-ID: <584100.c7677515717@nixpkgs.nixlore.dev>
+In-Reply-To: <584100@nixpkgs.nixlore.dev>
+References: <584100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/601385#issuecomment-7677503132
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584100#issuecomment-7677515717
+X-GitHub-Login: con-f-use
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep. I essentially delegated the v1 to deepseek and did a review round before undrafting.
+Well thank you for your patience, promptness and thoroughness. Awesome that you took the time.
+
+I lack that extent of patience, but I get why in a giant project like nixpkgs that is required. However, sometimes I wonder if that much strictness and procedure is worth that much precious life- and CI-time.
