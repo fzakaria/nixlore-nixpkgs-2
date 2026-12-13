@@ -1,32 +1,17 @@
-From: "faukah" <fau@faukah.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 83/83] python3Packages.ffmpeg-normalize: drop ignored doInstallCheck
-Date: Sun, 13 Dec 2026 17:30:52 +0000
-Message-ID: <601939.patch.4dad48b3a381@nixpkgs.nixlore.dev>
-In-Reply-To: <601939@nixpkgs.nixlore.dev>
-References: <601939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyinstrument: 5.1.3 -> 5.1.4
+Date: Sun, 13 Dec 2026 14:06:23 +0000
+Message-ID: <594728.c7673744315@nixpkgs.nixlore.dev>
+In-Reply-To: <594728@nixpkgs.nixlore.dev>
+References: <594728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601939/commits/4dad48b3a3817452cf3a5b7e6cf19e02658560e4
-X-GitHub-Login: faukah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594728#issuecomment-7673744315
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261213140623.__deIsdS1Z8oS3-fmy7l9eEyeYM1WW3mPXxlfvb3bg4@z>
 
-Signed-off-by: faukah <fau@faukah.com>
-Change-Id: Ib03caf67102322cbdb7bf8fa0ad99a8e6a6a6964
----
- pkgs/development/python-modules/ffmpeg-normalize/default.nix | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/ffmpeg-normalize/default.nix b/pkgs/development/python-modules/ffmpeg-normalize/default.nix
-index ee9bbd1289fe..0805c135ba2f 100644
---- a/pkgs/development/python-modules/ffmpeg-normalize/default.nix
-+++ b/pkgs/development/python-modules/ffmpeg-normalize/default.nix
-@@ -51,7 +51,6 @@ buildPythonPackage rec {
-   pythonImportsCheck = [ "ffmpeg_normalize" ];
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
--  doInstallCheck = true;
- 
-   meta = {
-     description = "Normalize audio via ffmpeg";
+59e6ec5: glances 4.5.9 -> 5.0.0.1
+glances: pyinstrument dep is only required for dev, dropping it
