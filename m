@@ -1,19 +1,31 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] lnxlink: init at 2026.9.0, with its python dependencies
-Date: Sun, 13 Dec 2026 22:05:42 +0000
-Message-ID: <570735.c7681303911@nixpkgs.nixlore.dev>
-In-Reply-To: <570735@nixpkgs.nixlore.dev>
-References: <570735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] noriskclient-launcher-unwrapped: 0.6.31 -> 0.6.32, disable self-update
+Date: Sun, 13 Dec 2026 22:05:57 +0000
+Message-ID: <601563.rc4906487478@nixpkgs.nixlore.dev>
+In-Reply-To: <601563.rc4904273014@nixpkgs.nixlore.dev>
+References: <601563@nixpkgs.nixlore.dev> <601563.rc4904273014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570735#issuecomment-7681303911
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601563#discussion_r4906487478
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree the PRs are related, but we really try to scope changes as much as possible, and I think that in this case, it would be quite natural.
-For instance there are a few package additions and changes that are fully independent and that should go in different PRs (`nvitop`, `nvsmi`, `pyamdgpuinfo`). The `dbus-*` ones can go together.
-Sorry for being annoying, but I have to review a lot of PRs every day and the more scoped and precise each one of them is, the easiest and faster it is to review.
+> diff --git a/pkgs/by-name/no/noriskclient-launcher-unwrapped/disable-self-update.patch b/pkgs/by-name/no/noriskclient-launcher-unwrapped/disable-self-update.patch
+> @@ -0,0 +1,17 @@
+> [...]
+> +     is_beta_channel: bool,
+> + ) -> AppResult<Option<UpdateCheckResult>> {
+> ++    // Updates are managed by Nix
+> ++    return Ok(None);
+> ++
+> +     let current_version = app_handle.package_info().version.to_string();
+> +     let channel = if is_beta_channel { "Beta" } else { "Stable" };
+> +
 
-I hope you can understand, thanks a lot!
+I only got to this comment now, and it was already merged. Sounds reasonable to offer the same as Flatpak, so users know if they are using an outdated launcher.
+
+If you prefer that, I could open a PR with the change. Or if you prefer to do it yourself, feel free to ping me (or the gaming team) so we can help review and get it merged sooner.
+
+I am not familiar with upstream, but if they are receptive to outside PRs, it may be even nicer to add a "managed by a package manager" option there, so the button could display something like "update through your package manager".
