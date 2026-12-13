@@ -1,12 +1,12 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dealii, lis: enable strictDeps and structuredAttrs
+Subject: Re: [PATCH 0/2] cmc, frodo4: enable strictDeps and structuredAttrs
 Date: Sun, 13 Dec 2026 23:41:36 +0000
-Message-ID: <602055.closed.1797205296@nixpkgs.nixlore.dev>
-In-Reply-To: <602055@nixpkgs.nixlore.dev>
-References: <602055@nixpkgs.nixlore.dev>
+Message-ID: <602056.closed.1797205296@nixpkgs.nixlore.dev>
+In-Reply-To: <602056@nixpkgs.nixlore.dev>
+References: <602056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602056
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
