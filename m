@@ -1,31 +1,25 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evelens: init at 1.5.5
-Date: Sun, 13 Dec 2026 17:41:59 +0000
-Message-ID: <601820.rc4905332403@nixpkgs.nixlore.dev>
-In-Reply-To: <601820.patch.c1520c881e84@nixpkgs.nixlore.dev>
-References: <601820@nixpkgs.nixlore.dev> <601820.patch.c1520c881e84@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fresh-editor: 0.5.4 -> 0.5.11
+Date: Sun, 13 Dec 2026 18:21:14 +0000
+Message-ID: <601763.rc4905524979@nixpkgs.nixlore.dev>
+In-Reply-To: <601763.patch.432532ef9723@nixpkgs.nixlore.dev>
+References: <601763@nixpkgs.nixlore.dev> <601763.patch.432532ef9723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601820#discussion_r4905332403
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601763#discussion_r4905524979
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213174159.HI1gEFDGi-skpsDYOZAXOGDM2DNM1eaY2g5ol-0fhVE@z>
+Message-ID: <20261213182114.kxKwjQR2hs_Atf2OEMxfmku1Wtq5o80G9fbuSS8DvzA@z>
 
-> diff --git a/pkgs/by-name/ev/evelens/package.nix b/pkgs/by-name/ev/evelens/package.nix
-> @@ -0,0 +1,132 @@
-> [...]
-> +    makeWrapper
-> +    copyDesktopItems
-> +  ];
-> +
-> +  buildInputs = [
-> +    (lib.getLib stdenv.cc.cc)
-> +    fontconfig
-> +  ];
+> diff --git a/pkgs/by-name/fr/fresh-editor/package.nix b/pkgs/by-name/fr/fresh-editor/package.nix
+> @@ -57,14 +61,28 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>    # Tests create a local http server to check update functionality
+>    __darwinAllowLocalNetworking = true;
+>  
+> -  # Due to issues with incorrect import paths with the actual app, I have disabled the checks below. Need to report upstream.
+> +  preCheck = ''
+> +    export TMPDIR=$(mktemp -d)
 
-```suggestion
-
-```
-Probably not needed
+Is this mandatory ? IIRC, TMPDIR should exist by default.
