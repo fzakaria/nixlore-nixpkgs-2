@@ -1,25 +1,24 @@
-From: "Hal223" <Hal223@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fresh-editor: 0.5.4 -> 0.5.11
-Date: Sun, 13 Dec 2026 18:17:51 +0000
-Message-ID: <601763.rc4905512023@nixpkgs.nixlore.dev>
-In-Reply-To: <601763.rc4903486992@nixpkgs.nixlore.dev>
-References: <601763@nixpkgs.nixlore.dev> <601763.rc4903486992@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] artalk: 2.10.1 -> 2.10.1-unstable-2026-12-07
+Date: Sun, 13 Dec 2026 18:18:00 +0000
+Message-ID: <601957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601763#discussion_r4905512023
-X-GitHub-Login: Hal223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601957
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fr/fresh-editor/package.nix b/pkgs/by-name/fr/fresh-editor/package.nix
-> @@ -57,14 +59,29 @@ rustPlatform.buildRustPackage (finalAttrs: {
->    # Tests create a local http server to check update functionality
->    __darwinAllowLocalNetworking = true;
->  
-> -  # Due to issues with incorrect import paths with the actual app, I have disabled the checks below. Need to report upstream.
-> +  preCheck = ''
-> +    export HOME=$(mktemp -d)
-> +    export TMPDIR=$(mktemp -d)
+Bot-based backport to `release-26.11`, triggered by a label in #597334.
 
-Apologies, Just trying to show the work of why the TMPDIR Precheck was still kept.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601957
+base-commit: 4acba1133e9e4b99c9ed333109000068a2210cb6
