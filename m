@@ -1,29 +1,30 @@
-From: "Alex Martens" <alex@thinglab.org>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/llama-cpp: drop newam from maintainers
-Date: Sun, 13 Dec 2026 00:54:32 +0000
-Message-ID: <601618.patch.f40755fec76b@nixpkgs.nixlore.dev>
-In-Reply-To: <601618@nixpkgs.nixlore.dev>
-References: <601618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pikpaktui: 0.0.69 -> 0.0.71
+Date: Sun, 13 Dec 2026 00:54:35 +0000
+Message-ID: <601446.c7663182183@nixpkgs.nixlore.dev>
+In-Reply-To: <601446@nixpkgs.nixlore.dev>
+References: <601446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601618/commits/f40755fec76b8e9d821ad4f3816e997afc8a3944
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601446#issuecomment-7663182183
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/llama-cpp.nix | 1 -
- 1 file changed, 1 deletion(-)
+@chillcicada wants to merge this PR.
 
-diff --git a/nixos/modules/services/misc/llama-cpp.nix b/nixos/modules/services/misc/llama-cpp.nix
-index 45eaae619f69..22071f819434 100644
---- a/nixos/modules/services/misc/llama-cpp.nix
-+++ b/nixos/modules/services/misc/llama-cpp.nix
-@@ -175,6 +175,5 @@ in
- 
-   meta.maintainers = with lib.maintainers; [
-     azahi
--    newam
-   ];
- }
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: chillcicada is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: chillcicada is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
