@@ -1,46 +1,40 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] hunspell: add bashNonInteractive and perl for script shebangs
+Subject: [PATCH 1/1] solo5: 0.13.1 -> 0.14.0
 Date: Sun, 13 Dec 2026 20:20:13 +0000
-Message-ID: <601996.patch.c3c2473ef704@nixpkgs.nixlore.dev>
-In-Reply-To: <601996@nixpkgs.nixlore.dev>
-References: <601996@nixpkgs.nixlore.dev>
+Message-ID: <601997.patch.5d8ede6f7098@nixpkgs.nixlore.dev>
+In-Reply-To: <601997@nixpkgs.nixlore.dev>
+References: <601997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601996/commits/c3c2473ef7048e1b5a6e7888bddaee5cd8052beb
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601997/commits/5d8ede6f7098b43223ee88dc6b790f9a3bae0a52
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/hu/hunspell/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/so/solo5/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/hu/hunspell/package.nix b/pkgs/by-name/hu/hunspell/package.nix
-index 547ab84ac1b6..ba999e49390a 100644
---- a/pkgs/by-name/hu/hunspell/package.nix
-+++ b/pkgs/by-name/hu/hunspell/package.nix
-@@ -2,10 +2,12 @@
-   lib,
-   stdenv,
-   autoreconfHook,
-+  bashNonInteractive,
-   callPackage,
-   fetchFromGitHub,
-   ncurses,
-   nix-update-script,
-+  perl,
-   readline,
-   testers,
-   validatePkgConfig,
-@@ -41,6 +43,10 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
+diff --git a/pkgs/by-name/so/solo5/package.nix b/pkgs/by-name/so/solo5/package.nix
+index b229ee6dbcdf..e39e6c27e3c7 100644
+--- a/pkgs/by-name/so/solo5/package.nix
++++ b/pkgs/by-name/so/solo5/package.nix
+@@ -14,7 +14,7 @@
+ }:
  
-   buildInputs = [
-+    # Shebangs of bin/affixcompress, bin/makealias, bin/wordforms and
-+    # bin/wordlist2hunspell
-+    bashNonInteractive
-+    perl # Shebang of bin/ispellaff2myspell
-     ncurses
-     readline
-   ];
+ let
+-  version = "0.13.1";
++  version = "0.14.0";
+   # list of all theoretically available targets
+   targets = [
+     "genode"
+@@ -37,7 +37,7 @@ stdenv.mkDerivation {
+ 
+   src = fetchurl {
+     url = "https://github.com/Solo5/solo5/releases/download/v${version}/solo5-v${version}.tar.gz";
+-    hash = "sha256-Fbu2XnLb6yBmiMJD5eqejlVpi68yvMRggYrhXtDdQ0Y=";
++    hash = "sha256-MXZnfmmuoi7uw+wiMW463LNxyMgJzKwOp48951IytWI=";
+   };
+ 
+   configurePhase = ''
