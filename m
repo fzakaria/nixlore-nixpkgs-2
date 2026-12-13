@@ -1,55 +1,38 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] buildLuarocksPackage: add bashNonInteractive for program shebangs
-Date: Sun, 13 Dec 2026 20:29:25 +0000
-Message-ID: <602004.patch.d8c8e1b423ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] neovim-unwrapped: add bashNonInteractive for the less.sh shebang
+Date: Sun, 13 Dec 2026 20:29:26 +0000
+Message-ID: <602004.patch.3c6eb45a015a@nixpkgs.nixlore.dev>
 In-Reply-To: <602004@nixpkgs.nixlore.dev>
 References: <602004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602004/commits/d8c8e1b423ca3768f7e3febd22242f9452c39def
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602004/commits/3c6eb45a015a246d91b9b50094da1412b30d009d
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../interpreters/lua-5/build-luarocks-package.nix    | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ pkgs/by-name/ne/neovim-unwrapped/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/interpreters/lua-5/build-luarocks-package.nix b/pkgs/development/interpreters/lua-5/build-luarocks-package.nix
-index 8209abaeced0..4acd96f8f08d 100644
---- a/pkgs/development/interpreters/lua-5/build-luarocks-package.nix
-+++ b/pkgs/development/interpreters/lua-5/build-luarocks-package.nix
-@@ -2,6 +2,7 @@
+diff --git a/pkgs/by-name/ne/neovim-unwrapped/package.nix b/pkgs/by-name/ne/neovim-unwrapped/package.nix
+index 7129b9c375e2..649cd56449b6 100644
+--- a/pkgs/by-name/ne/neovim-unwrapped/package.nix
++++ b/pkgs/by-name/ne/neovim-unwrapped/package.nix
+@@ -1,6 +1,7 @@
  {
    lib,
    stdenv,
 +  bashNonInteractive,
-   lua,
-   wrapLua,
-   luarocks_bootstrap,
-@@ -123,7 +124,12 @@ let
-             # example externalDeps': [ { name = "CRYPTO"; dep = pkgs.openssl; } ]
-             externalDeps' = lib.filter (dep: !lib.isDerivation dep) self.externalDeps;
-           in
--          [ luarocks_bootstrap ] ++ buildInputs ++ (map (d: d.dep) externalDeps');
-+          [ luarocks_bootstrap ]
-+          # luarocks writes a "#!/bin/sh" launcher for every program of a rock,
-+          # and patchShebangs can only resolve it with a shell in the host inputs.
-+          ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive
-+          ++ buildInputs
-+          ++ (map (d: d.dep) externalDeps');
+   fetchFromGitHub,
+   cmake,
+   gettext,
+@@ -152,6 +153,7 @@ stdenv.mkDerivation (
+         );
  
-         # propagate lua to active setup-hook in nix-shell
-         propagatedBuildInputs = propagatedBuildInputs ++ [ lua ];
-@@ -146,7 +152,9 @@ let
-         # TODO make it the default variable
-         luarocksConfig =
-           let
--            externalDepsGenerated = lib.filter (drv: !drv ? luaModule) (
-+            # bashNonInteractive is a host input for the shebangs only; keep it
-+            # out of the luarocks external dependency search path.
-+            externalDepsGenerated = lib.filter (drv: !drv ? luaModule && drv != bashNonInteractive) (
-               self.finalPackage.nativeBuildInputs ++ self.propagatedBuildInputs ++ self.buildInputs
-             );
- 
+     buildInputs = [
++      bashNonInteractive # Shebang of share/nvim/runtime/scripts/less.sh
+       libuv
+       # This is actually a c library, hence it's not included in neovimLuaEnv,
+       # see:
