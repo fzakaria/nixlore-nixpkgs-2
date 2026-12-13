@@ -1,30 +1,35 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.torch: add nvplSupport
-Date: Sun, 13 Dec 2026 09:29:26 +0000
-Message-ID: <601760@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] x86_energy_perf_policy: move to top-level, use linux_latest source
+Date: Sun, 13 Dec 2026 12:43:08 +0000
+Message-ID: <601834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601760
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601834
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213092926.jIOuYb2kPwd10JZdUdpfLXgrztMQiMAS2k_JALB-52U@z>
-
-Split from #590726.
-Adds the possibility to use [NVPL](https://developer.nvidia.com/nvpl) as a BLAS provider for PyTorch.
+Message-ID: <20261213124308.mPSnu9gevCMBHKe_LkGa0HMBrFjc6lza4oEM0dYHd7k@z>
 
 ## Things done
 
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
+I noticed this duplication while computing a treemap of my system:
+
+https://github.com/user-attachments/assets/efd0b23b-0812-4765-a531-768a9318f0ce
+
+After the deduplication my closure goes from `619.4M runtime` -> `588.2M runtime`.
+
+Here, `linux-6.18.66` is imported because of `inherit (linuxPackages) x86_energy_perf_policy`, while i use `kernelPackages = pkgs.linuxPackages_latest`!
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 - Built on platform:
   - [ ] x86_64-linux
-  - [x] aarch64-linux
+  - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -48,8 +53,6 @@ Adds the possibility to use [NVPL](https://developer.nvidia.com/nvpl) as a BLAS 
 [Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601760
-base-commit: 7bf5c65ca25b070359189b8c698492f2b6fa4349
+GitHub: https://github.com/NixOS/nixpkgs/pull/601834
+base-commit: 4ba2f0cab2548592de59061c595b98cd83bafb72
