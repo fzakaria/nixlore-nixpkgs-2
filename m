@@ -1,25 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fresh-editor: 0.5.4 -> 0.5.11
-Date: Sun, 13 Dec 2026 18:21:14 +0000
-Message-ID: <601763.rc4905524979@nixpkgs.nixlore.dev>
-In-Reply-To: <601763.patch.432532ef9723@nixpkgs.nixlore.dev>
-References: <601763@nixpkgs.nixlore.dev> <601763.patch.432532ef9723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mkdocs-literate-nav: 0.6.2 -> 0.6.3
+Date: Sun, 13 Dec 2026 18:29:22 +0000
+Message-ID: <586213.merged.1797186562@nixpkgs.nixlore.dev>
+In-Reply-To: <586213@nixpkgs.nixlore.dev>
+References: <586213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601763#discussion_r4905524979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586213
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213182114.kxKwjQR2hs_Atf2OEMxfmku1Wtq5o80G9fbuSS8DvzA@z>
 
-> diff --git a/pkgs/by-name/fr/fresh-editor/package.nix b/pkgs/by-name/fr/fresh-editor/package.nix
-> @@ -57,14 +61,28 @@ rustPlatform.buildRustPackage (finalAttrs: {
->    # Tests create a local http server to check update functionality
->    __darwinAllowLocalNetworking = true;
->  
-> -  # Due to issues with incorrect import paths with the actual app, I have disabled the checks below. Need to report upstream.
-> +  preCheck = ''
-> +    export TMPDIR=$(mktemp -d)
-
-Is this mandatory ? IIRC, TMPDIR should exist by default.
+Merged into master as 4e00bd6501e949458ff73473d3b52048c88056cd.
