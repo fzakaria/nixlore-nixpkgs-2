@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gsoap: 2.8.147 -> 2.8.148
+Subject: Re: [PATCH 0/1] python3Packages.torch: add uccSupport
 Date: Sun, 13 Dec 2026 19:05:55 +0000
-Message-ID: <600625.merged.1797188755@nixpkgs.nixlore.dev>
-In-Reply-To: <600625@nixpkgs.nixlore.dev>
-References: <600625@nixpkgs.nixlore.dev>
+Message-ID: <601761.merged.1797188755@nixpkgs.nixlore.dev>
+In-Reply-To: <601761@nixpkgs.nixlore.dev>
+References: <601761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600625
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601761
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8ef85cad0af2acba951efdb003d63b216c3c00fa.
+Merged into master as 5dad5ccf27729f09efbfd66ff6512e11a6142542.
