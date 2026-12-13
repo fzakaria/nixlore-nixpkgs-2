@@ -1,31 +1,23 @@
-From: "IanHollow" <72767437+IanHollow@users.noreply.github.com>
+From: "yangm97" <yangm97@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spotify: set meta.mainDarwinApp on Darwin
-Date: Sat, 12 Dec 2026 22:44:58 +0000
-Message-ID: <601566.patch.0aa847f70693@nixpkgs.nixlore.dev>
-In-Reply-To: <601566@nixpkgs.nixlore.dev>
-References: <601566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/zfs: less footguns
+Date: Sun, 13 Dec 2026 00:04:10 +0000
+Message-ID: <495581.c7662486269@nixpkgs.nixlore.dev>
+In-Reply-To: <495581@nixpkgs.nixlore.dev>
+References: <495581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601566/commits/0aa847f706936a08b65c9e9552b77622cda0184c
-X-GitHub-Login: IanHollow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495581#issuecomment-7662486269
+X-GitHub-Login: yangm97
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Codex (gpt-6.2-sol)
----
- pkgs/by-name/sp/spotify/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+It should be noted that on ZFS native platforms, the root pool is imported by the kernel itself and there is code in place to specifically skip host id and cache/imported status checks for the root pool.
 
-diff --git a/pkgs/by-name/sp/spotify/package.nix b/pkgs/by-name/sp/spotify/package.nix
-index 7f999fe4b3fa..27d803062528 100644
---- a/pkgs/by-name/sp/spotify/package.nix
-+++ b/pkgs/by-name/sp/spotify/package.nix
-@@ -22,6 +22,7 @@ let
-       "aarch64-darwin"
-     ];
-     mainProgram = "spotify";
-+    mainDarwinApp = "Spotify.app";
-   };
- 
- in
+https://github.com/openzfs/zfs/blob/47e36ce1d587e8048b2a0596c4c95e95a932c99d/module/os/freebsd/zfs/spa_os.c#L173
+
+https://github.com/openzfs/zfs/blob/47e36ce1d587e8048b2a0596c4c95e95a932c99d/module/zfs/spa.c#L4630
+
+I understand the intent was to make zfs safer on nixOS, but force importing the root pool is actually the correct behavior. 
+
+Also this change did not come with an export script in the installer image so anyone installing from 26.11 who don't manually export their pool before rebooting will be met with an unbootable system, and if they did not set a root password their systemd-rescue shell would not open, forcing a reboot back into the installer for recovery of the just installed system. Ask me how I know ;)
