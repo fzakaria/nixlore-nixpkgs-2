@@ -1,15 +1,17 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] eaglemode, ejabberd, iio-oscilloscope, pipeline: enable strictDeps and structuredAttrs
-Date: Sun, 13 Dec 2026 22:50:51 +0000
-Message-ID: <601561.merged.1797202251@nixpkgs.nixlore.dev>
-In-Reply-To: <601561@nixpkgs.nixlore.dev>
-References: <601561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.psycopg: don't depend on pproxy
+Date: Sun, 13 Dec 2026 22:51:50 +0000
+Message-ID: <602064.c7682030034@nixpkgs.nixlore.dev>
+In-Reply-To: <602064@nixpkgs.nixlore.dev>
+References: <602064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601561
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602064#issuecomment-7682030034
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f9c0cd4f88e2839a5b560f5221a6d526c0d5f1ab.
+> Why not?
+
+pproxy hasn't seen activity since 2024 and its dependency asyncssh is broken on staging-next
