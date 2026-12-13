@@ -1,31 +1,15 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] claws-mail: pass python packages to buildPythonPath
-Date: Sun, 13 Dec 2026 05:27:22 +0000
-Message-ID: <601697.patch.fae2645a7789@nixpkgs.nixlore.dev>
-In-Reply-To: <601697@nixpkgs.nixlore.dev>
-References: <601697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] matrix-authentication-service: 1.30.0 -> 1.31.0
+Date: Sun, 13 Dec 2026 05:27:26 +0000
+Message-ID: <601653.merged.1797139646@nixpkgs.nixlore.dev>
+In-Reply-To: <601653@nixpkgs.nixlore.dev>
+References: <601653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601697/commits/fae2645a7789cec8bcec0ca8d6ed01555a68638e
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601653
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/claws-mail/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/cl/claws-mail/package.nix b/pkgs/by-name/cl/claws-mail/package.nix
-index f078c748baf5..5f51a0e88df8 100644
---- a/pkgs/by-name/cl/claws-mail/package.nix
-+++ b/pkgs/by-name/cl/claws-mail/package.nix
-@@ -339,7 +339,7 @@ stdenv.mkDerivation (finalAttrs: {
-   enableParallelBuilding = true;
- 
-   preFixup = ''
--    buildPythonPath "$out $pythonPkgs"
-+    buildPythonPath "$out ${toString pythonPkgs}"
-     gappsWrapperArgs+=(--prefix XDG_DATA_DIRS : "${shared-mime-info}/share" --prefix PYTHONPATH : "$program_PYTHONPATH")
-   '';
- 
+Merged into release-26.05 as 1d111355130a0d5854dc0f5a0d48a8dc87dad8a4.
