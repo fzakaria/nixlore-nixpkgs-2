@@ -1,26 +1,39 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] fcitx5-{gtk,lua,rime,table-extra,table-other}: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 08:42:39 +0000
-Message-ID: <601195@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gearboy: pass every makeFlags element to make bundle
+Date: Sun, 13 Dec 2026 05:06:06 +0000
+Message-ID: <601688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601688
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212084239.krfnRUQc0edKYdrf46rBCgg8OxT-hUtHTRG0N8tr0Lk@z>
 
-Moves extra-cmake-modules from nativeBuildInputs to buildInputs in all five packages, because under strictDeps the setup hooks add only host inputs (buildInputs) to CMake's search path and find_package(ECM) needs it there.  In fcitx5-table-extra and fcitx5-table-other it also moves libime and fcitx5 to buildInputs for the same reason and keeps libime in nativeBuildInputs for libime_tabledict.  fcitx5-lua only gains strictDeps because it already sets structuredAttrs.  Built on x86_64-linux and aarch64-linux.  Related: #205690.
+On Darwin, `installPhase` runs `make $makeFlags bundle`.  The package sets `__structuredAttrs = true` since its init (9935cd2442bf, #508995), so `$makeFlags` expands to the first element only and `USE_CLANG=1` is dropped.  The `bundle` recipe in `platforms/macos/Makefile` copies files only, so the output does not change.
 
+This passes `"${makeFlags[@]}"`.
+
+`make` argv on aarch64-darwin, replayed with the evaluated array:
+```
+before: <make> <-Cplatforms/macos> <bundle>
+after:  <make> <-Cplatforms/macos> <USE_CLANG=1> <bundle>
+```
+The derivation changes only on Darwin.
+
+Sandbox build on a GitHub runner, Nixpkgs 478c8314389e without (before) and with (after) this commit, aarch64-darwin:
+```
+before: <make> <-Cplatforms/macos> <bundle>
+after:  <make> <-Cplatforms/macos> <USE_CLANG=1> <bundle>
+```
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
@@ -48,5 +61,5 @@ Moves extra-cmake-modules from nativeBuildInputs to buildInputs in all five pack
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601195
-base-commit: e353c1182a03116ab466431d643f0b197fb34e94
+GitHub: https://github.com/NixOS/nixpkgs/pull/601688
+base-commit: 42119f4a80cf6c17bfbc47da81c7ca3c960ae939
