@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shopify-cli: 5.0.1 -> 5.2.2
-Date: Sun, 13 Dec 2026 13:11:33 +0000
-Message-ID: <594329.c7672889593@nixpkgs.nixlore.dev>
-In-Reply-To: <594329@nixpkgs.nixlore.dev>
-References: <594329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsCross.x86_64-netbsd.buildPackages.gcc: fix build
+Date: Sun, 13 Dec 2026 13:12:27 +0000
+Message-ID: <601843.closed.1797167547@nixpkgs.nixlore.dev>
+In-Reply-To: <601843@nixpkgs.nixlore.dev>
+References: <601843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594329#issuecomment-7672889593
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601843
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yzhou216 thank you for testing :)
+Closed without merging.
