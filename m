@@ -1,52 +1,44 @@
-From: "dmfrpro" <dmfrpro@users.noreply.github.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] debugcc: init at 0.1.0-unstable-2026-07-23
-Date: Sun, 13 Dec 2026 16:27:49 +0000
-Message-ID: <601918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] melos: 8.10.1 -> 8.10.2
+Date: Sun, 13 Dec 2026 16:28:30 +0000
+Message-ID: <601915.c7675951756@nixpkgs.nixlore.dev>
+In-Reply-To: <601915@nixpkgs.nixlore.dev>
+References: <601915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601918
-X-GitHub-Login: dmfrpro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601915#issuecomment-7675951756
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213162749.WApeA6eLQ_r0m5sNYlkfYpXRILKqEzR9GtFICb0nbRw@z>
 
-Debugcc is a small Qualcomm engineering/debugging utility for the hardware clocks, this package is useful for the upcoming  X2 Elite (and X1 Elite as well) linux support
+## :white_check_mark: `nixpkgs-review` result
 
-## Things done
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
+Command: `nixpkgs-review pr 601915`
+Commit: [`96fe684411aab49e2d6dbaa53e0f161abcac963c`](https://github.com/NixOS/nixpkgs/commit/96fe684411aab49e2d6dbaa53e0f161abcac963c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/96fe684411aab49e2d6dbaa53e0f161abcac963c..pull/601915/head))
+Merge: [`4be715a4a729fa90cad7b924e1793bd63e3ed4c0`](https://github.com/NixOS/nixpkgs/commit/4be715a4a729fa90cad7b924e1793bd63e3ed4c0)
 
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Logs: https://github.com/hatch01/nixpkgs-review-gha/actions/runs/49133488142/attempts/1
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601918
-base-commit: 4407e2a2e8805ccbadb3b7210f96211e7644140d
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- melos
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- melos
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- melos
