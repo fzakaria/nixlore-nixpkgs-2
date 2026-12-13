@@ -1,38 +1,28 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] neovim-unwrapped: add bashNonInteractive for the less.sh shebang
-Date: Sun, 13 Dec 2026 20:29:26 +0000
-Message-ID: <602004.patch.a38cdf4a48e0@nixpkgs.nixlore.dev>
-In-Reply-To: <602004@nixpkgs.nixlore.dev>
-References: <602004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] guile_3_0, chicken, erlang, neovim-unwrapped and 3 more: fix shebangs and enable strictDeps
+Date: Sun, 13 Dec 2026 21:03:38 +0000
+Message-ID: <602004.rc4906216866@nixpkgs.nixlore.dev>
+In-Reply-To: <602004.patch.a23884e97177@nixpkgs.nixlore.dev>
+References: <602004@nixpkgs.nixlore.dev> <602004.patch.a23884e97177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602004/commits/a38cdf4a48e046570cebe3033d88f25bab4b955a
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602004#discussion_r4906216866
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261213210338.wbWCQDm3lR85CNQY59DOa2StlSociJpo2fZIWQstHzc@z>
 
----
- pkgs/by-name/ne/neovim-unwrapped/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/development/interpreters/guile/3.0.nix b/pkgs/development/interpreters/guile/3.0.nix
+> @@ -127,6 +129,9 @@ stdenv.mkDerivation (finalAttrs: {
+>  
+>    postInstall = ''
+>      wrapProgram $out/bin/guile-snarf --prefix PATH : "${gawk}/bin"
+> +
+> +    # guile-config and guile-snarf run on the build platform
 
-diff --git a/pkgs/by-name/ne/neovim-unwrapped/package.nix b/pkgs/by-name/ne/neovim-unwrapped/package.nix
-index 7129b9c375e2..649cd56449b6 100644
---- a/pkgs/by-name/ne/neovim-unwrapped/package.nix
-+++ b/pkgs/by-name/ne/neovim-unwrapped/package.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   stdenv,
-+  bashNonInteractive,
-   fetchFromGitHub,
-   cmake,
-   gettext,
-@@ -152,6 +153,7 @@ stdenv.mkDerivation (
-         );
- 
-     buildInputs = [
-+      bashNonInteractive # Shebang of share/nvim/runtime/scripts/less.sh
-       libuv
-       # This is actually a c library, hence it's not included in neovimLuaEnv,
-       # see:
+```suggestion
+  ''
+  # guile-config and guile-snarf run on the build platform
+  + ''
+```
