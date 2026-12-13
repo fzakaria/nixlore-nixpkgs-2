@@ -1,51 +1,41 @@
-From: "jon-garmilla-dev" <jon-garmilla-dev@users.noreply.github.com>
+From: "jon" <jon.garmilla.dev@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xf86-input-void: 1.4.2 -> 1.4.3
-Date: Sun, 13 Dec 2026 10:21:16 +0000
-Message-ID: <601780@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xf86-input-void: 1.4.2 -> 1.4.3
+Date: Sun, 13 Dec 2026 10:21:17 +0000
+Message-ID: <601780.patch.062636e44933@nixpkgs.nixlore.dev>
+In-Reply-To: <601780@nixpkgs.nixlore.dev>
+References: <601780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601780/commits/062636e44933dc3d2487f552ab77f03d2d52edb7
 X-GitHub-Login: jon-garmilla-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://gitlab.freedesktop.org/xorg/driver/xf86-input-void/-/compare/xf86-input-void-1.4.2...xf86-input-void-1.4.3
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601780
-base-commit: d67c86a84b59454a22ec95a729488ea002fddaa0
+ pkgs/by-name/xf/xf86-input-void/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/xf/xf86-input-void/package.nix b/pkgs/by-name/xf/xf86-input-void/package.nix
+index 17a855f094a6..b50d27daa30d 100644
+--- a/pkgs/by-name/xf/xf86-input-void/package.nix
++++ b/pkgs/by-name/xf/xf86-input-void/package.nix
+@@ -11,7 +11,7 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "xf86-input-void";
+-  version = "1.4.2";
++  version = "1.4.3";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.freedesktop.org";
+@@ -19,7 +19,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "driver";
+     repo = "xf86-input-void";
+     tag = "xf86-input-void-${finalAttrs.version}";
+-    hash = "sha256-R2c+FUBJQ9GfMcZ9NKSgT0lfOkqiCKrA+lFVu8l6e10=";
++    hash = "sha256-B80GyJ3TYiN32RIWvf0gHmgihhU26Ulb9RJPMzdaMuA=";
+   };
+ 
+   strictDeps = true;
