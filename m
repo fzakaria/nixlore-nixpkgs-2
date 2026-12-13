@@ -1,26 +1,26 @@
-From: "andre4ik3" <andre4ik3@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fex: 2612 -> 2612.1
-Date: Sun, 13 Dec 2026 15:55:50 +0000
-Message-ID: <601748.rc4904913479@nixpkgs.nixlore.dev>
-In-Reply-To: <601748.rc4903487026@nixpkgs.nixlore.dev>
-References: <601748@nixpkgs.nixlore.dev> <601748.rc4903487026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/lua: describe what lua and luaPackages refer to
+Date: Sun, 13 Dec 2026 15:56:22 +0000
+Message-ID: <601906.r6320757929@nixpkgs.nixlore.dev>
+In-Reply-To: <601906@nixpkgs.nixlore.dev>
+References: <601906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601748#discussion_r4904913479
-X-GitHub-Login: andre4ik3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601906#pullrequestreview-6320757929
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fe/fex/package.nix b/pkgs/by-name/fe/fex/package.nix
-> @@ -99,13 +99,15 @@ let
->  in
->  llvmPackages.stdenv.mkDerivation (finalAttrs: {
->    pname = "fex";
-> -  version = "2612";
-> +  version = "2612.1";
->  
-> +  # The update bot builds on x86_64-linux, where this package is unavailable
-> +  # nixpkgs-update: no auto update
+Thanks for contributing to the documentation.
 
-I see, very cool!
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
