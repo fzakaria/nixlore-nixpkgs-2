@@ -1,51 +1,63 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "faukah" <fau@faukah.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.safelz4: 0.2.1 -> 0.3.0
-Date: Sun, 13 Dec 2026 11:09:06 +0000
-Message-ID: <601803@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] replace-secret: modernize
+Date: Sun, 13 Dec 2026 11:09:07 +0000
+Message-ID: <601802.patch.1040b96fec78@nixpkgs.nixlore.dev>
+In-Reply-To: <601802@nixpkgs.nixlore.dev>
+References: <601802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601803
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601802/commits/1040b96fec78843d962dc8adb2ea86471fea7946
+X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#601799 + meta update
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: faukah <fau@faukah.com>
+Change-Id: I8b3025f5dcf9357935f8738eb41286da6a6a6964
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601803
-base-commit: 849f33f58f4c2992aca2ac556b14aa0072ae8f58
+ pkgs/by-name/re/replace-secret/package.nix | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/re/replace-secret/package.nix b/pkgs/by-name/re/replace-secret/package.nix
+index ce2e608dd02f..7b042d5585fe 100644
+--- a/pkgs/by-name/re/replace-secret/package.nix
++++ b/pkgs/by-name/re/replace-secret/package.nix
+@@ -6,18 +6,27 @@
+ 
+ stdenv.mkDerivation {
+   name = "replace-secret";
+-  buildInputs = [ python3 ];
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
+   dontUnpack = true;
++
++  buildInputs = [ python3 ];
++
+   installPhase = ''
+     runHook preInstall
++
+     install -D ${./replace-secret.py} $out/bin/replace-secret
+-    patchShebangs $out
++
+     runHook postInstall
+   '';
+ 
+   doInstallCheck = true;
+ 
+   installCheckPhase = ''
++    runHook preInstallCheck
++
+     install -m 0600 ${./test/input_file} long_test
+     $out/bin/replace-secret "replace this" ${./test/passwd} long_test
+     $out/bin/replace-secret "and this" ${./test/rsa} long_test
+@@ -27,6 +36,8 @@ stdenv.mkDerivation {
+     $out/bin/replace-secret "replace this" <(echo "a") short_test
+     $out/bin/replace-secret "and this" <(echo "b") short_test
+     diff ${./test/expected_short_output} short_test
++
++    runHook postInstallCheck
+   '';
+   meta = {
+     platforms = lib.platforms.all;
