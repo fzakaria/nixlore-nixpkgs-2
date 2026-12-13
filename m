@@ -1,84 +1,19 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {k3s,rke2}: drop bridge-utils
-Date: Sun, 13 Dec 2026 20:24:00 +0000
-Message-ID: <601159.r6321998686@nixpkgs.nixlore.dev>
-In-Reply-To: <601159@nixpkgs.nixlore.dev>
-References: <601159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rehex: 0.64.0 -> 0.65.0
+Date: Sun, 13 Dec 2026 20:24:42 +0000
+Message-ID: <599730.r6322001691@nixpkgs.nixlore.dev>
+In-Reply-To: <599730@nixpkgs.nixlore.dev>
+References: <599730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601159#pullrequestreview-6321998686
-X-GitHub-Login: rorosen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599730#pullrequestreview-6322001691
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Thank you
+The darwin issue looks mostly harmless, upstream adds a warning when not using a Darwin bundle (which is never the case for us): https://github.com/solemnwarning/rehex/blob/1c2f0a9d821e00cef712b18bc88efc8b01b2b276/src/AppTestable.cpp#L68-L81
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 601159 --additional-package nixosTests.k3s.all --additional-package nixosTests.rke2.all`
-Commit: `205c4c24631462cf0f62cc38cca43cb0029ecee5`
-
----
-### `x86_64-linux`
-
-  ✅ 42 tests built:
-
-- nixosTests.k3s.all.auto-deploy-k3s_1_37
-- nixosTests.k3s.all.auto-deploy-k3s_1_35
-- nixosTests.k3s.all.auto-deploy-k3s_1_36
-- nixosTests.k3s.all.etcd-k3s_1_35
-- nixosTests.k3s.all.configuration-k3s_1_35
-- nixosTests.k3s.all.configuration-k3s_1_37
-- nixosTests.k3s.all.configuration-k3s_1_36
-- nixosTests.k3s.all.etcd-k3s_1_36
-- nixosTests.k3s.all.etcd-k3s_1_37
-- nixosTests.k3s.all.image-upgrade-k3s_1_35
-- nixosTests.k3s.all.image-upgrade-k3s_1_36
-- nixosTests.k3s.all.image-upgrade-k3s_1_37
-- nixosTests.k3s.all.single-node-k3s_1_35
-- nixosTests.k3s.all.single-node-k3s_1_36
-- nixosTests.k3s.all.single-node-k3s_1_37
-- nixosTests.rke2.all.auto-deploy-rke2_1_34
-- nixosTests.k3s.all.multi-node-k3s_1_35
-- nixosTests.k3s.all.multi-node-k3s_1_36
-- nixosTests.rke2.all.auto-deploy-rke2_1_35
-- nixosTests.rke2.all.auto-deploy-rke2_1_36
-- nixosTests.rke2.all.auto-deploy-rke2_1_37
-- nixosTests.k3s.all.multi-node-k3s_1_37
-- nixosTests.rke2.all.configuration-rke2_1_34
-- nixosTests.rke2.all.configuration-rke2_1_35
-- nixosTests.rke2.all.configuration-rke2_1_36
-- nixosTests.rke2.all.configuration-rke2_1_37
-- nixosTests.rke2.all.etcd-rke2_1_36
-- nixosTests.rke2.all.etcd-rke2_1_34
-- nixosTests.rke2.all.etcd-rke2_1_35
-- nixosTests.rke2.all.etcd-rke2_1_37
-- nixosTests.rke2.all.image-upgrade-rke2_1_35
-- nixosTests.rke2.all.image-upgrade-rke2_1_37
-- nixosTests.rke2.all.multi-node-rke2_1_34
-- nixosTests.rke2.all.multi-node-rke2_1_37
-- nixosTests.rke2.all.image-upgrade-rke2_1_34
-- nixosTests.rke2.all.image-upgrade-rke2_1_36
-- nixosTests.rke2.all.multi-node-rke2_1_35
-- nixosTests.rke2.all.multi-node-rke2_1_36
-- nixosTests.rke2.all.single-node-rke2_1_34
-- nixosTests.rke2.all.single-node-rke2_1_37
-- nixosTests.rke2.all.single-node-rke2_1_35
-- nixosTests.rke2.all.single-node-rke2_1_36
-
-  ✅ 7 packages built:
-
-- k3s (k3s_1_36)
-- k3s_1_35
-- k3s_1_37
-- rke2 (rke2_1_36, rke2_stable)
-- rke2_1_34
-- rke2_1_35
-- rke2_1_37 (rke2_latest)
-
-Reviewed-by: rorosen <rorosen@users.noreply.github.com>
+Reviewed-by: wegank <wegank@users.noreply.github.com>
