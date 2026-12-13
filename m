@@ -1,38 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] auto-editor: 31.11.0 -> 31.12.0
-Date: Sun, 13 Dec 2026 22:42:14 +0000
-Message-ID: <602100.patch.418971118be8@nixpkgs.nixlore.dev>
-In-Reply-To: <602100@nixpkgs.nixlore.dev>
-References: <602100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docuseal: export RAILS_ENV and NODE_ENV to the web assets build
+Date: Sun, 13 Dec 2026 22:42:28 +0000
+Message-ID: <602083.c7681885818@nixpkgs.nixlore.dev>
+In-Reply-To: <602083@nixpkgs.nixlore.dev>
+References: <602083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602100/commits/418971118be85e94ddef487e33d6897c59e089a0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602083#issuecomment-7681885818
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/au/auto-editor/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/au/auto-editor/package.nix b/pkgs/by-name/au/auto-editor/package.nix
-index 74be7ca1fadf..0d167954fe0f 100644
---- a/pkgs/by-name/au/auto-editor/package.nix
-+++ b/pkgs/by-name/au/auto-editor/package.nix
-@@ -20,13 +20,13 @@
- 
- buildNimPackage rec {
-   pname = "auto-editor";
--  version = "31.11.0";
-+  version = "31.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "WyattBlue";
-     repo = "auto-editor";
-     tag = version;
--    hash = "sha256-HNJ7yvM9RjOFwDgmGgzxPXq76KeQXNMUnjvYytF8uhA=";
-+    hash = "sha256-Su1b6Jb1AWQtE3Rb6neeUdL2Eq7K6kyqxINtqZIp7Rg=";
-   };
- 
-   lockFile = ./lock.json;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 602083 --tests`
+Commit: `83d4525a6221505e86912f79941421fc999af34d`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 tests built:
+
+- docuseal.tests.docuseal-sqlite
+- docuseal.tests.docuseal-psql
+
+  ✅ 1 package built:
+
+- docuseal
