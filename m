@@ -1,28 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "ProxyVT" <ProxyVT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthingtray: fix build with Qt 6.12.1
-Date: Sun, 13 Dec 2026 15:08:13 +0000
-Message-ID: <601875.c7674702506@nixpkgs.nixlore.dev>
-In-Reply-To: <601875@nixpkgs.nixlore.dev>
-References: <601875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] aria2-next: init at 3.1.0
+Date: Sun, 13 Dec 2026 15:09:44 +0000
+Message-ID: <548401.c7674725594@nixpkgs.nixlore.dev>
+In-Reply-To: <548401@nixpkgs.nixlore.dev>
+References: <548401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601875#issuecomment-7674702506
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548401#issuecomment-7674725594
+X-GitHub-Login: ProxyVT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> You can try packaging rayburst with this.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 601875`
-Commit: `2b3a583b84c71d9b377a050d7967c2055ffa223e`
-
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- syncthingtray-minimal
-- syncthingtray
+Will do, once this PR gets merged.
