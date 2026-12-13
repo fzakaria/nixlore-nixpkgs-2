@@ -1,66 +1,52 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "dmfrpro" <dmfrpro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] libqmi: enable structuredAttrs, modernize
-Date: Sat, 12 Dec 2026 15:20:52 +0000
-Message-ID: <601400.patch.490ec3a43240@nixpkgs.nixlore.dev>
-In-Reply-To: <601400@nixpkgs.nixlore.dev>
-References: <601400@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] debugcc: init at 0.1.0-unstable-2026-07-23
+Date: Sun, 13 Dec 2026 16:27:49 +0000
+Message-ID: <601918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/490ec3a43240666c62e83fc37670fb4035183649
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601918
+X-GitHub-Login: dmfrpro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261213162749.9N_8iJSCbZWrA5nb88bJx4XXjiKi0ZESSLxnwBoEM6Q@z>
+
+Debugcc is a small Qualcomm engineering/debugging utility for the hardware clocks, this package is useful for the upcoming  X2 Elite (and X1 Elite as well) linux support
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/li/libqmi/package.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/li/libqmi/package.nix b/pkgs/by-name/li/libqmi/package.nix
-index 41196e51aaf6..4db95bc89d4f 100644
---- a/pkgs/by-name/li/libqmi/package.nix
-+++ b/pkgs/by-name/li/libqmi/package.nix
-@@ -23,6 +23,7 @@
-     lib.meta.availableOn stdenv.hostPlatform gobject-introspection
-     && stdenv.hostPlatform.emulatorAvailable buildPackages,
-   withMan ? stdenv.buildPlatform.canExecute stdenv.hostPlatform,
-+  testers,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -39,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
-     domain = "gitlab.freedesktop.org";
-     owner = "mobile-broadband";
-     repo = "libqmi";
--    rev = finalAttrs.version;
-+    tag = finalAttrs.version;
-     hash = "sha256-bJbNfnKVJuhy/6EJgu5b7t6vxNTex/5heTzMzTzVREw=";
-   };
- 
-@@ -85,7 +86,7 @@ stdenv.mkDerivation (finalAttrs: {
-   strictDeps = true;
- 
-   mesonFlags = [
--    "-Dudevdir=${placeholder "out"}/lib/udev"
-+    (lib.mesonOption "udevdir" "${placeholder "out"}/lib/udev")
-     (lib.mesonBool "gtk_doc" withIntrospection)
-     (lib.mesonBool "introspection" withIntrospection)
-     (lib.mesonBool "man" withMan)
-@@ -100,6 +101,10 @@ stdenv.mkDerivation (finalAttrs: {
-       build-aux/qmi-codegen/qmi-codegen
-   '';
- 
-+  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-+
-+  __structuredAttrs = true;
-+
-   meta = {
-     homepage = "https://www.freedesktop.org/wiki/Software/libqmi/";
-     description = "Modem protocol helper library";
-@@ -112,5 +117,6 @@ stdenv.mkDerivation (finalAttrs: {
-       gpl2Plus
-     ];
-     changelog = "https://gitlab.freedesktop.org/mobile-broadband/libqmi/-/blob/${finalAttrs.version}/NEWS";
-+    pkgConfigModules = [ "qmi-glib" ];
-   };
- })
+GitHub: https://github.com/NixOS/nixpkgs/pull/601918
+base-commit: 4407e2a2e8805ccbadb3b7210f96211e7644140d
