@@ -1,19 +1,47 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.swh-core: 5.1.0 -> 5.1.2
-Date: Sun, 13 Dec 2026 08:48:01 +0000
-Message-ID: <601303.r6318883749@nixpkgs.nixlore.dev>
-In-Reply-To: <601303@nixpkgs.nixlore.dev>
-References: <601303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins.{coop-nvim,coerce-nvim,treesitter-select-nvim}: init
+Date: Sun, 13 Dec 2026 08:48:20 +0000
+Message-ID: <598578.c7669223691@nixpkgs.nixlore.dev>
+In-Reply-To: <598578@nixpkgs.nixlore.dev>
+References: <598578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601303#pullrequestreview-6318883749
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598578#issuecomment-7669223691
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Command: `nixpkgs-review pr 598578 --package vimPlugins.coop-nvim --package vimPlugins.treesitter-select-nvim --package vimPlugins.coerce-nvim`
+Commit: `81f30b63d137efc2d32a9a4b8d4cda381c35c887`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- vimPlugins.coop-nvim
+- vimPlugins.coerce-nvim
+- vimPlugins.treesitter-select-nvim
+
+---
+### `aarch64-linux`
+
+  ✅ 3 packages built:
+
+- vimPlugins.coop-nvim
+- vimPlugins.coerce-nvim
+- vimPlugins.treesitter-select-nvim
+
+---
+### `aarch64-darwin`
+
+  ✅ 3 packages built:
+
+- vimPlugins.coop-nvim
+- vimPlugins.coerce-nvim
+- vimPlugins.treesitter-select-nvim
