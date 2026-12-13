@@ -1,52 +1,59 @@
-From: "lepinx" <lepinx@users.noreply.github.com>
+From: =?utf-8?q?Luciano_Pi=C3=B1ol?= <97205367+lepinx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux: disable ACPI_TINY_POWER_BUTTON
-Date: Sun, 13 Dec 2026 23:21:30 +0000
-Message-ID: <602114@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux: disable ACPI_TINY_POWER_BUTTON
+Date: Sun, 13 Dec 2026 23:21:31 +0000
+Message-ID: <602114.patch.2a291605c02c@nixpkgs.nixlore.dev>
+In-Reply-To: <602114@nixpkgs.nixlore.dev>
+References: <602114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602114/commits/2a291605c02c8110aea3b660333c2c937f68a660
 X-GitHub-Login: lepinx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213232130.CsKAj_Yuat717Zb-wn9twj5yz0U4tG1WkJ_0bEKz6f0@z>
 
-The tiny power button driver is an alternative to `ACPI_BUTTON` — `drivers/acpi/Kconfig` declares `depends on !ACPI_BUTTON` — but Kconfig's three-valued logic still allows both to be built as modules, and the generated config for NixOS kernels does exactly that:
+The tiny power button driver is an alternative to ACPI_BUTTON
+(drivers/acpi/Kconfig: "depends on !ACPI_BUTTON"). Kconfig's three-valued
+logic still allows both to be built as modules, and that is what the generated
+config ships:
 
-```
-CONFIG_ACPI_BUTTON=m
-CONFIG_ACPI_TINY_POWER_BUTTON=m
-```
+    CONFIG_ACPI_BUTTON=m
+    CONFIG_ACPI_TINY_POWER_BUTTON=m
 
-Both modules then match the same ACPI fixed-event power button on the platform bus, and the winner is decided by module load order. When the tiny driver wins, it reports the firmware's power-button event to PID 1 with `SIGRTMIN+4`, which includes events seen on s2idle resume, so the machine powers off mid-resume (#577729).
+Both modules then match the same ACPI fixed-event power button on the platform
+bus and the winner is decided by module load order. When the tiny driver wins,
+it reports the firmware's power-button event to PID 1 with SIGRTMIN+4, which
+includes events seen on s2idle resume, so the machine powers off mid-resume
+(NixOS/nixpkgs#577729).
 
-NixOS handles the power key through `ACPI_BUTTON` and logind, so the tiny variant is dead weight here. Opting out makes the module set deterministic and lets affected users drop local workarounds.
+NixOS handles the power key through ACPI_BUTTON and logind, so the tiny variant
+is dead weight here; opting out makes the module set deterministic and lets
+affected users drop their local workarounds.
 
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-
-This is a kernel config change, so verification is the generated `.config` rather than a binary:
-
-```
-before: CONFIG_ACPI_BUTTON=m  CONFIG_ACPI_TINY_POWER_BUTTON=m
-after:  CONFIG_ACPI_BUTTON=m  # CONFIG_ACPI_TINY_POWER_BUTTON is not set
-```
-
-A full kernel rebuild is needed to confirm it, which CI does; I did not build the patched kernel locally.
-
-AI assistance is disclosed through the `Assisted-by` trailer in the commit. A human reviewed the change before submission; the reviewer is @lepinx.
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-
+Assisted-by: gentle-pi (deepseek-v4-flash)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602114
-base-commit: b016ba7008a8b440f1bb0c0bc074adb1405b571a
+ pkgs/os-specific/linux/kernel/common-config.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index 133d4a7c4b50..b8f6de9ac127 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -135,6 +135,17 @@ let
+       # APEI Generic Hardware Error Source
+       ACPI_APEI_GHES = (option yes);
+ 
++      # The tiny power button driver is an alternative to ACPI_BUTTON
++      # (drivers/acpi/Kconfig: "depends on !ACPI_BUTTON"), but Kconfig's
++      # three-valued logic still lets both be built as modules, and the
++      # generated config for NixOS kernels does exactly that. Both then match
++      # the same ACPI fixed-event power button, the winner is decided by module
++      # load order, and when the tiny driver wins it reports the firmware's
++      # power-button event to PID 1 as a real press: on s2idle resume that
++      # powers the machine off mid-resume (NixOS/nixpkgs#577729). NixOS handles
++      # the power key through ACPI_BUTTON and logind.
++      ACPI_TINY_POWER_BUTTON = no;
++
+       # Without this, on some hardware the kernel fails at some
+       # point after the EFI stub has executed but before a console
+       # is set up. Regardless, it's good to have the extra debug
