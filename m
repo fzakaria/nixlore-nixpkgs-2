@@ -1,33 +1,49 @@
-From: "faukah" <fau@faukah.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] graphest: run checkPhase
-Date: Sun, 13 Dec 2026 12:04:41 +0000
-Message-ID: <601816.patch.f106898ea015@nixpkgs.nixlore.dev>
-In-Reply-To: <601816@nixpkgs.nixlore.dev>
-References: <601816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pysigma: 2.4.0 -> 2.4.0, sigma-cli: 4.1.2 -> 4.1.2
+Date: Sun, 13 Dec 2026 12:05:41 +0000
+Message-ID: <601329.c7671869927@nixpkgs.nixlore.dev>
+In-Reply-To: <601329@nixpkgs.nixlore.dev>
+References: <601329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601816/commits/f106898ea0157173ae3d0d15cb6da876ec4ff802
-X-GitHub-Login: faukah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601329#issuecomment-7671869927
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: faukah <fau@faukah.com>
-Change-Id: I0a69de8d8dee96a0a36ea886afcba1cb6a6a6964
----
- pkgs/by-name/gr/graphest/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gr/graphest/package.nix b/pkgs/by-name/gr/graphest/package.nix
-index 8544769d0086..6d8d79b0a402 100644
---- a/pkgs/by-name/gr/graphest/package.nix
-+++ b/pkgs/by-name/gr/graphest/package.nix
-@@ -78,6 +78,8 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
-   yarnBuildScript = "build:app";
- 
-+  doCheck = true;
-+
-   checkPhase = ''
-     runHook preCheck
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 601329`
+Commit: `07391586a0a95452fded7c6b15a7472d163ad38a`
+
+---
+### `x86_64-linux`
+
+  ✅ 23 packages built:
+
+- python313Packages.pysigma
+- python313Packages.pysigma-backend-elasticsearch
+- python313Packages.pysigma-backend-opensearch
+- python314Packages.pysigma
+- python314Packages.pysigma-backend-elasticsearch
+- python314Packages.pysigma-backend-opensearch
+- python314Packages.pysigma-backend-loki
+- python313Packages.pysigma-backend-insightidr
+- python314Packages.pysigma-backend-insightidr
+- python313Packages.pysigma-pipeline-windows
+- python314Packages.pysigma-pipeline-windows
+- python313Packages.pysigma-pipeline-sysmon
+- python313Packages.pysigma-backend-splunk
+- python313Packages.pysigma-backend-qradar
+- python314Packages.pysigma-pipeline-sysmon
+- python314Packages.pysigma-backend-splunk
+- python313Packages.pysigma-backend-sqlite
+- python314Packages.pysigma-backend-sqlite
+- python313Packages.pysigma-backend-crowdstrike
+- python314Packages.pysigma-backend-crowdstrike
+- python313Packages.pysigma-backend-loki
+- python314Packages.pysigma-backend-qradar
+- sigma-cli
