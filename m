@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "moeleak" <moeleak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microPlugins: init 41 packages
-Date: Tue, 10 Nov 2026 10:10:24 +0000
-Message-ID: <192680.c6764634567@nixpkgs.nixlore.dev>
-In-Reply-To: <192680@nixpkgs.nixlore.dev>
-References: <192680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio{,-plugins}: move to by-name
+Date: Sun, 13 Dec 2026 08:01:38 +0000
+Message-ID: <601677.c7668615813@nixpkgs.nixlore.dev>
+In-Reply-To: <601677@nixpkgs.nixlore.dev>
+References: <601677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192680#issuecomment-6764634567
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601677#issuecomment-7668615813
+X-GitHub-Login: moeleak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> @iedame honestly an OBS team might be a better idea. I just don't know the general processes to do all that 😅
 
-https://discourse.nixos.org/t/any-micro-editors-extension-in-nix/64994/7
+Yes, it may be a better idea to establish an OBS team. I would like to join it
