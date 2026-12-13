@@ -1,55 +1,24 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome-weather: migrate to typescript 7
-Date: Sun, 06 Sep 2026 14:04:14 +0000
-Message-ID: <560560.patch.82f59abd521a@nixpkgs.nixlore.dev>
-In-Reply-To: <560560@nixpkgs.nixlore.dev>
-References: <560560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] frigate: add hailo8l support
+Date: Sun, 13 Dec 2026 23:28:22 +0000
+Message-ID: <591153.rc4906845247@nixpkgs.nixlore.dev>
+In-Reply-To: <591153.rc4906686180@nixpkgs.nixlore.dev>
+References: <591153@nixpkgs.nixlore.dev> <591153.rc4906686180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560560/commits/82f59abd521a90d76c8d5ec5d8ef6a55f87441dd
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591153#discussion_r4906845247
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gn/gnome-weather/package.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/video/frigate.nix b/nixos/modules/services/video/frigate.nix
+> @@ -736,6 +737,9 @@ in
+>        pcie.enable = mkDefault withCoralPCI;
+>      };
+>  
+> +    boot.extraModulePackages = lib.optionals withHailo8l [ config.boot.kernelPackages.hailo8 ];
+> +    hardware.firmware = lib.optionals withHailo8l [ pkgs.hailo8-firmware ];
+> +
 
-diff --git a/pkgs/by-name/gn/gnome-weather/package.nix b/pkgs/by-name/gn/gnome-weather/package.nix
-index 8c53958f3e36..840750f6c5ce 100644
---- a/pkgs/by-name/gn/gnome-weather/package.nix
-+++ b/pkgs/by-name/gn/gnome-weather/package.nix
-@@ -17,7 +17,7 @@
-   geoclue2,
-   python3,
-   gsettings-desktop-schemas,
--  typescript_5,
-+  typescript_7,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -29,6 +29,14 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-V951eGBfkfmrQAVRznc423UFvIj0KjPHDOenAWf9tRM=";
-   };
- 
-+  patches = [
-+    (fetchurl {
-+      name = "hotfix-typescript6.patch";
-+      url = "https://github.com/rxrbln/t2sde/raw/a647cfe05c5affe5067539a50e905b47e886abc9/package/gnome/gnome-weather/hotfix-typescript6.patch";
-+      hash = "sha256-WKiSTWpPrgq2HwjODYXVMiZmi/e/wHYdKszH59O6XXs=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     desktop-file-utils
-     pkg-config
-@@ -38,7 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
-     python3
-     gobject-introspection
-     gjs
--    typescript_5
-+    typescript_7
-   ];
- 
-   buildInputs = [
+ I do insist on the `hailo8l` group assignment in the udev rule.
