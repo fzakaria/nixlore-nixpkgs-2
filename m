@@ -1,19 +1,30 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] google-drive-ocamlfuse, syscall_limiter, treesheets, yeshup: enable strictDeps and structuredAttrs
-Date: Sun, 13 Dec 2026 23:50:58 +0000
-Message-ID: <601585.c7682921904@nixpkgs.nixlore.dev>
-In-Reply-To: <601585@nixpkgs.nixlore.dev>
-References: <601585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vuetorrent: 2.37.0 -> 2.38.0
+Date: Sun, 13 Dec 2026 23:51:01 +0000
+Message-ID: <601791.c7682922430@nixpkgs.nixlore.dev>
+In-Reply-To: <601791@nixpkgs.nixlore.dev>
+References: <601791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601585#issuecomment-7682921904
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601791#issuecomment-7682922430
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yzhou216, choosing this one PR arbitrarily to contact you:
+@yaaaarn wants to merge this PR.
 
-Over the last day or two, you've submitted over a hundred PRs here like this one. From rate alone, they're clearly assisted by some sort of automation. You've checked the ‘follows the automation/AI policy’ box, but we don't believe that you're actually reading and following that policy.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: yaaaarn is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: yaaaarn is a maintainer of all touched packages on the master branch.
 
-We've blocked you for seven days and closed all open PRs. When you come back, please don't do this again. Follow the policy, mark your LLM-assisted commits per the policy, and don't spam the repo with PRs at a rate at which a human could not possibly be taking responsibility for the work. (Also, PRs that aggregate changes to several unrelated packages like this one aren't good form either.)
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
