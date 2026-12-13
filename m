@@ -1,49 +1,36 @@
-From: "atraphaxiae" <atraphaxiae@users.noreply.github.com>
+From: "Nile Jocson" <atraphaxiae@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sacd-extract: init at 0.3.9.3
-Date: Sun, 13 Dec 2026 10:53:15 +0000
-Message-ID: <601796@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add atraphaxiae
+Date: Sun, 13 Dec 2026 10:53:16 +0000
+Message-ID: <601796.patch.54989ee720ac@nixpkgs.nixlore.dev>
+In-Reply-To: <601796@nixpkgs.nixlore.dev>
+References: <601796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601796/commits/54989ee720ac3dd78fcd89ba06e1f4627b0c99ba
 X-GitHub-Login: atraphaxiae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601796
-base-commit: 0bc6bf5dd9e26313d9ad26801fe4fc8ef8231f16
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 3c40525263db..d066378e2cef 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2936,6 +2936,13 @@
+     matrix = "@atomicptr:matrix.org";
+     keys = [ { fingerprint = "C461 E985 FBF3 4215 A43B  25D0 7930 ECC1 7FA0 A9FC"; } ];
+   };
++  atraphaxiae = {
++    name = "Nile Jocson";
++    email = "atraphaxiae@gmail.com";
++    github = "atraphaxiae";
++    githubId = 310799981;
++    keys = [ { fingerprint = "EF99 A55D FD82 B97A 0664  B66D 07CE 2301 AB14 BC88"; } ];
++  };
+   atry = {
+     name = "Bo Yang";
+     email = "yang-bo@yang-bo.com";
