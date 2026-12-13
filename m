@@ -1,31 +1,17 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "sorki" <sorki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.dedalus: init at 3.0.5
-Date: Sun, 13 Dec 2026 21:55:02 +0000
-Message-ID: <600199.rc4906443621@nixpkgs.nixlore.dev>
-In-Reply-To: <600199.patch.c27e2aaa4449@nixpkgs.nixlore.dev>
-References: <600199@nixpkgs.nixlore.dev> <600199.patch.c27e2aaa4449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blackmagic: 2.0.0 -> 2.1.0
+Date: Sun, 13 Dec 2026 21:57:36 +0000
+Message-ID: <598105.r6322445836@nixpkgs.nixlore.dev>
+In-Reply-To: <598105@nixpkgs.nixlore.dev>
+References: <598105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600199#discussion_r4906443621
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598105#pullrequestreview-6322445836
+X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dedalus/default.nix b/pkgs/development/python-modules/dedalus/default.nix
-> @@ -0,0 +1,117 @@
-> [...]
-> +
-> +  pythonImportsCheck = [ "dedalus" ];
-> +
-> +  meta = {
-> +    description = "A flexible framework for solving PDEs with modern spectral methods";
-> +    longDescription = "Dedalus is a flexible framework for solving partial differential equations using modern spectral methods. The code is open-source and developed by a team of researchers studying astrophysical, geophysical, and biological fluid dynamics.";
-> +    homepage = "https://dedalus-project.github.io/";
-> +    changelog = "https://github.com/DedalusProject/dedalus/releases/tag/v${finalAttrs.version}";
+Approved.
 
-```suggestion
-    changelog = "https://github.com/DedalusProject/dedalus/releases/tag/v${finalAttrs.src.tag}";
-```
-
-`src.tag` is usually preferred here because the URL expects a tag after `/tag/`.
+Reviewed-by: sorki <sorki@users.noreply.github.com>
