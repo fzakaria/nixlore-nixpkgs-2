@@ -1,12 +1,12 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.openai: allow local networking on darwin
+Subject: Re: [PATCH 0/5] libcamera, taglib, netpbm, freeglut and 1 more: fix shebangs and enable strictDeps
 Date: Sun, 13 Dec 2026 23:41:21 +0000
-Message-ID: <601994.closed.1797205281@nixpkgs.nixlore.dev>
-In-Reply-To: <601994@nixpkgs.nixlore.dev>
-References: <601994@nixpkgs.nixlore.dev>
+Message-ID: <601995.closed.1797205281@nixpkgs.nixlore.dev>
+In-Reply-To: <601995@nixpkgs.nixlore.dev>
+References: <601995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601995
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
