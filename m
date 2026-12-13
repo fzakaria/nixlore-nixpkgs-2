@@ -1,17 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ssh: add ssh-agent socket support in programs.ssh.startAgent
-Date: Tue, 08 Dec 2026 18:36:16 +0000
-Message-ID: <169155.r6247001418@nixpkgs.nixlore.dev>
-In-Reply-To: <169155@nixpkgs.nixlore.dev>
-References: <169155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] liquid-dsp: 1.8.3 -> 1.8.4
+Date: Sun, 13 Dec 2026 12:49:44 +0000
+Message-ID: <596677.merged.1797166184@nixpkgs.nixlore.dev>
+In-Reply-To: <596677@nixpkgs.nixlore.dev>
+References: <596677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169155#pullrequestreview-6247001418
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596677
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>
+Merged into master as a136ecb409f5cd1feb5d66a36c603d4dbb360b65.
