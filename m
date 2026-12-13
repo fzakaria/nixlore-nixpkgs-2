@@ -1,32 +1,34 @@
 From: "faukah" <fau@faukah.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/83] github-to-sops: drop ignored doInstallCheck
-Date: Sun, 13 Dec 2026 17:29:44 +0000
-Message-ID: <601939.patch.87c738f8b040@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/83] glasgow: drop ignored doInstallCheck
+Date: Sun, 13 Dec 2026 17:29:45 +0000
+Message-ID: <601939.patch.e1f70ba5cc9d@nixpkgs.nixlore.dev>
 In-Reply-To: <601939@nixpkgs.nixlore.dev>
 References: <601939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601939/commits/87c738f8b04028cd0a22f8ffc8da42aa18c482af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601939/commits/e1f70ba5cc9df0367b67d7f1d9c0ab97c7180734
 X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: faukah <fau@faukah.com>
-Change-Id: I17a7319fa4940d4a54b24da77e4edb636a6a6964
+Change-Id: Ibf46608c68a59f0f1d81c8cd64a19fb16a6a6964
 ---
- pkgs/by-name/gi/github-to-sops/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/by-name/gl/glasgow/package.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
-diff --git a/pkgs/by-name/gi/github-to-sops/package.nix b/pkgs/by-name/gi/github-to-sops/package.nix
-index 149c397639d5..cfd949e2f086 100644
---- a/pkgs/by-name/gi/github-to-sops/package.nix
-+++ b/pkgs/by-name/gi/github-to-sops/package.nix
-@@ -35,7 +35,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     })
-   ];
+diff --git a/pkgs/by-name/gl/glasgow/package.nix b/pkgs/by-name/gl/glasgow/package.nix
+index cab963d98445..73a650a3c325 100644
+--- a/pkgs/by-name/gl/glasgow/package.nix
++++ b/pkgs/by-name/gl/glasgow/package.nix
+@@ -97,9 +97,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     export PDM_BUILD_SCM_VERSION="${finalAttrs.pdmVersion}"
+   '';
  
--  doInstallCheck = true;
-   nativeInstallCheckInputs = [ versionCheckHook ];
- 
-   passthru.updateScript = nix-update-script { };
+-  # installCheck tries to build_ext again
+-  doInstallCheck = false;
+-
+   postInstall = ''
+     mkdir -p $out/etc/udev/rules.d
+     cp $src/config/*.rules $out/etc/udev/rules.d
