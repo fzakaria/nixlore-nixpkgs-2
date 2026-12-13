@@ -1,66 +1,35 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_syncthingtray:_2.1.7_=E2=86=92_2.1.10?=
-Date: Sun, 13 Dec 2026 15:29:40 +0000
-Message-ID: <601889.c7675036348@nixpkgs.nixlore.dev>
-In-Reply-To: <601889@nixpkgs.nixlore.dev>
-References: <601889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.11] bazarr: 1.6.2 -> 1.6.3
+Date: Sun, 13 Dec 2026 15:29:54 +0000
+Message-ID: <601884.r6320642944@nixpkgs.nixlore.dev>
+In-Reply-To: <601884@nixpkgs.nixlore.dev>
+References: <601884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601889#issuecomment-7675036348
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601884#pullrequestreview-6320642944
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+## `nixpkgs-review` result
 
-Command: `nixpkgs-review pr 601889`
-Commit: [`0674d00e30b0a122149422ffb33f14c065755f89`](https://github.com/NixOS/nixpkgs/commit/0674d00e30b0a122149422ffb33f14c065755f89) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0674d00e30b0a122149422ffb33f14c065755f89..pull/601889/head))
-Merge: [`57dbbef58bdec5934a38fc97757464a709046a71`](https://github.com/NixOS/nixpkgs/commit/57dbbef58bdec5934a38fc97757464a709046a71)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Triggered by @sikmir (688044)
-Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/49127536382/attempts/1
+Command: `nixpkgs-review pr 601884 --tests`
+Commit: `c333c6c2febbb5226b394b013fdf057ee3519fe9`
 
 ---
 ### `x86_64-linux`
-:x: 2 packages failed to build:
 
-- syncthingtray-minimal
-- syncthingtray
-:white_check_mark: 5 packages built:
+  ✅ 1 test built:
 
-- libsForQt5.qtforkawesome
-- libsForQt5.qtutilities
-- kdePackages.qtutilities (qt6Packages.qtutilities)
-- qt6Packages.qtforkawesome (kdePackages.qtforkawesome)
-- tageditor
+- bazarr.tests.smoke-test
 
----
-### `aarch64-linux`
-:x: 2 packages failed to build:
+  ✅ 1 package built:
 
-- syncthingtray-minimal
-- syncthingtray
-:white_check_mark: 5 packages built:
+- bazarr
 
-- kdePackages.qtutilities (qt6Packages.qtutilities)
-- kdePackages.qtforkawesome (qt6Packages.qtforkawesome)
-- libsForQt5.qtutilities
-- libsForQt5.qtforkawesome
-- tageditor
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 2 packages failed to build:
-
-- syncthingtray
-- syncthingtray-minimal
-:white_check_mark: 5 packages built:
-
-- kdePackages.qtforkawesome (qt6Packages.qtforkawesome)
-- kdePackages.qtutilities (qt6Packages.qtutilities)
-- libsForQt5.qtforkawesome
-- libsForQt5.qtutilities
-- tageditor
+Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
