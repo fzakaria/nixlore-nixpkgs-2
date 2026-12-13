@@ -1,27 +1,15 @@
-From: "thetayloredman" <thetayloredman@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] matrix-nexus: init at 1.1.4, nixos/matrix-nexus: init module
-Date: Sun, 13 Dec 2026 00:47:51 +0000
-Message-ID: <589765.rc4901519927@nixpkgs.nixlore.dev>
-In-Reply-To: <589765.rc4901494120@nixpkgs.nixlore.dev>
-References: <589765@nixpkgs.nixlore.dev> <589765.rc4901494120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pipdeptree: 4.2.18 -> 4.2.20
+Date: Sun, 13 Dec 2026 00:48:08 +0000
+Message-ID: <601611.merged.1797122888@nixpkgs.nixlore.dev>
+In-Reply-To: <601611@nixpkgs.nixlore.dev>
+References: <601611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589765#discussion_r4901519927
-X-GitHub-Login: thetayloredman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601611
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/matrix-nexus/wrap-pkg-config.nix b/pkgs/by-name/ma/matrix-nexus/wrap-pkg-config.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +    gtk3
-> +    libx11
-> +    libxi
-> +  ];
-> +
-> +  installPhase = ''
-> +    makeWrapper ${pkg-config-unwrapped}/bin/pkg-config $out/bin/pkg-config \
-> +      --prefix PKG_CONFIG_PATH : "$PKG_CONFIG_PATH"
-
-That change doesn't build for me. I'm not too familiar with how this works though, so maybe I'm doing something wrong.
+Merged into master as f1efa22d6c6d466a56f0e9dbe22df4b184e56c59.
