@@ -1,42 +1,71 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GueLaKais" <koroyeldiores@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] muffet: 2.11.10 -> 2.11.12
-Date: Sun, 13 Dec 2026 11:35:10 +0000
-Message-ID: <601807.patch.2ec31f74daba@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] dsssl: init at 1.79
+Date: Sun, 13 Dec 2026 11:35:11 +0000
+Message-ID: <601807.patch.6c08556fad77@nixpkgs.nixlore.dev>
 In-Reply-To: <601807@nixpkgs.nixlore.dev>
 References: <601807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601807/commits/2ec31f74dabaccd1f404bc8e2352356c534bbf56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601807/commits/6c08556fad7719c955aced352302fd3db481bc38
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mu/muffet/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ds/dsssl/package.nix | 46 +++++++++++++++++++++++++++++++
+ 1 file changed, 46 insertions(+)
+ create mode 100644 pkgs/by-name/ds/dsssl/package.nix
 
-diff --git a/pkgs/by-name/mu/muffet/package.nix b/pkgs/by-name/mu/muffet/package.nix
-index d8c39d9419d4..3b5a6cbd4daf 100644
---- a/pkgs/by-name/mu/muffet/package.nix
-+++ b/pkgs/by-name/mu/muffet/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "muffet";
--  version = "2.11.10";
-+  version = "2.11.12";
- 
-   src = fetchFromGitHub {
-     owner = "raviqqe";
-     repo = "muffet";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-DsOEPFfNLb6q5tKINmjO4uJb//i3RbcMIci3xOizky0=";
-+    hash = "sha256-rTi5AEwihLzkmXRY2iN45+XkgpurFKZ6MDBuYoY9zqA=";
-   };
- 
--  vendorHash = "sha256-c8EOQpi+b+/ywSlq+KlV/yylPY0eLTLnoRYhLssHiaw=";
-+  vendorHash = "sha256-X2GWUn8zBcq0yQ6EpTVYXqAU/9jOkqICEJxgeAJMgik=";
- 
-   doInstallCheck = true;
-   nativeInstallCheckInputs = [ versionCheckHook ];
+diff --git a/pkgs/by-name/ds/dsssl/package.nix b/pkgs/by-name/ds/dsssl/package.nix
+new file mode 100644
+index 000000000000..bf792e2a3eac
+--- /dev/null
++++ b/pkgs/by-name/ds/dsssl/package.nix
+@@ -0,0 +1,46 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchurl,
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "dsssl";
++  version = "1.79";
++
++  src = fetchurl {
++    url = "https://downloads.sourceforge.net/project/docbook/docbook-dsssl/${finalAttrs.version}/docbook-dsssl-${finalAttrs.version}.tar.bz2";
++    hash = "sha256-LzKeEgvunvQvvddN3WDgXkl4bFp5U6D/TGgK5r3w4rw=";
++  };
++
++  dontBuild = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    dst=$out/share/sgml/docbook/dsssl-stylesheets
++    mkdir -p "$dst"
++    cp -r catalog common contrib dtds frames html images lib olink print "$dst/"
++    cp -r VERSION "$dst/" 2>/dev/null || true
++
++    runHook postInstall
++  '';
++
++  __structuredAttrs = true;
++
++  strictDeps = true;
++
++  meta = {
++    description = "DSSSL stylesheets for DocBook";
++    homepage = "https://github.com/docbook/wiki/wiki/DocBookDssslStylesheets";
++    downloadPage = "https://downloads.sourceforge.net/project/docbook/docbook-dsssl/";
++    license = {
++      fullName = "DocBook DSSSL Stylesheet License";
++      url = "https://github.com/docbook/wiki/wiki/DocBookDssslStylesheets";
++      free = true;
++      redistributable = true;
++    };
++    platforms = lib.platforms.all;
++    maintainers = with.lib.maintainers;[ guelakais ];
++  };
++})
