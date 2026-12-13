@@ -1,17 +1,15 @@
-From: "GetPsyched" <GetPsyched@users.noreply.github.com>
+From: "justDeeevin" <justDeeevin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] atlauncher: 3.4.42.0 -> 3.4.43.0, fix darwin build
-Date: Sun, 13 Dec 2026 19:29:04 +0000
-Message-ID: <595266.r6321737994@nixpkgs.nixlore.dev>
-In-Reply-To: <595266@nixpkgs.nixlore.dev>
-References: <595266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vpkmerge-cli: 0.30.1 -> 0.30.2
+Date: Sun, 13 Dec 2026 19:29:12 +0000
+Message-ID: <601754.c7678821626@nixpkgs.nixlore.dev>
+In-Reply-To: <601754@nixpkgs.nixlore.dev>
+References: <601754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595266#pullrequestreview-6321737994
-X-GitHub-Login: GetPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601754#issuecomment-7678821626
+X-GitHub-Login: justDeeevin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GetPsyched <GetPsyched@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
