@@ -1,20 +1,52 @@
-From: "Kupac" <Kupac@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/59] R,rPackages: R 4.6.1 -> 4.6.2 and bump CRAN/BioC
-Date: Thu, 10 Dec 2026 09:46:38 +0000
-Message-ID: <598093.r6277356934@nixpkgs.nixlore.dev>
-In-Reply-To: <598093@nixpkgs.nixlore.dev>
-References: <598093@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] maintainers/teams: add xr team
+Date: Sun, 13 Dec 2026 23:40:37 +0000
+Message-ID: <602120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598093#pullrequestreview-6277356934
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602120
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210094638.HiSD1FeGLIrp87RulzGF-5TNY3m4Nwl8qpU6n8CsxrQ@z>
+Message-ID: <20261213234037.exZGD0xWaUVF8rViRTHVKoQ2NkWZ7q_mtDk7Ot8z0YA@z>
 
-Approved.
+Waiting for team to be added to `Nixpkgs maintainers`. Also needs a workflow run of https://github.com/NixOS/nixpkgs/actions/workflows/teams.yml afterwards
 
-It looks all rosy to me. ({gdscloud} fix merge pending)
+## Things done
 
-Reviewed-by: Kupac <Kupac@users.noreply.github.com>
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/602120
+base-commit: 6e934ce883ada862c7eea968fd2a1f63cb4184de
