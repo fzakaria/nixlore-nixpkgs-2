@@ -1,19 +1,15 @@
-From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nvidia Geforce Now
-Date: Sun, 20 Sep 2026 18:37:01 +0000
-Message-ID: <197983.c5751802806@nixpkgs.nixlore.dev>
-In-Reply-To: <197983@nixpkgs.nixlore.dev>
-References: <197983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] wordcraft: 0.18.1 -> 0.21.0 (#600749)
+Date: Sun, 13 Dec 2026 07:03:56 +0000
+Message-ID: <601716.merged.1797145436@nixpkgs.nixlore.dev>
+In-Reply-To: <601716@nixpkgs.nixlore.dev>
+References: <601716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197983#issuecomment-5751802806
-X-GitHub-Login: Malix-Labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601716
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The official flatpak version is there : https://www.nvidia.com/en-us/geforce-now/download/#:~:text=Linux,Download
-
-It would be tedious to unpack and maintain in nixpkgs, given it's completely close source and only distributed as a flatpak, so we can't build from source
-
-You can use https://wiki.nixos.org/wiki/Flatpak#Declarative to declaratively manage flatpaks, though
+Merged into release-26.11 as 40b095a7ab30a5591ca366380464ce81335d14d5.
