@@ -1,17 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] sccache: 0.19.0 -> 0.21.0, enable tests, modernize
-Date: Sun, 13 Dec 2026 13:33:25 +0000
-Message-ID: <601084.c7673232242@nixpkgs.nixlore.dev>
-In-Reply-To: <601084@nixpkgs.nixlore.dev>
-References: <601084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qownnotes-tui: 1.3.4 -> 1.4.0
+Date: Sun, 13 Dec 2026 13:33:29 +0000
+Message-ID: <601649.merged.1797168809@nixpkgs.nixlore.dev>
+In-Reply-To: <601649@nixpkgs.nixlore.dev>
+References: <601649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601084#issuecomment-7673232242
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601649
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> PGO reproducibly
-
-What is that?
+Merged into master as 4ba2f0cab2548592de59061c595b98cd83bafb72.
