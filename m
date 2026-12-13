@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] pmbootstrap: 3.12.1 -> 3.13.0
-Date: Sun, 13 Dec 2026 13:19:43 +0000
-Message-ID: <601851@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pmbootstrap: 3.12.1 -> 3.13.0
+Date: Sun, 13 Dec 2026 13:19:44 +0000
+Message-ID: <601851.patch.46379c15db5b@nixpkgs.nixlore.dev>
+In-Reply-To: <601851@nixpkgs.nixlore.dev>
+References: <601851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601851/commits/46379c15db5b2dbcb99cb35fdfd65155aac6e7af
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #597931.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 929ae510553c8a4d0a972c81e7fa8b0f57ad777a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601851
-base-commit: 75a1d043e16766d685abcc019879d8a903bf883e
+ pkgs/by-name/pm/pmbootstrap/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/pm/pmbootstrap/package.nix b/pkgs/by-name/pm/pmbootstrap/package.nix
+index 17ff8029947b..7fde48cfd774 100644
+--- a/pkgs/by-name/pm/pmbootstrap/package.nix
++++ b/pkgs/by-name/pm/pmbootstrap/package.nix
+@@ -15,14 +15,14 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "pmbootstrap";
+-  version = "3.12.1";
++  version = "3.13.0";
+   pyproject = true;
+ 
+   src = fetchFromGitLab {
+     owner = "nura";
+     repo = "pmbootstrap";
+     tag = version;
+-    hash = "sha256-1esDcRY9CbdvgvAyy/X4HI2F4GG0P/ddbhuNtC3etcM=";
++    hash = "sha256-lo5M3clpgWVIraB5MPEPLkv7UMBeu+QZm40zP+mq3a4=";
+     domain = "gitlab.nura.eco";
+   };
+ 
