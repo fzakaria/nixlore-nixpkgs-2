@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.python-pkcs11: 0.9.4 -> 0.10.1
-Date: Sun, 13 Dec 2026 22:02:22 +0000
-Message-ID: <602070@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.python-pkcs11: 0.9.4 -> 0.10.1
+Date: Sun, 13 Dec 2026 22:02:23 +0000
+Message-ID: <602070.patch.c73695e6a731@nixpkgs.nixlore.dev>
+In-Reply-To: <602070@nixpkgs.nixlore.dev>
+References: <602070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602070/commits/c73695e6a731b617fd05589f0f112c53297fa430
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,28 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/pyauth/python-pkcs11/compare/v0.9.4...v0.10.1
 
 Changelog: https://github.com/pyauth/python-pkcs11/releases/tag/v0.10.1
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602070
-base-commit: b016ba7008a8b440f1bb0c0bc074adb1405b571a
+ pkgs/development/python-modules/python-pkcs11/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/python-pkcs11/default.nix b/pkgs/development/python-modules/python-pkcs11/default.nix
+index 53ee5b1cf1a7..c40fe067bb68 100644
+--- a/pkgs/development/python-modules/python-pkcs11/default.nix
++++ b/pkgs/development/python-modules/python-pkcs11/default.nix
+@@ -9,14 +9,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "python-pkcs11";
+-  version = "0.9.4";
++  version = "0.10.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "pyauth";
+     repo = "python-pkcs11";
+     tag = "v${version}";
+-    hash = "sha256-9RVUtUe+Af5nTDaMeipdijLK4Un/SGRAQIztVKQZZzQ=";
++    hash = "sha256-fv3tkBp7wWLzMIPsRWF/ErUOGzkyVv4wJuUNawl2LwU=";
+   };
+ 
+   build-system = [
