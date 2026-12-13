@@ -1,24 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.11] solanum: 0-unstable-2026-09-22 -> 0-unstable-2026-12-09
-Date: Sun, 13 Dec 2026 14:46:49 +0000
-Message-ID: <601883@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] solanum: 0-unstable-2026-09-22 -> 0-unstable-2026-12-09
+Date: Sun, 13 Dec 2026 14:46:50 +0000
+Message-ID: <601883.patch.ee4550f69c7a@nixpkgs.nixlore.dev>
+In-Reply-To: <601883@nixpkgs.nixlore.dev>
+References: <601883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601883/commits/ee4550f69c7adbc518bbfdd330ffed2aefbbaa10
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #601880.
+https://github.com/solanum-ircd/solanum/compare/03503ff488ea5757a0fdfd62b7509b02b41904ab...bf174f6e80c828a6019d5c2c0f35d93c95ad6b02
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 2dbb5bd1865bad768bfb652fac81210f4363c192)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601883
-base-commit: 06f0f5621b6b1ed2547fe48bc004a75079dd433f
+ pkgs/by-name/so/solanum/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/so/solanum/package.nix b/pkgs/by-name/so/solanum/package.nix
+index 5ab017dbeded..885942775455 100644
+--- a/pkgs/by-name/so/solanum/package.nix
++++ b/pkgs/by-name/so/solanum/package.nix
+@@ -26,13 +26,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "solanum";
+-  version = "0-unstable-2026-09-22";
++  version = "0-unstable-2026-12-09";
+ 
+   src = fetchFromGitHub {
+     owner = "solanum-ircd";
+     repo = "solanum";
+-    rev = "03503ff488ea5757a0fdfd62b7509b02b41904ab";
+-    hash = "sha256-Z6ujkb4VzgoMdUKnKoUdDpX8DDjxcb06YqrbojNXfFc=";
++    rev = "bf174f6e80c828a6019d5c2c0f35d93c95ad6b02";
++    hash = "sha256-LCqVLmM3W34fl8vDBavhmyLWxp4LE/F4etdrW6RRH+k=";
+   };
+ 
+   postPatch = ''
