@@ -1,15 +1,15 @@
-From: "ZeikoFr" <ZeikoFr@users.noreply.github.com>
+From: "tbodt" <tbodt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Opening an editor window for replying to a message in Evolution mail reboots my machine
-Date: Mon, 07 Dec 2026 22:20:02 +0000
-Message-ID: <133414.closed.1796682002@nixpkgs.nixlore.dev>
-In-Reply-To: <133414@nixpkgs.nixlore.dev>
-References: <133414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] znc: build with argon2 hash support
+Date: Sun, 13 Dec 2026 19:47:28 +0000
+Message-ID: <601970.c7679157197@nixpkgs.nixlore.dev>
+In-Reply-To: <601970@nixpkgs.nixlore.dev>
+References: <601970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133414
-X-GitHub-Login: ZeikoFr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601970#issuecomment-7679157197
+X-GitHub-Login: tbodt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+@LnL7 pls review :)
