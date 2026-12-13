@@ -1,54 +1,17 @@
-From: "yarncat" <git@yarncat.moe>
+From: "earldouglas" <earldouglas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vuetorrent: use finalAttrs instead of rec
-Date: Sun, 13 Dec 2026 23:33:38 +0000
-Message-ID: <602118.patch.92763b573dd5@nixpkgs.nixlore.dev>
-In-Reply-To: <602118@nixpkgs.nixlore.dev>
-References: <602118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ebook2cw, mp3blaster: enable strictDeps and structuredAttrs
+Date: Sun, 13 Dec 2026 23:34:31 +0000
+Message-ID: <602058.r6322943630@nixpkgs.nixlore.dev>
+In-Reply-To: <602058@nixpkgs.nixlore.dev>
+References: <602058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602118/commits/92763b573dd5c6ffd37b903ac1232ec34cd8a224
-X-GitHub-Login: yaaaarn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602058#pullrequestreview-6322943630
+X-GitHub-Login: earldouglas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vu/vuetorrent/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/vu/vuetorrent/package.nix b/pkgs/by-name/vu/vuetorrent/package.nix
-index 8789c23f8c50..15b62be9444d 100644
---- a/pkgs/by-name/vu/vuetorrent/package.nix
-+++ b/pkgs/by-name/vu/vuetorrent/package.nix
-@@ -5,14 +5,14 @@
-   nix-update-script,
- }:
- 
--buildNpmPackage rec {
-+buildNpmPackage (finalAttrs: {
-   pname = "vuetorrent";
-   version = "2.37.0";
- 
-   src = fetchFromGitHub {
-     owner = "VueTorrent";
-     repo = "VueTorrent";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-Z34k5GrNF5ybhWSngWzJ8zAT/3v/wj2KmDa3FqyqmxM=";
-   };
- 
-@@ -32,7 +32,7 @@ buildNpmPackage rec {
-   meta = {
-     description = "Full-featured BitTorrent client written in Vue";
-     homepage = "https://github.com/VueTorrent/VueTorrent";
--    changelog = "https://github.com/VueTorrent/VueTorrent/releases/tag/${src.tag}";
-+    changelog = "https://github.com/VueTorrent/VueTorrent/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.gpl3Only;
-     platforms = lib.platforms.all;
-     maintainers = with lib.maintainers; [
-@@ -40,4 +40,4 @@ buildNpmPackage rec {
-       yarn
-     ];
-   };
--}
-+})
+Reviewed-by: earldouglas <earldouglas@users.noreply.github.com>
