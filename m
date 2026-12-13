@@ -1,50 +1,52 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python3Packages.numcodecs: 0.16.5 -> 0.17.1
-Date: Sun, 13 Dec 2026 12:22:37 +0000
-Message-ID: <601825@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python3Packages.numcodecs: put optional-dependencies in passthru
+Date: Sun, 13 Dec 2026 12:22:38 +0000
+Message-ID: <601825.patch.0e052000ea0b@nixpkgs.nixlore.dev>
+In-Reply-To: <601825@nixpkgs.nixlore.dev>
+References: <601825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601825/commits/0e052000ea0bb87c93cc4d05b2576d46fef8a421
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601825
-base-commit: 89044bfee707c54bba8a11f4b39d9d7267b32a4f
+ .../python-modules/numcodecs/default.nix         | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/numcodecs/default.nix b/pkgs/development/python-modules/numcodecs/default.nix
+index ef6f77ba48fe..7065854a2970 100644
+--- a/pkgs/development/python-modules/numcodecs/default.nix
++++ b/pkgs/development/python-modules/numcodecs/default.nix
+@@ -50,12 +50,14 @@ buildPythonPackage rec {
+     typing-extensions
+   ];
+ 
+-  optional-dependencies = {
+-    crc32c = [ crc32c ];
+-    google_crc32c = [ google-crc32c ];
+-    msgpack = [ msgpack ];
+-    pcodec = [ pcodec ];
+-    # zfpy = [ zfpy ];
++  passthru = {
++    optional-dependencies = {
++      crc32c = [ crc32c ];
++      google_crc32c = [ google-crc32c ];
++      msgpack = [ msgpack ];
++      pcodec = [ pcodec ];
++      # zfpy = [ zfpy ];
++    };
+   };
+ 
+   preBuild = lib.optionalString (stdenv.hostPlatform.isx86 && !stdenv.hostPlatform.avx2Support) ''
+@@ -68,7 +70,7 @@ buildPythonPackage rec {
+     pyzstd
+     zstd
+   ]
+-  ++ lib.concatAttrValues optional-dependencies;
++  ++ lib.concatAttrValues passthru.optional-dependencies;
+ 
+   disabledTestPaths = [
+     # https://github.com/zarr-developers/numcodecs/issues/815
