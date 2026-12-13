@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.devpi-server: 6.20.3 -> 6.21.0
-Date: Sun, 13 Dec 2026 10:19:01 +0000
-Message-ID: <601778.patch.570ff08e4975@nixpkgs.nixlore.dev>
-In-Reply-To: <601778@nixpkgs.nixlore.dev>
-References: <601778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] typbase: init at 0.5.3
+Date: Sun, 13 Dec 2026 10:19:07 +0000
+Message-ID: <593218.c7670434636@nixpkgs.nixlore.dev>
+In-Reply-To: <593218@nixpkgs.nixlore.dev>
+References: <593218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601778/commits/570ff08e49750ffd905b18ee33412a446bc68426
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593218#issuecomment-7670434636
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/devpi-server/unwrapped.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Welcome to Nixpkgs. Unfortunately, this package doesn't yet meet the requirements for inclusion outlined in [pkgs/README.md](https://github.com/NixOS/Nixpkgs/tree/master/pkgs/README.md) --- specifically, they say that the project should be mature, likely to be long-lasting, and have a realistic chance at being used by other people. At this point that can't be confidently said. For this reason I will close this PR for the time being.
 
-diff --git a/pkgs/by-name/de/devpi-server/unwrapped.nix b/pkgs/by-name/de/devpi-server/unwrapped.nix
-index 8034bed06763..6991a8bec47f 100644
---- a/pkgs/by-name/de/devpi-server/unwrapped.nix
-+++ b/pkgs/by-name/de/devpi-server/unwrapped.nix
-@@ -42,14 +42,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "devpi-server";
--  version = "6.20.3";
-+  version = "6.21.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "devpi";
-     repo = "devpi";
-     tag = "server-${finalAttrs.version}";
--    hash = "sha256-6OoINJu8DoDCZzu/umdINH0UQXh19pQ2e6XQjJpdAYc=";
-+    hash = "sha256-QDs3Ue4F5NzkqvB44R9PXctcMh1+2+CNING1l4yG2MU=";
-   };
- 
-   postPatch = ''
+Do you think that this could be better suited for the [Nix User Repository](https://github.com/nix-community/NUR) for the time being? The beauty of Nix is that it's incredibly easy to make and use your own packages; not everything needs to be in Nixpkgs :)
+
+You are of course welcome to reopen this or make a new PR once the package grows more. Hope to see you here again!
