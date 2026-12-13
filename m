@@ -1,71 +1,43 @@
-From: "Irgendeinwer" <irgendeinwer@proton.me>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] syncyomi: use excludedPackages, stdenv, and src.tag
-Date: Sun, 13 Dec 2026 14:44:01 +0000
-Message-ID: <601881.patch.0da33f0e2cda@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] syncyomi: 1.1.8 -> 1.9.1
+Date: Sun, 13 Dec 2026 14:55:50 +0000
+Message-ID: <601881.c7674506895@nixpkgs.nixlore.dev>
 In-Reply-To: <601881@nixpkgs.nixlore.dev>
 References: <601881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601881/commits/0da33f0e2cdad09cb1880e10747a609d572b98aa
-X-GitHub-Login: Irgendeinwer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601881#issuecomment-7674506895
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261213145550.IGBqWaExck-AtkxkUwzkW07uJXH4HVyjNeaGwSlaIgw@z>
+
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 601881`
+Commit: [`fe20268704bd32475aa39eb30faffe7a17835356`](https://github.com/NixOS/nixpkgs/commit/fe20268704bd32475aa39eb30faffe7a17835356) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fe20268704bd32475aa39eb30faffe7a17835356..pull/601881/head))
+Merge: [`2b1a77124418a928af501434e0ccd87e07ee1bc7`](https://github.com/NixOS/nixpkgs/commit/2b1a77124418a928af501434e0ccd87e07ee1bc7)
+
+Triggered by @Irgendeinwer (175053643)
+Logs: https://github.com/Irgendeinwer/nixpkgs-review-gha/actions/runs/49123614891/attempts/1
 
 ---
- pkgs/by-name/sy/syncyomi/package.nix | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-diff --git a/pkgs/by-name/sy/syncyomi/package.nix b/pkgs/by-name/sy/syncyomi/package.nix
-index 1f4f2cffde9d..f4e986ed1ce7 100644
---- a/pkgs/by-name/sy/syncyomi/package.nix
-+++ b/pkgs/by-name/sy/syncyomi/package.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   stdenvNoCC,
-   fetchFromGitHub,
-   iana-etc,
-@@ -24,16 +25,20 @@ buildGoModule (finalAttrs: {
- 
-   vendorHash = "sha256-fk7/fx4C2WC2QQtOxtEs6o7E9z1ADshY9fB8rwG2DR8=";
- 
--  subPackages = [ "." ];
-+  excludedPackages = [
-+    "./e2e"
-+    "./internal/backup/cmd/scrub"
-+    "./tools/changes"
-+  ];
- 
-   preConfigure = ''
-     mkdir -p web/dist
-     cp -r ${finalAttrs.passthru.web}/* web/dist
-   '';
- 
--  nativeCheckInputs = lib.optionals stdenvNoCC.hostPlatform.isDarwin [ libredirect.hook ];
-+  nativeCheckInputs = lib.optionals stdenv.hostPlatform.isDarwin [ libredirect.hook ];
- 
--  preCheck = lib.optionalString stdenvNoCC.hostPlatform.isDarwin ''
-+  preCheck = lib.optionalString stdenv.hostPlatform.isDarwin ''
-     export NIX_REDIRECTS=/etc/protocols=${iana-etc}/etc/protocols:/etc/services=${iana-etc}/etc/services
-   '';
- 
-@@ -43,7 +48,7 @@ buildGoModule (finalAttrs: {
-     "-X main.version=v${finalAttrs.version}"
-   ];
- 
--  postInstall = lib.optionalString (!stdenvNoCC.hostPlatform.isDarwin) ''
-+  postInstall = lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
-     mv $out/bin/SyncYomi $out/bin/syncyomi
-   '';
- 
-@@ -95,7 +100,7 @@ buildGoModule (finalAttrs: {
-   meta = {
-     description = "Open-source project to synchronize Tachiyomi manga reading progress and library across multiple devices";
-     homepage = "https://github.com/syncyomi/syncyomi";
--    changelog = "https://github.com/syncyomi/syncyomi/releases/tag/v${finalAttrs.version}";
-+    changelog = "https://github.com/syncyomi/syncyomi/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.gpl2Only;
-     maintainers = with lib.maintainers; [
-       eriedaberrie
+- syncyomi
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- syncyomi
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- syncyomi
