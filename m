@@ -1,30 +1,24 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fresh-editor: 0.5.4 -> 0.5.11
-Date: Sun, 13 Dec 2026 21:17:19 +0000
-Message-ID: <601763.c7680536152@nixpkgs.nixlore.dev>
-In-Reply-To: <601763@nixpkgs.nixlore.dev>
-References: <601763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] atlauncher: 3.4.42.0 -> 3.4.43.0, fix darwin build
+Date: Sun, 13 Dec 2026 20:09:02 +0000
+Message-ID: <595266.c7679485056@nixpkgs.nixlore.dev>
+In-Reply-To: <595266@nixpkgs.nixlore.dev>
+References: <595266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601763#issuecomment-7680536152
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595266#issuecomment-7679485056
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261213200902.blQ_yXxw7v-1GyXNSbnWrX2h2rhIcUq8Qo_uW1BSeQo@z>
 
-## :white_check_mark: `nixpkgs-review` result
+I ran 3.4.42.0 (master) on Linux, and 3.4.43.0 (this PR) on Linux and macOS, to check if this is platform specific or introduced in the latest update: all of them have that 403 in the logs.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+It's unrelated to this PR's changes, the most relevant issue is https://github.com/NixOS/nixpkgs/issues/536972 (and https://github.com/NixOS/nixpkgs/issues/396123 before it).
 
-Command: `nixpkgs-review pr 601763`
-Commit: [`fbb6a63d922e2a282a26f7267a36bff1022b208a`](https://github.com/NixOS/nixpkgs/commit/fbb6a63d922e2a282a26f7267a36bff1022b208a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fbb6a63d922e2a282a26f7267a36bff1022b208a..pull/601763/head))
-Merge: [`211b575dd3c6d538f767f9157a480d84903bd53c`](https://github.com/NixOS/nixpkgs/commit/211b575dd3c6d538f767f9157a480d84903bd53c)
+I'd like to try to fix that, I will investigate further, but it seems the only real fix for the source build is upstream. This PR should be fine as-is, we just hit the same problem on both platforms now. :P
 
-Triggered by @Hal223 (164954929)
-Logs: https://github.com/Hal223/nixpkgs-review-gha/actions/runs/49161061631/attempts/1
+My guess so far is that our reproducible build gets blocked. Upstream builds are not reproducible: a locally built jar with a different hash got through without 403, with the same JDK and flags, only the jar swapped. So the intermittent issue makes sense: when a new update is released, it works until it gets blocked upstream, because every nixpkgs user connects from different IPs using the same unknown hash.
 
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- fresh-editor
+That's my guess after looking into upstream CI and AUR, we would need to contact upstream to have a definitive answer.
