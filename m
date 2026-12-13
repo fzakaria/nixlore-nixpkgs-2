@@ -1,26 +1,37 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] deheader, lilo, passage, terminal-colors: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 11:19:40 +0000
-Message-ID: <601257@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aerc: pass every makeFlags element to make
+Date: Sun, 13 Dec 2026 05:12:10 +0000
+Message-ID: <601692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601692
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212111940.fifun5no772YgWXuzIn_2Gz0msSyi2h0XzTm0WQYVYY@z>
 
-Adds bashNonInteractive (lilo, passage) and python3 (deheader, terminal-colors) to buildInputs for the shebangs of installed scripts, because patchShebangs uses only host inputs for installed scripts.  Adds python3 to nativeBuildInputs of deheader, which runs it in checkPhase, and terminal-colors, which runs it for help2man, because strictDeps puts only nativeBuildInputs on PATH during the build.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
+`installPhase` runs `make $makeFlags ... install`, and the package sets `__structuredAttrs = true` (04e5485604e7).  `makeFlags` has one element today, so nothing is lost now; an additional element, from the package or an override, would be dropped.
 
+This passes `"${makeFlags[@]}"`.
+
+`make` argv, replayed with the evaluated array and with `makeFlags = [ ... "V=1" ]`:
+```
+today, before and after: <make> <PREFIX=...> <GOFLAGS=-mod=vendor -trimpath> <install>
+with V=1, before:        <make> <PREFIX=...> <GOFLAGS=-mod=vendor -trimpath> <install>
+with V=1, after:         <make> <PREFIX=...> <V=1> <GOFLAGS=-mod=vendor -trimpath> <install>
+```
+Sandbox build on a GitHub runner, Nixpkgs 478c8314389e without (before) and with (after) this commit, x86_64-linux, same argv on both sides:
+```
+<make> <PREFIX=/nix/store/...-aerc-0.22.0> <GOFLAGS= -tags=notmuch> <install>
+```
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
@@ -48,5 +59,5 @@ Adds bashNonInteractive (lilo, passage) and python3 (deheader, terminal-colors) 
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601257
-base-commit: 136cdd50224e5d0b1ee939034a369ac37546396a
+GitHub: https://github.com/NixOS/nixpkgs/pull/601692
+base-commit: 42119f4a80cf6c17bfbc47da81c7ca3c960ae939
