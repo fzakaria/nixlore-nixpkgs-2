@@ -1,17 +1,19 @@
-From: "theoparis" <theoparis@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xlibre-xserver: init at unstable-2026-08-01
-Date: Sun, 13 Dec 2026 09:47:15 +0000
-Message-ID: <494200.c7670007990@nixpkgs.nixlore.dev>
-In-Reply-To: <494200@nixpkgs.nixlore.dev>
-References: <494200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] switchlang: init at 2.0.0
+Date: Sun, 13 Dec 2026 09:48:00 +0000
+Message-ID: <598041.c7670018110@nixpkgs.nixlore.dev>
+In-Reply-To: <598041@nixpkgs.nixlore.dev>
+References: <598041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494200#issuecomment-7670007990
-X-GitHub-Login: theoparis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598041#issuecomment-7670018110
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What's the status of this ?
+Welcome to Nixpkgs. Unfortunately, this package doesn't yet meet the requirements for inclusion outlined in [pkgs/README.md](https://github.com/NixOS/Nixpkgs/tree/master/pkgs/README.md) --- specifically, they say that the project should be mature, likely to be long-lasting, and have a realistic chance at being used by other people. At this point that can't be confidently said. For this reason I will close this PR for the time being.
 
-I haven't been using NixOS lately and I was removed as a maintainer a while ago, so this is not being worked on currently. I also don't really have the best hardware to test this on (ryzen 9600x, could be worse...). The last time I tried testing it there were a lot of rebuilds required to use it in an overlay. Maybe there's a better approach, but I'm not sure about ABI compatibility.
+Do you think that this could be better suited for the [Nix User Repository](https://github.com/nix-community/NUR) for the time being? The beauty of Nix is that it's incredibly easy to make and use your own packages; not everything needs to be in Nixpkgs :)
+
+You are of course welcome to reopen this or make a new PR once the package grows more. Hope to see you here again!
