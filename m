@@ -1,59 +1,54 @@
-From: =?utf-8?q?Luciano_Pi=C3=B1ol?= <97205367+lepinx@users.noreply.github.com>
+From: "yarncat" <git@yarncat.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux: disable ACPI_TINY_POWER_BUTTON
-Date: Sun, 13 Dec 2026 23:21:31 +0000
-Message-ID: <602114.patch.2a291605c02c@nixpkgs.nixlore.dev>
-In-Reply-To: <602114@nixpkgs.nixlore.dev>
-References: <602114@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vuetorrent: use finalAttrs instead of rec
+Date: Sun, 13 Dec 2026 23:33:38 +0000
+Message-ID: <602118.patch.92763b573dd5@nixpkgs.nixlore.dev>
+In-Reply-To: <602118@nixpkgs.nixlore.dev>
+References: <602118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602114/commits/2a291605c02c8110aea3b660333c2c937f68a660
-X-GitHub-Login: lepinx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602118/commits/92763b573dd5c6ffd37b903ac1232ec34cd8a224
+X-GitHub-Login: yaaaarn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The tiny power button driver is an alternative to ACPI_BUTTON
-(drivers/acpi/Kconfig: "depends on !ACPI_BUTTON"). Kconfig's three-valued
-logic still allows both to be built as modules, and that is what the generated
-config ships:
-
-    CONFIG_ACPI_BUTTON=m
-    CONFIG_ACPI_TINY_POWER_BUTTON=m
-
-Both modules then match the same ACPI fixed-event power button on the platform
-bus and the winner is decided by module load order. When the tiny driver wins,
-it reports the firmware's power-button event to PID 1 with SIGRTMIN+4, which
-includes events seen on s2idle resume, so the machine powers off mid-resume
-(NixOS/nixpkgs#577729).
-
-NixOS handles the power key through ACPI_BUTTON and logind, so the tiny variant
-is dead weight here; opting out makes the module set deterministic and lets
-affected users drop their local workarounds.
-
-Assisted-by: gentle-pi (deepseek-v4-flash)
 ---
- pkgs/os-specific/linux/kernel/common-config.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ pkgs/by-name/vu/vuetorrent/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 133d4a7c4b50..b8f6de9ac127 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -135,6 +135,17 @@ let
-       # APEI Generic Hardware Error Source
-       ACPI_APEI_GHES = (option yes);
+diff --git a/pkgs/by-name/vu/vuetorrent/package.nix b/pkgs/by-name/vu/vuetorrent/package.nix
+index 8789c23f8c50..15b62be9444d 100644
+--- a/pkgs/by-name/vu/vuetorrent/package.nix
++++ b/pkgs/by-name/vu/vuetorrent/package.nix
+@@ -5,14 +5,14 @@
+   nix-update-script,
+ }:
  
-+      # The tiny power button driver is an alternative to ACPI_BUTTON
-+      # (drivers/acpi/Kconfig: "depends on !ACPI_BUTTON"), but Kconfig's
-+      # three-valued logic still lets both be built as modules, and the
-+      # generated config for NixOS kernels does exactly that. Both then match
-+      # the same ACPI fixed-event power button, the winner is decided by module
-+      # load order, and when the tiny driver wins it reports the firmware's
-+      # power-button event to PID 1 as a real press: on s2idle resume that
-+      # powers the machine off mid-resume (NixOS/nixpkgs#577729). NixOS handles
-+      # the power key through ACPI_BUTTON and logind.
-+      ACPI_TINY_POWER_BUTTON = no;
-+
-       # Without this, on some hardware the kernel fails at some
-       # point after the EFI stub has executed but before a console
-       # is set up. Regardless, it's good to have the extra debug
+-buildNpmPackage rec {
++buildNpmPackage (finalAttrs: {
+   pname = "vuetorrent";
+   version = "2.37.0";
+ 
+   src = fetchFromGitHub {
+     owner = "VueTorrent";
+     repo = "VueTorrent";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-Z34k5GrNF5ybhWSngWzJ8zAT/3v/wj2KmDa3FqyqmxM=";
+   };
+ 
+@@ -32,7 +32,7 @@ buildNpmPackage rec {
+   meta = {
+     description = "Full-featured BitTorrent client written in Vue";
+     homepage = "https://github.com/VueTorrent/VueTorrent";
+-    changelog = "https://github.com/VueTorrent/VueTorrent/releases/tag/${src.tag}";
++    changelog = "https://github.com/VueTorrent/VueTorrent/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.gpl3Only;
+     platforms = lib.platforms.all;
+     maintainers = with lib.maintainers; [
+@@ -40,4 +40,4 @@ buildNpmPackage rec {
+       yarn
+     ];
+   };
+-}
++})
