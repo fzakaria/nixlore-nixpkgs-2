@@ -1,125 +1,49 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] doggo: disable http3 test on darwin
-Date: Sun, 13 Dec 2026 20:01:56 +0000
-Message-ID: <601987.patch.504098dbed89@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] ncps: allow local networking and disable dialer timeout test on darwin
+Date: Sun, 13 Dec 2026 20:01:57 +0000
+Message-ID: <601987.patch.531af349d116@nixpkgs.nixlore.dev>
 In-Reply-To: <601987@nixpkgs.nixlore.dev>
 References: <601987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601987/commits/504098dbed8954c62a86b1b56939978a6e1eba61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601987/commits/531af349d11688c69bbc5a35c054801b65e8e7a2
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/do/doggo/package.nix | 97 +++++++++++++++++--------------
- 1 file changed, 53 insertions(+), 44 deletions(-)
+ pkgs/by-name/nc/ncps/package.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/do/doggo/package.nix b/pkgs/by-name/do/doggo/package.nix
-index 3bb8b771f59f..351c9c0f028a 100644
---- a/pkgs/by-name/do/doggo/package.nix
-+++ b/pkgs/by-name/do/doggo/package.nix
-@@ -7,49 +7,58 @@
+diff --git a/pkgs/by-name/nc/ncps/package.nix b/pkgs/by-name/nc/ncps/package.nix
+index cc085fd71b05..7baa6d0c6d7a 100644
+--- a/pkgs/by-name/nc/ncps/package.nix
++++ b/pkgs/by-name/nc/ncps/package.nix
+@@ -5,6 +5,7 @@
+   makeWrapper,
    nix-update-script,
+   nixosTests,
++  stdenv,
+   xz,
  }:
  
--buildGoModule (finalAttrs: {
--  pname = "doggo";
--  version = "1.4.2";
--
--  src = fetchFromGitHub {
--    owner = "mr-karan";
--    repo = "doggo";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-ar/0Q54PutWdtqqNDP2rS3zfqBT36UmfcFQM8AU1yu0=";
--  };
--
--  vendorHash = "sha256-syOzmcvAvcQ81emSMdYhDWajMnci4Hd/18s/I7rDNc8=";
--  nativeBuildInputs = [ installShellFiles ];
--  subPackages = [ "cmd/doggo" ];
--
--  ldflags = [
--    "-s"
--    "-X main.buildVersion=v${finalAttrs.version}"
--  ];
--
--  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
--    installShellCompletion --cmd doggo \
--      --bash <($out/bin/doggo completions bash) \
--      --fish <($out/bin/doggo completions fish) \
--      --zsh <($out/bin/doggo completions zsh)
--  '';
--
--  passthru.updateScript = nix-update-script { };
--
--  __darwinAllowLocalNetworking = true;
--
--  meta = {
--    homepage = "https://github.com/mr-karan/doggo";
--    description = "Command-line DNS Client for Humans. Written in Golang";
--    mainProgram = "doggo";
--    longDescription = ''
--      doggo is a modern command-line DNS client (like dig) written in Golang.
--      It outputs information in a neat concise manner and supports protocols like DoH, DoT, DoQ, and DNSCrypt as well
-+buildGoModule (
-+  finalAttrs:
-+  {
-+    pname = "doggo";
-+    version = "1.4.2";
+@@ -47,9 +48,17 @@ buildGoModule (finalAttrs: {
+     wrapProgram $out/bin/ncps --set XZ_BINARY_PATH ${lib.getExe' xz "xz"}
+   '';
+ 
++  __darwinAllowLocalNetworking = true;
 +
-+    src = fetchFromGitHub {
-+      owner = "mr-karan";
-+      repo = "doggo";
-+      rev = "v${finalAttrs.version}";
-+      hash = "sha256-ar/0Q54PutWdtqqNDP2rS3zfqBT36UmfcFQM8AU1yu0=";
-+    };
-+
-+    vendorHash = "sha256-syOzmcvAvcQ81emSMdYhDWajMnci4Hd/18s/I7rDNc8=";
-+    nativeBuildInputs = [ installShellFiles ];
-+    subPackages = [ "cmd/doggo" ];
-+
-+    ldflags = [
-+      "-s"
-+      "-X main.buildVersion=v${finalAttrs.version}"
-+    ];
-+
-+    postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+      installShellCompletion --cmd doggo \
-+        --bash <($out/bin/doggo completions bash) \
-+        --fish <($out/bin/doggo completions fish) \
-+        --zsh <($out/bin/doggo completions zsh)
-     '';
--    license = lib.licenses.gpl3Only;
--    maintainers = with lib.maintainers; [
--      georgesalkhouri
--      ma27
-+
-+    passthru.updateScript = nix-update-script { };
-+
-+    __darwinAllowLocalNetworking = true;
-+
-+    meta = {
-+      homepage = "https://github.com/mr-karan/doggo";
-+      description = "Command-line DNS Client for Humans. Written in Golang";
-+      mainProgram = "doggo";
-+      longDescription = ''
-+        doggo is a modern command-line DNS client (like dig) written in Golang.
-+        It outputs information in a neat concise manner and supports protocols like DoH, DoT, DoQ, and DNSCrypt as well
-+      '';
-+      license = lib.licenses.gpl3Only;
-+      maintainers = with lib.maintainers; [
-+        georgesalkhouri
-+        ma27
-+      ];
-+    };
-+  }
-+  // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
-+    checkFlags = [
-+      # QUIC over loopback is denied by the sandbox
-+      "-skip=^TestCLIUsesHTTP3ForDOH$"
-     ];
--  };
--})
-+  }
-+)
+   doCheck = true;
+ 
+-  checkFlags = [ "-race" ];
++  checkFlags = [
++    "-race"
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    # Dialing an unreachable address fails at once instead of timing out
++    "-skip=^TestNewWithOptions/DialerTimeout_fires_on_unreachable_host$"
++  ];
+ 
+   passthru = {
+     tests = {
