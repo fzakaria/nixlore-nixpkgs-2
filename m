@@ -1,37 +1,32 @@
 From: "faukah" <fau@faukah.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/32] gocatcli: enable version check
-Date: Sun, 13 Dec 2026 18:40:47 +0000
-Message-ID: <601965.patch.3e7b1db0329c@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/32] hx-lsp: enable version check
+Date: Sun, 13 Dec 2026 18:40:48 +0000
+Message-ID: <601965.patch.b7843f862569@nixpkgs.nixlore.dev>
 In-Reply-To: <601965@nixpkgs.nixlore.dev>
 References: <601965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601965/commits/3e7b1db0329c49ecafd81b3d5ab3150a1f204ea1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601965/commits/b7843f862569649bd9a280507bf53ba3f88d7a02
 X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: faukah <fau@faukah.com>
-Change-Id: Ieafd63793eb96a69dce3b3ce0f0983796a6a6964
+Change-Id: I557e132da1e29b15b3dbe74b658a39f36a6a6964
 ---
- pkgs/by-name/go/gocatcli/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/by-name/hx/hx-lsp/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/go/gocatcli/package.nix b/pkgs/by-name/go/gocatcli/package.nix
-index 20722fd48008..24222154cfc2 100644
---- a/pkgs/by-name/go/gocatcli/package.nix
-+++ b/pkgs/by-name/go/gocatcli/package.nix
-@@ -30,9 +30,11 @@ buildGoModule (finalAttrs: {
-       --zsh <($out/bin/gocatcli completion zsh)
-   '';
+diff --git a/pkgs/by-name/hx/hx-lsp/package.nix b/pkgs/by-name/hx/hx-lsp/package.nix
+index 65a837577621..41062c34a70b 100644
+--- a/pkgs/by-name/hx/hx-lsp/package.nix
++++ b/pkgs/by-name/hx/hx-lsp/package.nix
+@@ -17,6 +17,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
--  nativeCheckInputs = [ versionCheckHook ];
-   doCheck = true;
+   cargoHash = "sha256-fR5KUm1o10xHrwBv5pPWYe5hpGOp4QKoHZ2dQYlhDCY=";
  
 +  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-   passthru.updateScript = nix-update-script { };
- 
+   nativeInstallCheckInputs = [ versionCheckHook ];
    meta = {
+     description = "LSP tool providing custom code snippets and Code Actions for Helix Editor";
