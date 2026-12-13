@@ -1,36 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "onestay" <onestay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] bdf2psf: 1.249 -> 1.250
-Date: Sat, 12 Dec 2026 15:20:52 +0000
-Message-ID: <601400.patch.3594d49bd3aa@nixpkgs.nixlore.dev>
-In-Reply-To: <601400@nixpkgs.nixlore.dev>
-References: <601400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/stalwart: update module for 0.16/1.0+
+Date: Sun, 13 Dec 2026 21:43:25 +0000
+Message-ID: <552103.c7680937826@nixpkgs.nixlore.dev>
+In-Reply-To: <552103@nixpkgs.nixlore.dev>
+References: <552103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/3594d49bd3aa6689af9d28644b3b9b3837eb637d
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552103#issuecomment-7680937826
+X-GitHub-Login: onestay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bd/bdf2psf/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Would it make sense to decouple services.stalwart.provision.enable from services.stalwart.admin.enable?
 
-diff --git a/pkgs/by-name/bd/bdf2psf/package.nix b/pkgs/by-name/bd/bdf2psf/package.nix
-index c3961a27967a..6758b990f1b4 100644
---- a/pkgs/by-name/bd/bdf2psf/package.nix
-+++ b/pkgs/by-name/bd/bdf2psf/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "bdf2psf";
--  version = "1.249";
-+  version = "1.250";
- 
-   src = fetchurl {
-     url = "mirror://debian/pool/main/c/console-setup/bdf2psf_${finalAttrs.version}_all.deb";
--    sha256 = "sha256-7qfp9gq+7klgcTuETw2XFT3AWV5bSNMnrnziqL8k2PE=";
-+    sha256 = "sha256-a4M3mKA5wwSQvusfVFrkdbzpqU+J300C8yUt6zsgdoc=";
-   };
- 
-   nativeBuildInputs = [ dpkg ];
+Currently using the provisioning also forces you to set `services.stalwart.admin.enable` which will set `STALWART_RECOVERY_ADMIN`. [The stalwart documentation itself says to](https://stalw.art/docs/auth/authorization/administrator/#first-and-recovery-administrators) "remove the variable once a regular administrator exists.".
+This recovery admin also doesn't seem to have ip restrictions. So using the provisioning currently leaves a very privileged account permanently enabled.
