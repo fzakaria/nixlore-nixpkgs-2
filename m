@@ -1,19 +1,15 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aerc: pass every makeFlags element to make
-Date: Sun, 13 Dec 2026 14:46:00 +0000
-Message-ID: <601692.r6320446261@nixpkgs.nixlore.dev>
-In-Reply-To: <601692@nixpkgs.nixlore.dev>
-References: <601692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.11] romm: Add required systemd services for scan and streaming workers
+Date: Sun, 13 Dec 2026 14:46:16 +0000
+Message-ID: <601874.merged.1797173176@nixpkgs.nixlore.dev>
+In-Reply-To: <601874@nixpkgs.nixlore.dev>
+References: <601874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601692#pullrequestreview-6320446261
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601874
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, thanks!
-
-Reviewed-by: Defelo <Defelo@users.noreply.github.com>
+Merged into release-26.11 as 06f0f5621b6b1ed2547fe48bc004a75079dd433f.
