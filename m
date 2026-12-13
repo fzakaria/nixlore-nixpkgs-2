@@ -1,56 +1,97 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opengothic: 1.0.3756 -> 1.0.4259
-Date: Sun, 13 Dec 2026 12:42:02 +0000
-Message-ID: <601833@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opengothic: 1.0.3756 -> 1.0.4259
+Date: Sun, 13 Dec 2026 12:42:03 +0000
+Message-ID: <601833.patch.e8a293adae11@nixpkgs.nixlore.dev>
+In-Reply-To: <601833@nixpkgs.nixlore.dev>
+References: <601833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601833/commits/e8a293adae11c4eb7a39a6205203535a2a6f6e1f
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update bot log: https://nixpkgs-update-logs.nixos.org/opengothic/2026-12-13.log
-
-Release: https://github.com/Try/OpenGothic/releases/tag/opengothic-v1.0.4259
-Diff: https://github.com/Try/OpenGothic/compare/v0.92...opengothic-v1.0.4259
-
 Assisted-by: Claude Code (claude-opus-5-5)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601833
-base-commit: 372296496a0397f72178e34f705cf27addfd0013
+ pkgs/by-name/op/opengothic/package.nix | 31 +++++++++++++-------------
+ 1 file changed, 16 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/by-name/op/opengothic/package.nix b/pkgs/by-name/op/opengothic/package.nix
+index 9a6c369b7f90..0acb5fbf734b 100644
+--- a/pkgs/by-name/op/opengothic/package.nix
++++ b/pkgs/by-name/op/opengothic/package.nix
+@@ -2,7 +2,6 @@
+   alsa-lib,
+   cmake,
+   fetchFromGitHub,
+-  fetchpatch,
+   glslang,
+   imagemagick,
+   lib,
+@@ -12,6 +11,7 @@
+   libxcursor,
+   makeWrapper,
+   ninja,
++  rapidjson,
+   stdenv,
+   vulkan-headers,
+   vulkan-loader,
+@@ -19,23 +19,22 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "opengothic";
+-  version = "1.0.3756";
++  version = "1.0.4259";
+ 
+   src = fetchFromGitHub {
+     owner = "Try";
+     repo = "OpenGothic";
+-    rev = "refs/tags/v0.92";
++    rev = "refs/tags/opengothic-v1.0.4259";
+     fetchSubmodules = true;
+-    hash = "sha256-6HCBmSjzV3nVDuD/7im6NtWLkDu+V+in2lUloEhp3Cc=";
++    hash = "sha256-TTjyJZ5VsE0NPGnI/xlh+FoEFiK6AfK7Wy7YQeWOb9w=";
+   };
+ 
+-  patches = [
+-    # fix typo in cpu32 (popString returned a std::string built from a null pointer)
+-    (fetchpatch {
+-      url = "https://github.com/Try/OpenGothic/commit/c330012e8cd9568f177360f8da9bcd66ff89c5e9.patch";
+-      hash = "sha256-mkGynAcBGNm5wEFVGrQ+2DjAX/z9CHkiaOUyosb551s=";
+-    })
+-  ];
++  # Bundled rapidjson 1.1.0 doesn't compile with newer Clang, use the one from nixpkgs
++  postPatch = ''
++    rm -r lib/rapidjson
++    substituteInPlace CMakeLists.txt \
++      --replace-fail "include_directories(lib/rapidjson/include)" ""
++  '';
+ 
+   nativeBuildInputs = [
+     cmake
+@@ -48,7 +47,10 @@ stdenv.mkDerivation (finalAttrs: {
+     libicns
+   ];
+ 
+-  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
++  buildInputs = [
++    rapidjson
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
+     alsa-lib
+     libglvnd
+     libx11
+@@ -77,10 +79,9 @@ stdenv.mkDerivation (finalAttrs: {
+     mv $out/bin/Gothic2Notr $contents/MacOS/
+     makeWrapper $contents/MacOS/Gothic2Notr $out/bin/Gothic2Notr
+ 
+-    # upstream ships a single 246x256 icon
++    # the last image in upstream's icon.ico is the 256x256 one
+     for size in 16 32 128 256; do
+-      magick ../icon.ico -background none -gravity center -extent 256x256 \
+-        -resize ''${size}x''${size} icon_$size.png
++      magick '../icon.ico[-1]' -resize ''${size}x''${size} icon_$size.png
+     done
+     png2icns $contents/Resources/OpenGothic.icns icon_{16,32,128,256}.png
+ 
