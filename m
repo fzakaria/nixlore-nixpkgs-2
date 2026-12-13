@@ -1,15 +1,23 @@
-From: "ZeikoFr" <ZeikoFr@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3.withPackgages `qiskit` collision
-Date: Mon, 07 Dec 2026 22:15:19 +0000
-Message-ID: <109622.closed.1796681719@nixpkgs.nixlore.dev>
-In-Reply-To: <109622@nixpkgs.nixlore.dev>
-References: <109622@nixpkgs.nixlore.dev>
+Subject: CI: PRs with `Assisted-by:` commits are (wrongly) labelled `llm-assisted`
+Date: Sun, 13 Dec 2026 23:59:32 +0000
+Message-ID: <602126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109622
-X-GitHub-Login: ZeikoFr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/602126
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+[The Automation/AI Policy in CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) requires disclosures of non-trivial automation during contribution, which is not limited to LLM-based AI tools.
+
+However, current CI labels every PR which contains the "Assisted-by:" commit messages as `llm-assisted`, which is not aligned to the Automation/AI Policy.
+
+Possible solutions include:
+* Give the `llm-assisted` label a better name
+* Instruct contributors in `CONTRIBUTING.md` to manually remove the label from their PRs when LLMs are not involved.
+* Introduce more informative `Assisted-by:` statements to distinguish LLM-assisted commits from other kinds of automation.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/602126
