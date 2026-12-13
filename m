@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Golbinex" <Golbinex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pi-acp: 0.0.35 -> 0.0.36
-Date: Sun, 13 Dec 2026 19:03:38 +0000
-Message-ID: <601597.c7678388151@nixpkgs.nixlore.dev>
-In-Reply-To: <601597@nixpkgs.nixlore.dev>
-References: <601597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] adguardhome: 1.0.0 -> 1.0.2
+Date: Sun, 13 Dec 2026 19:03:51 +0000
+Message-ID: <601948.c7678391417@nixpkgs.nixlore.dev>
+In-Reply-To: <601948@nixpkgs.nixlore.dev>
+References: <601948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601597#issuecomment-7678388151
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601948#issuecomment-7678391417
+X-GitHub-Login: Golbinex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+## `nixpkgs-review` result
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/8177
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 601948`
+Commit: `2229b21104933d608ed9f0d10a96cf8d958e7b30`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- adguardhome
