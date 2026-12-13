@@ -1,15 +1,39 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proton-ge-bin: GE-Proton11-16 -> GE-Proton11-18
-Date: Sun, 13 Dec 2026 17:43:07 +0000
-Message-ID: <601508.r6321216620@nixpkgs.nixlore.dev>
-In-Reply-To: <601508@nixpkgs.nixlore.dev>
-References: <601508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] paperless-ngx: 3.5.1 -> 3.6.0
+Date: Sun, 13 Dec 2026 17:44:00 +0000
+Message-ID: <601443.c7677119017@nixpkgs.nixlore.dev>
+In-Reply-To: <601443@nixpkgs.nixlore.dev>
+References: <601443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601508#pullrequestreview-6321216620
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601443#issuecomment-7677119017
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should skip 11-18, it's quite buggy (made MH Wilds unplayable in my case). GE himself recommend against it https://github.com/GloriousEggroll/proton-ge-custom/releases/tag/GE-Proton11-18.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 601443 --checkout commit`
+Commit: `925970ccae0b8d8a9a8ad8182fb5b837cdf64de8`
+
+---
+### `aarch64-darwin`
+
+  ✅ 13 packages built:
+
+- python313Packages.langgraph-checkpoint-sqlite
+- python313Packages.sqlite-vec
+- python313Packages.tantivy
+- python313Packages.whoosh-compat
+- python313Packages.lancedb
+- python314Packages.lancedb
+- python314Packages.sqlite-vec
+- python314Packages.tantivy
+- python314Packages.whoosh-compat
+- sqlite-vec
+- python314Packages.langgraph-checkpoint-sqlite
+- paperless-ngx
+- headroom
