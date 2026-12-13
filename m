@@ -1,133 +1,124 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] centrifugo: disable webtransport test on darwin
-Date: Sun, 13 Dec 2026 20:01:55 +0000
-Message-ID: <601987.patch.1d9023663525@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] doggo: disable http3 test on darwin
+Date: Sun, 13 Dec 2026 20:01:56 +0000
+Message-ID: <601987.patch.504098dbed89@nixpkgs.nixlore.dev>
 In-Reply-To: <601987@nixpkgs.nixlore.dev>
 References: <601987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601987/commits/1d9023663525128abdb2e35b9b7f5baf3a34b433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601987/commits/504098dbed8954c62a86b1b56939978a6e1eba61
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ce/centrifugo/package.nix | 92 ++++++++++++++------------
- 1 file changed, 51 insertions(+), 41 deletions(-)
+ pkgs/by-name/do/doggo/package.nix | 97 +++++++++++++++++--------------
+ 1 file changed, 53 insertions(+), 44 deletions(-)
 
-diff --git a/pkgs/by-name/ce/centrifugo/package.nix b/pkgs/by-name/ce/centrifugo/package.nix
-index ad91bc2a803d..92de069c1916 100644
---- a/pkgs/by-name/ce/centrifugo/package.nix
-+++ b/pkgs/by-name/ce/centrifugo/package.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   buildGoModule,
-   fetchFromGitHub,
+diff --git a/pkgs/by-name/do/doggo/package.nix b/pkgs/by-name/do/doggo/package.nix
+index 3bb8b771f59f..351c9c0f028a 100644
+--- a/pkgs/by-name/do/doggo/package.nix
++++ b/pkgs/by-name/do/doggo/package.nix
+@@ -7,49 +7,58 @@
    nix-update-script,
-@@ -14,54 +15,63 @@ let
-     "425599:eyJrIjoi"
-     + "OWJhMTcyZGNjN2FkYjEzM2E1OTQwZjIyMTU3MTBjMjUyYzAyZWE2MSIsIm4iOiJVc2FnZSBTdGF0cyIsImlkIjo2NDUzOTN9";
- in
+ }:
+ 
 -buildGoModule (finalAttrs: {
--  pname = "centrifugo";
--  version = "6.9.6";
+-  pname = "doggo";
+-  version = "1.4.2";
+-
+-  src = fetchFromGitHub {
+-    owner = "mr-karan";
+-    repo = "doggo";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-ar/0Q54PutWdtqqNDP2rS3zfqBT36UmfcFQM8AU1yu0=";
+-  };
+-
+-  vendorHash = "sha256-syOzmcvAvcQ81emSMdYhDWajMnci4Hd/18s/I7rDNc8=";
+-  nativeBuildInputs = [ installShellFiles ];
+-  subPackages = [ "cmd/doggo" ];
+-
+-  ldflags = [
+-    "-s"
+-    "-X main.buildVersion=v${finalAttrs.version}"
+-  ];
+-
+-  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+-    installShellCompletion --cmd doggo \
+-      --bash <($out/bin/doggo completions bash) \
+-      --fish <($out/bin/doggo completions fish) \
+-      --zsh <($out/bin/doggo completions zsh)
+-  '';
+-
+-  passthru.updateScript = nix-update-script { };
+-
+-  __darwinAllowLocalNetworking = true;
+-
+-  meta = {
+-    homepage = "https://github.com/mr-karan/doggo";
+-    description = "Command-line DNS Client for Humans. Written in Golang";
+-    mainProgram = "doggo";
+-    longDescription = ''
+-      doggo is a modern command-line DNS client (like dig) written in Golang.
+-      It outputs information in a neat concise manner and supports protocols like DoH, DoT, DoQ, and DNSCrypt as well
 +buildGoModule (
 +  finalAttrs:
 +  {
-+    pname = "centrifugo";
-+    version = "6.9.6";
- 
--  src = fetchFromGitHub {
--    owner = "centrifugal";
--    repo = "centrifugo";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-Tx64oIRGVymqhMHZ8xv8axhAiENbMszna1uj9gdSteE=";
--  };
++    pname = "doggo";
++    version = "1.4.2";
++
 +    src = fetchFromGitHub {
-+      owner = "centrifugal";
-+      repo = "centrifugo";
++      owner = "mr-karan";
++      repo = "doggo";
 +      rev = "v${finalAttrs.version}";
-+      hash = "sha256-Tx64oIRGVymqhMHZ8xv8axhAiENbMszna1uj9gdSteE=";
++      hash = "sha256-ar/0Q54PutWdtqqNDP2rS3zfqBT36UmfcFQM8AU1yu0=";
 +    };
- 
--  vendorHash = "sha256-Ps9twv+q0looN4WHr4wYof1ri/Xy99M13zMpZDItLOQ=";
-+    vendorHash = "sha256-Ps9twv+q0looN4WHr4wYof1ri/Xy99M13zMpZDItLOQ=";
- 
--  ldflags = [
--    "-s"
--    "-w"
--    "-X=github.com/centrifugal/centrifugo/v6/internal/build.Version=${finalAttrs.version}"
--    "-X=github.com/centrifugal/centrifugo/v6/internal/build.UsageStatsEndpoint=${statsEndpoint}"
--    "-X=github.com/centrifugal/centrifugo/v6/internal/build.UsageStatsToken=${statsToken}"
--  ];
++
++    vendorHash = "sha256-syOzmcvAvcQ81emSMdYhDWajMnci4Hd/18s/I7rDNc8=";
++    nativeBuildInputs = [ installShellFiles ];
++    subPackages = [ "cmd/doggo" ];
++
 +    ldflags = [
 +      "-s"
-+      "-w"
-+      "-X=github.com/centrifugal/centrifugo/v6/internal/build.Version=${finalAttrs.version}"
-+      "-X=github.com/centrifugal/centrifugo/v6/internal/build.UsageStatsEndpoint=${statsEndpoint}"
-+      "-X=github.com/centrifugal/centrifugo/v6/internal/build.UsageStatsToken=${statsToken}"
++      "-X main.buildVersion=v${finalAttrs.version}"
 +    ];
- 
--  excludedPackages = [
--    "./internal/gen/api"
--  ];
-+    excludedPackages = [
-+      "./internal/gen/api"
-+    ];
- 
--  __darwinAllowLocalNetworking = true;
++
++    postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++      installShellCompletion --cmd doggo \
++        --bash <($out/bin/doggo completions bash) \
++        --fish <($out/bin/doggo completions fish) \
++        --zsh <($out/bin/doggo completions zsh)
+     '';
+-    license = lib.licenses.gpl3Only;
+-    maintainers = with lib.maintainers; [
+-      georgesalkhouri
+-      ma27
++
++    passthru.updateScript = nix-update-script { };
++
 +    __darwinAllowLocalNetworking = true;
- 
--  passthru = {
--    updateScript = nix-update-script { };
--    tests = {
--      inherit (nixosTests) centrifugo;
--      version = testers.testVersion {
--        package = centrifugo;
--        command = "centrifugo version";
--        version = "v${finalAttrs.version}";
-+    passthru = {
-+      updateScript = nix-update-script { };
-+      tests = {
-+        inherit (nixosTests) centrifugo;
-+        version = testers.testVersion {
-+          package = centrifugo;
-+          command = "centrifugo version";
-+          version = "v${finalAttrs.version}";
-+        };
-       };
-     };
--  };
- 
--  meta = {
--    description = "Scalable real-time messaging server";
--    homepage = "https://centrifugal.dev";
--    changelog = "https://github.com/centrifugal/centrifugo/releases/tag/v${finalAttrs.version}";
--    license = lib.licenses.asl20;
--    maintainers = [
--      lib.maintainers.tie
--      lib.maintainers.valodim
++
 +    meta = {
-+      description = "Scalable real-time messaging server";
-+      homepage = "https://centrifugal.dev";
-+      changelog = "https://github.com/centrifugal/centrifugo/releases/tag/v${finalAttrs.version}";
-+      license = lib.licenses.asl20;
-+      maintainers = [
-+        lib.maintainers.tie
-+        lib.maintainers.valodim
++      homepage = "https://github.com/mr-karan/doggo";
++      description = "Command-line DNS Client for Humans. Written in Golang";
++      mainProgram = "doggo";
++      longDescription = ''
++        doggo is a modern command-line DNS client (like dig) written in Golang.
++        It outputs information in a neat concise manner and supports protocols like DoH, DoT, DoQ, and DNSCrypt as well
++      '';
++      license = lib.licenses.gpl3Only;
++      maintainers = with lib.maintainers; [
++        georgesalkhouri
++        ma27
 +      ];
-+      mainProgram = "centrifugo";
 +    };
 +  }
 +  // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
 +    checkFlags = [
 +      # QUIC over loopback is denied by the sandbox
-+      "-skip=^TestWebTransportWithLogMiddleware$"
++      "-skip=^TestCLIUsesHTTP3ForDOH$"
      ];
--    mainProgram = "centrifugo";
 -  };
 -})
 +  }
