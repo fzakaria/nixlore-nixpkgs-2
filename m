@@ -1,29 +1,44 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "taranarmo" <taranarmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nmrs-gui: init at 2.3.0
-Date: Sun, 13 Dec 2026 15:40:20 +0000
-Message-ID: <601343.rc4904851604@nixpkgs.nixlore.dev>
-In-Reply-To: <601343.rc4901804239@nixpkgs.nixlore.dev>
-References: <601343@nixpkgs.nixlore.dev> <601343.rc4901804239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lfortran: 0.69.0 -> 0.70.0
+Date: Sun, 13 Dec 2026 15:41:02 +0000
+Message-ID: <601893.c7675211364@nixpkgs.nixlore.dev>
+In-Reply-To: <601893@nixpkgs.nixlore.dev>
+References: <601893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601343#discussion_r4904851604
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601893#issuecomment-7675211364
+X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/nm/nmrs-gui/package.nix b/pkgs/by-name/nm/nmrs-gui/package.nix
-> @@ -0,0 +1,80 @@
-> [...]
-> +    install -Dm644 nmrs.desktop -t $out/share/applications
-> +    install -Dm644 assets/nmrs.svg -t $out/share/icons/hicolor/scalable/apps
-> +    install -Dm644 nmrs-tray.service -t $out/lib/systemd/user
-> +    substituteInPlace $out/lib/systemd/user/nmrs-tray.service \
-> +      --replace-fail /usr/bin/nmrs-gui $out/bin/nmrs-gui
-> +  '';
-> +
-> +  # These are dlopen()ed at runtime
+## :white_check_mark: `nixpkgs-review` result
 
-Overriding LD_LIBRARY_PATH is generally avoided and should be used as a last resort.[^1]
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
 
-[^1]: https://discourse.nixos.org/t/using-nix-run-to-run-a-rust-program-fails-but-entering-the-devshell-and-using-cargo-run-works-whats-going-on/64894/5
+Command: `nixpkgs-review pr 601893`
+Commit: [`b615b560012d9630d8649d562a26fd759f6730ab`](https://github.com/NixOS/nixpkgs/commit/b615b560012d9630d8649d562a26fd759f6730ab) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b615b560012d9630d8649d562a26fd759f6730ab..pull/601893/head))
+Merge: [`956c69d415a98da400f5e55679bddb819d4e0f83`](https://github.com/NixOS/nixpkgs/commit/956c69d415a98da400f5e55679bddb819d4e0f83)
+
+Logs: https://github.com/taranarmo/nixpkgs-review-gha/actions/runs/49127457649/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lfortran
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lfortran
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- lfortran
