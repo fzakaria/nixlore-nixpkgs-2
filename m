@@ -1,26 +1,30 @@
-From: "yangm97" <yangm97@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/zfs: less footguns
-Date: Sun, 13 Dec 2026 00:04:10 +0000
-Message-ID: <495581.c7662486269@nixpkgs.nixlore.dev>
-In-Reply-To: <495581@nixpkgs.nixlore.dev>
-References: <495581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oci-cli: 3.97.1 -> 3.98.0
+Date: Sun, 13 Dec 2026 00:15:40 +0000
+Message-ID: <601606.c7662651038@nixpkgs.nixlore.dev>
+In-Reply-To: <601606@nixpkgs.nixlore.dev>
+References: <601606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495581#issuecomment-7662486269
-X-GitHub-Login: yangm97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601606#issuecomment-7662651038
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213000410.rgWpU2LLW4FmVrp0YgBDuWkXWzCNMUQNS-t_lIPISXY@z>
 
-It should be noted that on ZFS native platforms, the root pool is imported by the kernel itself and there is code in place to specifically skip host id and cache/imported status checks for the root pool. It also skips creating the cache file for root pools.
+@FKouhai wants to merge this PR.
 
-https://github.com/openzfs/zfs/blob/47e36ce1d587e8048b2a0596c4c95e95a932c99d/module/os/freebsd/zfs/spa_os.c#L173
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: FKouhai is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: FKouhai is a maintainer of all touched packages on the master branch.
 
-https://github.com/openzfs/zfs/blob/47e36ce1d587e8048b2a0596c4c95e95a932c99d/module/zfs/spa.c#L4630
-
-https://github.com/openzfs/zfs/blob/47e36ce1d587e8048b2a0596c4c95e95a932c99d/module/zfs/spa_config.c#L519
-
-I understand the intent was to make zfs safer on nixOS, but force importing the root pool is actually the correct behavior. 
-
-Also this change did not come with an export script in the installer image so anyone installing from 26.11 who don't manually export their pool before rebooting will be met with an unbootable system, and if they did not set a root password their systemd-rescue shell would not open, forcing a reboot back into the installer for recovery of the just installed system. Ask me how I know ;)
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
