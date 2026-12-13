@@ -1,48 +1,24 @@
-From: "Samuel Tschiedel" <mukaobr@gmail.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] setJavaClassPath: don't set empty CLASSPATH
-Date: Sun, 13 Dec 2026 17:04:52 +0000
-Message-ID: <601930.patch.eefd1fecf64b@nixpkgs.nixlore.dev>
-In-Reply-To: <601930@nixpkgs.nixlore.dev>
-References: <601930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/lua: describe what lua and luaPackages refer to
+Date: Sun, 13 Dec 2026 17:05:04 +0000
+Message-ID: <601906.rc4905190393@nixpkgs.nixlore.dev>
+In-Reply-To: <601906.rc4905170261@nixpkgs.nixlore.dev>
+References: <601906@nixpkgs.nixlore.dev> <601906.rc4905170261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601930/commits/eefd1fecf64baabc17f4c565254712d9d7755a75
-X-GitHub-Login: aisamu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601906#discussion_r4905190393
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The statement marks `CLASSPATH` for export even when there are no jars
-found, which causes `nix develop` (and `nix print-dev-env`) to export an
-empty value:
+> diff --git a/doc/languages-frameworks/lua.section.md b/doc/languages-frameworks/lua.section.md
+> @@ -287,7 +291,8 @@ Using the `withPackages` function, the previous example for the luafilesystem en
+>  lua.withPackages (ps: [ ps.luafilesystem ])
+>  ```
+>  
+> -`withPackages` passes the correct package set for the specific interpreter version as an argument to the function. In the above example, `ps` equals `luaPackages`.
+> +`withPackages` passes the correct package set for the specific interpreter version as an argument to the function.
+> +In the above example, `ps` equals `lua.pkgs`.
 
-```sh
-$> env -u CLASSPATH nix print-dev-env --impure --expr \
-     'let pkgs = import ./. {}; in pkgs.mkShell { packages = [ pkgs.setJavaClassPath ]; }' \
-     | grep -E '^(export )?CLASSPATH(=|$)'
-> CLASSPATH=''
-> export CLASSPATH
-```
-
-As a side-effect, `CLASSPATH` is no longer considered `unset` by
-operators such as `make`'s `?=`
-
-Since 7a77629490189757cf53972181c7aac1bd6a5257, the hook now handles an
-unset `CLASSPATH`, making the removed statement redundant anyway.
----
- pkgs/by-name/se/setJavaClassPath/set-java-classpath.sh | 2 --
- 1 file changed, 2 deletions(-)
-
-diff --git a/pkgs/by-name/se/setJavaClassPath/set-java-classpath.sh b/pkgs/by-name/se/setJavaClassPath/set-java-classpath.sh
-index 445fa56d61de..80ad49987f9d 100644
---- a/pkgs/by-name/se/setJavaClassPath/set-java-classpath.sh
-+++ b/pkgs/by-name/se/setJavaClassPath/set-java-classpath.sh
-@@ -1,8 +1,6 @@
- # This setup hook adds every JAR in the share/java subdirectories of
- # the build inputs to $CLASSPATH.
- 
--export CLASSPATH
--
- addPkgToClassPath () {
-     local jar
-     for jar in $1/share/java/*.jar; do
+Thanks, good call. I switched the example to `lua5_5.withPackages`, so `ps` is now `lua5_5.pkgs` (`lua55Packages`), and reworded the `lua5_1` lead-in to match.
