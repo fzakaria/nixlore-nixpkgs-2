@@ -1,12 +1,12 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] brutespray, goeland, koffan, kube-state-metrics, matterircd, nfpm, ocm-cli, parlay, pat, phrase-cli, pyroscope, spruce, src-cli, trillian, tusd: allow local networking on darwin
+Subject: Re: [PATCH 0/8] abracadabra, libcircle, nfs-ganesha, ntirpc and 4 more: enable strictDeps and structuredAttrs
 Date: Sun, 13 Dec 2026 23:40:04 +0000
-Message-ID: <600999.closed.1797205204@nixpkgs.nixlore.dev>
-In-Reply-To: <600999@nixpkgs.nixlore.dev>
-References: <600999@nixpkgs.nixlore.dev>
+Message-ID: <601000.closed.1797205204@nixpkgs.nixlore.dev>
+In-Reply-To: <601000@nixpkgs.nixlore.dev>
+References: <601000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601000
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
