@@ -1,12 +1,12 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] fcitx5-{gtk,lua,rime,table-extra,table-other}: enable strictDeps and structuredAttrs
+Subject: Re: [PATCH 0/7] confy, meteor, palette, shipments and 3 more: enable strictDeps and structuredAttrs
 Date: Sun, 13 Dec 2026 23:40:14 +0000
-Message-ID: <601195.closed.1797205214@nixpkgs.nixlore.dev>
-In-Reply-To: <601195@nixpkgs.nixlore.dev>
-References: <601195@nixpkgs.nixlore.dev>
+Message-ID: <601197.closed.1797205214@nixpkgs.nixlore.dev>
+In-Reply-To: <601197@nixpkgs.nixlore.dev>
+References: <601197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601197
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
