@@ -1,31 +1,15 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.dedalus: init at 3.0.5
-Date: Sun, 13 Dec 2026 21:58:18 +0000
-Message-ID: <600199.rc4906456395@nixpkgs.nixlore.dev>
-In-Reply-To: <600199.patch.c27e2aaa4449@nixpkgs.nixlore.dev>
-References: <600199@nixpkgs.nixlore.dev> <600199.patch.c27e2aaa4449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rainbowstream: 1.5.5 -> 1.3.7
+Date: Sun, 13 Dec 2026 21:58:24 +0000
+Message-ID: <438544.c7681174996@nixpkgs.nixlore.dev>
+In-Reply-To: <438544@nixpkgs.nixlore.dev>
+References: <438544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600199#discussion_r4906456395
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438544#issuecomment-7681174996
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dedalus/default.nix b/pkgs/development/python-modules/dedalus/default.nix
-> @@ -0,0 +1,117 @@
-> [...]
-> +
-> +  meta = {
-> +    description = "A flexible framework for solving PDEs with modern spectral methods";
-> +    longDescription = "Dedalus is a flexible framework for solving partial differential equations using modern spectral methods. The code is open-source and developed by a team of researchers studying astrophysical, geophysical, and biological fluid dynamics.";
-> +    homepage = "https://dedalus-project.github.io/";
-> +    changelog = "https://github.com/DedalusProject/dedalus/releases/tag/v${finalAttrs.version}";
-> +    downloadPage = "https://github.com/DedalusProject/dedalus";
-> +    license = lib.licenses.gpl3;
-
-```suggestion
-    license = lib.licenses.gpl3Only;
-```
-
-Just `gpl3` is deprecated. It should be either `gpl3Plus` or `gpl3Only` (in accordance with SPDX). I _think_ upstream intends to use `gpl3Only` looking at `dedalus/__init__.py`.
+'rainbowstream' has been removed because the Twitter streaming API it depends on was retired
