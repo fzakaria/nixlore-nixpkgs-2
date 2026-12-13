@@ -1,29 +1,25 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python3Packages.devpi-*: updates & broken test
-Date: Fri, 11 Dec 2026 18:52:20 +0000
-Message-ID: <584100.rc4892369374@nixpkgs.nixlore.dev>
+Date: Sun, 13 Dec 2026 17:15:49 +0000
+Message-ID: <584100.rc4905232368@nixpkgs.nixlore.dev>
 In-Reply-To: <584100.patch.47981bd86a80@nixpkgs.nixlore.dev>
 References: <584100@nixpkgs.nixlore.dev> <584100.patch.47981bd86a80@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584100#discussion_r4892369374
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584100#discussion_r4905232368
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211185220.DUsrBiE_Q8AzUzb2AAaT8wYVcHeoktjoQSkRf5Et7kw@z>
+Message-ID: <20261213171549.ElbubwEQXhPtlKTSPfyx_pVGzvF8jhKcxkSHJrLndcc@z>
 
 > diff --git a/pkgs/by-name/de/devpi-client/package.nix b/pkgs/by-name/de/devpi-client/package.nix
+> @@ -69,14 +69,20 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+>  
+>    pythonImportsCheck = [ "devpi" ];
+>  
+> -  passthru.updateScript = nix-update-script { };
+> +  passthru.updateScript = nix-update-script {
+> +    extraArgs = [
 
-```suggestion
-  passthru.updateScript = nix-update-script {
-      extraArgs = [
-      "--version-regex"
-      "client-[0-9.]+"
-    ];
-  };
-```
-
-Look at `src.tag` and see if it has a prefix such as `client-`, `server-`, `web-`, or `common-`. These are all coming from the same repo (a "monorepo") and you should configure `nix-update-script` with `--version-regex`.
-
-(In other words, apply this change to the client, server, web, and common packages.)
+Add `passthru.skipBulkUpdate = true;` above the update script.
