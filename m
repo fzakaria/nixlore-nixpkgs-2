@@ -1,55 +1,85 @@
-From: "EllieBytes" <EllieBytes@users.noreply.github.com>
+From: "Ellie Johnston" <jellie7118@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cosmic-ext-applet-now-playing: init at 0.2.1
-Date: Sun, 13 Dec 2026 02:29:48 +0000
-Message-ID: <601640@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cosmic-ext-applet-now-playing: init at 0.2.1
+Date: Sun, 13 Dec 2026 02:29:49 +0000
+Message-ID: <601640.patch.baec66aa1048@nixpkgs.nixlore.dev>
+In-Reply-To: <601640@nixpkgs.nixlore.dev>
+References: <601640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601640
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601640/commits/baec66aa1048f563a9acf7504e4516d47dd2d3bf
 X-GitHub-Login: EllieBytes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added package for `cosmic-ext-applet-now-playing`, A small COSMIC panel applet that shows what is currently playing via MPRIS.
-Added since there are not many COSMIC MPRIS applets already on nixpkgs.
-
-## Things done
-
-- Added package for `cosmic-ext-applet-now-playing` @ v0.2.1
-- Added `EllieBytes` to the maintainers list.
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601640
-base-commit: 325ca495cd9977ffb2c443c8f1ae190837d61e22
+ .../cosmic-ext-applet-now-playing/package.nix | 60 +++++++++++++++++++
+ 1 file changed, 60 insertions(+)
+ create mode 100644 pkgs/by-name/co/cosmic-ext-applet-now-playing/package.nix
+
+diff --git a/pkgs/by-name/co/cosmic-ext-applet-now-playing/package.nix b/pkgs/by-name/co/cosmic-ext-applet-now-playing/package.nix
+new file mode 100644
+index 000000000000..47ba498933e2
+--- /dev/null
++++ b/pkgs/by-name/co/cosmic-ext-applet-now-playing/package.nix
+@@ -0,0 +1,60 @@
++{
++  lib,
++  stdenv,
++  rustPlatform,
++  fetchFromGitHub,
++  fetchpatch,
++  just,
++  libcosmicAppHook,
++  dbus,
++  libxkbcommon,
++  wayland,
++  vulkan-loader,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "cosmic-ext-applet-now-playing";
++  version = "0.2.1";
++
++  src = fetchFromGitHub {
++    owner = "cosmic-utils";
++    repo = "cosmic-ext-applet-now-playing";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-itvWz4c4xLuGfZbIFEgmWpLoe/NVotVoxTjtWfnj5eQ=";
++  };
++
++  cargoHash = "sha256-4Kpkcvt+X1sUijPAhqNiqwpBucZgLG25ovw/X0TyVOc=";
++
++  nativeBuildInputs = [
++    just
++    libcosmicAppHook
++    rustPlatform.bindgenHook
++  ];
++
++  buildInputs = [ dbus libxkbcommon wayland vulkan-loader ];
++
++  dontUseJustBuild = true;
++  dontUseJustCheck = true;
++
++  justFlags = [
++    "--set"
++    "prefix"
++    (placeholder "out")
++    "--set"
++    "bin-src"
++    "target/${stdenv.hostPlatform.rust.cargoShortTarget}/release/cosmic-ext-applet-now-playing"
++  ];
++
++  passthru.updateScript = nix-update-script {};
++
++  meta = {
++    changelog = "https://github.com/cosmic-utils/cosmic-ext-applet-now-playing/releases/tag/v0.2.1";
++    description = "A small COSMIC panel applet that shows what is currently playing via MPRIS.";
++    homepage = "https://github.com/cosmic-utils/cosmic-ext-applet-now-playing";
++    license = lib.licenses.gpl3Only;
++    mainProgram = "cosmic-ext-applet-now-playing";
++    maintainers = with lib.maintainers; [ EllieBytes ];
++    platforms = lib.platforms.linux;
++  };
++})
