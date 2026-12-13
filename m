@@ -1,34 +1,21 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-next] libvpx: fix loongarch64-linux build
-Date: Sun, 13 Dec 2026 09:27:33 +0000
-Message-ID: <601759@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.torch: add nvplSupport
+Date: Sun, 13 Dec 2026 09:29:26 +0000
+Message-ID: <601760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601759
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601760
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213092733.xCPUi9JzKTwjIznJf7wlESHbKim1bgt1Oz3hCL31z7k@z>
 
-```
-configure flags: --prefix=/nix/store/mhxr4jqrjxr2vdxvlfj0fhh2i46mq249-libvpx-1.17.0 --enable-vp8 --enable-vp8-encoder --enable-vp8-decoder --enable-vp9 --enable-vp9-encoder --enable-vp9-decoder --disable-extra-warnings --disable-werror --disable-install-docs --enable-install-bins --enable-install-libs --disable-install-srcs --disable-debug --disable-gprof --disable-gcov --enable-pic --enable-optimizations --enable-runtime-cpu-detect --disable-thumb --enable-libs --enable-examples --disable-docs --as=yasm --size-limit=5120x3200 --disable-codec-srcs --disable-debug-libs --disable-dequant-tokens --disable-dc-recon --enable-postproc --enable-vp9-postproc --enable-multithread --disable-internal-stats --enable-spatial-resampling --disable-realtime-only --disable-onthefly-bitpacking --disable-error-concealment --enable-shared --disable-small --disable-postproc-visualizer --disable-unit-tests --enable-webm-io --enable-libyuv --disable-decode-perf-tests --disable-encode-perf-tests --disable-multi-res-encoding --enable-temporal-denoising --enable-vp9-temporal-denoising --disable-coefficient-range-checking --enable-vp9-highbitdepth --disable-experimental --target=generic-gnu ''
-  enabling vp8
-  enabling vp9
-...
-  enabling vp9_highbitdepth
-  disabling experimental
-Unknown option "".
-See ./configure --help for available options.
-```
-https://hydra.nix4loong.cn/build/64212/step/6/log
 
 ## Things done
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] loongarch64-linux
   - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
@@ -58,6 +45,8 @@ https://hydra.nix4loong.cn/build/64212/step/6/log
 [Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601759
-base-commit: 1ace10509c2afaa712a1a824007a2e0aee182d93
+GitHub: https://github.com/NixOS/nixpkgs/pull/601760
+base-commit: 7bf5c65ca25b070359189b8c698492f2b6fa4349
