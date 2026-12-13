@@ -1,42 +1,42 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] python3Packages.validate-pyproject-schema-store: 2026.12.09 -> 2026.12.12
-Date: Sun, 13 Dec 2026 11:35:14 +0000
-Message-ID: <601807.patch.f2e541e230d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] python3Packages.workos: 10.9.0 -> 11.0.0
+Date: Sun, 13 Dec 2026 11:35:15 +0000
+Message-ID: <601807.patch.f42ae2873ce3@nixpkgs.nixlore.dev>
 In-Reply-To: <601807@nixpkgs.nixlore.dev>
 References: <601807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601807/commits/f2e541e230d403d3c5cddc15a3c8cd9ec256c0da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601807/commits/f42ae2873ce30180e387fd6bc10d4ea9e226ac77
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/henryiii/validate-pyproject-schema-store/compare/2026.12.09...2026.12.12
+Diff: https://github.com/workos/workos-python/compare/v10.9.0...v11.0.0
 
-Changelog: https://github.com/henryiii/validate-pyproject-schema-store/releases/tag/2026.12.12
+Changelog: https://github.com/workos/workos-python/blob/refs/tags/v11.0.0/CHANGELOG.md
 ---
- .../validate-pyproject-schema-store/default.nix               | 4 ++--
+ pkgs/development/python-modules/workos/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/validate-pyproject-schema-store/default.nix b/pkgs/development/python-modules/validate-pyproject-schema-store/default.nix
-index 3954eb44f04a..517cf45c1c5b 100644
---- a/pkgs/development/python-modules/validate-pyproject-schema-store/default.nix
-+++ b/pkgs/development/python-modules/validate-pyproject-schema-store/default.nix
-@@ -10,14 +10,14 @@
+diff --git a/pkgs/development/python-modules/workos/default.nix b/pkgs/development/python-modules/workos/default.nix
+index 88ccb52bb463..8dfda7193821 100644
+--- a/pkgs/development/python-modules/workos/default.nix
++++ b/pkgs/development/python-modules/workos/default.nix
+@@ -14,14 +14,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "validate-pyproject-schema-store";
--  version = "2026.12.09";
-+  version = "2026.12.12";
+   pname = "workos";
+-  version = "10.9.0";
++  version = "11.0.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "henryiii";
-     repo = "validate-pyproject-schema-store";
-     tag = finalAttrs.version;
--    hash = "sha256-yYJd24iEj0eo+6cy+XK4ZVtvJ9No1zMf3CG1j4fIWeA=";
-+    hash = "sha256-OWTGMhXdAxpDbterEYeSRMTqHT97p+iUUegkMgzeliM=";
+     owner = "workos";
+     repo = "workos-python";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-NF7D93EhquwdnPd2mQpgRhXnaT5lLoTJx+CGMMKAkXc=";
++    hash = "sha256-rJb/faj38HNA1tzqZ0MJsl04Ke/L1P+zjLAduCx1njc=";
    };
  
-   build-system = [ hatchling ];
+   build-system = [ uv-build ];
