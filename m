@@ -1,31 +1,31 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 61/80] prometheus-nextcloud-exporter: allow local networking on darwin
-Date: Sun, 13 Dec 2026 19:57:49 +0000
-Message-ID: <601985.patch.ef4b0e260653@nixpkgs.nixlore.dev>
+Subject: [PATCH 62/80] protoc-gen-connect-go: allow local networking on darwin
+Date: Sun, 13 Dec 2026 19:57:50 +0000
+Message-ID: <601985.patch.57fe42b40e08@nixpkgs.nixlore.dev>
 In-Reply-To: <601985@nixpkgs.nixlore.dev>
 References: <601985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601985/commits/ef4b0e2606531af255e65d64837b8e83ea140591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601985/commits/57fe42b40e0834f030376ee4b5c9de548416f033
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pr/prometheus-nextcloud-exporter/package.nix | 2 ++
+ pkgs/by-name/pr/protoc-gen-connect-go/package.nix | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/pr/prometheus-nextcloud-exporter/package.nix b/pkgs/by-name/pr/prometheus-nextcloud-exporter/package.nix
-index 28dfa1604780..750abfab047d 100644
---- a/pkgs/by-name/pr/prometheus-nextcloud-exporter/package.nix
-+++ b/pkgs/by-name/pr/prometheus-nextcloud-exporter/package.nix
-@@ -20,6 +20,8 @@ buildGoModule rec {
- 
-   passthru.tests = { inherit (nixosTests.prometheus-exporters) nextcloud; };
+diff --git a/pkgs/by-name/pr/protoc-gen-connect-go/package.nix b/pkgs/by-name/pr/protoc-gen-connect-go/package.nix
+index 5c5d16d3a7be..7970e664c3d2 100644
+--- a/pkgs/by-name/pr/protoc-gen-connect-go/package.nix
++++ b/pkgs/by-name/pr/protoc-gen-connect-go/package.nix
+@@ -21,6 +21,8 @@ buildGoModule (finalAttrs: {
+     "cmd/protoc-gen-connect-go"
+   ];
  
 +  __darwinAllowLocalNetworking = true;
 +
-   meta = {
-     description = "Prometheus exporter for Nextcloud servers";
-     homepage = "https://github.com/xperimental/nextcloud-exporter";
+   preCheck = ''
+     # test all paths
+     unset subPackages
