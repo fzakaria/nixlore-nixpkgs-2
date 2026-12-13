@@ -1,15 +1,24 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pipdeptree: 4.2.18 -> 4.2.20
-Date: Sun, 13 Dec 2026 00:48:08 +0000
-Message-ID: <601611.merged.1797122888@nixpkgs.nixlore.dev>
-In-Reply-To: <601611@nixpkgs.nixlore.dev>
-References: <601611@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] python3Packages.pipdeptree: 4.2.18 -> 4.2.20
+Date: Sun, 13 Dec 2026 00:48:31 +0000
+Message-ID: <601617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601611
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601617
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f1efa22d6c6d466a56f0e9dbe22df4b184e56c59.
+Bot-based backport to `release-26.11`, triggered by a label in #601611.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601617
+base-commit: 9ba6b75a871b82c535a5fcd0f0d729f6c422cb76
