@@ -1,35 +1,24 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] librelp: license is now Apache 2.0
-Date: Sun, 13 Dec 2026 17:54:37 +0000
-Message-ID: <601950.patch.486ec98697db@nixpkgs.nixlore.dev>
-In-Reply-To: <601950@nixpkgs.nixlore.dev>
-References: <601950@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.11] librelp: 1.12.0 -> 1.15.0
+Date: Sun, 13 Dec 2026 17:54:44 +0000
+Message-ID: <601951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601950/commits/486ec98697dbd1236d97f2780d77bfd029983014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601951
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/rsyslog/librelp/pull/345
-https://github.com/rsyslog/librelp/releases/tag/v1.15.0
+Bot-based backport to `release-26.11`, triggered by a label in #597896.
 
-(cherry picked from commit 4d7f4abbfed3a4ce35dfd17d031e8953b33d7ae8)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/by-name/li/librelp/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/li/librelp/package.nix b/pkgs/by-name/li/librelp/package.nix
-index 7749f40067fb..335cef474dfb 100644
---- a/pkgs/by-name/li/librelp/package.nix
-+++ b/pkgs/by-name/li/librelp/package.nix
-@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
-   meta = {
-     description = "Reliable logging library";
-     homepage = "https://www.librelp.com/";
--    license = lib.licenses.gpl2;
-+    license = lib.licenses.asl20;
-     platforms = lib.platforms.linux;
-   };
- })
+GitHub: https://github.com/NixOS/nixpkgs/pull/601951
+base-commit: b0627db964056ef6b847a816e82cd86add4a9e07
