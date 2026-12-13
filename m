@@ -1,50 +1,55 @@
-From: "faukah" <faukah@users.noreply.github.com>
+From: "faukah" <fau@faukah.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jbang: use versionCheckHook, fix PATH prefixing
-Date: Sun, 13 Dec 2026 13:44:56 +0000
-Message-ID: <601864@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jbang: use versionCheckHook, fix PATH prefixing
+Date: Sun, 13 Dec 2026 13:44:57 +0000
+Message-ID: <601864.patch.2a3e42b54077@nixpkgs.nixlore.dev>
+In-Reply-To: <601864@nixpkgs.nixlore.dev>
+References: <601864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601864/commits/2a3e42b54077d14b243da735ef494cddfe3b7140
 X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: faukah <fau@faukah.com>
+Change-Id: Id37beb8d29a93afb32a9b4b7067682db6a6a6964
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601864
-base-commit: 6d9d05a1da0661e18d8a4b50aa83dc15b115a1b0
+ pkgs/by-name/jb/jbang/package.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/jb/jbang/package.nix b/pkgs/by-name/jb/jbang/package.nix
+index f5a18c5cc5d9..548f1c82a194 100644
+--- a/pkgs/by-name/jb/jbang/package.nix
++++ b/pkgs/by-name/jb/jbang/package.nix
+@@ -7,6 +7,7 @@
+   bashNonInteractive,
+   coreutils,
+   curl,
++  versionCheckHook,
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -33,7 +34,7 @@ stdenv.mkDerivation rec {
+     cp -r . $out
+     wrapProgram $out/bin/jbang \
+       --set JAVA_HOME ${jdk} \
+-      --prefix PATH ${
++      --prefix PATH : ${
+         lib.makeBinPath [
+           (placeholder "out")
+           coreutils
+@@ -44,9 +45,10 @@ stdenv.mkDerivation rec {
+     runHook postInstall
+   '';
+ 
+-  installCheckPhase = ''
+-    $out/bin/jbang --version 2>&1 | grep -q "${version}"
+-  '';
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
+ 
+   meta = {
+     description = "Run java as scripts anywhere";
