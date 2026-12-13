@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [nothing to see here] lib: Add functionInfo
-Date: Mon, 09 Nov 2026 22:03:48 +0000
-Message-ID: <194992.c6752668267@nixpkgs.nixlore.dev>
-In-Reply-To: <194992@nixpkgs.nixlore.dev>
-References: <194992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tasks: 0.4.2 -> 0.4.3
+Date: Sun, 13 Dec 2026 07:52:58 +0000
+Message-ID: <601728.r6318678090@nixpkgs.nixlore.dev>
+In-Reply-To: <601728@nixpkgs.nixlore.dev>
+References: <601728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194992#issuecomment-6752668267
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601728#pullrequestreview-6318678090
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/from-argument-patterns-to-pattern-matching/81053/4
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
