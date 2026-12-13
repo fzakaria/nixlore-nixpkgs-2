@@ -1,67 +1,120 @@
 From: "GueLaKais" <koroyeldiores@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] dsssl: init at 1.79
-Date: Sun, 13 Dec 2026 11:35:10 +0000
-Message-ID: <601807.patch.a4ba8f0e5c46@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] docbook-utils: init at 0.6.15
+Date: Sun, 13 Dec 2026 11:35:11 +0000
+Message-ID: <601807.patch.94abf0714ef0@nixpkgs.nixlore.dev>
 In-Reply-To: <601807@nixpkgs.nixlore.dev>
 References: <601807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601807/commits/a4ba8f0e5c463da426d9f869eaac0d53eadf8c2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601807/commits/94abf0714ef00e9a8bedd22755e787c73eb06381
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ds/dsssl/package.nix | 42 +++++++++++++++++++++++++++++++
- 1 file changed, 42 insertions(+)
- create mode 100644 pkgs/by-name/ds/dsssl/package.nix
+ .../fix-configure-and-skip-docs.patch         | 26 ++++++++
+ pkgs/by-name/do/docbook-utils/package.nix     | 61 +++++++++++++++++++
+ 2 files changed, 87 insertions(+)
+ create mode 100644 pkgs/by-name/do/docbook-utils/fix-configure-and-skip-docs.patch
+ create mode 100644 pkgs/by-name/do/docbook-utils/package.nix
 
-diff --git a/pkgs/by-name/ds/dsssl/package.nix b/pkgs/by-name/ds/dsssl/package.nix
+diff --git a/pkgs/by-name/do/docbook-utils/fix-configure-and-skip-docs.patch b/pkgs/by-name/do/docbook-utils/fix-configure-and-skip-docs.patch
 new file mode 100644
-index 000000000000..ec2b8964ea43
+index 000000000000..c6fc8c86e9ff
 --- /dev/null
-+++ b/pkgs/by-name/ds/dsssl/package.nix
-@@ -0,0 +1,42 @@
++++ b/pkgs/by-name/do/docbook-utils/fix-configure-and-skip-docs.patch
+@@ -0,0 +1,26 @@
++diff --git a/configure.ac b/configure.ac
++--- a/configure.ac
+++++ b/configure.ac
++@@ -21,11 +21,11 @@
++ AC_SUBST(docdir)
++ 
++ dnl Checks for programs.
++-jade_bindirs="/usr/bin /usr/local/bin"
+++jade_bindirs="`echo $PATH | tr ':' ' '` /usr/bin /usr/local/bin"
++ AC_FIND_PROGRAM(nsgmls, $jade_bindirs, jade_bindir)
++ AC_SUBST(jade_bindir)
++ 
++-perl_bindirs="/usr/bin /usr/local/bin"
+++perl_bindirs="`echo $PATH | tr ':' ' '` /usr/bin /usr/local/bin"
++ AC_FIND_PROGRAM(perl, $perl_bindirs, perl_bindir)
++ AC_SUBST(perl_bindir)
++ 
++diff --git a/Makefile.am b/Makefile.am
++--- a/Makefile.am
+++++ b/Makefile.am
++@@ -1,4 +1,4 @@
++-SUBDIRS = backends bin doc frontends helpers
+++SUBDIRS = backends bin frontends helpers
++ 
++ sgmldudir = $(prefix)/share/sgml/docbook/utils-@VERSION@
++ sgmldu_DATA = docbook-utils.dsl
+diff --git a/pkgs/by-name/do/docbook-utils/package.nix b/pkgs/by-name/do/docbook-utils/package.nix
+new file mode 100644
+index 000000000000..01d6beae9934
+--- /dev/null
++++ b/pkgs/by-name/do/docbook-utils/package.nix
+@@ -0,0 +1,61 @@
 +{
 +  lib,
-+  stdenvNoCC,
-+  fetchurl,
++  stdenv,
++  fetchFromGitHub,
++  autoreconfHook,
++  makeWrapper,
++  perl,
++  perlPackages,
++  opensp,
++  which,
 +}:
 +
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "dsssl";
-+  version = "1.79";
++stdenv.mkDerivation (finalAttrs: {
++  pname = "docbook-utils";
++  version = "0.6.15";
 +
-+  src = fetchurl {
-+    url = "https://downloads.sourceforge.net/project/docbook/docbook-dsssl/${finalAttrs.version}/docbook-dsssl-${finalAttrs.version}.tar.bz2";
-+    hash = "sha256-LzKeEgvunvQvvddN3WDgXkl4bFp5U6D/TGgK5r3w4rw=";
++  src = fetchFromGitHub {
++    owner = "devexp-db";
++    repo = "docbook-utils";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-xqDQfAm4cgee8mH0hHUb3PBB37VHB4Sam1/Clatrbyk=";
 +  };
 +
-+  dontBuild = true;
++  patches = [
++    # Find perl/nsgmls via PATH (Nix store) and skip building bundled SGML docs
++    # (they require DocBook 3.1 DTD/catalog setup).
++    ./fix-configure-and-skip-docs.patch
++  ];
 +
-+  installPhase = ''
-+    runHook preInstall
++  strictDeps = true;
 +
-+    dst=$out/share/sgml/docbook/dsssl-stylesheets
-+    mkdir -p "$dst"
-+    cp -r catalog common contrib dtds frames html images lib olink print "$dst/"
-+    cp -r VERSION "$dst/" 2>/dev/null || true
++  nativeBuildInputs = [
++    autoreconfHook
++    makeWrapper
++    perl
++    opensp
++  ];
 +
-+    runHook postInstall
++  buildInputs = [
++    perl
++  ];
++
++  postInstall = ''
++    mkdir -p $out/libexec/docbook-utils
++    ln -s ${opensp}/bin/onsgmls $out/libexec/docbook-utils/nsgmls
++    ln -s ${perlPackages.SGMLSpm}/bin/sgmlspl.pl $out/libexec/docbook-utils/sgmlspl
++
++    wrapProgram $out/bin/jw \
++      --prefix PATH : ${lib.makeBinPath [ opensp which perl ]}:$out/libexec/docbook-utils \
++      --prefix PERL5LIB : ${perlPackages.makePerlPath [ perlPackages.SGMLSpm ]}
 +  '';
 +
 +  meta = {
-+    description = "DSSSL stylesheets for DocBook";
-+    homepage = "https://github.com/docbook/wiki/wiki/DocBookDssslStylesheets";
-+    downloadPage = "https://downloads.sourceforge.net/project/docbook/docbook-dsssl/";
-+    license = {
-+      fullName = "DocBook DSSSL Stylesheet License";
-+      url = "https://github.com/docbook/wiki/wiki/DocBookDssslStylesheets";
-+      free = true;
-+      redistributable = true;
-+    };
-+    platforms = lib.platforms.all;
-+    maintainers = with.lib.maintainers;[ guelakais ];
++    description = "Shell scripts for managing DocBook documents";
++    homepage = "https://github.com/devexp-db/docbook-utils";
++    license = lib.licenses.gpl2Plus;
++    platforms = lib.platforms.unix;
++    mainProgram = "docbook2man";
++    maintainers = [ ];
 +  };
 +})
