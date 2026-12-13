@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dsssl: init at 1.79; docbook2x: added __structuredAttrs = true; docbook-utils: init at 0.6.15; openjade: added dsssl installation; fcron: modernizing
-Date: Sun, 13 Dec 2026 12:37:02 +0000
-Message-ID: <601807.reopened.1797165422@nixpkgs.nixlore.dev>
-In-Reply-To: <601807@nixpkgs.nixlore.dev>
-References: <601807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] python3Packages.tinytag: 2.3.0 -> 2.3.2
+Date: Sun, 13 Dec 2026 12:54:34 +0000
+Message-ID: <601832.merged.1797166474@nixpkgs.nixlore.dev>
+In-Reply-To: <601832@nixpkgs.nixlore.dev>
+References: <601832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601807
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601832
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213123702.3lWnstuWbREIkgfm5kRkjgFjG4bAQozW1DrjbK4jK6Y@z>
 
-Reopened.
+Merged into release-26.11 as 80273b5d1e8022366f809688b4f88ec43001e5ac.
