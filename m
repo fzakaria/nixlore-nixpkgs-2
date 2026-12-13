@@ -1,47 +1,51 @@
-From: "Marcel" <me@m4rc3l.de>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] proton-ge-bin: GE-Proton11-16 -> GE-Proton11-17
-Date: Sun, 13 Dec 2026 18:25:51 +0000
-Message-ID: <601961.patch.a7141ec589cd@nixpkgs.nixlore.dev>
-In-Reply-To: <601961@nixpkgs.nixlore.dev>
-References: <601961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mkdocs-section-index: 0.3.10 -> 0.3.12
+Date: Sun, 13 Dec 2026 18:26:27 +0000
+Message-ID: <586193.c7677787270@nixpkgs.nixlore.dev>
+In-Reply-To: <586193@nixpkgs.nixlore.dev>
+References: <586193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601961/commits/a7141ec589cd0f6f624b3e7ef9e7954e9c2b0489
-X-GitHub-Login: MarcelCoding
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586193#issuecomment-7677787270
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/proton-ge-bin/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pr/proton-ge-bin/package.nix b/pkgs/by-name/pr/proton-ge-bin/package.nix
-index f961dd1d86db..844300b0b225 100644
---- a/pkgs/by-name/pr/proton-ge-bin/package.nix
-+++ b/pkgs/by-name/pr/proton-ge-bin/package.nix
-@@ -15,21 +15,21 @@ mkProtonBinDerivation (finalAttrs: {
-   steamDisplayName = "GE-Proton";
- 
-   pname = "proton-ge-bin";
--  version = "GE-Proton11-16";
-+  version = "GE-Proton11-17";
- 
-   variants = {
-     "x86_64-linux" = {
-       toolName = "${finalAttrs.version}-x86_64";
-       src = fetchzip {
-         url = "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/${finalAttrs.version}/${finalAttrs.version}-x86_64.tar.gz";
--        hash = "sha256-AIv3wdmorDzC0usW8A2slIDKfGvUGHWm1w0TmFEudWo=";
-+        hash = "sha256-dZQ1aV2tC5OD0Z/6HrctckTeWTXYP1h3fPy2Hhj1IzE=";
-       };
-     };
-     "aarch64-linux" = {
-       toolName = "${finalAttrs.version}-aarch64";
-       src = fetchzip {
-         url = "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/${finalAttrs.version}/${finalAttrs.version}-aarch64.tar.gz";
--        hash = "sha256-JLr6mfyq0JWr/eWZiEy+mEOjHbwwI2hlUvM2mLJRzis=";
-+        hash = "sha256-mSGat9Mamh6yrWdBmZy3gdpi+aZNwHv8FgyFvJ9glX8=";
-       };
-     };
-   };
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 586193`
+Commit: [`8704c5364e1928a350a2141e2d1697102d949102`](https://github.com/NixOS/nixpkgs/commit/8704c5364e1928a350a2141e2d1697102d949102) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8704c5364e1928a350a2141e2d1697102d949102..pull/586193/head))
+Merge: [`4de7d1b3e48a185bde1e0e305ddc41133f7eddd7`](https://github.com/NixOS/nixpkgs/commit/4de7d1b3e48a185bde1e0e305ddc41133f7eddd7)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/49146002364/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python314Packages.mkdocs-section-index
+- python313Packages.mkdocs-section-index
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.mkdocs-section-index
+- python314Packages.mkdocs-section-index
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 2 packages failed to build:
+
+- python313Packages.mkdocs-section-index
+- python314Packages.mkdocs-section-index
