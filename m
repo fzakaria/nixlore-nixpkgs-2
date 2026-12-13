@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "con-f-use" <con-f-use@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gradle: use in tree build of google-client-java-api
-Date: Sun, 13 Dec 2026 17:16:02 +0000
-Message-ID: <592051.merged.1797182162@nixpkgs.nixlore.dev>
-In-Reply-To: <592051@nixpkgs.nixlore.dev>
-References: <592051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.devpi-*: updates & broken test
+Date: Sun, 13 Dec 2026 17:17:00 +0000
+Message-ID: <584100.rc4905236738@nixpkgs.nixlore.dev>
+In-Reply-To: <584100.rc4892369374@nixpkgs.nixlore.dev>
+References: <584100@nixpkgs.nixlore.dev> <584100.rc4892369374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592051
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584100#discussion_r4905236738
+X-GitHub-Login: con-f-use
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b753a33a819777fceddd1931cc47723722b6bb5.
+> diff --git a/pkgs/by-name/de/devpi-client/package.nix b/pkgs/by-name/de/devpi-client/package.nix
+
+So `skipBulkUpdate = true` for all packages in the monorepo?
