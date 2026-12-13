@@ -1,30 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "levonk" <levonk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lavalink: refactor
-Date: Fri, 06 Mar 2026 01:36:25 +0000
-Message-ID: <483466.rc2893287074@nixpkgs.nixlore.dev>
-In-Reply-To: <483466.patch.21fb6c4fdabf@nixpkgs.nixlore.dev>
-References: <483466@nixpkgs.nixlore.dev> <483466.patch.21fb6c4fdabf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prnsd: init at 0.3.8
+Date: Sun, 13 Dec 2026 20:11:17 +0000
+Message-ID: <598453.c7679520247@nixpkgs.nixlore.dev>
+In-Reply-To: <598453@nixpkgs.nixlore.dev>
+References: <598453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483466#discussion_r2893287074
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598453#issuecomment-7679520247
+X-GitHub-Login: levonk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260306013625.Skq93L8cw1PyENLdA2MCyDEni7ylqNTfR9BuYaTntJM@z>
+Message-ID: <20261213201117.zku5SHyUTmsa5djRcEYLl9EXV0fHC34M4b8fwKeNwHE@z>
 
-> diff --git a/nixos/modules/services/audio/lavalink.nix b/nixos/modules/services/audio/lavalink.nix
-> @@ -81,111 +173,170 @@ in
-> [...]
->              repository = "https://maven.lavalink.dev/snapshots";
->              hash = lib.fakeHash;
-> -            configName = "youtube";
-> -            extraConfig = {
-> +
-> +            # Add an object called "youtube" with the
-> +            # following settings at the root of the
-> +            # application.yaml
+Rebased onto current master (`95298fe40cd`). The only conflict was the expected maintainer-list adjacency; resolved as the same 5-line insertion. No outstanding reviewer feedback to incorporate.
 
-```suggestion
-            # Add an object called "youtube" with the following settings at the root of the application.yaml
-```
+Revalidated after the rebase against current master's toolchain (rustc 1.99.1) on aarch64-darwin: full build, 231 upstream tests passed, `versionCheckHook` on `prnsd --version`. Previous ofborg eval was green on x86_64-linux, aarch64-linux, and aarch64-darwin; fresh eval/builds are running on this push.
+
+I've reviewed these changes as the responsible human maintainer per the automation/AI policy and am marking this ready for review.
