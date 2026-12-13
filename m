@@ -1,55 +1,53 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] swiften: drop unused lua input
-Date: Sun, 13 Dec 2026 20:59:48 +0000
-Message-ID: <602030.patch.e54f8146be8e@nixpkgs.nixlore.dev>
-In-Reply-To: <602030@nixpkgs.nixlore.dev>
-References: <602030@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] teeworlds: drop unused lua input
+Date: Sun, 13 Dec 2026 20:59:49 +0000
+Message-ID: <602031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602030/commits/e54f8146be8e32078f66f6fcc5292dca7ea9fd81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602031
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Only Sluift, the Lua bindings, uses Lua. With Lua available, SCons
-built Sluift, but the install target only installs Swiften, so it was
-discarded. Without Lua, SCons skips Sluift.
+The Lua input came in with the old bam build back in 2011, and the CMake build doesn't use Lua. Output is identical to master apart from the store hash. #601765 touches the line next to it.
 
-Part of https://github.com/NixOS/nixpkgs/issues/570322.
+Part of #570322. Before/after comparison: https://github.com/NixOS/nixpkgs/issues/570322#issuecomment-6027244767
 
-Assisted-by: Claude Code (Claude Opus 5.5)
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/sw/swiften/package.nix | 5 -----
- 1 file changed, 5 deletions(-)
-
-diff --git a/pkgs/by-name/sw/swiften/package.nix b/pkgs/by-name/sw/swiften/package.nix
-index 164fe834b2fb..2fd390f69a3b 100644
---- a/pkgs/by-name/sw/swiften/package.nix
-+++ b/pkgs/by-name/sw/swiften/package.nix
-@@ -2,7 +2,6 @@
-   stdenv,
-   lib,
-   libidn,
--  lua5_2_compat,
-   miniupnpc,
-   expat,
-   zlib,
-@@ -14,9 +13,6 @@
-   boost186,
-   scons,
- }:
--let
--  lua = lua5_2_compat;
--in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "swiften";
-@@ -49,7 +45,6 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   buildInputs = [
-     libidn
--    lua
-     miniupnpc
-     expat
-     zlib
+GitHub: https://github.com/NixOS/nixpkgs/pull/602031
+base-commit: 963c86d370da3c66f983449621959346fd24bb9b
