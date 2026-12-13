@@ -1,18 +1,19 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: docker-sbx: missing llmman binary next to .sbx-wrapped
-Date: Sun, 13 Dec 2026 02:04:37 +0000
-Message-ID: <600845.c7664098080@nixpkgs.nixlore.dev>
-In-Reply-To: <600845@nixpkgs.nixlore.dev>
-References: <600845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] CONTRIBUTING: disallow LLMs for translations of prose
+Date: Sun, 13 Dec 2026 02:04:43 +0000
+Message-ID: <599954.rc4901780426@nixpkgs.nixlore.dev>
+In-Reply-To: <599954.rc4872949241@nixpkgs.nixlore.dev>
+References: <599954@nixpkgs.nixlore.dev> <599954.rc4872949241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/600845#issuecomment-7664098080
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599954#discussion_r4901780426
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I was able to test. Works perfect. Thanks for the help.
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
 
-No problem!
-If you tested the PR, it would be great to give it a like + "Approve" review! That helps committers prioritize PRs.
+> Well, nothing touched by LLMs not reviewed by someone who actually knows what's going on is to be believed, isn't that the policy?
+
+H'm, not sure what you're referring to
