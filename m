@@ -1,18 +1,27 @@
-From: "randomizedcoder" <randomizedcoder@users.noreply.github.com>
+From: "proItheus" <proItheus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/openvpn: add network namespace support
-Date: Wed, 25 Nov 2026 21:11:33 +0000
-Message-ID: <109643.c7174735777@nixpkgs.nixlore.dev>
-In-Reply-To: <109643@nixpkgs.nixlore.dev>
-References: <109643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tformula: init at 0.3.1
+Date: Sun, 13 Dec 2026 10:14:08 +0000
+Message-ID: <601770.c7670368747@nixpkgs.nixlore.dev>
+In-Reply-To: <601770@nixpkgs.nixlore.dev>
+References: <601770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109643#issuecomment-7174735777
-X-GitHub-Login: randomizedcoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601770#issuecomment-7670368747
+X-GitHub-Login: proItheus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+## `nixpkgs-review` result
 
-- Existing `servers.<name>.config` definitions now fail with "option does not exist"; keep the raw input working, or add an explicit migration error and release note.
-- Filename-valued `authUserPass` no longer works: `authUserPass = "/run/secrets/openvpn"` fails with "expected a set but found a string", because the implementation assumes a username/password set.
-- `settings.dev` defaults to `null` but is typed `types.str`; making it nullable also needs null values left out when rendering, otherwise the generated config contains `dev null`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 601770`
+Commit: `652e3a0dd28fd07d52a2d7af6a330d2c93aaab31`
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- tformula
