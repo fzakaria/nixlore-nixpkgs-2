@@ -1,29 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.devpi-*: updates & broken test
-Date: Fri, 11 Dec 2026 18:52:20 +0000
-Message-ID: <584100.rc4892369374@nixpkgs.nixlore.dev>
-In-Reply-To: <584100.patch.0da060895460@nixpkgs.nixlore.dev>
-References: <584100@nixpkgs.nixlore.dev> <584100.patch.0da060895460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] cargo-binstall: 1.29.0 -> 1.30.0
+Date: Sun, 13 Dec 2026 00:44:17 +0000
+Message-ID: <601609.merged.1797122657@nixpkgs.nixlore.dev>
+In-Reply-To: <601609@nixpkgs.nixlore.dev>
+References: <601609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584100#discussion_r4892369374
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601609
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211185220.82R3r0AGwukPk_lRTftiB6IRjNKJtaALRkCUAlB7gxs@z>
 
-> diff --git a/pkgs/by-name/de/devpi-client/package.nix b/pkgs/by-name/de/devpi-client/package.nix
-
-```suggestion
-  passthru.updateScript = nix-update-script {
-      extraArgs = [
-      "--version-regex"
-      "client-[0-9.]+"
-    ];
-  };
-```
-
-Look at `src.tag` and see if it has a prefix such as `client-`, `server-`, `web-`, or `common-`. These are all coming from the same repo (a "monorepo") and you should configure `nix-update-script` with `--version-regex`.
-
-(In other words, apply this change to the client, server, web, and common packages.)
+Merged into release-26.05 as a24ef80fa62e06ef70f5f5165afc1605ce6916f5.
