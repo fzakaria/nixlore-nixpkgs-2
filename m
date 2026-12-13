@@ -1,33 +1,32 @@
 From: "faukah" <fau@faukah.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 82/83] user-scanner: drop ignored doInstallCheck
-Date: Sun, 13 Dec 2026 17:30:51 +0000
-Message-ID: <601939.patch.0f4ba76d3eb9@nixpkgs.nixlore.dev>
+Subject: [PATCH 83/83] python3Packages.ffmpeg-normalize: drop ignored doInstallCheck
+Date: Sun, 13 Dec 2026 17:30:52 +0000
+Message-ID: <601939.patch.f678894170fb@nixpkgs.nixlore.dev>
 In-Reply-To: <601939@nixpkgs.nixlore.dev>
 References: <601939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601939/commits/0f4ba76d3eb91a07822d3a9260343878c96119a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601939/commits/f678894170fbb85f9165d0a7abc9e4c4e30a4150
 X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: faukah <fau@faukah.com>
-Change-Id: Ie7d9e18dff59989feece31527efd054f6a6a6964
+Change-Id: Ib03caf67102322cbdb7bf8fa0ad99a8e6a6a6964
 ---
- pkgs/by-name/us/user-scanner/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/development/python-modules/ffmpeg-normalize/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/by-name/us/user-scanner/package.nix b/pkgs/by-name/us/user-scanner/package.nix
-index b2fd0c9ee360..12810e464c76 100644
---- a/pkgs/by-name/us/user-scanner/package.nix
-+++ b/pkgs/by-name/us/user-scanner/package.nix
-@@ -40,8 +40,6 @@ pythonPackages.buildPythonApplication (finalAttrs: {
+diff --git a/pkgs/development/python-modules/ffmpeg-normalize/default.nix b/pkgs/development/python-modules/ffmpeg-normalize/default.nix
+index ee9bbd1289fe..0805c135ba2f 100644
+--- a/pkgs/development/python-modules/ffmpeg-normalize/default.nix
++++ b/pkgs/development/python-modules/ffmpeg-normalize/default.nix
+@@ -51,7 +51,6 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "ffmpeg_normalize" ];
  
    nativeInstallCheckInputs = [ versionCheckHook ];
- 
 -  doInstallCheck = true;
--
-   pythonImportsCheck = [ "user_scanner" ];
  
-   passthru.updateScript = nix-update-script { };
+   meta = {
+     description = "Normalize audio via ffmpeg";
