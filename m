@@ -1,36 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fcitx5-pinyin-moegirl: 20261024 -> 20261211
-Date: Sun, 13 Dec 2026 19:03:10 +0000
-Message-ID: <601971.patch.958ce5a87ba0@nixpkgs.nixlore.dev>
-In-Reply-To: <601971@nixpkgs.nixlore.dev>
-References: <601971@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] frigate: 0.18.3 -> 0.18.4
+Date: Sun, 13 Dec 2026 19:03:11 +0000
+Message-ID: <601972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601971/commits/958ce5a87ba0140d4a63ff363f8a5d135333160a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601972
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fc/fcitx5-pinyin-moegirl/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #599251.
 
-diff --git a/pkgs/by-name/fc/fcitx5-pinyin-moegirl/package.nix b/pkgs/by-name/fc/fcitx5-pinyin-moegirl/package.nix
-index ff7f6c87c5c1..2a067b376015 100644
---- a/pkgs/by-name/fc/fcitx5-pinyin-moegirl/package.nix
-+++ b/pkgs/by-name/fc/fcitx5-pinyin-moegirl/package.nix
-@@ -6,11 +6,11 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "fcitx5-pinyin-moegirl";
--  version = "20261024";
-+  version = "20261211";
- 
-   src = fetchurl {
-     url = "https://github.com/outloudvi/mw2fcitx/releases/download/${finalAttrs.version}/moegirl.dict";
--    hash = "sha256-eqSevanmzjfZNLtH0zOX7jWNtaH4wNFBwTrXZSZpmrs=";
-+    hash = "sha256-aeh1Zxry5ef6ttC6b3xC8Y+PjJQFGmgFGevgmIkzavw=";
-   };
- 
-   dontUnpack = true;
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601972
+base-commit: b430ec026beb7b42a74bad9ea29043234185fd4e
