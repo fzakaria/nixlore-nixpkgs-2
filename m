@@ -1,52 +1,54 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] cups-zj-58, dex2jar, f3, gen-oath-safe and 2 more: enable strictDeps and structuredAttrs
-Date: Fri, 11 Dec 2026 09:44:41 +0000
-Message-ID: <600711@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] minimal-bootstrap.gcc46-cxx: sort libtool archive members
+Date: Sun, 13 Dec 2026 04:53:46 +0000
+Message-ID: <601679.patch.b9cbe926f324@nixpkgs.nixlore.dev>
+In-Reply-To: <601679@nixpkgs.nixlore.dev>
+References: <601679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601679/commits/b9cbe926f324e857fee57113cac59fe3b05a5d77
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211094441.WwyfBVmVqa3wRsSv6cMTnh1nfo5lazFhs-95LsRsXiI@z>
-
-Adds bashNonInteractive to buildInputs for the shebangs of installed scripts (dex2jar, f3, gen-oath-safe, mergerfs-tools, wol; wol also gets libintl for NLS), because patchShebangs uses only host inputs for installed scripts.  Adds cups to nativeBuildInputs for cups-zj-58, which runs ppdc, because strictDeps puts only nativeBuildInputs on PATH during the build.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Message-ID: <20261213045346.keRaoi9DGBm6LntppsyLz9-ELQkKeH7KRCqad1FTbUo@z>
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600711
-base-commit: 7d2ea51fdb33ed7c2a8499cba01ff1b9af6abc09
+ .../linux/minimal-bootstrap/gcc/4.6.cxx.nix           |  5 +++++
+ .../gcc/libtool-sort-archive-members.patch            | 11 +++++++++++
+ 2 files changed, 16 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/minimal-bootstrap/gcc/libtool-sort-archive-members.patch
+
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gcc/4.6.cxx.nix b/pkgs/os-specific/linux/minimal-bootstrap/gcc/4.6.cxx.nix
+index 3016e751e72f..c83da10c2f14 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/gcc/4.6.cxx.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/gcc/4.6.cxx.nix
+@@ -53,6 +53,11 @@ let
+   patches = [
+     # Remove hardcoded NATIVE_SYSTEM_HEADER_DIR
+     ./no-system-headers.patch
++
++    # libtool 2.2.7a links the archive members of a convenience library in the
++    # order find lists them, which depends on the file system, so
++    # libstdc++.a differs between builders
++    ./libtool-sort-archive-members.patch
+   ];
+ 
+   # config.sub was generated with outdated autotools, which get confused by
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gcc/libtool-sort-archive-members.patch b/pkgs/os-specific/linux/minimal-bootstrap/gcc/libtool-sort-archive-members.patch
+new file mode 100644
+index 000000000000..3bad97c99c9d
+--- /dev/null
++++ b/pkgs/os-specific/linux/minimal-bootstrap/gcc/libtool-sort-archive-members.patch
+@@ -0,0 +1,11 @@
++--- a/ltmain.sh
+++++ b/ltmain.sh
++@@ -2932,7 +2932,7 @@
++         func_extract_an_archive "$my_xdir" "$my_xabs"
++ 	;;
++       esac
++-      my_oldobjs="$my_oldobjs "`find $my_xdir -name \*.$objext -print -o -name \*.lo -print | $NL2SP`
+++      my_oldobjs="$my_oldobjs "`find $my_xdir -name \*.$objext -print -o -name \*.lo -print | sort | $NL2SP`
++     done
++ 
++     func_extract_archives_result="$my_oldobjs"
