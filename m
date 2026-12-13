@@ -1,59 +1,48 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] noriskclient-launcher-unwrapped: disable self-update
-Date: Sun, 13 Dec 2026 17:35:07 +0000
-Message-ID: <601942.patch.8b601248dde8@nixpkgs.nixlore.dev>
-In-Reply-To: <601942@nixpkgs.nixlore.dev>
-References: <601942@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_syncthingtray:_2.1.7_=E2=86=92_2.1.10?=
+Date: Sun, 13 Dec 2026 17:35:53 +0000
+Message-ID: <601889.c7676995285@nixpkgs.nixlore.dev>
+In-Reply-To: <601889@nixpkgs.nixlore.dev>
+References: <601889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601942/commits/8b601248dde85b99dfe55023a402f027032a3b09
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601889#issuecomment-7676995285
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-5)
-(cherry picked from commit 9e7f2c4faf802d39f4ffa05bc4e096d75d75efe1)
----
- .../disable-self-update.patch                   | 17 +++++++++++++++++
- .../noriskclient-launcher-unwrapped/package.nix |  3 +++
- 2 files changed, 20 insertions(+)
- create mode 100644 pkgs/by-name/no/noriskclient-launcher-unwrapped/disable-self-update.patch
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/no/noriskclient-launcher-unwrapped/disable-self-update.patch b/pkgs/by-name/no/noriskclient-launcher-unwrapped/disable-self-update.patch
-new file mode 100644
-index 000000000000..60e1bf309a77
---- /dev/null
-+++ b/pkgs/by-name/no/noriskclient-launcher-unwrapped/disable-self-update.patch
-@@ -0,0 +1,17 @@
-+--- a/src-tauri/src/utils/updater_utils.rs
-++++ b/src-tauri/src/utils/updater_utils.rs
-+@@ -121,10 +121,14 @@
-+ /// # Returns
-+ ///
-+ /// * `Result<Option<UpdateCheckResult>>` - Detailed update information with the pending update, or None if up to date.
-++#[allow(unreachable_code)]
-+ pub async fn check_update_available_detailed(
-+     app_handle: &AppHandle,
-+     is_beta_channel: bool,
-+ ) -> AppResult<Option<UpdateCheckResult>> {
-++    // Updates are managed by Nix
-++    return Ok(None);
-++
-+     let current_version = app_handle.package_info().version.to_string();
-+     let channel = if is_beta_channel { "Beta" } else { "Stable" };
-+ 
-diff --git a/pkgs/by-name/no/noriskclient-launcher-unwrapped/package.nix b/pkgs/by-name/no/noriskclient-launcher-unwrapped/package.nix
-index 13260ed5267a..18bb04659ad4 100644
---- a/pkgs/by-name/no/noriskclient-launcher-unwrapped/package.nix
-+++ b/pkgs/by-name/no/noriskclient-launcher-unwrapped/package.nix
-@@ -40,6 +40,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-     # Make the launcher find java from PATH, instead of downloading its own, which is not going to work on NixOS.
-     ./java-from-path.patch
-+
-+    # Make the launcher not update itself, as it would try to install a .deb package with dpkg.
-+    ./disable-self-update.patch
-   ];
- 
-   postPatch = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 601889`
+Commit: [`7d7c9cb742462060baaddfb42029941078b6e043`](https://github.com/NixOS/nixpkgs/commit/7d7c9cb742462060baaddfb42029941078b6e043) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7d7c9cb742462060baaddfb42029941078b6e043..pull/601889/head))
+Merge: [`8c5b68e0f5e7f2f0f463afe56c2df810541785b7`](https://github.com/NixOS/nixpkgs/commit/8c5b68e0f5e7f2f0f463afe56c2df810541785b7)
+
+Triggered by @sikmir (688044)
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/49139399249/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 7 packages built:
+
+- libsForQt5.qtforkawesome
+- libsForQt5.qtutilities
+- kdePackages.qtutilities (qt6Packages.qtutilities)
+- qt6Packages.qtforkawesome (kdePackages.qtforkawesome)
+- syncthingtray-minimal
+- tageditor
+- syncthingtray
+
+---
+### `aarch64-linux`
+:white_check_mark: 7 packages built:
+
+- libsForQt5.qtforkawesome
+- libsForQt5.qtutilities
+- kdePackages.qtutilities (qt6Packages.qtutilities)
+- qt6Packages.qtforkawesome (kdePackages.qtforkawesome)
+- syncthingtray-minimal
+- tageditor
+- syncthingtray
