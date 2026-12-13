@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cgterm, discord-sh, tinystatus, ucblogo: enable strictDeps and structuredAttrs
-Date: Sun, 13 Dec 2026 06:41:54 +0000
-Message-ID: <601264.c7667621431@nixpkgs.nixlore.dev>
-In-Reply-To: <601264@nixpkgs.nixlore.dev>
-References: <601264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] grb, kafka-cmak, mlvwm, scrub and 2 more: enable strictDeps and structuredAttrs
+Date: Sun, 13 Dec 2026 09:08:33 +0000
+Message-ID: <601295.c7669493406@nixpkgs.nixlore.dev>
+In-Reply-To: <601295@nixpkgs.nixlore.dev>
+References: <601295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601264#issuecomment-7667621431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601295#issuecomment-7669493406
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a61d6cb`](https://github.com/Defelo/nixpkgs-review-gha/commit/a61d6cbe01eeb54effe6af7ac3a38d3cc577d205))
 
-Command: `nixpkgs-review pr 601264`
-Commit: [`b66ac5a1598b1a44e2f60d765b1e919dc574f053`](https://github.com/NixOS/nixpkgs/commit/b66ac5a1598b1a44e2f60d765b1e919dc574f053) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b66ac5a1598b1a44e2f60d765b1e919dc574f053..pull/601264/head))
-Merge: [`fadd1e5c15091f9af8fbfb66bb55fd7437e7764b`](https://github.com/NixOS/nixpkgs/commit/fadd1e5c15091f9af8fbfb66bb55fd7437e7764b)
+Command: `nixpkgs-review pr 601295`
+Commit: [`a302c9e284afff477129e74f74d8d070f8a1e1ed`](https://github.com/NixOS/nixpkgs/commit/a302c9e284afff477129e74f74d8d070f8a1e1ed) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a302c9e284afff477129e74f74d8d070f8a1e1ed..pull/601295/head))
+Merge: [`1cd4a6a91cb311985486d9583cf2e21a3f39fd65`](https://github.com/NixOS/nixpkgs/commit/1cd4a6a91cb311985486d9583cf2e21a3f39fd65)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/48973899097/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/48980875102/attempts/1
 
 Download packages from cache:
 
@@ -32,10 +32,13 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/d1f1dpl9qand9kj63pwga2n0mgq2ywd6-cg-term-1.7b2 \
-  /nix/store/d1jgpyck5lywp801gnxk183lrdn114ci-tinystatus-0-unstable-2025-03-27 \
-  /nix/store/7ybj7r4jk6ii90ncxnh1lzivdy6v9imz-discord-sh-2.0.1 \
-  /nix/store/bsbw1wzii0rm2df3kz6nm9vh3w9lzqpf-ucblogo-code-6.2.5
+  /nix/store/i2rabdg387di4nsb8zjhm5agwlysg53q-xmrig-mo-6.27.0-mo1 \
+  /nix/store/g96zg051gscs4mp0k0j5b10115ldyj6x-mlvwm-0.9.4 \
+  /nix/store/d5imnma1crp6kxkqlwrxljds32df4yby-scrub-2.6.1 \
+  /nix/store/xjss3lf76zbnn746mjyv72112jdnsvyl-vul-0-unstable-2022-07-02 \
+  /nix/store/yjnxcjnvm6xqasrcda9rjk844qjn6j4z-grb-0-unstable-2022-07-02 \
+  /nix/store/4r8cdx24cz0x2cc1bs82f2p8qrmkg4ih-xmrig-6.26.0 \
+  /nix/store/3v3waw7lnpyd2pw3mhpgm8kszsjlbwbp-kafka-cmak-3.0.0.6
 ```
 - `aarch64-linux`
 ```shell
@@ -45,10 +48,13 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/kb22bsxlbnsmckamkkmn74d3qpdcbm77-ucblogo-code-6.2.5 \
-  /nix/store/ny79i3hcfh5rx706w5yb96xvrqpy8xif-discord-sh-2.0.1 \
-  /nix/store/as9pqg3r7hs2mzd5pxrgg2nk074z4730-tinystatus-0-unstable-2025-03-27 \
-  /nix/store/93825p2g5717l16nzh1g9806853wvmla-cg-term-1.7b2
+  /nix/store/2bzlvzcp9d4mdzq9r83k359kl5kpy7yq-vul-0-unstable-2022-07-02 \
+  /nix/store/23syw5bhwik9fmx58x9rnr645s2sxlrm-grb-0-unstable-2022-07-02 \
+  /nix/store/qy30rf6cqninp6zjx1ar49vc3dg13rv3-xmrig-6.26.0 \
+  /nix/store/5rmcr3dpvkcb9azr95c8znpk0448pprx-xmrig-mo-6.27.0-mo1 \
+  /nix/store/yrb8kik8341fdzq5zs5fv4bjyk62w85j-kafka-cmak-3.0.0.6 \
+  /nix/store/a9nlzzdcgg29gixs2v6zp1109ni2c9j8-mlvwm-0.9.4 \
+  /nix/store/7nkrz1mfsgcwdwl64sv9xfcxpzyvzgwa-scrub-2.6.1
 ```
 - `aarch64-darwin`
 ```shell
@@ -58,37 +64,47 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/34vgzhahg17razq9zb5374s5mbvlf9li-discord-sh-2.0.1 \
-  /nix/store/a7si5zicgfwb4kdk5483jsgb9f94anfv-tinystatus-0-unstable-2025-03-27 \
-  /nix/store/94bqf8i13givq20hdbsxzim5zr9zb15z-cg-term-1.7b2 \
-  /nix/store/ychdz5l6ik4czavmpvcvg0gni0iqswa9-ucblogo-code-6.2.5
+  /nix/store/68d6ckcncqvhhnzjb22zv7lajpccd3kg-kafka-cmak-3.0.0.6 \
+  /nix/store/i1q7z147ph5szrw7aydnh82824ian8dr-scrub-2.6.1 \
+  /nix/store/f0gfpmflp1y8gnj92k8lwybizch2aypp-xmrig-mo-6.27.0-mo1 \
+  /nix/store/mbfw0ph8b5bwa4f7iinxs43sgab057sm-grb-0-unstable-2022-07-02 \
+  /nix/store/qsza1wnn0rndkdbndizcqs63jwq781z5-xmrig-6.26.0 \
+  /nix/store/55lcw8sj7gr9bvkc4q7c07g9hl7l4vvh-vul-0-unstable-2022-07-02
 ```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 7 packages built:
 
-- discord-sh
-- tinystatus
-- cgterm
-- ucblogo
+- grb
+- scrub
+- vul
+- mlvwm
+- xmrig
+- xmrig-mo
+- kafka-cmak
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 7 packages built:
 
-- discord-sh
-- tinystatus
-- cgterm
-- ucblogo
+- grb
+- scrub
+- vul
+- mlvwm
+- xmrig
+- xmrig-mo
+- kafka-cmak
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 6 packages built:
 
-- cgterm
-- discord-sh
-- tinystatus
-- ucblogo
+- grb
+- kafka-cmak
+- scrub
+- vul
+- xmrig
+- xmrig-mo
