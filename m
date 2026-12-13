@@ -1,12 +1,12 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] luaPackages.optparse: init at 3-1
-Date: Sun, 13 Dec 2026 21:26:23 +0000
-Message-ID: <602051.patch.ffdb3bbb47d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] luaPackages.std-functional: init at 2.1-1
+Date: Sun, 13 Dec 2026 21:26:24 +0000
+Message-ID: <602051.patch.6bc67914535d@nixpkgs.nixlore.dev>
 In-Reply-To: <602051@nixpkgs.nixlore.dev>
 References: <602051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602051/commits/ffdb3bbb47d7f639e71d222df71c67fab4398f77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602051/commits/6bc67914535d89b64a60ba4756d75a868ae89021
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,30 +14,30 @@ Content-Transfer-Encoding: 8bit
 
 ---
  maintainers/scripts/luarocks-packages.csv     |  1 +
- .../lua-modules/generated-packages.nix        | 40 +++++++++++++++++++
- 2 files changed, 41 insertions(+)
+ .../lua-modules/generated-packages.nix        | 42 +++++++++++++++++++
+ 2 files changed, 43 insertions(+)
 
 diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
-index a6d91c2a715f..149bda85e139 100644
+index 149bda85e139..3889e66ec69e 100644
 --- a/maintainers/scripts/luarocks-packages.csv
 +++ b/maintainers/scripts/luarocks-packages.csv
-@@ -147,6 +147,7 @@ nvim-cmp,https://raw.githubusercontent.com/hrsh7th/nvim-cmp/main/nvim-cmp-scm-1.
- nvim-nio,,,,,5.1,mrcjkb
- nvim-web-devicons,,,,,5.1,
- oil.nvim,,,,,5.1,
-+optparse,,,,,,
- orgmode,,,,,5.1,
- papis.nvim,,,,,5.1,GaetanLepage
- pathlib.nvim,,,,,5.1,
+@@ -168,6 +168,7 @@ serpent,,,,,,lockejan
+ sofa,,,,,,f4z3r
+ sqlite,,,,,,
+ std._debug,,,,,,
++std.functional,,,,,,
+ std.normalize,,,,,,
+ stdlib,,,,41.2.2,,
+ teal-language-server,,,,,,
 diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-index 3905b0e2ee64..ab4c6068f708 100644
+index ab4c6068f708..8c29aa91f89f 100644
 --- a/pkgs/development/lua-modules/generated-packages.nix
 +++ b/pkgs/development/lua-modules/generated-packages.nix
-@@ -5413,6 +5413,46 @@ final: prev: {
+@@ -6224,6 +6224,48 @@ final: prev: {
      }
    ) { };
  
-+  optparse = callPackage (
++  std-functional = callPackage (
 +    {
 +      buildLuarocksPackage,
 +      fetchurl,
@@ -45,38 +45,40 @@ index 3905b0e2ee64..ab4c6068f708 100644
 +      luaAtLeast,
 +      luaOlder,
 +      luarocks-build-luke,
++      std-normalize,
 +    }:
 +    buildLuarocksPackage {
-+      pname = "optparse";
-+      version = "3-1";
++      pname = "std.functional";
++      version = "2.1-1";
 +      knownRockspec =
 +        (fetchurl {
-+          url = "mirror://luarocks/optparse-3-1.rockspec";
-+          sha256 = "1fnhbklp7mmxnj4c851qcbbyf9j5jxng407ybf10hap0cjn46r7r";
++          url = "mirror://luarocks/std.functional-2.1-1.rockspec";
++          sha256 = "08a697lqn1jp4vm4z2pkwxvrh96q83gmsaam4vgrri5vvx7va8a2";
 +        }).outPath;
 +      src = fetchzip {
-+        url = "https://github.com/gvvaughan/optparse/archive/v3.zip";
-+        sha256 = "0ndkwfc5la516b6wgrdxvwhjjmv14zgq4i1qry47iqg5y0dbcgx9";
++        url = "https://github.com/lua-stdlib/functional/archive/v2.1.zip";
++        sha256 = "1nvmczfwi47wx599mr6nwh44vw6pwz9497f6nmcrdn2s1yhwr4d4";
 +      };
 +
 +      disabled = luaOlder "5.1" || luaAtLeast "5.6";
 +      nativeBuildInputs = [ luarocks-build-luke ];
++      propagatedBuildInputs = [ std-normalize ];
 +
 +      meta = {
-+        homepage = "https://gvvaughan.github.io/optparse";
++        homepage = "https://lua-stdlib.github.io/functional";
 +        license = lib.licenses.AND [
 +          lib.licenses.mit
 +          lib.licenses.x11
 +        ];
-+        description = "Parse and process command-line options";
++        description = "Functional Programming with Lua";
 +        longDescription = ''
-+          Automatically generate a custom command-line option parser from
-+                just the long-form help text for your program.
++          An immutable tuple object, and many higher-order functions to help
++                program in a functional style using tuples and Lua tables.
 +        '';
 +      };
 +    }
 +  ) { };
 +
-   orgmode = callPackage (
+   std-normalize = callPackage (
      {
        buildLuarocksPackage,
