@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] disktree: skip test that fails on ZFS builders
-Date: Sun, 13 Dec 2026 19:03:36 +0000
-Message-ID: <599553.c7678387736@nixpkgs.nixlore.dev>
-In-Reply-To: <599553@nixpkgs.nixlore.dev>
-References: <599553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pi-acp: 0.0.35 -> 0.0.36
+Date: Sun, 13 Dec 2026 19:03:38 +0000
+Message-ID: <601597.c7678388151@nixpkgs.nixlore.dev>
+In-Reply-To: <601597@nixpkgs.nixlore.dev>
+References: <601597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599553#issuecomment-7678387736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601597#issuecomment-7678388151
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
