@@ -1,73 +1,94 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pkgsCross.x86_64-netbsd.buildPackages.gcc: fix build
-Date: Sun, 13 Dec 2026 12:57:46 +0000
-Message-ID: <601843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] google-drive-ocamlfuse, syscall_limiter, treesheets, yeshup: enable strictDeps and structuredAttrs
+Date: Sun, 13 Dec 2026 13:11:32 +0000
+Message-ID: <601585.c7672889379@nixpkgs.nixlore.dev>
+In-Reply-To: <601585@nixpkgs.nixlore.dev>
+References: <601585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601843
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601585#issuecomment-7672889379
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213125746.0WSW8hxC5WYAyrg2QPcs7Fcj5cwSBP2EMUviB-TgbGI@z>
 
-Building monolithic `gcc` as a cross-compiler for NetBSD currently fails `libatomic`'s configure check "whether the C compiler works" with:
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a61d6cb`](https://github.com/Defelo/nixpkgs-review-gha/commit/a61d6cbe01eeb54effe6af7ac3a38d3cc577d205))
+
+Command: `nixpkgs-review pr 601585`
+Commit: [`1c095d7acdcd4aa75c05338f2354cfb787d4b81a`](https://github.com/NixOS/nixpkgs/commit/1c095d7acdcd4aa75c05338f2354cfb787d4b81a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1c095d7acdcd4aa75c05338f2354cfb787d4b81a..pull/601585/head))
+Merge: [`9216c526b4db29599accce56b7b4c2afbce285c0`](https://github.com/NixOS/nixpkgs/commit/9216c526b4db29599accce56b7b4c2afbce285c0)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/49042135744/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/7jw2j1cdk29vhgby5h23swz2rza7ijmy-treesheets-0-unstable-2025-07-01 \
+  /nix/store/vsmsq9z637yrq9cbyp8ljmljl0nhdgvq-ocaml5.5.2-google-drive-ocamlfuse-0.9.0-man \
+  /nix/store/cb2si0yznvn0igg1ccfzl31nvvf3nw2i-ocaml5.5.2-google-drive-ocamlfuse-0.9.0-dev \
+  /nix/store/cjym2m9lyynh6yc82hhj4j6ldwddj37j-syscall_limiter-2017-01-23 \
+  /nix/store/jylz763g9z8v100hyw3vy9cjlw14h85p-ocaml5.5.2-google-drive-ocamlfuse-0.9.0 \
+  /nix/store/xn6lzawhxkiw53wymh1jzd387j0k0i9j-yeshup-0-unstable-2013-10-29 \
+  /nix/store/7797sf4wkkbb5gw7w537k9hgdjxlypk6-ocaml5.5.2-google-drive-ocamlfuse-0.9.0-doc
 ```
-ld.bfd: /build/build/./gcc/crtbegin.o: relocation R_X86_64_32 against
-hidden symbol `__TMC_END__' can not be used when making a PIE object
-ld.bfd: failed to set dynamic section sizes: bad value
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/98rxqh9jz6jndryfpkd0wwr3i71i4957-ocaml5.5.2-google-drive-ocamlfuse-0.9.0-dev \
+  /nix/store/iaapzw1i8nwnp2zg1hyiq1pjz5kybnga-ocaml5.5.2-google-drive-ocamlfuse-0.9.0 \
+  /nix/store/s2ksplwd944v82zwxd3pda0s23wdzyy3-treesheets-0-unstable-2025-07-01 \
+  /nix/store/ns6akchlf5d8mjk30mb5d6gvfy2bph1j-syscall_limiter-2017-01-23 \
+  /nix/store/js7j8109z3bfabkysmqasgl2mna1xivd-ocaml5.5.2-google-drive-ocamlfuse-0.9.0-man \
+  /nix/store/g9pl9aa4scm5sk1xvdvh5y6z1w0lfxpn-ocaml5.5.2-google-drive-ocamlfuse-0.9.0-doc \
+  /nix/store/ciw4g2sra4rnm4z2j9cmy8m7cjw71g53-yeshup-0-unstable-2013-10-29
 ```
-Bisection shows that this regression was introduced with ccc56d1a79ff2a0f528cecf5e36eb76beaacc8c0, which enabled PIE by default. Note: The build failure for `pkgsCross.x86_64-netbsd.buildPackages.gcc` is only visible at this commit when applying both 000869995e5e80069aa5e8ebb3400d92b4ee902f and 3eb8f134a0e6beac80b4bba80e793b3957011593 to fix the build of dependencies.
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/kywqmj6lsjy2h44vwbpyy3vdgdgrr2ma-treesheets-0-unstable-2025-07-01
+```
+---
+### `x86_64-linux`
 
-This does not come up with regular `pkgsCross.x86_64-netbsd.stdenv`, because d67ee71d40f72d126ca97250f1f853bbefd8edab switched that to use gcc-ng. However, monolithic gcc is still required to build `pkgsCross.x86_64-netbsd.clangStdenv`.
+  :white_check_mark: 4 packages built:
 
-Even though gcc-ng also enables PIE by default, the build succeeds here. My understanding is, that this is because of at least one of:
-1. `libgcc` is built separately from `gcc`, and only the latter enables the PIE by default flag. This in turn leads `libgcc`'s makefile to define `CRTSTUFF_FLAGS` without `-no-pie`.
-2. The separately built libraries, such as `libatomic`, depend on `libc`'s `crtbegin.o`, not the one created by GCC during the monolithic build.
-
-Inspecting both versions of `crtbegin.o` with `objdump -r` tells me that the monolithic GCC variant uses the above mentioned `R_X86_64_32` relocation type, while both `libc`'s and gcc-ng's use `R_X86_64_PC32`. As mentioned earlier this comes from adding `NO_PIE_CFLAGS` in `CRTSTUFF_FLAGS` in `libgcc`'s makefile. This was introcued in GCC with https://gcc.gnu.org/cgit/gcc/commit/?id=428b381275bc95032274440f02d7719225de2c17, but the commit message does not give a reason for it. However, the initial patch send to GCC's mailing list at https://gcc.gnu.org/legacy-ml/gcc-patches/2013-11/msg01515.html mentions the following:
-
-> We can't compile the compiler or the crt stuff with -fPIE it will
-> brake the PCH and the crtbegin and crtend files.
-
-Apparently this lead to build failures for NetBSD eventually, which were reported in https://gcc.gnu.org/bugzilla/show_bug.cgi?id=87221. NetBSD then temporarily carried a patch to add `-fPIC` to `CRTSTUFF_FLAGS`, before this was "fixed" in GCC with https://gcc.gnu.org/cgit/gcc/commit/?id=a0f503a0f4335a7ff8958d2e15df03d62c1dcd92. Unfortunately, that fix does not seem to work for us.
-
-There are probably other angles to tackle this from, one could:
-- try to use `libc`'s crtbegin/crtend use over GCC's when building monolithic GCC.
-- see whether `clangStdenv` could be built with gcc-ng for NetBSD (personally not interested in that, because I'm looking at NetBSD due to its no-AI-policy, and gcc-ng has a lot of LLM-written code...).
-- investigate why the NetBSD specific startfile spec (using `crtbeginS.o` for PIE) does not take effect in our case.
-
-Note: The patch doesn't apply cleanly for versions <16, although it is very likely to work just fine as well. I didn't bother to try fixing older versions, yet - this could be done once actually needed.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] x86_64-linux (musl)
-  - [ ] x86_64-linux (cross from aarch64)
-  - [ ] x86_64-linux (musl; cross from aarch64)
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-  - [x] x86_64-netbsd (cross from linux)
-  - [ ] x86_64-freebsd (cross from linux)
-  - [ ] x86_64-openbsd (cross from linux)
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+- google-drive-ocamlfuse (ocamlPackages.google-drive-ocamlfuse, ocamlPackages_latest.google-drive-ocamlfuse)
+- yeshup
+- syscall_limiter
+- treesheets
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601843
-base-commit: 0287a8620d0c1c9f89b2037e18b43e8fd0a23849
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- google-drive-ocamlfuse (ocamlPackages.google-drive-ocamlfuse, ocamlPackages_latest.google-drive-ocamlfuse)
+- yeshup
+- syscall_limiter
+- treesheets
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- treesheets
