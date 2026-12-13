@@ -1,43 +1,30 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cmus: enable strictDeps and structuredAttrs
-Date: Sun, 13 Dec 2026 10:39:21 +0000
-Message-ID: <601788.patch.5c1e6163b999@nixpkgs.nixlore.dev>
-In-Reply-To: <601788@nixpkgs.nixlore.dev>
-References: <601788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] muffet: 2.11.10 -> 2.11.12
+Date: Sun, 13 Dec 2026 10:40:03 +0000
+Message-ID: <601659.c7670715996@nixpkgs.nixlore.dev>
+In-Reply-To: <601659@nixpkgs.nixlore.dev>
+References: <601659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601788/commits/5c1e6163b999e928200f67fe988a2c3d8bcf458a
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601659#issuecomment-7670715996
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cm/cmus/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+@Hythera wants to merge this PR.
 
-diff --git a/pkgs/by-name/cm/cmus/package.nix b/pkgs/by-name/cm/cmus/package.nix
-index ab1d92cca55f..c4243bcb1e07 100644
---- a/pkgs/by-name/cm/cmus/package.nix
-+++ b/pkgs/by-name/cm/cmus/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  bashNonInteractive,
-   ncurses,
-   pkg-config,
-   libiconv,
-@@ -138,8 +139,12 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-8hgibGtkiwzenMI9YImIApRmw2EzTwE6RhglALpUkp4=";
-   };
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [
-+    bashNonInteractive # Shebang of cmus-status-display
-     ncurses
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Hythera is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: Hythera is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
