@@ -1,53 +1,42 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cmc, frodo4: enable strictDeps and structuredAttrs
-Date: Sun, 13 Dec 2026 21:36:35 +0000
-Message-ID: <602056@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cmc: enable strictDeps and structuredAttrs
+Date: Sun, 13 Dec 2026 21:36:36 +0000
+Message-ID: <602056.patch.73c49ebc35a9@nixpkgs.nixlore.dev>
+In-Reply-To: <602056@nixpkgs.nixlore.dev>
+References: <602056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602056/commits/73c49ebc35a90cf3fe6481d74c12ce80d75bdf37
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds bashNonInteractive to buildInputs of cmc for the shebang of cmc, because patchShebangs uses only host inputs for installed scripts.  Adds SDL2 to nativeBuildInputs of frodo4 for the AM_PATH_SDL2 macro, because aclocal finds macros only in nativeBuildInputs.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
-
-Packages: cmc, frodo4.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602056
-base-commit: 265e5b293d20bf8e5645e8b7aa9cdbc9d3efdde5
+ pkgs/by-name/cm/cmc/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/by-name/cm/cmc/package.nix b/pkgs/by-name/cm/cmc/package.nix
+index dde599bdddd6..083a36e27b99 100644
+--- a/pkgs/by-name/cm/cmc/package.nix
++++ b/pkgs/by-name/cm/cmc/package.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   fetchFromGitHub,
+   bash,
++  bashNonInteractive,
+   openssh,
+   procps,
+   makeWrapper,
+@@ -19,7 +20,11 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-BJYXXyj3RmmKG6pficPbsqhDmBwcrHlvQhEK5Ptv1qo=";
+   };
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
+   nativeBuildInputs = [ makeWrapper ];
++  # Shebang of cmc
++  buildInputs = [ bashNonInteractive ];
+   installPhase = ''
+     mkdir -p $out/bin
+     cp cmc $out/bin/cmc
