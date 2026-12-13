@@ -1,91 +1,57 @@
-From: "Kenji Berthold" <aks.kenji@protonmail.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tests/cosmic: poll until the polkit agent is registered
-Date: Sun, 13 Dec 2026 15:38:33 +0000
-Message-ID: <601899.patch.0ca8ffc3bd44@nixpkgs.nixlore.dev>
-In-Reply-To: <601899@nixpkgs.nixlore.dev>
-References: <601899@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_syncthingtray:_2.1.7_=E2=86=92_2.1.10?=
+Date: Sun, 13 Dec 2026 15:10:05 +0000
+Message-ID: <601889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601899/commits/0ca8ffc3bd44a39107abcc7536529dfb7ddf68f4
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601889
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261213151005.xjG24vEU5S8dsUgCeDKsoh4kUik8JLFu4FGTIA_IsB0@z>
 
-`cosmic-osd` registers the polkit agent and this could race previously.
+https://github.com/Martchus/syncthingtray/releases/tag/v2.1.10
+https://github.com/Martchus/syncthingtray/releases/tag/v2.1.9
+https://github.com/Martchus/syncthingtray/releases/tag/v2.1.8
 
-This depends on a specific `polkit` error message, which might not be
-ideal.
+Requires qtutilities 6.24.0, see https://github.com/Martchus/syncthingtray/blob/dcb0ed989b6251e55ebaa3110cb4016b2ec362b7/syncthingwidgets/CMakeLists.txt#L263
 
-Closes: #597103
+Resolves #523856, #486780
+
+## Things done
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- nixos/tests/cosmic/test-script.py | 44 ++++++++++++++++++-------------
- 1 file changed, 26 insertions(+), 18 deletions(-)
-
-diff --git a/nixos/tests/cosmic/test-script.py b/nixos/tests/cosmic/test-script.py
-index 07377fa95fac..8ecd213e6807 100644
---- a/nixos/tests/cosmic/test-script.py
-+++ b/nixos/tests/cosmic/test-script.py
-@@ -114,18 +114,27 @@ def perform_polkit_authentication_test(
-         "-c",
-         "echo -n 'polkit test was successful'",
-     ]
--    logging.info(f"Running: {polkit_test_command}")
--    polkit_test_process = subprocess.Popen(
--        polkit_test_command,
--        stdout=subprocess.PIPE,
--        stderr=subprocess.PIPE,
--        text=True,
--    )
- 
-+    def start_polkit_test_process() -> subprocess.Popen[str]:
-+        logging.info(f"Running: {polkit_test_command}")
-+        return subprocess.Popen(
-+            polkit_test_command,
-+            stdout=subprocess.PIPE,
-+            stderr=subprocess.PIPE,
-+            text=True,
-+        )
-+
-+    polkit_test_process = start_polkit_test_process()
-+    polkit_test_process_stdout, polkit_test_process_stderr = "", ""
-     polkit_popup_deadline = time.monotonic() + 60
-     pop_up_msg = "the pop-up for polkit password authentication"
-     encountered_polkit_authentication_popup = False
-     while time.monotonic() < polkit_popup_deadline:
-+        if polkit_test_process.poll() is not None:
-+            polkit_test_process_stdout, polkit_test_process_stderr = polkit_test_process.communicate()
-+            if "No authentication agent found" not in polkit_test_process_stderr:
-+                break
-+            polkit_test_process = start_polkit_test_process()
-         polkit_popup_check_process = subprocess.run(
-             [
-                 "pgrep",
-@@ -172,17 +181,16 @@ def perform_polkit_authentication_test(
-     if not encountered_polkit_authentication_popup:
-         logging.error(f"Did not notice {pop_up_msg}")
- 
--    polkit_test_process_stdout = ""
--    polkit_test_process_stderr = ""
--    try:
--        polkit_test_process_stdout, polkit_test_process_stderr = (
--            polkit_test_process.communicate(timeout=45)
--        )
--    except subprocess.TimeoutExpired:
--        polkit_test_process.kill()
--        polkit_test_process_stdout, polkit_test_process_stderr = (
--            polkit_test_process.communicate()
--        )
-+    if polkit_test_process.returncode is None:
-+        try:
-+            polkit_test_process_stdout, polkit_test_process_stderr = (
-+                polkit_test_process.communicate(timeout=45)
-+            )
-+        except subprocess.TimeoutExpired:
-+            polkit_test_process.kill()
-+            polkit_test_process_stdout, polkit_test_process_stderr = (
-+                polkit_test_process.communicate()
-+            )
- 
-     logging.info(f"polkit stdout: '{polkit_test_process_stdout}'")
-     logging.info(f"polkit stderr: '{polkit_test_process_stderr}'")
+GitHub: https://github.com/NixOS/nixpkgs/pull/601889
+base-commit: 2e8e8a4e6f6a0f8557aaa8e7e72450c5cc131c1d
