@@ -1,63 +1,45 @@
-From: "faukah" <fau@faukah.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] replace-secret: modernize
+Subject: [PATCH 1/2] python3Packages.safelz4: 0.2.1 -> 0.3.0
 Date: Sun, 13 Dec 2026 11:09:07 +0000
-Message-ID: <601802.patch.1040b96fec78@nixpkgs.nixlore.dev>
-In-Reply-To: <601802@nixpkgs.nixlore.dev>
-References: <601802@nixpkgs.nixlore.dev>
+Message-ID: <601803.patch.d6dd9e599c1f@nixpkgs.nixlore.dev>
+In-Reply-To: <601803@nixpkgs.nixlore.dev>
+References: <601803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601802/commits/1040b96fec78843d962dc8adb2ea86471fea7946
-X-GitHub-Login: faukah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601803/commits/d6dd9e599c1fabf1a47c3e545162911e54b64c7b
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: faukah <fau@faukah.com>
-Change-Id: I8b3025f5dcf9357935f8738eb41286da6a6a6964
 ---
- pkgs/by-name/re/replace-secret/package.nix | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/safelz4/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/re/replace-secret/package.nix b/pkgs/by-name/re/replace-secret/package.nix
-index ce2e608dd02f..7b042d5585fe 100644
---- a/pkgs/by-name/re/replace-secret/package.nix
-+++ b/pkgs/by-name/re/replace-secret/package.nix
-@@ -6,18 +6,27 @@
+diff --git a/pkgs/development/python-modules/safelz4/default.nix b/pkgs/development/python-modules/safelz4/default.nix
+index 78e649db750c..3e0ad77b8467 100644
+--- a/pkgs/development/python-modules/safelz4/default.nix
++++ b/pkgs/development/python-modules/safelz4/default.nix
+@@ -13,19 +13,19 @@
  
- stdenv.mkDerivation {
-   name = "replace-secret";
--  buildInputs = [ python3 ];
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-   dontUnpack = true;
-+
-+  buildInputs = [ python3 ];
-+
-   installPhase = ''
-     runHook preInstall
-+
-     install -D ${./replace-secret.py} $out/bin/replace-secret
--    patchShebangs $out
-+
-     runHook postInstall
-   '';
+ buildPythonPackage (finalAttrs: {
+   pname = "safelz4";
+-  version = "0.2.1";
++  version = "0.3.0";
+   pyproject = true;
  
-   doInstallCheck = true;
+   src = fetchFromGitHub {
+     owner = "LVivona";
+     repo = "safelz4";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Nbvycbpt5TzwBZnbQT81savLprH9E0zq6eN3Qxi0/jI=";
++    hash = "sha256-f9NSeY49jmurNbaxl9wH12Y1KeZxitIYerpUJXXHznk=";
+   };
  
-   installCheckPhase = ''
-+    runHook preInstallCheck
-+
-     install -m 0600 ${./test/input_file} long_test
-     $out/bin/replace-secret "replace this" ${./test/passwd} long_test
-     $out/bin/replace-secret "and this" ${./test/rsa} long_test
-@@ -27,6 +36,8 @@ stdenv.mkDerivation {
-     $out/bin/replace-secret "replace this" <(echo "a") short_test
-     $out/bin/replace-secret "and this" <(echo "b") short_test
-     diff ${./test/expected_short_output} short_test
-+
-+    runHook postInstallCheck
-   '';
-   meta = {
-     platforms = lib.platforms.all;
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-lJeEdaeMSyG1egRbMPepPfVPI1dL7hZS2bObZ3Rhopw=";
++    hash = "sha256-K+DGRk1fWmEAWG2vtNQNSBNXX7vsVxSh0mZy7vQ/nNU=";
+   };
+ 
+   build-system = [
