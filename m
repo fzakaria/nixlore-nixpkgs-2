@@ -1,24 +1,19 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildLuarocksPackage: pass every makeWrapperArgs element to wrapProgram
-Date: Sun, 13 Dec 2026 10:09:09 +0000
-Message-ID: <601705.rc4903483134@nixpkgs.nixlore.dev>
-In-Reply-To: <601705.patch.8688719448e2@nixpkgs.nixlore.dev>
-References: <601705@nixpkgs.nixlore.dev> <601705.patch.8688719448e2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wudrivers: init at 0.2.1
+Date: Sun, 13 Dec 2026 10:09:33 +0000
+Message-ID: <595058.c7670303238@nixpkgs.nixlore.dev>
+In-Reply-To: <595058@nixpkgs.nixlore.dev>
+References: <595058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601705#discussion_r4903483134
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595058#issuecomment-7670303238
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/lua-5/wrap.sh b/pkgs/development/interpreters/lua-5/wrap.sh
-> @@ -53,8 +53,13 @@ wrapLuaProgramsIn() {
->  
->      # Add any additional arguments provided by makeWrapperArgs
->      # argument to buildLuaPackage.
-> -    # makeWrapperArgs
-> -    local -a user_args="($makeWrapperArgs)"
-> +    # We need to support both the case when makeWrapperArgs
+Welcome to Nixpkgs. Unfortunately, this package doesn't yet meet the requirements for inclusion outlined in [pkgs/README.md](https://github.com/NixOS/Nixpkgs/tree/master/pkgs/README.md) --- specifically, they say that the project should be mature, likely to be long-lasting, and have a realistic chance at being used by other people. At this point that can't be confidently said. For this reason I will close this PR for the time being.
 
-quibble/suggestion: delete this comment and add a shorter `# array` and `# IFS-separated string` comment to each branch.
+Do you think that this could be better suited for the [Nix User Repository](https://github.com/nix-community/NUR) for the time being? The beauty of Nix is that it's incredibly easy to make and use your own packages; not everything needs to be in Nixpkgs :)
+
+You are of course welcome to reopen this or make a new PR once the package grows more. Hope to see you here again!
