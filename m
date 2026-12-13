@@ -1,35 +1,31 @@
 From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] evelens: init at 1.5.5
-Date: Sun, 13 Dec 2026 17:40:33 +0000
-Message-ID: <601820.rc4905326186@nixpkgs.nixlore.dev>
+Date: Sun, 13 Dec 2026 17:41:59 +0000
+Message-ID: <601820.rc4905332403@nixpkgs.nixlore.dev>
 In-Reply-To: <601820.patch.de7fd1f9970a@nixpkgs.nixlore.dev>
 References: <601820@nixpkgs.nixlore.dev> <601820.patch.de7fd1f9970a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601820#discussion_r4905326186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601820#discussion_r4905332403
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213174033.mqAtGfB8Utw19M9ezu_C6s4l_6zCQ1RCQzD8beaGv5A@z>
+Message-ID: <20261213174159.fW4ivJSkInpvZwW9ZT9Nt5R2Dp66ERaRFUXXneY3sWE@z>
 
 > diff --git a/pkgs/by-name/ev/evelens/package.nix b/pkgs/by-name/ev/evelens/package.nix
 > @@ -0,0 +1,132 @@
 > [...]
-> +  postFixup = ''
-> +    wrapProgram $out/bin/EveLens \
-> +      --prefix PATH : ${lib.makeBinPath [ glib ]}
+> +    makeWrapper
+> +    copyDesktopItems
+> +  ];
 > +
-> +    # remove wrongly created wrappers for shared objects
-> +    rm -f $out/bin/*.so $out/bin/*.dylib
-> +  '';
-> +
+> +  buildInputs = [
+> +    (lib.getLib stdenv.cc.cc)
+> +    fontconfig
+> +  ];
 
 ```suggestion
 
-  testProjectFile = "tests/EveLens.Tests/EveLens.Tests.csproj";
-  doCheck = true;
-
 ```
-
-Run tests
+Probably not needed
