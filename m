@@ -1,48 +1,37 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] networkmanager: enable strictDeps and structuredAttrs
-Date: Sun, 13 Dec 2026 20:38:27 +0000
-Message-ID: <602013.patch.124306c398be@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] gccNGPackages.gcc-unwrapped: add bashNonInteractive for mkinstalldirs
+Date: Sun, 13 Dec 2026 20:38:28 +0000
+Message-ID: <602013.patch.c244c4d96de4@nixpkgs.nixlore.dev>
 In-Reply-To: <602013@nixpkgs.nixlore.dev>
 References: <602013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602013/commits/124306c398be4484c9bfea780b54a57c5be0d320
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602013/commits/c244c4d96de42b20ea4d93d7d91614974f9a02fb
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ne/networkmanager/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/compilers/gcc/ng/common/gcc/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/ne/networkmanager/package.nix b/pkgs/by-name/ne/networkmanager/package.nix
-index 2d778e0efd5d..a6ca51bc9493 100644
---- a/pkgs/by-name/ne/networkmanager/package.nix
-+++ b/pkgs/by-name/ne/networkmanager/package.nix
-@@ -24,6 +24,7 @@
- 
-   # libs
-   audit,
+diff --git a/pkgs/development/compilers/gcc/ng/common/gcc/default.nix b/pkgs/development/compilers/gcc/ng/common/gcc/default.nix
+index 53fe7676ffcf..7f3648622015 100644
+--- a/pkgs/development/compilers/gcc/ng/common/gcc/default.nix
++++ b/pkgs/development/compilers/gcc/ng/common/gcc/default.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
 +  bashNonInteractive,
-   curl,
-   dbus,
-   gnutls,
-@@ -178,6 +179,9 @@ stdenv.mkDerivation (finalAttrs: {
-     })
-   ];
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   nativeBuildInputs = [
-     bpftools
-     clang
-@@ -206,6 +210,7 @@ stdenv.mkDerivation (finalAttrs: {
+   stdenv,
+   gcc_meta,
+   release_version,
+@@ -313,6 +314,7 @@ stdenv.mkDerivation (finalAttrs: {
  
    buildInputs = [
-     audit
-+    bashNonInteractive # Shebangs of nm-initrd-generator.sh and 90-nm-cloud-setup.sh
-     bluez5
-     curl
-     dbus # used to get directory paths with pkg-config during configuration
+     libbacktrace
++    bashNonInteractive # Shebang of libexec/gcc/*/*/install-tools/mkinstalldirs
+     gmp
+     libmpc
+     mpfr
