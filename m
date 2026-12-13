@@ -1,39 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Daste745" <Daste745@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pytouchline-extended: 1.4.0 -> 1.4.1
-Date: Sun, 13 Dec 2026 19:10:25 +0000
-Message-ID: <601974.patch.08787f5432bd@nixpkgs.nixlore.dev>
-In-Reply-To: <601974@nixpkgs.nixlore.dev>
-References: <601974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/83] treewide: drop no-op `doInstallCheck` from python packages
+Date: Sun, 13 Dec 2026 19:11:08 +0000
+Message-ID: <601939.r6321651369@nixpkgs.nixlore.dev>
+In-Reply-To: <601939@nixpkgs.nixlore.dev>
+References: <601939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601974/commits/08787f5432bdd778d9f2e0242871428394dcedaf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601939#pullrequestreview-6321651369
+X-GitHub-Login: Daste745
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pytouchline-extended/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/pytouchline-extended/default.nix b/pkgs/development/python-modules/pytouchline-extended/default.nix
-index a2bb4b8d1cbb..f7a602c773b6 100644
---- a/pkgs/development/python-modules/pytouchline-extended/default.nix
-+++ b/pkgs/development/python-modules/pytouchline-extended/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pytouchline-extended";
--  version = "1.4.0";
-+  version = "1.4.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "brondum";
-     repo = "pytouchline";
-     tag = finalAttrs.version;
--    hash = "sha256-SV2g2ZK7HBrnKu4yYHnRIV8dCksMLHwiKweNLvMj7LE=";
-+    hash = "sha256-lRvP5BmpjWKOnWfnJGaZem7tkVoZWn/LU8Neu6bmykM=";
-   };
- 
-   postPatch = ''
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 601939`
+Commit: `f678894170fbb85f9165d0a7abc9e4c4e30a4150`
+
+---
+### `aarch64-darwin`
+
+  ✅ 3 packages built:
+
+- erosmb
+- kerbrute
+- pyscan
+
+---
+### `x86_64-linux`
+
+  ✅ 4 packages built:
+
+- pyscan
+- erosmb
+- kerbrute
+- safeeyes
+
+Reviewed-by: Daste745 <Daste745@users.noreply.github.com>
