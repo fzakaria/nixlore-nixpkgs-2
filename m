@@ -1,28 +1,36 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] hwinfo, lsyncd, volumeicon: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 22:48:34 +0000
-Message-ID: <601570@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] claws-mail: pass python packages to buildPythonPath
+Date: Sun, 13 Dec 2026 05:27:21 +0000
+Message-ID: <601697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601697
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212224834.73OUIWhQ3zWJ-kVf62u7uDu6Tn1Jk3o439nV70fjFLs@z>
 
-Adds bashNonInteractive to buildInputs of hwinfo for the shebang of getsysinfo, because patchShebangs uses only host inputs for installed scripts.  Adds lua5_2_compat (lsyncd, for luac) and glib (volumeicon) to nativeBuildInputs, because strictDeps puts only nativeBuildInputs on PATH during the build.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
+`preFixup` runs `buildPythonPath "$out $pythonPkgs"`.  Since 553ad198c200 (#113663), `pythonPkgs` is a Nix `let` binding, so the shell variable `$pythonPkgs` is unset, and `$out` has no `nix-support/propagated-build-inputs`.  buildPythonPath finds nothing and the wrapper sets no `PYTHONPATH`, so the python plugin (`python.so`) cannot import `gi` (pygobject3).
 
-Packages: hwinfo, lsyncd, volumeicon.
+This interpolates the list: `buildPythonPath "$out ${toString pythonPkgs}"`.
 
+Before (cache.nixos.org output):
+```
+$ grep -c PYTHONPATH bin/claws-mail
+0
+```
+After (x86_64-linux, local build), `bin/claws-mail` exports:
+```
+PYTHONPATH='/nix/store/c2z0q783s80x8h9nz49la18xacx7sbp4-python3.14-pygobject-3.58.1/lib/python3.14/site-packages'$PYTHONPATH
+```
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
@@ -50,5 +58,5 @@ Packages: hwinfo, lsyncd, volumeicon.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601570
-base-commit: a17f07738077750ad5f755481bf804072b56260b
+GitHub: https://github.com/NixOS/nixpkgs/pull/601697
+base-commit: 50c2bf6f6098522a670ad05a87c201f0e31b69b5
