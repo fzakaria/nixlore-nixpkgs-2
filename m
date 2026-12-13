@@ -1,32 +1,17 @@
-From: "faukah" <fau@faukah.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kooha: actually run installCheckPhase
-Date: Sun, 13 Dec 2026 13:44:11 +0000
-Message-ID: <601863.patch.ec80eeb84521@nixpkgs.nixlore.dev>
-In-Reply-To: <601863@nixpkgs.nixlore.dev>
-References: <601863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ty: 1.3.0 -> 1.4.0
+Date: Sun, 13 Dec 2026 13:44:19 +0000
+Message-ID: <601117.r6320140607@nixpkgs.nixlore.dev>
+In-Reply-To: <601117@nixpkgs.nixlore.dev>
+References: <601117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601863/commits/ec80eeb845210e544f9ede76e601afe11a0091d2
-X-GitHub-Login: faukah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601117#pullrequestreview-6320140607
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: faukah <fau@faukah.com>
-Change-Id: Ie930c27267d25bc326a71b3959cb2e026a6a6964
----
- pkgs/by-name/ko/kooha/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/by-name/ko/kooha/package.nix b/pkgs/by-name/ko/kooha/package.nix
-index 0052bd59d35c..6dc4fcb2acd1 100644
---- a/pkgs/by-name/ko/kooha/package.nix
-+++ b/pkgs/by-name/ko/kooha/package.nix
-@@ -63,6 +63,7 @@ stdenv.mkDerivation rec {
-     pipewire
-   ];
- 
-+  doInstallCheck = true;
-   installCheckPhase = ''
-     $out/bin/kooha --help
-   '';
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
