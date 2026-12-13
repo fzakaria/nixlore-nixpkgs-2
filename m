@@ -1,36 +1,31 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wrk: enable strictDeps and structuredAttrs
-Date: Sun, 13 Dec 2026 21:57:53 +0000
-Message-ID: <602067.patch.ebc69d993278@nixpkgs.nixlore.dev>
-In-Reply-To: <602067@nixpkgs.nixlore.dev>
-References: <602067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.dedalus: init at 3.0.5
+Date: Sun, 13 Dec 2026 21:58:18 +0000
+Message-ID: <600199.rc4906456395@nixpkgs.nixlore.dev>
+In-Reply-To: <600199.patch.c27e2aaa4449@nixpkgs.nixlore.dev>
+References: <600199@nixpkgs.nixlore.dev> <600199.patch.c27e2aaa4449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602067/commits/ebc69d9932789961e0d284f54559179cabd6114d
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600199#discussion_r4906456395
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wr/wrk/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+> diff --git a/pkgs/development/python-modules/dedalus/default.nix b/pkgs/development/python-modules/dedalus/default.nix
+> @@ -0,0 +1,117 @@
+> [...]
+> +
+> +  meta = {
+> +    description = "A flexible framework for solving PDEs with modern spectral methods";
+> +    longDescription = "Dedalus is a flexible framework for solving partial differential equations using modern spectral methods. The code is open-source and developed by a team of researchers studying astrophysical, geophysical, and biological fluid dynamics.";
+> +    homepage = "https://dedalus-project.github.io/";
+> +    changelog = "https://github.com/DedalusProject/dedalus/releases/tag/v${finalAttrs.version}";
+> +    downloadPage = "https://github.com/DedalusProject/dedalus";
+> +    license = lib.licenses.gpl3;
 
-diff --git a/pkgs/by-name/wr/wrk/package.nix b/pkgs/by-name/wr/wrk/package.nix
-index f26256a540ba..54ef085d0dc4 100644
---- a/pkgs/by-name/wr/wrk/package.nix
-+++ b/pkgs/by-name/wr/wrk/package.nix
-@@ -18,6 +18,13 @@ stdenv.mkDerivation (finalAttrs: {
-     sha256 = "sha256-nCfA444p7krXOB3qRtDKWxWj9tsrDZsGf03ThtE1dXM=";
-   };
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  nativeBuildInputs = [
-+    luajit # Compiles src/wrk.lua to bytecode
-+  ];
-+
-   buildInputs = [
-     luajit
-     openssl
+```suggestion
+    license = lib.licenses.gpl3Only;
+```
+
+Just `gpl3` is deprecated. It should be either `gpl3Plus` or `gpl3Only` (in accordance with SPDX). I _think_ upstream intends to use `gpl3Only` looking at `dedalus/__init__.py`.
