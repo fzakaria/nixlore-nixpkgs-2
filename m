@@ -1,59 +1,55 @@
-From: =?utf-8?q?Luciano_Pi=C3=B1ol?= <97205367+lepinx@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux: disable ACPI_TINY_POWER_BUTTON
-Date: Sun, 13 Dec 2026 23:21:31 +0000
-Message-ID: <602114.patch.d44346025ee4@nixpkgs.nixlore.dev>
-In-Reply-To: <602114@nixpkgs.nixlore.dev>
-References: <602114@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [26.11] proton-ge-bin: GE-Proton11-12 -> GE-Proton11-17
+Date: Sun, 13 Dec 2026 23:21:51 +0000
+Message-ID: <602115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602114/commits/d44346025ee45445560b733fcbf115bd5d278e20
-X-GitHub-Login: lepinx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602115
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The tiny power button driver is an alternative to ACPI_BUTTON
-(drivers/acpi/Kconfig: "depends on !ACPI_BUTTON"). Kconfig's three-valued
-logic still allows both to be built as modules, and that is what the generated
-config ships:
+Backports of
+- https://github.com/NixOS/nixpkgs/pull/593147
+- https://github.com/NixOS/nixpkgs/pull/595179
+- https://github.com/NixOS/nixpkgs/pull/596794
+- https://github.com/NixOS/nixpkgs/pull/601961
 
-    CONFIG_ACPI_BUTTON=m
-    CONFIG_ACPI_TINY_POWER_BUTTON=m
+## Things done
 
-Both modules then match the same ACPI fixed-event power button on the platform
-bus and the winner is decided by module load order. When the tiny driver wins,
-it reports the firmware's power-button event to PID 1 with SIGRTMIN+4, which
-includes events seen on s2idle resume, so the machine powers off mid-resume
-(NixOS/nixpkgs#577729).
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-NixOS handles the power key through ACPI_BUTTON and logind, so the tiny variant
-is dead weight here; opting out makes the module set deterministic and lets
-affected users drop their local workarounds.
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Assisted-by: gentle-pi (deepseek-v4-flash)
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/os-specific/linux/kernel/common-config.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
-
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 133d4a7c4b50..b8f6de9ac127 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -135,6 +135,17 @@ let
-       # APEI Generic Hardware Error Source
-       ACPI_APEI_GHES = (option yes);
- 
-+      # The tiny power button driver is an alternative to ACPI_BUTTON
-+      # (drivers/acpi/Kconfig: "depends on !ACPI_BUTTON"), but Kconfig's
-+      # three-valued logic still lets both be built as modules, and the
-+      # generated config for NixOS kernels does exactly that. Both then match
-+      # the same ACPI fixed-event power button, the winner is decided by module
-+      # load order, and when the tiny driver wins it reports the firmware's
-+      # power-button event to PID 1 as a real press: on s2idle resume that
-+      # powers the machine off mid-resume (NixOS/nixpkgs#577729). NixOS handles
-+      # the power key through ACPI_BUTTON and logind.
-+      ACPI_TINY_POWER_BUTTON = no;
-+
-       # Without this, on some hardware the kernel fails at some
-       # point after the EFI stub has executed but before a console
-       # is set up. Regardless, it's good to have the extra debug
+GitHub: https://github.com/NixOS/nixpkgs/pull/602115
+base-commit: 04c187a02e386dc19c9da06a9d162576889cd9aa
