@@ -1,15 +1,19 @@
-From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildFHSUserEnv: add /etc/alsa configuration symlink
-Date: Sun, 12 Jul 2026 00:09:27 +0000
-Message-ID: <183953.closed.1783814967@nixpkgs.nixlore.dev>
-In-Reply-To: <183953@nixpkgs.nixlore.dev>
-References: <183953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] unpaxer: init at 0.3.1
+Date: Sun, 13 Dec 2026 09:55:32 +0000
+Message-ID: <597232.c7670116223@nixpkgs.nixlore.dev>
+In-Reply-To: <597232@nixpkgs.nixlore.dev>
+References: <597232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183953
-X-GitHub-Login: ShadowRZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597232#issuecomment-7670116223
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Welcome to Nixpkgs. Unfortunately, this package doesn't yet meet the requirements for inclusion outlined in [pkgs/README.md](https://github.com/NixOS/Nixpkgs/tree/master/pkgs/README.md) --- specifically, they say that the project should be mature, likely to be long-lasting, and have a realistic chance at being used by other people. At this point that can't be confidently said. For this reason I will close this PR for the time being.
+
+Do you think that this could be better suited for the [Nix User Repository](https://github.com/nix-community/NUR) for the time being? Alternatively, I see you control the upstream repository. Perhaps including a `flake.nix` file could work well? The beauty of Nix is that it's incredibly easy to make and use your own packages; not everything needs to be in Nixpkgs :)
+
+You are of course welcome to reopen this or make a new PR once the package grows more. Hope to see you here again!
