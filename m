@@ -1,16 +1,20 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frigate: 0.18.3 -> 0.18.4
-Date: Sun, 13 Dec 2026 19:03:13 +0000
-Message-ID: <599251.c7678381506@nixpkgs.nixlore.dev>
-In-Reply-To: <599251@nixpkgs.nixlore.dev>
-References: <599251@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: calls
+Date: Sun, 13 Dec 2026 19:03:33 +0000
+Message-ID: <601968.c7678386905@nixpkgs.nixlore.dev>
+In-Reply-To: <601968@nixpkgs.nixlore.dev>
+References: <601968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599251#issuecomment-7678381506
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/601968#issuecomment-7678386905
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #601972
+calls builds on Hydra, the tests are just a little flaky.
+
+https://hydra.nixos.org/job/nixpkgs/unstable/calls.x86_64-linux
+https://hydra.nixos.org/job/nixpkgs/unstable/calls.aarch64-linux
+
+However, the build log you posted doesn't match the Hydra logs of the failure. Any chance you're building on a system that generally doesn't support bwrap, such as GitHub Actions?
