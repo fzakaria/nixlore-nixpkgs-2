@@ -1,57 +1,22 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "BlitDev" <BlitDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qt6.qtbase: add bashNonInteractive for script shebangs
-Date: Sun, 13 Dec 2026 20:35:24 +0000
-Message-ID: <602010.patch.fd7a720f4d21@nixpkgs.nixlore.dev>
-In-Reply-To: <602010@nixpkgs.nixlore.dev>
-References: <602010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnupg_25_experimental: init at 2.5.24
+Date: Sun, 13 Dec 2026 20:34:38 +0000
+Message-ID: <515601.c7679880059@nixpkgs.nixlore.dev>
+In-Reply-To: <515601@nixpkgs.nixlore.dev>
+References: <515601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602010/commits/fd7a720f4d210375a6d22b188d87a612a266dbd3
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515601#issuecomment-7679880059
+X-GitHub-Login: BlitDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261213203438.h56XbTGDRt_aT302MQNVoTqLwz-FB1kjgIqgunF7OF0@z>
 
----
- .../libraries/qt-6/modules/qtbase/default.nix | 21 +++++++++++--------
- 1 file changed, 12 insertions(+), 9 deletions(-)
+> > So his answer confirms that ML-DSA support is coming, but it also shows that the disagreement is not only technical: it is about the standardization process and the direction of OpenPGP.
+> 
+> Sorry to necro this but I wanted to mention since nobody else has yet. gnupg 2.5.25 added support for ML-DSA earlier this week
+> 
+> https://github.com/gpg/gnupg/blob/master/NEWS
 
-diff --git a/pkgs/development/libraries/qt-6/modules/qtbase/default.nix b/pkgs/development/libraries/qt-6/modules/qtbase/default.nix
-index 8cc080e92687..5b4fd650fd78 100644
---- a/pkgs/development/libraries/qt-6/modules/qtbase/default.nix
-+++ b/pkgs/development/libraries/qt-6/modules/qtbase/default.nix
-@@ -3,6 +3,7 @@
-   lib,
-   src,
-   version,
-+  bashNonInteractive,
-   bison,
-   flex,
-   gperf,
-@@ -176,15 +177,17 @@ stdenv.mkDerivation {
-     wayland-scanner
-   ];
- 
--  buildInputs =
--    lib.optionals (lib.meta.availableOn stdenv.hostPlatform at-spi2-core) [
--      at-spi2-core
--    ]
--    ++ lib.optionals stdenv.hostPlatform.isDarwin (darwinVersionInputs ++ [ moltenvk ])
--    ++ lib.optional withGtk3 gtk3
--    ++ lib.optional withLibinput libinput
--    ++ lib.optional (libmysqlclient != null && !stdenv.hostPlatform.isMinGW) libmysqlclient
--    ++ lib.optional (libpq != null && lib.meta.availableOn stdenv.hostPlatform libpq) libpq;
-+  buildInputs = [
-+    bashNonInteractive # Shebangs of bin/qt-cmake, bin/qt-cmake-create, bin/qt-configure-module and libexec/qt-cmake-*
-+  ]
-+  ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform at-spi2-core) [
-+    at-spi2-core
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin (darwinVersionInputs ++ [ moltenvk ])
-+  ++ lib.optional withGtk3 gtk3
-+  ++ lib.optional withLibinput libinput
-+  ++ lib.optional (libmysqlclient != null && !stdenv.hostPlatform.isMinGW) libmysqlclient
-+  ++ lib.optional (libpq != null && lib.meta.availableOn stdenv.hostPlatform libpq) libpq;
- 
-   nativeBuildInputs = [
-     bison
+It also adds some other important features like RSA-4096 support on YubiKey's PIV (for NIST P-521 + RSA-4096 hybrid on 5.7.4), so it would be great if it was updated to 2.5.25.
