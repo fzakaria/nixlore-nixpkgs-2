@@ -1,24 +1,52 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Jost Alemann" <alemann@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-nixos-26.11] ty: 1.3.0 -> 1.4.0
-Date: Sun, 13 Dec 2026 13:54:55 +0000
-Message-ID: <601867@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ty: 1.3.0 -> 1.4.0
+Date: Sun, 13 Dec 2026 13:54:56 +0000
+Message-ID: <601867.patch.f6de00a85e65@nixpkgs.nixlore.dev>
+In-Reply-To: <601867@nixpkgs.nixlore.dev>
+References: <601867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601867/commits/f6de00a85e65c0d18fa9ce3801b63e5e1c8e0058
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-nixos-26.11`, triggered by a label in #601117.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://github.com/astral-sh/ty/releases/tag/1.4.0
+Diff: https://github.com/astral-sh/ty/compare/1.3.0...1.4.0
+(cherry picked from commit 41088406e9347ad17a7d85b122df3c7ce4aa2b64)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601867
-base-commit: 0926bd5f8a463d0f455505244edb542d36ba5bbb
+ pkgs/by-name/ty/ty/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ty/ty/package.nix b/pkgs/by-name/ty/ty/package.nix
+index 643618c9036f..2ccc313eedde 100644
+--- a/pkgs/by-name/ty/ty/package.nix
++++ b/pkgs/by-name/ty/ty/package.nix
+@@ -20,7 +20,7 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "ty";
+-  version = "1.3.0";
++  version = "1.4.0";
+   __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+@@ -28,7 +28,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     repo = "ty";
+     tag = finalAttrs.version;
+     fetchSubmodules = true;
+-    hash = "sha256-hCUt4DM81wUYFnNItYPqRJ2S94hp2W1tLl+fY/e8Rnc=";
++    hash = "sha256-WVDjmwGIP687xPA2a93CEQUwJ+sOxjdjRU+vgmMzbdU=";
+   };
+ 
+   # For Darwin platforms, remove the integration test for file notifications,
+@@ -42,7 +42,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   cargoBuildFlags = [ "--package=ty" ];
+ 
+-  cargoHash = "sha256-gYEI9id7NhrMcPfYJgnGngM+U3cbpIqdiU6AiOgtgFg=";
++  cargoHash = "sha256-MVoTnZ84qyeQHFQ/vECP1yZ8GPzVGQ4QOT7MFxVe3cU=";
+ 
+   nativeBuildInputs = [
+     installShellFiles
