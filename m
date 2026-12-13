@@ -1,86 +1,38 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "dfjay" <dfjay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lukesmithxyz-bible-kjv, pokemon-colorscripts-mac and 1 more: enable strictDeps and structuredAttrs
-Date: Sun, 13 Dec 2026 11:28:17 +0000
-Message-ID: <601501.c7671359784@nixpkgs.nixlore.dev>
-In-Reply-To: <601501@nixpkgs.nixlore.dev>
-References: <601501@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aerospace: 0.21.3-Beta -> 0.22.1-Beta
+Date: Sun, 13 Dec 2026 11:28:19 +0000
+Message-ID: <601806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601501#issuecomment-7671359784
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601806
+X-GitHub-Login: dfjay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Changelog: https://github.com/nikitabobko/AeroSpace/releases/tag/v0.22.0-Beta
+Changelog: https://github.com/nikitabobko/AeroSpace/releases/tag/v0.22.1-Beta
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a61d6cb`](https://github.com/Defelo/nixpkgs-review-gha/commit/a61d6cbe01eeb54effe6af7ac3a38d3cc577d205))
+## Things done
 
-Command: `nixpkgs-review pr 601501`
-Commit: [`2787aee0a46046cbd172f1c0135858801a2c130f`](https://github.com/NixOS/nixpkgs/commit/2787aee0a46046cbd172f1c0135858801a2c130f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2787aee0a46046cbd172f1c0135858801a2c130f..pull/601501/head))
-Merge: [`47c0e5e9ca9fbc86e2f28f447f80529a29acd644`](https://github.com/NixOS/nixpkgs/commit/47c0e5e9ca9fbc86e2f28f447f80529a29acd644)
-
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/49022563127/attempts/1
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/080zdpn312napj70bcqhcv140xzm8v9r-lukesmithxyz-bible-kjv-0-unstable-2022-06-01 \
-  /nix/store/snmxzj33vjnq27qvyi73mir32nfw48r5-polybar-pulseaudio-control-3.1.1 \
-  /nix/store/mn0h1bk41qyp3ivcf1lgzccdiwyq147d-pokemon-colorscripts-mac-stable-2021-08-10
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/8ny8bjcfzprlkwayxxbngpnc25amng8k-polybar-pulseaudio-control-3.1.1 \
-  /nix/store/rcv508090qdxkmkjm1d3zb2f7h2gpyhm-pokemon-colorscripts-mac-stable-2021-08-10 \
-  /nix/store/nby332m3vqa09iqwcz8113a8fcfb6q9v-lukesmithxyz-bible-kjv-0-unstable-2022-06-01
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/vyn0bn2zlmihg46s2birk3myygqxirm1-lukesmithxyz-bible-kjv-0-unstable-2022-06-01 \
-  /nix/store/w1wz44ja1sl1bz6gg5fwic0j8a9c3xnx-pokemon-colorscripts-mac-stable-2021-08-10
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- pokemon-colorscripts-mac
-- lukesmithxyz-bible-kjv
-- polybar-pulseaudio-control
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- lukesmithxyz-bible-kjv
-- pokemon-colorscripts-mac
-- polybar-pulseaudio-control
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- lukesmithxyz-bible-kjv
-- pokemon-colorscripts-mac
+GitHub: https://github.com/NixOS/nixpkgs/pull/601806
+base-commit: 1119a3104131c8454edfb8f30837cbcb659e4935
