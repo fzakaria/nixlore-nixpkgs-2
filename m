@@ -1,49 +1,44 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] arduino-mk: enable strictDeps and structuredAttrs
-Date: Sun, 13 Dec 2026 10:36:17 +0000
-Message-ID: <601787.patch.ea19b857b817@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] betterlockscreen: enable strictDeps and structuredAttrs
+Date: Sun, 13 Dec 2026 10:36:18 +0000
+Message-ID: <601787.patch.547011ef924b@nixpkgs.nixlore.dev>
 In-Reply-To: <601787@nixpkgs.nixlore.dev>
 References: <601787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601787/commits/ea19b857b817ec77b3de6004f03a0758b66e7465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601787/commits/547011ef924b235788663dc891bd6d249d035d20
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ar/arduino-mk/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/by-name/be/betterlockscreen/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/by-name/ar/arduino-mk/package.nix b/pkgs/by-name/ar/arduino-mk/package.nix
-index 255943ec7482..92a6864be079 100644
---- a/pkgs/by-name/ar/arduino-mk/package.nix
-+++ b/pkgs/by-name/ar/arduino-mk/package.nix
-@@ -4,6 +4,7 @@
-   fetchFromGitHub,
-   python3Packages,
-   installShellFiles,
+diff --git a/pkgs/by-name/be/betterlockscreen/package.nix b/pkgs/by-name/be/betterlockscreen/package.nix
+index a8808e504a31..ec099e4e4f1c 100644
+--- a/pkgs/by-name/be/betterlockscreen/package.nix
++++ b/pkgs/by-name/be/betterlockscreen/package.nix
+@@ -1,4 +1,5 @@
+ {
 +  bashNonInteractive,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -17,10 +18,18 @@ stdenv.mkDerivation (finalAttrs: {
-     sha256 = "0flpl97d2231gp51n3y4qvf3y1l8xzafi1sgpwc305vwc2h4dl2x";
+   fetchFromGitHub,
+   lib,
+   makeWrapper,
+@@ -50,8 +51,15 @@ stdenv.mkDerivation (finalAttrs: {
+     sha256 = "sha256-59Ct7XIfZqU3yaW9FO7UV8SSMLdcZMPRc7WJangxFPo=";
    };
  
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
-   nativeBuildInputs = [
-     python3Packages.wrapPython
-     installShellFiles
-   ];
-+
+   nativeBuildInputs = [ makeWrapper ];
+ 
 +  buildInputs = [
-+    bashNonInteractive # Shebangs of tests/script/bootstrap.sh and tests/script/runtests.sh
++    bashNonInteractive # Shebang of betterlockscreen
 +  ];
 +
-   propagatedBuildInputs = with python3Packages; [ pyserial ];
    installPhase = ''
-     mkdir $out
+     runHook preInstall
+ 
