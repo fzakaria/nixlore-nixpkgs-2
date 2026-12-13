@@ -1,32 +1,40 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 65/66] python3Packages.pyshark: disable interface listing test on darwin
-Date: Sun, 13 Dec 2026 20:13:02 +0000
-Message-ID: <601992.patch.a81a29865ad7@nixpkgs.nixlore.dev>
+Subject: [PATCH 66/66] python3Packages.google-cloud-aiplatform: disable test_admit on darwin
+Date: Sun, 13 Dec 2026 20:13:03 +0000
+Message-ID: <601992.patch.3484b54c610a@nixpkgs.nixlore.dev>
 In-Reply-To: <601992@nixpkgs.nixlore.dev>
 References: <601992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601992/commits/a81a29865ad743084dfc667a143ab0eb8e2d31a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601992/commits/3484b54c610a8791ac9d8c086ecb3e51dce3fe52
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyshark/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ .../python-modules/google-cloud-aiplatform/default.nix       | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pyshark/default.nix b/pkgs/development/python-modules/pyshark/default.nix
-index 1a6e2c043989..2cd57e0c56e8 100644
---- a/pkgs/development/python-modules/pyshark/default.nix
-+++ b/pkgs/development/python-modules/pyshark/default.nix
-@@ -90,6 +90,9 @@ buildPythonPackage (finalAttrs: {
-     # fails on darwin
-     # _pickle.PicklingError: logger cannot be pickled
-     "test_iterate_empty_psml_capture"
-+    # dumpcap -D segfaults in the sandbox: SCNetworkInterfaceGetLocalizedDisplayName
-+    # needs the ICU data in /usr/share/icu
-+    "test_get_dumpcap_interface_parameter"
+diff --git a/pkgs/development/python-modules/google-cloud-aiplatform/default.nix b/pkgs/development/python-modules/google-cloud-aiplatform/default.nix
+index 7a5e5fe9d069..bf0c19c716b6 100644
+--- a/pkgs/development/python-modules/google-cloud-aiplatform/default.nix
++++ b/pkgs/development/python-modules/google-cloud-aiplatform/default.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  stdenv,
+   aiohttp,
+   buildPythonPackage,
+   cloudpickle,
+@@ -165,6 +166,10 @@ buildPythonPackage (finalAttrs: {
+     # PIL (Pillow) not available as a check dep
+     "test_partstype_prompt_constructor"
+     "test_partstype_prompt_assemble_contents"
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    # Real-time sleep granularity makes the timing assertion fail
++    "test_admit"
    ];
  
-   pythonImportsCheck = [ "pyshark" ];
+   pythonImportsCheck = [ "google.cloud.aiplatform" ];
