@@ -1,15 +1,15 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd (pid 1) segfault on nixos-rebuild switch on nixos-unstable, perhaps unmountable mountpoint related?
-Date: Thu, 18 Jun 2026 03:28:46 +0000
-Message-ID: <147103.closed.1781753326@nixpkgs.nixlore.dev>
-In-Reply-To: <147103@nixpkgs.nixlore.dev>
-References: <147103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ft2-clone: 2.30 -> 2.31
+Date: Sun, 13 Dec 2026 16:54:06 +0000
+Message-ID: <601369.merged.1797180846@nixpkgs.nixlore.dev>
+In-Reply-To: <601369@nixpkgs.nixlore.dev>
+References: <601369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147103
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601369
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as bed2f526993cd53cbe07a8938d7c16e942a749ed.
