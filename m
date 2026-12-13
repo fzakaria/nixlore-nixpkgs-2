@@ -1,71 +1,57 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] erlang: enable strictDeps
-Date: Sun, 13 Dec 2026 20:29:24 +0000
-Message-ID: <602004.patch.cdd5ee322b51@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] buildLuarocksPackage: add bashNonInteractive for program shebangs
+Date: Sun, 13 Dec 2026 20:29:25 +0000
+Message-ID: <602004.patch.dfeafcbe08d9@nixpkgs.nixlore.dev>
 In-Reply-To: <602004@nixpkgs.nixlore.dev>
 References: <602004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602004/commits/cdd5ee322b51f92e9fce412b8f49a87d6be8e65a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602004/commits/dfeafcbe08d991c5147d00bab153d17915da4c6c
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../interpreters/erlang/generic-builder.nix         | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+ .../interpreters/lua-5/build-luarocks-package.nix  | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/erlang/generic-builder.nix b/pkgs/development/interpreters/erlang/generic-builder.nix
-index d320647360d1..acaff6a20f1c 100644
---- a/pkgs/development/interpreters/erlang/generic-builder.nix
-+++ b/pkgs/development/interpreters/erlang/generic-builder.nix
-@@ -20,6 +20,7 @@
-   odbcSupport ? false,
-   parallelBuild ? true,
- 
+diff --git a/pkgs/development/interpreters/lua-5/build-luarocks-package.nix b/pkgs/development/interpreters/lua-5/build-luarocks-package.nix
+index 8209abaeced0..233cefdb6b17 100644
+--- a/pkgs/development/interpreters/lua-5/build-luarocks-package.nix
++++ b/pkgs/development/interpreters/lua-5/build-luarocks-package.nix
+@@ -2,6 +2,7 @@
+ {
+   lib,
+   stdenv,
 +  bashNonInteractive,
-   coreutils,
-   fetchFromGitHub,
-   gawk,
-@@ -61,7 +62,6 @@ let
-         libGLU
-         wxwidgets_3_2
-         libx11
--        wrapGAppsHook3
-       ];
+   lua,
+   wrapLua,
+   luarocks_bootstrap,
+@@ -123,7 +124,14 @@ let
+             # example externalDeps': [ { name = "CRYPTO"; dep = pkgs.openssl; } ]
+             externalDeps' = lib.filter (dep: !lib.isDerivation dep) self.externalDeps;
+           in
+-          [ luarocks_bootstrap ] ++ buildInputs ++ (map (d: d.dep) externalDeps');
++          [ luarocks_bootstrap ]
++          # luarocks writes a "#!/bin/sh" launcher for every program of a rock,
++          # and patchShebangs can only resolve it with a shell in the host inputs.
++          ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) [
++            bashNonInteractive
++          ]
++          ++ buildInputs
++          ++ (map (d: d.dep) externalDeps');
  
-   major = builtins.head (builtins.splitVersion version);
-@@ -95,15 +95,22 @@ stdenv.mkDerivation {
-     LANG = "C.UTF-8";
-   };
- 
-+  strictDeps = true;
-+
-   nativeBuildInputs = [
-     makeWrapper
-     perl
-     gnum4
-     libxslt
-     libxml2
--  ];
-+  ]
-+  # Wraps the programs with the GSettings and GTK paths of the wx GUI
-+  ++ optionals (wxSupport && !stdenv.hostPlatform.isDarwin) [ wrapGAppsHook3 ]
-+  # javac builds jinterface
-+  ++ optionals javacSupport [ openjdk11 ];
- 
-   buildInputs = [
-+    bashNonInteractive # Shebangs of erl, start and the other installed scripts
-     ncurses
-     openssl
-     zlib
-@@ -134,6 +141,8 @@ stdenv.mkDerivation {
-   ++ optional javacSupport "--with-javac"
-   ++ optional odbcSupport "--with-odbc=${unixodbc}"
-   ++ optional wxSupport "--enable-wx"
-+  # lib/wx/configure looks for wx-config on PATH and only warns when it is missing
-+  ++ optional wxSupport "--with-wx-config=${lib.getExe' wxwidgets_3_2 "wx-config"}"
-   ++ optional enableSystemd "--enable-systemd"
-   ++ optional stdenv.hostPlatform.isDarwin "--enable-darwin-64bit";
+         # propagate lua to active setup-hook in nix-shell
+         propagatedBuildInputs = propagatedBuildInputs ++ [ lua ];
+@@ -146,7 +154,9 @@ let
+         # TODO make it the default variable
+         luarocksConfig =
+           let
+-            externalDepsGenerated = lib.filter (drv: !drv ? luaModule) (
++            # bashNonInteractive is a host input for the shebangs only; keep it
++            # out of the luarocks external dependency search path.
++            externalDepsGenerated = lib.filter (drv: !drv ? luaModule && drv != bashNonInteractive) (
+               self.finalPackage.nativeBuildInputs ++ self.propagatedBuildInputs ++ self.buildInputs
+             );
  
