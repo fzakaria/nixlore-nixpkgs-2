@@ -1,42 +1,37 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cmc: enable strictDeps and structuredAttrs
-Date: Sun, 13 Dec 2026 21:36:36 +0000
-Message-ID: <602056.patch.73c49ebc35a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] frodo4: enable strictDeps and structuredAttrs
+Date: Sun, 13 Dec 2026 21:36:37 +0000
+Message-ID: <602056.patch.00fb2044b6cc@nixpkgs.nixlore.dev>
 In-Reply-To: <602056@nixpkgs.nixlore.dev>
 References: <602056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602056/commits/73c49ebc35a90cf3fe6481d74c12ce80d75bdf37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602056/commits/00fb2044b6ccd6ffcc024ac047d09ef0a56dc3ec
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cm/cmc/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/fr/frodo4/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/by-name/cm/cmc/package.nix b/pkgs/by-name/cm/cmc/package.nix
-index dde599bdddd6..083a36e27b99 100644
---- a/pkgs/by-name/cm/cmc/package.nix
-+++ b/pkgs/by-name/cm/cmc/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   fetchFromGitHub,
-   bash,
-+  bashNonInteractive,
-   openssh,
-   procps,
-   makeWrapper,
-@@ -19,7 +20,11 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-BJYXXyj3RmmKG6pficPbsqhDmBwcrHlvQhEK5Ptv1qo=";
+diff --git a/pkgs/by-name/fr/frodo4/package.nix b/pkgs/by-name/fr/frodo4/package.nix
+index 9f49ba742498..052668cccaea 100644
+--- a/pkgs/by-name/fr/frodo4/package.nix
++++ b/pkgs/by-name/fr/frodo4/package.nix
+@@ -20,10 +20,14 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-C9WniyzSGpfs5fZOqqDlFz0je0K5VEpcND5QCaXm9K0=";
    };
  
 +  strictDeps = true;
 +  __structuredAttrs = true;
-   nativeBuildInputs = [ makeWrapper ];
-+  # Shebang of cmc
-+  buildInputs = [ bashNonInteractive ];
-   installPhase = ''
-     mkdir -p $out/bin
-     cp cmc $out/bin/cmc
++
+   nativeBuildInputs = [
+     autoconf
+     automake
+     pkg-config
++    SDL2 # AM_PATH_SDL2 macro
+     wrapGAppsHook3
+   ];
+ 
