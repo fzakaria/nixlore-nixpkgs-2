@@ -1,53 +1,69 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] logkeys, ricty: enable strictDeps and structuredAttrs
-Date: Sun, 13 Dec 2026 10:30:12 +0000
-Message-ID: <601784@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] logkeys: enable strictDeps and structuredAttrs
+Date: Sun, 13 Dec 2026 10:30:13 +0000
+Message-ID: <601784.patch.562d1f2e1d47@nixpkgs.nixlore.dev>
+In-Reply-To: <601784@nixpkgs.nixlore.dev>
+References: <601784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601784
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601784/commits/562d1f2e1d473276eb477cf451dfd02e5fcf6f4c
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds bashNonInteractive to buildInputs of logkeys for the shebangs of logkeys-start.sh and logkeys-kill.sh, because patchShebangs uses only host inputs for installed scripts.  Moves which to nativeBuildInputs of logkeys, and fontforge and which to nativeBuildInputs of ricty, because strictDeps puts only nativeBuildInputs on PATH during the build; for the same reason logkeys writes the store paths of ps and dumpkeys into configure.ac and skips the configure PATH checks for them, so procps and kbd leave buildInputs.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
-
-Packages: logkeys, ricty.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601784
-base-commit: d67c86a84b59454a22ec95a729488ea002fddaa0
+ pkgs/by-name/lo/logkeys/package.nix | 20 +++++++++++++++++---
+ 1 file changed, 17 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/lo/logkeys/package.nix b/pkgs/by-name/lo/logkeys/package.nix
+index 857cc37a33ef..de1f2e2e5f6d 100644
+--- a/pkgs/by-name/lo/logkeys/package.nix
++++ b/pkgs/by-name/lo/logkeys/package.nix
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+   autoconf,
+   automake,
++  bashNonInteractive,
+   which,
+   procps,
+   kbd,
+@@ -21,22 +22,35 @@ stdenv.mkDerivation {
+     sha256 = "1k6kj0913imwh53lh6hrhqmrpygqg2h462raafjsn7gbd3vkgx8n";
+   };
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   nativeBuildInputs = [
+     autoconf
+     automake
++    which
+   ];
+   buildInputs = [
+-    which
+-    procps
+-    kbd
++    bashNonInteractive # Shebangs of logkeys-start.sh and logkeys-kill.sh
+   ];
+ 
+   postPatch = ''
+     substituteInPlace src/Makefile.am --replace 'root' '$(id -u)'
+     substituteInPlace configure.ac --replace '/dev/input' '/tmp'
+     sed -i '/chmod u+s/d' src/Makefile.am
++
++    # Host ps and dumpkeys, which configure would look up in PATH
++    substituteInPlace configure.ac \
++      --replace-fail '`which ps`' '${lib.getExe' procps "ps"}' \
++      --replace-fail '`which dumpkeys`' '${lib.getExe' kbd "dumpkeys"}'
+   '';
+ 
++  # Skip the PATH checks for ps and dumpkeys
++  configureFlags = [
++    "FOUND_PS=yes"
++    "FOUND_DUMPKEYS=yes"
++  ];
++
+   preConfigure = "./autogen.sh";
+ 
+   passthru.tests.nixos = nixosTests.logkeys;
