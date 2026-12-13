@@ -1,56 +1,50 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gradle: pass every element of gradle task lists
-Date: Sun, 13 Dec 2026 22:17:50 +0000
-Message-ID: <602076.patch.6f78e5ca2a55@nixpkgs.nixlore.dev>
-In-Reply-To: <602076@nixpkgs.nixlore.dev>
-References: <602076@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] octave: write every element of requiredOctavePackages
+Date: Sun, 13 Dec 2026 22:17:54 +0000
+Message-ID: <602077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602076/commits/6f78e5ca2a55da04533795c7496584d2fd4c5f04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602077
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: T3 Code (Claude Opus 5.5)
----
- .../tools/build-managers/gradle/setup-hook.sh        | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/build-managers/gradle/setup-hook.sh b/pkgs/development/tools/build-managers/gradle/setup-hook.sh
-index 73aa2a1f190a..6dcae5f0933a 100644
---- a/pkgs/development/tools/build-managers/gradle/setup-hook.sh
-+++ b/pkgs/development/tools/build-managers/gradle/setup-hook.sh
-@@ -37,7 +37,9 @@ gradle() {
- gradleBuildPhase() {
-     runHook preBuild
- 
--    gradle ${enableParallelBuilding:+--parallel} ${gradleBuildTask:-assemble}
-+    local -a tasks=()
-+    concatTo tasks gradleBuildTask=assemble
-+    gradle ${enableParallelBuilding:+--parallel} "${tasks[@]}"
- 
-     runHook postBuild
- }
-@@ -45,7 +47,9 @@ gradleBuildPhase() {
- gradleCheckPhase() {
-     runHook preCheck
- 
--    gradle ${enableParallelChecking:+--parallel} ${gradleCheckTask:-test}
-+    local -a tasks=()
-+    concatTo tasks gradleCheckTask=test
-+    gradle ${enableParallelChecking:+--parallel} "${tasks[@]}"
- 
-     runHook postCheck
- }
-@@ -54,7 +58,9 @@ gradleUpdateScript() {
-     runHook preBuild
-     runHook preGradleUpdate
- 
--    gradle ${enableParallelUpdating:+--parallel} ${gradleUpdateTask:-nixDownloadDeps}
-+    local -a tasks=()
-+    concatTo tasks gradleUpdateTask=nixDownloadDeps
-+    gradle ${enableParallelUpdating:+--parallel} "${tasks[@]}"
- 
-     runHook postGradleUpdate
- }
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/602077
+base-commit: 7cb9eddca76ebe26cdc094c41c7bf86728abde83
