@@ -1,29 +1,72 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] wordcraft: 0.18.1 -> 0.21.0 (#600749)
-Date: Sun, 13 Dec 2026 06:49:32 +0000
-Message-ID: <601716@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wordcraft: 0.19.1 -> 0.21.0
+Date: Sun, 13 Dec 2026 06:49:33 +0000
+Message-ID: <601716.patch.26f838b54cfb@nixpkgs.nixlore.dev>
+In-Reply-To: <601716@nixpkgs.nixlore.dev>
+References: <601716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601716
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601716/commits/26f838b54cfb58675ef61282aa4636eddc9c16e1
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of #600749 (`wordcraft: 0.19.1 -> 0.21.0`, commit f635c03319655834a4a68d174d8f1b17bac43d4b), whose automatic backport to `release-26.11` failed.
-
 Changelog: https://github.com/storytold/wordcraft/releases/tag/v0.21.0
-
-Conflict resolution: `release-26.11` still has 0.18.1 (0.19.1 was never backported), so the version jump here is 0.18.1 -> 0.21.0. Resolved by taking the master version of `pkgs/by-name/wo/wordcraft/package.nix`, so the resulting file is identical to master at 0.21.0. This also includes the `set_startup_update_check(false)` substitution (added on master after the release branch point, 5b49f2e1db14), which is part of the 0.21.0 package definition on master.
-
-Tested by building locally:
-
-```
-nix build .#wordcraft
-./result/bin/wordcraft --version     # wordcraft 0.21.0 (dev)
-./result/bin/wordcraft-cli --version # wordcraft-cli 0.21.0
-```
-
+(cherry picked from commit f635c03319655834a4a68d174d8f1b17bac43d4b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601716
-base-commit: d178853e02fef92a1be3e1b8b454e90b82356e07
+ pkgs/by-name/wo/wordcraft/package.nix | 27 +++++++++++++++++++++++----
+ 1 file changed, 23 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/wo/wordcraft/package.nix b/pkgs/by-name/wo/wordcraft/package.nix
+index 50b9c3c4012a..bb100f1cea84 100644
+--- a/pkgs/by-name/wo/wordcraft/package.nix
++++ b/pkgs/by-name/wo/wordcraft/package.nix
+@@ -36,10 +36,20 @@ let
+     vulkan-loader
+     dbus
+   ];
++
++  # harfbuzz-subset-sys compiles HarfBuzz from `../../src` (the repo root, two
++  # levels above the crate), but cargo vendor only copies the crate directory.
++  # Keep this in sync with the harfbuzz rev in Cargo.lock.
++  harfbuzzSrc = fetchFromGitHub {
++    owner = "storytold";
++    repo = "harfbuzz";
++    rev = "f32ed1e548eaa8852bff47e49a90629a013a2faa";
++    hash = "sha256-PlEbAy24wV10hgRVj5hNVA+x9f6nR6ltWKOPC2LTDZw=";
++  };
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "wordcraft";
+-  version = "0.18.1";
++  version = "0.21.0";
+ 
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -55,13 +65,22 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "storytold";
+     repo = "wordcraft";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-n8BQIiX6C3D8pd8pil/reM/ffSW+cPEsI/OuQSUrYus=";
++    hash = "sha256-Qos4vrmK4DX8ZWrdjS/Y64/DbUxWjj3WgOE62qlUkg8=";
+   };
+ 
+-  cargoHash = "sha256-gsiSbjdpjKKtWfYr2xcyLiGWamy7qGGSKOraRvnaVAM=";
++  cargoHash = "sha256-a58tG5ymz3kNeEwjGXchuc43pWskIN+MD/ToOCoy9Rw=";
+ 
+   postPatch = ''
+-    sed -i -E '/^(egui_demo_lib|egui_inspection|egui_system_font_provider) = /d' Cargo.toml
++    # [[patch.unused]] entries in Cargo.toml (egui forks, hayro) break cargo --offline in the sandbox.
++    sed -i -E '/^(egui_demo_lib|egui_inspection|egui_system_font_provider|hayro) = /d' Cargo.toml
++
++    # The vendored harfbuzz-subset-sys compiles HarfBuzz from `../../src`; give it
++    # the source tree that cargo vendor does not copy.
++    cp -R ${harfbuzzSrc}/src "$cargoDepsCopy/src"
++
++    # No upstream opt-out yet: https://github.com/storytold/craft-libs/issues/492
++    substituteInPlace apps/wordcraft/src/main.rs \
++      --replace-fail 'app.set_startup_update_check(true);' 'app.set_startup_update_check(false);'
+   '';
+ 
+   cargoBuildFlags = [
