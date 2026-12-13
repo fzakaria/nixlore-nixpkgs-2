@@ -1,67 +1,56 @@
-From: "GueLaKais" <koroyeldiores@gmail.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] nixos/tests: added fcron modularServices tes
-Date: Sun, 13 Dec 2026 11:35:15 +0000
-Message-ID: <601807.patch.5dab52458bd4@nixpkgs.nixlore.dev>
-In-Reply-To: <601807@nixpkgs.nixlore.dev>
-References: <601807@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tests/cosmic: poll until the polkit agent is registered
+Date: Sun, 13 Dec 2026 15:38:32 +0000
+Message-ID: <601899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601807/commits/5dab52458bd46fb4985e78ce4aefd421c920dc14
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601899
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261213153832.nLaMqE18CayY_-asPeXJNLN83PprES-FfPrBtK_r35c@z>
+
+`cosmic-osd` registers the polkit agent and this could race previously.
+
+This depends on a specific `polkit` error message, which might not be ideal.
+
+Closes: #597103
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- nixos/tests/all-tests.nix     |  1 +
- nixos/tests/fcron-modular.nix | 29 +++++++++++++++++++++++++++++
- 2 files changed, 30 insertions(+)
- create mode 100644 nixos/tests/fcron-modular.nix
-
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 90fc38d850e5..c6ce3f60f883 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -646,6 +646,7 @@ in
-   fastnetmon-advanced = runTest ./fastnetmon-advanced.nix;
-   fcitx5 = runTest ./fcitx5;
-   fcron = runTest ./fcron.nix;
-+  fcron-modular = runTest ./fcron-modular.nix;
-   fedimintd = runTest ./fedimintd.nix;
-   feishin = handleTest ./feishin { };
-   ferm = runTest ./ferm.nix;
-diff --git a/nixos/tests/fcron-modular.nix b/nixos/tests/fcron-modular.nix
-new file mode 100644
-index 000000000000..8709ba3742c7
---- /dev/null
-+++ b/nixos/tests/fcron-modular.nix
-@@ -0,0 +1,29 @@
-+{ lib, ... }:
-+{
-+  _class = "nixosTest";
-+  name = "fcron-modular";
-+  meta.maintainers = [ lib.maintainers.guelakais ];
-+
-+  nodes.machine =
-+    { pkgs, ... }:
-+    {
-+      users.users.fcron = {
-+        isSystemUser = true;
-+        group = "fcron";
-+        home = "/var/spool/fcron";
-+      };
-+      users.groups.fcron = { };
-+
-+      system.services.fcron = {
-+        imports = [ pkgs.fcron.services.default ];
-+        fcron.systab = ''
-+          @ 5s touch /tmp/fcron-executed
-+        '';
-+      };
-+    };
-+
-+  testScript = ''
-+    machine.wait_for_unit("fcron.service")
-+    machine.wait_until_succeeds("test -e /tmp/fcron-executed")
-+  '';
-+}
+GitHub: https://github.com/NixOS/nixpkgs/pull/601899
+base-commit: b58bb6392892ec9d78971002e7cbf974d4b6e3b2
