@@ -1,31 +1,53 @@
-From: "Nivalux" <Nivalux@users.noreply.github.com>
+From: "faukah" <faukah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evelens: init at 1.5.5
-Date: Sun, 13 Dec 2026 18:40:01 +0000
-Message-ID: <601820.c7678017593@nixpkgs.nixlore.dev>
-In-Reply-To: <601820@nixpkgs.nixlore.dev>
-References: <601820@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/32] treewide: enable `doInstallCheck` for programs that declare a `versionCheckHook`
+Date: Sun, 13 Dec 2026 18:40:37 +0000
+Message-ID: <601965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601820#issuecomment-7678017593
-X-GitHub-Login: Nivalux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601965
+X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+fairly self-explanatory, I did this as a follow-up to https://github.com/NixOS/nixpkgs/pull/601939.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Also, `versionCheckHooks` belongs into `nativeInstallCheckInputs`, so I fixed that as well where appropriate.
 
-Command: `nixpkgs-review pr 601820 --tests`
-Commit: `c1520c881e8409e289e853eca9a4dd3ea2c7c4c4`
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ✅ 1 test built:
-
-- evelens.tests.smoke
-
-  ✅ 1 package built:
-
-- evelens
+GitHub: https://github.com/NixOS/nixpkgs/pull/601965
+base-commit: 31fb9454a28ce04a1617566de6e8ce5acd1816f0
