@@ -1,17 +1,20 @@
-From: "chessai" <chessai@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simdjson: 5.1.1 -> 5.4.1
-Date: Sun, 13 Dec 2026 11:50:09 +0000
-Message-ID: <601811.r6319568887@nixpkgs.nixlore.dev>
-In-Reply-To: <601811@nixpkgs.nixlore.dev>
-References: <601811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio{,-plugins}: move to by-name
+Date: Sun, 13 Dec 2026 11:50:13 +0000
+Message-ID: <601677.c7671660698@nixpkgs.nixlore.dev>
+In-Reply-To: <601677@nixpkgs.nixlore.dev>
+References: <601677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601811#pullrequestreview-6319568887
-X-GitHub-Login: chessai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601677#issuecomment-7671660698
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Yes, but why introduce a stub package?
+Can't we just do the custom stuff inside `pkgs/by-name/ob/obs-studio/plugins`?
 
-Reviewed-by: chessai <chessai@users.noreply.github.com>
+---
+
+Also, who is considered to be the maintainer of these packages by the merge bot? Only the people/teams listed in the outer `package.nix`?
