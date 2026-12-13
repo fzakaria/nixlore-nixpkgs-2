@@ -1,27 +1,27 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "shunueda" <shunueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rublk: init at 0.2.19
-Date: Sun, 13 Dec 2026 05:53:28 +0000
-Message-ID: <601706.c7667024096@nixpkgs.nixlore.dev>
-In-Reply-To: <601706@nixpkgs.nixlore.dev>
-References: <601706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cups-brother-mfcl2800dw, dwarfs, proton-pass: enable strictDeps and structuredAttrs
+Date: Sun, 13 Dec 2026 05:53:55 +0000
+Message-ID: <601565.rc4902678947@nixpkgs.nixlore.dev>
+In-Reply-To: <601565.rc4901115251@nixpkgs.nixlore.dev>
+References: <601565@nixpkgs.nixlore.dev> <601565.rc4901115251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601706#issuecomment-7667024096
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601565#discussion_r4902678947
+X-GitHub-Login: shunueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/pr/proton-pass/darwin.nix b/pkgs/by-name/pr/proton-pass/darwin.nix
+> @@ -17,8 +18,13 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>    src = passthru.sources.${stdenv.hostPlatform.system};
+>  
+> +  strictDeps = true;
+> +  __structuredAttrs = true;
+> +
+>    nativeBuildInputs = [ undmg ];
+>  
+> +  buildInputs = [ bashNonInteractive ]; # Shebang of uninstall.sh
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 601706`
-Commit: `d83ea0ce193190ec74bc6b5b2b4af4adcc28ebd7`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- rublk
+TIL. Sgtm, thank you!
