@@ -1,98 +1,19 @@
-From: "proitheus" <me@mail.proitheus.top>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tformula: init at 0.3.1
-Date: Sun, 13 Dec 2026 09:14:23 +0000
-Message-ID: <601755.patch.a1c170b1a1fe@nixpkgs.nixlore.dev>
-In-Reply-To: <601755@nixpkgs.nixlore.dev>
-References: <601755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] csv-cleaner-lite: init at 0.1.1
+Date: Sun, 13 Dec 2026 09:15:07 +0000
+Message-ID: <601743.c7669582031@nixpkgs.nixlore.dev>
+In-Reply-To: <601743@nixpkgs.nixlore.dev>
+References: <601743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601755/commits/a1c170b1a1fe10abc5f85c7b6333c2f466d2b8b0
-X-GitHub-Login: proItheus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601743#issuecomment-7669582031
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Use native sharp & libvips.
-- Skip two tests using watchers because `fs.watch` not work in build
-  sandbox
+Welcome to Nixpkgs. Unfortunately, this package doesn't yet meet the requirements for inclusion outlined in [pkgs/README.md](https://github.com/NixOS/Nixpkgs/tree/master/pkgs/README.md) --- specifically, they say that the project should be mature, likely to be long-lasting, and have a realistic chance at being used by other people. At this point that can't be confidently said. For this reason I will close this PR for the time being.
 
-Assisted-by: gpt-6-luna
----
- pkgs/by-name/tf/tformula/package.nix | 68 ++++++++++++++++++++++++++++
- 1 file changed, 68 insertions(+)
- create mode 100644 pkgs/by-name/tf/tformula/package.nix
+Do you think that this could be better suited for the [Nix User Repository](https://github.com/nix-community/NUR) for the time being? Alternatively, I see you control the upstream repository. Perhaps including a `flake.nix` file could work well? The beauty of Nix is that it's incredibly easy to make and use your own packages; not everything needs to be in Nixpkgs :)
 
-diff --git a/pkgs/by-name/tf/tformula/package.nix b/pkgs/by-name/tf/tformula/package.nix
-new file mode 100644
-index 000000000000..33f666f10aff
---- /dev/null
-+++ b/pkgs/by-name/tf/tformula/package.nix
-@@ -0,0 +1,68 @@
-+{
-+  lib,
-+  buildNpmPackage,
-+  fetchFromGitHub,
-+  makeWrapper,
-+  nodejs,
-+  stdenv,
-+  pkg-config,
-+  node-gyp,
-+  python3,
-+  vips,
-+}:
-+buildNpmPackage (finalAttrs: {
-+  pname = "tformula";
-+  version = "0.3.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "mikewang817";
-+    repo = "TFormula";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-LBIfARXLsL9HiulKVZmvsqOXE/0xAnbFuz8HxvCltMM=";
-+  };
-+
-+  npmDepsHash = "sha256-MmMWgOyWDmxKFNk49Ygy29Mh36QR/za9v9kdDWngA+E=";
-+  doCheck = true;
-+  checkPhase = ''
-+    runHook preCheck
-+    ./node_modules/.bin/vitest run --testNamePattern='^(?!.*(?:survives an editor-style atomic replacement|reloads Markdown after an atomic save without restarting)).*$'
-+    runHook postCheck
-+  '';
-+
-+  nativeBuildInputs = [
-+    makeWrapper
-+    node-gyp
-+    pkg-config
-+    python3
-+  ];
-+
-+  buildInputs = [ vips ];
-+
-+  env.SHARP_FORCE_GLOBAL_LIBVIPS = "1";
-+  env.npm_config_node_gyp = "${node-gyp}/lib/node_modules/node-gyp/bin/node-gyp.js";
-+  env.NODE_PATH = "${node-gyp}/lib/node_modules";
-+  preBuild = lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    chmod +x "node_modules/node-pty/prebuilds/darwin-${
-+      if stdenv.hostPlatform.isAarch64 then "arm64" else "x64"
-+    }/spawn-helper"
-+  '';
-+
-+  postInstall = ''
-+    wrapProgram $out/bin/tformula \
-+      --prefix PATH : ${lib.makeBinPath [ nodejs ]}
-+    ${lib.optionalString stdenv.hostPlatform.isDarwin ''
-+      chmod +x "$out/lib/node_modules/tformula/node_modules/node-pty/prebuilds/darwin-arm64/spawn-helper"
-+    ''}
-+    install -Dm644 ./LICENSE $out/share/licenses/tformula/LICENSE
-+  '';
-+
-+  meta = {
-+    description = "Render scientific LaTeX directly inside cli agents and read Markdown in the terminal";
-+    homepage = "https://github.com/mikewang817/TFormula";
-+    changelog = "https://github.com/mikewang817/TFormula/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.proitheus ];
-+    mainProgram = "tformula";
-+    platforms = lib.platforms.unix;
-+  };
-+})
+You are of course welcome to reopen this or make a new PR once the package grows more. Hope to see you here again!
