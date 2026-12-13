@@ -1,32 +1,39 @@
 From: "faukah" <fau@faukah.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/32] nh: enable version check
-Date: Sun, 13 Dec 2026 18:40:54 +0000
-Message-ID: <601965.patch.e9a98e4d6f85@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/32] nushell: enable version check
+Date: Sun, 13 Dec 2026 18:40:55 +0000
+Message-ID: <601965.patch.60488d68d934@nixpkgs.nixlore.dev>
 In-Reply-To: <601965@nixpkgs.nixlore.dev>
 References: <601965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601965/commits/e9a98e4d6f85a8abb1b06bf74799e1f8f2498218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601965/commits/60488d68d934845ac896eba2ab5170d6f06f1f66
 X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: faukah <fau@faukah.com>
-Change-Id: Ida7504a59641cfaa20272bf477ad83886a6a6964
+Change-Id: I79d63a3e4cae8fa22358f8d81bcfe6806a6a6964
 ---
- pkgs/by-name/nh/nh/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/nu/nushell/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/nh/nh/package.nix b/pkgs/by-name/nh/nh/package.nix
-index e2ba329c44f6..b885d3587316 100644
---- a/pkgs/by-name/nh/nh/package.nix
-+++ b/pkgs/by-name/nh/nh/package.nix
-@@ -84,6 +84,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     "test_build_sudo_cmd_with_nix_config_spaces"
-   ];
+diff --git a/pkgs/by-name/nu/nushell/package.nix b/pkgs/by-name/nu/nushell/package.nix
+index a3b25a783241..e1e021f3b617 100644
+--- a/pkgs/by-name/nu/nushell/package.nix
++++ b/pkgs/by-name/nu/nushell/package.nix
+@@ -101,10 +101,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       runHook postCheck
+     '';
  
+-  nativeCheckInputs = [
+-    versionCheckHook
+-    writableTmpDirAsHomeHook
+-  ];
 +  doInstallCheck = true;
-   nativeInstallCheckInputs = [ versionCheckHook ];
- 
-   postInstall =
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
++  nativeCheckInputs = [ writableTmpDirAsHomeHook ];
+   checkInputs =
+     lib.optionals stdenv.hostPlatform.isDarwin [ curlMinimal ]
+     ++ lib.optionals stdenv.hostPlatform.isLinux [ openssl ];
