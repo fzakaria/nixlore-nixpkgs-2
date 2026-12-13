@@ -1,27 +1,61 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proxmark3: use lua5_4
-Date: Sun, 13 Dec 2026 22:46:25 +0000
-Message-ID: <602092.c7681946640@nixpkgs.nixlore.dev>
-In-Reply-To: <602092@nixpkgs.nixlore.dev>
-References: <602092@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_pantheon.xdg-desktop-portal-pantheon_8.2.0-unst?= =?utf-8?q?able-2026-06-04_=E2=86=92_8.3.0?=
+Date: Sun, 13 Dec 2026 22:46:26 +0000
+Message-ID: <602102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602092#issuecomment-7681946640
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/602102
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Stable (26.11)
 
-Command: `nixpkgs-review pr 602092`
-Commit: `69e99e2ae0cde4cfb389763df59c5bcff1cb4b2a`
+### Package name
+
+pantheon.xdg-desktop-portal-pantheon
+
+### Upstream version
+
+8.3.0
+
+### Nixpkgs version
+
+8.2.0-unstable-2026-06-04
+
+### Changelog
+
+https://github.com/elementary/portals/compare/c5f6fa1179bfa51429ddf4b2d268c7f2295dfff8...8.3.0
+
+### Additional context
+
+Since `xdg-desktop-portals` was updated to 1.21, screencasting no longer works with the currently-packaged version. Upstream commit https://github.com/elementary/portals/commit/e66361bfe62c4a44b8909c19a36cfc3e4aa6c4d2 is required to fix this, which is included in the new release.
+
+### Notify maintainers
+
+(Pantheon team) @bobby285271 @davidak @amz-x
 
 ---
-### `x86_64-linux`
 
-  ✅ 1 package built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- proxmark3
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/602102
