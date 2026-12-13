@@ -1,31 +1,31 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 68/80] sish: allow local networking on darwin
-Date: Sun, 13 Dec 2026 19:57:56 +0000
-Message-ID: <601985.patch.b27863695a30@nixpkgs.nixlore.dev>
+Subject: [PATCH 69/80] step-cli: allow local networking on darwin
+Date: Sun, 13 Dec 2026 19:57:57 +0000
+Message-ID: <601985.patch.8af35829726a@nixpkgs.nixlore.dev>
 In-Reply-To: <601985@nixpkgs.nixlore.dev>
 References: <601985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601985/commits/b27863695a30acdf1d7a149367627092a8588ce3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601985/commits/8af35829726a643985603438dc8041d49696dcc7
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/si/sish/package.nix | 2 ++
+ pkgs/by-name/st/step-cli/package.nix | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/si/sish/package.nix b/pkgs/by-name/si/sish/package.nix
-index 4e42e7a606be..340ec25ea6bc 100644
---- a/pkgs/by-name/si/sish/package.nix
-+++ b/pkgs/by-name/si/sish/package.nix
-@@ -30,6 +30,8 @@ buildGoModule (finalAttrs: {
- 
-   doInstallCheck = true;
+diff --git a/pkgs/by-name/st/step-cli/package.nix b/pkgs/by-name/st/step-cli/package.nix
+index dac4a0e10a5a..660290a0ec5e 100644
+--- a/pkgs/by-name/st/step-cli/package.nix
++++ b/pkgs/by-name/st/step-cli/package.nix
+@@ -32,6 +32,8 @@ buildGoModule {
+     "-X=main.Version=${version}"
+   ];
  
 +  __darwinAllowLocalNetworking = true;
 +
-   meta = {
-     description = "HTTP(S)/WS(S)/TCP Tunnels to localhost";
-     homepage = "https://github.com/antoniomika/sish";
+   preCheck = ''
+     # Tries to connect to smallstep.com
+     rm command/certificate/remote_test.go
