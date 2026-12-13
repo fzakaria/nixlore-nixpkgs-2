@@ -1,30 +1,17 @@
-From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
+From: "mikaeladev" <mikaeladev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Packages.mim-solvers: update cmake / boost::python
-Date: Fri, 11 Dec 2026 15:23:24 +0000
-Message-ID: <600851.patch.eedfb8989db4@nixpkgs.nixlore.dev>
-In-Reply-To: <600851@nixpkgs.nixlore.dev>
-References: <600851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openlinkhub: 0.9.6 -> 0.9.7
+Date: Sun, 13 Dec 2026 11:19:32 +0000
+Message-ID: <601744.r6319448737@nixpkgs.nixlore.dev>
+In-Reply-To: <601744@nixpkgs.nixlore.dev>
+References: <601744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600851/commits/eedfb8989db468af8dcfe8c6ca1f99d0b5d7bf15
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601744#pullrequestreview-6319448737
+X-GitHub-Login: mikaeladev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mim-solvers/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/development/python-modules/mim-solvers/default.nix b/pkgs/development/python-modules/mim-solvers/default.nix
-index ca90458c4476..c5e08fae2f78 100644
---- a/pkgs/development/python-modules/mim-solvers/default.nix
-+++ b/pkgs/development/python-modules/mim-solvers/default.nix
-@@ -29,6 +29,7 @@ toPythonModule (
-     cmakeFlags = super.cmakeFlags ++ [
-       (lib.cmakeBool "BUILD_PYTHON_INTERFACE" true)
-       (lib.cmakeBool "BUILD_STANDALONE_PYTHON_INTERFACE" buildStandalone)
-+      (lib.cmakeFeature "CMAKE_POLICY_DEFAULT_CMP0167" "NEW") # dont use FindBoost.cmake
-     ];
- 
-     # this is used by CMake at configure/build time
+Reviewed-by: mikaeladev <mikaeladev@users.noreply.github.com>
