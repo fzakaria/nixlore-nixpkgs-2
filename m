@@ -1,21 +1,17 @@
-From: "RealDaroche" <RealDaroche@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/minecraft-server: systemd hardening may be too restrictive
-Date: Sun, 13 Dec 2026 10:30:41 +0000
-Message-ID: <601486.c7670592885@nixpkgs.nixlore.dev>
-In-Reply-To: <601486@nixpkgs.nixlore.dev>
-References: <601486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] muffet: 2.11.10 -> 2.11.12
+Date: Sun, 13 Dec 2026 10:30:53 +0000
+Message-ID: <601659.c7670595916@nixpkgs.nixlore.dev>
+In-Reply-To: <601659@nixpkgs.nixlore.dev>
+References: <601659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/601486#issuecomment-7670592885
-X-GitHub-Login: RealDaroche
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601659#issuecomment-7670595916
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Haven't used the module in a while, but this might've been introduced by #549463 ? Especially the blanked ban on `"~@chown"`.
+diff: https://github.com/raviqqe/muffet/compare/v2.11.10...v2.11.12
 
-Digging a bit with `strace` reveals a bunch of fchown calls roughly around world load, matching your logs which crash a few seconds after the server initializes.
-```
-fchown(128</home/daroche/test/config/.7089685615130-1208994228paper-global.yml.tmp>, 1000, 100) = 0
-```
-Too bad there aren't any module maintainers... I guess the right thing to to would be to remove the ban on chown calls ? And maybe also make syscalls fail like you did rather than killing the service.
+@NixOS/nixpkgs-merge-bot merge
