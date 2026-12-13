@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "dfjay" <dfjay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.wslink: 2.6.0 -> 2.7.0
-Date: Sun, 13 Dec 2026 12:04:14 +0000
-Message-ID: <601801.merged.1797163454@nixpkgs.nixlore.dev>
-In-Reply-To: <601801@nixpkgs.nixlore.dev>
-References: <601801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svelte-language-server: 0.18.8 -> 0.19.0
+Date: Sun, 13 Dec 2026 12:04:39 +0000
+Message-ID: <601464.c7671855683@nixpkgs.nixlore.dev>
+In-Reply-To: <601464@nixpkgs.nixlore.dev>
+References: <601464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601801
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601464#issuecomment-7671855683
+X-GitHub-Login: dfjay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 25a9d3056d73f904ee8671109fcf30ee39005429.
+Superseded by #601814
