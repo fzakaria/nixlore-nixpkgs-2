@@ -1,82 +1,67 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "luca" <luca.kredel@web.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nab: 0.0.22 -> 0.0.30
-Date: Sun, 13 Dec 2026 01:07:29 +0000
-Message-ID: <579807.c7663357188@nixpkgs.nixlore.dev>
-In-Reply-To: <579807@nixpkgs.nixlore.dev>
-References: <579807@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] yoctofetch: init at 2.1.1
+Date: Sun, 13 Dec 2026 00:58:08 +0000
+Message-ID: <601620.patch.6e26bd34adf0@nixpkgs.nixlore.dev>
+In-Reply-To: <601620@nixpkgs.nixlore.dev>
+References: <601620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579807#issuecomment-7663357188
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601620/commits/6e26bd34adf0b38577395a5925d00258849c56f6
+X-GitHub-Login: Phosphenius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · f1efa22d6c6d466a56f0e9dbe22df4b184e56c59 → 52647803fd512af1ba9b7757ad46696b5ae1160d
-```sh
-npb -s x86_64-linux -s aarch64-linux -s aarch64-darwin --base f1efa22d6c6d466a56f0e9dbe22df4b184e56c59 --head f1efa22d6c6d466a56f0e9dbe22df4b184e56c59 --patch f1efa22d6c6d466a56f0e9dbe22df4b184e56c59...52647803fd512af1ba9b7757ad46696b5ae1160d
-```
-Expand this for a legend of all symbols below.
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
+Addition of [yoctofetch]:
 
-### `x86_64-linux`
+> Fast and low footprint system fetch tool for the Linux UAPI
 
-✅ → ✅ · 25 packages (15 unique)
-- `nab`
-- `python313Packages.nab-index`
-- `python313Packages.nab-markersets`
-- `python313Packages.nab-project`
-- `python313Packages.nab-provider`
-- `python313Packages.nab-resolver`
-- `python313Packages.nab` = `python313Packages.nab-index.tests.nab` = `python313Packages.nab-project.tests.nab` = `python313Packages.nab-provider.tests.nab` = `python313Packages.nab-resolver.tests.nab` = `python313Packages.nab-markersets.tests.nab`
-- `python313Packages.pipdeptree`
-- `python314Packages.nab-index`
-- `python314Packages.nab-markersets`
-- `python314Packages.nab-project`
-- `python314Packages.nab-provider`
-- `python314Packages.nab-resolver`
-- `python314Packages.nab` = `python314Packages.nab-index.tests.nab` = `python314Packages.nab-project.tests.nab` = `python314Packages.nab-provider.tests.nab` = `python314Packages.nab-resolver.tests.nab` = `python314Packages.nab-markersets.tests.nab`
-- `python314Packages.pipdeptree`
+[yoctofetch]: https://codeberg.org/Phosphenius/yoctofetch
+---
+ pkgs/by-name/yo/yoctofetch/package.nix | 37 ++++++++++++++++++++++++++
+ 1 file changed, 37 insertions(+)
+ create mode 100644 pkgs/by-name/yo/yoctofetch/package.nix
 
-### `aarch64-linux`
-
-✅ → ✅ · 25 packages (15 unique)
-- `nab`
-- `python313Packages.nab-index`
-- `python313Packages.nab-markersets`
-- `python313Packages.nab-project`
-- `python313Packages.nab-provider`
-- `python313Packages.nab-resolver`
-- `python313Packages.nab` = `python313Packages.nab-index.tests.nab` = `python313Packages.nab-project.tests.nab` = `python313Packages.nab-provider.tests.nab` = `python313Packages.nab-resolver.tests.nab` = `python313Packages.nab-markersets.tests.nab`
-- `python313Packages.pipdeptree`
-- `python314Packages.nab-index`
-- `python314Packages.nab-markersets`
-- `python314Packages.nab-project`
-- `python314Packages.nab-provider`
-- `python314Packages.nab-resolver`
-- `python314Packages.nab` = `python314Packages.nab-index.tests.nab` = `python314Packages.nab-project.tests.nab` = `python314Packages.nab-provider.tests.nab` = `python314Packages.nab-resolver.tests.nab` = `python314Packages.nab-markersets.tests.nab`
-- `python314Packages.pipdeptree`
-
-### `aarch64-darwin`
-
-✅ → ✅ · 25 packages (15 unique)
-- `nab`
-- `python313Packages.nab-index`
-- `python313Packages.nab-markersets`
-- `python313Packages.nab-project`
-- `python313Packages.nab-provider`
-- `python313Packages.nab-resolver`
-- `python313Packages.nab` = `python313Packages.nab-index.tests.nab` = `python313Packages.nab-project.tests.nab` = `python313Packages.nab-provider.tests.nab` = `python313Packages.nab-resolver.tests.nab` = `python313Packages.nab-markersets.tests.nab`
-- `python313Packages.pipdeptree`
-- `python314Packages.nab-index`
-- `python314Packages.nab-markersets`
-- `python314Packages.nab-project`
-- `python314Packages.nab-provider`
-- `python314Packages.nab-resolver`
-- `python314Packages.nab` = `python314Packages.nab-index.tests.nab` = `python314Packages.nab-project.tests.nab` = `python314Packages.nab-provider.tests.nab` = `python314Packages.nab-resolver.tests.nab` = `python314Packages.nab-markersets.tests.nab`
-- `python314Packages.pipdeptree`
+diff --git a/pkgs/by-name/yo/yoctofetch/package.nix b/pkgs/by-name/yo/yoctofetch/package.nix
+new file mode 100644
+index 000000000000..b53e97a19c66
+--- /dev/null
++++ b/pkgs/by-name/yo/yoctofetch/package.nix
+@@ -0,0 +1,37 @@
++{
++  lib,
++  stdenv,
++  fetchFromCodeberg,
++  asciidoctor,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "yoctofetch";
++  version = "2.1.1";
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  src = fetchFromCodeberg {
++    owner = "Phosphenius";
++    repo = "yoctofetch";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-T6seBT9F629xEMWJ5mxZGDN47xk6lKNfFfera5vPbFs=";
++  };
++
++  nativeBuildInputs = [ asciidoctor ];
++
++  meta = {
++    description = "Fast and low footprint system fetch tool for the Linux UAPI";
++    longDescription = "This package provides a system fetch tool, similar to `neofetch`, `fastfetch`, etc. It is lightweight and has a focus on performance. It can be used as a greeter by starting it from `~/.bashrc` for example.";
++    license = lib.licenses.agpl3Plus;
++    homepage = "https://phosphenius.codeberg.page/yoctofetch/";
++    changelog = "https://codeberg.org/Phosphenius/yoctofetch/releases/tag/v${finalAttrs.src.tag}";
++    platforms = [
++      "x86_64-linux"
++      "aarch64-linux"
++    ];
++    maintainers = with lib.maintainers; [ Phosphenius ];
++    mainProgram = "yoctofetch";
++  };
++})
