@@ -1,25 +1,25 @@
-From: "0x57e11a" <0x57e11a@users.noreply.github.com>
+From: "Hal223" <Hal223@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/stalwart: update module for 0.16/1.0+
-Date: Sun, 13 Dec 2026 18:17:50 +0000
-Message-ID: <552103.c7677653426@nixpkgs.nixlore.dev>
-In-Reply-To: <552103@nixpkgs.nixlore.dev>
-References: <552103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fresh-editor: 0.5.4 -> 0.5.11
+Date: Sun, 13 Dec 2026 18:17:51 +0000
+Message-ID: <601763.rc4905512023@nixpkgs.nixlore.dev>
+In-Reply-To: <601763.rc4903486992@nixpkgs.nixlore.dev>
+References: <601763@nixpkgs.nixlore.dev> <601763.rc4903486992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552103#issuecomment-7677653426
-X-GitHub-Login: 0x57e11a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601763#discussion_r4905512023
+X-GitHub-Login: Hal223
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hello, thanks for the work on this!
-> 
-> How would one configure multiple provisioning operations for the same object type with different reconciliation policies?
-> 
-> I have a use case that's not really supported in the current shape. I'd like to manage both "human" and "machine" Accounts in stalwart. The machine accounts should be reconciled and the human accounts upserted.
-> 
-> Both would be account objects potentially even in the same domain.
-> 
-> The previously removed `extraPlans` would've solved this problem for me.
+> diff --git a/pkgs/by-name/fr/fresh-editor/package.nix b/pkgs/by-name/fr/fresh-editor/package.nix
+> @@ -57,14 +59,29 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>    # Tests create a local http server to check update functionality
+>    __darwinAllowLocalNetworking = true;
+>  
+> -  # Due to issues with incorrect import paths with the actual app, I have disabled the checks below. Need to report upstream.
+> +  preCheck = ''
+> +    export HOME=$(mktemp -d)
+> +    export TMPDIR=$(mktemp -d)
 
-i realized this issue with `scope` too! the next push in a few days (been dealing with finals, sorry!) will have an `extra` option that lets you define more operations for the same object type
+Apologies, Just trying to show the work of why the TMPDIR Precheck was still kept.
