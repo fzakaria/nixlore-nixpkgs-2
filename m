@@ -1,60 +1,138 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tlp: get `x86_energy_perf_policy` from `config.boot`'s kernelPackages
-Date: Sun, 13 Dec 2026 12:43:08 +0000
-Message-ID: <601834@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] x86_energy_perf_policy: move to top-level, use linux_latest source
+Date: Sun, 13 Dec 2026 12:43:09 +0000
+Message-ID: <601834.patch.fc800ea89056@nixpkgs.nixlore.dev>
+In-Reply-To: <601834@nixpkgs.nixlore.dev>
+References: <601834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601834
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601834/commits/fc800ea89056c9dcf3e0dd12dc28077533cec42e
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213124308.YJfH8NYyFLBc867u4n2iAzs4fQm0VxurQmLZ16PGD3A@z>
-
-## Things done
-
-I noticed this duplication while computing a treemap of my system:
-
-https://github.com/user-attachments/assets/efd0b23b-0812-4765-a531-768a9318f0ce
-
-After the deduplication my closure goes from `619.4M runtime` -> `588.2M runtime`.
-
-Here, `linux-6.18.66` is imported because of `inherit (linuxPackages) x86_energy_perf_policy`, while i use `kernelPackages = pkgs.linuxPackages_latest`!
-
-The source of the issue was identified by claude, which provided this following patch.
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601834
-base-commit: 4ba2f0cab2548592de59061c595b98cd83bafb72
+ .../x8/x86_energy_perf_policy/package.nix     | 33 ++++++++++++++++++
+ .../linux/x86_energy_perf_policy/default.nix  | 34 -------------------
+ pkgs/top-level/all-packages.nix               |  4 +--
+ pkgs/top-level/linux-kernels.nix              |  3 +-
+ 4 files changed, 35 insertions(+), 39 deletions(-)
+ create mode 100644 pkgs/by-name/x8/x86_energy_perf_policy/package.nix
+ delete mode 100644 pkgs/os-specific/linux/x86_energy_perf_policy/default.nix
+
+diff --git a/pkgs/by-name/x8/x86_energy_perf_policy/package.nix b/pkgs/by-name/x8/x86_energy_perf_policy/package.nix
+new file mode 100644
+index 000000000000..ef00dab083ef
+--- /dev/null
++++ b/pkgs/by-name/x8/x86_energy_perf_policy/package.nix
+@@ -0,0 +1,33 @@
++{
++  lib,
++  stdenv,
++  linux_latest,
++}:
++
++stdenv.mkDerivation {
++  pname = "x86_energy_perf_policy";
++
++  inherit (linux_latest) src version;
++
++  postPatch = ''
++    cd tools/power/x86/x86_energy_perf_policy
++    sed -i 's,/usr,,g' Makefile
++  '';
++
++  preInstall = ''
++    mkdir -p $out/bin $out/share/man/man8
++  '';
++
++  makeFlags = [ "DESTDIR=$(out)" ];
++
++  meta = {
++    description = "Set the energy versus performance policy preference bias on recent X86 processors";
++    mainProgram = "x86_energy_perf_policy";
++    homepage = "https://www.kernel.org/";
++    license = lib.licenses.gpl2Only;
++    platforms = [
++      "i686-linux"
++      "x86_64-linux"
++    ]; # x86-specific
++  };
++}
+diff --git a/pkgs/os-specific/linux/x86_energy_perf_policy/default.nix b/pkgs/os-specific/linux/x86_energy_perf_policy/default.nix
+deleted file mode 100644
+index 7d850fac60d6..000000000000
+--- a/pkgs/os-specific/linux/x86_energy_perf_policy/default.nix
++++ /dev/null
+@@ -1,34 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  kernel,
+-}:
+-
+-stdenv.mkDerivation {
+-  pname = "x86_energy_perf_policy";
+-  version = kernel.version;
+-
+-  src = kernel.src;
+-
+-  postPatch = ''
+-    cd tools/power/x86/x86_energy_perf_policy
+-    sed -i 's,/usr,,g' Makefile
+-  '';
+-
+-  preInstall = ''
+-    mkdir -p $out/bin $out/share/man/man8
+-  '';
+-
+-  makeFlags = [ "DESTDIR=$(out)" ];
+-
+-  meta = {
+-    description = "Set the energy versus performance policy preference bias on recent X86 processors";
+-    mainProgram = "x86_energy_perf_policy";
+-    homepage = "https://www.kernel.org/";
+-    license = lib.licenses.gpl2Only;
+-    platforms = [
+-      "i686-linux"
+-      "x86_64-linux"
+-    ]; # x86-specific
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b8e944071d37..37f74ef6c98e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8439,9 +8439,7 @@ with pkgs;
+     timeshift-minimal
+     ;
+ 
+-  tlp = callPackage ../tools/misc/tlp {
+-    inherit (linuxPackages) x86_energy_perf_policy;
+-  };
++  tlp = callPackage ../tools/misc/tlp { };
+ 
+   trustedqsl = tqsl; # Alias added 2019-02-10
+ 
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index 181565da1034..0849813f854f 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -539,8 +539,6 @@ in
+ 
+         vmware = callPackage ../os-specific/linux/vmware { };
+ 
+-        x86_energy_perf_policy = callPackage ../os-specific/linux/x86_energy_perf_policy { };
+-
+         xone =
+           if lib.versionAtLeast kernel.version "5.4" then callPackage ../os-specific/linux/xone { } else null;
+ 
+@@ -602,6 +600,7 @@ in
+         rtl8723bs = throw "rtl8723bs was added in mainline kernel version 4.12"; # Added 2023-06-14
+         rtl8821ce = throw "rtl8821ce has been removed due to lack of maintenance"; # Added 2026-07-22
+         vm-tools = self.mm-tools;
++        x86_energy_perf_policy = throw "x86_energy_perf_policy has been moved to toplevel."; # added 2026-12-13
+         xmm7360-pci = throw "Support for the XMM7360 WWAN card was added to the iosm kmod in mainline kernel version 5.18";
+         amdgpu-pro = throw "amdgpu-pro was removed due to lack of maintenance"; # Added 2024-06-16
+         kvdo = throw "kvdo was removed, because it was added to mainline in kernel version 6.9"; # Added 2024-07-08
