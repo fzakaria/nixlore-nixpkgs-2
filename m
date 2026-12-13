@@ -1,24 +1,26 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] x86_energy_perf_policy: move to top-level, use linux_latest source
-Date: Sun, 13 Dec 2026 12:43:08 +0000
-Message-ID: <601834@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cudaPackages.cudnn-frontend: 1.34.0 -> 1.35.1
+Date: Sun, 13 Dec 2026 13:37:59 +0000
+Message-ID: <601860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601834
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601860
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213124308.jCp7tbzVdXUEAEZ09FKB6NKma5P3F9UGjK1CNW8aTh8@z>
+Message-ID: <20261213133759.3_ouq76EBTEfLCjpH2jlqZf7RoaYdZHengVak3Aw08U@z>
+
+
+Diff: https://github.com/NVIDIA/cudnn-frontend/compare/v1.34.0...v1.35.1
+Changelog: https://github.com/NVIDIA/cudnn-frontend/releases/tag/v1.35.1
+
+cc @ConnorBaker @SomeoneSerge @YorikSar @samuela @81reap @ethancedwards8
 
 ## Things done
 
-move `x86_energy_perf_policy` to top level, using `linux_latest`.
-
-Found while looking at my dotfiles closure, which uses `x86_energy_perf_policy` indirectly from tlp, causing duplication of kernel sources.
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 - Built on platform:
   - [ ] x86_64-linux
   - [ ] aarch64-linux
@@ -50,5 +52,5 @@ Found while looking at my dotfiles closure, which uses `x86_energy_perf_policy` 
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601834
-base-commit: 918ef99e01f99762dc9d9a63958762abd2fa33ba
+GitHub: https://github.com/NixOS/nixpkgs/pull/601860
+base-commit: 6d9d05a1da0661e18d8a4b50aa83dc15b115a1b0
