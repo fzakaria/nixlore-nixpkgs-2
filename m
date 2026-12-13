@@ -1,37 +1,42 @@
 From: "faukah" <fau@faukah.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/32] reef: enable version check
-Date: Sun, 13 Dec 2026 18:40:56 +0000
-Message-ID: <601965.patch.3b5573bdebd6@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/32] stardust-xr-non-spatial-input: remove version check for nonexistent executable
+Date: Sun, 13 Dec 2026 18:40:57 +0000
+Message-ID: <601965.patch.bd5fcfd10970@nixpkgs.nixlore.dev>
 In-Reply-To: <601965@nixpkgs.nixlore.dev>
 References: <601965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601965/commits/3b5573bdebd6159da1b94dfb48245acb061e4966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601965/commits/bd5fcfd10970680f4a667a806623dade252c319a
 X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: faukah <fau@faukah.com>
-Change-Id: I746f638e62723bcc8f5106202833ae716a6a6964
+Change-Id: I0c39d868358a9f532f81f06eac93f1d26a6a6964
 ---
- pkgs/by-name/re/reef/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/by-name/st/stardust-xr-non-spatial-input/package.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
-diff --git a/pkgs/by-name/re/reef/package.nix b/pkgs/by-name/re/reef/package.nix
-index 446cbd5102ac..800edbd7e836 100644
---- a/pkgs/by-name/re/reef/package.nix
-+++ b/pkgs/by-name/re/reef/package.nix
-@@ -24,9 +24,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     install -Dm644 fish/conf.d/reef.fish -t $out/share/fish/vendor_conf.d/
-   '';
+diff --git a/pkgs/by-name/st/stardust-xr-non-spatial-input/package.nix b/pkgs/by-name/st/stardust-xr-non-spatial-input/package.nix
+index 1473d6678df5..c04e222685b8 100644
+--- a/pkgs/by-name/st/stardust-xr-non-spatial-input/package.nix
++++ b/pkgs/by-name/st/stardust-xr-non-spatial-input/package.nix
+@@ -13,7 +13,6 @@
+   libxcursor,
+   libxrandr,
+   libxi,
+-  versionCheckHook,
+   nix-update-script,
+ }:
  
--  nativeCheckInputs = [ versionCheckHook ];
-   doCheck = true;
+@@ -46,9 +45,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     libxrandr
+     libxi
+   ];
+-  nativeCheckInputs = [
+-    versionCheckHook
+-  ];
  
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
    passthru.updateScript = nix-update-script { };
  
-   meta = {
