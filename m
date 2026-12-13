@@ -1,71 +1,48 @@
 From: "GueLaKais" <koroyeldiores@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] dsssl: init at 1.79
-Date: Sun, 13 Dec 2026 11:35:11 +0000
-Message-ID: <601807.patch.6c08556fad77@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] docbook2x: added __structuredAttrs = true
+Date: Sun, 13 Dec 2026 11:35:12 +0000
+Message-ID: <601807.patch.b80e0c0a46ee@nixpkgs.nixlore.dev>
 In-Reply-To: <601807@nixpkgs.nixlore.dev>
 References: <601807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601807/commits/6c08556fad7719c955aced352302fd3db481bc38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601807/commits/b80e0c0a46ee8bad4f21e7fe6de739c394bcd344
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ds/dsssl/package.nix | 46 +++++++++++++++++++++++++++++++
- 1 file changed, 46 insertions(+)
- create mode 100644 pkgs/by-name/ds/dsssl/package.nix
+ pkgs/by-name/do/docbook2x/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/by-name/ds/dsssl/package.nix b/pkgs/by-name/ds/dsssl/package.nix
-new file mode 100644
-index 000000000000..bf792e2a3eac
---- /dev/null
-+++ b/pkgs/by-name/ds/dsssl/package.nix
-@@ -0,0 +1,46 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchurl,
-+}:
-+
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "dsssl";
-+  version = "1.79";
-+
-+  src = fetchurl {
-+    url = "https://downloads.sourceforge.net/project/docbook/docbook-dsssl/${finalAttrs.version}/docbook-dsssl-${finalAttrs.version}.tar.bz2";
-+    hash = "sha256-LzKeEgvunvQvvddN3WDgXkl4bFp5U6D/TGgK5r3w4rw=";
-+  };
-+
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    dst=$out/share/sgml/docbook/dsssl-stylesheets
-+    mkdir -p "$dst"
-+    cp -r catalog common contrib dtds frames html images lib olink print "$dst/"
-+    cp -r VERSION "$dst/" 2>/dev/null || true
-+
-+    runHook postInstall
-+  '';
-+
+diff --git a/pkgs/by-name/do/docbook2x/package.nix b/pkgs/by-name/do/docbook2x/package.nix
+index 3413918f9499..bd19b0146dcc 100644
+--- a/pkgs/by-name/do/docbook2x/package.nix
++++ b/pkgs/by-name/do/docbook2x/package.nix
+@@ -29,7 +29,10 @@ stdenv.mkDerivation (finalAttrs: {
+   # writes its output to stdout instead of creating a file.
+   patches = [ ./db2x_texixml-to-stdout.patch ];
+ 
 +  __structuredAttrs = true;
 +
-+  strictDeps = true;
+   strictDeps = true;
 +
-+  meta = {
-+    description = "DSSSL stylesheets for DocBook";
-+    homepage = "https://github.com/docbook/wiki/wiki/DocBookDssslStylesheets";
-+    downloadPage = "https://downloads.sourceforge.net/project/docbook/docbook-dsssl/";
-+    license = {
-+      fullName = "DocBook DSSSL Stylesheet License";
-+      url = "https://github.com/docbook/wiki/wiki/DocBookDssslStylesheets";
-+      free = true;
-+      redistributable = true;
-+    };
-+    platforms = lib.platforms.all;
-+    maintainers = with.lib.maintainers;[ guelakais ];
-+  };
-+})
+   nativeBuildInputs = [
+     makeWrapper
+     perlPackages.perl
+@@ -37,6 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libxslt
+     iconv
+   ];
++
+   buildInputs = [
+     groff
+     libxml2
+@@ -98,5 +102,6 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.mit;
+     homepage = "https://docbook2x.sourceforge.net/";
+     platforms = lib.platforms.all;
++    maintainers = with lib.maintainers; [ guelakais ];
+   };
+ })
