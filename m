@@ -1,38 +1,40 @@
 From: "faukah" <fau@faukah.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/32] av1an-unwrapped: enable version check
-Date: Sun, 13 Dec 2026 18:40:38 +0000
-Message-ID: <601965.patch.1ed0d68e302f@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/32] ccache: enable version check
+Date: Sun, 13 Dec 2026 18:40:39 +0000
+Message-ID: <601965.patch.105e0c74e40f@nixpkgs.nixlore.dev>
 In-Reply-To: <601965@nixpkgs.nixlore.dev>
 References: <601965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601965/commits/1ed0d68e302f90f336054a0082dbc547288b8857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601965/commits/105e0c74e40fa917ac480213e067614c14f29688
 X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: faukah <fau@faukah.com>
-Change-Id: I93461eff333a5d7991d14f811922bb556a6a6964
+Change-Id: I8eae646ab592cbe590df5821d9428d986a6a6964
 ---
- pkgs/by-name/av/av1an-unwrapped/package.nix | 4 +++-
+ pkgs/by-name/cc/ccache/package.nix | 4 +++-
  1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/av/av1an-unwrapped/package.nix b/pkgs/by-name/av/av1an-unwrapped/package.nix
-index 985f9076ccab..a80f433276b1 100644
---- a/pkgs/by-name/av/av1an-unwrapped/package.nix
-+++ b/pkgs/by-name/av/av1an-unwrapped/package.nix
-@@ -39,10 +39,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     vapoursynth
-   ];
+diff --git a/pkgs/by-name/cc/ccache/package.nix b/pkgs/by-name/cc/ccache/package.nix
+index e16badf5a442..1870d30afb15 100644
+--- a/pkgs/by-name/cc/ccache/package.nix
++++ b/pkgs/by-name/cc/ccache/package.nix
+@@ -88,12 +88,14 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   doCheck = true;
  
 +  doInstallCheck = true;
 +  nativeInstallCheckInputs = [ versionCheckHook ];
 +
    nativeCheckInputs = [
-     libaom.bin
-     rav1e
+     # test/run requires the compgen function which is available in
+     # bashInteractive, but not bash.
+     bashInteractive
+     ctestCheckHook
 -    versionCheckHook
-   ];
- 
-   # The encode_tests integration suite drives the full encode pipeline
+     writableTmpDirAsHomeHook
+   ]
+   ++ lib.optional stdenv.hostPlatform.isLinux elfutils # eu-elfcmp
