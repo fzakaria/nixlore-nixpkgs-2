@@ -1,37 +1,35 @@
 From: "faukah" <fau@faukah.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/32] udpspeeder: enable version check
-Date: Sun, 13 Dec 2026 18:41:02 +0000
-Message-ID: <601965.patch.a57f5516398e@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/32] undercut-f1: use versionCheckHook instead of a custom install check
+Date: Sun, 13 Dec 2026 18:41:03 +0000
+Message-ID: <601965.patch.1dbb3488dc6b@nixpkgs.nixlore.dev>
 In-Reply-To: <601965@nixpkgs.nixlore.dev>
 References: <601965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601965/commits/a57f5516398e39b569cd9a7fbd30b8e5f1730577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601965/commits/1dbb3488dc6b6e83841de3975a3a72991efa9b91
 X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: faukah <fau@faukah.com>
-Change-Id: I268ffdef33ac1ca106dc9098b27a16b86a6a6964
+Change-Id: I73570e75fc3ab81252a7386c753c3c226a6a6964
 ---
- pkgs/by-name/ud/udpspeeder/package.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/by-name/un/undercut-f1/package.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
-diff --git a/pkgs/by-name/ud/udpspeeder/package.nix b/pkgs/by-name/ud/udpspeeder/package.nix
-index 1d1f08631254..6ab1c43c35d4 100644
---- a/pkgs/by-name/ud/udpspeeder/package.nix
-+++ b/pkgs/by-name/ud/udpspeeder/package.nix
-@@ -31,10 +31,9 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
+diff --git a/pkgs/by-name/un/undercut-f1/package.nix b/pkgs/by-name/un/undercut-f1/package.nix
+index e45dd4d67349..8d7b1bb61782 100644
+--- a/pkgs/by-name/un/undercut-f1/package.nix
++++ b/pkgs/by-name/un/undercut-f1/package.nix
+@@ -86,10 +86,6 @@ buildDotnetModule rec {
  
--  nativeCheckInputs = [
--    versionCheckHook
--  ];
-   doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "--help";
+   nativeInstallCheckInputs = [ versionCheckHook ];
  
-   passthru = {
-     updateScript = nix-update-script { };
+-  installCheckPhase = ''
+-    $out/bin/undercutf1 --version | grep -q "${version}"
+-  '';
+-
+   passthru.updateScript = nix-update-script { };
+ 
+   meta = {
