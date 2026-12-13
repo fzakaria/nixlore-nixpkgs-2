@@ -1,51 +1,33 @@
-From: "faukah" <faukah@users.noreply.github.com>
+From: "faukah" <fau@faukah.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] swaylock-plugin: enable existing versionCheckHook
-Date: Sun, 13 Dec 2026 13:32:35 +0000
-Message-ID: <601857@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] swaylock-plugin: enable existing versionCheckHook
+Date: Sun, 13 Dec 2026 13:32:36 +0000
+Message-ID: <601857.patch.bacb3aab6b8f@nixpkgs.nixlore.dev>
+In-Reply-To: <601857@nixpkgs.nixlore.dev>
+References: <601857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601857/commits/bacb3aab6b8f954abadd4cb9d61e9b7a11b5c1d5
 X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`mkDerivation` does not run the `versionCheckHook` by default.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: faukah <fau@faukah.com>
+Change-Id: Ia0eee872f317ff5dba6c9c1d10891dab6a6a6964
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601857
-base-commit: 7fc37a90393285c68e37c9d93d6c75b7ab4baa13
+ pkgs/by-name/sw/swaylock-plugin/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/sw/swaylock-plugin/package.nix b/pkgs/by-name/sw/swaylock-plugin/package.nix
+index 7b3b64913936..bbb0b1d7c8b0 100644
+--- a/pkgs/by-name/sw/swaylock-plugin/package.nix
++++ b/pkgs/by-name/sw/swaylock-plugin/package.nix
+@@ -33,6 +33,8 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   strictDeps = true;
+   depsBuildBuild = [ pkg-config ];
++
++  doInstallCheck = true;
+   nativeInstallCheckInputs = [
+     versionCheckHook
+   ];
