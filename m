@@ -1,17 +1,27 @@
-From: "astro" <astro@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kvmtool: 0-unstable-2026-08-06 -> 0-unstable-2026-12-11
-Date: Sun, 13 Dec 2026 21:07:29 +0000
-Message-ID: <581013.r6322200538@nixpkgs.nixlore.dev>
-In-Reply-To: <581013@nixpkgs.nixlore.dev>
-References: <581013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libresprite: drop unused lua input
+Date: Sun, 13 Dec 2026 21:07:43 +0000
+Message-ID: <602028.c7680386271@nixpkgs.nixlore.dev>
+In-Reply-To: <602028@nixpkgs.nixlore.dev>
+References: <602028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581013#pullrequestreview-6322200538
-X-GitHub-Login: astro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602028#issuecomment-7680386271
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: astro <astro@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 602028`
+Commit: `96cee484a6372c79b31a05aeb138a4f71cc93315`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- libresprite
