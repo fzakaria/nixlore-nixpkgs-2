@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wyoming-faster-whisper: 3.9.1 -> 3.12.0
-Date: Sun, 13 Dec 2026 08:24:26 +0000
-Message-ID: <601741.patch.640a2ba2b4ec@nixpkgs.nixlore.dev>
-In-Reply-To: <601741@nixpkgs.nixlore.dev>
-References: <601741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] prisma_7: use nodejs_26
+Date: Sun, 13 Dec 2026 08:24:57 +0000
+Message-ID: <601730.c7668917427@nixpkgs.nixlore.dev>
+In-Reply-To: <601730@nixpkgs.nixlore.dev>
+References: <601730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601741/commits/640a2ba2b4ecb970b3263c4f5e540ba93320b0c4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601730#issuecomment-7668917427
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wy/wyoming-faster-whisper/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/wy/wyoming-faster-whisper/package.nix b/pkgs/by-name/wy/wyoming-faster-whisper/package.nix
-index ab715f6c1b90..ef88a41f1b8f 100644
---- a/pkgs/by-name/wy/wyoming-faster-whisper/package.nix
-+++ b/pkgs/by-name/wy/wyoming-faster-whisper/package.nix
-@@ -6,14 +6,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "wyoming-faster-whisper";
--  version = "3.9.1";
-+  version = "3.12.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "OHF-Voice";
-     repo = "wyoming-faster-whisper";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-cNfMNyt+q9vBVuto+a/DCJwV+GH3QOLVEw2MUSRlNX4=";
-+    hash = "sha256-EYtsMbToppIkyx5VMEOV3gjNRoSFOLl5SNCs7eJHNnA=";
-   };
- 
-   build-system = with python3Packages; [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 601730`
+Commit: `7c235b7dd226b71a7ecce65b227efcfd560591cc`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- ghostfolio
+- umami
+- prisma_7
