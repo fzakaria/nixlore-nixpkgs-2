@@ -1,24 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pyvex: fix build
-Date: Sun, 13 Dec 2026 12:57:27 +0000
-Message-ID: <601842@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_workout-tracker:_2.12.0_=E2=86=92_2.12.2?=
+Date: Sun, 13 Dec 2026 13:59:35 +0000
+Message-ID: <601868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601842
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601868
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213125727.keX7MsNys-4BlwpYhjZRrza94LVa0GYPf113jnYfGLQ@z>
 
+https://github.com/jovandeginste/workout-tracker/releases/tag/v2.12.1
+https://github.com/jovandeginste/workout-tracker/releases/tag/v2.12.2
 
 ## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [x] aarch64-linux
+  - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
@@ -47,5 +47,5 @@ Message-ID: <20261213125727.keX7MsNys-4BlwpYhjZRrza94LVa0GYPf113jnYfGLQ@z>
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601842
-base-commit: 3584e7fe41e00d8de92772dde2fd18ea69eb3696
+GitHub: https://github.com/NixOS/nixpkgs/pull/601868
+base-commit: 91f5b3e5640a3b9878e034718d69bcd83a6af9cd
