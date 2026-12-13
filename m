@@ -1,21 +1,21 @@
-From: "crschnick" <crschnick@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xpipe: 24.13 -> 25.0
-Date: Sun, 13 Dec 2026 04:48:57 +0000
-Message-ID: <601676@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] upki: 1.0.4 -> 1.0.5
+Date: Sun, 13 Dec 2026 06:44:14 +0000
+Message-ID: <601715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601676
-X-GitHub-Login: crschnick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601715
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213044857.56Ev3FA68XyKY2v_QaxbxkoF6yJc0XRGmQwOZrHVzjo@z>
+Message-ID: <20261213064414.bt_vLluW_cUNF0VQCDNKolUpmTpqSLcbaR-GnioeLng@z>
 
-Adjust the xpipe package to the changes made in v25: https://github.com/xpipe-io/xpipe/releases/tag/25.0
+[upki](https://github.com/rustls/upki/) now performs intermediate certificate fetching -- this means web servers that only send their leaf certificates could be handled by adding the contents of `/var/cache/upki/intermediates` to the cert pool. That set isn't meant to be trusted but just allows for their use in building a chain from root to leaf.
 
-The nixpkgs package in here has not seen many of the changes made to the official derivation over the last updates. The base source is https://github.com/xpipe-io/nixpkg/commit/92197e75c9e6241e12acc84684791c5261faf6bf, but without the changes made to support aarch64 and darwin.
+Integration with TLS libraries will need to be done later.
 
-Updated xpipe from 24.13 to 25.0 and switched the download from fetchzip to fetchurl. I checked the new hash against the release tarball. Added dontConfigure and dontBuild. Removed socat and a duplicate libx11, and added xdg-utils and hicolor-icon-theme. The wrappers now only put fontconfig, gtk3 and udev on LD_LIBRARY_PATH, and add util-linux and xdg-utils to PATH and XPIPE_EXTRA_PATH. The desktop entry now handles xpipe, ssh, sftp and s3 links. Replaced the deprecated --replace with --replace-fail.
+@cpu the `CacheDirectory=upki/revocation` has to be changed to `CacheDirectory=upki` now that the service writes to`/var/cache/upki/intermediates` -- you should change that upstream too.
 
 ## Things done
 
@@ -27,7 +27,7 @@ Updated xpipe from 24.13 to 25.0 and switched the download from fetchzip to fetc
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -52,5 +52,5 @@ Updated xpipe from 24.13 to 25.0 and switched the download from fetchzip to fetc
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601676
-base-commit: f1de6680b58ec739729195e0c0e734a9d597b56c
+GitHub: https://github.com/NixOS/nixpkgs/pull/601715
+base-commit: 4a22a43295b46c1a86f489bc7a28a35e8f1182d1
