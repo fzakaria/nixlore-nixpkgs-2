@@ -1,63 +1,55 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tracee: enable structuredAttrs to keep GO_DEBUG_FLAG in one word
-Date: Sun, 13 Dec 2026 09:53:14 +0000
-Message-ID: <601699.c7670086691@nixpkgs.nixlore.dev>
-In-Reply-To: <601699@nixpkgs.nixlore.dev>
-References: <601699@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.torch: add uccSupport
+Date: Sun, 13 Dec 2026 09:29:32 +0000
+Message-ID: <601761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601699#issuecomment-7670086691
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601761
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261213092932.wgMZYjiPBDq0LLjXr3B_OEgXiMJzRqARr_txHxN9SS4@z>
 
-## :white_check_mark: `nixpkgs-review` result
+Split from #590726.
+Adds the possibility to build PyTorch with [UCC](https://networking-docs.nvidia.com/hpcxum/211/unified-collective-communication-ucc) support.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a61d6cb`](https://github.com/Defelo/nixpkgs-review-gha/commit/a61d6cbe01eeb54effe6af7ac3a38d3cc577d205))
+## Things done
 
-Command: `nixpkgs-review pr 601699`
-Commit: [`c6dd316b0d35c15ba0d247256055bd737df68575`](https://github.com/NixOS/nixpkgs/commit/c6dd316b0d35c15ba0d247256055bd737df68575) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c6dd316b0d35c15ba0d247256055bd737df68575..pull/601699/head))
-Merge: [`7c84f2d8f68709c63333b56a905025d1c5fb920e`](https://github.com/NixOS/nixpkgs/commit/7c84f2d8f68709c63333b56a905025d1c5fb920e)
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/49094789149/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Download packages from cache:
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/74n413bdaasvca8z1zgrj3699p75xskr-tracee-0.23.2-lib \
-  /nix/store/30z9spm5ik2rg2yaa2mhg4hcq556ngmr-tracee-0.23.2-share \
-  /nix/store/aidf03j8j69nxrk4j0bkvcmyj9g4brr4-tracee-0.23.2
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/mwckpmwad4ivqplp56v12zdy19laxf70-tracee-0.23.2 \
-  /nix/store/p8mi2hzbwcghj2qw0j006vhs3pz71as3-tracee-0.23.2-lib \
-  /nix/store/prnx2p53sysva0v42ppjncgfpy6mxmvi-tracee-0.23.2-share
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tracee
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tracee
+GitHub: https://github.com/NixOS/nixpkgs/pull/601761
+base-commit: 7bf5c65ca25b070359189b8c698492f2b6fa4349
