@@ -1,35 +1,27 @@
-From: "Ellie Johnston" <jellie7118@proton.me>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: add EllieBytes
-Date: Sun, 13 Dec 2026 13:09:27 +0000
-Message-ID: <601846.patch.829908a6634b@nixpkgs.nixlore.dev>
-In-Reply-To: <601846@nixpkgs.nixlore.dev>
-References: <601846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] serie: 0.11.1 -> 0.11.2
+Date: Sun, 13 Dec 2026 13:09:48 +0000
+Message-ID: <601836.c7672856119@nixpkgs.nixlore.dev>
+In-Reply-To: <601836@nixpkgs.nixlore.dev>
+References: <601836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601846/commits/829908a6634b066f8db266b3fcc78b8117cf1cdd
-X-GitHub-Login: EllieBytes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601836#issuecomment-7672856119
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 5846d471d189..2a0eddc8e259 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -8515,6 +8515,12 @@
-     githubId = 5300871;
-     name = "Leon Kowarschick";
-   };
-+  EllieBytes = {
-+    email = "jellie7118@proton.me";
-+    github = "EllieBytes";
-+    githubId = 249377069;
-+    name = "Ellie Johnston";
-+  };
-   elliot = {
-     email = "hack00mind@gmail.com";
-     github = "Eliot00";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 601836`
+Commit: `4793f1789c582aaaf6abe30d47e3ddd0ec5d2039`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- serie
