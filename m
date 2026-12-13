@@ -1,30 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "repparw" <repparw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] panache: 3.20.0 -> 3.20.1
-Date: Sun, 13 Dec 2026 19:30:20 +0000
-Message-ID: <601869.c7678850287@nixpkgs.nixlore.dev>
-In-Reply-To: <601869@nixpkgs.nixlore.dev>
-References: <601869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox: extend compile flag "--enable-lto=cross" with parameter "full"
+Date: Sun, 13 Dec 2026 19:31:44 +0000
+Message-ID: <366901.c7678884662@nixpkgs.nixlore.dev>
+In-Reply-To: <366901@nixpkgs.nixlore.dev>
+References: <366901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601869#issuecomment-7678850287
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366901#issuecomment-7678884662
+X-GitHub-Login: repparw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jolars wants to merge this PR.
+Has anyone re-tested `--enable-lto=cross,thin` on current LLVM/Rust/GCC, or considered limiting `cross,full` to `x86_64`?
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: jolars is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: jolars is a maintainer of all touched packages on the master branch.
+Right now `pkgs/build-support/build-mozilla-mach/default.nix` still passes `--enable-lto=cross,full` on all 64-bit targets, including `aarch64-linux`. Upstream `build/moz.configure/lto-pgo.configure` only defaults to `full` on `x86_64` Linux/Windows PGO builds and keeps `aarch64-linux` on `thin` because of compile-time cost.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+On Hydra, `firefox-unwrapped` (~8h) and `firefox-esr-unwrapped` (~7h) overlap with `chromium` (~14.8h) on the single `aarch64` `big-parallel` builder (`hopeful-rivest`), which directly extends the `nixos-unstable` `tested` critical path. Since #332540 (Mozilla bug 1937456) appeared toolchain-sensitive and was only reproduced on `x86_64`, it would be useful to know if mic/voice calls (Discord/Teams) still crash under `cross,thin` today—especially on `aarch64-linux`.
