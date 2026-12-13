@@ -1,17 +1,15 @@
-From: "SkohTV" <SkohTV@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] malt, tabby-agent, vivify: enable strictDeps and structuredAttrs
-Date: Sun, 13 Dec 2026 14:04:57 +0000
-Message-ID: <601573.r6320255643@nixpkgs.nixlore.dev>
-In-Reply-To: <601573@nixpkgs.nixlore.dev>
-References: <601573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edmarketconnector: add dependencies for plugins and add way of adding custom dependencies via an override
+Date: Sun, 13 Dec 2026 14:05:13 +0000
+Message-ID: <506770.merged.1797170713@nixpkgs.nixlore.dev>
+In-Reply-To: <506770@nixpkgs.nixlore.dev>
+References: <506770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601573#pullrequestreview-6320255643
-X-GitHub-Login: SkohTV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506770
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SkohTV <SkohTV@users.noreply.github.com>
+Merged into master as d83498db9928cdec656e0557f235a9c52eb8f012.
