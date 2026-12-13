@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.rpm: 6.1.0 -> 6.1.1
-Date: Sun, 13 Dec 2026 01:14:05 +0000
-Message-ID: <601625.patch.c76115f7a267@nixpkgs.nixlore.dev>
-In-Reply-To: <601625@nixpkgs.nixlore.dev>
-References: <601625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nab: 0.0.22 -> 0.0.30
+Date: Sun, 13 Dec 2026 01:14:17 +0000
+Message-ID: <579807.merged.1797124457@nixpkgs.nixlore.dev>
+In-Reply-To: <579807@nixpkgs.nixlore.dev>
+References: <579807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601625/commits/c76115f7a267c53cc88cf1ef0eb93e503536ba25
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579807
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rp/rpm/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/rp/rpm/package.nix b/pkgs/by-name/rp/rpm/package.nix
-index 17d1250d8076..47daead98253 100644
---- a/pkgs/by-name/rp/rpm/package.nix
-+++ b/pkgs/by-name/rp/rpm/package.nix
-@@ -37,13 +37,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "rpm";
--  version = "6.1.0";
-+  version = "6.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "rpm-software-management";
-     repo = "rpm";
-     tag = "rpm-${finalAttrs.version}-release";
--    hash = "sha256-+ugPW3dJ2qULYTIkgS1g6MU5otnF26SJe8ltsFrpUiE=";
-+    hash = "sha256-hsAqFtR8kxbW5hL4nTsFsVVXf2/Q3vgQyfmSwXT99Yg=";
-   };
- 
-   postPatch = ''
+Merged into master as 9a8d9c873c4989f90224adb1021728f5f0de5f21.
