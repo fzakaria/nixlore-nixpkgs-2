@@ -1,51 +1,44 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] molbar: migrate wrapper to by-name
-Date: Sun, 13 Dec 2026 20:49:37 +0000
-Message-ID: <602021@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] molbar: migrate wrapper to by-name
+Date: Sun, 13 Dec 2026 20:49:38 +0000
+Message-ID: <602021.patch.99a770edf8d3@nixpkgs.nixlore.dev>
+In-Reply-To: <602021@nixpkgs.nixlore.dev>
+References: <602021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602021/commits/99a770edf8d3081c0debfd4805da04e01686c901
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-migrate `molbar` python wrapper to by-name
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602021
-base-commit: 77629f7cb8961f089a4c1d4edd2be1789e4fd42a
+ pkgs/by-name/mo/molbar/package.nix | 5 +++++
+ pkgs/top-level/all-packages.nix    | 2 --
+ 2 files changed, 5 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/by-name/mo/molbar/package.nix
+
+diff --git a/pkgs/by-name/mo/molbar/package.nix b/pkgs/by-name/mo/molbar/package.nix
+new file mode 100644
+index 000000000000..453aad267fc1
+--- /dev/null
++++ b/pkgs/by-name/mo/molbar/package.nix
+@@ -0,0 +1,5 @@
++{
++  python3Packages,
++}:
++
++python3Packages.toPythonApplication python3Packages.molbar
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 454825fca2da..35f7025ccd1c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9060,8 +9060,6 @@ with pkgs;
+ 
+   ### SCIENCE/CHEMISTY
+ 
+-  molbar = with python3Packages; toPythonApplication molbar;
+-
+   pdb2pqr = with python3Packages; toPythonApplication pdb2pqr;
+ 
+   siesta-mpi = callPackage ../by-name/si/siesta/package.nix { useMpi = true; };
