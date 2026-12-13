@@ -1,42 +1,49 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dateutils: enable strictDeps and structuredAttrs
-Date: Sun, 13 Dec 2026 21:51:48 +0000
-Message-ID: <602063.patch.765494a033c8@nixpkgs.nixlore.dev>
-In-Reply-To: <602063@nixpkgs.nixlore.dev>
-References: <602063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.psycopg: don't depend on pproxy
+Date: Sun, 13 Dec 2026 21:53:05 +0000
+Message-ID: <602064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602063/commits/765494a033c801a7753eb3e9954c28d63f677b23
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602064
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/da/dateutils/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+## Things done
 
-diff --git a/pkgs/by-name/da/dateutils/package.nix b/pkgs/by-name/da/dateutils/package.nix
-index a73c984fe2e1..2f1ce71491cb 100644
---- a/pkgs/by-name/da/dateutils/package.nix
-+++ b/pkgs/by-name/da/dateutils/package.nix
-@@ -29,6 +29,9 @@ stdenv.mkDerivation (finalAttrs: {
-   # https://github.com/hroptatyr/dateutils/issues/148
-   postPatch = "rm test/dzone.008.ctst";
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   nativeBuildInputs = [
-     autoreconfHook
-     flex
-@@ -36,6 +39,9 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
-   buildInputs = [ tzdata ]; # needed for datezone
- 
-+  # Zoneinfo directory compiled into the tools
-+  configureFlags = [ "TZDIR=${tzdata}/share/zoneinfo" ];
-+
-   enableParallelBuilding = true;
- 
-   doCheck = true;
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/602064
+base-commit: a3338fe7cff09b7b0891f668390b5b9c0b555170
