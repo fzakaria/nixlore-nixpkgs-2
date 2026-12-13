@@ -1,51 +1,53 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libresprite: drop unused lua input
-Date: Sun, 13 Dec 2026 20:59:44 +0000
-Message-ID: <602028.patch.96cee484a637@nixpkgs.nixlore.dev>
-In-Reply-To: <602028@nixpkgs.nixlore.dev>
-References: <602028@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] oxwm: drop unused lua input
+Date: Sun, 13 Dec 2026 20:59:45 +0000
+Message-ID: <602029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602028/commits/96cee484a6372c79b31a05aeb138a4f71cc93315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602029
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LibreSprite scripts in JavaScript through the bundled Duktape. Its
-CMake build never looks for Lua, so the lua5_2_compat input is never
-used.
+build.zig compiles the Lua 5.4.8 pinned in build.zig.zon, so the `lua5_4` input is never used. `bin/oxwm` changes, but it isn't reproducible on master either, and NEEDED and RUNPATH are unchanged.
 
-Part of https://github.com/NixOS/nixpkgs/issues/570322.
+Part of #570322. Before/after comparison: https://github.com/NixOS/nixpkgs/issues/570322#issuecomment-6027244767
 
-Assisted-by: Claude Code (Claude Opus 5.5)
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/li/libresprite/package.nix | 5 -----
- 1 file changed, 5 deletions(-)
-
-diff --git a/pkgs/by-name/li/libresprite/package.nix b/pkgs/by-name/li/libresprite/package.nix
-index c6081747647a..fd4d63a16e68 100644
---- a/pkgs/by-name/li/libresprite/package.nix
-+++ b/pkgs/by-name/li/libresprite/package.nix
-@@ -21,13 +21,9 @@
-   zlib,
-   SDL2,
-   SDL2_image,
--  lua5_2_compat,
- 
-   nixosTests,
- }:
--let
--  lua = lua5_2_compat;
--in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libresprite";
-@@ -68,7 +64,6 @@ stdenv.mkDerivation (finalAttrs: {
-     zlib
-     SDL2
-     SDL2_image
--    lua
-     # no v8 due to missing libplatform and libbase
-   ]
-   ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
+GitHub: https://github.com/NixOS/nixpkgs/pull/602029
+base-commit: 963c86d370da3c66f983449621959346fd24bb9b
