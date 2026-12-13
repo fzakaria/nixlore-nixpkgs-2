@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] adguardhome: 1.0.0 -> 1.0.2
-Date: Sun, 13 Dec 2026 19:13:22 +0000
-Message-ID: <601948.merged.1797189202@nixpkgs.nixlore.dev>
-In-Reply-To: <601948@nixpkgs.nixlore.dev>
-References: <601948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] samurai: platforms.all -> platform.unix
+Date: Sun, 13 Dec 2026 19:14:19 +0000
+Message-ID: <601619.merged.1797189259@nixpkgs.nixlore.dev>
+In-Reply-To: <601619@nixpkgs.nixlore.dev>
+References: <601619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601948
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601619
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 0f37b575bd5976579423b6676dcf24e4338900a7.
+Merged into master as 4f123027d3bda0558bf9a0fba48c7f8551907558.
