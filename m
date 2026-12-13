@@ -1,15 +1,41 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lego: 5.6.0 -> 5.10.2
-Date: Sun, 13 Dec 2026 00:38:00 +0000
-Message-ID: <600920.merged.1797122280@nixpkgs.nixlore.dev>
-In-Reply-To: <600920@nixpkgs.nixlore.dev>
-References: <600920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] cargo-binstall: 1.29.0 -> 1.30.0
+Date: Sun, 13 Dec 2026 00:38:42 +0000
+Message-ID: <601609.c7662967755@nixpkgs.nixlore.dev>
+In-Reply-To: <601609@nixpkgs.nixlore.dev>
+References: <601609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600920
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601609#issuecomment-7662967755
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 76d903296c1b605f877e586226a1ebdaf9760357.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 601609 --tests`
+Commit: `17e83131586feb8e242525786b2b4cb36036b620`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- cargo-binstall
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- cargo-binstall
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- cargo-binstall
