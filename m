@@ -1,81 +1,31 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] matcha-rss-digest: redirect etc protocols on darwin
-Date: Sun, 13 Dec 2026 20:01:59 +0000
-Message-ID: <601987.patch.7b9789466483@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] lazysql: allow local networking on darwin
+Date: Sun, 13 Dec 2026 20:02:00 +0000
+Message-ID: <601987.patch.03fd3726f901@nixpkgs.nixlore.dev>
 In-Reply-To: <601987@nixpkgs.nixlore.dev>
 References: <601987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601987/commits/7b978946648308f63b6140990525eedaeecc1e29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601987/commits/03fd3726f90169c900a4145db4467092d4fd697b
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ma/matcha-rss-digest/package.nix | 50 ++++++++++++-------
- 1 file changed, 32 insertions(+), 18 deletions(-)
+ pkgs/by-name/la/lazysql/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/ma/matcha-rss-digest/package.nix b/pkgs/by-name/ma/matcha-rss-digest/package.nix
-index 8905b887c274..d8b97aa7f129 100644
---- a/pkgs/by-name/ma/matcha-rss-digest/package.nix
-+++ b/pkgs/by-name/ma/matcha-rss-digest/package.nix
-@@ -2,26 +2,40 @@
-   lib,
-   buildGoModule,
-   fetchFromGitHub,
-+  iana-etc,
-+  libredirect,
-+  stdenv,
- }:
+diff --git a/pkgs/by-name/la/lazysql/package.nix b/pkgs/by-name/la/lazysql/package.nix
+index 2c828692fbf5..2af40d5f49d3 100644
+--- a/pkgs/by-name/la/lazysql/package.nix
++++ b/pkgs/by-name/la/lazysql/package.nix
+@@ -38,6 +38,8 @@ buildGoModule (
+     versionCheckKeepEnvironment = [ "HOME" ];
+     doInstallCheck = true;
  
--buildGoModule (finalAttrs: {
--  pname = "matcha-rss-digest";
--  version = "0.9.0";
-+buildGoModule (
-+  finalAttrs:
-+  {
-+    pname = "matcha-rss-digest";
-+    version = "0.9.0";
- 
--  src = fetchFromGitHub {
--    owner = "piqoni";
--    repo = "matcha";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-ezwZmJVJjbrrWJAsZ3+CUZ7K4WpA1HLKL9V+kTZTfj8=";
--  };
-+    src = fetchFromGitHub {
-+      owner = "piqoni";
-+      repo = "matcha";
-+      rev = "v${finalAttrs.version}";
-+      hash = "sha256-ezwZmJVJjbrrWJAsZ3+CUZ7K4WpA1HLKL9V+kTZTfj8=";
-+    };
- 
--  vendorHash = "sha256-CURFy92K4aNF9xC8ik6RDadRAvlw8p3Xc+gWE2un6cc=";
-+    vendorHash = "sha256-CURFy92K4aNF9xC8ik6RDadRAvlw8p3Xc+gWE2un6cc=";
- 
--  meta = {
--    homepage = "https://github.com/piqoni/matcha";
--    description = "Daily digest generator from a list of RSS feeds";
--    license = lib.licenses.mit;
--    mainProgram = "matcha";
--    maintainers = [ ];
--  };
--})
-+    meta = {
-+      homepage = "https://github.com/piqoni/matcha";
-+      description = "Daily digest generator from a list of RSS feeds";
-+      license = lib.licenses.mit;
-+      mainProgram = "matcha";
-+      maintainers = [ ];
-+    };
-+  }
-+  // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
-+    nativeCheckInputs = [ libredirect.hook ];
++    __darwinAllowLocalNetworking = true;
 +
-+    preCheck = ''
-+      # modernc.org/libc reads /etc/protocols and /etc/services during init
-+      export NIX_REDIRECTS=/etc/protocols=${iana-etc}/etc/protocols:/etc/services=${iana-etc}/etc/services
-+    '';
-+  }
-+)
+     meta = {
+       description = "Cross-platform TUI database management tool written in Go";
+       homepage = "https://github.com/jorgerojas26/lazysql";
