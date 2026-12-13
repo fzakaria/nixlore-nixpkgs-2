@@ -1,43 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vhdl-ls: 0.88.0 -> 0.89.0
-Date: Sun, 13 Dec 2026 12:50:38 +0000
-Message-ID: <601837.patch.c60925213bef@nixpkgs.nixlore.dev>
-In-Reply-To: <601837@nixpkgs.nixlore.dev>
-References: <601837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] fosrl-gerbil: 1.6.0 -> 1.6.1
+Date: Sun, 13 Dec 2026 12:51:51 +0000
+Message-ID: <601789.c7672517948@nixpkgs.nixlore.dev>
+In-Reply-To: <601789@nixpkgs.nixlore.dev>
+References: <601789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601837/commits/c60925213befbaaef4423cac14a5f4c6a9132013
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601789#issuecomment-7672517948
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213125038.5EzEjRJ87yWGTf_CbQsxkGPUNpflsTSKLgJBwe2yBAM@z>
 
----
- pkgs/by-name/vh/vhdl-ls/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@jackrosenberg wants to merge this PR.
 
-diff --git a/pkgs/by-name/vh/vhdl-ls/package.nix b/pkgs/by-name/vh/vhdl-ls/package.nix
-index f2868892230b..ada101bb5d7c 100644
---- a/pkgs/by-name/vh/vhdl-ls/package.nix
-+++ b/pkgs/by-name/vh/vhdl-ls/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "vhdl-ls";
--  version = "0.88.0";
-+  version = "0.89.0";
- 
-   src = fetchFromGitHub {
-     owner = "VHDL-LS";
-     repo = "rust_hdl";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-ebDt3QGXEcyEreCeIw7oejDyXJtNZhxst8CSgsafjpg=";
-+    hash = "sha256-CoHt4hSqWi/U2g2EmO2YMrDXNI51aM3F3pnvq5SDd3g=";
-   };
- 
--  cargoHash = "sha256-zqwta8GUjAzU4GrP0eAHPGEIlRiCftAS6qG+wLoX7bQ=";
-+  cargoHash = "sha256-fjK0tdIiAUdKFZRVMucHb9AaN99M6gd8OivqMoqz9Ds=";
- 
-   postPatch = ''
-     substituteInPlace vhdl_lang/src/config.rs \
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: jackrosenberg is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: jackrosenberg is a maintainer of all touched packages on the release-26.11 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
