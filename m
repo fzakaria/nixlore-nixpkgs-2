@@ -1,56 +1,34 @@
 From: "sotormd" <sotormd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sway-unwrapped: fix build failure
-Date: Sun, 13 Dec 2026 07:42:50 +0000
-Message-ID: <601729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sway-unwrapped: fix build failure
+Date: Sun, 13 Dec 2026 07:51:09 +0000
+Message-ID: <601729.c7668485256@nixpkgs.nixlore.dev>
+In-Reply-To: <601729@nixpkgs.nixlore.dev>
+References: <601729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601729#issuecomment-7668485256
 X-GitHub-Login: sotormd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213074250.kkAIOYFKQhndYEn1vn4Oj6i9dsO0f93A2OdbX4YP-sE@z>
 
-closes #601724
+## :white_check_mark: `nixpkgs-review` result for [#601729](https://github.com/NixOS/nixpkgs/pull/601729)
 
-> libinput 1.32.0 adds the `LIBINPUT_CONFIG_SCROLL_CIRCULAR` scroll method. Sway 1.12 builds with `-Werror`, so the unhandled enum value in `ipc-json.c` fails the build. The last successful Hydra build of sway-unwrapped on nixpkgs:unstable was before the libinput bump.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
 
-> Upstream sway already handles it in https://github.com/swaywm/sway/commit/1652c54b73f67df17b7b4ab0b0f7048204aa8104 ("ipc-json, input: handle LIBINPUT_CONFIG_SCROLL_CIRCULAR"), which is not in a release yet. Backporting that commit with `fetchpatch` in `pkgs/by-name/sw/sway-unwrapped/package.nix` should fix it.
+Command: `nixpkgs-review pr 601729`
+Commit: [`634ef3af2c3c0ea527e2a849ff8c695f8c732ad1`](https://github.com/NixOS/nixpkgs/commit/634ef3af2c3c0ea527e2a849ff8c695f8c732ad1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/634ef3af2c3c0ea527e2a849ff8c695f8c732ad1..pull/601729/head))
+Merge: [`5f1141336f2cff355ca4ef856f4e94f15670c02e`](https://github.com/NixOS/nixpkgs/commit/5f1141336f2cff355ca4ef856f4e94f15670c02e)
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Logs: https://github.com/sotormd/nixpkgs-review-gha/actions/runs/49083332100/attempts/1
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601729
-base-commit: cef8cb35b6ddc20d9d251c045dc8743713cef182
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- sway
+- sway-unwrapped
+- wlprop
+- sway-contrib.grimshot
+- nwg-panel
