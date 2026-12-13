@@ -1,42 +1,33 @@
-From: "Yueh-Shun Li" <shamrocklee@posteo.net>
+From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] losslesscut: update.sh: define UPDATE_NIX_* for manual invocation
-Date: Sun, 13 Dec 2026 23:28:48 +0000
-Message-ID: <602117.patch.4acd0693193c@nixpkgs.nixlore.dev>
-In-Reply-To: <602117@nixpkgs.nixlore.dev>
-References: <602117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] traccar: 6.18.0 -> 6.18.1
+Date: Sun, 13 Dec 2026 23:28:49 +0000
+Message-ID: <601908.c7682592779@nixpkgs.nixlore.dev>
+In-Reply-To: <601908@nixpkgs.nixlore.dev>
+References: <601908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602117/commits/4acd0693193c09a7a40c4cd13a8da5f5d420e025
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601908#issuecomment-7682592779
+X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lo/losslesscut/update.sh | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+> ## ❌ `nixpkgs-review` result
+> 
+> Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a61d6cb`](https://github.com/Defelo/nixpkgs-review-gha/commit/a61d6cbe01eeb54effe6af7ac3a38d3cc577d205))
+> 
+> Command: `nixpkgs-review pr 601908` Commit: [`d31212be753e391693da96e235a07237d004f34d`](https://github.com/NixOS/nixpkgs/commit/d31212be753e391693da96e235a07237d004f34d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d31212be753e391693da96e235a07237d004f34d..pull/601908/head)) Merge: [`fa22361b47e8a96bd4f2b29cdc9a3a7a5f9852e5`](https://github.com/NixOS/nixpkgs/commit/fa22361b47e8a96bd4f2b29cdc9a3a7a5f9852e5)
+> 
+> Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/49161128871/attempts/1
+> ### `aarch64-darwin` (sandbox = true)
+> ❌ 1 package failed to build:
+> 
+>     * traccar
 
-diff --git a/pkgs/by-name/lo/losslesscut/update.sh b/pkgs/by-name/lo/losslesscut/update.sh
-index e942e17aff15..2ed3cb5e72c2 100755
---- a/pkgs/by-name/lo/losslesscut/update.sh
-+++ b/pkgs/by-name/lo/losslesscut/update.sh
-@@ -5,6 +5,19 @@ set -eou pipefail
- 
- ROOT="$(dirname "$(readlink -f "$0")")"
- 
-+# Define the UPDATE_NIX_* environment variables
-+# in case of manual invocation:
-+
-+if [[ -z "${UPDATE_NIX_ATTR_PATH-}" ]]; then
-+  UPDATE_NIX_ATTR_PATH=losslesscut
-+  export UPDATE_NIX_ATTR_PATH
-+fi
-+
-+if [[ -z "${UPDATE_NIX_OLD_VERSION-}" ]]; then
-+  UPDATE_NIX_OLD_VERSION=$(nix-instantiate --eval --raw -A "$UPDATE_NIX_ATTR_PATH.version")
-+  export UPDATE_NIX_OLD_VERSION
-+fi
-+
- latestVersion=$(curl ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} -sL https://api.github.com/repos/mifi/lossless-cut/releases/latest | jq -r '.name')
- 
- if [[ "$UPDATE_NIX_OLD_VERSION" == "$latestVersion" ]]; then
+Can you please retry with `sandbox = false`? Hydra disables the sandbox for Darwin by default:
+```
+nix-repl> :lf github:NixOS/infra
+
+nix-repl> darwinConfigurations.norwegian-blue.config.nix.settings.sandbox
+false
+```
