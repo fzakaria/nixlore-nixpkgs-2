@@ -1,22 +1,101 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gitMinimal: build without gettext
-Date: Sun, 13 Dec 2026 11:26:44 +0000
-Message-ID: <598661.c7671338854@nixpkgs.nixlore.dev>
-In-Reply-To: <598661@nixpkgs.nixlore.dev>
-References: <598661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyqtgraph: fix tests with Qt 6.12.1
+Date: Sun, 13 Dec 2026 11:31:05 +0000
+Message-ID: <601459.c7671397775@nixpkgs.nixlore.dev>
+In-Reply-To: <601459@nixpkgs.nixlore.dev>
+References: <601459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598661#issuecomment-7671338854
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601459#issuecomment-7671397775
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213112644.u4OEHz5P2qpgQoPh9g_bDkWpqGInI8M5_Zp0wy4eCU4@z>
 
-Build of `gitMinimal`, `git`, `gitSVN` and `gitFull`, plus `.passthru.tests` excluding `buildbot-integration` for all four packages, confirmed on `x86_64-linux` at each of the three commits in this PR.
+## :x: `nixpkgs-review` result
 
-Horrid build command, using cherry-picked commits per https://github.com/me-and/nixpkgs/tree/git-minimal-no-gettext-testing ([permalink](https://github.com/me-and/nixpkgs/tree/2e0833e4049e06e3ef1db1fdf2395ad289623b55)) to avoid rebuilding the world:
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
 
-```bash
-nom build --keep-going .?ref={c88c2237b,fc03e96f1751,66f2db4e,2e0833e404}#git{{Minimal,,SVN,Full}{,.passthru.tests.{cached-prefetch-avoids-fetch,collect-rev,deep-describe-tag,describe-tag,describe-tag-and-parent-rev,describe-tag-from-rev,dumb-http-signed-tag,fetchTags,leave-git,parent-rev,parent-rev-nogit,prefetch-git-no-add-path,rootDir,simple,simple-deep,simple-deep-nogit,simple-deep-tag,simple-deep-tag-nogit,simple-tag,sparseCheckout,sparseCheckoutNonConeMode,submodule-deep,submodule-leave-git,submodule-leave-git-deep,submodule-revision-count,submodule-simple,withGitConfig,withInstallCheck}},{SVN,Full}.passthru.tests.git-svn-version}
-```
+Command: `nixpkgs-review pr 601459`
+Commit: [`1d0db410e4fa42997c68df9aa1ecbd75cf538667`](https://github.com/NixOS/nixpkgs/commit/1d0db410e4fa42997c68df9aa1ecbd75cf538667) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1d0db410e4fa42997c68df9aa1ecbd75cf538667..pull/601459/head))
+Merge: [`d9c74691c907a692c5f66056f25fdf8dfc0f3f29`](https://github.com/NixOS/nixpkgs/commit/d9c74691c907a692c5f66056f25fdf8dfc0f3f29)
+
+Triggered by @lajp (31856315)
+Logs: https://github.com/lajp/nixpkgs-review-gha/actions/runs/49100347191/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 22 packages built:
+
+- cfclient
+- gnss-sdr
+- gnuradioPackages.bladeRF
+- gnuradioPackages.gr-difi
+- gnuradioPackages.lora_sdr
+- gnuradioPackages.osmosdr
+- gnuradioPackages.fosphor
+- gnuradio
+- gr-dect2
+- opcua-client-gui
+- inkcut
+- inkscape-extensions.inkcut
+- python313Packages.pyqtgraph
+- python313Packages.pglive
+- python314Packages.enamlx
+- python313Packages.enamlx
+- python314Packages.pyqtgraph
+- python314Packages.pglive
+- qradiolink
+- trunk-recorder
+- python313Packages.stytra
+- python314Packages.stytra
+
+---
+### `aarch64-linux`
+:white_check_mark: 22 packages built:
+
+- cfclient
+- gnss-sdr
+- gnuradioPackages.fosphor
+- gnuradioPackages.gr-difi
+- gnuradioPackages.lora_sdr
+- gnuradioPackages.osmosdr
+- gnuradioPackages.bladeRF
+- inkcut
+- inkscape-extensions.inkcut
+- gr-dect2
+- gnuradio
+- opcua-client-gui
+- python313Packages.pyqtgraph
+- python313Packages.pglive
+- python314Packages.enamlx
+- python314Packages.pglive
+- python314Packages.pyqtgraph
+- python313Packages.enamlx
+- qradiolink
+- trunk-recorder
+- python314Packages.stytra
+- python313Packages.stytra
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 2 packages failed to build:
+
+- gnuradioPackages.osmosdr
+- trunk-recorder
+:white_check_mark: 10 packages built:
+
+- gnuradio
+- gnuradioPackages.lora_sdr
+- inkcut
+- inkscape-extensions.inkcut
+- python313Packages.enamlx
+- python313Packages.pglive
+- python313Packages.pyqtgraph
+- python314Packages.enamlx
+- python314Packages.pglive
+- python314Packages.pyqtgraph
