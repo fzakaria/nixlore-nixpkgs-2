@@ -1,23 +1,30 @@
-From: "yangm97" <yangm97@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/zfs: less footguns
-Date: Sun, 13 Dec 2026 14:36:54 +0000
-Message-ID: <495581.c7674218300@nixpkgs.nixlore.dev>
-In-Reply-To: <495581@nixpkgs.nixlore.dev>
-References: <495581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnst: 0.3.0-alpha -> 0.3.1-alpha
+Date: Sun, 13 Dec 2026 14:37:14 +0000
+Message-ID: <601879.c7674223404@nixpkgs.nixlore.dev>
+In-Reply-To: <601879@nixpkgs.nixlore.dev>
+References: <601879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495581#issuecomment-7674218300
-X-GitHub-Login: yangm97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601879#issuecomment-7674223404
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@adamcstephens that's nice but still wouldn't address the more pressing issue of making machines unbootable by default should they experience a sudden power loss (i.e. a desktop), which doesn't align with the behavior observed in ZFS "native" platforms.
+@Skyb0rg007 wants to merge this PR.
 
-I've been "selling" nixOS to family and friends as the most robust Linux distribution for running ZFS on root for more than 5 years now, because it surpasses even Proxmox and Ubuntu when the rubber meets the road (I saw some nixOS contributors calling our init script "hodgepudgey" but in my personal experience that has been miles ahead the competition). 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Skyb0rg007 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: Skyb0rg007 is a maintainer of all touched packages on the master branch.
 
-One of the very "normal" things I would do while demoing was running some "dangerous" command such as a nixos-rebuild and yanking the power cord, then show that not only does the machine boot fine but the system is also in a consistent state and no data was lost or corrupted (try doing that with apt and ext :laughing: ).
-
-I understand that hibernation paired with ordering issues and force imports will cause corruption, but as other people pointed out, all you need for that is a check which prevents both from being enabled at the same time.
-
-Besides, from what I could tell, the BSD/Solaris/whatever import_root routine skips more sanity checks than the userspace `zpool import -f` would, I guess even Sun developers agreed that a booted system was a better deal than a stuck one. (Though to be fair, this special path does appear to avoid writes in a way that `import -f` without `-o readonly=on` wouldn't, but it is nowhere near as destructive as the big `-F`)
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
