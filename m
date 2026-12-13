@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] python3Packages.tinytag: 2.3.0 -> 2.3.2
-Date: Sun, 13 Dec 2026 12:41:58 +0000
-Message-ID: <601832@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.tinytag: 2.3.0 -> 2.3.2
+Date: Sun, 13 Dec 2026 12:41:59 +0000
+Message-ID: <601832.patch.fb944954cbd5@nixpkgs.nixlore.dev>
+In-Reply-To: <601832@nixpkgs.nixlore.dev>
+References: <601832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601832/commits/fb944954cbd55bb58d1473a9d273aee27d597447
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #600045.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 0284da039681fb2c2c4a3c07e96945bf6c52e997)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601832
-base-commit: 8af146725104c8d1c43ea71dd3f9d0b614299922
+ pkgs/development/python-modules/tinytag/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/tinytag/default.nix b/pkgs/development/python-modules/tinytag/default.nix
+index 72a6a9a0b9dd..1cc1adb8e437 100644
+--- a/pkgs/development/python-modules/tinytag/default.nix
++++ b/pkgs/development/python-modules/tinytag/default.nix
+@@ -9,14 +9,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "tinytag";
+-  version = "2.3.0";
++  version = "2.3.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "tinytag";
+     repo = "tinytag";
+     tag = finalAttrs.version;
+-    hash = "sha256-12f2CzeicOMvYnQ6eDlHrE7UPWXcDiTGEc0sRX7rsMM=";
++    hash = "sha256-uvP3g/3gb0Hfu6BYrZANKn6L/Y5F3Ikrt/GpcI2I22U=";
+   };
+ 
+   build-system = [
