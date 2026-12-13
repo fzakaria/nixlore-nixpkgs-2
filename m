@@ -1,126 +1,74 @@
 From: "Irgendeinwer" <irgendeinwer@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] syncyomi: fix updateScript and set subPackages
-Date: Sun, 13 Dec 2026 14:43:57 +0000
-Message-ID: <601881.patch.4568e52b64b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] syncyomi: 1.1.8 -> 1.9.1
+Date: Sun, 13 Dec 2026 14:43:58 +0000
+Message-ID: <601881.patch.a085ab9aeb8a@nixpkgs.nixlore.dev>
 In-Reply-To: <601881@nixpkgs.nixlore.dev>
 References: <601881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601881/commits/4568e52b64b197f904b3a550cd0967b9762e5a00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601881/commits/a085ab9aeb8a072a4fb6de6f1364d25fa1eafc85
 X-GitHub-Login: Irgendeinwer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/SyncYomi/SyncYomi/compare/v1.1.8...v1.9.1
+
+Changelog: https://github.com/SyncYomi/SyncYomi/releases/tag/v1.9.1
 ---
- pkgs/by-name/sy/syncyomi/package.nix | 88 ++++++++++++++++------------
- 1 file changed, 49 insertions(+), 39 deletions(-)
+ pkgs/by-name/sy/syncyomi/package.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/by-name/sy/syncyomi/package.nix b/pkgs/by-name/sy/syncyomi/package.nix
-index efa5fe51b9cc..90d3c9d92612 100644
+index 90d3c9d92612..745f57a5e586 100644
 --- a/pkgs/by-name/sy/syncyomi/package.nix
 +++ b/pkgs/by-name/sy/syncyomi/package.nix
-@@ -39,46 +39,11 @@ buildGoModule (finalAttrs: {
+@@ -6,7 +6,7 @@
+   libredirect,
+   buildGoModule,
+   nodejs,
+-  pnpm_10,
++  pnpm_11,
+   fetchPnpmDeps,
+   pnpmConfigHook,
+   esbuild,
+@@ -28,16 +28,16 @@ let
+ in
+ buildGoModule (finalAttrs: {
+   pname = "syncyomi";
+-  version = "1.1.8";
++  version = "1.9.1";
  
-   vendorHash = "sha256-7AySGQBQHaTp2M1uj5581ZqcpzgexI1KvanWMOc6rx0=";
+   src = fetchFromGitHub {
+     owner = "SyncYomi";
+     repo = "SyncYomi";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Dk6s5NXa9NY33/d4F9GDB5T1nKu8/OSEOY5cpIXz7ZA=";
++    hash = "sha256-O0C420esuCqA9cLIEOtD/5YMIi34eWTTVtyfB7HxRxE=";
+   };
  
--  web = stdenvNoCC.mkDerivation (webFinalAttrs: {
--    pname = "${finalAttrs.pname}-web";
--    inherit (finalAttrs) src version;
--    sourceRoot = "${webFinalAttrs.src.name}/web";
--
--    pnpmDeps = fetchPnpmDeps {
--      inherit (webFinalAttrs)
--        pname
--        version
--        src
--        sourceRoot
--        ;
--      pnpm = pnpm_10;
--      fetcherVersion = 4;
--      hash = "sha256-i4ji/NjK6/hpqrma+DJ2x5kKq/YEN3Cy8mKQLy1M+dU=";
--    };
--
--    nativeBuildInputs = [
--      nodejs
--      pnpmConfigHook
--      pnpm_10
--    ];
--
--    env.ESBUILD_BINARY_PATH = lib.getExe lockedEsbuild;
--
--    buildPhase = ''
--      runHook preBuild
--      pnpm build
--      runHook postBuild
--    '';
--
--    installPhase = ''
--      runHook preInstall
--      cp -r dist $out
--      runHook postInstall
--    '';
--  });
-+  subPackages = [ "." ];
+-  vendorHash = "sha256-7AySGQBQHaTp2M1uj5581ZqcpzgexI1KvanWMOc6rx0=";
++  vendorHash = "sha256-fk7/fx4C2WC2QQtOxtEs6o7E9z1ADshY9fB8rwG2DR8=";
  
-   preConfigure = ''
--    cp -r $web/* web/dist
-+    mkdir -p web/dist
-+    cp -r ${finalAttrs.passthru.web}/* web/dist
-   '';
+   subPackages = [ "." ];
  
-   nativeCheckInputs = lib.optionals stdenvNoCC.hostPlatform.isDarwin [ libredirect.hook ];
-@@ -97,7 +62,52 @@ buildGoModule (finalAttrs: {
-     mv $out/bin/SyncYomi $out/bin/syncyomi
-   '';
+@@ -75,15 +75,15 @@ buildGoModule (finalAttrs: {
+           src
+           sourceRoot
+           ;
+-        pnpm = pnpm_10;
+-        fetcherVersion = 4;
+-        hash = "sha256-i4ji/NjK6/hpqrma+DJ2x5kKq/YEN3Cy8mKQLy1M+dU=";
++        pnpm = pnpm_11;
++        fetcherVersion = 5;
++        hash = "sha256-872qV5y3kz9RQo3xKkYLnryNNZ3T2Mrw44YuXnI1GIw=";
+       };
  
--  passthru.updateScript = nix-update-script { };
-+  passthru = {
-+    web = stdenvNoCC.mkDerivation (webFinalAttrs: {
-+      pname = "${finalAttrs.pname}-web";
-+      inherit (finalAttrs) src version;
-+      sourceRoot = "${webFinalAttrs.src.name}/web";
-+
-+      pnpmDeps = fetchPnpmDeps {
-+        inherit (webFinalAttrs)
-+          pname
-+          version
-+          src
-+          sourceRoot
-+          ;
-+        pnpm = pnpm_10;
-+        fetcherVersion = 4;
-+        hash = "sha256-i4ji/NjK6/hpqrma+DJ2x5kKq/YEN3Cy8mKQLy1M+dU=";
-+      };
-+
-+      nativeBuildInputs = [
-+        nodejs
-+        pnpmConfigHook
-+        pnpm_10
-+      ];
-+
-+      env.ESBUILD_BINARY_PATH = lib.getExe lockedEsbuild;
-+
-+      buildPhase = ''
-+        runHook preBuild
-+        pnpm build
-+        runHook postBuild
-+      '';
-+
-+      installPhase = ''
-+        runHook preInstall
-+        cp -r dist $out
-+        runHook postInstall
-+      '';
-+    });
-+
-+    updateScript = nix-update-script {
-+      extraArgs = [
-+        "--subpackage"
-+        "web"
-+      ];
-+    };
-+  };
+       nativeBuildInputs = [
+         nodejs
+         pnpmConfigHook
+-        pnpm_10
++        pnpm_11
+       ];
  
-   meta = {
-     description = "Open-source project to synchronize Tachiyomi manga reading progress and library across multiple devices";
+       env.ESBUILD_BINARY_PATH = lib.getExe lockedEsbuild;
