@@ -1,62 +1,62 @@
-From: "Flaviu Tamas" <me@flaviutamas.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libmad: fix CMake configuration on armv7l
-Date: Sun, 13 Dec 2026 15:42:41 +0000
-Message-ID: <601900.patch.0f6cb8eddcac@nixpkgs.nixlore.dev>
-In-Reply-To: <601900@nixpkgs.nixlore.dev>
-References: <601900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfr: 0.15.0 -> 0.15.1
+Date: Sun, 13 Dec 2026 15:42:42 +0000
+Message-ID: <601485.c7675237693@nixpkgs.nixlore.dev>
+In-Reply-To: <601485@nixpkgs.nixlore.dev>
+References: <601485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601900/commits/0f6cb8eddcac62d67153096fee88aa4482806fc2
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601485#issuecomment-7675237693
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise, it fails with
+## :white_check_mark: `nixpkgs-review` result
 
-    -- Optimizing for accuracy over speed.
-    -- Using ARM fixed point math
-    CMake Error at CMakeLists.txt:86 (if):
-      if given arguments:
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
 
-        "ASO" "and" "FALSE"
+Command: `nixpkgs-review pr 601485`
+Commit: [`d5ba98d0d2e40d7cf3e4bba1ef995730eb7f54b5`](https://github.com/NixOS/nixpkgs/commit/d5ba98d0d2e40d7cf3e4bba1ef995730eb7f54b5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d5ba98d0d2e40d7cf3e4bba1ef995730eb7f54b5..pull/601485/head))
+Merge: [`7d38997ea27aeaa25bd49f2f1d22b5e6c54e379f`](https://github.com/NixOS/nixpkgs/commit/7d38997ea27aeaa25bd49f2f1d22b5e6c54e379f)
 
-      Unknown arguments specified
+Triggered by @herbetom (15121114)
+Logs: https://github.com/herbetom/nixpkgs-review-gha/actions/runs/49128096943/attempts/1
 
-    separate-debug-info: copying patched source files to /nix/store/yw2ls1gqwbz5w1a9mclvqik7lnbwrvpw-gstreamer-armv7l-unknown-linux-gnueabihf-1.28.9-debug/src/overlay...
-    -- Configuring incomplete, errors occurred!
+Download packages from cache:
 
-Test with `nix-build --no-out-link -A pkgsCross.armv7l-hf-multiplatform.libmad`
-
-(cherry picked from commit 436db77320cfd616bec1931392f978886d7e9ab9)
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.tomhe.de/tom-public' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    tom-public:Jbm18H3SRoO3Ymq+zQCcKDvPGT5UtL2VBEGKMyJq1xQ=
+  ' \
+  /nix/store/7n14zwpx9nr8s4salj3ddrlb5sgfcpj3-xfr-0.15.1
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.tomhe.de/tom-public' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    tom-public:Jbm18H3SRoO3Ymq+zQCcKDvPGT5UtL2VBEGKMyJq1xQ=
+  ' \
+  /nix/store/w96z4zdrnil38hpfmyzz2gw9lga69b9x-xfr-0.15.1
+```
 ---
- pkgs/by-name/li/libmad/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-diff --git a/pkgs/by-name/li/libmad/package.nix b/pkgs/by-name/li/libmad/package.nix
-index 98a437f470c0..0edf288f7540 100644
---- a/pkgs/by-name/li/libmad/package.nix
-+++ b/pkgs/by-name/li/libmad/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromCodeberg,
-+  fetchpatch,
-   cmake,
-   ninja,
-   testers,
-@@ -26,6 +27,14 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-zfjfP5xiijRTVaYauVTY6Pwsq4XhjYMpHZ/aH0e5Tds=";
-   };
- 
-+  patches = [
-+    # Fix CMake configuration on 32-bit ARM.
-+    (fetchpatch {
-+      url = "https://codeberg.org/tenacityteam/libmad/commit/9dd96b40c5caf76fd1c6ef9dcc80ba330eb57a79.patch";
-+      hash = "sha256-j6x9ivcw/kdr5Y8jXg38noLL95QgZoD/zBnYUfJSuC8=";
-+    })
-+  ];
-+
-   outputs = [
-     "out"
-     "dev"
+- xfr
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- xfr
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
