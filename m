@@ -1,42 +1,33 @@
 From: "faukah" <fau@faukah.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 72/83] kerbrute: drop doCheck and installCheckPhase
-Date: Sun, 13 Dec 2026 17:30:41 +0000
-Message-ID: <601939.patch.e42f4a056854@nixpkgs.nixlore.dev>
+Subject: [PATCH 73/83] kubexhunt: drop ignored doInstallCheck
+Date: Sun, 13 Dec 2026 17:30:42 +0000
+Message-ID: <601939.patch.e0d640f51577@nixpkgs.nixlore.dev>
 In-Reply-To: <601939@nixpkgs.nixlore.dev>
 References: <601939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601939/commits/e42f4a056854563873ae90a5b2289a5b4c2e5549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601939/commits/e0d640f515773fcd35588603fa7f88ea57525d48
 X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: faukah <fau@faukah.com>
-Change-Id: I64766694e4b346d5f4236c1c4203d99c6a6a6964
+Change-Id: I429b32e2b73e40ba63c3c9259ffcda436a6a6964
 ---
- pkgs/by-name/ke/kerbrute/package.nix | 7 -------
- 1 file changed, 7 deletions(-)
+ pkgs/by-name/ku/kubexhunt/package.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/by-name/ke/kerbrute/package.nix b/pkgs/by-name/ke/kerbrute/package.nix
-index 9eaecfbbf20e..c7ed46b7419b 100644
---- a/pkgs/by-name/ke/kerbrute/package.nix
-+++ b/pkgs/by-name/ke/kerbrute/package.nix
-@@ -14,17 +14,10 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-     hash = "sha256-ok/yttRSkCaEdV4aM2670qERjgDBll6Oi3L5TV5YEEA=";
-   };
+diff --git a/pkgs/by-name/ku/kubexhunt/package.nix b/pkgs/by-name/ku/kubexhunt/package.nix
+index 32169ded49ad..3b1f91488ece 100644
+--- a/pkgs/by-name/ku/kubexhunt/package.nix
++++ b/pkgs/by-name/ku/kubexhunt/package.nix
+@@ -38,8 +38,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
  
--  # This package does not have any tests
--  doCheck = false;
--
-   propagatedBuildInputs = with python3.pkgs; [
-     impacket
-   ];
+   pythonImportsCheck = [ "kubexhunt" ];
  
--  installCheckPhase = ''
--    $out/bin/kerbrute --version
--  '';
+-  doInstallCheck = true;
 -
+   passthru.updateScript = nix-update-script { };
+ 
    meta = {
-     homepage = "https://github.com/TarlogicSecurity/kerbrute";
-     description = "Kerberos bruteforce utility";
