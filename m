@@ -1,93 +1,87 @@
-From: "David Wronek" <david.wronek@mainlining.org>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] uboot-pixel3a: init at 2026.10
-Date: Sun, 13 Dec 2026 13:18:47 +0000
-Message-ID: <601850.patch.29217d1301d6@nixpkgs.nixlore.dev>
-In-Reply-To: <601850@nixpkgs.nixlore.dev>
-References: <601850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] contour, lemonbar, lemonbar-xft: enable strictDeps and structuredAttrs
+Date: Sun, 13 Dec 2026 13:22:56 +0000
+Message-ID: <601574.c7673078111@nixpkgs.nixlore.dev>
+In-Reply-To: <601574@nixpkgs.nixlore.dev>
+References: <601574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601850/commits/29217d1301d6d3a840173d3f02098afe56eb9a62
-X-GitHub-Login: ungeskriptet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601574#issuecomment-7673078111
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build U-Boot for the Pixel 3a (codename "sargo"). This U-Boot build
-let's us boot regular systemd-boot which allows us to use NixOS on this
-phone.
+## :white_check_mark: `nixpkgs-review` result
 
-Signed-off-by: David Wronek <david.wronek@mainlining.org>
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a61d6cb`](https://github.com/Defelo/nixpkgs-review-gha/commit/a61d6cbe01eeb54effe6af7ac3a38d3cc577d205))
+
+Command: `nixpkgs-review pr 601574`
+Commit: [`31a00be5e25510e2b8e094ebba5fec770d697176`](https://github.com/NixOS/nixpkgs/commit/31a00be5e25510e2b8e094ebba5fec770d697176) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/31a00be5e25510e2b8e094ebba5fec770d697176..pull/601574/head))
+Merge: [`c432e7323602868bce83640c6722db43e8893e06`](https://github.com/NixOS/nixpkgs/commit/c432e7323602868bce83640c6722db43e8893e06)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/49041434403/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/1f99fkis1znd7nb14fdw8liskvia4rfc-lemonbar-xft-2.0-unstable-2020-09-09 \
+  /nix/store/5qk83wh00nxwnyaksidfl3b1wv2czspa-contour-0.8.0.9335 \
+  /nix/store/alhrm2v95lnjs9l2m4hnbh2g2y47ja2l-lemonbar-1.5 \
+  /nix/store/ary689sc6dkm2pisav90c0avxdbf26ak-contour-0.8.0.9335-terminfo
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/qzv37kl8zqv8l8my70h4sgvi1m4lhzga-lemonbar-1.5 \
+  /nix/store/kz80jr4y5r6ilndjspq1x8ymyv3v31p9-lemonbar-xft-2.0-unstable-2020-09-09 \
+  /nix/store/09f0h97icxbjylszkl6pimp7j1j4fffk-contour-0.8.0.9335 \
+  /nix/store/79fw48cn878y2vb654251wx4xnyx132x-contour-0.8.0.9335-terminfo
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/xkwb5793vbz2jdrsr3v6pi5zshjbkamb-contour-0.8.0.9335 \
+  /nix/store/xnwcw16si8crmx4zabjcjj785fznli95-contour-0.8.0.9335-terminfo
+```
 ---
- pkgs/by-name/ub/uboot-pixel3a/package.nix | 63 +++++++++++++++++++++++
- 1 file changed, 63 insertions(+)
- create mode 100644 pkgs/by-name/ub/uboot-pixel3a/package.nix
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/ub/uboot-pixel3a/package.nix b/pkgs/by-name/ub/uboot-pixel3a/package.nix
-new file mode 100644
-index 000000000000..584bb980178a
---- /dev/null
-+++ b/pkgs/by-name/ub/uboot-pixel3a/package.nix
-@@ -0,0 +1,63 @@
-+{
-+  lib,
-+  buildUBoot,
-+  mkbootimg-osm0sis,
-+}:
-+let
-+  dtb = "qcom/sdm670-google-sargo";
-+in
-+buildUBoot {
-+  # scan userdata partition for subpartitions
-+  prePatch = ''
-+    substituteInPlace board/qualcomm/qcom-phone.env --replace-fail \
-+      'preboot=scsi scan' \
-+      'preboot=${
-+        lib.concatStringsSep "; " [
-+          "mmc rescan"
-+          "part start mmc 0 userdata userdata_start"
-+          "part size mmc 0 userdata userdata_size"
-+          "blkmap create root"
-+          "blkmap map root 0 0x\${userdata_size} linear mmc 0 0x\${userdata_start}"
-+        ]
-+      }'
-+  '';
-+
-+  defconfig = lib.concatStringsSep " " [
-+    "qcom_defconfig"
-+    "qcom-phone.config"
-+    "google-pixel.config"
-+  ];
-+
-+  # blkmap let's us boot from subpartitions
-+  extraConfig = ''
-+    CONFIG_DEFAULT_DEVICE_TREE=qcom/sdm670-google-sargo
-+    CONFIG_BLKMAP=y
-+    CONFIG_CMD_BLKMAP=y
-+  '';
-+
-+  preInstall = ''
-+    gzip -c u-boot-nodtb.bin > u-boot-nodtb.bin.gz
-+    cat u-boot-nodtb.bin.gz dts/upstream/src/arm64/${dtb}.dtb > uboot-dtb
-+    ${lib.getExe mkbootimg-osm0sis} --base 0x0 --kernel_offset 0x8000 \
-+      --pagesize 2048 --kernel uboot-dtb -o u-boot.img
-+  '';
-+
-+  filesToInstall = [
-+    "u-boot.img"
-+  ];
-+
-+  strictDeps = true;
-+
-+  extraMeta = {
-+    platforms = [ "aarch64-linux" ];
-+    longDescription = ''
-+      Second-stage boot loader for the Google Pixel 3a (sargo).
-+
-+      Flashing instructions:
-+      1. Reboot into the bootloader mode (Power + Volume Down)
-+      2. Flash U-Boot: `fastboot flash boot u-boot.img`
-+      3. Erase the dtbo partition: `fastboot erase dtbo`
-+      4. Reboot: `fastboot reboot`
-+    '';
-+  };
-+}
+  :white_check_mark: 3 packages built:
+
+- lemonbar
+- lemonbar-xft
+- contour
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- lemonbar
+- lemonbar-xft
+- contour
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- contour
