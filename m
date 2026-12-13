@@ -1,24 +1,74 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] bitwarden-desktop: 2026.11.0 -> 2026.11.1
-Date: Sun, 13 Dec 2026 09:55:44 +0000
-Message-ID: <601764@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bitwarden-desktop: 2026.11.0 -> 2026.11.1
+Date: Sun, 13 Dec 2026 09:55:45 +0000
+Message-ID: <601764.patch.4762ab1c756e@nixpkgs.nixlore.dev>
+In-Reply-To: <601764@nixpkgs.nixlore.dev>
+References: <601764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601764/commits/4762ab1c756e4ac3b9dda5385b4ed0ac3f83e05f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #600948.
+Diff: https://github.com/bitwarden/clients/compare/desktop-v2026.11.0...desktop-v2026.11.1
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://github.com/bitwarden/clients/releases/tag/desktop-v2026.11.1
+(cherry picked from commit da62c4f682e09e9df6ece7dfad3b6b0bd0c5838d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601764
-base-commit: 8af146725104c8d1c43ea71dd3f9d0b614299922
+ pkgs/by-name/bi/bitwarden-desktop/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/bi/bitwarden-desktop/package.nix b/pkgs/by-name/bi/bitwarden-desktop/package.nix
+index e054208f1b99..8a2ab190f73b 100644
+--- a/pkgs/by-name/bi/bitwarden-desktop/package.nix
++++ b/pkgs/by-name/bi/bitwarden-desktop/package.nix
+@@ -5,7 +5,7 @@
+   copyDesktopItems,
+   dart-sass,
+   darwin,
+-  electron_43,
++  electron_45,
+   fetchFromGitHub,
+   gnome-keyring,
+   jq,
+@@ -23,17 +23,17 @@
+ 
+ let
+   icon = "bitwarden";
+-  electron = electron_43;
++  electron = electron_45;
+ in
+ buildNpmPackage (finalAttrs: {
+   pname = "bitwarden-desktop";
+-  version = "2026.11.0";
++  version = "2026.11.1";
+ 
+   src = fetchFromGitHub {
+     owner = "bitwarden";
+     repo = "clients";
+     tag = "desktop-v${finalAttrs.version}";
+-    hash = "sha256-l/YdVJveeQC0dNCCzeM5ns19QKyOcSohUgA2RNP/VMU=";
++    hash = "sha256-V3CtHi1wBHl8fpe4rgfDRT+6zFBYWn8JdWni981a4oM=";
+   };
+ 
+   patches = [
+@@ -74,7 +74,7 @@ buildNpmPackage (finalAttrs: {
+ 
+   npmWorkspace = "apps/desktop";
+   npmDepsFetcherVersion = 2;
+-  npmDepsHash = "sha256-I+8QA5r2cDhmGg8YxNmVurhyVU8vCwU4qXTDg4VelRQ=";
++  npmDepsHash = "sha256-qvSiUTn+EJPmRB7ljT6NmGGzYvpbpiaufRHWUUpddOc=";
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs)
+@@ -84,7 +84,7 @@ buildNpmPackage (finalAttrs: {
+       cargoRoot
+       patches
+       ;
+-    hash = "sha256-fUMCzkAUCiCdH0FdiyEQZIvcHJUGPv1YASwLOHEwN4E=";
++    hash = "sha256-tTURS+Aol7+oCOy1KlhodjvDeKUjgl55Ju7E+XJsioE=";
+   };
+   cargoRoot = "apps/desktop/desktop_native";
+ 
