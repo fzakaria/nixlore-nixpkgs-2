@@ -1,21 +1,25 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "sadorowo" <sadorowo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opengothic: 1.0.3756 -> 1.0.4259
-Date: Sun, 13 Dec 2026 14:02:06 +0000
-Message-ID: <601833.c7673674368@nixpkgs.nixlore.dev>
-In-Reply-To: <601833@nixpkgs.nixlore.dev>
-References: <601833@nixpkgs.nixlore.dev>
+Subject: Re: nixos/minecraft-server: systemd hardening may be too restrictive
+Date: Sun, 13 Dec 2026 14:02:29 +0000
+Message-ID: <601486.c7673680907@nixpkgs.nixlore.dev>
+In-Reply-To: <601486@nixpkgs.nixlore.dev>
+References: <601486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601833#issuecomment-7673674368
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/601486#issuecomment-7673680907
+X-GitHub-Login: sadorowo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Our package does not ship the new binary yet, and it is probably for the best: the file picker is only available on windows and darwin. Linux have this warning on the logs:
+> Haven't used the module in a while, but this might've been introduced by [#549463](https://github.com/NixOS/nixpkgs/pull/549463) ? Especially the blanked ban on `"~@chown"`.
+>
+> Digging a bit with `strace` reveals a bunch of fchown calls roughly around world load, matching your logs which crash a few seconds after the server initializes.
+>
+> ```
+> fchown(128</home/daroche/test/config/.7089685615130-1208994228paper-global.yml.tmp>, 1000, 100) = 0
+> ```
+>
+> Too bad there aren't any module maintainers... I guess the right thing to to would be to remove the ban on chown calls ? And maybe also make syscalls fail like you did rather than killing the service.
 
-> 2026-12-13T12:54:20.1007764Z opengothic> /build/source/spacer/ui/dialogs/openfiledialog.cpp:134:3: warning: #warning "file dialog not implemented on this OS" [-Wcpp]
-> 2026-12-13T12:54:20.1011491Z opengothic>   134 | # warning "file dialog not implemented on this OS"
-> 2026-12-13T12:54:20.1014818Z opengothic>       |   ^~~~~~~
-
-It's a preview, and its import dialog doesn't work on Linux. We could have it available right now on darwin if you prefer, but I would just skip it for now and ship it when it is available on all platforms.
+Yeah, it may be related since this was merged 2 weeks ago and I haven't updated my server since then. I'd prefer to make syscalls fail instead of killing the entire service.
