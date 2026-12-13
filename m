@@ -1,38 +1,15 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] jemalloc: add perl for the jeprof shebang
-Date: Sun, 13 Dec 2026 20:23:22 +0000
-Message-ID: <602000.patch.6e080e53d93d@nixpkgs.nixlore.dev>
-In-Reply-To: <602000@nixpkgs.nixlore.dev>
-References: <602000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.11] noriskclient-launcher-unwrapped: 0.6.31 -> 0.6.32, disable self-update
+Date: Sun, 13 Dec 2026 20:23:32 +0000
+Message-ID: <601942.merged.1797193412@nixpkgs.nixlore.dev>
+In-Reply-To: <601942@nixpkgs.nixlore.dev>
+References: <601942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602000/commits/6e080e53d93d9b09645fcde2d35e4bd429e05c4f
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601942
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/je/jemalloc/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/by-name/je/jemalloc/package.nix b/pkgs/by-name/je/jemalloc/package.nix
-index 353a43bbacfc..f609e3605d2d 100644
---- a/pkgs/by-name/je/jemalloc/package.nix
-+++ b/pkgs/by-name/je/jemalloc/package.nix
-@@ -5,6 +5,7 @@
-   fetchpatch,
-   autoreconfHook,
-   bashNonInteractive,
-+  perl,
-   # By default, jemalloc puts a je_ prefix onto all its symbols on OSX, which
-   # then stops downstream builds (mariadb in particular) from detecting it. This
-   # option should remove the prefix and give us a working jemalloc.
-@@ -69,6 +70,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   buildInputs = [
-     bashNonInteractive
-+    perl # Shebang of bin/jeprof
-   ];
- 
-   strictDeps = true;
+Merged into release-26.11 as b1349bef4340a8a98536eae6cbfe0c0c09ac3210.
