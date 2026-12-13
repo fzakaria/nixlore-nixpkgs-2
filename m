@@ -1,50 +1,36 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cspell, etherpad-lite: patch workspace shebangs on darwin
-Date: Sun, 13 Dec 2026 20:42:11 +0000
-Message-ID: <602017@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cspell: patch workspace shebangs on darwin
+Date: Sun, 13 Dec 2026 20:42:12 +0000
+Message-ID: <602017.patch.399c94a7135a@nixpkgs.nixlore.dev>
+In-Reply-To: <602017@nixpkgs.nixlore.dev>
+References: <602017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602017/commits/399c94a7135a1ca0184f5cafbe5bbc6982fc167a
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602017
-base-commit: d52a4ada7fbb07e294afcce9b8f252e6f1b41768
+ pkgs/by-name/cs/cspell/package.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/cs/cspell/package.nix b/pkgs/by-name/cs/cspell/package.nix
+index 175643ee5ae6..f3d33e3cae2a 100644
+--- a/pkgs/by-name/cs/cspell/package.nix
++++ b/pkgs/by-name/cs/cspell/package.nix
+@@ -50,7 +50,12 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   buildPhase = ''
+     runHook preBuild
+-
++    ${lib.optionalString stdenv.hostPlatform.isDarwin ''
++      # pnpm 12 shims of workspace packages run under /bin/sh, which is bash 3.2 on
++      # Darwin and looks helpers such as sed up in a system path the sandbox hides
++      find . -type d -path "*/node_modules/.bin" -not -path "./node_modules/*" -print0 |
++        while IFS= read -r -d "" dir; do patchShebangs "$dir"; done
++    ''}
+     # Build the internal tsdown config first, upstream does it in a postinstall script
+     pnpm --filter "@internal/tsdown" build
+     pnpm --filter "cspell..." build
