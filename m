@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] python3Packages.docutils: 0.23 -> 0.23.1 (#599508)
-Date: Sat, 12 Dec 2026 15:20:52 +0000
-Message-ID: <601400.patch.d80fc42daec2@nixpkgs.nixlore.dev>
-In-Reply-To: <601400@nixpkgs.nixlore.dev>
-References: <601400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/networking: add tor transparent proxy option
+Date: Sun, 13 Dec 2026 08:16:37 +0000
+Message-ID: <515904.r6318768029@nixpkgs.nixlore.dev>
+In-Reply-To: <515904@nixpkgs.nixlore.dev>
+References: <515904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/d80fc42daec2ccbb630f4e61d12f4b6c63151ea8
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515904#pullrequestreview-6318768029
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit d80fc42daec2ccbb630f4e61d12f4b6c63151ea8 is a merge and has no patch of its own.]
+Approved.
+
+from my testing appears to work as intended
+
+Reviewed-by: KiaraGrouwstra <KiaraGrouwstra@users.noreply.github.com>
