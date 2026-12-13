@@ -1,53 +1,48 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] abbaye-des-morts, fltrator: enable strictDeps and structuredAttrs
-Date: Sun, 13 Dec 2026 10:33:14 +0000
-Message-ID: <601785@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] abbaye-des-morts: enable strictDeps and structuredAttrs
+Date: Sun, 13 Dec 2026 10:33:15 +0000
+Message-ID: <601785.patch.925ec2e4ff11@nixpkgs.nixlore.dev>
+In-Reply-To: <601785@nixpkgs.nixlore.dev>
+References: <601785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601785/commits/925ec2e4ff11683861d42396843c0c1628617cd6
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Substitutes the store path of sdl2-config in the Makefile of abbaye-des-morts and passes the fltk-config directory to fltrator as a configure flag, because strictDeps puts only nativeBuildInputs on PATH during the build.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
-
-Packages: abbaye-des-morts, fltrator.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601785
-base-commit: d67c86a84b59454a22ec95a729488ea002fddaa0
+ pkgs/by-name/ab/abbaye-des-morts/package.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ab/abbaye-des-morts/package.nix b/pkgs/by-name/ab/abbaye-des-morts/package.nix
+index 6cff999a347b..fa842130fd5e 100644
+--- a/pkgs/by-name/ab/abbaye-des-morts/package.nix
++++ b/pkgs/by-name/ab/abbaye-des-morts/package.nix
+@@ -18,6 +18,9 @@ stdenv.mkDerivation (finalAttrs: {
+     sha256 = "sha256-muJt1cml0nYdgl0v8cudpUXcdSntc49e6zICTCwzkks=";
+   };
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   buildInputs = [
+     SDL2
+     SDL2_image
+@@ -30,9 +33,14 @@ stdenv.mkDerivation (finalAttrs: {
+   ]
+   ++ lib.optional stdenv.hostPlatform.isDarwin "PLATFORM=mac";
+ 
++  postPatch = ''
++    # Host sdl2-config, which is not on PATH with strictDeps
++    substituteInPlace Makefile \
++      --replace-fail "sdl2-config" "${lib.getExe' (lib.getDev SDL2) "sdl2-config"}"
++  ''
+   # Even with PLATFORM=mac, the Makefile specifies some GCC-specific CFLAGS that
+   # are not supported by modern Clang on macOS
+-  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
++  + lib.optionalString stdenv.hostPlatform.isDarwin ''
+     substituteInPlace Makefile \
+       --replace-fail "-funswitch-loops" "" \
+       --replace-fail "-fgcse-after-reload" ""
