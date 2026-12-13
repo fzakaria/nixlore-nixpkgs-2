@@ -1,53 +1,32 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] cbmc, foremost, mucommander: enable strictDeps and structuredAttrs
-Date: Sun, 13 Dec 2026 10:21:05 +0000
-Message-ID: <601779@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] cbmc: enable strictDeps and structuredAttrs
+Date: Sun, 13 Dec 2026 10:21:06 +0000
+Message-ID: <601779.patch.8ec05e0c73dc@nixpkgs.nixlore.dev>
+In-Reply-To: <601779@nixpkgs.nixlore.dev>
+References: <601779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601779/commits/8ec05e0c73dc0f6f2542ffbda43810146015ae83
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds bashNonInteractive to buildInputs of mucommander for the shebang of mucommander.sh, because patchShebangs uses only host inputs for installed scripts.  cbmc and foremost only gain the two attributes.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
-
-Packages: cbmc, foremost, mucommander.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601779
-base-commit: d67c86a84b59454a22ec95a729488ea002fddaa0
+ pkgs/by-name/cb/cbmc/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/by-name/cb/cbmc/package.nix b/pkgs/by-name/cb/cbmc/package.nix
+index 84239af90350..4293dadde9d4 100644
+--- a/pkgs/by-name/cb/cbmc/package.nix
++++ b/pkgs/by-name/cb/cbmc/package.nix
+@@ -38,6 +38,9 @@ stdenv.mkDerivation (finalAttrs: {
+       version = "3.0.0";
+     }).src;
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   nativeBuildInputs = [
+     bison
+     cmake
