@@ -1,15 +1,15 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pcsclite: Remove the confdir configure option (fix #121088)
-Date: Sun, 29 Nov 2026 12:41:30 +0000
-Message-ID: <121247.closed.1795956090@nixpkgs.nixlore.dev>
-In-Reply-To: <121247@nixpkgs.nixlore.dev>
-References: <121247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasabibackend: 2.3.1 -> 99.99.01
+Date: Sun, 13 Dec 2026 21:54:05 +0000
+Message-ID: <449015.c7681107029@nixpkgs.nixlore.dev>
+In-Reply-To: <449015@nixpkgs.nixlore.dev>
+References: <449015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121247
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449015#issuecomment-7681107029
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+'wasabibackend' has been removed as it vendored ancient openssl and was unmaintained in nixpkgs
