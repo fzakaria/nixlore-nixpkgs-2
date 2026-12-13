@@ -1,53 +1,41 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ltris, ogre-next, snis-assets: enable strictDeps and structuredAttrs
-Date: Sun, 13 Dec 2026 10:15:01 +0000
-Message-ID: <601775@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ltris: enable strictDeps and structuredAttrs
+Date: Sun, 13 Dec 2026 10:15:02 +0000
+Message-ID: <601775.patch.3e05a6dbf044@nixpkgs.nixlore.dev>
+In-Reply-To: <601775@nixpkgs.nixlore.dev>
+References: <601775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601775/commits/3e05a6dbf044ee382ba0f9245f020daa87665fbe
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Passes the store path of sdl2-config to ltris as a configure flag, because strictDeps puts only nativeBuildInputs on PATH during the build; ogre-next and snis-assets only gain the two attributes.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
-
-Packages: ltris, ogre-next, snis-assets.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601775
-base-commit: d67c86a84b59454a22ec95a729488ea002fddaa0
+ pkgs/by-name/lt/ltris/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/by-name/lt/ltris/package.nix b/pkgs/by-name/lt/ltris/package.nix
+index 58abf38148b4..fa89ea75a733 100644
+--- a/pkgs/by-name/lt/ltris/package.nix
++++ b/pkgs/by-name/lt/ltris/package.nix
+@@ -18,6 +18,9 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-SCFQSV+dh7sTnVrxq+xwMDg8N/2z51pF6brWfq15jto=";
+   };
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   buildInputs = [
+     sdl2-compat
+     SDL2_mixer
+@@ -25,6 +28,8 @@ stdenv.mkDerivation (finalAttrs: {
+     SDL2_ttf
+   ];
+ 
++  configureFlags = [ "SDL2_CONFIG=${lib.getExe' (lib.getDev sdl2-compat) "sdl2-config"}" ];
++
+   hardeningDisable = [ "format" ];
+ 
+   passthru.updateScript = directoryListingUpdater {
