@@ -1,17 +1,20 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "David-Moody" <David-Moody@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] json-fortran: 9.3.1 -> 10.0.0
-Date: Sun, 13 Dec 2026 23:10:32 +0000
-Message-ID: <602098.r6322817228@nixpkgs.nixlore.dev>
-In-Reply-To: <602098@nixpkgs.nixlore.dev>
-References: <602098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextflow: 26.10.7 -> 26.10.8
+Date: Sun, 13 Dec 2026 23:11:34 +0000
+Message-ID: <601976.c7682333164@nixpkgs.nixlore.dev>
+In-Reply-To: <601976@nixpkgs.nixlore.dev>
+References: <601976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602098#pullrequestreview-6322817228
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601976#issuecomment-7682333164
+X-GitHub-Login: David-Moody
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: sheepforce <sheepforce@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 601976`
+Commit: `642056daee89e4cb5c0908a33a78bcce2afeac93`
