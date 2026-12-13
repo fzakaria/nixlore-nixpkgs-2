@@ -11,5 +11,6 @@ X-GitHub-Login: Oleksandr-Zhabenko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261213185037.u3pfKX285kpe4KL_7pR7CgifgoThXtgOMFNdllpq5M4@z>
 
-I had similar issue several days ago with 7.3 series Linux kernel on x86_64 PC.
+I had similar issue several days ago with 7.3 series Linux kernel on x86_64 PC. Temporarily the sword package functionality in the terminal can be used instead.
