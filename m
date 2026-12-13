@@ -1,33 +1,34 @@
 From: "faukah" <fau@faukah.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 75/83] xsser: drop ignored doInstallCheck
-Date: Sun, 13 Dec 2026 17:30:44 +0000
-Message-ID: <601939.patch.99a462a71efb@nixpkgs.nixlore.dev>
+Subject: [PATCH 76/83] python3Packages.urlobject: drop ignored doInstallCheck
+Date: Sun, 13 Dec 2026 17:30:45 +0000
+Message-ID: <601939.patch.4448cdbfd99b@nixpkgs.nixlore.dev>
 In-Reply-To: <601939@nixpkgs.nixlore.dev>
 References: <601939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601939/commits/99a462a71efb6a92136de11a2f61814830526aa3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601939/commits/4448cdbfd99bbcab220787ab9c827fe94139a7dd
 X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: faukah <fau@faukah.com>
-Change-Id: I5deb03d4c9133934cec38ff3234bc8d36a6a6964
+Change-Id: Ifc63f587cba72f5dcd4ae70fa65154316a6a6964
 ---
- pkgs/by-name/xs/xsser/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/development/python-modules/urlobject/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
-diff --git a/pkgs/by-name/xs/xsser/package.nix b/pkgs/by-name/xs/xsser/package.nix
-index f78e7c05e5e0..a3edc867e725 100644
---- a/pkgs/by-name/xs/xsser/package.nix
-+++ b/pkgs/by-name/xs/xsser/package.nix
-@@ -62,8 +62,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
+diff --git a/pkgs/development/python-modules/urlobject/default.nix b/pkgs/development/python-modules/urlobject/default.nix
+index 692bfb030be3..2fb7d74a8e71 100644
+--- a/pkgs/development/python-modules/urlobject/default.nix
++++ b/pkgs/development/python-modules/urlobject/default.nix
+@@ -23,9 +23,6 @@ buildPythonPackage rec {
+     setuptoolsBuildHook
+   ];
  
-   nativeInstallCheckInputs = [ versionCheckHook ];
- 
--  doInstallCheck = true;
+-  # Tests use `nose`
+-  doInstallCheck = false;
 -
-   preFixup = ''
-     makeWrapperArgs+=(--prefix PATH : ${
-       lib.makeBinPath [
+   pythonImportsCheck = [ "urlobject" ];
+ 
+   meta = {
