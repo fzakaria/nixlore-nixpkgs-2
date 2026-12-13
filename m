@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "juliadin" <juliadin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] python3Packages.pipdeptree: 4.2.18 -> 4.2.20
-Date: Sun, 13 Dec 2026 01:31:27 +0000
-Message-ID: <601617.merged.1797125487@nixpkgs.nixlore.dev>
-In-Reply-To: <601617@nixpkgs.nixlore.dev>
-References: <601617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] coturn, dune3d, qdmr, tacacsplus: enable strictDeps and structuredAttrs
+Date: Sun, 13 Dec 2026 01:31:36 +0000
+Message-ID: <601289.c7663675013@nixpkgs.nixlore.dev>
+In-Reply-To: <601289@nixpkgs.nixlore.dev>
+References: <601289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601617
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601289#issuecomment-7663675013
+X-GitHub-Login: juliadin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 2ee9c850d258050c8134ecc6dcdfbe8f872601cc.
+From a qdmr perspective: I tested the resulting built as I usually do and it worked as expected. looks good to me. Thanks!
