@@ -1,42 +1,101 @@
-From: "adasjusk" <adasjusk@users.noreply.github.com>
+From: "Adas" <adasjusk@oranges.lt>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] OrangLauncher: init at 10.1.0
-Date: Sun, 13 Dec 2026 18:47:32 +0000
-Message-ID: <601966@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] oranglauncher: init at 10.1.0
+Date: Sun, 13 Dec 2026 18:47:34 +0000
+Message-ID: <601966.patch.d41e156e4f6b@nixpkgs.nixlore.dev>
+In-Reply-To: <601966@nixpkgs.nixlore.dev>
+References: <601966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601966/commits/d41e156e4f6b9c635c398d6ba4b51899aff8cec8
 X-GitHub-Login: adasjusk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213184732.-B3TylCPX3M5cULvQgVC-MbCK_oS-IJY7FCAx6vEN-k@z>
-
-- The built-in updater is disabled in postPatch.
-- Includes the commit maintainers: add adasjusk
-
-OrangLauncher is Minecraft Java launcher with profile and modpack management, Fabric/Quilt/Forge/NeoForge/Optifine/Horizon support and Microsoft login. Minecraft Launcher legacy modernized.
-
-Upstream: https://github.com/Orang-Studio/OrangLaunch. I'm the upstream author and will maintain it here.
-
-# Things done there:
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601966
-base-commit: 39b5f66b5e5b20ccd09f8bb68dfb44126068fe94
+ pkgs/by-name/or/oranglauncher/package.nix | 76 +++++++++++++++++++++++
+ 1 file changed, 76 insertions(+)
+ create mode 100644 pkgs/by-name/or/oranglauncher/package.nix
+
+diff --git a/pkgs/by-name/or/oranglauncher/package.nix b/pkgs/by-name/or/oranglauncher/package.nix
+new file mode 100644
+index 000000000000..ad35b6c8fbf2
+--- /dev/null
++++ b/pkgs/by-name/or/oranglauncher/package.nix
+@@ -0,0 +1,76 @@
++{
++  lib,
++  stdenv,
++  python3Packages,
++  fetchFromGitHub,
++  qt6,
++  makeWrapper,
++}:
++
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "oranglauncher";
++  version = "10.1.0";
++  pyproject = false;
++  src = fetchFromGitHub {
++    owner = "Orang-Studio";
++    repo = "OrangLaunch";
++    tag = finalAttrs.version;
++    hash = "sha256-FFrSEsYsa0+CrUCM2zSav8rdTf7f1sfhl0Plu///TY0=";
++  };
++
++  postPatch = ''
++    substituteInPlace launcher.py \
++      --replace-fail "def check_for_updates():" "def check_for_updates():
++        return False, CURRENT_VERSION, None, None"
++  '';
++
++  nativeBuildInputs = [
++    makeWrapper
++    qt6.wrapQtAppsHook
++  ];
++
++  buildInputs = [
++    qt6.qtbase
++    qt6.qtwebengine
++    qt6.qtmultimedia
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [ qt6.qtwayland ];
++
++  dependencies = with python3Packages; [
++    pyside6
++    requests
++    pysocks
++    cryptography
++  ];
++
++  dontBuild = true;
++  dontWrapQtApps = true;
++  dontWrapPythonPrograms = true;
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm644 launcher.py $out/share/oranglauncher/launcher.py
++    cp -r oranglauncher $out/share/oranglauncher/
++    install -Dm644 packaging/assets/oranglauncher.desktop -t $out/share/applications
++    install -Dm644 packaging/assets/oranglauncher-mime.xml $out/share/mime/packages/oranglauncher.xml
++    install -Dm644 oranglauncher/images/orange.png $out/share/icons/hicolor/256x256/apps/oranglauncher.png
++    runHook postInstall
++  '';
++
++  postFixup = ''
++    makeWrapper ${python3Packages.python.interpreter} $out/bin/oranglauncher \
++      --add-flags $out/share/oranglauncher/launcher.py \
++      --prefix PYTHONPATH : "$PYTHONPATH" \
++      "''${qtWrapperArgs[@]}"
++  '';
++
++  meta = {
++    description = "Modular Minecraft launcher with modpack and profile management";
++    homepage = "https://github.com/Orang-Studio/OrangLaunch";
++    changelog = "https://github.com/Orang-Studio/OrangLaunch/releases/tag/${finalAttrs.version}";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ adasjusk ];
++    mainProgram = "oranglauncher";
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
++  };
++})
