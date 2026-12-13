@@ -1,33 +1,39 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] minimal-bootstrap.python: set SOURCE_DATE_EPOCH
-Date: Sun, 13 Dec 2026 04:53:47 +0000
-Message-ID: <601679.patch.25022f65cd7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] minimal-bootstrap.bash: fix the pipe size
+Date: Sun, 13 Dec 2026 04:53:48 +0000
+Message-ID: <601679.patch.00173d44247b@nixpkgs.nixlore.dev>
 In-Reply-To: <601679@nixpkgs.nixlore.dev>
 References: <601679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601679/commits/25022f65cd7b57e8d1a78aaedb1f512dbdd2b104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601679/commits/00173d44247b07efac038aae9301e2bf90c5b6ba
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213045347.CtFYybNX9Te8kGt6nxVJRbhw5Y0iehFydfURkFe1JGg@z>
+Message-ID: <20261213045348.Pke2iOrtWQhDFpaPpjtChE6gGvN3MhFELCehYxabU7o@z>
 
 ---
- pkgs/os-specific/linux/minimal-bootstrap/python/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ .../os-specific/linux/minimal-bootstrap/bash/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/python/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/python/default.nix
-index 0b870ca6d3d1..4883c9b0413e 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/python/default.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/python/default.nix
-@@ -78,6 +78,9 @@ bash.runCommand "${pname}-${version}"
-     ${lib.concatMapStringsSep "\n" (f: "patch -Np1 -i ${f}") patches}
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/bash/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/bash/default.nix
+index eb62b5df2a29..be07dba871da 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/bash/default.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/bash/default.nix
+@@ -124,6 +124,15 @@ bootBash.runCommand "${pname}-${version}"
+       --disable-dependency-tracking \
+       --without-bash-malloc
  
-     # Configure
-+    # GCC takes __DATE__ and __TIME__, which Python embeds in its build
-+    # information, from SOURCE_DATE_EPOCH.  The value is the one stdenv sets.
-+    export SOURCE_DATE_EPOCH=315532800
-     export C_INCLUDE_PATH="${zlib}/include"
-     export LIBRARY_PATH="${zlib}/lib"
-     export LDFLAGS="-L${zlib}/lib"
++    # builtins/psize.sh reads the pipe capacity from a file right after the
++    # pipeline that runs psize.aux.  Bash 2.05b returns from a pipeline when its
++    # last command exits, so the read can come before psize.aux has written, and
++    # the probe then falls back to 512.  Use the capacity of a Linux pipe with
++    # 4 KiB pages, 16 pages.  The empty psize.aux keeps make from running the
++    # probe, since pipesize.h is newer than it.
++    touch builtins/psize.aux
++    echo '#define PIPESIZE 65536' > builtins/pipesize.h
++
+     # Build
+     make -j $NIX_BUILD_CORES SHELL=bash
+ 
