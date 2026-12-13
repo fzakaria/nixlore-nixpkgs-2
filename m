@@ -1,15 +1,17 @@
-From: "repomansez" <repomansez@users.noreply.github.com>
+From: "hello-smile6" <hello-smile6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PANGO - Some fonts don't work on nixos 22.11
-Date: Mon, 10 Jun 2024 07:27:56 +0000
-Message-ID: <229585.closed.1718004476@nixpkgs.nixlore.dev>
-In-Reply-To: <229585@nixpkgs.nixlore.dev>
-References: <229585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CONTRIBUTING: disallow LLM output in issues
+Date: Sun, 13 Dec 2026 00:57:58 +0000
+Message-ID: <599952.r6316644316@nixpkgs.nixlore.dev>
+In-Reply-To: <599952@nixpkgs.nixlore.dev>
+References: <599952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229585
-X-GitHub-Login: repomansez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599952#pullrequestreview-6316644316
+X-GitHub-Login: hello-smile6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Approved.
+
+Reviewed-by: hello-smile6 <hello-smile6@users.noreply.github.com>
