@@ -1,54 +1,67 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "GueLaKais" <koroyeldiores@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Fcron
-Date: Sun, 13 Dec 2026 11:35:09 +0000
-Message-ID: <601807@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] dsssl: init at 1.79
+Date: Sun, 13 Dec 2026 11:35:10 +0000
+Message-ID: <601807.patch.a4ba8f0e5c46@nixpkgs.nixlore.dev>
+In-Reply-To: <601807@nixpkgs.nixlore.dev>
+References: <601807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601807/commits/a4ba8f0e5c463da426d9f869eaac0d53eadf8c2a
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-I’ve simply adjusted things so that fcron is now built directly from the package source. Nothing major—I just wanted more control over the build process. I’m not quite finished yet. I wanted to add a modular service on top of that.
-- dsssl: init at 1.79
-- docbook-utils: init at 0.6.15
-- openjade: added dsssl installation
-- fcron: modernizing
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601807
-base-commit: 7e822b9b695afa479a1f205f01469540e5ae7ded
+ pkgs/by-name/ds/dsssl/package.nix | 42 +++++++++++++++++++++++++++++++
+ 1 file changed, 42 insertions(+)
+ create mode 100644 pkgs/by-name/ds/dsssl/package.nix
+
+diff --git a/pkgs/by-name/ds/dsssl/package.nix b/pkgs/by-name/ds/dsssl/package.nix
+new file mode 100644
+index 000000000000..ec2b8964ea43
+--- /dev/null
++++ b/pkgs/by-name/ds/dsssl/package.nix
+@@ -0,0 +1,42 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchurl,
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "dsssl";
++  version = "1.79";
++
++  src = fetchurl {
++    url = "https://downloads.sourceforge.net/project/docbook/docbook-dsssl/${finalAttrs.version}/docbook-dsssl-${finalAttrs.version}.tar.bz2";
++    hash = "sha256-LzKeEgvunvQvvddN3WDgXkl4bFp5U6D/TGgK5r3w4rw=";
++  };
++
++  dontBuild = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    dst=$out/share/sgml/docbook/dsssl-stylesheets
++    mkdir -p "$dst"
++    cp -r catalog common contrib dtds frames html images lib olink print "$dst/"
++    cp -r VERSION "$dst/" 2>/dev/null || true
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "DSSSL stylesheets for DocBook";
++    homepage = "https://github.com/docbook/wiki/wiki/DocBookDssslStylesheets";
++    downloadPage = "https://downloads.sourceforge.net/project/docbook/docbook-dsssl/";
++    license = {
++      fullName = "DocBook DSSSL Stylesheet License";
++      url = "https://github.com/docbook/wiki/wiki/DocBookDssslStylesheets";
++      free = true;
++      redistributable = true;
++    };
++    platforms = lib.platforms.all;
++    maintainers = with.lib.maintainers;[ guelakais ];
++  };
++})
