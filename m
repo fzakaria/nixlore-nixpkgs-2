@@ -1,18 +1,34 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] davmail, dupd, dynamic-colors, jpm and 7 more: enable strictDeps and structuredAttrs
-Date: Fri, 11 Dec 2026 09:20:39 +0000
-Message-ID: <600698@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions.ms-python.python: pass every propagatedBuildInputs element to buildPythonPath
+Date: Sun, 13 Dec 2026 05:00:01 +0000
+Message-ID: <601685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601685
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211092039.JZBnM3AQO2niVlsiR7GEBJpkXJ362RmbEPXUF0VMY4g@z>
 
-Adds bashNonInteractive to buildInputs for the shebangs of installed scripts (davmail, dynamic-colors, minicom, optar, pmccabe, pulseaudio-ctl, redoflacs, usb-modeswitch; minicom also gets libintl for NLS), because patchShebangs uses only host inputs for installed scripts.  Adds janet to nativeBuildInputs (jpm) and a store path for sdl2-config in postPatch (snipes), because strictDeps puts only nativeBuildInputs on PATH during the build.  Adds sqlite to nativeCheckInputs of dupd, because nativeCheckInputs hold the tools the check phase runs and its tests call sqlite3.  Built on x86_64-linux, aarch64-linux and aarch64-darwin.  Related: #205690.
+`postPatch` runs `buildPythonPath "$propagatedBuildInputs"`.  Since buildVscodeMarketplaceExtension enables `__structuredAttrs` (ff6b395f209e, #538285), `$propagatedBuildInputs` expands to the first array element only (debugpy).  `run-jedi-language-server.py` therefore adds only the debugpy site directory to `sys.path` and then imports `jedi_language_server`.
 
+This passes `"${propagatedBuildInputs[*]}"`.
+
+Before (first line of `python_files/run-jedi-language-server.py`, cache.nixos.org output):
+```
+site.addsitedir(p, k), ['/nix/store/...-python3.14-debugpy-1.8.22/lib/python3.14/site-packages']
+```
+After (x86_64-linux, local build):
+```
+site.addsitedir(p, k), ['/nix/store/...-python3.14-debugpy-1.8.22/lib/python3.14/site-packages','/nix/store/...-python3.14-jedi-language-server-0.47.0/lib/python3.14/site-packages','/nix/store/...-python3.14-docstring-to-markdown-0.17/lib/python3.14/site-packages', ...]
+```
+The fixed path list has jedi-language-server and its 11 dependencies.
+
+Sandbox builds on GitHub runners, Nixpkgs 478c8314389e without (before) and with (after) this commit, x86_64-linux and aarch64-linux:
+```
+before: run-jedi-language-server.py adds 1 site directory (debugpy)
+after:  run-jedi-language-server.py adds 13 site directories (debugpy, jedi-language-server and its 11 dependencies)
+```
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
@@ -20,7 +36,7 @@ Adds bashNonInteractive to buildInputs for the shebangs of installed scripts (da
 - Built on platform:
   - [x] x86_64-linux
   - [x] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
@@ -48,5 +64,5 @@ Adds bashNonInteractive to buildInputs for the shebangs of installed scripts (da
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600698
-base-commit: 47af990f8e0538fb1fd2bd0185d31c1048109ff3
+GitHub: https://github.com/NixOS/nixpkgs/pull/601685
+base-commit: 42119f4a80cf6c17bfbc47da81c7ca3c960ae939
