@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SkohTV" <SkohTV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] panache: 3.20.0 -> 3.20.1
-Date: Sun, 13 Dec 2026 14:04:39 +0000
-Message-ID: <601869.patch.f6177ff4ccd1@nixpkgs.nixlore.dev>
-In-Reply-To: <601869@nixpkgs.nixlore.dev>
-References: <601869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] malt, tabby-agent, vivify: enable strictDeps and structuredAttrs
+Date: Sun, 13 Dec 2026 14:04:57 +0000
+Message-ID: <601573.r6320255643@nixpkgs.nixlore.dev>
+In-Reply-To: <601573@nixpkgs.nixlore.dev>
+References: <601573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601869/commits/f6177ff4ccd119913beec7e33a7bad66985bfc81
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601573#pullrequestreview-6320255643
+X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/panache/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/pa/panache/package.nix b/pkgs/by-name/pa/panache/package.nix
-index 7a0f7cdf2d80..80dee9b0416b 100644
---- a/pkgs/by-name/pa/panache/package.nix
-+++ b/pkgs/by-name/pa/panache/package.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "panache";
--  version = "3.20.0";
-+  version = "3.20.1";
- 
-   src = fetchFromGitHub {
-     owner = "jolars";
-     repo = "panache";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Q9pM7JKQhB1SzKiK1+v8mR1RHs9WeYY8Vi3FiEenBRE=";
-+    hash = "sha256-IzlkgyEUcGieSdVIlYezOWFL27yxA5kOjxWV9jj7nig=";
-   };
- 
--  cargoHash = "sha256-tZgsLsmvsdRjbDQtoY2X6yr0kHti9J5zbb1AIUYPWgs=";
-+  cargoHash = "sha256-7DMzbyjnJgXjA6twBT4LxpBnq0pTZp8/vYoKkN3AE4M=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+Reviewed-by: SkohTV <SkohTV@users.noreply.github.com>
