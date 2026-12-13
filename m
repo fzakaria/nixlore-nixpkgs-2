@@ -1,31 +1,17 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "KiyoNetcat" <KiyoNetcat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tests/solanum: run in nspawn
-Date: Sun, 13 Dec 2026 14:33:28 +0000
-Message-ID: <601880.patch.732089aea579@nixpkgs.nixlore.dev>
-In-Reply-To: <601880@nixpkgs.nixlore.dev>
-References: <601880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pumpkin: 0.2.0+26.3-26.51 -> 0.2.2+26.3-26.60
+Date: Sun, 13 Dec 2026 14:33:41 +0000
+Message-ID: <591956.rc4904580148@nixpkgs.nixlore.dev>
+In-Reply-To: <591956.patch.6b467a2816b7@nixpkgs.nixlore.dev>
+References: <591956@nixpkgs.nixlore.dev> <591956.patch.6b467a2816b7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601880/commits/732089aea579ee67aaab3cb9a5efcd76f7c581e8
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591956#discussion_r4904580148
+X-GitHub-Login: KiyoNetcat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/solanum.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/pu/pumpkin/package.nix b/pkgs/by-name/pu/pumpkin/package.nix
 
-diff --git a/nixos/tests/solanum.nix b/nixos/tests/solanum.nix
-index a5f8c5f1c35a..2f9c45f1451c 100644
---- a/nixos/tests/solanum.nix
-+++ b/nixos/tests/solanum.nix
-@@ -12,7 +12,7 @@ in
- { pkgs, lib, ... }:
- {
-   name = "solanum";
--  nodes = {
-+  containers = {
-     "${server}" = {
-       networking.firewall.allowedTCPPorts = [ ircPort ];
-       services.solanum = {
+`src` `tag` didn't get bumped?
