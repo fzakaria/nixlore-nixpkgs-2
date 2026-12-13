@@ -1,26 +1,34 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "RealDaroche" <RealDaroche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.torch: add nvplSupport
-Date: Sun, 13 Dec 2026 09:29:26 +0000
-Message-ID: <601760@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/minecraft-server: slightly loosen systemd unit hardening
+Date: Sun, 13 Dec 2026 10:45:57 +0000
+Message-ID: <601792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601760
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601792
+X-GitHub-Login: RealDaroche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213092926.FGDWijmYf5NUsF9se4YFUanXqtp0EIn-qgoT0Bo-H88@z>
+Message-ID: <20261213104557.syyoa_spo2lFBhGDc4PLEm3PQJlyDS5aFrVtP4IhxdA@z>
 
-Split from #590726.
-Adds the possibility to use [NVPL](https://developer.nvidia.com/nvpl) as a BLAS provider for PyTorch.
+#601486 reports that papermcServers fail to start against the hardened systemd unit. After digging a bit, papermc chowns its temporary files to keep their owner intact.
+
+This PR slightly loosens the hardening introduced by #549463 on the systemd unit so that `papermcServers.*` can now work again with the built-in module.
+
+Marking as draft for the time being to see if there are other tweaks that could be relevant (would be nice finding a good enough default which accounts for plugins).
 
 ## Things done
 
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
+- Removed the ban on the `chown` family of syscalls.
+- Made syscall violations return `EPERM` rather than outright kill the process.
+
+---
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
@@ -48,8 +56,6 @@ Adds the possibility to use [NVPL](https://developer.nvidia.com/nvpl) as a BLAS 
 [Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601760
-base-commit: 7bf5c65ca25b070359189b8c698492f2b6fa4349
+GitHub: https://github.com/NixOS/nixpkgs/pull/601792
+base-commit: e864e455eb7dbff47970cc669c34aebb2e814600
