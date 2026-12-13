@@ -1,12 +1,12 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] edgetx, jstest-gtk, s-tar: enable strictDeps and structuredAttrs
+Subject: Re: [PATCH 0/4] bfscripts, frr, uudeview, zfsnap: enable strictDeps and structuredAttrs
 Date: Sun, 13 Dec 2026 23:40:54 +0000
-Message-ID: <601578.closed.1797205254@nixpkgs.nixlore.dev>
-In-Reply-To: <601578@nixpkgs.nixlore.dev>
-References: <601578@nixpkgs.nixlore.dev>
+Message-ID: <601580.closed.1797205254@nixpkgs.nixlore.dev>
+In-Reply-To: <601580@nixpkgs.nixlore.dev>
+References: <601580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601580
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
