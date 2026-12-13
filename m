@@ -1,31 +1,19 @@
-From: "juliadin" <juliadin@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] coturn, dune3d, qdmr, tacacsplus: enable strictDeps and structuredAttrs
-Date: Sun, 13 Dec 2026 01:30:12 +0000
-Message-ID: <601289.c7663656137@nixpkgs.nixlore.dev>
-In-Reply-To: <601289@nixpkgs.nixlore.dev>
-References: <601289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencolorio: fix i686 build
+Date: Sun, 13 Dec 2026 01:30:15 +0000
+Message-ID: <536904.r6316766592@nixpkgs.nixlore.dev>
+In-Reply-To: <536904@nixpkgs.nixlore.dev>
+References: <536904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601289#issuecomment-7663656137
-X-GitHub-Login: juliadin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536904#pullrequestreview-6316766592
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Tested on master, but `yaml-cpp` fails to build on 32-bit platforms
 
-Command: `nixpkgs-review pr 601289`
-Commit: `eb0024a9f3871da1d07f1fee89de03a28a37b012`
-
----
-### `x86_64-linux`
-
-  ✅ 5 packages built:
-
-- tacacsplus
-- coturn
-- turn-rs
-- dune3d
-- qdmr
+With the patch applied it builds successfully on `i686-linux`
