@@ -1,28 +1,22 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python3Packages.devpi-*: updates & broken test
-Date: Sun, 13 Dec 2026 17:16:31 +0000
-Message-ID: <584100.rc4905234965@nixpkgs.nixlore.dev>
-In-Reply-To: <584100.patch.172c1bd16b3c@nixpkgs.nixlore.dev>
-References: <584100@nixpkgs.nixlore.dev> <584100.patch.172c1bd16b3c@nixpkgs.nixlore.dev>
+Date: Sun, 13 Dec 2026 17:17:15 +0000
+Message-ID: <584100.rc4905237735@nixpkgs.nixlore.dev>
+In-Reply-To: <584100.patch.540fc3aa1b89@nixpkgs.nixlore.dev>
+References: <584100@nixpkgs.nixlore.dev> <584100.patch.540fc3aa1b89@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584100#discussion_r4905234965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584100#discussion_r4905237735
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213171631.QJP2wHcXBnbZfcfX4pJ4xoZE58gyysPfFY8ETvWC69M@z>
+Message-ID: <20261213171715.seXzd-GfZtajd_Dv_uIFMLba_jd3Neo4yK-7taREWaI@z>
 
-> diff --git a/pkgs/by-name/de/devpi-server/unwrapped.nix b/pkgs/by-name/de/devpi-server/unwrapped.nix
-> @@ -109,32 +115,22 @@ buildPythonPackage (finalAttrs: {
-> [...]
-> -
->    __darwinAllowLocalNetworking = true;
->  
->    pythonImportsCheck = [ "devpi_server" ];
->  
->    passthru = {
-> -    # bulk updater uses wrong tag
-> -    skipBulkUpdate = true;
+> diff --git a/pkgs/development/python-modules/devpi-common/default.nix b/pkgs/development/python-modules/devpi-common/default.nix
+> @@ -42,19 +42,20 @@ buildPythonPackage (finalAttrs: {
+>    dependencies = [
+>      lazy
+>      requests
 
-Keep `skipBulkUpdate`
+Keep the list sorted, please
