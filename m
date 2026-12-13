@@ -1,33 +1,40 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cuetools, shntool, uqm: enable strictDeps and structuredAttrs
-Date: Sun, 13 Dec 2026 13:15:36 +0000
-Message-ID: <601511.rc4904243030@nixpkgs.nixlore.dev>
-In-Reply-To: <601511.patch.a5ce1ae62b1c@nixpkgs.nixlore.dev>
-References: <601511@nixpkgs.nixlore.dev> <601511.patch.a5ce1ae62b1c@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.gocardless-pro: 3.28.0 -> 3.29.1
+Date: Sun, 13 Dec 2026 19:23:49 +0000
+Message-ID: <601980.patch.5d9ab86f5b9c@nixpkgs.nixlore.dev>
+In-Reply-To: <601980@nixpkgs.nixlore.dev>
+References: <601980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601511#discussion_r4904243030
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601980/commits/5d9ab86f5b9c3f6b0ab2759aba0a9c885e8a46d3
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213131536.NHeDDKqBszqkVKZ0VjEZwIDJcR8VHLZAIf-WQob-gHg@z>
+Message-ID: <20261213192349.KNWSIc3leQ_hdLdoJPmlUPsGxWFyj39RjCW8GZzoYL4@z>
 
-> diff --git a/pkgs/by-name/uq/uqm/package.nix b/pkgs/by-name/uq/uqm/package.nix
-> @@ -108,6 +113,9 @@ stdenv.mkDerivation (finalAttrs: {
->      sed -i -e '/^#/s/_STRINGS_H/_UQM_STRINGS_H/g' src/uqm/comm/*/strings.h
->      # See https://github.com/NixOS/nixpkgs/pull/93560
->      sed -i -e 's,/tmp/,$TMPDIR/,' build/unix/config_functions
-> +    # Host sdl2-config, which is not on PATH with strictDeps
-> +    substituteInPlace build/unix/config_proginfo_host \
-> +      --replace-fail "sdl2-config" "${lib.getExe' (lib.getDev SDL2) "sdl2-config"}"
+---
+ pkgs/development/python-modules/gocardless-pro/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-I'd prefer to add `SDL2` to `nativeBuildInputs` since it's looking up `PATH` and substituting `sdl-config` alone isn't enough. For example with the change we now also get the following:
-
-```
-build/unix/build.sh: build/unix/config_proginfo_host: line 253: libmikmod-config: not found
-build/unix/build.sh: build/unix/config_proginfo_host: line 254: libmikmod-config: not found
-build/unix/build.sh: build/unix/config_proginfo_host: line 255: libmikmod-config: not found
-```
-
-Adding `SDL2` and `libmikmod` to `nativeBuildInputs` should bring them in `PATH`.
+diff --git a/pkgs/development/python-modules/gocardless-pro/default.nix b/pkgs/development/python-modules/gocardless-pro/default.nix
+index 55095a7767a5..b69da4ab8e2d 100644
+--- a/pkgs/development/python-modules/gocardless-pro/default.nix
++++ b/pkgs/development/python-modules/gocardless-pro/default.nix
+@@ -9,14 +9,14 @@
+ }:
+ buildPythonPackage rec {
+   pname = "gocardless-pro";
+-  version = "3.28.0";
++  version = "3.29.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "gocardless";
+     repo = "gocardless-pro-python";
+     tag = "v${version}";
+-    hash = "sha256-bFOX1mVgxCoJytp+7RnBAmaCnI71uCEOQZZ4M1ihp84=";
++    hash = "sha256-293oP2LlLFDkb1C8KC78AyC9nuUWGnx02MQ7COnChas=";
+   };
+ 
+   build-system = [ setuptools ];
