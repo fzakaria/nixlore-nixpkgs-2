@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] claws-mail: 4.4.0 -> 4.4.1
-Date: Sun, 13 Dec 2026 12:55:51 +0000
-Message-ID: <601839@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] claws-mail: 4.4.0 -> 4.4.1
+Date: Sun, 13 Dec 2026 12:55:52 +0000
+Message-ID: <601839.patch.34cada1fe621@nixpkgs.nixlore.dev>
+In-Reply-To: <601839@nixpkgs.nixlore.dev>
+References: <601839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601839/commits/34cada1fe6210c8524cd53bea748e3edbc87fab2
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #598831.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit cbde8ce3b05a60e4cfa0e9569d39f8addf3f8106)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601839
-base-commit: 1d111355130a0d5854dc0f5a0d48a8dc87dad8a4
+ pkgs/by-name/cl/claws-mail/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/cl/claws-mail/package.nix b/pkgs/by-name/cl/claws-mail/package.nix
+index ec458e47c380..f71727c572fd 100644
+--- a/pkgs/by-name/cl/claws-mail/package.nix
++++ b/pkgs/by-name/cl/claws-mail/package.nix
+@@ -275,11 +275,11 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "claws-mail";
+-  version = "4.4.0";
++  version = "4.4.1";
+ 
+   src = fetchurl {
+     url = "https://claws-mail.org/download.php?file=releases/claws-mail-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-A+BUnV8PzXpZgEGGUkEF0F67XlNNQqS4apqQ9ynKJVs=";
++    hash = "sha256-gOyooHl6FRKIqEVxbWHd/0O1OFr+eYkUDX7WERKJrVI=";
+   };
+ 
+   outputs = [
