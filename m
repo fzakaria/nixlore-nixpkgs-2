@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] samurai: platforms.all -> platform.unix
-Date: Sun, 13 Dec 2026 19:14:19 +0000
-Message-ID: <601619.merged.1797189259@nixpkgs.nixlore.dev>
-In-Reply-To: <601619@nixpkgs.nixlore.dev>
-References: <601619@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: calls
+Date: Sun, 13 Dec 2026 19:14:21 +0000
+Message-ID: <601968.c7678558184@nixpkgs.nixlore.dev>
+In-Reply-To: <601968@nixpkgs.nixlore.dev>
+References: <601968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601619
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/601968#issuecomment-7678558184
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f123027d3bda0558bf9a0fba48c7f8551907558.
+No worries!
