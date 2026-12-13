@@ -1,45 +1,71 @@
 From: "Irgendeinwer" <irgendeinwer@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] syncyomi: update GitHub owner and repo name
-Date: Sun, 13 Dec 2026 14:44:00 +0000
-Message-ID: <601881.patch.fe20268704bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] syncyomi: use excludedPackages, stdenv, and src.tag
+Date: Sun, 13 Dec 2026 14:44:01 +0000
+Message-ID: <601881.patch.0da33f0e2cda@nixpkgs.nixlore.dev>
 In-Reply-To: <601881@nixpkgs.nixlore.dev>
 References: <601881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601881/commits/fe20268704bd32475aa39eb30faffe7a17835356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601881/commits/0da33f0e2cdad09cb1880e10747a609d572b98aa
 X-GitHub-Login: Irgendeinwer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213144400.bUAVlRRkm4Gzg33FziFssek-tPPLjk7zwXYi46uJ1bc@z>
 
 ---
- pkgs/by-name/sy/syncyomi/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/sy/syncyomi/package.nix | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/sy/syncyomi/package.nix b/pkgs/by-name/sy/syncyomi/package.nix
-index c905ac32d4b0..1f4f2cffde9d 100644
+index 1f4f2cffde9d..f4e986ed1ce7 100644
 --- a/pkgs/by-name/sy/syncyomi/package.nix
 +++ b/pkgs/by-name/sy/syncyomi/package.nix
-@@ -16,8 +16,8 @@ buildGoModule (finalAttrs: {
-   version = "1.9.1";
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  stdenv,
+   stdenvNoCC,
+   fetchFromGitHub,
+   iana-etc,
+@@ -24,16 +25,20 @@ buildGoModule (finalAttrs: {
  
-   src = fetchFromGitHub {
--    owner = "SyncYomi";
--    repo = "SyncYomi";
-+    owner = "syncyomi";
-+    repo = "syncyomi";
-     tag = "v${finalAttrs.version}";
-     hash = "sha256-O0C420esuCqA9cLIEOtD/5YMIi34eWTTVtyfB7HxRxE=";
-   };
-@@ -94,8 +94,8 @@ buildGoModule (finalAttrs: {
+   vendorHash = "sha256-fk7/fx4C2WC2QQtOxtEs6o7E9z1ADshY9fB8rwG2DR8=";
  
+-  subPackages = [ "." ];
++  excludedPackages = [
++    "./e2e"
++    "./internal/backup/cmd/scrub"
++    "./tools/changes"
++  ];
+ 
+   preConfigure = ''
+     mkdir -p web/dist
+     cp -r ${finalAttrs.passthru.web}/* web/dist
+   '';
+ 
+-  nativeCheckInputs = lib.optionals stdenvNoCC.hostPlatform.isDarwin [ libredirect.hook ];
++  nativeCheckInputs = lib.optionals stdenv.hostPlatform.isDarwin [ libredirect.hook ];
+ 
+-  preCheck = lib.optionalString stdenvNoCC.hostPlatform.isDarwin ''
++  preCheck = lib.optionalString stdenv.hostPlatform.isDarwin ''
+     export NIX_REDIRECTS=/etc/protocols=${iana-etc}/etc/protocols:/etc/services=${iana-etc}/etc/services
+   '';
+ 
+@@ -43,7 +48,7 @@ buildGoModule (finalAttrs: {
+     "-X main.version=v${finalAttrs.version}"
+   ];
+ 
+-  postInstall = lib.optionalString (!stdenvNoCC.hostPlatform.isDarwin) ''
++  postInstall = lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
+     mv $out/bin/SyncYomi $out/bin/syncyomi
+   '';
+ 
+@@ -95,7 +100,7 @@ buildGoModule (finalAttrs: {
    meta = {
      description = "Open-source project to synchronize Tachiyomi manga reading progress and library across multiple devices";
--    homepage = "https://github.com/SyncYomi/SyncYomi";
--    changelog = "https://github.com/SyncYomi/SyncYomi/releases/tag/v${finalAttrs.version}";
-+    homepage = "https://github.com/syncyomi/syncyomi";
-+    changelog = "https://github.com/syncyomi/syncyomi/releases/tag/v${finalAttrs.version}";
+     homepage = "https://github.com/syncyomi/syncyomi";
+-    changelog = "https://github.com/syncyomi/syncyomi/releases/tag/v${finalAttrs.version}";
++    changelog = "https://github.com/syncyomi/syncyomi/releases/tag/${finalAttrs.src.tag}";
      license = lib.licenses.gpl2Only;
      maintainers = with lib.maintainers; [
        eriedaberrie
