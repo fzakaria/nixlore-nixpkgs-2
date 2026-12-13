@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llmfit: 1.1.21 -> 1.1.23
-Date: Sun, 13 Dec 2026 07:50:24 +0000
-Message-ID: <601614.c7668476117@nixpkgs.nixlore.dev>
-In-Reply-To: <601614@nixpkgs.nixlore.dev>
-References: <601614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-vet: 0.10.4 -> 0.10.5
+Date: Sun, 13 Dec 2026 07:50:25 +0000
+Message-ID: <601660.c7668476331@nixpkgs.nixlore.dev>
+In-Reply-To: <601660@nixpkgs.nixlore.dev>
+References: <601660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601614#issuecomment-7668476117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601660#issuecomment-7668476331
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
