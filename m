@@ -1,15 +1,24 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] img4tool: 227 -> 229
-Date: Sun, 13 Dec 2026 13:43:27 +0000
-Message-ID: <594736.merged.1797169407@nixpkgs.nixlore.dev>
-In-Reply-To: <594736@nixpkgs.nixlore.dev>
-References: <594736@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] img4tool: 227 -> 229
+Date: Sun, 13 Dec 2026 13:43:45 +0000
+Message-ID: <601862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594736
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601862
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d9d05a1da0661e18d8a4b50aa83dc15b115a1b0.
+Bot-based backport to `release-26.11`, triggered by a label in #594736.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601862
+base-commit: 54fde3054e4a006e8394855802ea19f4ae03bb2a
