@@ -1,47 +1,52 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPlugins.{coop-nvim,coerce-nvim,treesitter-select-nvim}: init
-Date: Sun, 13 Dec 2026 08:43:51 +0000
-Message-ID: <598578.c7669162780@nixpkgs.nixlore.dev>
-In-Reply-To: <598578@nixpkgs.nixlore.dev>
-References: <598578@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lua-language-server: 3.19.2 -> 3.19.3
+Date: Sun, 13 Dec 2026 08:44:00 +0000
+Message-ID: <601747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598578#issuecomment-7669162780
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601747
+X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Change log: https://github.com/LuaLS/lua-language-server/releases/tag/3.19.3
+Diff: https://github.com/LuaLS/lua-language-server/compare/3.19.2...3.19.3
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 598578 --package vimPlugins.coerce-nvim --package vimPlugins.treesitter-select-nvim --package vimPlugins.coop-nvim`
-Commit: `8a42a998fcc6ed3df4c635550ba2d24f3e84fe90`
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ✅ 3 packages built:
-
-- vimPlugins.treesitter-select-nvim
-- vimPlugins.coop-nvim
-- vimPlugins.coerce-nvim
-
----
-### `aarch64-linux`
-
-  ✅ 3 packages built:
-
-- vimPlugins.coop-nvim
-- vimPlugins.treesitter-select-nvim
-- vimPlugins.coerce-nvim
-
----
-### `aarch64-darwin`
-
-  ✅ 3 packages built:
-
-- vimPlugins.coop-nvim
-- vimPlugins.treesitter-select-nvim
-- vimPlugins.coerce-nvim
+GitHub: https://github.com/NixOS/nixpkgs/pull/601747
+base-commit: fe05b7b60cb8ea6678f2e47687176282c8601abd
