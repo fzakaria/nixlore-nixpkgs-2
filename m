@@ -1,47 +1,79 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] wpsoffice: enable strictDeps and structuredAttrs
-Date: Sun, 13 Dec 2026 10:02:57 +0000
-Message-ID: <601767.patch.f4e6373a2c19@nixpkgs.nixlore.dev>
-In-Reply-To: <601767@nixpkgs.nixlore.dev>
-References: <601767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipopt: fix typo in strictDeps
+Date: Sun, 13 Dec 2026 10:03:35 +0000
+Message-ID: <601595.r6319165101@nixpkgs.nixlore.dev>
+In-Reply-To: <601595@nixpkgs.nixlore.dev>
+References: <601595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601767/commits/f4e6373a2c1968897faf537638b59cd54d37b4f8
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601595#pullrequestreview-6319165101
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wp/wpsoffice/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Approved.
 
-diff --git a/pkgs/by-name/wp/wpsoffice/package.nix b/pkgs/by-name/wp/wpsoffice/package.nix
-index 84be82641de5..afbd076b8873 100644
---- a/pkgs/by-name/wp/wpsoffice/package.nix
-+++ b/pkgs/by-name/wp/wpsoffice/package.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   stdenv,
-+  bashNonInteractive,
-   dpkg,
-   autoPatchelfHook,
-   alsa-lib,
-@@ -59,12 +60,16 @@ stdenv.mkDerivation rec {
-   unpackCmd = "dpkg -x $src .";
-   sourceRoot = ".";
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   nativeBuildInputs = [
-     dpkg
-     autoPatchelfHook
-   ];
- 
-   buildInputs = [
-+    bashNonInteractive # Shebangs of the wps launchers and helper scripts
-     alsa-lib
-     at-spi2-core
-     libtool
+Thanks !
+
+I can reproduce this, and nixpkgs-review is happy
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 601596`
+Commit: `d5b0578570921c60b9f2901ff208d3d1d80dfbb4`
+
+---
+### `x86_64-linux`
+
+  ✅ 45 packages built:
+
+- jrl-cmakemodules
+- proxsuite
+- eiquadprog
+- example-robot-data
+- python313Packages.eigenpy
+- coal
+- python313Packages.coal
+- python313Packages.nanoeigenpy
+- pinocchio
+- ndcurves
+- casadi
+- python313Packages.casadi
+- python313Packages.proxsuite
+- python313Packages.pinocchio
+- python313Packages.example-robot-data
+- python313Packages.tsid
+- python313Packages.ndcurves
+- python314Packages.casadi
+- python314Packages.eigenpy
+- python314Packages.coal
+- python314Packages.example-robot-data
+- python314Packages.nanoeigenpy
+- python314Packages.ndcurves
+- crocoddyl
+- aligator
+- python314Packages.pinocchio
+- python314Packages.proxsuite
+- mim-solvers
+- python314Packages.tsid
+- toppra
+- tsid
+- python313Packages.aerosandbox
+- python313Packages.neuralfoil
+- qgv
+- python314Packages.aerosandbox
+- python314Packages.neuralfoil
+- python314Packages.qpsolvers
+- python313Packages.qpsolvers
+- python313Packages.crocoddyl
+- python313Packages.aligator
+- python314Packages.crocoddyl
+- python314Packages.aligator
+- python313Packages.mim-solvers
+- python314Packages.mim-solvers
+- haskellPackages.casadi-bindings-internal
+
+Reviewed-by: nim65s <nim65s@users.noreply.github.com>
