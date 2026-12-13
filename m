@@ -1,42 +1,28 @@
-From: "adasjusk" <adasjusk@users.noreply.github.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] oranglauncher: init at 10.1.0
-Date: Sun, 13 Dec 2026 18:47:32 +0000
-Message-ID: <601966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] atlauncher: 3.4.42.0 -> 3.4.43.0, fix darwin build
+Date: Sun, 13 Dec 2026 19:28:51 +0000
+Message-ID: <595266.r6321736601@nixpkgs.nixlore.dev>
+In-Reply-To: <595266@nixpkgs.nixlore.dev>
+References: <595266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601966
-X-GitHub-Login: adasjusk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595266#pullrequestreview-6321736601
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213184732.g8e-d4FEUZphlP4CSX_Y3pBc6yscDPXAlQvqU4kLENQ@z>
 
-- The built-in updater is disabled in postPatch.
-- Includes the commit maintainers: add adasjusk
+Tested the launcher to at least run on macOS, but fetching stuff fails. E.g. launcher/minecraft news:
+```console
+$ atlauncher
+com.apollographql.apollo.exception.ApolloHttpException: HTTP 403 Forbidden
+	at com.apollographql.apollo.internal.interceptor.ApolloParseInterceptor.parse(ApolloParseInterceptor.java:108)
+	at com.apollographql.apollo.internal.interceptor.ApolloParseInterceptor$1.onResponse(ApolloParseInterceptor.java:53)
+	at com.apollographql.apollo.internal.interceptor.ApolloServerInterceptor$executeHttpCall$1.onResponse(ApolloServerInterceptor.kt:114)
+	at okhttp3.internal.connection.RealCall$AsyncCall.run(RealCall.kt:519)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+```
 
-OrangLauncher is Minecraft Java launcher with profile and modpack management, Fabric/Quilt/Forge/NeoForge/Optifine/Horizon support and Microsoft login. Minecraft Launcher legacy modernized.
-
-Upstream: https://github.com/Orang-Studio/OrangLaunch. I'm the upstream author and will maintain it here.
-
-# Things done there:
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/601966
-base-commit: 39b5f66b5e5b20ccd09f8bb68dfb44126068fe94
+Approving since this is better than a broken build (minecraft launches)
