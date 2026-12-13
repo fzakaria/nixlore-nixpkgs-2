@@ -1,31 +1,27 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "Cleboost" <Cleboost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xterm: wrap UTF and KOI8R scripts properly
-Date: Sun, 13 Dec 2026 09:40:43 +0000
-Message-ID: <485982.rc4903386452@nixpkgs.nixlore.dev>
-In-Reply-To: <485982.patch.190fb3fd8177@nixpkgs.nixlore.dev>
-References: <485982@nixpkgs.nixlore.dev> <485982.patch.190fb3fd8177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailcraft: 0.12.0 -> 0.17.1
+Date: Sun, 13 Dec 2026 09:41:07 +0000
+Message-ID: <601525.c7669926128@nixpkgs.nixlore.dev>
+In-Reply-To: <601525@nixpkgs.nixlore.dev>
+References: <601525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485982#discussion_r4903386452
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601525#issuecomment-7669926128
+X-GitHub-Login: Cleboost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xt/xterm/package.nix b/pkgs/by-name/xt/xterm/package.nix
-> @@ -94,6 +110,15 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +      ${lib.optionalString stdenv.hostPlatform.isLinux ''
-> +        --replace-fail "locale >/dev/null" "${lib.getExe' glibc "locale"} >/dev/null"
-> +      ''}
-> +    done
-> +
->      for bin in $out/bin/*; do
->        wrapProgram $bin --set XAPPLRESDIR $out/lib/X11/app-defaults/
->      done
+## `nixpkgs-review` result
 
-on this though: is it really needed? the devs say that `--with-app-defaults` (set on line 88 in my version of the file) [is enough](https://salsa.debian.org/xorg-team/app/xterm/-/blob/debian-unstable/INSTALL?ref_type=heads#L613-L639)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-and that flag also defaults to `PREFIX/lib/X11/app-defaults` and thus, given the prefix is `$out`, is redundant on its own
+Command: `nixpkgs-review pr 601525`
+Commit: `ca438226fdd5e01d8ec11770fba0069eaaf25c4f`
 
-or am i mistaken and `--with-app-defaults` only configures the path at install time and not at runtime?
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- mailcraft
