@@ -1,42 +1,33 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "staticdev" <staticdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bazarr: 1.6.2 -> 1.6.3
-Date: Sun, 13 Dec 2026 14:34:12 +0000
-Message-ID: <601872.c7674177593@nixpkgs.nixlore.dev>
-In-Reply-To: <601872@nixpkgs.nixlore.dev>
-References: <601872@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] bazarr: 1.6.2 -> 1.6.3
+Date: Sun, 13 Dec 2026 14:21:10 +0000
+Message-ID: <601872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601872#issuecomment-7674177593
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601872
+X-GitHub-Login: staticdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261213142110.zyTxDDHQCgiEqVzw73F8wX8CcjF36IhLK_xfsJdEZAY@z>
 
-## :white_check_mark: `nixpkgs-review` result
+Update Bazarr to [1.6.3](https://github.com/morpheus65535/bazarr/releases/tag/v1.6.3), remove security patches included upstream, and add staticdev as a maintainer.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`2354ed1`](https://github.com/Defelo/nixpkgs-review-gha/commit/2354ed12d51ef9093a24090c8dc4952740412734))
+## Things done
 
-Command: `nixpkgs-review pr 601872`
-Commit: [`0d10ab123a30973e1c47357c163e573911234bbe`](https://github.com/NixOS/nixpkgs/commit/0d10ab123a30973e1c47357c163e573911234bbe) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0d10ab123a30973e1c47357c163e573911234bbe..pull/601872/head))
-Merge: [`b7c4bb44be3edee089ac7e94e2b2e56c1f1b52f5`](https://github.com/NixOS/nixpkgs/commit/b7c4bb44be3edee089ac7e94e2b2e56c1f1b52f5)
-
-Triggered by @staticdev (1446633)
-Logs: https://github.com/staticdev/nixpkgs-review-gha/actions/runs/49121765314/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- bazarr
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- bazarr
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested:
+  - [x] Package build, including unit and integration tests.
+  - [ ] NixOS VM test (using a package build with package checks disabled; the full package checks passed separately).
+  - [x] Ran nixpkgs-review.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition or significant update.
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- bazarr
+GitHub: https://github.com/NixOS/nixpkgs/pull/601872
+base-commit: 950988f26131ee2894a71e559033371cf21b51cf
