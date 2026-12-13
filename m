@@ -1,28 +1,42 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prisma_7: use nodejs_26
-Date: Sun, 13 Dec 2026 07:36:05 +0000
-Message-ID: <598696.c7668295157@nixpkgs.nixlore.dev>
-In-Reply-To: <598696@nixpkgs.nixlore.dev>
-References: <598696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitops: pass every checkFlags element to go test
+Date: Sun, 13 Dec 2026 07:36:56 +0000
+Message-ID: <601693.c7668305817@nixpkgs.nixlore.dev>
+In-Reply-To: <601693@nixpkgs.nixlore.dev>
+References: <601693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598696#issuecomment-7668295157
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601693#issuecomment-7668305817
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## :x: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`2fe44c0`](https://github.com/Defelo/nixpkgs-review-gha/commit/2fe44c0b15a4b011a7c8622cff673bae3ade2197))
 
-Command: `nixpkgs-review pr 598696 --package nixosTests.umami --package nixosTests.ghostfolio`
-Commit: `9b9591f91fd2390359c259b65336ed24e3bef91a`
+Command: `nixpkgs-review pr 601693`
+Commit: [`7df8b4f7bed9fe2c63e73ff716ade844bdc473c4`](https://github.com/NixOS/nixpkgs/commit/7df8b4f7bed9fe2c63e73ff716ade844bdc473c4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7df8b4f7bed9fe2c63e73ff716ade844bdc473c4..pull/601693/head))
+Merge: [`c895003d967d564f946581b6f9e2976f6dd66164`](https://github.com/NixOS/nixpkgs/commit/c895003d967d564f946581b6f9e2976f6dd66164)
+
+Triggered by @kaynetik (48174247)
+Logs: https://github.com/kaynetik/nixpkgs-review-gha/actions/runs/49082226674/attempts/1
 
 ---
 ### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-  ✅ 2 tests built:
+- kitops
 
-- nixosTests.ghostfolio
-- nixosTests.umami
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- kitops
+
+---
+### `aarch64-darwin` (sandbox = true)
+:x: 1 package failed to build:
+
+- kitops
