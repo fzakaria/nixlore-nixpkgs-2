@@ -1,55 +1,15 @@
 From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] dsssl: init at 1.79; docbook2x: added __structuredAttrs = true; docbook-utils: init at 0.6.15; openjade: added dsssl installation; fcron: modernizing
-Date: Sun, 13 Dec 2026 11:35:09 +0000
-Message-ID: <601807@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] python314: 3.14.10 -> 3.14.11; python315: 3.15.2 -> 3.15.3 (#599539)
+Date: Sun, 13 Dec 2026 11:35:10 +0000
+Message-ID: <601807.patch.11a466863ef6@nixpkgs.nixlore.dev>
+In-Reply-To: <601807@nixpkgs.nixlore.dev>
+References: <601807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601807/commits/11a466863ef6f8d929631247874b627f27e11315
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213113509.iRlb_7ZfKCwgAj-RuPQJ_UeJtJBI9b-1Xz6SUVjPz84@z>
 
-## Things done
-I’ve simply adjusted things so that fcron is now built directly from the package source. Nothing major—I just wanted more control over the build process. I’m not quite finished yet. I wanted to add a modular service on top of that.
-- dsssl: init at 1.79
-- docbook-utils: init at 0.6.15
-- openjade: added dsssl installation
-- fcron: modernizing
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/601807
-base-commit: 452ee7a0a98483eff25003424f72469380825916
+[nixlore: commit 11a466863ef6f8d929631247874b627f27e11315 is a merge and has no patch of its own.]
