@@ -1,29 +1,29 @@
-From: "andre4ik3" <andre4ik3@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fex: 2612 -> 2612.1
-Date: Sun, 13 Dec 2026 16:32:35 +0000
-Message-ID: <601748.c7676015462@nixpkgs.nixlore.dev>
-In-Reply-To: <601748@nixpkgs.nixlore.dev>
-References: <601748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] web-apps/stash: improve configuration generation
+Date: Sun, 13 Dec 2026 16:32:37 +0000
+Message-ID: <573579.c7676015861@nixpkgs.nixlore.dev>
+In-Reply-To: <573579@nixpkgs.nixlore.dev>
+References: <573579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601748#issuecomment-7676015462
-X-GitHub-Login: andre4ik3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573579#issuecomment-7676015861
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@a4blue wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: a4blue is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
 
-Command: `nixpkgs-review pr 601748`
-Commit: `e2dbbd254a923383945181f23cfe3ffbc728d4a3`
-
----
-### `aarch64-linux`
-
-  ✅ 3 packages built:
-
-- fex-headless
-- fex
-- muvm
+:x: Pull Request could not be merged (#305350)
