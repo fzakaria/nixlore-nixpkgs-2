@@ -1,38 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Raven Hallsby" <raven@hallsby.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] octavePackages.audio: 2.0.12 -> 2.0.13
-Date: Mon, 14 Dec 2026 03:46:58 +0000
-Message-ID: <602173.patch.c3c54ef2a84e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] octavePackages.audio: Add octavePackages.signal as required package
+Date: Mon, 14 Dec 2026 03:46:59 +0000
+Message-ID: <602173.patch.9e873fca0825@nixpkgs.nixlore.dev>
 In-Reply-To: <602173@nixpkgs.nixlore.dev>
 References: <602173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602173/commits/c3c54ef2a84e866bf3bca03b17d9d44d1ab918e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602173/commits/9e873fca082524ee2ea97482f601d73c015a4616
 X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Audio 2.0.12 added octavePackages.signal as an optional dependency,
+and it seems like 2.0.13 made it a mandatory dependency for running
+all of the tests.
 ---
- pkgs/development/octave-modules/audio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/octave-modules/audio/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/development/octave-modules/audio/default.nix b/pkgs/development/octave-modules/audio/default.nix
-index efd06c62dadf..d25afb0d170c 100644
+index d25afb0d170c..4252e36763a3 100644
 --- a/pkgs/development/octave-modules/audio/default.nix
 +++ b/pkgs/development/octave-modules/audio/default.nix
-@@ -12,13 +12,13 @@
+@@ -7,6 +7,7 @@
+   alsa-lib,
+   rtmidi,
+   pkg-config,
++  signal,
+   autoreconfHook,
+ }:
  
- buildOctavePackage rec {
-   pname = "audio";
--  version = "2.0.12";
-+  version = "2.0.13";
- 
-   src = fetchFromGitHub {
-     owner = "gnu-octave";
-     repo = "octave-audio";
-     tag = "release-${version}";
--    hash = "sha256-DO7tNnYIJME08u8Kxbgkq8D4ZT0dvxiqK2deJEWmCyU=";
-+    hash = "sha256-S/CFXhoCFWx2MaHC82ypoZhjlDp7OwUV5H7MtGy2WfY=";
+@@ -21,6 +22,10 @@ buildOctavePackage rec {
+     hash = "sha256-S/CFXhoCFWx2MaHC82ypoZhjlDp7OwUV5H7MtGy2WfY=";
    };
  
++  requiredOctavePackages = [
++    signal
++  ];
++
    nativeBuildInputs = [
+     pkg-config
+     autoreconfHook
