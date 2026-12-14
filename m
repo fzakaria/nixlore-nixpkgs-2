@@ -1,52 +1,24 @@
-From: "jaredmontoya" <jaredmontoya@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sherpa-onnx: 1.13.8 -> 2.0.4
-Date: Sat, 12 Dec 2026 21:40:51 +0000
-Message-ID: <594460.rc4900773699@nixpkgs.nixlore.dev>
-In-Reply-To: <594460.patch.96c974f4f88b@nixpkgs.nixlore.dev>
-References: <594460@nixpkgs.nixlore.dev> <594460.patch.96c974f4f88b@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] linux_testing: 7.4-rc6 -> 7.4-rc7
+Date: Mon, 14 Dec 2026 02:32:21 +0000
+Message-ID: <602154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594460#discussion_r4900773699
-X-GitHub-Login: jaredmontoya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602154
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212214051.85dGqJwiY-myGa8oix_oLV2r9oyoTJqwGPhr7Rb9tn0@z>
 
-> diff --git a/pkgs/by-name/sh/sherpa-onnx/package.nix b/pkgs/by-name/sh/sherpa-onnx/package.nix
-> @@ -30,59 +30,59 @@ let
-> [...]
-> -        hash = "sha256-3bolvTXpxsdbxwbBJgAbjOjghNQO83BQ5qppY+g264s=";
-> +        url = "https://github.com/k2-fsa/kaldi-decoder/archive/refs/tags/v0.6.5.tar.gz";
-> +        hash = "sha256-Bf9LA1Drbhj2cNDHiQOzxdq0NuQyHf/ZDvFPJuptfIU=";
->        };
->      }
->      {
-> -      name = "piper-phonemize-f3ff95afc03640bc1399e113e83361192a2fafb4.zip";
-> +      name = "utf8proc-2.12.0.tar.gz";
+Bot-based backport to `release-26.05`, triggered by a label in #602106.
 
-`utf8proc` is in nixpkgs.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-[pkgs/by-name/ut/utf8proc/package.nix](https://github.com/NixOS/nixpkgs/blob/e0ce9285c1c1414e59338522c40823904e455bf0/pkgs/by-name/ut/utf8proc/package.nix#L13-L22)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-```diff
-   onnxruntime,
-+  utf8proc,
-```
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
-```diff
--    {
--      name = "utf8proc-2.12.0.tar.gz";
--      src = fetchurl {
--        url = "https://github.com/JuliaStrings/utf8proc/archive/refs/tags/v2.12.0.tar.gz";
--        hash = "sha256-9WQBHTiyiI1YPVELCOaf+hWqEXFV2xubSe8d/h+iURE=";
--      };
--    }
-```
-
-```diff
-     (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_KISSFFT" "${kissfft.src}")
-+    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_UTF8PROC" "${utf8proc.src}")
-```
-
-https://github.com/k2-fsa/sherpa-onnx/blob/v2.0.4/cmake/utf8proc.cmake#L52-L69
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/602154
+base-commit: 279129af5beaac4f9f667119caccc320a9a8818a
