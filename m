@@ -1,77 +1,54 @@
-From: "gerrydoro" <gerrydoro97@gmail.com>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] pcp: fix pmlogger-daily failing on store paths in pcp.conf
-Date: Fri, 20 Nov 2026 00:05:39 +0000
-Message-ID: <590676.patch.cda4f17b0ce5@nixpkgs.nixlore.dev>
-In-Reply-To: <590676@nixpkgs.nixlore.dev>
-References: <590676@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ast-grep: 0.51.3 -> 0.51.4
+Date: Mon, 14 Dec 2026 02:58:39 +0000
+Message-ID: <602163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590676/commits/cda4f17b0ce595048dd80f99e57bfce5e4985768
-X-GitHub-Login: gerrydoro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602163
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The packaged pcp.conf points PCP_REMOTE_ARCHIVE_DIR and PCP_SA_DIR at
-read-only store paths.  pmlogger_daily's do_compress cds into the
-former and exits 1 when that fails, so the nightly maintenance job
-fails on every NixOS host, and the pmlogger_daily_report callback
-would write its reports into the latter.
 
-pcp.env leaves variables already set in the environment untouched,
-so override both to /var/log/pcp subdirectories and create the
-reports directory via tmpfiles.
+Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
 
-Also add which to the services' PATH: pmlogger_daily probes helper
-executables with which(1) when registering merge callbacks, and
-without it the pmlogger_daily_report callback is never registered.
+## Things done
+Diff: https://github.com/ast-grep/ast-grep/compare/0.51.3...0.51.4
+Changelog: https://github.com/ast-grep/ast-grep/blob/0.51.4/CHANGELOG.md
 
-Assisted-By: Qwen4 35B-A3B on omlx with OpenCode
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- nixos/modules/services/monitoring/pcp.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
-
-diff --git a/nixos/modules/services/monitoring/pcp.nix b/nixos/modules/services/monitoring/pcp.nix
-index b27dc8c52f2c..f751b5d4488d 100644
---- a/nixos/modules/services/monitoring/pcp.nix
-+++ b/nixos/modules/services/monitoring/pcp.nix
-@@ -29,6 +29,8 @@ let
-     tmpDir = "/var/lib/pcp/tmp";
-     runDir = "/run/pcp";
-     archiveDir = "/var/log/pcp/pmlogger";
-+    remoteArchiveDir = "/var/log/pcp/pmproxy";
-+    saDir = "/var/log/pcp/sa";
-   };
- 
-   pmdaEntries = lib.concatStringsSep "\n" (
-@@ -71,6 +73,12 @@ let
-     PCP_TMP_DIR = paths.tmpDir;
-     PCP_RUN_DIR = paths.runDir;
-     PCP_ARCHIVE_DIR = paths.archiveDir;
-+    # The packaged pcp.conf points these at (read-only) store paths; the
-+    # maintenance scripts (pmlogger_daily) cd into the first and write
-+    # daily reports into the second.  pcp.env leaves variables already
-+    # set in the environment untouched, so overriding them here works.
-+    PCP_REMOTE_ARCHIVE_DIR = paths.remoteArchiveDir;
-+    PCP_SA_DIR = paths.saDir;
-     PWDCMND = "pwd";
-   };
- 
-@@ -131,6 +139,9 @@ let
-     pkgs.findutils
-     pkgs.util-linux
-     pkgs.procps
-+    # The PCP maintenance scripts (pmlogger_daily, ...) probe for helper
-+    # executables with which(1) when registering callbacks
-+    pkgs.which
-     cfg.package
-   ];
- in
-@@ -281,6 +292,7 @@ in
-       "d /var/log/pcp/pmlogger 0775 pcp pcp -"
-       "d /var/log/pcp/pmie     0775 pcp pcp -"
-       "d /var/log/pcp/pmproxy  0775 pcp pcp -"
-+      "d /var/log/pcp/sa       0775 pcp pcp -"
-       "d /run/pcp              0775 pcp pcp -"
-       "L+ /var/lib/pcp/pmns    - - - - ${cfg.package}/var/lib/pcp/pmns"
-       "L+ /var/lib/pcp/pmdas   - - - - ${cfg.package}/var/lib/pcp/pmdas"
+GitHub: https://github.com/NixOS/nixpkgs/pull/602163
+base-commit: f6899a7535d38cad0d44aff1c40c4da5842a85d5
