@@ -1,50 +1,77 @@
-From: "dmfrpro" <dmfrpro@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] optee: 4.7.0 -> 4.11.0, add new platforms
-Date: Mon, 14 Dec 2026 00:27:33 +0000
-Message-ID: <602133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] optee: 4.7.0 -> 4.11.0, add new platforms
+Date: Mon, 14 Dec 2026 01:10:43 +0000
+Message-ID: <602133.c7684285447@nixpkgs.nixlore.dev>
+In-Reply-To: <602133@nixpkgs.nixlore.dev>
+References: <602133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602133
-X-GitHub-Login: dmfrpro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602133#issuecomment-7684285447
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214002733.Ym_VTdqFvnbYDSDjefqdPRzZM4_9_dE3QJlEoGqShx0@z>
 
-## Things done
+## :white_check_mark: `nixpkgs-review` result
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
 
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+Command: `nixpkgs-review pr 602133`
+Commit: [`82fad4e0e16343714efc1a72da25903f9144beac`](https://github.com/NixOS/nixpkgs/commit/82fad4e0e16343714efc1a72da25903f9144beac) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/82fad4e0e16343714efc1a72da25903f9144beac..pull/602133/head))
+Merge: [`1c83391b6dfbe16af6210b2077d33f2ab8fd621b`](https://github.com/NixOS/nixpkgs/commit/1c83391b6dfbe16af6210b2077d33f2ab8fd621b)
 
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Triggered by @dmfrpro (45668671)
+Logs: https://github.com/dmfrpro/nixpkgs-review-gha/actions/runs/49188252579/attempts/1
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602133
-base-commit: 1bf774223f818274f16fb26c96c5ab86d2f4ff47
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- scp-firmware
+
+---
+### `aarch64-linux`
+:white_check_mark: 32 packages built:
+
+- optee-client
+- opteeAllwinnerA64
+- opteeAltera
+- opteeAutomotiveRd1ae
+- opteeAutomotiveRdAspen
+- opteeImxMx943evk
+- optee-test
+- opteeMediatekMt7981
+- opteeMediatekMt7986
+- opteeMediatekMt7987
+- opteeQcomCacao
+- opteeQcomIpq52xx
+- opteeQcomIpq96xx
+- opteeQcomKodiak
+- opteeQcomLemans
+- opteeQcomMonaco
+- opteeImxMx952evk
+- opteeQcomNord
+- opteeQemuAarch64
+- opteeQcomShikra
+- opteeRcarGen5X5H
+- opteeRockchipRK3399
+- opteeRockchipRK3576
+- opteeRockchipRK3588
+- opteeRpi4
+- opteeRpi5
+- opteeStm32mp2_235F_DK
+- opteeTegraT234
+- opteeTegraT264
+- scp-firmware
+- opteeAllwinnerA133
+- opteeQemuSbsa
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- scp-firmware
