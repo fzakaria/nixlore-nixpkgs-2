@@ -1,62 +1,60 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcitx5-vinput: 2.5.0 -> 3.0.1
-Date: Mon, 14 Dec 2026 03:45:01 +0000
-Message-ID: <602165.c7686861038@nixpkgs.nixlore.dev>
-In-Reply-To: <602165@nixpkgs.nixlore.dev>
-References: <602165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rublk: init at 0.2.19
+Date: Mon, 14 Dec 2026 03:45:11 +0000
+Message-ID: <601706.c7686863930@nixpkgs.nixlore.dev>
+In-Reply-To: <601706@nixpkgs.nixlore.dev>
+References: <601706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602165#issuecomment-7686861038
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601706#issuecomment-7686863930
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+I see. Thanks for letting me know
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+On Sun, Dec 13, 2026 at 7:38 PM Skye Soss ***@***.***> wrote:
 
-Command: `nixpkgs-review pr 602165`
-Commit: [`eb070eb277e60056c0e107c700f93c6d251957ce`](https://github.com/NixOS/nixpkgs/commit/eb070eb277e60056c0e107c700f93c6d251957ce) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/eb070eb277e60056c0e107c700f93c6d251957ce..pull/602165/head))
-Merge: [`7f65ac0f3249754c164af858612db7f875704cda`](https://github.com/NixOS/nixpkgs/commit/7f65ac0f3249754c164af858612db7f875704cda)
-
-Triggered by @mtul0729 (52401682)
-Logs: https://github.com/mtul0729/nixpkgs-review-gha/actions/runs/49205927485/attempts/1
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://mtul.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    mtul.cachix.org-1:WEuapLtfyNPLkcCbwQh3jLxVwEwQNcDXhru9lbuhDlo=
-  ' \
-  /nix/store/jm5j2q7dhmvhvw9ajz65fwnga5rmzx3v-fcitx5-vinput-lite-3.0.1 \
-  /nix/store/64wlymg4x69xpd3qm51clpac5yp6f7zf-fcitx5-vinput-3.0.1
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://mtul.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    mtul.cachix.org-1:WEuapLtfyNPLkcCbwQh3jLxVwEwQNcDXhru9lbuhDlo=
-  ' \
-  /nix/store/gxarv1gkfzhr783jablsqjx9xql8da3k-fcitx5-vinput-lite-3.0.1 \
-  /nix/store/mfffqmf9wahpgvc77syybhmlmn8d3fj2-fcitx5-vinput-3.0.1
-```
----
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- fcitx5-vinput-lite
-- fcitx5-vinput
-
----
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- fcitx5-vinput-lite
-- fcitx5-vinput
+> ***@***.**** commented on this pull request.
+> <https://github.com/NixOS/nixpkgs/pull/601706#discussion_r4908057380>
+> ------------------------------
+>
+> In pkgs/by-name/ru/rublk/package.nix
+> <https://github.com/NixOS/nixpkgs/pull/601706#discussion_r4908057380>:
+>
+> > +    owner = "ublk-org";
+> > +    repo = "rublk";
+> > +    tag = "v${finalAttrs.version}";
+> > +    hash = "sha256-1fVxfVB7wg8INsqe+DNRzOz4MAD+/QXDGzlqhbCFSBk=";
+> > +  };
+> > +
+> > +  cargoHash = "sha256-rWE6eAUup5W5MEYiZ8MbBzSoyo8IqtiFVGQcnSH8WCo=";
+> > +
+> > +  nativeBuildInputs = [
+> > +    rustPlatform.bindgenHook
+> > +    autoPatchelfHook
+> > +  ];
+> > +
+> > +  buildInputs = [ libgcc ];
+> > +
+> > +  runtimeDependencies = [ ocl-icd ];
+>
+> dlopened -- it depends on opencl3 <https://crates.io/crates/opencl3>
+> which ends up calling dlopen
+>
+> —
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/601706#discussion_r4908057380> or
+> unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/A3QHV6JYTX7U45OZECNVYND555OCPBFGORXXA2LDOOKIFJLWMFWHKZNHGQ2TIMRXGE3KI5DZOBS2U4TFOBXXG2LUN5ZHTAVFOZQWY5LFVI3DGMRUGM3TQNBSG2SHI6LQMWZXA5LMNRPXEZLROVSXG5C7OJSXM2LFO6BKK5TBNR2WLKRVHAYDCNBRGQYTQN5EOR4XAZNMOB2WY3C7OJSXC5LFON2IFJLWMFWHKZNKGY4TONRUGM4DGNRYUR2HS4DFUVUXG43VMWVGC5DUOJUWE5LUMVZZJAVFOZQWY5LFUR2HE5LFURXGC3LFXN2GQ4TFMFSF64DBOJ2GSY3JOBQW45C7MFRXI2LWNF2HTAVFOZQWY5LFVRYHK3DML5ZGK4LVMVZXJJDOMFWWLK3UNBZGKYLEL52HS4DFQKSXMYLMOVS2I5DSOVS2I3TBNVS2453BORRWQX3BMN2GS5TJOR4YFJLWMFWHKZNIGMYDQMBWGE3TTJDOMFWWLKDBMN2G64S7NFSKO5DSNFTWOZLSWVYHK3DML5ZGK4LVMVZXIX3SMV3GSZLXMVSKY43VMJVGKY3UL52HS4DFWFIHK3DMKJSXC5LFON2FEZLWNFSXO>
+> .
+> You are receiving this email because you were mentioned.
+>
+> Triage notifications on the go with GitHub Mobile for iOS
+> <https://apps.apple.com/app/apple-store/id1477376905?ct=notification-email&mt=8&pt=524675>
+> or Android
+> <https://play.google.com/store/apps/details?id=com.github.android&referrer=utm_campaign%3Dnotification-email%26utm_medium%3Demail%26utm_source%3Dgithub>
+> .
+>
+>
