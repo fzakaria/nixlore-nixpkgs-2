@@ -1,19 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "botahamec" <botahamec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audiobookshelf: 2.38.0 -> 2.39.0
-Date: Mon, 14 Dec 2026 00:18:25 +0000
-Message-ID: <602104.r6323198315@nixpkgs.nixlore.dev>
-In-Reply-To: <602104@nixpkgs.nixlore.dev>
-References: <602104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] nixos/airsonic: fix user setting
+Date: Mon, 14 Dec 2026 00:18:32 +0000
+Message-ID: <598482.c7683413193@nixpkgs.nixlore.dev>
+In-Reply-To: <598482@nixpkgs.nixlore.dev>
+References: <598482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602104#pullrequestreview-6323198315
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598482#issuecomment-7683413193
+X-GitHub-Login: botahamec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: adamcstephens <adamcstephens@users.noreply.github.com>
+@SuperSandro2000 Do you think you could approve this please?
