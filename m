@@ -1,21 +1,15 @@
-From: "YievCkim" <YievCkim@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SSHD needs network-online target when listenAddress is configured
-Date: Fri, 18 Apr 2025 19:26:31 +0000
-Message-ID: <105570.c2816066977@nixpkgs.nixlore.dev>
-In-Reply-To: <105570@nixpkgs.nixlore.dev>
-References: <105570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/appservice-discord: allow defining config in multiple places
+Date: Mon, 14 Dec 2026 00:52:06 +0000
+Message-ID: <317788.c7683981423@nixpkgs.nixlore.dev>
+In-Reply-To: <317788@nixpkgs.nixlore.dev>
+References: <317788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105570#issuecomment-2816066977
-X-GitHub-Login: YievCkim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317788#issuecomment-7683981423
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ```
-> boot.kernel.sysctl."net.ipv4.ip_nonlocal_bind" = 1;
-> ```
-> 
-> It allows applications to bind on a non-local address, which is what we need when sshd launches before requested IP/IPs is active.
-
-this solution seems very “global”. It allows all application to bind to a non local address.
+matrix-appservice-discord and its module were removed
