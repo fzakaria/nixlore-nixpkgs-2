@@ -1,63 +1,72 @@
-From: "mtul0729" <mtul0729@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fcitx5-vinput: 2.5.0 -> 3.0.1
-Date: Mon, 14 Dec 2026 03:11:02 +0000
-Message-ID: <602165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcitx5-vinput: 2.5.0 -> 3.0.1
+Date: Mon, 14 Dec 2026 03:24:26 +0000
+Message-ID: <602165.c7686515856@nixpkgs.nixlore.dev>
+In-Reply-To: <602165@nixpkgs.nixlore.dev>
+References: <602165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602165
-X-GitHub-Login: mtul0729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602165#issuecomment-7686515856
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214031102.993sG7gvrt-e_EmInmLIytMT2EkPX02CGa8S60bKzAQ@z>
 
-Update `fcitx5-vinput` from 2.5.0 to 3.0.1.
+## :white_check_mark: `nixpkgs-review` result
 
-Upstream 3.0 split the project into self-contained packages for Fcitx5, Fcitx4
-and IBus, and moved the repository to
-[`vinput-universe/vinput`](https://github.com/vinput-universe/vinput). This
-attribute keeps providing only the Fcitx5 frontend; the CMake flags now select
-it explicitly and disable the other two frontends.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
 
-Changelog: <https://github.com/vinput-universe/vinput/releases/tag/v3.0.1>
+Command: `nixpkgs-review pr 602165`
+Commit: [`2e3b16e072e0877a8289107b48b61fe24d5fcb31`](https://github.com/NixOS/nixpkgs/commit/2e3b16e072e0877a8289107b48b61fe24d5fcb31) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2e3b16e072e0877a8289107b48b61fe24d5fcb31..pull/602165/head))
+Merge: [`2ac678ba66c3046e7c28d1b9e2fbc068d7376913`](https://github.com/NixOS/nixpkgs/commit/2ac678ba66c3046e7c28d1b9e2fbc068d7376913)
 
-Prepared with Codex CLI 0.174.0 (model DeepSeek-V4.1-Flash); the submitter
-reviews it before marking the PR ready.
+Triggered by @mtul0729 (52401682)
+Logs: https://github.com/mtul0729/nixpkgs-review-gha/actions/runs/49203546504/attempts/1
 
-## Things done
+Download packages from cache:
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [x] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://mtul.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    mtul.cachix.org-1:WEuapLtfyNPLkcCbwQh3jLxVwEwQNcDXhru9lbuhDlo=
+  ' \
+  /nix/store/m5kdp4fmiqi0p1j2czpqily7j8jiqvyr-nixpkgs-manual-27.05 \
+  /nix/store/jm5j2q7dhmvhvw9ajz65fwnga5rmzx3v-fcitx5-vinput-lite-3.0.1 \
+  /nix/store/64wlymg4x69xpd3qm51clpac5yp6f7zf-fcitx5-vinput-3.0.1
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://mtul.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    mtul.cachix.org-1:WEuapLtfyNPLkcCbwQh3jLxVwEwQNcDXhru9lbuhDlo=
+  ' \
+  /nix/store/dn5slhh3879hw9kp5rpn4dim11ncvjdv-nixpkgs-manual-27.05 \
+  /nix/store/gxarv1gkfzhr783jablsqjx9xql8da3k-fcitx5-vinput-lite-3.0.1 \
+  /nix/store/mfffqmf9wahpgvc77syybhmlmn8d3fj2-fcitx5-vinput-3.0.1
+```
+---
+### `x86_64-linux`
+:fast_forward: 1 package blacklisted:
 
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+- tests.nixos-functions.nixos-test
+:white_check_mark: 3 packages built:
 
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+- nixpkgs-manual
+- fcitx5-vinput-lite
+- fcitx5-vinput
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602165
-base-commit: f6899a7535d38cad0d44aff1c40c4da5842a85d5
+### `aarch64-linux`
+:fast_forward: 1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+:white_check_mark: 3 packages built:
+
+- nixpkgs-manual
+- fcitx5-vinput-lite
+- fcitx5-vinput
