@@ -1,52 +1,27 @@
-From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] calibre: 9.17.0 -> 9.19.0
-Date: Wed, 09 Dec 2026 06:20:42 +0000
-Message-ID: <599705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] build-support/rustc-wrapper: Enforce -crt-static and link-self-contained=no on dynamic musl
+Date: Mon, 14 Dec 2026 02:15:10 +0000
+Message-ID: <591914.rc4907624245@nixpkgs.nixlore.dev>
+In-Reply-To: <591914.patch.9f5abd14a921@nixpkgs.nixlore.dev>
+References: <591914@nixpkgs.nixlore.dev> <591914.patch.9f5abd14a921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599705
-X-GitHub-Login: sempiternal-aurora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591914#discussion_r4907624245
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261209062042.abyYhMl3b8VysS3__RCbDLDQamxRHpEYNqB6JmzCX-U@z>
 
-Updates to calibre, including adding a new dependency and refactoring the code a little.
+> diff --git a/pkgs/build-support/rust/rustc-wrapper/default.nix b/pkgs/build-support/rust/rustc-wrapper/default.nix
+> @@ -25,9 +25,11 @@ let
+> [...]
+>    # because rustc does not support +crt-static host platforms
+>    # anyway.
+> -  defaultArgs = lib.optionalString (
+> -    with rustc-unwrapped.stdenv.targetPlatform; isMusl && !isStatic
+> -  ) "-C target-feature=-crt-static";
+> +  defaultArgs = lib.concatStringsSep " " (
+> +    with rustc-unwrapped.stdenv.targetPlatform;
+> +    lib.optional isMusl "-C link-self-contained=no"
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/599705
-base-commit: 21f8d38110e0ee1b2da1d2c7a284984891e9e898
+perhaps a silly question, im not certain of all the mechanics around here. does unconditionally passing `-Clink-self-contained=no` make sense if one is using the rustc wrapper outside of nix builds? +crt-static does make sense to me, since it's how the target is defined. but outside of a nix build, is it a guarantee that folks will have the resources that are normally available, like the correct libunwind/libc and whatnot? and if it's not a guarantee, do we care about the use cases that breaks?
