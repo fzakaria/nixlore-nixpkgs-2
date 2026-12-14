@@ -1,18 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_pantheon.xdg-desktop-portal-pantheon_8.2.0-?= =?utf-8?q?unstable-2026-06-04_=E2=86=92_8.3.0?=
-Date: Mon, 14 Dec 2026 00:23:41 +0000
-Message-ID: <602102.c7683508542@nixpkgs.nixlore.dev>
-In-Reply-To: <602102@nixpkgs.nixlore.dev>
-References: <602102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] percona-server_8_0: fix mysqld_safe.sh FIND_PROC resolution
+Date: Mon, 14 Dec 2026 00:24:22 +0000
+Message-ID: <421764.c7683520136@nixpkgs.nixlore.dev>
+In-Reply-To: <421764@nixpkgs.nixlore.dev>
+References: <421764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/602102#issuecomment-7683508542
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421764#issuecomment-7683520136
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214002341.3p2OTmHD9c8NwgAOBgULWeNZXnM7Wg87aYtUd6kFvrU@z>
 
-Ah apologies, seems like searching for open PRs with `xdg-desktop-portal-pantheon` doesn't show #601757 as a result, which includes the requested bump. Thanks GitHub…
-
-Consider this a backport-to-stable request then, yeah. >\~>
+'percona-server_8_0' reaches end of life on 2026-04-30 and has been removed
