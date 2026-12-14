@@ -1,15 +1,19 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers/teams: add xr team
-Date: Sun, 13 Dec 2026 23:51:02 +0000
-Message-ID: <602120.c7682922909@nixpkgs.nixlore.dev>
-In-Reply-To: <602120@nixpkgs.nixlore.dev>
-References: <602120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] croaring: 5.6.0 -> 5.6.1
+Date: Mon, 14 Dec 2026 00:01:22 +0000
+Message-ID: <601929.r6323103546@nixpkgs.nixlore.dev>
+In-Reply-To: <601929@nixpkgs.nixlore.dev>
+References: <601929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602120#issuecomment-7682922909
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601929#pullrequestreview-6323103546
+X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Waiting for https://github.com/NixOS/nixpkgs/pull/602125
+Approved.
+
+LGTM.
+
+Reviewed-by: shymega <shymega@users.noreply.github.com>
