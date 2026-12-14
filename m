@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trusttunnel-endpoint: 1.1.0 -> 1.3.1
-Date: Mon, 14 Dec 2026 01:14:18 +0000
-Message-ID: <602132.merged.1797210858@nixpkgs.nixlore.dev>
-In-Reply-To: <602132@nixpkgs.nixlore.dev>
-References: <602132@nixpkgs.nixlore.dev>
+Subject: Re: linuxPackages_latest.anbox fails to build (kallsyms_lookup_name)
+Date: Mon, 14 Dec 2026 01:14:54 +0000
+Message-ID: <91367.c7684357327@nixpkgs.nixlore.dev>
+In-Reply-To: <91367@nixpkgs.nixlore.dev>
+References: <91367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602132
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91367#issuecomment-7684357327
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fa53df956b82d65b36eee620f522d04832774f45.
+Was dropped: https://github.com/NixOS/nixpkgs/commit/310cc429402
