@@ -1,34 +1,27 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "dmfrpro" <dmfrpro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.willow: unpin flit-core
-Date: Mon, 14 Dec 2026 00:32:13 +0000
-Message-ID: <602135.patch.a9cdf45b9355@nixpkgs.nixlore.dev>
-In-Reply-To: <602135@nixpkgs.nixlore.dev>
-References: <602135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] optee: 4.7.0 -> 4.11.0, add new platforms
+Date: Mon, 14 Dec 2026 00:32:18 +0000
+Message-ID: <602133.rc4907132680@nixpkgs.nixlore.dev>
+In-Reply-To: <602133.patch.82fad4e0e163@nixpkgs.nixlore.dev>
+References: <602133@nixpkgs.nixlore.dev> <602133.patch.82fad4e0e163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602135/commits/a9cdf45b9355b86f8d4e476cb938126cbf2076c8
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602133#discussion_r4907132680
+X-GitHub-Login: dmfrpro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/willow/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+> diff --git a/pkgs/misc/optee-os/default.nix b/pkgs/misc/optee-os/default.nix
+> @@ -120,28 +155,157 @@ let
+> [...]
+> +  opteeAltera = buildOptee {
+> +    platform = "altera";
+> +    extraMeta.platforms = [ "aarch64-linux" ];
+> +  };
+> +
+> +  opteeAutomotiveRd1ae = buildOptee {
+> +    platform = "automotive_rd";
+> +    patches = [ ./rd1ae-max-pe-per-cpu.patch ];
 
-diff --git a/pkgs/development/python-modules/willow/default.nix b/pkgs/development/python-modules/willow/default.nix
-index 987eaad438dc..80781e412ed7 100644
---- a/pkgs/development/python-modules/willow/default.nix
-+++ b/pkgs/development/python-modules/willow/default.nix
-@@ -24,6 +24,11 @@ buildPythonPackage rec {
-     hash = "sha256-vboQwOEDRdbwmLT2EW1iF98ZuyzEzlrP2k2ZcvVKjFE=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail 'flit_core >=3.2,<4' flit_core
-+  '';
-+
-   build-system = [ flit-core ];
- 
-   dependencies = [
+OP-TEE core team disables this platform on CI build so I caught a build failure. Since patch file is trivial, let's keep it here, I will send a PR to optee_os
