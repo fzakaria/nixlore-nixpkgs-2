@@ -1,60 +1,38 @@
-From: "ravenjoad" <ravenjoad@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Octave packages/fix audio tests
-Date: Mon, 14 Dec 2026 03:46:57 +0000
-Message-ID: <602173@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] octavePackages.audio: 2.0.12 -> 2.0.13
+Date: Mon, 14 Dec 2026 03:46:58 +0000
+Message-ID: <602173.patch.c3c54ef2a84e@nixpkgs.nixlore.dev>
+In-Reply-To: <602173@nixpkgs.nixlore.dev>
+References: <602173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602173
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602173/commits/c3c54ef2a84e866bf3bca03b17d9d44d1ab918e0
 X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-```
-Summary:
-
-  PASS                              166
-  FAIL                                0
-
-See the file fntests.log for additional details.
-
-0 (of 35) .m files have no tests.
-```
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602173
-base-commit: 114d9dd88ce1124dfb2c7a01305d52609e393b50
+ pkgs/development/octave-modules/audio/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/octave-modules/audio/default.nix b/pkgs/development/octave-modules/audio/default.nix
+index efd06c62dadf..d25afb0d170c 100644
+--- a/pkgs/development/octave-modules/audio/default.nix
++++ b/pkgs/development/octave-modules/audio/default.nix
+@@ -12,13 +12,13 @@
+ 
+ buildOctavePackage rec {
+   pname = "audio";
+-  version = "2.0.12";
++  version = "2.0.13";
+ 
+   src = fetchFromGitHub {
+     owner = "gnu-octave";
+     repo = "octave-audio";
+     tag = "release-${version}";
+-    hash = "sha256-DO7tNnYIJME08u8Kxbgkq8D4ZT0dvxiqK2deJEWmCyU=";
++    hash = "sha256-S/CFXhoCFWx2MaHC82ypoZhjlDp7OwUV5H7MtGy2WfY=";
+   };
+ 
+   nativeBuildInputs = [
