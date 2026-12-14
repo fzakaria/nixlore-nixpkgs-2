@@ -1,15 +1,17 @@
-From: "ZeikoFr" <ZeikoFr@users.noreply.github.com>
+From: "Wulfsta" <Wulfsta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Some cursor themes contain empty cursor files (numix-cursor-theme, capitaine-cursors)
-Date: Mon, 07 Dec 2026 15:47:11 +0000
-Message-ID: <98481.closed.1796658431@nixpkgs.nixlore.dev>
-In-Reply-To: <98481@nixpkgs.nixlore.dev>
-References: <98481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-klipper-exporter: 0.16.0 -> 0.17.0
+Date: Mon, 14 Dec 2026 02:04:07 +0000
+Message-ID: <601090.r6323786917@nixpkgs.nixlore.dev>
+In-Reply-To: <601090@nixpkgs.nixlore.dev>
+References: <601090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98481
-X-GitHub-Login: ZeikoFr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601090#pullrequestreview-6323786917
+X-GitHub-Login: Wulfsta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: Wulfsta <Wulfsta@users.noreply.github.com>
