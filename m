@@ -1,48 +1,64 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trusttunnel-endpoint: 1.1.0 -> 1.3.1
-Date: Mon, 14 Dec 2026 00:25:20 +0000
-Message-ID: <602132.patch.35b8fc028022@nixpkgs.nixlore.dev>
-In-Reply-To: <602132@nixpkgs.nixlore.dev>
-References: <602132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imagemagick: 7.1.2-37 -> 7.1.2-38
+Date: Mon, 14 Dec 2026 00:26:04 +0000
+Message-ID: <602023.c7683549060@nixpkgs.nixlore.dev>
+In-Reply-To: <602023@nixpkgs.nixlore.dev>
+References: <602023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602132/commits/35b8fc028022d17c26fad319feb16f777ada6658
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602023#issuecomment-7683549060
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/trusttunnel-endpoint/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/tr/trusttunnel-endpoint/package.nix b/pkgs/by-name/tr/trusttunnel-endpoint/package.nix
-index 45a5fc86c446..b6de0c4a99ab 100644
---- a/pkgs/by-name/tr/trusttunnel-endpoint/package.nix
-+++ b/pkgs/by-name/tr/trusttunnel-endpoint/package.nix
-@@ -12,14 +12,14 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "trusttunnel-endpoint";
--  version = "1.1.0";
-+  version = "1.3.1";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "TrustTunnel";
-     repo = "TrustTunnel";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-4cItVXJNGSFihHXWMpLKx/qJABwLZCvlJYGw2nM9SHY=";
-+    hash = "sha256-wn/ikm8ZlycFPvzToimJVW0t0AJMKurFKVtg9xoDIuA=";
-   };
- 
-   cargoPatches = [
-@@ -30,7 +30,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     ./boring-v5.patch
-   ];
- 
--  cargoHash = "sha256-wZbyro1ozP+h/o8MocgI8FxeJHfEzessWfNObfc4CEg=";
-+  cargoHash = "sha256-rCyyosimvIMiyp7IBligjURUTiW0nzoOWFesV+HmMEE=";
- 
-   postPatch = ''
-     substituteInPlace $cargoDepsCopy/*/boring-sys-*/build/main.rs $cargoDepsCopy/*/quiche-*/src/build.rs \
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 602023 --package imagemagickBig --package imagemagick_light --package imagemagick --package imagemagick.tests`
+Commit: `13e0ef2a91059b9b270451676eaee44d5512cdeb`
+
+---
+### `x86_64-linux`
+
+  ❌ 1 package failed to build:
+
+- imagemagick.tests.willow
+
+  ✅ 4 tests built:
+
+- imagemagick.tests.ImageMagick
+- imagemagick.tests.pkg-config
+- imagemagick.tests.nixos-icons
+- imagemagick.tests.img2pdf
+
+  ✅ 3 packages built:
+
+- imagemagick
+- imagemagick_light
+- imagemagickBig
+
+---
+
+imagemagick.tests.willow
+<pre>Sourcing pytest-check-hook
+Using pytestCheckPhase
+Running phase: unpackPhase
+unpacking source archive /nix/store/g2l8qzvk88pa45j6ikdzfsigdjnd3ap4-source
+source root is source
+setting SOURCE_DATE_EPOCH to timestamp 315619200 of file &quot;source/willow/utils/deprecation.py&quot;
+Running phase: patchPhase
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+Running phase: configurePhase
+no configure script, doing nothing
+Running phase: buildPhase
+Executing pypaBuildPhase
+Creating a wheel...
+pypa build flags: --no-isolation --outdir dist/ --wheel
+* Getting build dependencies for wheel...
+
+ERROR Unmet dependencies (checked against /nix/store/m25558qh08q0f75xw8nkmffjhnrm55n6-python3-3.14.11/bin/python3.14):
+        flit_core&lt;4,&gt;=3.2
+                wanted: &lt;4,&gt;=3.2
+                found: 4.2.0</pre>
