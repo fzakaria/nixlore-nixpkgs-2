@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] xvfb-run: enable structuredAttrs, use hash (#600038)
-Date: Sat, 12 Dec 2026 15:20:52 +0000
-Message-ID: <601400.patch.d0b0af339ebd@nixpkgs.nixlore.dev>
-In-Reply-To: <601400@nixpkgs.nixlore.dev>
-References: <601400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] taskflow: fix build with clang 22+
+Date: Mon, 14 Dec 2026 01:03:30 +0000
+Message-ID: <597802.merged.1797210210@nixpkgs.nixlore.dev>
+In-Reply-To: <597802@nixpkgs.nixlore.dev>
+References: <597802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/d0b0af339ebd67265fcb638a0627a2b82f625c0a
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597802
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit d0b0af339ebd67265fcb638a0627a2b82f625c0a is a merge and has no patch of its own.]
+Merged into staging-next as 825b300aaad2a84ddd56c2141d54162f198be7d2.
