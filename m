@@ -1,16 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_testing: 7.4-rc6 -> 7.4-rc7
-Date: Mon, 14 Dec 2026 02:32:31 +0000
-Message-ID: <602106.c7685641189@nixpkgs.nixlore.dev>
-In-Reply-To: <602106@nixpkgs.nixlore.dev>
-References: <602106@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-26.11] yt-dlp: 2026.11.23 -> 2026.12.12; python3Packages.yt-dlp-ejs: 0.8.0 -> 0.9.0
+Date: Mon, 14 Dec 2026 02:32:34 +0000
+Message-ID: <602157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602106#issuecomment-7685641189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602157
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #602156
+Bot-based backport to `release-26.11`, triggered by a label in #598223.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/602157
+base-commit: 1830864353a2701b04cdfca9f963758710383024
