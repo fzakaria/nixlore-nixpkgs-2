@@ -1,72 +1,44 @@
-From: "myul" <hdx0729@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fcitx5-vinput: 2.5.0 -> 3.0.1
-Date: Mon, 14 Dec 2026 03:11:03 +0000
-Message-ID: <602165.patch.eb070eb277e6@nixpkgs.nixlore.dev>
-In-Reply-To: <602165@nixpkgs.nixlore.dev>
-References: <602165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rublk: init at 0.2.19
+Date: Mon, 14 Dec 2026 03:31:04 +0000
+Message-ID: <601706.c7686628220@nixpkgs.nixlore.dev>
+In-Reply-To: <601706@nixpkgs.nixlore.dev>
+References: <601706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602165/commits/eb070eb277e60056c0e107c700f93c6d251957ce
-X-GitHub-Login: mtul0729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601706#issuecomment-7686628220
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/vinput-universe/vinput/releases/tag/v3.0.1
+## :white_check_mark: `nixpkgs-review` result
 
-Upstream 3.0 split the project into self-contained Fcitx5, Fcitx4 and IBus
-frontends and moved the repository to vinput-universe/vinput. Keep this
-attribute on the Fcitx5 frontend and select it explicitly in the CMake flags.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
 
-Assisted-by: Codex CLI 0.174.0 (model DeepSeek-V4.1-Flash)
+Command: `nixpkgs-review pr 601706`
+Commit: [`d9b083323aa11bf18d7914b267e2b4f7d0f44beb`](https://github.com/NixOS/nixpkgs/commit/d9b083323aa11bf18d7914b267e2b4f7d0f44beb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d9b083323aa11bf18d7914b267e2b4f7d0f44beb..pull/601706/head))
+Merge: [`c22cae370a6151a6ed686845137e7c3134d96032`](https://github.com/NixOS/nixpkgs/commit/c22cae370a6151a6ed686845137e7c3134d96032)
+
+Triggered by @evanwporter (115374841)
+Logs: https://github.com/evanwporter/nixpkgs-review-gha/actions/runs/49205324427/attempts/1
+
 ---
- pkgs/by-name/fc/fcitx5-vinput/package.nix | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-diff --git a/pkgs/by-name/fc/fcitx5-vinput/package.nix b/pkgs/by-name/fc/fcitx5-vinput/package.nix
-index 6edd2b2328ed..482c39470640 100644
---- a/pkgs/by-name/fc/fcitx5-vinput/package.nix
-+++ b/pkgs/by-name/fc/fcitx5-vinput/package.nix
-@@ -25,16 +25,16 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fcitx5-vinput" + lib.optionalString (!enableLocalAsr) "-lite";
--  version = "2.5.0";
-+  version = "3.0.1";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
- 
-   src = fetchFromGitHub {
--    owner = "fcitx5-vinput";
--    repo = "fcitx5-vinput";
-+    owner = "vinput-universe";
-+    repo = "vinput";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-T1DI9WXTWJ8pNbCa1JHbLyvbpt4oqaGtDb48cBsq89U=";
-+    hash = "sha256-GJ9M7hVcvXII43OcElI8O/XlCSXWCJSHR8qCb573EOI=";
-   };
- 
-   nativeBuildInputs = [
-@@ -63,6 +63,12 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   cmakeFlags = [
-+    # v3.0 split the frontends into self-contained packages; this attribute is
-+    # the Fcitx5 one, so never build the Fcitx4 or IBus frontends here.
-+    (lib.cmakeBool "VINPUT_BUILD_CORE" true)
-+    (lib.cmakeBool "VINPUT_BUILD_FCITX5_ADDON" true)
-+    (lib.cmakeBool "VINPUT_BUILD_FCITX4_ADDON" false)
-+    (lib.cmakeBool "VINPUT_BUILD_IBUS_FRONTEND" false)
-     # "bundled" copies the sherpa-onnx and onnxruntime libraries that find_library() located
-     # out of the store into $out/lib/fcitx5-vinput, and points the daemon's INSTALL_RPATH at
-     # that directory. "system" links against the store copies instead and installs nothing.
-@@ -98,7 +104,7 @@ stdenv.mkDerivation (finalAttrs: {
-         "Voice input addon for Fcitx5 with local and cloud ASR"
-       else
-         "Voice input addon for Fcitx5 with only cloud ASR";
--    homepage = "https://github.com/fcitx5-vinput/fcitx5-vinput";
-+    homepage = "https://github.com/vinput-universe/vinput";
-     license = lib.licenses.gpl3Only;
-     maintainers = with lib.maintainers; [ myul ];
-     platforms = lib.platforms.linux;
+- rublk
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- rublk
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
