@@ -1,24 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Jost Alemann" <alemann@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-26.05] yt-dlp: 2026.11.23 -> 2026.12.12; python3Packages.yt-dlp-ejs: 0.8.0 -> 0.9.0
-Date: Mon, 14 Dec 2026 02:32:24 +0000
-Message-ID: <602155@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.yt-dlp-ejs: 0.8.0 -> 0.9.0
+Date: Mon, 14 Dec 2026 02:32:25 +0000
+Message-ID: <602155.patch.207ab5a05317@nixpkgs.nixlore.dev>
+In-Reply-To: <602155@nixpkgs.nixlore.dev>
+References: <602155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602155/commits/207ab5a05317004b5b8bea938bdb3f13097d7fb7
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #598223.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://github.com/yt-dlp/ejs/releases/tag/0.9.0
+Diff: https://github.com/yt-dlp/ejs/compare/0.8.0...0.9.0
+(cherry picked from commit 9ec36fda2d62348f8150b9856b30fb38f2318d21)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602155
-base-commit: 279129af5beaac4f9f667119caccc320a9a8818a
+ pkgs/development/python-modules/yt-dlp-ejs/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/yt-dlp-ejs/default.nix b/pkgs/development/python-modules/yt-dlp-ejs/default.nix
+index 00047e652387..c6824f351c66 100644
+--- a/pkgs/development/python-modules/yt-dlp-ejs/default.nix
++++ b/pkgs/development/python-modules/yt-dlp-ejs/default.nix
+@@ -14,14 +14,14 @@ let
+ in
+ buildPythonPackage rec {
+   pname = "yt-dlp-ejs";
+-  version = "0.8.0";
++  version = "0.9.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "yt-dlp";
+     repo = "ejs";
+     tag = version;
+-    hash = "sha256-+tOA9sPk0BGJHFQCoAC8y5Bz3UcjgIPDQ8WDPkRlW5k=";
++    hash = "sha256-FcPmzfDM+mkxAxY4+MsMjgelQdb33z81351pNeBFKaM=";
+   };
+ 
+   pnpmDeps = fetchPnpmDeps {
+@@ -32,7 +32,7 @@ buildPythonPackage rec {
+       pnpm
+       ;
+     fetcherVersion = 3;
+-    hash = "sha256-4qMOAl9Dbe1oYSRIeP7oPcV/+P8NLdIYvSNxaz0h+Z0=";
++    hash = "sha256-95++ahL7kOLuD79jwYy4Qs7K2Ai8OCqib/0ZzN2c4+c=";
+   };
+ 
+   build-system = [
