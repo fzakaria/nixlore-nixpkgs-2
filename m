@@ -1,15 +1,15 @@
-From: "erics118" <erics118@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llmman: init at 0.1.803, docker-sbx: add llmman support
-Date: Mon, 14 Dec 2026 01:35:03 +0000
-Message-ID: <601324.c7684685826@nixpkgs.nixlore.dev>
-In-Reply-To: <601324@nixpkgs.nixlore.dev>
-References: <601324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] ardour_8, connman_dmenu, das_watchdog, lsp-plugins and 5 more: enable strictDeps and structuredAttrs
+Date: Mon, 14 Dec 2026 01:35:27 +0000
+Message-ID: <600695.c7684692305@nixpkgs.nixlore.dev>
+In-Reply-To: <600695@nixpkgs.nixlore.dev>
+References: <600695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601324#issuecomment-7684685826
-X-GitHub-Login: erics118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600695#issuecomment-7684692305
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll try to test this in the upcoming week
+@mweinelt Why did you close this?
