@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "kleinbem" <kleinbem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: discord-screenaudio logs out on close
-Date: Mon, 14 Dec 2026 01:11:50 +0000
-Message-ID: <273454.closed.1797210710@nixpkgs.nixlore.dev>
-In-Reply-To: <273454@nixpkgs.nixlore.dev>
-References: <273454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] block-catch: init at 0.5.1
+Date: Mon, 14 Dec 2026 01:12:07 +0000
+Message-ID: <580909.c7684309356@nixpkgs.nixlore.dev>
+In-Reply-To: <580909@nixpkgs.nixlore.dev>
+References: <580909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273454
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580909#issuecomment-7684309356
+X-GitHub-Login: kleinbem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+@reckenrode the Darwin build is confirmed now, not just eval-checked. This run built block-catch on aarch64-darwin, and berd (#580616, same block-catch tree as here) uses it as its Catch sidecar with tests passing: https://github.com/kleinbem/nixpkgs-review-gha/actions/runs/48929439229        
+                                            
+Could you have another look when you get a chance? berd is stacked on this one.
