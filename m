@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_ideviceinstaller_1.1.1+date=3D2023-04-30_?= =?utf-8?q?=E2=86=92_1.1.1-unstable-2024-05-18?=
-Date: Mon, 14 Dec 2026 01:18:52 +0000
-Message-ID: <342736.closed.1797211132@nixpkgs.nixlore.dev>
-In-Reply-To: <342736@nixpkgs.nixlore.dev>
-References: <342736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redumper: 778 -> 779
+Date: Mon, 14 Dec 2026 01:19:00 +0000
+Message-ID: <602090.r6323526177@nixpkgs.nixlore.dev>
+In-Reply-To: <602090@nixpkgs.nixlore.dev>
+References: <602090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342736
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602090#pullrequestreview-6323526177
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
