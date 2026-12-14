@@ -1,27 +1,15 @@
-From: "evanwporter" <evanwporter@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weavon: init at 0.3.1
-Date: Mon, 14 Dec 2026 03:12:20 +0000
-Message-ID: <602159.rc4907930770@nixpkgs.nixlore.dev>
-In-Reply-To: <602159.patch.3d928b8542d2@nixpkgs.nixlore.dev>
-References: <602159@nixpkgs.nixlore.dev> <602159.patch.3d928b8542d2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sentry-native: 0.17.7 -> 0.17.8
+Date: Mon, 14 Dec 2026 03:12:26 +0000
+Message-ID: <600269.merged.1797217946@nixpkgs.nixlore.dev>
+In-Reply-To: <600269@nixpkgs.nixlore.dev>
+References: <600269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602159#discussion_r4907930770
-X-GitHub-Login: evanwporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600269
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/we/weavon/package.nix b/pkgs/by-name/we/weavon/package.nix
-> @@ -0,0 +1,71 @@
-> [...]
-> +  doInstallCheck = true;
-> +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-> +    description = "Pandoc-compatible document converter written in Rust";
-> +    longDescription = ''
-> +      Weavon is a fast, single-binary document converter and publishing tool written in Rust.
-
-I don’t think you need to refer to this as a “single binary”. Usually that’s a given xd
+Merged into master as 0e25cde97916a34368afa0a49c8ccec934afd443.
