@@ -1,30 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dmfrpro" <dmfrpro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] september: 0.6.1 -> 0.7.1
-Date: Mon, 14 Dec 2026 00:44:34 +0000
-Message-ID: <602048.c7683858271@nixpkgs.nixlore.dev>
-In-Reply-To: <602048@nixpkgs.nixlore.dev>
-References: <602048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] optee: 4.7.0 -> 4.11.0, add new platforms
+Date: Mon, 14 Dec 2026 00:44:43 +0000
+Message-ID: <602133.rc4907189131@nixpkgs.nixlore.dev>
+In-Reply-To: <602133.rc4907132680@nixpkgs.nixlore.dev>
+References: <602133@nixpkgs.nixlore.dev> <602133.rc4907132680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602048#issuecomment-7683858271
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602133#discussion_r4907189131
+X-GitHub-Login: dmfrpro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mjm wants to merge this PR.
+> diff --git a/pkgs/misc/optee-os/default.nix b/pkgs/misc/optee-os/default.nix
+> @@ -120,28 +155,157 @@ let
+> [...]
+> +  opteeAltera = buildOptee {
+> +    platform = "altera";
+> +    extraMeta.platforms = [ "aarch64-linux" ];
+> +  };
+> +
+> +  opteeAutomotiveRd1ae = buildOptee {
+> +    platform = "automotive_rd";
+> +    patches = [ ./rd1ae-max-pe-per-cpu.patch ];
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: mjm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: mjm is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+https://github.com/OP-TEE/optee_os/pull/8381
