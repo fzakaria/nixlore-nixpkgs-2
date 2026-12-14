@@ -1,15 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvmPackages_git: 24.0.0-unstable-2026-11-22 -> 24.0.0-unstable-2026-12-06
-Date: Mon, 14 Dec 2026 01:13:04 +0000
-Message-ID: <595403.merged.1797210784@nixpkgs.nixlore.dev>
-In-Reply-To: <595403@nixpkgs.nixlore.dev>
-References: <595403@nixpkgs.nixlore.dev>
+Subject: Re: vokoscreen fails to record
+Date: Mon, 14 Dec 2026 01:13:09 +0000
+Message-ID: <258103.c7684327113@nixpkgs.nixlore.dev>
+In-Reply-To: <258103@nixpkgs.nixlore.dev>
+References: <258103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595403
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258103#issuecomment-7684327113
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c5d27ca81856ef0d20b7a775c316b8820bc2790c.
+'vokoscreen' has been replaced by vokoscreen-ng
