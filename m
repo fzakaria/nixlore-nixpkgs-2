@@ -1,16 +1,15 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teams/obs: init
-Date: Mon, 14 Dec 2026 00:21:42 +0000
-Message-ID: <601740.c7683474635@nixpkgs.nixlore.dev>
-In-Reply-To: <601740@nixpkgs.nixlore.dev>
-References: <601740@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_pantheon.xdg-desktop-portal-pantheon_8.2.0-?= =?utf-8?q?unstable-2026-06-04_=E2=86=92_8.3.0?=
+Date: Mon, 14 Dec 2026 00:23:41 +0000
+Message-ID: <602102.c7683508542@nixpkgs.nixlore.dev>
+In-Reply-To: <602102@nixpkgs.nixlore.dev>
+References: <602102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601740#issuecomment-7683474635
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/602102#issuecomment-7683508542
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214002142.cfnURfcbNVlaaxIetQ3YDGgUkSG0ktRiAybFttWuRMI@z>
 
-(your team was approved and synced)
+Ah apologies, seems like searching for open PRs with `xdg-desktop-portal-pantheon` doesn't show #601757 as a result… Consider this a backport-to-stable request then, yeah. >\~>
