@@ -1,43 +1,24 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] yt-dlp: 2026.12.06 -> 2026.12.12
-Date: Mon, 14 Dec 2026 02:32:27 +0000
-Message-ID: <602155.patch.885aaf690893@nixpkgs.nixlore.dev>
-In-Reply-To: <602155@nixpkgs.nixlore.dev>
-References: <602155@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] linux_testing: 7.4-rc6 -> 7.4-rc7
+Date: Mon, 14 Dec 2026 02:32:29 +0000
+Message-ID: <602156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602155/commits/885aaf690893a2165f5bf65215c0c3389fe2da2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602156
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/yt-dlp/yt-dlp/compare/2026.12.06...2026.12.12
+Bot-based backport to `release-26.11`, triggered by a label in #602106.
 
-Changelog: https://github.com/yt-dlp/yt-dlp/blob/2026.12.12/Changelog.md
-(cherry picked from commit 2431d5934eb356805f56e13fe9e0a93232d1c838)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/by-name/yt/yt-dlp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/yt/yt-dlp/package.nix b/pkgs/by-name/yt/yt-dlp/package.nix
-index 30a61e574792..600caa571d0b 100644
---- a/pkgs/by-name/yt/yt-dlp/package.nix
-+++ b/pkgs/by-name/yt/yt-dlp/package.nix
-@@ -32,14 +32,14 @@ python3Packages.buildPythonApplication rec {
-   # The websites yt-dlp deals with are a very moving target. That means that
-   # downloads break constantly. Because of that, updates should always be backported
-   # to the latest stable release.
--  version = "2026.12.06";
-+  version = "2026.12.12";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "yt-dlp";
-     repo = "yt-dlp";
-     tag = version;
--    hash = "sha256-JVbE0mhbrygY9w3sKAf7kUawz9flY4UXHF+W1WsZSRw=";
-+    hash = "sha256-5cO2Eoym8PiAx0fk77C59Yrlk2+YcVaSwNdH7OT4Vzg=";
-   };
- 
-   postPatch = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/602156
+base-commit: 1830864353a2701b04cdfca9f963758710383024
