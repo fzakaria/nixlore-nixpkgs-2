@@ -1,43 +1,36 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] yt-dlp: 2026.12.06 -> 2026.12.12
-Date: Mon, 14 Dec 2026 02:32:37 +0000
-Message-ID: <602157.patch.b38b95dad2b7@nixpkgs.nixlore.dev>
-In-Reply-To: <602157@nixpkgs.nixlore.dev>
-References: <602157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fooyin: 0.16.1 -> 0.16.2
+Date: Mon, 14 Dec 2026 02:34:46 +0000
+Message-ID: <602152.c7685678797@nixpkgs.nixlore.dev>
+In-Reply-To: <602152@nixpkgs.nixlore.dev>
+References: <602152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602157/commits/b38b95dad2b773d1abc97338cbf8672135b9813c
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602152#issuecomment-7685678797
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/yt-dlp/yt-dlp/compare/2026.12.06...2026.12.12
+## :white_check_mark: `nixpkgs-review` result
 
-Changelog: https://github.com/yt-dlp/yt-dlp/blob/2026.12.12/Changelog.md
-(cherry picked from commit 2431d5934eb356805f56e13fe9e0a93232d1c838)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 602152`
+Commit: [`ee684c688877122e37bfadd0af1552bf5f5f4705`](https://github.com/NixOS/nixpkgs/commit/ee684c688877122e37bfadd0af1552bf5f5f4705) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ee684c688877122e37bfadd0af1552bf5f5f4705..pull/602152/head))
+Merge: [`37ef41db7882ee5ebaae478bfcf245d60aa642f8`](https://github.com/NixOS/nixpkgs/commit/37ef41db7882ee5ebaae478bfcf245d60aa642f8)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/49194764857/attempts/1
+
 ---
- pkgs/by-name/yt/yt-dlp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-diff --git a/pkgs/by-name/yt/yt-dlp/package.nix b/pkgs/by-name/yt/yt-dlp/package.nix
-index a1a2767a77bf..4d6fda9b9144 100644
---- a/pkgs/by-name/yt/yt-dlp/package.nix
-+++ b/pkgs/by-name/yt/yt-dlp/package.nix
-@@ -32,14 +32,14 @@ python3Packages.buildPythonApplication rec {
-   # The websites yt-dlp deals with are a very moving target. That means that
-   # downloads break constantly. Because of that, updates should always be backported
-   # to the latest stable release.
--  version = "2026.12.06";
-+  version = "2026.12.12";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "yt-dlp";
-     repo = "yt-dlp";
-     tag = version;
--    hash = "sha256-JVbE0mhbrygY9w3sKAf7kUawz9flY4UXHF+W1WsZSRw=";
-+    hash = "sha256-5cO2Eoym8PiAx0fk77C59Yrlk2+YcVaSwNdH7OT4Vzg=";
-   };
- 
-   postPatch = ''
+- fooyin
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- fooyin
