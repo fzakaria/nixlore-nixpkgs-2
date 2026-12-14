@@ -1,35 +1,41 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] powermanga: add iedame to maintainers
-Date: Sat, 05 Dec 2026 12:19:06 +0000
-Message-ID: <597910.patch.66450e4e2a59@nixpkgs.nixlore.dev>
-In-Reply-To: <597910@nixpkgs.nixlore.dev>
-References: <597910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emhash: 1.3.0 -> 1.4.1
+Date: Mon, 14 Dec 2026 03:43:12 +0000
+Message-ID: <601448.c7686831292@nixpkgs.nixlore.dev>
+In-Reply-To: <601448@nixpkgs.nixlore.dev>
+References: <601448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597910/commits/66450e4e2a59615d45584278f6684373dd53e8f2
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601448#issuecomment-7686831292
+X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-5)
----
- pkgs/by-name/po/powermanga/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/po/powermanga/package.nix b/pkgs/by-name/po/powermanga/package.nix
-index 4c6f2727d623..d61ade705492 100644
---- a/pkgs/by-name/po/powermanga/package.nix
-+++ b/pkgs/by-name/po/powermanga/package.nix
-@@ -109,7 +109,10 @@ stdenv.mkDerivation (finalAttrs: {
-       power up your ship and get special powers, helpers and weapons.
-     '';
-     license = lib.licenses.gpl3Plus;
--    maintainers = with lib.maintainers; [ fgaz ];
-+    maintainers = with lib.maintainers; [
-+      fgaz
-+      iedame
-+    ];
-     platforms = lib.platforms.all;
-   };
- })
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 601448 --pkgs=pkgsRocm --tests --skip-package pkgsRocm.blender-oneapi`
+Commit: `26ac5ab85fcc08a09c808b4a46b29b6ffdfeb39d`
+
+---
+### `x86_64-linux`
+
+  ✅ 6 tests built:
+
+- pkgsRocm.intel-llvm.tests.sycl-compile-amdgcn-amd-amdhsa
+- pkgsRocm.intel-llvm.tests.sycl-compile-spir64-new-offload-driver
+- pkgsRocm.intelLlvmStdenv.tests.inputDerivationRequiredSystemFeatures
+- pkgsRocm.intel-llvm.tests.sycl-compile-spir64
+- pkgsRocm.intelLlvmStdenv.tests.succeedOnFailure
+- pkgsRocm.intel-llvm.tests.sycl-compile-native_cpu
+
+  ✅ 6 packages built:
+
+- pkgsRocm.emhash
+- pkgsRocm.intel-llvm
+- pkgsRocm.intelLlvmStdenv
+- pkgsRocm.onedpl (pkgsRocm.intel-llvm.tests.onedpl)
+- pkgsRocm.generic-sycl-components
+- pkgsRocm.oneMath
