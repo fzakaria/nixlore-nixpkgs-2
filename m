@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.beetle-psx: 0-unstable-2026-11-27 -> 0-unstable-2026-12-11
-Date: Mon, 14 Dec 2026 02:25:38 +0000
-Message-ID: <601579.c7685527399@nixpkgs.nixlore.dev>
-In-Reply-To: <601579@nixpkgs.nixlore.dev>
-References: <601579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.fuse: 0-unstable-2026-12-01 -> 0-unstable-2026-12-02
+Date: Mon, 14 Dec 2026 02:25:39 +0000
+Message-ID: <601718.c7685527700@nixpkgs.nixlore.dev>
+In-Reply-To: <601718@nixpkgs.nixlore.dev>
+References: <601718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601579#issuecomment-7685527399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601718#issuecomment-7685527700
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
