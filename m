@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.flycast: 0-unstable-2026-12-02 -> 0-unstable-2026-12-12
-Date: Mon, 14 Dec 2026 02:38:45 +0000
-Message-ID: <601804.merged.1797215925@nixpkgs.nixlore.dev>
-In-Reply-To: <601804@nixpkgs.nixlore.dev>
-References: <601804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] linux_testing: 7.4-rc6 -> 7.4-rc7
+Date: Mon, 14 Dec 2026 02:43:22 +0000
+Message-ID: <602154.merged.1797216202@nixpkgs.nixlore.dev>
+In-Reply-To: <602154@nixpkgs.nixlore.dev>
+References: <602154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601804
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602154
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f6899a7535d38cad0d44aff1c40c4da5842a85d5.
+Merged into release-26.05 as 7145bf3403e00f2b5fa144c7b92f055bd664457d.
