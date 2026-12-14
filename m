@@ -1,67 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers/github-teams.json: Automated sync
-Date: Mon, 14 Dec 2026 00:00:48 +0000
-Message-ID: <602127.patch.2fcf4e7d0be0@nixpkgs.nixlore.dev>
-In-Reply-To: <602127@nixpkgs.nixlore.dev>
-References: <602127@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] maintainers/github-teams.json: Automated sync
+Date: Mon, 14 Dec 2026 00:00:54 +0000
+Message-ID: <602128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602127/commits/2fcf4e7d0be0b6d4c82dfbd1bf16ce2de55c01b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602128
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 243cdd45313669ec16bc53b7fec0d574b250f51b)
----
- maintainers/github-teams.json | 24 ++++++++++++++++++++++--
- 1 file changed, 22 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #602125.
 
-diff --git a/maintainers/github-teams.json b/maintainers/github-teams.json
-index 9efa5cdbd493..dba6eabc5288 100644
---- a/maintainers/github-teams.json
-+++ b/maintainers/github-teams.json
-@@ -315,8 +315,7 @@
-     },
-     "members": {
-       "friedow": 17351844,
--      "trespaul": 7453891,
--      "wamirez": 24505474
-+      "trespaul": 7453891
-     },
-     "name": "Documentation Team"
-   },
-@@ -840,6 +839,18 @@
-     },
-     "name": "Node"
-   },
-+  "obs": {
-+    "description": "Team for maintaining OBS and its plugins",
-+    "id": 21151648,
-+    "maintainers": {
-+      "Mistyttm": 51770769
-+    },
-+    "members": {
-+      "iedame": 60272,
-+      "moeleak": 52288096
-+    },
-+    "name": "OBS"
-+  },
-   "ocaml": {
-     "description": "Maintain the OCaml compiler and package set",
-     "id": 7553013,
-@@ -1131,5 +1142,14 @@
-       "bobby285271": 20080233
-     },
-     "name": "Xfce"
-+  },
-+  "xr": {
-+    "description": "Maintain extended reality (augmented/virtual reality) packages and modules.",
-+    "id": 21155607,
-+    "maintainers": {
-+      "Scrumplex": 11587657
-+    },
-+    "members": {},
-+    "name": "XR"
-   }
- }
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/602128
+base-commit: 04c187a02e386dc19c9da06a9d162576889cd9aa
