@@ -1,15 +1,15 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: minio: allow declarative bucket creation
-Date: Fri, 16 Oct 2026 13:36:18 +0000
-Message-ID: <89559.closed.1792157778@nixpkgs.nixlore.dev>
-In-Reply-To: <89559@nixpkgs.nixlore.dev>
-References: <89559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] atlauncher: 3.4.42.0 -> 3.4.43.0, fix darwin build
+Date: Mon, 14 Dec 2026 03:53:29 +0000
+Message-ID: <595266.c7687000251@nixpkgs.nixlore.dev>
+In-Reply-To: <595266@nixpkgs.nixlore.dev>
+References: <595266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89559
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595266#issuecomment-7687000251
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Yep, that's what it seemed to me as well.
