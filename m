@@ -1,12 +1,12 @@
 From: "Dmitry Alekhine" <dmfr2021y@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] optee-os: 4.7.0 -> 4.11.0
-Date: Mon, 14 Dec 2026 00:27:35 +0000
-Message-ID: <602133.patch.244af2298ec2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] scp-firmware: init at 0-unstable-2025-05-13
+Date: Mon, 14 Dec 2026 00:27:36 +0000
+Message-ID: <602133.patch.a456ad3dfb2c@nixpkgs.nixlore.dev>
 In-Reply-To: <602133@nixpkgs.nixlore.dev>
 References: <602133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602133/commits/244af2298ec2042d8255cabf1982f54553da60ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602133/commits/a456ad3dfb2c41be6ad6b6123384655acdce04a5
 X-GitHub-Login: dmfrpro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,26 +14,59 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Dmitry Alekhine <dmfr2021y@gmail.com>
 ---
- pkgs/misc/optee-os/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/sc/scp-firmware/package.nix | 46 ++++++++++++++++++++++++
+ 1 file changed, 46 insertions(+)
+ create mode 100644 pkgs/by-name/sc/scp-firmware/package.nix
 
-diff --git a/pkgs/misc/optee-os/default.nix b/pkgs/misc/optee-os/default.nix
-index 416e87b3dd46..fdf207fe8948 100644
---- a/pkgs/misc/optee-os/default.nix
-+++ b/pkgs/misc/optee-os/default.nix
-@@ -8,13 +8,13 @@
- }:
- 
- let
--  defaultVersion = "4.7.0";
-+  defaultVersion = "4.11.0";
- 
-   defaultSrc = fetchFromGitHub {
-     owner = "OP-TEE";
-     repo = "optee_os";
-     rev = defaultVersion;
--    hash = "sha256-kvp3GDBZtKlephyW+oxHmXnqvCe1jL+PN1i/MCw6SX0=";
-+    hash = "sha256-d/E1FaP7NmSRQyWx9Gly3QjCW31H+xkiB5Ih8u5n00o=";
-   };
- 
-   buildOptee = lib.makeOverridable (
+diff --git a/pkgs/by-name/sc/scp-firmware/package.nix b/pkgs/by-name/sc/scp-firmware/package.nix
+new file mode 100644
+index 000000000000..4549eb8de95c
+--- /dev/null
++++ b/pkgs/by-name/sc/scp-firmware/package.nix
+@@ -0,0 +1,46 @@
++{
++  fetchFromGitLab,
++  lib,
++  stdenv,
++  unstableGitUpdater,
++}:
++
++stdenv.mkDerivation {
++  pname = "scp-firmware";
++  version = "0-unstable-2025-05-13";
++
++  src = fetchFromGitLab {
++    domain = "git.gitlab.arm.com";
++    owner = "firmware";
++    repo = "SCP-firmware";
++    rev = "0d48080449e3bd3e5218a31c5f24a6068004c5af";
++    hash = "sha256-+ZZ7gQuaBJ5Iq10DAThWmDgQI8F43Lu4RnkQM5h054A=";
++  };
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  dontConfigure = true;
++  dontBuild = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out
++    cp -r . $out/source
++
++    runHook postInstall
++  '';
++
++  passthru.updateScript = unstableGitUpdater {
++    url = "https://git.gitlab.arm.com/firmware/SCP-firmware.git";
++    hardcodeZeroVersion = true;
++  };
++
++  meta = {
++    description = "Arm SCP/MCP firmware reference implementation";
++    homepage = "https://gitlab.arm.com/firmware/SCP-firmware";
++    license = lib.licenses.bsd3;
++    maintainers = [ lib.maintainers.dmfrpro ];
++  };
++}
