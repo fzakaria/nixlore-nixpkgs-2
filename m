@@ -1,46 +1,17 @@
-From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/12] nextpnr: fix boost / boost::python
-Date: Fri, 11 Dec 2026 15:23:32 +0000
-Message-ID: <600851.patch.cd55e77f8850@nixpkgs.nixlore.dev>
-In-Reply-To: <600851@nixpkgs.nixlore.dev>
-References: <600851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydra: 0-unstable-2026-12-03 -> 0-unstable-2026-12-10
+Date: Mon, 14 Dec 2026 00:35:57 +0000
+Message-ID: <602123.r6323288662@nixpkgs.nixlore.dev>
+In-Reply-To: <602123@nixpkgs.nixlore.dev>
+References: <602123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600851/commits/cd55e77f885055b3504ba460dd1b4efc8c8bf3f8
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602123#pullrequestreview-6323288662
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/nextpnr/package.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ne/nextpnr/package.nix b/pkgs/by-name/ne/nextpnr/package.nix
-index 68258aeb0ad9..aa4295c6cd69 100644
---- a/pkgs/by-name/ne/nextpnr/package.nix
-+++ b/pkgs/by-name/ne/nextpnr/package.nix
-@@ -33,11 +33,6 @@
- }:
- 
- let
--  boostPython = boost.override {
--    python = python3;
--    enablePython = true;
--  };
--
-   prjbeyond_src = fetchFromGitHub {
-     owner = "YosysHQ-GmbH";
-     repo = "prjbeyond-db";
-@@ -109,9 +104,10 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   buildInputs = [
--    boostPython
-+    boost
-     eigen
-     python3Packages.apycula
-+    python3Packages.boost
-   ]
-   ++ lib.optionals enableGui [
-     qt6.qtbase
+Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>
