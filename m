@@ -1,20 +1,30 @@
-From: "ernestoittig" <ernestoittig@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fetching paths from cache.nixos.org can get 'stuck'
-Date: Mon, 14 Dec 2026 03:56:07 +0000
-Message-ID: <160289.c7687043147@nixpkgs.nixlore.dev>
-In-Reply-To: <160289@nixpkgs.nixlore.dev>
-References: <160289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emhash: 1.3.0 -> 1.4.1
+Date: Mon, 14 Dec 2026 03:56:51 +0000
+Message-ID: <601448.c7687055518@nixpkgs.nixlore.dev>
+In-Reply-To: <601448@nixpkgs.nixlore.dev>
+References: <601448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160289#issuecomment-7687043147
-X-GitHub-Login: ernestoittig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601448#issuecomment-7687055518
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been hitting the same problem. The freeze happens right after a line like this is logged with `--debug` on:
-```
-pausing transfer for 'https://cache.nixos.org/[...]': download buffer is full (1048594 > 1048576)
-```
+@kilyanni wants to merge this PR.
 
-I was able to circumvent it by increasing the buffer size with `--option download-buffer-size 524288000`.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: kilyanni is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: kilyanni is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
