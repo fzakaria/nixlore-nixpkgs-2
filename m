@@ -1,15 +1,15 @@
-From: "ZeikoFr" <ZeikoFr@users.noreply.github.com>
+From: "DaRacci" <DaRacci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't build with alternate compilers (Clang) on Ubuntu 18.04
-Date: Mon, 07 Dec 2026 15:07:08 +0000
-Message-ID: <91561.closed.1796656028@nixpkgs.nixlore.dev>
-In-Reply-To: <91561@nixpkgs.nixlore.dev>
-References: <91561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord-phoenix: init at 2.0.101555
+Date: Mon, 14 Dec 2026 03:10:56 +0000
+Message-ID: <600743.c7686281654@nixpkgs.nixlore.dev>
+In-Reply-To: <600743@nixpkgs.nixlore.dev>
+References: <600743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91561
-X-GitHub-Login: ZeikoFr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600743#issuecomment-7686281654
+X-GitHub-Login: DaRacci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Tested the build builds and launches though apparently you have to be a special selected user to even login to it. Tray icon and options seem functional as far as i can tell.
