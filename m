@@ -1,49 +1,31 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests/immich-vectorchord-reindex: fix vectorchord override
-Date: Mon, 14 Dec 2026 00:43:22 +0000
-Message-ID: <602139@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests/immich-vectorchord-reindex: fix vectorchord override
+Date: Mon, 14 Dec 2026 00:43:23 +0000
+Message-ID: <602139.patch.7817548f224d@nixpkgs.nixlore.dev>
+In-Reply-To: <602139@nixpkgs.nixlore.dev>
+References: <602139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602139/commits/7817548f224d9b642e3564ce9657a7d488e12d34
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602139
-base-commit: 1bf774223f818274f16fb26c96c5ab86d2f4ff47
+ nixos/tests/web-apps/immich-vectorchord-reindex.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/tests/web-apps/immich-vectorchord-reindex.nix b/nixos/tests/web-apps/immich-vectorchord-reindex.nix
+index da808cf64a8e..c709b873fbcb 100644
+--- a/nixos/tests/web-apps/immich-vectorchord-reindex.nix
++++ b/nixos/tests/web-apps/immich-vectorchord-reindex.nix
+@@ -25,7 +25,7 @@
+           # See version number at https://github.com/tensorchord/VectorChord/blob/1.1.0/crates/vchordrq/src/tuples.rs#L23
+           vectorchord =
+             (ps.vectorchord.override {
+-              cargo-pgrx_0_17_0 = pkgs.cargo-pgrx_0_16_0;
++              cargo-pgrx_0_19_4 = pkgs.cargo-pgrx_0_16_0;
+             }).overrideAttrs
+               (
+                 finalAttrs: _: {
