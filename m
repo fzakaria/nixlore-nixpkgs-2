@@ -1,15 +1,15 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] umbriel: install shell completions
-Date: Mon, 14 Dec 2026 01:10:58 +0000
-Message-ID: <602124.c7684289638@nixpkgs.nixlore.dev>
-In-Reply-To: <602124@nixpkgs.nixlore.dev>
-References: <602124@nixpkgs.nixlore.dev>
+Subject: Re: whatsapp-for-linux blank screen when application starts
+Date: Mon, 14 Dec 2026 01:11:19 +0000
+Message-ID: <205613.c7684295583@nixpkgs.nixlore.dev>
+In-Reply-To: <205613@nixpkgs.nixlore.dev>
+References: <205613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602124#issuecomment-7684289638
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205613#issuecomment-7684295583
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ah yeah, they removed the static copies and require generating them now. Good change!
+'whatsapp-for-linux' has been removed because it was unmaintained and archived upstream
