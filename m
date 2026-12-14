@@ -1,15 +1,15 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/immich-vectorchord-reindex: fix vectorchord override
-Date: Mon, 14 Dec 2026 00:45:34 +0000
-Message-ID: <602139.c7683874497@nixpkgs.nixlore.dev>
-In-Reply-To: <602139@nixpkgs.nixlore.dev>
-References: <602139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] utsushi: add tesseract to runtime
+Date: Mon, 14 Dec 2026 00:46:32 +0000
+Message-ID: <178014.c7683891085@nixpkgs.nixlore.dev>
+In-Reply-To: <178014@nixpkgs.nixlore.dev>
+References: <178014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602139#issuecomment-7683874497
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178014#issuecomment-7683891085
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like I forgot to ask for reviews, but I opened the same PR a while ago: https://github.com/NixOS/nixpkgs/pull/595749 😅
+'utsushi' has been removed as it was archived upstream and depended on the deprecated gtk2 via gtkmm2
